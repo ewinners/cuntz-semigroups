@@ -1,0 +1,13 @@
+# Exact source and certificate bytes are part of the audit record.
+* -text
+# CRLF in exact recovered inputs is intentional, not trailing whitespace.
+* whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.bundle binary
+
+# Literal patch context and the original archived EOF layout are preserved.
+/verification/producer-history/*.patch -whitespace
+/verification/recovered-inputs/cfa794a43e90_adem_completed_high_lift_replay.py whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
