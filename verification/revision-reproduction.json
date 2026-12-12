@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-12T07:58:32.300468+00:00",
+  "tested_commit": "f7e91cdec1096d2aeb7990606d37ebdff291ad1b",
+  "initial_checkout_clean": true,
+  "mode": "clean-checkout-reproduction",
+  "scope": "Source rebuild, publication integrity, and the explicitly executed finite computations; not complete mathematical proof verification.",
+  "runtime": {
+    "Python": "3.12.14",
+    "Node.js": "v24.21.0",
+    "Git": "git version 2.53.0",
+    "TeX": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+    "platform": "Darwin arm64",
+    "C++": "Apple clang with macOS 15.4 SDK and deployment target",
+    "PyMuPDF": "1.26.5"
+  },
+  "checks": [
+    {
+      "name": "integrity-regressions",
+      "command": [
+        "python",
+        "scripts/test_publication_checks.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.366,
+      "log_sha256": "84f792cf2a214b1526ac952376b74b77ff346fef28302a0be9f3c72fec399b89"
+    },
+    {
+      "name": "delivered-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/delivered-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.051,
+      "log_sha256": "2499d83e7b203ad6d38a8cbe65ddbbae97c998b509c88a86c5a29f3f790b4d5d"
+    },
+    {
+      "name": "complete-build",
+      "command": [
+        "python",
+        "scripts/build.py",
+        "--jobs",
+        "4"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 124.255,
+      "log_sha256": "d8966226c282dbfe67dd2fd3b9d5f0ddd2accb90f02df2a17b802f221fc3e517"
+    },
+    {
+      "name": "rebuilt-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/rebuilt-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.059,
+      "log_sha256": "14d97f41143af393b360f84f8f0ff1dbd96b24cf190359371514b7b478427095"
+    },
+    {
+      "name": "finite-certificates",
+      "command": [
+        "python",
+        "scripts/check_certificates.py",
+        "--full"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 105.749,
+      "log_sha256": "f21c7ecb083038effbd64d429e018e2ab7d4df29beb033aa11bf2a4bc7cab4b8"
+    },
+    {
+      "name": "spectral-probes",
+      "command": [
+        "python",
+        "scripts/check_probe_examples.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.269,
+      "log_sha256": "09f61b5c67021a8537ce1d417d0d3a62ba773726a74631cbc3b3f746f0192b02",
+      "environment": "macOS 15.4 SDK and deployment target, as documented in BUILD.md"
+    },
+    {
+      "name": "local-protection",
+      "command": [
+        "python",
+        "scripts/check_local_eta_protection.py",
+        "--output",
+        "build/verification/local-eta-protection.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.163,
+      "log_sha256": "f468052e26672d044a60d9523d6eb1daba04aaff272ad34603e9bef2f46624af"
+    },
+    {
+      "name": "support-coordinate-counts",
+      "command": [
+        "python",
+        "scripts/check_restored_steenrod_counts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.358,
+      "log_sha256": "0cfda0c748b19851f3ab8ae646c8a8fc05079353e41917ed230cd745e53854f5"
+    },
+    {
+      "name": "mixed-c5-nonzero-eta",
+      "command": [
+        "python",
+        "scripts/check_mixed_c5_eta.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.053,
+      "log_sha256": "eeb2d6077b5f987164d7907f01bfcd2ef736ccfe3da2906fea1dd07ba38445c1"
+    },
+    {
+      "name": "point96-actual-boundary",
+      "command": [
+        "python",
+        "scripts/check_point96_actual_chain.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.071,
+      "log_sha256": "7343d25ca8782149ee72758a6ecc307f683199a48c2fffca9cd996ef023e0663"
+    },
+    {
+      "name": "bounded-cartan",
+      "command": [
+        "python",
+        "scripts/check_cartan_boundary_inputs.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.817,
+      "log_sha256": "509194fba6f2408376aa327567e5ab5f0b16b6e363f1df93a2ed16f994991d94"
+    }
+  ],
+  "success": true,
+  "full_rebuild": {
+    "documents": 192,
+    "all_successful": true,
+    "missing_glyph_documents": 0,
+    "undefined_reference_documents": 0,
+    "unstable_reference_documents": 0,
+    "overflow_above_10pt": 0,
+    "largest_overfull_pt": 8.69803
+  },
+  "publication_counts": {
+    "bibliography_documents": 192,
+    "bibliographic_works": 1241,
+    "bibliography_entries": 3075,
+    "local_links": 10893,
+    "dependency_records": 460,
+    "conditional_results": 79,
+    "documents": 192,
+    "results": 2426,
+    "verification_inputs": 251,
+    "explicit_PDF_destinations": 2336,
+    "PDF_pages": 9265
+  },
+  "publication_warnings": [],
+  "preserved_files": {
+    "count": 480,
+    "all_unchanged_after_checks": true,
+    "manifest_sha256": "d458adc020a0e687e922fccf9e1339d09712adde253c6d2c32bca2d1ef562613",
+    "manifest": "verification/revision-reproduced-files.sha256"
+  },
+  "finished_at_utc": "2026-12-12T08:03:11.792579+00:00",
+  "all_eleven_command_groups_passed": true,
+  "integrity_regression_tests": 45,
+  "finite_certificates": {
+    "scope": "Exact finite computations only; geometric and operator-algebra reductions require their mathematical proofs.",
+    "essential_input_payloads": 13,
+    "input_bindings": [
+      {
+        "path": "verification/stage5/physical/base_ordinary_chain_F2.json",
+        "sha256": "97f374dc41f9fbad98eee7e7dd5a11af9fba97475dac7aa9d2186000af772d15"
+      },
+      {
+        "path": "verification/stage5/physical/final_selected_rows_F2.json",
+        "sha256": "44f9baa37bbeaaf09f8a2811503b6fb8e5c725146ab6b34b8470131e2c87fa5c"
+      },
+      {
+        "path": "verification/stage5/physical/fresh_normalized_tail_tuples.json",
+        "sha256": "30763714a75bde3599d0ccca39a2ea18042cfb6570dfb8c619a8a05e02297914"
+      },
+      {
+        "path": "verification/stage5/physical/ordered_selected_rows.json",
+        "sha256": "fc4297ee7cc3150d127b7025b442087e4c8074ee991a40607ba1a96db603d62b"
+      },
+      {
+        "path": "verification/stage5/physical/original_tail_tuples.json",
+        "sha256": "ebebd281ff1325921648520dc1227dcaa5edee604fb302f69686911ccc13a952"
+      },
+      {
+        "path": "verification/stage5/physical/physical_primary_tuples.json",
+        "sha256": "2f732a3e8d53dd81e035a2fa2bdccfaffb453cc04a528c27614d65ad7f9e71b5"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/complete_physical_core.js",
+        "sha256": "fff94489383dc45054f6de1a8fda78a8adcde5224c226f8a1f60452f8bf33b2e"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/complete_physical_core_data.json",
+        "sha256": "d6616c1339376adbc5cc02b2ab95acfe0769b2ea8afd070acb495ce261ab3afa"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/independent_halved_lift_audit.py",
+        "sha256": "36557cd18932aa2c18964c46fb45b52af9711c3e8675ce95012bb32289c3259b"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/independent_symbolic_bar_audit.py",
+        "sha256": "8f7c19af259cb540a8ba24f6a33ef4faf516737aadd66a9fe13214d5a21dab43"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/verify_complete_physical_certificate.js",
+        "sha256": "292a31d2ada279fae7843df8e14097385742145a85c259622fd2d862d1c2a957"
+      },
+      {
+        "path": "verification/unitary-inclusion/verify_c5_a2_certificates.py",
+        "sha256": "d70679a14b9653feaf0143c85c81b2ec52d63c32e5baa43e910ead584af303cf"
+      },
+      {
+        "path": "verification/unitary-inclusion/c5_a2_certificates.json",
+        "sha256": "dc089215fa345d8ae5271cd14d3c96998b84b1746f95f5e58c4ce900f62d9ef2"
+      }
+    ],
+    "runs": [
+      {
+        "name": "physical-full",
+        "returncode": 0,
+        "seconds": 105.54916977882385,
+        "log": "physical-full.log"
+      },
+      {
+        "name": "symbolic-bar",
+        "returncode": 0,
+        "seconds": 0.03386282920837402,
+        "log": "symbolic-bar.log"
+      },
+      {
+        "name": "actual-adem-lift",
+        "returncode": 0,
+        "seconds": 0.06656932830810547,
+        "log": "actual-adem-lift.log"
+      },
+      {
+        "name": "degree-33-c5",
+        "returncode": 0,
+        "seconds": 0.04808187484741211,
+        "log": "degree-33-c5.log"
+      }
+    ],
+    "full_physical_boundary_replayed": true,
+    "all_commands_succeeded": true
+  },
+  "physical_boundary_result": {
+    "exact": true,
+    "inputBindingsVerified": true,
+    "orderedCancellationVerified": true,
+    "counts": {
+      "base": 111462,
+      "primary": 1144,
+      "tail": 101186,
+      "rows": 377722,
+      "ordered": 518076
+    },
+    "fullBoundaryReplayPerformed": true,
+    "originalRootBaseVerified": true,
+    "originalTailClosed": true,
+    "normalizedTerms": 93433,
+    "normalizedNumericSHA256": "ed29f93c5e9921e5186fed2b27f5ccdeababf3e0b0c2a9e51a1b03d0626b616e",
+    "residualTerms": 0,
+    "residualNumericSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "scope": "Exact finite physical primary certificate. The positive H/J compiler and explicit actual-A lift are proved in the accompanying theorem and independently audited Python scripts. No uniform later-stage theorem is inferred."
+  },
+  "symbolic_bar_result": {
+    "method": "Rightmost Adem reduction; exact Python binomial parity; universal free coefficient words; independent implementation.",
+    "source_packet_sha256": "d6616c1339376adbc5cc02b2ab95acfe0769b2ea8afd070acb495ce261ab3afa",
+    "normalizations_checked": 122,
+    "wall_rows_checked": 21,
+    "all_passed": true,
+    "scope": "Proves the universal normalization and every selected family lifts to a positive ordinary two-bar chain. Does not itself replay the physical coefficient vector or establish final nullity."
+  },
+  "actual_Adem_lift_result": {
+    "schema": "independent-halved-to-actual-bar-lift-v1",
+    "all_passed": true,
+    "positive_pairs_checked": 7381,
+    "max_half_total_degree": 122,
+    "max_actual_total_degree": 244,
+    "pairs_requiring_odd_correction": 4695,
+    "odd_correction_terms_checked": 16865,
+    "maximum_corrections_per_pair": 13,
+    "canonical_pair_records_sha256": "9d5e994c0b4de58cfe91e68759208c9339f23ecff6a60c2bed390e1569445ec1",
+    "verifier_sha256": "36557cd18932aa2c18964c46fb45b52af9711c3e8675ce95012bb32289c3259b",
+    "method": "Integer binomial Adem coefficients; actual admissible operation-product identity; positivity, parity, and degree checks for every correction.",
+    "scope": "Constructive full-A lift for all simple-square two-bar terms in the physical degree122 certificate. Requires an even actual coefficient module. Does not establish physical zero residual or any general higher-Tor isomorphism."
+  },
+  "bibliography_coverage": {
+    "documents": 192,
+    "numbered_reference_lists": 189,
+    "bibliography_entries": 3075,
+    "work_identities": 1241,
+    "registry_sha256": "ba8656bbeacb0f3de3d54415e36580037c7fc63da054eb0ba6945e6701c8d991"
+  },
+  "visual_review": {
+    "record": "verification/revision-visual-review.json",
+    "sha256": "5dc4cf5c8ffb692eed7f8062c72afa58b1aaa1ea7dade38f8466facf72f962e9",
+    "documents_inspected": 7,
+    "distinct_pages_inspected": 21,
+    "unresolved_findings_in_sample": 0,
+    "scope": "AI-assisted visual inspection of 21 selected pages in seven PDFs from the current revision. This is a bounded sample, not an inspection of every page or verification of all mathematical claims."
+  },
+  "later_documentation_update": "The subsequent record commit adds only this reproduction record, its file manifest, the sampled visual record and documentation. It leaves the tested mathematical sources, scripts, inputs, catalogs and delivered PDFs unchanged."
+}

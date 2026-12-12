@@ -61,3 +61,7 @@ CXXFLAGS="-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk -mma
 ```
 
 This is a machine-specific compiler selection. The Ubuntu CI job uses its installed C++17 compiler without these macOS flags.
+
+## Revised-edition reproduction record
+
+The December 12 revision was rebuilt and checked from a new clean checkout. Its [reproduction record](verification/revision-reproduction.json), [bound-file manifest](verification/revision-reproduced-files.sha256) and [sampled visual record](verification/revision-visual-review.json) identify the tested commit and exact coverage. All eleven command groups and 45 integrity regressions passed. The [revision report](docs/REVISION_NOTES.md) distinguishes these results from the earlier edition's retained receipts.
