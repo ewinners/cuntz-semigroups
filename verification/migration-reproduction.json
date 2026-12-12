@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-12T22:10:57.413147+00:00",
+  "tested_commit": "71c456409c201dbe1b8683e055bcf544dd46769d",
+  "tested_tree": "0b3d3f044807d9097c13132ab1c6d2ee0e8c35bc",
+  "initial_checkout_clean": true,
+  "mode": "clean-checkout-reproduction",
+  "scope": "Delivered-file integrity, clean source rebuild, PDF navigation and the explicitly executed finite computations; not comprehensive mathematical proof verification.",
+  "runtime": {
+    "Python": "3.12.14",
+    "PyMuPDF": "1.26.5",
+    "Node.js": "v24.21.0",
+    "Git": "git version 2.53.0",
+    "TeX": "XeTeX 3.141592653-2.6-0.999998 (TeX Live 2026)",
+    "platform": "Darwin arm64",
+    "C++": "Apple clang with macOS 15.4 SDK and deployment target"
+  },
+  "checks": [
+    {
+      "name": "integrity-regressions",
+      "command": [
+        "python",
+        "scripts/test_publication_checks.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.804,
+      "log_sha256": "067bbd3bde8a0050bc9092d32cd0c96fe69c6196c055796c30f84f6db6a227e3"
+    },
+    {
+      "name": "delivered-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/delivered-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.541,
+      "log_sha256": "d448c9118299dca890d11d917219a7456b14b368b3b4783577136626853ba650"
+    },
+    {
+      "name": "delivered-repository-navigation",
+      "command": [
+        "python",
+        "scripts/check_repository_migration.py",
+        "--pdfs",
+        "--output",
+        "build/delivered-migration-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.088,
+      "log_sha256": "8a869cd0158183e19bbae20ed5e91ccfafb58f6d35fb1cb4d155795459ddf834"
+    },
+    {
+      "name": "complete-build",
+      "command": [
+        "python",
+        "scripts/build.py",
+        "--jobs",
+        "4"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 102.923,
+      "log_sha256": "530e470f0f26fec3150df602f7d97b2d88566ab6b807b1c0634e1774def1a5bc"
+    },
+    {
+      "name": "rebuilt-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/rebuilt-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 15.536,
+      "log_sha256": "526efccf05632270ad90bda5d8c77e8a3f2b3e071eae4e2073fd658765c3f17d"
+    },
+    {
+      "name": "rebuilt-repository-navigation",
+      "command": [
+        "python",
+        "scripts/check_repository_migration.py",
+        "--pdfs",
+        "--output",
+        "build/rebuilt-migration-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.449,
+      "log_sha256": "af8ff45ed626e7ad992fe4a3547d822597e3fcb74b00cd44bd4133f913d4a35c"
+    },
+    {
+      "name": "finite-certificates",
+      "command": [
+        "python",
+        "scripts/check_certificates.py",
+        "--full"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 98.911,
+      "log_sha256": "05ee803a2d9eaef0515320880d66d0c27bf0405918ca28e8c6e2d28cd0cb91aa"
+    },
+    {
+      "name": "spectral-probes",
+      "command": [
+        "python",
+        "scripts/check_probe_examples.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.25,
+      "log_sha256": "09f61b5c67021a8537ce1d417d0d3a62ba773726a74631cbc3b3f746f0192b02"
+    },
+    {
+      "name": "local-protection",
+      "command": [
+        "python",
+        "scripts/check_local_eta_protection.py",
+        "--output",
+        "build/verification/local-eta-protection.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.162,
+      "log_sha256": "68f855eb7c75741016a09f3aca310d4bd09bf010d4e31bb7a6a0801c6d87f497"
+    },
+    {
+      "name": "support-coordinate-counts",
+      "command": [
+        "python",
+        "scripts/check_restored_steenrod_counts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.318,
+      "log_sha256": "0cfda0c748b19851f3ab8ae646c8a8fc05079353e41917ed230cd745e53854f5"
+    },
+    {
+      "name": "mixed-c5-nonzero-eta",
+      "command": [
+        "python",
+        "scripts/check_mixed_c5_eta.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.035,
+      "log_sha256": "eeb2d6077b5f987164d7907f01bfcd2ef736ccfe3da2906fea1dd07ba38445c1"
+    },
+    {
+      "name": "point96-actual-boundary",
+      "command": [
+        "python",
+        "scripts/check_point96_actual_chain.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.057,
+      "log_sha256": "d39789894e15fdb0b109debcb705ef6a481109d642315a29db3d1162c4b32c17"
+    },
+    {
+      "name": "bounded-cartan",
+      "command": [
+        "python",
+        "scripts/check_cartan_boundary_inputs.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.126,
+      "log_sha256": "979df683730ccffa74852b29921d9d69f3b1d48a165aa522498a2788011969df"
+    }
+  ],
+  "manifest": {
+    "path": "migration-reproduced-files.sha256",
+    "file_count": 795,
+    "sha256": "b10eb74c4772a2b88674cb0c6cd1237f2788de12603dc2fe883b3f446ce4460b",
+    "scope": "All tracked files at tested_commit, including delivered PDFs, catalogs, sources, notices and older integrity records. The later migration execution/visual/review receipts are not part of tested_commit."
+  },
+  "success": true,
+  "preserved_files": {
+    "count": 599,
+    "all_unchanged_after_checks": true,
+    "unexpected_changes": []
+  },
+  "pdf_reproduction": {
+    "pdf_count": 195,
+    "pages": 9268,
+    "all_text_and_page_rectangles_identical": true,
+    "differences": [],
+    "comparison_record": "migration-pdf-reproduction.json",
+    "comparison_sha256": "ebba01e36b2e54582c5a727d2f90dd2d307361b771ce98a343971cd3a632bdda"
+  },
+  "full_rebuild": {
+    "documents": 192,
+    "all_successful": true,
+    "missing_glyph_documents": 0,
+    "undefined_reference_documents": 0,
+    "unstable_reference_documents": 0,
+    "unstable_auxiliary_documents": 0,
+    "overflow_above_10pt": 0,
+    "largest_overfull_pt": 8.69803,
+    "maximum_tex_passes": 3
+  },
+  "publication_counts": {
+    "bibliography_documents": 192,
+    "bibliographic_works": 1241,
+    "bibliography_entries": 3075,
+    "local_links": 10924,
+    "dependency_records": 460,
+    "conditional_results": 79,
+    "documents": 192,
+    "results": 2426,
+    "verification_inputs": 251,
+    "explicit_PDF_destinations": 2336,
+    "PDF_pages": 9265
+  },
+  "publication_warnings": [],
+  "repository_navigation": {
+    "success": true,
+    "canonical_repository": "https://github.com/ewinners/cuntz-semigroups",
+    "scope": "Offline current-file metadata and PDF navigation check; no network reachability or mathematical proof certification.",
+    "counts": {
+      "text_files": 587,
+      "preserved_historical_records": 5,
+      "PDF_files": 195,
+      "PDF_pages": 9268,
+      "PDF_links": 41441,
+      "named_destinations_checked": 29501,
+      "local_links_checked": 8802,
+      "repository_links_checked": 195,
+      "page_destinations_checked": 473
+    },
+    "errors": []
+  },
+  "finished_at_utc": "2026-12-12T22:15:41.905136+00:00"
+}
