@@ -27,6 +27,8 @@ jobs:
         run: python scripts/test_publication_checks.py
       - name: Check publication and PDF destinations
         run: python scripts/check_publication.py --pdfs
+      - name: Check repository identity and embedded PDF links
+        run: python scripts/check_repository_migration.py --pdfs
       - name: Reproduce complete finite certificates
         run: python scripts/check_certificates.py --full
       - name: Reproduce small spectral-probe examples

@@ -69,7 +69,7 @@ Gardella and Perera authored the motivating survey; their names do not imply the
 
 ## Citation and license
 
-Winners, E. (project curator). (2026). *Cuntz semigroups: comparison, classification and geometry*.
+Winners, E. (project curator). (2026). [*Cuntz semigroups: comparison, classification and geometry*](https://github.com/ewinners/cuntz-semigroups).
 
 When citing an individual result, also identify its manuscript, theorem or section, and repository revision. [CITATION.cff](CITATION.cff) supplies machine-readable collection metadata, with Winners identified as editor and contact and his curator role stated explicitly.
 

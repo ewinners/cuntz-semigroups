@@ -1,3 +1,18 @@
+% Convert URI-style fragments to PDF GoToR destination names.
+% The retained source URLs use #nameddest=NAME; a PDF /D stores NAME alone.
+\makeatletter
+\ExplSyntaxOn
+\cs_new_eq:NN \project_original_linkfile:nnn \hyper@linkfile
+\tl_new:N \l_project_remote_destination_tl
+\cs_set_protected:Npn \hyper@linkfile #1#2#3
+  {
+    \tl_set:Nx \l_project_remote_destination_tl {#3}
+    \regex_replace_once:nnN { \A nameddest= } {} \l_project_remote_destination_tl
+    \exp_args:NnnV \project_original_linkfile:nnn
+      {#1} {#2} \l_project_remote_destination_tl
+  }
+\ExplSyntaxOff
+\makeatother
 % Approved project attribution, methodology and rights for the collection.
 \hypersetup{pdfauthor={Elijah Winners (project curator and corresponding contact)}}
 \newcommand{\ProjectContactLines}{%
@@ -38,5 +53,5 @@ This project is independent and does not imply institutional endorsement. Gardel
 \noindent\textit{Attribution and license.}
 Elijah Winners is the project initiator, director, repository curator and corresponding contact; this role statement does not designate him the sole mathematical author of this paper.
 Original project material is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, to the extent the licensor holds the applicable rights; separate notices and cited-work rights remain applicable.
-The \href{https://github.com/ewinners/gardella-perera-publication}{repository} supplies the collection citation, review scope and license details.
+The \href{https://github.com/ewinners/cuntz-semigroups}{repository} supplies the collection citation, review scope and license details.
 }

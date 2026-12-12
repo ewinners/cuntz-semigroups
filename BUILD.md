@@ -2,6 +2,15 @@
 
 PDFs are supplied alongside editable sources. Compilation uses XeLaTeX with TeX Live 2026, Noto Serif and Noto Sans, DejaVu Sans Mono, Latin Modern Math and the additional Noto symbol fonts declared in the Unicode sources. The build script uses Python 3.12 and its standard library. Each paper contains its own definitions; included TeX and figures are retained.
 
+The canonical publication repository is [ewinners/cuntz-semigroups](https://github.com/ewinners/cuntz-semigroups). Obtain the sources with:
+
+```sh
+git clone https://github.com/ewinners/cuntz-semigroups.git
+cd cuntz-semigroups
+```
+
+For an existing publication checkout, update its remote with `git remote set-url origin https://github.com/ewinners/cuntz-semigroups.git`. Access remains restricted while the repository is private.
+
 Run from the repository root:
 
 ```sh
@@ -9,6 +18,7 @@ python3 scripts/test_publication_checks.py
 python3 scripts/check_publication.py
 python3 scripts/build.py --jobs 4
 python3 scripts/check_publication.py --pdfs
+python3 scripts/check_repository_migration.py --pdfs
 python3 scripts/check_certificates.py --full
 python3 scripts/check_probe_examples.py
 python3 scripts/check_local_eta_protection.py --output build/verification/local-eta-protection.json
@@ -20,7 +30,7 @@ python3 scripts/check_cartan_boundary_inputs.py
 
 The PDF option requires PyMuPDF 1.26.5. The finite suite requires Python 3.12 and Node.js 24. Its wrapper checks thirteen exact input digests and works in a fresh temporary directory. The full physical replay permits a two-gigabyte Node heap. Without `--full`, the command binds physical inputs but does not replay the complete boundary; the three smaller checks still run.
 
-Use `python3 scripts/build.py --only scalar-targets` to build one paper. Multiple `--only` arguments are supported. `--changed` skips only documents whose complete declared input fingerprint and PDF digest match a successful record. TeX runs until references stabilize, with a four-pass cap. Missing glyphs, undefined references, unstable labels and errors fail the build.
+Use `python3 scripts/build.py --only scalar-targets` to build one paper. Multiple `--only` arguments are supported. `--changed` skips only documents whose complete declared input fingerprint and PDF digest match a successful record. TeX runs until references and the auxiliary navigation files stabilize, with a four-pass cap. The build compares auxiliary-file digests as well as rerun warnings, so a table of contents that changes without a warning still triggers another pass. Missing glyphs, undefined references, unstable labels and errors fail the build.
 
 The [build catalog](catalog/build.json) binds PDFs to top-level source, included TeX and figures. PDF byte hashes may differ across platforms or engine versions because of metadata; reproducibility is successful compilation of the same source and mathematical content, not bitwise identity across TeX distributions.
 
@@ -65,3 +75,7 @@ This is a machine-specific compiler selection. The Ubuntu CI job uses its instal
 ## Revised-edition reproduction record
 
 The December 12 revision was rebuilt and checked from a new clean checkout. Its [reproduction record](verification/revision-reproduction.json), [bound-file manifest](verification/revision-reproduced-files.sha256) and [sampled visual record](verification/revision-visual-review.json) identify the tested commit and exact coverage. All eleven command groups and 45 integrity regressions passed. The [revision report](docs/REVISION_NOTES.md) distinguishes these results from the earlier edition's retained receipts.
+
+## Repository migration
+
+The [repository migration review](docs/REPOSITORY_MIGRATION.md) records the canonical URL, embedded-PDF navigation repair, distribution notices and historical exposure findings. Run the repository migration check shown above in addition to the existing publication suite. Historical reproduced-file manifests must be evaluated at the tested commits named in their original receipts; the [historical integrity record](verification/migration-history-integrity.json) confirms those bindings without rewriting them.

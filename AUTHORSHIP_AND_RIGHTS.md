@@ -20,7 +20,7 @@ Gardella and Perera are credited as the authors of the motivating survey. Their 
 
 ## Preferred citation
 
-Winners, E. (project curator). (2026). *Cuntz semigroups: comparison, classification and geometry*. https://github.com/ewinners/gardella-perera-publication.
+Winners, E. (project curator). (2026). *Cuntz semigroups: comparison, classification and geometry*. https://github.com/ewinners/cuntz-semigroups.
 
 When citing an individual result, also identify the manuscript title and theorem or section, and the repository revision used.
 

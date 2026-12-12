@@ -532,11 +532,17 @@ tool,\allowbreak{} two formal-division controls,\allowbreak{} and exact receipts
 \texttt{\seqsplit{3987c40820679f4a976c3928e269d91846bb349f7b0fe93417fb4a4f35a41282}}.
 The decoded bank is 30,\allowbreak{}091,\allowbreak{}208 bytes,\allowbreak{} with SHA-256
 \texttt{\seqsplit{a2130e1bec79b755cd4bdb09318a5e0bd294803e62dce423b29c1262b10f35c2}}.
-On a little-endian machine,\allowbreak{} compile the C+\allowbreak{}+17 verifier,\allowbreak{} give it the
-included binary input,\allowbreak{} and compare the generated bank with the decoded
-reference. The archive README gives the exact commands and binary
-layouts. Stage-five Singer certificate and independent replay (see the
-verification and recovery manifest)
+The archive and decoded-bank hashes above identify the historical expanded-bank
+replay. That archive and its C+\allowbreak{}+17 verifier are not distributed in this
+edition, and its expanded-bank counts were not rerun here. To reproduce the
+complete physical seed equality from the supplied tuple inputs, run
+\texttt{python3 scripts/\allowbreak{}check\_certificates.py --full} as described in the
+\href{https://github.com/ewinners/cuntz-semigroups/blob/main/verification/README.md}{verification guide}.
+The included
+\href{https://github.com/ewinners/cuntz-semigroups/blob/main/verification/stage5/proofs/positive-primitive.md}{positive-primitive argument}
+gives the corresponding constructive primitive; the conversion to Singer form
+is proved above. This portable replay is distinct from the historical
+expanded-bank implementation.
 
 \section{Exact factorial positive cone on the Switzer source
 lattice}\hypertarget{exact-factorial-positive-cone-on-the-switzer-source-lattice}{}\label{exact-factorial-positive-cone-on-the-switzer-source-lattice}
