@@ -1,0 +1,1116 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem,needspace}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RP}{\mathbb RP}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\redK}{\widetilde K}
+\newcommand{\st}[2]{\{#1,#2\}}
+\newcommand{\triv}{\theta}
+\title{Exact rank and trivial-complement cost\newline
+for a torsion bundle on a suspended projective plane}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let \(W=\Sigma^6\RP^2\), and let \(g\) generate
+\(\redK^0(W)\cong\Z/2\). The geometric dimension of \(g\) is three,
+whereas the sum \(g_C\) of its pullbacks to \(W^C\) has geometric
+dimension exactly \(2C\) for every \(C\ge2\). The same numbers are
+the least ranks of actual trivial complements of the external
+Whitney sums of a rank-three representative of \(g\).
+We first prove that a Samelson square in \(SU(4)\) is divisible by
+two, using its images in \(SU(5)\) and \(Spin(7)\). An unstable
+Adams map removes the cross term from a rank-four extension over
+\(S^8\times W\). After pullback to \(W^2\), the natural stable
+splitting of the product forces a factorization of its framed
+Euler class. A two-Moore-space identity then annihilates its
+external product with the seed Euler class, producing an actual
+rank-six bundle on \(W^3\). The two- and three-factor constructions,
+together with the gamma-class lower bound, prove the exact
+formula. The exact ranks and actual complement costs persist for
+products of Moore spaces whose dimensions are arbitrary positive
+multiples of eight, using specifically pulled-back seed bundles.
+We also give the resulting sharp projection-comparison thresholds.
+\end{abstract}
+
+
+
+\section{Statement and framework}
+
+Write
+\[
+P^n=P^n(2)=S^{n-1}\cup_2e^n,
+\qquad i_n:S^{n-1}\longrightarrow P^n,
+\qquad q_n:P^n\longrightarrow S^n
+\]
+for the mod-two Moore space, its bottom-cell inclusion, and its
+top-cell quotient. Thus \(W=P^8=\Sigma^6\RP^2\).
+All spaces and maps are based when homotopy classes are used.
+All bundles are complex bundles unless explicitly called real or
+quaternionic. The trivial bundle of rank \(r\) is denoted by
+\(\triv^r\).
+
+For a finite connected CW complex \(X\) and \(x\in\redK^0(X)\), define
+\[
+\gd_X(x)=\min\{r\ge0:[V]-r=x
+\text{ for a rank-}r\text{ bundle }V\text{ on }X\}.
+\]
+For the generator \(g\in\redK^0(W)\cong\Z/2\), set
+\[
+g_C=\sum_{j=1}^C\pi_j^*g,
+\qquad d_C=\gd_{W^C}(g_C),
+\]
+where \(\pi_j:W^C\to W\) is the \(j\)-th projection. Pullback and
+Whitney sum immediately give \(d_{C+D}\le d_C+d_D\).
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The class \(g\) has geometric dimension three. There is a rank-four
+bundle \(F\) over \(W^2\) with
+\[
+[F]-4=\pi_1^*g+\pi_2^*g.
+\]
+There is also a rank-six bundle on \(W^3\) representing \(g_3\).
+Consequently,
+\[
+d_1=3,\qquad d_C=2C\quad(C\ge2),
+\qquad \lim_{C\to\infty}\frac{d_C}{C}=2.
+\]
+Choose a rank-three bundle \(E\) on \(W\) with \([E]-3=g\), and put
+\(E_C=\bigoplus_{j=1}^C\pi_j^*E\). If
+\[
+\kappa(C)=\min\{\rk H:E_C\oplus H\cong\triv^{3C+\rk H}\},
+\]
+then \(\kappa(C)=d_C\) for every \(C\ge1\).
+\end{theorem}
+
+The construction rests on a specific unstable homotopy calculation.
+Let \(\epsilon_7\) generate \(\pi_7(SU(4))\cong\Z\), and write
+\(\langle-,-\rangle\) for the Samelson product.
+
+\begin{theorem}\hypertarget{thm:parity}{}\label{thm:parity}
+The Samelson square satisfies
+\[
+\langle\epsilon_7,\epsilon_7\rangle
+\in2\pi_{14}(SU(4)).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:parity} is proved from classical calculations of
+Oguchi and the commutator calculations of Hamanaka--Kaji--Kono and
+Kishimoto--Miyauchi. It yields a rank-four extension over
+\(S^8\times W\). Its axial restrictions leave a possible cross
+term in complex \(K\)-theory; Section~\ref{sec:cross} removes that
+term using Oka's actual unstable Adams map and a mapping-cone
+coaction. The pullback to \(W^2\) has sections on suitable
+subproducts. Section~\ref{sec:third} uses their stable Euler
+consequences to construct the required rank-six bundle on
+\(W^3\).
+
+\section{The seed bundle and its gamma classes}\hypertarget{sec:seed}{}\label{sec:seed}
+
+The Moore cofibration and Bott periodicity \cite{Bott} give
+\[
+\redK^0(W)\cong\Z/2,\qquad \redK^1(W)=0.
+\]
+Choose a Bott generator \(b\in\redK^0(S^8)\) with
+\(\ch_4(b)=u_8\), where \(u_8\) generates \(H^8(S^8;\Z)\).
+Then \(g=q_8^*b\). The following standard seed calculation is included
+to specify both its actual rank and the obstruction used later.
+
+\begin{proposition}\hypertarget{prop:seed}{}\label{prop:seed}
+There is a rank-three bundle \(E\) on \(W\) with \([E]-3=g\), and there
+is no rank-two bundle with reduced class \(g\). Moreover
+\begin{equation}
+\gamma_t(g)=1+g(t+t^2),\qquad c(g)=1.
+\hypertarget{eq:gamma-seed}{}\label{eq:gamma-seed}
+\end{equation}
+Here \(\gamma_t(x)=\lambda_{t/(1-t)}(x)\), and \(c\) denotes the
+ordinary integral total Chern class.
+\end{proposition}
+
+\begin{proof}
+The stable range for unitary groups \cite{Hatcher} provides a rank-four bundle
+\(V\) on \(S^8\) with \([V]-4=b\). Bott's Chern-class formula gives
+\(c_4(V)=-6u_8\), after the chosen orientation. The pullback
+\(q_8^*V\) has vanishing fourth Chern class because
+\(H^8(W;\Z)=\Z/2\). Its unit-sphere bundle has fiber \(S^7\), and
+\(\dim W=8\); hence its only possible obstruction to a section is
+the top Chern class. A nowhere-zero section splits off a trivial
+complex line. This gives the required rank-three bundle \(E\).
+
+Suppose a rank-two representative existed. Since \(H^2(W;\Z)=0\),
+its determinant would be trivial. A reduction to
+\(SU(2)=Sp(1)\) would make its reduced \(K\)-class the
+complexification of a quaternionic class. The Moore cofibration
+gives
+\[
+\widetilde{KSp}^{\,0}(W)\cong\Z/2.
+\]
+The complexification map on the sphere groups
+\[
+\widetilde{KSp}^{\,0}(S^8)\cong\Z
+\longrightarrow\redK^0(S^8)\cong\Z
+\]
+is multiplication by two. This is the coefficient map of Bott
+periodicity: the real eight-periodic Bott element complexifies to
+the complex Bott element, and a quaternionic line has complex
+dimension two. The compatibility of quaternionic forgetting with
+this shifted real complexification is explicitly stated in
+\cite[Section 9.1, equation (9.6) and the following paragraph]{MNN}.
+Thus complexification on the corresponding cokernels modulo two is zero. The nonzero class \(g\) cannot be the
+reduced class of a rank-two bundle. A rank-one or rank-zero
+representative would also give a rank-two representative by adding
+trivial lines, so \(\gd(g)=3\).
+
+For the gamma calculation, \(b^2=0\) and
+\(\psi^k(b)=k^4b\). The usual relation between Adams operations and
+exterior powers yields
+\[
+\lambda_t(b)
+=1+b\sum_{k\ge1}(-1)^{k-1}k^3t^k
+=1+b\frac{t(1-4t+t^2)}{(1+t)^4}.
+\]
+These identities may first be computed rationally; the reduced
+\(K\)-group of \(S^8\) is torsion-free, so the resulting integral
+coefficient identity is valid in \(K^0(S^8)[[t]]\). Substituting
+\(t/(1-t)\) gives
+\[
+\gamma_t(b)=1+b(t-7t^2+12t^3-6t^4).
+\]
+Pulling back and using \(2g=0\) proves the first equality in
+\eqref{eq:gamma-seed}. The only possible positive integral Chern
+class of \(g\) is \(c_4(g)\), and the calculation above shows that it
+vanishes. Thus \(c(g)=1\).
+\end{proof}
+
+The gamma formula for individual Moore spaces is classical; see
+\cite[Proposition 2.3.1, p.~30]{Matthey}. The calculation above
+records directly the special case needed here.
+
+\begin{lemma}\hypertarget{lem:external-nonzero}{}\label{lem:external-nonzero}
+For every \(C\ge1\), the external product
+\(\prod_{j=1}^C\pi_j^*g\) is nonzero in \(K^0(W^C)\).
+\end{lemma}
+
+\begin{proof}
+For finite CW complexes, the \(K\)-theory K\"unneth sequence splits
+as a sequence of abelian groups, although the splitting need not be
+natural; see \cite{Bodigheimer}. At \(C=1\), the class \(g\)
+generates a direct summand \(\Z/2\) of \(K^0(W)=\Z\oplus\Z/2\).
+Inductively, if the product of the first \(C-1\) classes generates a
+direct summand \(\Z/2\), its tensor product with the reduced
+\(\Z/2\)-summand of \(K^0(W)\) is a nonzero direct summand of the
+tensor term of the K\"unneth sequence for \(W^{C-1}\times W\).
+The injectivity of the external product and the group splitting
+then make its image a direct summand \(\Z/2\) in \(K^0(W^C)\).
+This image is the product in the statement.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:lower}{}\label{prop:lower}
+For every \(C\ge1\), one has \(d_C\ge2C\), although every positive
+ordinary Chern class of \(g_C\) vanishes.
+\end{proposition}
+
+\begin{proof}
+Multiplicativity of the gamma series under addition gives
+\[
+\gamma_t(g_C)
+=\prod_{j=1}^C\left(1+\pi_j^*g(t+t^2)\right).
+\]
+Its coefficient of \(t^{2C}\) is
+\(\prod_j\pi_j^*g\), which is nonzero by
+Lemma~\ref{lem:external-nonzero}. If \(x=[U]-r\) for an actual
+rank-\(r\) bundle, then
+\[
+\gamma_t(x)=(1-t)^r\lambda_{t/(1-t)}(U)
+\]
+is a polynomial of degree at most \(r\). Thus \(r\ge2C\).
+The ordinary Chern-class assertion follows from
+\(c(g_C)=\prod_j\pi_j^*c(g)=1\).
+\end{proof}
+
+\section{A Samelson calculation in \texorpdfstring{\(Sp(2)\)}{Sp(2)}}\hypertarget{sec:sp2}{}\label{sec:sp2}
+
+Let \(a\) generate \(\pi_7(Sp(2))\cong\Z\). We use the
+commutator lift and the characteristic-class normalization of
+\cite{HKK}. Put
+\[
+X_2=Sp(\infty)/Sp(2),
+\]
+and consider the homotopy fibration
+\begin{equation}
+\Omega Sp(\infty)\xrightarrow{\Omega p}\Omega X_2
+\xrightarrow{\delta}Sp(2).
+\hypertarget{eq:sp-fibration}{}\label{eq:sp-fibration}
+\end{equation}
+Write \(y_7\in H^7(Sp(2);\Z)\) for the standard generator and
+\(b_{14}\in H^{14}(\Omega X_2;\Z)\) for the cohomology suspension
+of the degree-fifteen generator of \(X_2\).
+
+\begin{lemma}\hypertarget{lem:70}{}\label{lem:70}
+The square in \(Sp(2)\) satisfies
+\[
+70\langle a,a\rangle=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Hamanaka--Kaji--Kono construct a lift \(\widetilde\gamma\) of the
+commutator to \(\Omega X_2\) such that
+\[
+\widetilde\gamma^*b_{14}
+=y_3\otimes y_{11}+y_7\otimes y_7+y_{11}\otimes y_3;
+\]
+see \cite[Lemma 2.2]{HKK}. Terms involving \(y_{11}\) vanish on
+\(Sp(2)\), and \(a^*y_7=12u_7\), as recorded in the proof of
+\cite[Lemma 3.4]{HKK}. Consequently
+\[
+\ell=\widetilde\gamma(a\wedge a):S^{14}\longrightarrow\Omega X_2
+\]
+satisfies
+\begin{equation}
+\ell^*b_{14}=144u_{14},\qquad
+\delta_*\ell=\langle a,a\rangle.
+\hypertarget{eq:144}{}\label{eq:144}
+\end{equation}
+
+The proof of \cite[Lemma 3.1]{HKK} records
+\(\pi_{14}(\Omega X_2)\cong\Z\). Define
+\[
+\lambda:\pi_{14}(\Omega X_2)\longrightarrow\Z,
+\qquad v^*b_{14}=\lambda(v)u_{14}.
+\]
+This is a homomorphism. Equation~\eqref{eq:144} shows that it is
+nonzero, and hence it is injective.
+
+Let \(b_{16}\in\redK^0(S^{16})\) be a complex Bott class with
+\(\ch_8(b_{16})=u_{16}\). Quaternionify it to a class
+\(D\in\widetilde{KSp}^{\,0}(S^{16})\). Its underlying complex class
+is \(b_{16}+\overline b_{16}=2b_{16}\), since conjugation acts on
+\(\redK^0(S^{16})\) by \((-1)^8=1\).
+Let \(\alpha:S^{14}\to\Omega Sp(\infty)\) correspond by
+double adjunction to \(D:S^{16}\to BSp(\infty)\).
+The factorial formula of \cite[Lemma 2.1]{HKK}, with \(n=2\) and
+\(j=2\), gives
+\[
+\lambda\bigl((\Omega p)_*\alpha\bigr)
+=\pm7!\,\langle\ch_8(c(D)),[S^{16}]\rangle
+=\pm10080,
+\]
+where \(c\) is quaternionic complexification. The sign depends on
+orientations and can be absorbed into \(\alpha\).
+
+Because \(10080=70\cdot144\), injectivity of \(\lambda\) yields
+\(70\ell=(\Omega p)_*\alpha\), after that sign choice.
+Applying \(\delta_*\) and using \eqref{eq:sp-fibration} proves the
+lemma.
+\end{proof}
+
+\begin{remark}
+Only the existence of the quaternionified class \(D\) is used.
+The proof does not require that it be a chosen generator of
+\(\widetilde{KSp}^{\,0}(S^{16})\), or an exact determination of the
+order of \(\langle a,a\rangle\). This also avoids the apparent
+\(KSp/KO\) normalization typo in the sentence defining a class
+on \(S^8\) immediately before Lemma 3.4 of the accessible 2007
+preprint of \cite{HKK}.
+\end{remark}
+
+\section{Two detectors for the square in \texorpdfstring{\(SU(4)\)}{SU(4)}}\hypertarget{sec:parity}{}\label{sec:parity}
+
+All homotopy groups in this section are localized at two until the
+last sentence of the proof. Put
+\[
+s=\langle\epsilon_7,\epsilon_7\rangle,
+\quad A=\pi_{14}(SU(4))_{(2)},
+\quad B=\pi_{14}(SU(5))_{(2)},
+\]
+and let \(f:A\to B\) be induced by inclusion.
+
+\begin{lemma}\hypertarget{lem:su5}{}\label{lem:su5}
+One has \(B\cong\Z/16\) and \(f(s)\in2B\).
+\end{lemma}
+
+\begin{proof}
+The group calculation is \cite[Theorem (6.6), p.~95]{Oguchi}:
+\(\pi_{14}(U(5))_{(2)}=\Z/16\). The determinant fibration
+identifies this with the stated special-unitary group.
+
+Under \(Sp(2)\to SU(4)\), the generator \(a\) of
+Section~\ref{sec:sp2} maps to \(2\epsilon_7\), after orientations;
+see the proof of \cite[Proposition 3.5]{HKK}.
+Samelson naturality and bilinearity imply
+\[
+4f(s)=\bigl(Sp(2)\to SU(5)\bigr)_*\langle a,a\rangle.
+\]
+Lemma~\ref{lem:70} therefore gives \(280f(s)=0\).
+Since multiplication by \(280\) on \(\Z/16\) is multiplication
+by eight, its kernel is exactly \(2B\).
+\end{proof}
+
+We now detect the remaining kernel of \(f\). The argument uses a
+specific order-two summand in the spin group and therefore retains
+information that is lost after inclusion into \(SU(5)\).
+
+\begin{lemma}\hypertarget{lem:spin-detector}{}\label{lem:spin-detector}
+There is a homomorphism \(\chi:A\to\Z/2\) and an element
+\(z\in A\) such that
+\[
+\ker f=\{0,z\},\qquad \chi(z)=1,\qquad \chi(s)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+The fibration \(SU(4)\to SU(5)\to S^9\), together with
+\(\pi_{14}(S^9)=0\) and \(\pi_{15}(S^9)=\Z/2\), shows that
+\(f\) is onto and \(\ker f\) has order at most two.
+These sphere groups are in the stable range: they are the stable
+stems five and six \cite{Toda}.
+
+Let \(j:SU(4)=Spin(6)\to Spin(7)\) be the standard inclusion.
+In the notation of \cite[pp.~12--13, Lemma 4.4]{KM},
+\begin{align}
+\pi_{14}(Spin(7))_{(2)}
+={}&\Z/8\{[\bar\nu_6+\varepsilon_6]\}
+\oplus\Z/2\{[\nu_5]_7\nu_8^2\}\notag\\
+&\hspace{22mm}\oplus\Z/8\{[\eta_5\varepsilon_6]_7\}.
+\hypertarget{eq:spin-splitting}{}\label{eq:spin-splitting}
+\end{align}
+There is \(x\in\pi_8(Spin(6))\) such that
+\[
+j_*(x\nu_8^2)=[\nu_5]_7\nu_8^2.
+\]
+Set \(z=x\nu_8^2\). Its displayed image is nonzero. On the other
+hand \(\pi_8(SU(5))=0\), so \(f(z)=0\). Thus
+\(\ker f=\langle z\rangle\cong\Z/2\).
+Define \(\chi\) to be \(j_*\) followed by projection onto the
+middle direct summand of \eqref{eq:spin-splitting}. Then
+\(\chi(z)=1\).
+
+It remains to compute \(\chi(s)\). The fibration
+\(Spin(6)\to Spin(7)\to S^6\) gives an exact sequence
+\[
+\pi_7(Spin(6))\longrightarrow\pi_7(Spin(7))
+\longrightarrow\pi_7(S^6)\longrightarrow\pi_6(Spin(6)).
+\]
+The four groups are respectively \(\Z_{(2)}\), \(\Z_{(2)}\),
+\(\Z/2\), and zero. In particular
+\(j_*\epsilon_7=2a_7\) for a generator \(a_7\) of
+\(\pi_7(Spin(7))\), after a unit and sign choice.
+Naturality gives
+\[
+j_*s=4\langle a_7,a_7\rangle.
+\]
+Its projection to a group of order two is zero, so \(\chi(s)=0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+By Lemma~\ref{lem:su5}, write \(f(s)=2b\). Since \(f\) is onto,
+choose \(a\in A\) with \(f(a)=b\). Then \(s-2a\in\ker f\).
+Its \(\chi\)-value is zero, so Lemma~\ref{lem:spin-detector}
+forces \(s-2a=0\). Thus the two-primary component of \(s\) is
+divisible by two. All odd-primary components are divisible by two
+automatically. The group \(\pi_{14}(SU(4))\) is finite, since the
+rational homotopy of \(SU(4)\) occurs only in degrees three, five,
+and seven. Therefore the integral assertion follows.
+\end{proof}
+
+\section{A rank-four extension over a mixed product}\hypertarget{sec:extension}{}\label{sec:extension}
+
+Let \(v:S^8\to BSU(4)\) classify the Bott bundle \(V\) of
+Section~\ref{sec:seed}, and put \(u=vq_8:W\to BSU(4)\).
+Their adjoints are \(\epsilon_7:S^7\to SU(4)\) and
+\(\epsilon_7q_7:P^7\to SU(4)\), respectively. The bundle
+classified by \(u\) is \(E\oplus\triv\).
+
+\begin{lemma}\hypertarget{lem:extension}{}\label{lem:extension}
+The wedge map \(v\vee u:S^8\vee W\to BSU(4)\) extends over
+\(S^8\times W\).
+\end{lemma}
+
+\begin{proof}
+Arkowitz's product theorem identifies the product, relative to
+its axes, with the mapping cone of the generalized Whitehead map
+\[
+\omega:\Sigma(S^7\wedge P^7)\longrightarrow S^8\vee W;
+\]
+see \cite[Corollaries 4.3 and 4.6, Proposition 5.1]{Arkowitz}.
+The obstruction to extending the wedge map is the generalized
+Whitehead product of its restrictions. By adjunction its
+vanishing is equivalent to
+\[
+\langle\epsilon_7,\epsilon_7\rangle(1\wedge q_7)=0
+\quad\text{in }[S^7\wedge P^7,SU(4)].
+\]
+Under \(S^7\wedge P^7=P^{14}\), the map \(1\wedge q_7\) is
+\(q_{14}\). The Moore cofibration implies that
+\(q_{14}^*:\pi_{14}(SU(4))\to[P^{14},SU(4)]\) kills every
+double. Theorem~\ref{thm:parity} therefore makes the obstruction
+zero and supplies the extension.
+\end{proof}
+
+\begin{remark}
+Only the sufficient implication from even Samelson square to
+extension is used. No computation of \(\pi_{13}(SU(4))\), or of
+the full kernel of a Moore-smash pullback, enters this argument.
+\end{remark}
+
+\section{An unstable Adams map and the cross term}\hypertarget{sec:cross}{}\label{sec:cross}
+
+The K\"unneth theorem gives
+\begin{equation}
+\redK^0(S^8\times W)
+=\Z\{b_1\}\oplus\Z/2\{g_2\}\oplus\Z/2\{b_1g_2\},
+\hypertarget{eq:k-product}{}\label{eq:k-product}
+\end{equation}
+where \(b_1\) and \(g_2\) are the respective coordinate pullbacks.
+The rank-four extension of Lemma~\ref{lem:extension} thus has
+reduced class \(b_1+g_2+\lambda b_1g_2\), with
+\(\lambda\in\Z/2\). Its cross term must be removed within the
+finite classifying space \(BSU(4)\).
+
+\begin{lemma}\hypertarget{lem:adams}{}\label{lem:adams}
+There is an actual based map
+\[
+A_8:P^{16}=\Sigma^8W\longrightarrow W
+\]
+which induces an isomorphism on reduced complex \(K^0\).
+\end{lemma}
+
+\begin{proof}
+Oka constructs an actual map \(A:P^{13}\to P^5\) for which
+\[
+q_5Ai_{13}=\sigma'''\in\pi_{12}(S^5),
+\qquad E^\infty\sigma'''=120\sigma
+\in\pi_7^S\cong\Z/240;
+\]
+see the second displayed square in the introduction to
+\cite[p.~95]{Oka}. The stable element on the right is the element
+of order two. Its complex \(e\)-invariant is \(1/2\), as stated
+in the proof of \cite[Theorem 12.13]{Adams}.
+
+Suspend once and put
+\[
+G=q_6\circ\Sigma A:P^{14}\longrightarrow S^6.
+\]
+The restriction \(Gi_{14}\) is \(\Sigma\sigma'''\). Therefore
+\cite[Proposition 12.3]{Adams} gives
+\[
+d_{\C}(G)=-2e_{\C}(\Sigma\sigma''')=1\pmod2.
+\]
+Here \(d_{\C}(G)\) is the integer modulo two describing the map
+\(\redK^0(S^6)\to\redK^0(P^{14})\). The formula may be applied
+after further suspension; suspension invariance leaves this
+induced map unchanged. Since
+\(q_6^*:\redK^0(S^6)\to\redK^0(P^6)\) is onto, the nonzero
+value forces
+\((\Sigma A)^*:\redK^0(P^6)\to\redK^0(P^{14})\) to be the
+isomorphism between the two groups of order two. Suspending twice
+more gives the stated map \(A_8=\Sigma^3A\).
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:mixed}{}\label{prop:mixed}
+There is a rank-four bundle \(B\) on \(S^8\times W\) with
+\[
+[B]-4=b_1+g_2.
+\]
+Its restrictions to the two axes are \(V\) and
+\(E\oplus\triv\), respectively.
+\end{proposition}
+
+\begin{proof}
+Let \(U:S^8\times W\to BSU(4)\) be the extension from
+Lemma~\ref{lem:extension}, whose reduced class is
+\(b_1+g_2+\lambda b_1g_2\). The quotient by the axes is
+\(S^8\wedge W=P^{16}\). Pull back the rank-three bundle \(E\)
+along \(A_8\) and add a trivial line. This gives an actual
+rank-four bundle on \(P^{16}\), with trivial determinant, whose
+reduced class generates \(\redK^0(P^{16})=\Z/2\). Denote its
+classifying map by \(h:P^{16}\to BSU(4)\). If
+\(Q:S^8\times W\to P^{16}\) is the product quotient, then
+\(Q^*([h]-4)=b_1g_2\), by \eqref{eq:k-product}.
+
+The mapping-cone description has the standard coaction
+\[
+c:S^8\times W\longrightarrow(S^8\times W)\vee
+\Sigma^2(S^7\wedge P^7)
+=(S^8\times W)\vee P^{16}.
+\]
+It restricts to the identity on the original axes. Hence the
+actual map \(U'=(U\vee h)c\) has the same axial restrictions.
+After stabilization to \(BSU\), the coaction adds
+\(Q^*([h]-4)\); thus
+\[
+[U']-4=[U]-4+b_1g_2.
+\]
+Use \(U'\) when \(\lambda=1\), and \(U\) otherwise. This gives
+the required bundle. No H-space structure on \(BSU(4)\) is
+assumed: addition is used only after stabilization to identify the
+class of the actual map.
+\end{proof}
+
+\begin{corollary}\hypertarget{prop:rank4}{}\label{prop:rank4}
+There is a rank-four bundle \(F\) on \(W^2\) representing
+\(g_1+g_2\). It has a nonzero section on each coordinate axis and
+on the subproduct \(S^7\times W\subset W^2\).
+\end{corollary}
+
+\begin{proof}
+Take \(F=(q_8\times1)^*B\). Each axis restriction is
+\(E\oplus\triv\). Since \(q_8\) is constant on the bottom
+\(S^7\), its restriction to \(S^7\times W\) is the pullback of
+\(E\oplus\triv\) from the second coordinate. All stated sections
+follow from these actual bundle identifications.
+\end{proof}
+
+\section{The exact third-power construction}\hypertarget{sec:third}{}\label{sec:third}
+
+Write
+\[
+F\boxplus E=\operatorname{pr}_{12}^*F\oplus\operatorname{pr}_3^*E
+\quad\text{on }W^3
+\]
+for the external Whitney sum. We compress this rank-seven bundle
+by one line. The proof uses stable cohomotopy Euler classes with
+chosen stable real trivializations. The product splitting below
+allows separate vanishing statements on subspaces to be used
+without choosing compatible nullhomotopies.
+
+\subsection{Stable trivializations and Euler classes}
+
+For a space \(X\), write
+\(\omega^r(X)=\st{X_+}{S^r}\), where braces denote stable
+homotopy classes. If a real rank-\(r\) bundle \(\xi\) has a
+complement \(\zeta\) with \(\xi\oplus\zeta\cong\triv^N\), its
+stable cohomotopy Euler class is represented by
+\begin{equation}
+T\zeta\longrightarrow T(\xi\oplus\zeta)
+\cong S^N\wedge X_+\longrightarrow S^N.
+\hypertarget{eq:euler-definition}{}\label{eq:euler-definition}
+\end{equation}
+The first map includes the zero section in \(\xi\). This is
+\cite[Definition 3.47, pp.~68--69]{CR}. The class is natural under
+pullback, vanishes when a nonzero section exists, and is
+multiplicative for external sums; see
+\cite[Proposition 3.50]{CR} or the Thom-map description itself.
+
+Suppose a stable real trivialization
+\[
+\tau:\xi\oplus\triv^k\stackrel\cong\longrightarrow\triv^{r+k}
+\]
+has been chosen. Taking \(\zeta=\triv^k\) in
+\eqref{eq:euler-definition} gives an ordinary stable cohomotopy
+class
+\[
+e_\tau(\xi)\in\st{S^k\wedge X_+}{S^{r+k}}=\omega^r(X).
+\]
+This identification is stated explicitly in
+\cite[Proposition 3.53(ii), p.~74]{CR}. It is natural when the
+chosen trivialization is restricted to a subspace. Changing
+\(\tau\) may change the class, but a section makes it zero for
+every choice. For two bundles with such trivializations, choose
+their external direct sum as trivialization of the external sum.
+Then
+\begin{equation}
+e_{\tau\boxplus\sigma}(\xi\boxplus\eta)
+=e_\tau(\xi)\boxtimes e_\sigma(\eta).
+\hypertarget{eq:euler-product}{}\label{eq:euler-product}
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:real-trivial}{}\label{lem:real-trivial}
+The real bundles underlying \(E\) and \(F\) are stably trivial.
+\end{lemma}
+
+\begin{proof}
+The Moore sequence gives \(\widetilde{KO}^0(W)=\Z/2\),
+generated by \(u=q_8^*\beta\), where \(\beta\) is the degree-eight
+real Bott class. Complexification sends \(\beta\) to the complex
+Bott generator; see \cite[Proposition 45.19]{Dugger}.
+Realification satisfies \(rc=2\), since the underlying real
+bundle of the complexification of a real bundle is its double.
+Thus realification sends \(g\) to \(2u=0\).
+Since \([E]-3=g\) and \([F]-4=g_1+g_2\), both reduced real
+classes vanish. Vanishing in reduced real \(K\)-theory means
+that actual stable trivializations exist.
+\end{proof}
+
+Fix arbitrary stable real trivializations, and write
+\[
+e_E\in\omega^6(W),\qquad e_F\in\omega^8(W^2)
+\]
+for their Euler classes. The trivialization of \(F\) is chosen on
+\(W^2\); it is not assumed to come from a trivialization on
+\(S^8\times W\).
+
+\begin{lemma}\hypertarget{lem:seed-euler}{}\label{lem:seed-euler}
+There is \(\alpha\in\pi_2^S=\Z/2\{\eta^2\}\) such that
+\[
+e_E=\alpha q_8\quad\text{in }\st{W}{S^6}.
+\]
+\end{lemma}
+
+\begin{proof}
+The underlying oriented real rank-six bundle of \(E|_{S^7}\)
+is trivial. Indeed such bundles are classified by
+\[
+\pi_6(SO(6))=\pi_6(Spin(6))=\pi_6(SU(4))=0,
+\]
+where the covering induces the first equality and the last group
+is in the Bott stable range. Hence \(e_E\) restricts to zero on
+\(S^7\). The Moore cofibration supplies a factorization through
+\(q_8\) by a stable map \(S^8\to S^6\). Its group is the
+classical second stable stem \(\Z/2\{\eta^2\}\)
+\cite{Toda}. Positive-degree stable cohomotopy has no constant
+summand, so the displayed use of the reduced source is valid.
+\end{proof}
+
+\subsection{The cross component of the framed Euler class}
+
+\begin{lemma}\hypertarget{lem:cross-euler}{}\label{lem:cross-euler}
+For some stable map \(b_0:W\to S^0\), the class \(e_F\) is the
+pullback along the product quotient \(Q:W^2\to W\wedge W\) of
+\[
+a=(1_{S^8}\wedge b_0)(q_8\wedge1_W):W\wedge W\longrightarrow S^8.
+\]
+\end{lemma}
+
+\begin{proof}
+For based spaces \(X,Y\), there is a natural stable splitting
+\begin{equation}
+\Sigma^\infty(X\times Y)_+
+\simeq\mathbb S\vee\Sigma^\infty X\vee\Sigma^\infty Y
+\vee\Sigma^\infty(X\wedge Y).
+\hypertarget{eq:stable-product}{}\label{eq:stable-product}
+\end{equation}
+To obtain it, split the cofiber sequence
+\(\mathbb S\to\Sigma^\infty X_+\to\Sigma^\infty X\) using the
+augmentation \(X_+\to S^0\), and smash with the analogous
+splitting for \(Y\). All maps are natural for basepoint-preserving
+maps. In particular \(Q^*\) on reduced stable cohomotopy is
+injective, and its image consists of the classes whose axis
+restrictions vanish.
+
+Corollary~\ref{prop:rank4} gives sections on both Moore axes, so
+\(e_F=Q^*a\) for a unique
+\(a\in\st{W\wedge W}{S^8}\). The same corollary gives a
+section on \(S^7\times W\). The restricted Euler class is
+therefore zero under the restriction of the chosen global stable
+trivialization. Apply naturality of \eqref{eq:stable-product} to
+\(i_8\times1:S^7\times W\to W^2\). Its cross component gives
+\[
+a(i_8\wedge1)=0
+\quad\text{in }\st{S^7\wedge W}{S^8}.
+\]
+This step uses absolute Euler classes and the injectivity from
+the stable product splitting; it makes no choice of compatible
+sections or nullhomotopies on intersecting subspaces.
+
+The smashed Moore cofibration now yields a stable map
+\[
+b:S^8\wedge W\longrightarrow S^8,
+\qquad a=b(q_8\wedge1).
+\]
+Desuspending \(b\) by eight gives \(b_0:W\to S^0\), proving the
+stated expression.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{A two-Moore identity and an actual section}
+
+\begin{lemma}\hypertarget{lem:moore-eta}{}\label{lem:moore-eta}
+In the stable homotopy category,
+\[
+\eta^2(q_8\wedge q_8):W\wedge W\longrightarrow S^{14}
+\]
+is zero.
+\end{lemma}
+
+\begin{proof}
+Factor \(q_8\wedge q_8=q_{16}(q_8\wedge1)\), using
+\(S^8\wedge W=P^{16}\). Since \(2\eta=0\), the Moore
+cofibration permits a stable extension
+\[
+\bar\eta:P^{16}\longrightarrow S^{14},\qquad
+\bar\eta i_{16}=\eta_{14}:S^{15}\longrightarrow S^{14}.
+\]
+The standard Moore identity
+\[
+2\id_{P^{16}}=i_{16}\eta_{15}q_{16}
+\]
+is printed in \cite[Lemma 1.1(ii), p.~271]{Mukai}. It implies
+\[
+2\bar\eta=\bar\eta(2\id)
+=\eta_{14}\eta_{15}q_{16}=\eta^2q_{16}.
+\]
+The smashed Moore cofibration contains
+\[
+W\wedge W\xrightarrow{q_8\wedge1}P^{16}
+\xrightarrow{2}P^{16}.
+\]
+Its stable cohomotopy exact sequence says that precomposition
+with \(q_8\wedge1\) kills doubles. Hence
+\[
+\eta^2(q_8\wedge q_8)=(2\bar\eta)(q_8\wedge1)=0.
+\]
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:rank6}{}\label{prop:rank6}
+There is an actual rank-six bundle on \(W^3\) with reduced class
+\(g_1+g_2+g_3\).
+\end{proposition}
+
+\begin{proof}
+The bundle \(F\boxplus E\) has complex rank seven. Equip its
+underlying real bundle with the external direct sum of the chosen
+stable trivializations. By \eqref{eq:euler-product}, its Euler
+class is \(e_F\boxtimes e_E\). Since the two classes are reduced
+and \(e_F\) has only a cross component, this Euler class factors
+through a stable map on \(W\wedge W\wedge W\).
+
+Use \(\alpha\) from Lemma~\ref{lem:seed-euler}. If
+\(\alpha=0\), the external product is zero. If
+\(\alpha=\eta^2\), Lemma~\ref{lem:cross-euler} shows, after
+permuting the second and third factors, that this map is
+\[
+W\wedge W\wedge W
+\xrightarrow{\ \eta^2(q_8\wedge q_8)\wedge1_W\ }
+S^{14}\wedge W
+\xrightarrow{\ 1_{S^{14}}\wedge b_0\ }S^{14}.
+\]
+These identifications simply commute a sphere scalar with the
+stable map \(b_0\); they keep both the source and target degrees
+explicit. Lemma~\ref{lem:moore-eta} makes the first map zero.
+Thus the stable Euler class of \(F\boxplus E\) vanishes.
+
+For a real rank-\(n\) bundle on a finite complex \(X\) with
+\(\dim X<2n-2\), vanishing of this stable Euler class is
+equivalent to the existence of a nonzero section, by
+\cite[Part II, Proposition 4.16(a), p.~185]{CJ}. Here
+\[
+\dim W^3=24<2\cdot14-2=26.
+\]
+Therefore \(F\boxplus E\) has a nonzero real section. In a complex
+bundle the same section spans a trivial complex line. Its
+orthogonal complex complement has rank six and reduced class
+\(g_1+g_2+g_3\), as required.
+\end{proof}
+
+
+\section{Exact costs and projection comparison}\hypertarget{sec:costs}{}\label{sec:costs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:seed} proves \(d_1=3\), while
+Proposition~\ref{prop:lower} and Corollary~\ref{prop:rank4}
+give \(d_2=4\).
+Proposition~\ref{prop:rank6} gives \(d_3=6\), again by the
+lower bound. Every integer \(C\ge2\) is a sum of twos and threes.
+Taking Whitney sums of pullbacks of the rank-four and rank-six
+bundles on disjoint coordinate blocks gives \(d_C\le2C\).
+Proposition~\ref{prop:lower} gives equality, and the asserted
+limit follows.
+
+It remains to identify the actual complement cost. A complement
+\(H\) of \(E_C\) satisfies
+\[
+[H]-\rk H=-g_C=g_C,
+\]
+since \(2g_C=0\). Therefore \(\kappa(C)\ge d_C\).
+Conversely, choose a rank-\(d_C\) representative \(H\) of
+\(g_C\). The bundle \(E_C\oplus H\) is stably trivial, has rank
+\(N=3C+d_C\ge5C\), and lies over a complex of dimension \(8C\).
+Since \(8C<2N\), the stable cancellation theorem for complex
+bundles \cite{Hatcher} makes this stably trivial bundle actually trivial.
+Consequently \(\kappa(C)\le d_C\), proving equality.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:ambient}{}\label{cor:ambient}
+The least rank of a trivial bundle containing \(E_C\) as a
+direct subbundle is six for \(C=1\), and is exactly \(5C\) for
+every \(C\ge2\).
+\end{corollary}
+
+\begin{proof}
+The least rank in question is \(3C+\kappa(C)\). Apply
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:cu}{}\label{cor:cu}
+Let \(p_C\) be a projection representing \(E_C\) in
+\(C(W^C)\otimes\mathcal K\), and let \(1\) denote the trivial
+line projection. For every \(C\ge2\), one has
+\[
+[p_C]\le N[1]\quad\text{in }\Cu(C(W^C))
+\quad\Longleftrightarrow\quad N\ge5C.
+\]
+\end{corollary}
+
+\begin{proof}
+For projections, Cuntz subequivalence is Murray--von Neumann
+subequivalence: an approximation \(p v qv^*p\) sufficiently close
+to \(p\) is invertible in the corner \(pAp\), and its polar
+normalization produces a partial isometry from \(p\) to a
+subprojection of \(q\). Over the compact space \(W^C\), the latter says
+that the bundle \(E_C\) is a direct subbundle of the trivial
+rank-\(N\) bundle. Apply Corollary~\ref{cor:ambient}.
+\end{proof}
+
+\section{Periodic and unequal-dimensional Moore factors}
+
+The actual Adams map also transports the exact result to
+arbitrarily high dimensions.
+
+\begin{corollary}\hypertarget{cor:periodic}{}\label{cor:periodic}
+Let \(k_1,\ldots,k_C\ge0\), put
+\[
+X=\prod_{j=1}^C P^{8+8k_j}(2),
+\]
+and let \(g_j\) denote the pullback to \(X\) of the nonzero
+reduced complex \(K\)-class on its \(j\)-th factor. Then
+\[
+\gd_X\left(\sum_{j=1}^C g_j\right)
+=\begin{cases}3,&C=1,\\2C,&C\ge2.\end{cases}
+\]
+There are rank-three bundles \(E_k\) on \(P^{8+8k}(2)\), obtained
+by actual pullback of \(E\), such that the external sum
+\(E_X=\boxplus_jE_{k_j}\) has least actual trivial-complement rank
+three for \(C=1\) and \(2C\) for \(C\ge2\). Its least ambient
+trivial rank is respectively six and \(5C\).
+\end{corollary}
+
+\begin{proof}
+Let \(A:P^{13}(2)\to P^5(2)\) be the actual \(K\)-theory unit
+used in Section~\ref{sec:cross}. For \(j\ge0\), its suspension is
+an actual map
+\[
+A_j=\Sigma^{3+8j}A:P^{16+8j}(2)\longrightarrow P^{8+8j}(2).
+\]
+Iterating these maps gives \(f_k:P^{8+8k}(2)\to P^8(2)\), with
+\(f_0=1\), which pulls \(g\) back to the nonzero reduced
+\(K\)-class. Define \(E_k=f_k^*E\). The product of these maps
+pulls the bundles of Theorem~\ref{thm:main} back to the asserted
+rank-three or rank-\(2C\) representatives.
+
+By naturality,
+\(\gamma_t(f_k^*g)=1+f_k^*g(t+t^2)\). The K\"unneth argument
+of Lemma~\ref{lem:external-nonzero} applies to factors of these
+unequal dimensions and shows
+\(\gamma_{2C}(\sum_jg_j)=\prod_jg_j\ne0\). Hence the
+geometric dimension is at least \(2C\).
+For one factor, rank two is excluded by the same quaternionic
+argument as Proposition~\ref{prop:seed}: in dimension
+\(8+8k\), Bott periodicity again identifies the top-sphere
+forgetful map from quaternionic to complex \(K\)-theory with
+multiplication by two. It induces the zero map on the Moore
+quotients \(\Z/2\). The determinant of a rank-two bundle would
+be trivial and its class would lie in this zero image.
+
+Finally, pull back an actual trivialization
+\[
+E_C\oplus H_C\cong\triv^{\,3C+d_C}
+\]
+from the base-case theorem along \(\prod_jf_{k_j}\).
+This gives actual complements of the stated ranks even when the
+new product dimension lies outside any cancellation range.
+Every complement of \(E_X\) represents
+\(-\sum_jg_j=\sum_jg_j\) after subtracting its rank, so the
+geometric-dimension lower bound proves optimality.
+\end{proof}
+
+\section{Scope and further questions}
+
+The geometric dimension and actual trivial-complement cost of
+all the specified external sums are now determined. The
+one-factor gap between geometric dimension and gamma height
+disappears from the second power onward. This exact statement
+uses an actual mixed-product extension and the stable Euler
+section theorem, in addition to the stable lower bound.
+
+The projection-comparison statement concerns the specified
+compact classes \([p_C]\) and trivial projections. A complete
+Cuntz-semigroup description also requires the order and compact
+containment relations for general positive-element classes,
+together with compatible behavior under any connecting maps of
+an inductive system. Those broader questions are not settled by
+this bundle computation.
+
+The method suggests further questions for other Moore spaces and
+other torsion Bott classes. The proof here uses both a specific
+\(SU(4)\) Samelson parity calculation and the identity of
+Lemma~\ref{lem:moore-eta}; neither ingredient has been asserted in
+unproved generality. The stable real trivializations in
+Section~\ref{sec:third} are also essential to the ordinary stable
+product splitting argument.
+
+\Needspace{11\baselineskip}
+\section*{Source and verification note}
+
+The homotopy calculations in the proof are cited at the precise
+places where they are used. The commutator-lift formulas were
+checked against the author-hosted 2007 preprint of \cite{HKK};
+the spin-group decomposition and compatibility with \(SU(4)\)
+were checked against version 2 of \cite{KM}. The critical
+\(\Z/16\) group in Lemma~\ref{lem:su5} is printed explicitly in
+Theorem (6.6), page 95, of \cite{Oguchi}. The actual Moore map and
+its \(K\)-theory effect use the original articles \cite{Oka,Adams}.
+The sufficient extension argument avoids any full table of
+\(\pi_{13}(SU(4))\). The framed Euler identification,
+multiplicativity, and sufficient section range were checked
+directly in \cite[pp.~68--75]{CR} and
+\cite[Part II, p.~185]{CJ}; the Moore identity was checked in
+\cite[p.~271]{Mukai}.
+
+The results are presented as proved consequences of these inputs.
+The individual Moore-space gamma computation is classical, as
+recorded in \cite{Matthey}. The use of unstable Adams maps in
+geometric-dimension problems also has classical precedents.
+No claim of bibliographic priority is made for the isolated
+Samelson parity statement. The finite-rank Moore-product
+construction, exact finite-power ranks, and complement
+interpretation are the applications developed here.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Adams}
+J.~F. Adams,
+\emph{On the groups \(J(X)\). IV},
+Topology \textbf{5} (1966), 21--71.
+\href{https://doi.org/10.1016/0040-9383(66)90004-8}{doi:10.1016/0040-9383(66)90004-8}.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Adams-JX4.pdf}{Primary scan}.
+
+\bibitem{Arkowitz}
+M. Arkowitz,
+\emph{The generalized Whitehead product},
+Pacific J. Math. \textbf{12} (1962), 7--23.
+\href{https://msp.org/pjm/1962/12-1/pjm-v12-n1-p02-p.pdf}{Publisher's PDF}.
+
+\bibitem{Bodigheimer}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in \(K\)-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://www.math.uni-bonn.de/people/cfb/PUBLICATIONS/splitting-the-kuenneth-sequence-in-K-theory.pdf}{Author-hosted scan}.
+
+\bibitem{Bott}
+R. Bott,
+\emph{The stable homotopy of the classical groups},
+Ann. of Math. (2) \textbf{70} (1959), 313--337.
+
+\bibitem{CJ}
+M. C. Crabb and I. M. James,
+\emph{Fibrewise Homotopy Theory}, Springer, 1998.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}{Primary text}.
+
+\bibitem{CR}
+M. Crabb and A. Ranicki,
+\emph{The Geometric Hopf Invariant and Surgery Theory}, Springer, 2017.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/books/geometrichopf.pdf}{Author-hosted text}.
+
+\bibitem{Dugger}
+D. Dugger,
+\emph{A Geometric Introduction to \(K\)-Theory}, 5 April 2024 version,
+Section 45, Proposition 45.19.
+\href{https://pages.uoregon.edu/ddugger/kgeom_040524.pdf}{Author-hosted text}.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Vector Bundles and \(K\)-Theory},
+version 2.2, 2017.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author-hosted text}.
+
+\bibitem{HKK}
+H. Hamanaka, S. Kaji and A. Kono,
+\emph{Samelson products in \(Sp(2)\)},
+Topology Appl. \textbf{155} (2008), 1207--1212.
+\href{https://doi.org/10.1016/j.topol.2008.02.008}{doi:10.1016/j.topol.2008.02.008}.
+\href{https://www.math.kyoto-u.ac.jp/preprint/2007/08sp2.pdf}{Author-hosted preprint}, 8 May 2007.
+
+\bibitem{KM}
+D. Kishimoto and T. Miyauchi,
+\emph{Higher homotopy associativity in the Harris decomposition of Lie groups},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{150} (2020), 2982--3000.
+\href{https://doi.org/10.1017/prm.2019.57}{doi:10.1017/prm.2019.57}.
+Preprint version used for page references:
+\href{https://arxiv.org/abs/1904.01207v2}{arXiv:1904.01207v2}.
+
+\bibitem{MNN}
+A. Mathew, N. Naumann and J. Noel,
+\emph{Nilpotence and descent in equivariant stable homotopy theory},
+Adv. Math. \textbf{305} (2017), 994--1084.
+\href{https://www.nullplug.org/publications/stratification.pdf}{Author-hosted preprint}.
+
+\bibitem{Matthey}
+M. Matthey,
+\emph{\(K\)-theories, \(C^*\)-algebras and assembly maps},
+doctoral thesis, Universit\'e de Neuch\^atel, 2000.
+\href{https://libra.unine.ch/bitstreams/ab9fdca9-bd00-42b1-83bc-a26c52abc249/download}{Institutional text}.
+
+\bibitem{Mukai}
+J. Mukai,
+\emph{Note on existence of the unstable Adams map},
+Kyushu J. Math. \textbf{49} (1995), 271--279.
+\href{https://doi.org/10.2206/kyushujm.49.271}{doi:10.2206/kyushujm.49.271}.
+
+\bibitem{Oguchi}
+K. \^Oguchi,
+\emph{Generators of 2-primary components of homotopy groups of
+spheres, unitary groups and symplectic groups},
+J. Fac. Sci. Univ. Tokyo Sect. I \textbf{11} (1964), 65--111.
+\href{https://doi.org/10.15083/00039896}{doi:10.15083/00039896}.
+\href{https://ncatlab.org/nlab/files/Oguchi-Generators.pdf}{Primary scan}.
+
+\bibitem{Oka}
+S. Oka,
+\emph{Existence of the unstable Adams map},
+Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{42} (1988), 95--108.
+\href{https://doi.org/10.2206/kyushumfs.42.95}{doi:10.2206/kyushumfs.42.95}.
+
+\bibitem{Toda}
+H. Toda,
+\emph{Composition Methods in Homotopy Groups of Spheres},
+Annals of Mathematics Studies, vol.~49,
+Princeton University Press, 1962.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

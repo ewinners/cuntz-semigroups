@@ -1,0 +1,1140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools,graphicx,needspace}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thb}{\theta}
+\newcommand{\HH}{\mathcal H}
+\title{Cuntz comparison of two-parameter Bott fields\\
+\large Piecewise affine support graphs and continuous-field completion}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute stabilized Cuntz comparison for finite Bott-bundle
+fields whose coordinate coefficients are piecewise affine in a
+normal and a latitude parameter and scalar near the north cap.
+Independent block cutoffs avoid a finite set of affine
+hyperplanes. Persistent multiple support walls from one block
+have a common direction of increase, which prevents distinct
+low-gap components from acquiring intersecting closures.
+The comparison cost is then determined by a finite bottleneck
+graph: a coordinate of multiplicity $\nu$ requires exactly
+$\nu R+(d-\nu(K+R))_+$ extra target coordinates after one common
+free stabilization of rank $d$.
+Independent costs add, with a uniformly bounded unstabilized
+error. We prove exact order and ambient compact-containment
+formulas in simple repeated-coordinate diagonal limits.
+The resulting proper Cu completion contains all continuous
+two-parameter coefficient fields with the same Bott and cap
+conditions, including genuine spectral-product fields with
+curved support boundaries. Low-rank stably trivial but
+nontrivial bundles remain excluded; an explicit cone obstruction
+explains why their stable integer labels would be insufficient.
+\end{abstract}
+
+
+
+\section{The piecewise affine family}
+
+Clutching phenomena for Hilbert bundles were studied by
+Dupr\'e \cite{DupreI,DupreII}. Their role in Cuntz comparison is
+particularly visible in Robert--Tikuisis \cite[Section~6.1]{RT}:
+restrictions to constant-rank strata need not determine a
+Cuntz class. The present theorem retains the relative clutching
+data in a finite planar support diagram. Cano--Toms
+\cite[Theorem~1 and Lemmas~2.19--2.22]{CT} compute the rank
+subsemigroup for the relevant Villadsen limits and establish
+diagonal-module rank comparison. The sector considered here
+also retains prescribed Bott data; it does not compute the
+entire Cuntz semigroup. Its new geometric
+step is a genericity statement for independent block cutoffs,
+which allows arbitrary piecewise affine coefficients in two
+parameters. The finite family is closed under actual spectral
+cutoffs, and uniform approximation gives a larger continuous
+coefficient family in its computed Cu completion.
+
+Fix $d\geq1$ and write $S^{2d}=\Sigma S^{2d-1}$, with latitude
+$t\in[-1,1]$ and suspension variable $\omega$.
+Let $E_k^m$ be a rank-$m$ bundle of stable Bott index $k$;
+assume $m\geq d$ when $k\ne0$ and use the trivial bundle when
+$k=0$. Fix a representative $U_k:S^{2d-1}\to U(d)$, extended
+by the identity on the remaining coordinates. North coordinates
+are $U_k$ times south coordinates. We use the stable-range
+identity $\pi_{2d-1}U(n)=\Z$ for $n\geq d$, and the nonzero
+top Chern class of a nonzero Bott class \cite{Hatcher}.
+
+Put $P=[0,1]\times[-1,1]$, with coordinates $(h,t)$.
+On each block $E_{k_i}^{m_i}$ choose nonnegative continuous
+piecewise affine coefficients $f_{i,c}(h,t)$, one for each
+south-frame coordinate. Use one finite common triangulation.
+Require $f_{i,c}(0,t)=0$. On a north collar all coordinates
+of block $i$ must agree with one piecewise affine function
+$\rho_i(h)$, independent of $t$. On a south collar require
+independence of $t$, but different coordinates can have
+different coefficients. These conditions define continuous
+positive bundle fields on $S^{2d}\times[0,1]$.
+The north functions need not be monotone: a full block can
+be born and die repeatedly in the normal parameter.
+An index-zero block is explicitly required to be trivial.
+
+Embed the sphere in the interior of a cube $X$, pull back
+along a tubular normal function $h$, and extend the fields
+by zero outside the tube. Choose $h$ equal to one near the
+core, zero at the tube boundary, and strictly monotone
+through $(0,1)$ on one radial transition segment. This
+segment supplies a continuous right inverse for parameter
+sweeps. Write $A=\bigoplus_i A_i$ and $B=\bigoplus_j B_j$
+for finite sums of such fields, and allow the zero field.
+The notation $\thb^q$ denotes a globally free rank-$q$
+module. Direct sums stay in the finite family.
+
+Choose positive block weight vectors $w,v$, with entries
+in $(1,2)$, generic as specified in Section~2. Use actual
+block spectral regularizations
+\begin{equation}\hypertarget{eq:cuts}{}\label{eq:cuts}
+A_\eps=\bigoplus_i(A_i-\eps w_i)_+,
+\qquad B_\delta=\bigoplus_j(B_j-\delta v_j)_+.
+\end{equation}
+Clipping an affine coefficient preserves piecewise affinity
+after a finite refinement. A block cutoff preserves the
+scalar north collar; unrelated coordinate cutoffs need not.
+The regularizations are cofinal, since
+\[
+[(A-2\eps)_+]\leq[A_\eps]\leq[(A-\eps)_+].
+\]
+For $\eps>\eps'>0$ their block cutoff differences are
+uniformly positive, so
+\begin{equation}\hypertarget{eq:compactcuts}{}\label{eq:compactcuts}
+[A_\eps]\ll[A_{\eps'}],\qquad
+\sup_{\eps\downarrow0}[A_\eps]=[A].
+\end{equation}
+Take the final source $\eps$ small and then
+$0<\delta\ll\eps$. The next section proves that one
+finite support diagram serves all sufficiently small such
+choices. Generic crossings of its walls are pure births
+or deaths; persistent multiple-wall vertices have a
+controlled common-direction form.
+
+Let $a,b$ be the nonglobal ranks on its open cells. Form the
+finite graph of cells, with edges for generic crossings of pure
+walls and vertex weight $b-a$. Open north boundary bands have label
+\begin{equation}\hypertarget{eq:labels}{}\label{eq:labels}
+\gamma(h)=K_A(h)-K_B(h),
+\end{equation}
+where $K_A,K_B$ are the sums of the active Bott indices.
+South boundary bands and the outside-zero corridor have label
+zero. Labels are prescribed on open bands; a disappearing
+source block at a band endpoint is treated by its limiting
+frame below, not as a second prescribed label. Put
+\begin{equation}\hypertarget{eq:invariants}{}\label{eq:invariants}
+R=\max\{0,\max(a-b)\},\qquad
+K=\min_{P}\max_{v\in P}(b_v-a_v),\qquad S=K+R.
+\end{equation}
+The minimum is over graph paths joining different boundary
+labels. Put $K=S=\infty$ if there is no such path. Otherwise
+$S$ is a nonnegative integer. Paths have no normal-prefix
+restriction: they may pass above both of their normal endpoint
+values.
+
+\begin{theorem}\hypertarget{thm:finite}{}\label{thm:finite}
+For integers $\nu\geq1$, $L\geq d$, and $q\geq0$,
+\begin{equation}\hypertarget{eq:finitecost}{}\label{eq:finitecost}
+[\nu A]+[\thb^L]\leq[\nu B]+[\thb^{L+q}]
+\quad\Longleftrightarrow\quad
+q\geq\kappa_\nu:=\nu R+(d-\nu S)_+.
+\end{equation}
+The second term is zero when $S=\infty$.
+For each fixed separated pair in \eqref{eq:cuts}, the same
+condition gives an actual embedding of its range modules.
+For independent coordinate pairs, possibly of dimensions
+$2d_i$, the costs $\kappa_{i,\nu_i}$ add exactly with one
+common free rank $L\geq\max_i d_i$. The lower bound allows
+arbitrary common free source and target summands. Without a
+common source buffer, the optimal target padding lies between
+$\sum_i\kappa_{i,\nu_i}$ and
+$\sum_i\kappa_{i,\nu_i}+\max_i d_i$.
+\end{theorem}
+
+The Cuntz/module correspondence and its compact-containment
+conventions are those of Coward--Elliott--Ivanescu \cite{CEI}.
+
+\section{Generic block cutoffs and the closed critical set}
+
+\begin{lemma}\hypertarget{lem:generic}{}\label{lem:generic}
+Outside finitely many proper affine hyperplanes in the
+joint space of positive source and target block cut levels,
+the following holds. An interior vertex involving different
+blocks is the transverse crossing of exactly two walls,
+allowing multiplicity within one wall. Every other multiple
+vertex has all its changing coefficients in one block and
+has a common direction of strict increase. The same
+common-direction property holds at a support vertex on
+an edge of the original triangulation. No wall passes
+through an original triangulation vertex.
+\end{lemma}
+\begin{proof}
+On a fixed triangle write a coefficient as
+$f_j(x)=a_j\cdot x+b_j$. Its wall in block $i$ has
+equation $a_j\cdot x-c_i=-b_j$.
+Group identical affine functions of the same block into
+one wall with their total rank multiplicity. Exclude
+levels equal to constant coefficients and levels passing
+through fixed triangulation vertices.
+
+Parallel-wall coincidence is a proper affine condition
+on cut levels unless the two functions are the identical
+same-block functions already grouped. In the same-block
+case $a_1=\lambda a_2$ requires
+$(1-\lambda)c_i=b_1-\lambda b_2$; this fixes $c_i$
+unless the functions agree. In different blocks the
+independent cut variables give a nontrivial relation.
+All remaining intersections of distinct walls are
+transverse.
+
+A triple meeting involving different blocks imposes a
+compatibility relation from a nonzero linear relation
+among its three gradients. For that compatibility to
+hold identically in independent block cuts, the
+coefficients must sum to zero separately over each block.
+With three distinct blocks all coefficients would vanish.
+With two walls of one block and one of another, the
+third coefficient is zero and the first two are opposite;
+compatibility then forces their gradients and constants
+to agree. They are the grouped duplicate wall. Hence
+every genuinely mixed triple meeting lies on a proper
+affine hyperplane and can be excluded. Larger mixed
+meetings contain such a triple.
+
+For a meeting of several walls in one block consider
+their linear system in $(x_1,x_2,c_i)$. If its row rank
+is three, the possible cut level is fixed. If it has
+rank two but its solution line has constant $c_i$,
+the level is again fixed. Exclude these values. In
+the remaining rank-two case write the solution line
+as $x(c_i)$; its derivative satisfies
+\begin{equation}\hypertarget{eq:commondirection}{}\label{eq:commondirection}
+a_j\cdot v=1\quad\text{for every meeting wall}.
+\end{equation}
+Rank one means identical functions, already grouped.
+There are only finitely many subsets of coefficients,
+so only finitely many exceptional hyperplanes arise.
+
+On an original triangulation edge, restrict the
+coefficients to affine functions $\alpha_j u+\beta_j$.
+Exclude constant restricted levels and different-block
+coincident intersections. Two distinct restrictions
+of one block can meet at a common cut for at most
+one level; exclude it. The remaining multiple
+restrictions are identical and have nonzero derivative.
+Continuity across the edge gives that same tangential
+derivative on both adjoining triangles. A rescaled
+edge tangent gives \eqref{eq:commondirection} on both
+sides, including kinked or splitting walls. Boundary
+edges are treated the same way.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:PLclosures}{}\label{lem:PLclosures}
+For a generic cut pair and $q$ satisfying pointwise
+rank domination, let $c=q+b-a$. The closures of
+distinct connected components of the open cells with
+$c<d$ are disjoint. Their union contains every actual
+point where the rank gap is below $d$.
+\end{lemma}
+\begin{proof}
+At a transverse two-block vertex the four gaps are
+$r,r+u,r+v,r+u+v$, for signed integer jumps $u,v$.
+Opposite pairs have the same sum. They cannot consist
+of two values below $d$ in one pair and two values
+at least $d$ in the other. Thus all critical sectors
+meeting there are edge-connected.
+
+At a one-block multiple vertex choose local
+coordinates $(u,s)$ with $s$ increasing in the common
+direction. The walls are graphs $s=\phi_j(u)$ of
+continuous piecewise affine functions. Since all
+changing coordinates belong to the source or all
+belong to the target, the critical region is an
+epigraph or hypograph of an order statistic of the
+$\phi_j$, or is empty or full. A finite order
+statistic is continuous. Hence its critical sectors
+are locally connected. This also treats vertices
+on original triangulation edges.
+
+The actual wall rank state is attained in an adjacent
+open sector: choose both inactive sides at a mixed
+crossing, or move in the negative common direction
+at a one-block vertex. Thus actual critical points
+lie in the closures of critical cells. Local
+connectivity and finiteness imply that distinct
+critical graph-component closures cannot meet.
+\end{proof}
+
+Choose the vectors $w,v\in(1,2)^{\text{number of blocks}}$
+so that every nonzero source or target linear form
+in the exceptional hyperplanes is nonzero on the
+corresponding vector. A finite union of proper
+hyperplanes cannot fill that positive box. An
+exceptional relation at the cuts in \eqref{eq:cuts}
+then has the form
+\begin{equation}\hypertarget{eq:lexlinear}{}\label{eq:lexlinear}
+C+\eps L_A(w)+\delta L_B(v)=0.
+\end{equation}
+If $C\ne0$, its sign is fixed for small cuts. If
+$C=0$ and $L_A(w)\ne0$, its sign is fixed for
+$0<\delta<c_0\eps$ with a sufficiently small
+common $c_0>0$. Otherwise $L_B(v)\ne0$ fixes the
+sign. All sufficiently small such cuts therefore
+lie in one chamber of the exceptional arrangement.
+The planar support arrangement has constant
+combinatorial type there: an incidence change would
+require one of the excluded coincidences, triple
+meetings, edge meetings, or vertex passages.
+Persistent one-block vertices retain their incidence
+type and move continuously.
+
+This proves that the graph invariants in
+\eqref{eq:invariants} are fixed for the cofinal
+separated cut family. For an outer target cutoff,
+the same affine-sign argument works in the order
+$0<\delta\ll\eps\ll\tau\ll1$.
+With rational piecewise affine data all the exceptional
+hyperplanes and a suitable rational cut choice are
+obtained by finite linear algebra. The graph cost is
+then a finite bottleneck computation: add cells in
+increasing order of their gap weights and detect
+the first connected component meeting unequal labels.
+
+\section{Arbitrary paths and compressed full-bundle repairs}
+\hypertarget{sec:sweep}{}\label{sec:sweep}
+
+Fix a separated positive source and target regularization.
+Any comparison of the original fields supplies an actual
+embedding of a fixed smaller source into some such positive
+target: first retain a source compact-containment margin,
+then decrease the target regularization as needed. We make
+this quantifier explicit again at the end of Section~\ref{sec:upper}.
+
+Represent a simple graph path by a simple polygonal arc in
+the normal--latitude rectangle. Its interior lies in
+$-1<t<1$ and meets walls generically. Its endpoints lie on
+the south and north boundaries, or on two distinct north
+boundary bands. Outside-zero endpoints can first be joined
+to a south band. Suspending $\omega$ along the arc gives an
+embedded sphere $S_P$ of dimension $2d$. There are finitely
+many separated coordinate births and deaths along the arc.
+Write
+\begin{equation}\hypertarget{eq:pathranks}{}\label{eq:pathranks}
+m=\max_Pa,\qquad m'=\max_Pb,\qquad K_P=\max_P(b-a).
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:compression}{}\label{lem:compression}
+The restricted source and target modules are coordinate
+range modules in full bundles $E_P,F_P$ of ranks $m,m'$.
+The inactive subspaces at both endpoint caps are trivial.
+Their stable indices are
+\begin{equation}\hypertarget{eq:pathindex}{}\label{eq:pathindex}
+\Delta_A=K_A(h_1)-K_A(h_0),\qquad
+\Delta_B=K_B(h_1)-K_B(h_0),
+\end{equation}
+with the index at a south endpoint interpreted as zero.
+\end{lemma}
+\begin{proof}
+Assign each coordinate support interval a slot from
+$\{1,\ldots,m\}$. Initially use distinct slots, release a
+slot at a death, and choose an unused slot at a birth.
+Persistent coordinates retain their slots. There are always
+enough slots because at most $m$ coordinates are active.
+A coordinate which dies and returns can use a new slot.
+On each support interval send its sections to the assigned
+standard vector. Sections vanish at disappearing support
+endpoints, so the map and its inverse are continuous even
+when the slot assignment changes. They preserve pointwise
+inner products and are module maps. This is an actual
+module isomorphism, not merely equality of ranks. Do the
+same for the target. Keep the global free summands separate.
+
+Near each endpoint the slot assignment is constant. At a
+south cap use identity transitions on every slot. At a north
+cap group the slots of each active full Bott block, use its
+original clutching on those slots, and use the identity on
+all inactive slots. Constant permutations put the groups in
+their original order. These transitions define $E_P,F_P$;
+the inactive directions at both caps are trivial. The full
+clutching class is the final cap class minus the initial
+one, giving \eqref{eq:pathindex}. Interior-only blocks
+contribute zero. These full extensions need not be pullbacks
+of the original full direct-sum bundles. If an index is
+nonzero, an endpoint contains a nonzero-index block and its
+compressed rank is at least $d$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:repair}{}\label{lem:repair}
+If the restricted source plus $\thb^B$ embeds in the
+restricted target plus $\thb^D$, and
+$\Delta_A\ne\Delta_B$, then
+\begin{equation}\hypertarget{eq:pathsweep}{}\label{eq:pathsweep}
+D-B\geq d-K_P.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Phi$ be the embedding and set
+$c_0=m-m'+K_P\geq0$. Nonnegativity follows by evaluating
+$b-a$ where $b=m'$. Choose diagonal source switches $P$,
+zero on inactive slots, increasing to one after a birth and
+decreasing to zero before a death. Use disjoint small event
+collars. On active cap directions take $P=1$, and retain
+the identity on the global free source.
+
+Map the missing directions isometrically, by a frame $J$,
+into currently inactive target slots and a new free rank
+$c_0$. On constant-rank intervals the available excess is
+\begin{equation}\hypertarget{eq:matchingdimension}{}\label{eq:matchingdimension}
+(m'-b)+c_0-(m-a)=K_P-(b-a)\geq0.
+\end{equation}
+During a source birth keep the larger prebirth missing
+frame until the new switch is one. Before a source death
+extend the missing frame by the dying directions, using
+the postdeath inequality. Before a target birth rotate the
+frame into the surviving inactive directions and the new
+buffer, using the postbirth inequality. A target death
+only enlarges the available space. Such frame motions exist
+because nonempty complex Stiefel manifolds are connected.
+Release a source column only after its coefficient in
+$1-P$ is zero. Thus $J(1-P)$ is continuous. Near both caps
+choose it constant in the trivial inactive coordinates;
+it extends even when $1-P$ does not vanish at an endpoint.
+
+The full-bundle map
+\begin{equation}\hypertarget{eq:repair}{}\label{eq:repair}
+\Psi=\Phi P+J(1-P)
+\end{equation}
+is injective. Its second summand lies in target-inactive
+coordinates or in the new buffer, hence is orthogonal to
+the entire first summand, including every free-source
+image. Therefore
+\[
+\|\Psi\xi\|^2=\|P\xi\|^2+\|(1-P)\xi\|^2
+\geq\tfrac12\|\xi\|^2.
+\]
+The complement of the resulting embedding
+$E_P\oplus\thb^B\hookrightarrow F_P\oplus\thb^{D+c_0}$
+has rank $D-B+K_P$. Its $d$th Chern class is nonzero
+because the stable indices differ. A bundle of rank below
+$d$ has zero $d$th Chern class, proving the claim.
+\end{proof}
+
+Minimizing $K_P$ gives $q\geq d-K$, and pointwise ranks
+give $q\geq R$. Multiplicity multiplies all ranks and
+indices by $\nu$, while leaving the sphere dimension
+unchanged; hence the lower bound is
+$\max\{\nu R,d-\nu K\}=\kappa_\nu$.
+
+For independent coordinates use a sweep in each factor
+where the topological bound dominates. Freeze a
+rank-dominated factor at a maximal-deficit point, and use
+an outside-zero point when its contribution is zero.
+The repairs use separate buffers and their inactive
+target images are orthogonal to the image of the entire
+original comparison. On the product of the swept spheres,
+the top Chern class of the complement is the product of
+the nonzero individual top Chern classes. Its rank must
+therefore be at least the sum of their required degrees.
+The rank bookkeeping adds the frozen deficits as well.
+This proves the asserted product lower bound with arbitrary
+global free source summands.
+
+\section{A baseline embedding and its polar boundary limits}
+
+Diagonal rank comparison and module sorting are already
+available in Cano--Toms \cite[Lemmas~2.19--2.22]{CT}.
+We give the following direct full-spark proof to obtain a
+chosen parameter-only embedding with the polar boundary
+control needed in the next lemma; the rank principle
+alone is not a novelty claim.
+
+\begin{lemma}\hypertarget{lem:baseline}{}\label{lem:baseline}
+For finite diagonal positive fields $A_0,B_0$ on a compact
+space, pointwise rank domination supplies an actual
+isometric module embedding $\HH_{A_0}\hookrightarrow\HH_{B_0}$.
+\end{lemma}
+\begin{proof}
+Choose a constant rectangular matrix $C$ all of whose
+square minors are nonzero, for instance a Cauchy matrix
+$C_{ij}=1/(x_i+y_j)$ with distinct positive parameters.
+Set $T=B_0^{1/2}CA_0^{1/2}$. Each active submatrix has
+at least as many rows as columns and full column rank.
+Thus $\ker T(x)=\ker A_0(x)$ and $|T|(x)$ has the same
+range as $A_0(x)$.
+
+For a finite positive matrix field $D$, its range module
+is precisely the continuous sections with pointwise values
+in $\operatorname{ran}D(x)$. Indeed
+$D(D+1/n)^{-1}\xi\to\xi$ uniformly for each such section:
+the continuous error norms decrease pointwise to zero,
+so Dini's theorem applies. Hence $\HH_{|T|}=\HH_{A_0}$.
+The polar map $|T|\eta\mapsto T\eta$ extends to the
+required isometry, with range in $\HH_{B_0}$. No norm
+continuity of a polar matrix on unused coordinates is
+asserted.
+\end{proof}
+
+Apply the lemma on the parameter rectangle to the
+source and target coordinate fields, with $q$ extra free
+target coordinates. The condition is $q\geq R$.
+Call the resulting parameter-only embedding $F_0$.
+Append the identity on a common free rank $L\geq d$.
+All nonglobal source images are orthogonal to that fixed
+free summand. The map is independent of $\omega$ and,
+near each pole, depends only on $h$. It already extends
+over the south pole.
+
+\begin{lemma}\hypertarget{lem:polar}{}\label{lem:polar}
+At a north-collar source birth or death with no target
+event, the images under $F_0$ of the vanishing block
+frame have continuous one-sided limits in unused
+target directions, approached from the active side.
+\end{lemma}
+\begin{proof}
+Restrict to the active source columns and target rows.
+The polar frame has the form
+\begin{equation}\hypertarget{eq:polar}{}\label{eq:polar}
+V_h=\operatorname{polar}
+\bigl(M_h\operatorname{diag}(D_h,\lambda(h)I_g)\bigr),
+\end{equation}
+where $M_h\to M_0$ has full column rank, $D_h$ tends to
+a positive invertible matrix, and $\lambda(h)\to0$
+from the active side. The vanishing block has a common
+scalar north coefficient. The unchanged target is
+large enough for all columns on that active side,
+so the full-spark construction keeps
+$M_0$ of full column rank.
+
+Old columns converge because they are images of source
+sections persisting through the endpoint. Any subsequential
+limit of the new columns is an orthonormal complement
+to the old frame in $\operatorname{ran}M_0$. Positivity
+of $V_h^*M_h\operatorname{diag}(D_h,\lambda I_g)$ implies,
+after division of its new--new block by $\lambda$, that
+the limiting new frame is the unique polar frame of
+\[
+(1-V_{\rm old}V_{\rm old}^*)M_{{\rm new},0}.
+\]
+This projected matrix has full rank $g$. Compactness of
+the finite Stiefel manifold and uniqueness of every
+subsequential limit prove convergence. The limit is
+orthogonal to actual old source images and to the common
+free frame.
+\end{proof}
+
+\section{Compatible embeddings on the critical region}
+\hypertarget{sec:upper}{}\label{sec:upper}
+
+Assume $q\geq R$ and $q\geq d-K$. Put $c=q+b-a$.
+Call a cell critical when $c<d$, and let $Y$ be the
+union of the closures of the critical cells.
+
+\begin{lemma}\hypertarget{lem:critical}{}\label{lem:critical}
+Every point with actual rank gap below $d$ lies in $Y$,
+and distinct critical graph components have disjoint
+compact closures. Each component meets at most one
+boundary label.
+\end{lemma}
+\begin{proof}
+The first two assertions are Lemma~\ref{lem:PLclosures}.
+For the last, a critical path
+joining different labels would have
+$\max(b-a)<d-q$, contradicting $q\geq d-K$.
+\end{proof}
+
+Write the closed components as $Y_j$. Give each its
+unique boundary integer $\ell_j$, or zero if it meets
+no labeled boundary. Components meeting the south or
+outside-zero boundary have label zero.
+
+On a north collar the ranks depend only on $h$, so
+$Y_j$ meets that collar in finitely many strips
+$I\times[t_0,1]$, with $I$ a closed normal interval.
+A nonzero-index block has rank at least $d$, and cannot
+change in the interior of $I$: a jump of at least $d$
+cannot keep both adjacent gaps in $[0,d)$.
+A source block active in the interior can vanish at
+either endpoint. A nonzero-index target block active
+in the interior cannot vanish at an endpoint: losing
+its rank of at least $d$, with the source unchanged,
+would make the actual gap negative. It cannot be
+born on entering the interval either, because the
+exterior gap is nonnegative and the interior gap
+would become at least $d$. Generic block cuts
+separate these source and target events. Thus all
+nonzero target blocks active in the interior persist
+on the whole closed interval. Source ghost frames
+are needed at either endpoint. Their changed actual
+boundary index is not a second prescribed label.
+
+\begin{lemma}\hypertarget{lem:cap}{}\label{lem:cap}
+There is an actual module embedding on the closed
+subset of $S^{2d}\times[0,1]$ over $Y$, equal to the
+standard free embedding on its outside-normal boundary.
+\end{lemma}
+\begin{proof}
+Fix a north strip with component label $\ell$.
+Extend vanishing source-image frames to either endpoint
+by Lemma~\ref{lem:polar}; they are unused target frames
+there. Let $U_A,U_B$ denote the clutch factors of blocks
+active on the strip interior. Define the full target
+unitary, on that interior, by
+\begin{equation}\hypertarget{eq:Q}{}\label{eq:Q}
+Q_I=U_B^{-1}\bigl(F_0U_AF_0^*+1-F_0F_0^*\bigr).
+\end{equation}
+Its continuous definition is the ordered product of
+the individual rank-$d$ factors: source factors on
+their $F_0$-image frames, then inverse target factors
+on their original frames. Retain each vanishing source
+factor on its limiting unused frame at the relevant
+endpoint. The target factors persist throughout the
+closed interval. The endpoint source factors act
+identically on the actual old source. Consequently
+\begin{equation}\hypertarget{eq:capidentity}{}\label{eq:capidentity}
+Q_IF_0=U_B^{-1}F_0U_A
+\end{equation}
+on all actual source directions, including endpoints.
+In north coordinates this is precisely the parameter-only
+embedding $F_0$, so it extends over the cap.
+
+Every nonidentity factor frame $K(h)$ is orthogonal to
+one fixed $d$-frame $E$ in the common free summand.
+The target unitary
+\begin{equation}\hypertarget{eq:rotation}{}\label{eq:rotation}
+R_\theta=I+(\cos\theta-1)(KK^*+EE^*)
+             +\sin\theta(EK^*-KE^*)
+\end{equation}
+moves $K$ to $E$ as $\theta$ runs from zero to $\pi/2$.
+Conjugate each clutch factor by its such rotation and
+retain their order in the product. This jointly deforms
+$Q_I$, over the entire closed interval $I$, to a word
+$W(\omega)$ on $E$ independent of $h$. Its class in
+$\pi_{2d-1}U(d)=\Z$ is $\ell$. Homotope that word to a
+fixed representative $U_\ell$, independently of $h$.
+
+Reverse these homotopies and run them in the latitude
+coordinate of the north collar. At its lower edge use
+$U_\ell F_0$; at the upper edge use $Q_IF_0$, which
+extends by \eqref{eq:capidentity}. On the rest of $Y_j$
+use $U_\ell F_0$. Different north intervals begin at
+the same chosen map on the same free frame, so their
+constructions agree with this prescription. Distinct
+$Y_j$ have disjoint closures. At a south or outside
+boundary take $U_0=1$, so the baseline already extends.
+All corrections act on continuous finite frames, and
+the construction is continuous on module sections.
+\end{proof}
+
+The space $Z=S^{2d}\times[0,1]$ has dimension $2d+1$.
+Off the closed set just prescribed, the rank gap is
+at least $d=(\dim Z-1)/2$. The relative embedding
+theorem of Robert--Tikuisis \cite[Theorem~3.2]{RT}
+extends the embedding to all of $Z$. If $h=0$ is not
+already in the critical region, prescribe the standard
+free embedding there separately; a positive outside-zero
+collar separates it from $Y$. The same theorem applies.
+Pull back along the actual tube function $h$ and extend
+outside. The dimension estimate is applied on the
+universal cylinder, not on the possibly larger cube.
+
+This proves the fixed-diagram upper bound. It uses
+explicit compatible full-unitary lifts. It does not
+deduce a two-parameter extension from a claim that
+arbitrary Stiefel loops are null-homotopic.
+
+For the original Cuntz comparison, fix the final source
+$\eps$, retain $\eps/2$ as a compact-containment margin,
+and choose a positive target regularization supplied
+by comparison. Decreasing the target cutoff permits
+$\delta\ll\eps$ and all required separations. The
+arbitrary-path lower bound applies to the resulting
+fixed smaller source. Conversely, for every sufficiently
+small $\eps$ the upper bound embeds its module into
+one sufficiently small $B_\delta$. Take the supremum
+using \eqref{eq:compactcuts}. This proves
+\eqref{eq:finitecost}.
+
+For a repeated coordinate, use identical block cutoffs
+on its identical copies; this is still a cofinal
+family of compact approximants. Identical walls are
+grouped with their total multiplicity. Multiplicity
+therefore rescales the ranks and all nonzero label
+differences, giving the stated $\kappa_\nu$. The
+common buffer remains rank $d$: each of the repeated
+rank-$d$ clutch factors is moved to the same fixed
+free frame in the ordered product above. For
+independent factors apply their stabilized comparisons
+sequentially, reusing one common free rank
+$L\geq\max_i d_i$. Previous target factors and previously
+produced free padding remain available. Composition,
+or addition and transitivity in $\Cu$, gives the upper
+bound $\sum\kappa_{i,\nu_i}$. No preservation of the
+chosen free submodule by an intermediate embedding is
+required. Without a common source summand, first add
+one and then use its rank as additional target padding.
+Together with Section~\ref{sec:sweep} this completes
+Theorem~\ref{thm:finite}.
+
+\section{Examples and the boundary of the hypothesis}
+
+The finite family includes rectangular range modules.
+If $\lambda(t)$ is a nonnegative piecewise affine
+angular coefficient, then
+$\min\{(h-e)_+,\lambda(t)\}$ is piecewise affine and
+has exactly the support of $(h-e)_+\lambda(t)$.
+The two fields define the same coordinate range module.
+This applies blockwise, with a common scalar value
+on the north collar. Thus the rectangular graph
+construction is a special case at the module level.
+The spectral coefficient $(h\lambda(t)-e)_+$ need
+not be piecewise affine. Section~\ref{sec:completion}
+shows that its class nevertheless belongs to the
+computed completion by uniform approximation.
+
+The requirement that index-zero blocks be trivial
+cannot simply be dropped. Let $E$ be the nontrivial
+rank-two complex bundle on $S^6$ corresponding to
+$\pi_5U(2)=\pi_5S^3=\Z/2$.
+Since $\pi_5U(3)=\Z$, it satisfies
+$E\oplus\thb^1\cong\thb^3$.
+Its stable integer and Chern classes vanish, but
+the localized fields $hE$ and $h\thb^2$ require
+exactly one extra target coordinate even after
+arbitrarily large common free stabilization.
+
+Here is the direct zero-excess obstruction. A source
+cutoff embedding with common free rank $L$ gives a
+continuous image frame of that free source along
+a radial cylinder. In the fixed full target ambient
+$\thb^{L+2}$, its orthogonal complement is $\thb^2$
+at the zero-normal endpoint, where the free source
+fills the whole actual target. At the core the
+equal full ranks identify that same complement
+with $E$. Homotopy invariance over the cylinder
+would make $E$ trivial, a contradiction. One
+extra target coordinate suffices by
+$E\hookrightarrow\thb^3$, followed by zero extension
+of vanishing source sections. The sphere-group
+input is classical \cite[Theorem~5.41(a)]{HatcherSS}
+and Bott stability. The established literature
+already contains relative clutching obstructions
+invisible on rank strata \cite[Section~6.1]{RT};
+this example records why the specific trivial
+index-zero hypothesis is material here.
+
+\section{Exact transfer to diagonal limits}
+
+Fix a stage $M_r(C(X))$ in a simple injective unital
+diagonal AH system. From this stage to stage $j$, let
+the nonconstant eigenvalue maps be independent whole-$X$
+coordinate projections with multiplicities
+$\nu_{j,s}\geq1$, $1\leq s\leq C_j$; all other maps
+are constant. Write $r_j=rM_j$ and
+$N_j=\sum_s\nu_{j,s}$. Assume the ordinary repeated
+independent-coordinate tower structure. Define
+\begin{equation}\hypertarget{eq:densities}{}\label{eq:densities}
+\eta=\lim_j\frac{N_j}{M_j},\qquad
+\zeta=\lim_j\frac{C_j}{M_j},\qquad
+\gamma_\nu=\lim_j
+\frac{\#\{s:\nu_{j,s}=\nu\}}{M_j}\quad(1\leq\nu<d).
+\end{equation}
+These limits exist: normalized total and distinct
+coordinate counts decrease, as do normalized cumulative
+counts of weights at most each fixed integer. Taking
+differences yields the individual $\gamma_\nu$.
+The nonregular case of interest has $\eta>0$.
+
+Set
+\begin{equation}\hypertarget{eq:alpha}{}\label{eq:alpha}
+\alpha_0=d\zeta,\qquad
+\alpha_s=\sum_{\nu s<d}(d-\nu s)\gamma_\nu\quad(s\geq1),
+\qquad \alpha_\infty=0.
+\end{equation}
+For a finite pair define
+\begin{equation}\hypertarget{eq:H}{}\label{eq:H}
+H(A,B)=\eta R(A,B)+\alpha_{K(A,B)+R(A,B)}.
+\end{equation}
+Theorem~\ref{thm:finite} gives
+$M_j^{-1}\sum_s\kappa_{\nu_{j,s}}\to H(A,B)$.
+Its unstabilized error is bounded by $d$, and therefore
+vanishes after normalization.
+
+Let $\sigma_j$ be the normalized counting measure of
+constant eigenvalue values. Existing constant branches
+retain their mass and new ones add mass, so
+$\sigma_j\uparrow\sigma$ in total variation, with
+$\sigma(X)=1-\eta$. The measure has full support.
+Otherwise choose a nonzero scalar function supported
+in an open set missed by every constant branch.
+At every later stage set all independent coordinate
+values outside that set; the image has a zero fiber.
+This contradicts fullness of its image in the simple
+limit, since fullness of a finite-stage positive
+element is witnessed at some later stage.
+
+For a finite field put
+\begin{equation}\hypertarget{eq:pointmass}{}\label{eq:pointmass}
+p_A=\int_X\rk A\,d\sigma,
+\qquad p_A(\eps)=\int_X\rk A_\eps\,d\sigma.
+\end{equation}
+Then $p_A(\eps)\uparrow p_A$. If $A\ne0$, the
+inequality is strict for every sufficiently small
+$\eps>0$. Choose a coefficient positive at an
+interior latitude. It is zero when $h=0$, so a
+path from that boundary to a positive point
+passes through a nonempty open region where its
+value lies strictly between zero and its positive
+block cutoff. The original coordinate survives
+there and the cut coordinate vanishes. The
+normal right inverse makes its tube preimage
+nonempty, and continuity makes it open. Full
+support of $\sigma$ gives strictly positive lost mass.
+
+Let $u=[1]$, $\Lambda=\bigcup_jr_j^{-1}\Z$, and
+\[
+\beta_0=0,\qquad
+\beta_a=\sup\{cu:c\in\Lambda,\ 0\leq c<a\}\quad(a>0).
+\]
+Write $x_A$ for the limit image of $[A]$ and
+$X(A,a)=x_A+\beta_a$.
+
+\begin{theorem}\hypertarget{thm:AH}{}\label{thm:AH}
+For finite fields, including zero, and $a,b\geq0$,
+\begin{equation}\hypertarget{eq:AHorder}{}\label{eq:AHorder}
+X(A,a)\leq X(B,b)
+\quad\Longleftrightarrow\quad
+r(b-a)+p_B-p_A\geq H(A,B).
+\end{equation}
+Every equality endpoint is attained.
+\end{theorem}
+\begin{proof}
+For necessity fix a final source cutoff $\eps$ and
+a scalar projection $a'u$, with $a'<a$ if $a>0$.
+Use $A_{\eps/2}$ as a compact-containment margin.
+Since the target is the supremum of $B_\delta+b'u$
+with positive $\delta$ and $b'<b$ when $b>0$, the
+margin source compares to one such target. Decrease
+$\delta$ to obtain the separated graph. Cu continuity
+\cite{CEI} reflects the fixed smaller source
+$A_\eps+a'u$ to a finite stage, and all later stages
+inherit that comparison.
+
+At stage $j$ the normalized free target-minus-source
+budget is
+\begin{equation}\hypertarget{eq:budget}{}\label{eq:budget}
+r(b'-a')+\int_X(\rk B_\delta-\rk A_\eps)\,d\sigma_j.
+\end{equation}
+The finite product lower bound applies. Further tiny
+cuts of this separated pair preserve the graph, so
+let $j\to\infty$ at the fixed source $\eps$, use
+$b'\leq b$ and $\rk B_\delta\leq\rk B$, and finally
+let $\eps\downarrow0$ and $a'\uparrow a$. This yields
+\eqref{eq:AHorder}; no uncontrolled source cutoff is
+introduced after the stage limit.
+
+For sufficiency choose a nonzero source approximant
+$A_\eps+a'u$. If $A\ne0$, its strict mass loss
+$p_A-p_A(\eps)>0$ provides a positive normalized
+margin even when \eqref{eq:AHorder} is equality.
+If $A=0<a$, use $r(a-a')>0$. The zero source needs
+no argument. Choose $b'$ close enough to $b$ and a
+positive $\delta\ll\eps$ so that target losses use
+less than this margin. The finite graph is unchanged.
+At sufficiently late stages the integer free budget
+exceeds $\sum_s\kappa_{\nu_{j,s}}$ by at least $d$.
+The bounded-error upper bound in
+Theorem~\ref{thm:finite} gives comparison of the
+chosen source approximant. Take its supremum.
+\end{proof}
+
+\section{The outer graph and the compact sector}
+
+To compute compact containment, first regularize the
+target by a fixed small $\tau>0$, then use the order
+graph with
+\begin{equation}\hypertarget{eq:lexicographic}{}\label{eq:lexicographic}
+0<\delta\ll\eps\ll\tau\ll1.
+\end{equation}
+Use the same target block direction for its outer
+and inner cuts, so its effective scale is
+$\tau+\delta$. Equation~\eqref{eq:lexlinear}, with
+the target term now dominant over the source term,
+proves that this finite lexicographic diagram
+stabilizes. Denote its invariants by $R^+,K^+$
+and put
+\begin{equation}\hypertarget{eq:Hplus}{}\label{eq:Hplus}
+H^+(A,B)=\eta R^++\alpha_{K^++R^+}.
+\end{equation}
+For every sufficiently small fixed $\tau$,
+$H(A,B_\tau)=H^+(A,B)$. This follows from finitely
+many boundary orders, rather than an interchange of
+arbitrary limits. If $B=0$, use $H^+(A,0)=H(A,0)$.
+
+\begin{theorem}\hypertarget{thm:waybelow}{}\label{thm:waybelow}
+For a nonzero target $X(B,b)$,
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+X(A,a)\ll X(B,b)
+\quad\Longleftrightarrow\quad
+r(b-a)+p_B-p_A>H^+(A,B).
+\end{equation}
+The relation $0\ll0$ is retained separately.
+\end{theorem}
+\begin{proof}
+Choose target approximants $B_{\tau_n}+\beta_{b_n}$,
+where $\tau_n\downarrow0$ and $b_n\uparrow b$, with
+$b_n<b$ when $b>0$. They are way below the target
+by \eqref{eq:compactcuts} and a compact scalar
+projection bounding the smaller scalar class.
+Their supremum is the target. A way-below source
+compares to one approximant and hence to all later
+ones. Apply Theorem~\ref{thm:AH} after the outer graph
+has stabilized. A nonzero field loses strictly
+positive point mass; a pure nonzero scalar target
+loses strictly positive scalar mass. The original
+budget must therefore be strictly larger than $H^+$.
+Conversely a strict margin survives at a sufficiently
+close target approximant, and the order theorem gives
+comparison to it.
+\end{proof}
+
+Finite addition is
+\begin{equation}\hypertarget{eq:addition}{}\label{eq:addition}
+X(A,a)+X(B,b)=X(A\oplus B,a+b).
+\end{equation}
+Refining the finite triangulations keeps all sums
+and all block spectral cutoffs in the finite family.
+
+Since stage cubes are contractible, compact projection
+classes are $P_c=cu$ for $c\in\Lambda_+$. For nonzero
+$X(A,a)$,
+\begin{equation}\hypertarget{eq:compactaddition}{}\label{eq:compactaddition}
+P_c+X(A,a)=X(A,a+c).
+\end{equation}
+For $A\ne0$ the endpoint proof above absorbs the
+fixed scalar projection using source point-mass loss.
+For $A=0<a$ this is the elementary scalar identity.
+For $X(0,0)=0$ the sum remains $P_c$.
+
+The mixed comparisons are
+\begin{align}
+X(A,a)\leq P_c
+&\quad\Longleftrightarrow\quad
+r(c-a)-p_A\geq H(A,0),\hypertarget{eq:toP}{}\label{eq:toP}\\
+P_c\leq X(B,b)\ne0
+&\quad\Longleftrightarrow\quad
+c<b+p_B/r.\hypertarget{eq:fromP}{}\label{eq:fromP}
+\end{align}
+The first is the source-cutoff endpoint argument with
+a fixed compact target. For the second, compactness
+forces comparison to a target cutoff and a scalar
+projection below $\beta_b$. All nonglobal target
+coordinates vanish simultaneously outside their
+tubes; the constant/scalar budget must therefore
+already contain the projection. Strict target mass
+loss gives the strict inequality. Conversely that
+inequality gives the required integer constant-block
+budget at a sufficiently late stage. The zero
+projection compares to zero separately.
+
+Consistently, $H(0,B)=0$. Here $R=0$, and every path
+between unequal boundary labels has an endpoint
+where a nonzero-index target block is active, so its
+bottleneck is at least $d$. Hence the topological
+term vanishes. Projections compare by their scalar
+ranks and are compact; thus $P_c\ll x$ is equivalent
+to $P_c\leq x$, and $x\ll P_c$ to $x\leq P_c$.
+Compact $P_c$ and soft $\beta_c$ remain distinct.
+
+\section{A proper Cu completion}
+\hypertarget{sec:completion}{}\label{sec:completion}
+
+Let $\mathcal E$ consist of finite $X(A,a)$ and compact
+$P_c$, modulo the exact comparison formulas above.
+Equip it with the computed ambient way-below relation.
+Every member has a rapidly increasing approximation
+inside $\mathcal E$: use block spectral cutoffs and increasing
+scalar values, or a constant sequence for a projection.
+
+Form rapidly increasing sequences $(e_n)$ in
+$\mathcal E$ with preorder
+\begin{equation}\hypertarget{eq:completionorder}{}\label{eq:completionorder}
+(e_n)\preceq(f_n)
+\quad\Longleftrightarrow\quad
+\forall n\ \exists m\quad e_n\leq f_m.
+\end{equation}
+Sending the sequence to its ambient supremum is order
+reflecting: if $\sup e_n\leq\sup f_n$, then
+$e_n\ll e_{n+1}\leq\sup f_n$, so $e_n\leq f_m$
+for some $m$. The converse is immediate. Thus the
+quotient is exactly the family of ambient suprema
+of such sequences. Addition is termwise.
+
+This family is closed under increasing sequential
+suprema. For increasing represented elements $x_k$,
+choose a diagonal term from the representing sequence
+of $x_k$ far enough out to dominate all first $k$
+terms from each of the first $k$ sequences, as well
+as the preceding chosen term, with a way-below margin.
+To obtain the margin, first dominate their immediate
+rapid successors and then choose a later term.
+All finitely many required comparisons hold because
+the represented elements increase. The chosen terms
+are rapid and have supremum $\sup_kx_k$.
+If $y=\sup_mf_m$ is represented rapidly, then
+\begin{equation}\hypertarget{eq:completionwaybelow}{}\label{eq:completionwaybelow}
+x\ll y\quad\Longleftrightarrow\quad
+x\leq f_m\text{ for some }m.
+\end{equation}
+The forward direction is the definition of way-below;
+the reverse uses $f_m\ll f_{m+1}\leq y$.
+Consequently the inclusion preserves addition,
+increasing suprema, and way-below. We obtain an
+explicit Cu-subsemigroup.
+
+\begin{theorem}\hypertarget{thm:continuous}{}\label{thm:continuous}
+The completed subsemigroup contains every finite
+continuous coefficient field with the same Bott,
+south-collar, scalar north-collar, and zero-normal
+conditions as the piecewise affine family. In
+particular it contains genuine spectral-product
+fields $(ha(t)-e)_+$ satisfying these cap conditions.
+\end{theorem}
+\begin{proof}
+Let $F$ be such a finite continuous field. On fine
+triangulations approximate its nonnegative coordinate
+coefficients uniformly by nonnegative piecewise
+affine interpolation. Triangulate the cap collars
+first, using common scalar block data on the north
+collar and coefficientwise normal data on the south
+collar. Use zero data on $h=0$. The resulting fields
+$G_n$ satisfy all finite-family hypotheses and can
+be chosen with $\|G_n-F\|<\eps_n$, where
+$\eps_n\downarrow0$. Put
+$H_n=(G_n-2\eps_n)_+$, the same spectral cut on
+each block. Standard norm comparison gives
+\begin{equation}\hypertarget{eq:PLsandwich}{}\label{eq:PLsandwich}
+[(F-3\eps_n)_+]\leq[H_n]\leq[(F-\eps_n)_+].
+\end{equation}
+Choose $\eps_{n+1}<\eps_n/6$. Then
+\[
+[H_n]\leq[(F-\eps_n)_+]
+\ll[(F-\eps_n/2)_+]
+\leq[(F-3\eps_{n+1})_+]\leq[H_{n+1}].
+\]
+Every $H_n$ remains in the finite piecewise affine
+family, and the sequence is rapid. Its supremum is
+$[F]$ by \eqref{eq:PLsandwich}. The same relations
+hold after passing to the AH limit. This argument
+uses norm comparison rather than an unsupported
+claim that a piecewise affine approximation has
+exactly the original support.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:proper}{}\label{prop:proper}
+If $\eta>0$, this completed subsemigroup is proper
+in the ambient Cuntz semigroup.
+\end{proposition}
+\begin{proof}
+Choose distinct points $y_0,y_1$ in the fixed sphere
+tube with the same normal value and latitude but
+different equatorial direction. Every finite field
+has equal ranks at those two points.
+
+For any $y\in X$, at stage $j$ evaluate all independent
+whole-$X$ coordinates at $y$ and take the normalized
+matrix trace. Its restriction to the fixed stage is
+integration against $(\sigma_j+N_jM_j^{-1}\delta_y)/r$.
+Extend this state to the limit algebra. A weak-star
+cluster point as $j\to\infty$ is tracial: on every
+fixed finite stage, all sufficiently late states
+restrict to traces, and the stages have dense union.
+Call the resulting trace $\tau_y$. Its fixed-stage
+restriction is integration against
+$(\sigma+\eta\delta_y)/r$.
+
+The dimension functions of $\tau_{y_0},\tau_{y_1}$
+agree on all finite fields, all scalar classes, and
+all compact projections. Addition and increasing
+suprema preserve that equality. A scalar positive
+field $g$ with $g(y_0)=0<g(y_1)$, placed in one
+matrix coordinate, has dimension-function values
+differing by $\eta/r>0$. Its class lies outside the
+computed completion.
+\end{proof}
+
+The result therefore computes a proper sector containing
+all continuous two-parameter Bott coefficient fields,
+with exact finite order data and countable completion
+rules. General equatorial dependence, low-rank unstable
+torsion blocks, arbitrary bundles on products, and
+unrelated stagewise tube geometries remain outside its
+scope. Cano--Toms' rank subsemigroup \cite[Theorem~1]{CT}
+is a separate previously computed sector, and the full
+Cuntz-semigroup problem remains beyond both computations.
+A bounded literature check located the published
+clutching and relative embedding inputs cited here,
+but no matching quantitative support-graph formula.
+This is not an exhaustive priority claim. The new
+extension is the finite affine-hyperplane genericity
+lemma, the resulting critical-closure geometry, and
+its actual-cutoff and continuous-field completion.
+The arbitrary-path repair and critical full-lift method
+are included in full to make the paper independent
+of its rectangular precursor.
+
+\begin{thebibliography}{9}
+\bibitem{CEI} K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for C*-algebras,
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{CT} A.~Cano and A.~S.~Toms,
+New structure for Villadsen algebras of the first type,
+preprint, 28 October 2026.
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+\bibitem{DupreI} M.~J.~Dupr\'e, Classifying Hilbert bundles,
+J. Funct. Anal. \textbf{15} (1974), 244--278.
+\bibitem{DupreII} M.~J.~Dupr\'e, Classifying Hilbert bundles. II,
+J. Funct. Anal. \textbf{22} (1976), 295--322.
+\bibitem{Hatcher} A.~Hatcher, Vector Bundles and K-Theory,
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{online text}.
+\bibitem{HatcherSS} A.~Hatcher, Spectral Sequences in
+Algebraic Topology, Chapter~5, Theorem~5.41,
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATch5.pdf}{author's online text}.
+\bibitem{RT} L.~Robert and A.~Tikuisis, Hilbert C*-modules
+over a commutative C*-algebra,
+Proc. Lond. Math. Soc. \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Norm-inner abelian actions: scalar phases, central fields and exact Cu range}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For norm-inner actions of countable abelian groups on the universal UHF algebra, alternating scalar commutator phases determine a radical and a simple fibre. Rational phase is the exact realization condition. The crossed algebra has a central field description whose base and fibre invariants give the unmarked Cuntz-semigroup classification at the stated scope. The full subgroup diagram has a sharper orientation ambiguity. We also retain the irrational Pfaffian and integral-lift criteria for more general finite coefficients, and a fixed two-generator construction realizing solenoidal primitive spaces.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+The norm-inner hypothesis makes each automorphism individually simple but leaves a collective obstruction: implementing unitaries need not commute. Their scalar commutators form the alternating phase that governs the crossed product. The radical of that phase determines the central parameter space, while the nondegenerate quotient determines the simple fibre. This separates a global field classification from the finer problem of matching a labelled subgroup diagram.
+
+The universal UHF case is followed by the rationally stable and integral coefficient cases. Passing from every finitely generated subgroup to a global realization is not automatic without the relevant lift condition. The final Hall-group construction shows how central phase data can produce a continuum of unmarked crossed products on one fixed coefficient and one fixed finitely generated group.
+
+\section{Conventions}\hypertarget{conventions}{}\label{conventions}
+
+For a countable abelian group \(L\), implement a norm-inner action pointwise by unitaries \(u_l\). Their products differ by a scalar multiplier \(\omega(l,m)\); its alternating pairing is \(b(l,m)=\omega(l,m)\overline{\omega(m,l)}\). Write \[
+R=\{l\in L:b(l,m)=1\text{ for every }m\in L\}.
+\] The Pontryagin dual \(\widehat R\) is the central base. All group labels are retained in a subgroup diagram. An unmarked Cu isomorphism is a weaker comparison and is treated separately.
+
+The proofs distinguish algebra isomorphism, unit-marked semigroup isomorphism, unmarked semigroup isomorphism and exterior equivalence. Rational phase means rationality pointwise; a single finite denominator is not asserted for an arbitrary countable group.
+
+\section{Complete UHF classification for norm-inner torsion abelian dynamics}\hypertarget{result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics}{}\label{result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics}
+
+Let L be a countable torsion abelian group and σ a scalar multiplier. Write b(x,y)=σ(x,y)/σ(y,x) for its alternating bicharacter, R for its radical, and Ŕ for the compact character group of R. There is a unital central-algebra isomorphism \(C^{*}\)(L,σ)≅C(Ŕ)⊗\(U_{N}\) after choosing a scalar trivialization on R. Here \(U_{N}\) is a possibly finite matrix UHF algebra. At every prime p its supernatural exponent is half the base-p logarithm of the order of the p-primary part of L/R when that group is finite, and infinity when it is infinite. Full and reduced agree. Thus a norm-inner L-action with the given multiplier can be realized on a fixed UHF algebra \(U_{M}\) precisely when N divides M. Every resulting crossed algebra is C(Ŕ)⊗\(U_{M N}\).
+
+On Q, and more generally on an infinite-type UHF for each of its realizable multipliers, the single global crossed Cu records precisely the finite cardinality of R or the fact that R is infinite. With labelled subgroups, the exact answer is stronger. The entire ordinary diagram of subgroup crossed Cu, canonical inclusions and group conjugation transporters distinguishes two bicharacters exactly up to the action of one profinite unit in Ẑˣ on the scalar roots of unity. Already the individual ordinary Cu of all bicyclic restrictions without arrows suffice for this equivalence, as do the conjugation kernels of the cyclic restrictions. Adding labelled dual-character translations on every cyclic crossing determines the full bicharacter. \href{../../supplements/dynamics-projective-character-range/main.pdf\#nameddest=result-recovering-projective-character-tables-and-commutator-phases-from-ordinary-cu}{\emph{Recovering projective character tables and commutator phases from ordinary Cu}}
+
+\paragraph{Computing the unital algebra}\hypertarget{computing-the-unital-algebra}{}\label{computing-the-unital-algebra}
+
+L is a union of finite subgroups, so its twisted group algebra is AF. The canonical group symbols at R commute with the whole algebra and determine a central copy of C(Ŕ) after rephasing on R. Such a rephasing exists since the multiplier on R has trivial alternating form and 𝕋 is divisible. The quotient at a central character is a twisted group algebra of L/R by choosing coset representatives. The new multiplier has the nondegenerate form induced by b, independently of the character. All central characters give nonzero quotients via the corresponding projective regular representation of L/R.
+
+For a torsion abelian group P with nondegenerate form, take a finite subgroup F. For each nonidentity x∈F choose y∈P with b(x,y)≠1 and enlarge F to a finite subgroup containing all the witnesses. The trace of any irreducible representation of the larger twisted group algebra vanishes on x by conjugation by y. Thus the normalized restrictions to the old finite stage all have exactly the same ranks on its projections. In particular the inductive limit has no invisible difference of compact classes and is simple, since every nonzero positive finite-stage projection maps nontrivially into every block at a sufficiently late stage. It is the simple AF algebra with the rank group of its unique trace, a subgroup of ℚ, hence a UHF algebra with that group and unit.
+
+At finite F the twisted irreducibles have common degree d=√(\textbar F\textbar/\textbar rad(b\textbar F)\textbar). Their regular trace gives rank d/\textbar F\textbar{} on any minimal matrix projection. For a p-primary infinite P there are finite F of arbitrarily large order, and \textbar F\textbar/d≥√\textbar F\textbar{} supplies arbitrarily high p-divisibility. For finite nondegenerate P there is one matrix block of degree √\textbar P\textbar. Distinct primary components pair trivially: the order of a root pairing two elements divides both their orders. The restricted cocycles on the primary components therefore multiply, up to a global coboundary, to the original class. Taking finite tensor products and the inductive limit gives the stated supernatural number.
+
+For the general AF algebra, let the rank of a virtual projection at a point of Ŕ be its unique normalized fibre trace. At a finite F this function is locally constant because only the finitely many Fourier coordinates in F∩R can contribute; all others vanish under fibre traces by commutator witnesses. If a virtual projection has zero or nonnegative rank at every point, enlarge its finite stage by witnesses for every old element outside R. On the new finite irreducibles the normalized traces on the old stage then agree with some fibre trace: the scalar restriction on the finite central subgroup F∩R extends to a character on all of R. Thus its finite rank vector is zero or nonnegative as claimed. This proves injectivity and order reflection of the rank map. The K₀ map to any fibre is onto since the kernel is AF with vanishing K₁. A class realizing any prescribed fibre rank at one point realizes it nearby by local constancy. A finite clopen partition and the central projections of those clopens glue these classes. Consequently the scaled ordered K₀ group is exactly the locally constant functions from Ŕ to the rank group of \(U_{N}\), with pointwise order and constant unit. AF classification gives the asserted unital isomorphism. It matches the characteristic projections of every clopen subset, since their K₀ ranks are the same functions and a central clopen projection is the unique projection taking those fibrewise 0 or 1 values. Hence the identification respects the entire central C(Ŕ)-structure.
+
+A system of implementing unitaries on \(U_{M}\) with multiplier σ is exactly a unital representation of \(C^{*}\)(L,σ) in \(U_{M}\). The constant \(U_{N}\) factor forces N\textbar M and evaluation at one character followed by a UHF embedding suffices. Untwisting a norm-inner action yields \(U_{M}\)⊗\(C^{*}\)(L,σ̄). For a general fixed \(U_{M}\) the scaled crossed Cu therefore gives the homeomorphism type of Ŕ and the supernatural MN of each fibre. Bare Cu determines its stable UHF type instead, meaning the supernatural number up to multiplying numerator and denominator by finite integers. A nonempty infinite compact metrizable profinite group has no isolated points and is a Cantor space. The finite Ŕ have \textbar R\textbar{} points. If M is infinite-type and N divides M, multiplication by N leaves M unchanged.
+
+\paragraph{What the unmarked subgroup diagram remembers}\hypertarget{what-the-unmarked-subgroup-diagram-remembers}{}\label{what-the-unmarked-subgroup-diagram-remembers}
+
+For named x,y∈L the bicyclic subgroup F=⟨x,y⟩ has exactly \textbar rad(b\textbar F)\textbar{} simple crossed summands. Its maximal possible number \textbar F\textbar{} occurs exactly when b(x,y)=1. Alternatively, on the crossing by ⟨x⟩, conjugation by the group unitary labelled y translates the character labels of this cyclic subgroup by the commutator character b(y,−) or its inverse. The coefficient factor changes only by an inner automorphism. Thus its action on ordinary Cu is trivial exactly when b(x,y)=1. Both tests recover the kernel of \(b_{x}\):y↦b(x,y) for every x.
+
+Suppose b and b′ give those same kernels. For each x the finite-image characters \(b_{x}\) and \(b′_{x}\) of L have the same cyclic quotient of L by the common kernel; they differ by a unit power on that finite cyclic image. Since the radicals agree, \(b_{x}\)↦\(b′_{x}\) defines a homomorphism of the image M₀=\{\(b_{x}\):x∈L\} to itself. It takes each generator of a cyclic subgroup to another generator of that same subgroup, so it is an automorphism on every such subgroup, hence on the whole image. On any finite abelian subgroup of M₀ this automorphism is one scalar unit modulo its exponent. To see this for a p-group choose generators of independent cyclic factors; applying the assertion on their cyclic sum forces the individual exponents to agree modulo the smaller order. One exponent for a largest factor works on all, and the Chinese remainder theorem joins the prime parts. The closed subsets of Ẑˣ defined by agreeing on each finite subgroup consequently have the finite intersection property. Compactness gives one u with b′=\(b^{u}\) on all of L.
+
+Conversely one may choose a single μ∞-valued representative σ on L since μ∞ is divisible and every value of the alternating pairing lies in μ∞. The standard multiplier classification of abelian groups follows from H₂(L;ℤ)=Λ²L and the universal coefficient sequence. The two global representatives may be taken as σ and its u-th power, adjusting by a scalar cochain on all of L simultaneously. On every finite F their projective characters are related by the cyclotomic Galois automorphism u. The finite group extension generated by F and the scalar values of its finite cocycle table suffices for ordinary character theory. Galois conjugation preserves degrees, all restriction and induction multiplicities, and the translations of labels by the commutator character at every named element y∈L. These identifications agree under inclusions of the finite subgroups. At each stage they permute the matrix-UHF summands by a dimension-preserving permutation, hence give ordinary Cu isomorphisms commuting with all inclusion and conjugation maps. Every subgroup of L is an increasing union of its finite subgroups, so Cu continuity yields the same coherent isomorphism on the entire diagram. This proves sharpness even when all inclusions and all transporters are retained, and identifies explicit indistinguishable data whenever \(b^{u}\)≠b.
+
+If one also labels the action of every dual character on the ordinary Cu of the cyclic crossings, the cyclic label set becomes a torsor under the known dual group, with its translations fixed individually. A permutation intertwining all the labelled translations is a translation. Conjugation by y is itself a translation there, so its exact displacement is invariant under any such permutation. These displacements for all x,y recover b with the fixed convention and hence the multiplier. The computation explains when \href{../../supplements/dynamics-projective-character-range/main.pdf\#nameddest=result-recovering-projective-character-tables-and-commutator-phases-from-ordinary-cu}{\emph{Recovering projective character tables and commutator phases from ordinary Cu}}'s generic weak-inner tail can replace extra dual markings by information in the ordinary trace-rank group.
+
+\section{The exact orientation ambiguity for countable abelian dynamics}\hypertarget{result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics}{}\label{result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics}
+
+Let L be any countable abelian group with an element of infinite order. Let L act by norm-inner automorphisms on a fixed UHF algebra \(U_{M}\), and write b(x,y) for the alternating commutator pairing of the implementing multiplier. Within this class of actions, the ordinary bare Cuntz semigroups of the cyclic crossings with their labelled conjugation transporters classify b up to one simultaneous sign. Even the whole ordinary diagram for every subgroup, with all inclusions and conjugations, has exactly this same equivalence relation. A positively oriented infinite cyclic spectrum wherever the pairings are not of order two removes the residual sign. For groups having only torsion, the correct ambiguity is instead one profinite unit, as Section \ref{result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics} proves. \hyperref[result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics]{Complete UHF classification for norm-inner torsion abelian dynamics}
+
+For x of infinite order, the crossed algebra of its cyclic subgroup is C(𝕋,\(U_{M}\)), because a multiplier on ℤ is trivializable. The primitive circle is intrinsic to the ideal lattice of bare Cu. The transporter labelled by y∈L acts on it by rotation through b(x,y), after fixing the convention for the projective commutator and the generator x. A change of scalar implementing unitary changes the choice of origin, with no effect on the rotation. Any common conjugating homeomorphism of the circles preserves every rotation number if orientation preserving, and negates every rotation number if orientation reversing. This follows from the translation numbers of lifts to ℝ. Thus for each infinite-order x the whole character \(b′_{x}\) is either \(b_{x}\) or −\(b_{x}\), in additive character notation.
+
+For t of finite order fix one infinite-order x. If the character \(b_{x}\) has finite order, choose a positive multiple n with \(nb_{x}\)=0. Then nx+t has infinite order, so \(b′_{t}\)=\(b′_{nx+t}\)=±\(b_{nx+t}\)=±\(b_{t}\). If \(b_{x}\) has infinite order, choose its sign ε at x. An opposite sign at nx+t would give 2\(nb_{x}\)=±\(b_{t}\)±\(b′_{t}\) of finite order, impossible. Therefore \(b′_{t}\)=ε\(b_{t}\) in this case as well. Every element of L now belongs to one of the two subgroups ker(b′−b) and ker(b′+b), where b,b′ are viewed as homomorphisms into the character group of L. No group is a union of two proper subgroups, since the sum of elements chosen from opposite differences lies in neither. It follows that one sign works for all x,y. This argument allows an infinite-order element with trivial pairing and does not require nondegeneracy or finite rank.
+
+Conversely, equal multiplier classes differ by a global scalar coboundary and give the same identified subgroup diagrams. To treat the negative class, choose a normalized scalar cocycle σ on L and its complex conjugate. On the twisted group algebras, conjugate all scalar coefficients and send each canonical group symbol to the symbol with the same label. This defines a conjugate-linear isometric ∗-isomorphism for every subgroup at once, compatible with inclusions and all conjugations by group symbols. Tensor it with a fixed conjugate-linear real structure of \(U_{M}\), available by matrix entrywise conjugation in a tensor model. A conjugate-linear ∗-isomorphism induces an ordinary Cu isomorphism, since positive approximation, stabilization, order and addition are preserved. For arbitrary implementing systems the coefficient parts of the conjugation maps are inner and hence induce the identity on Cu. Thus these ordinary diagrams agree even if the oppositely oriented classes are distinct.
+
+If b has some value of order greater than two, there is an infinite-order x for which the character \(b_{x}\) has such a value. Otherwise all pairings attached to infinite-order elements would have exponent at most two, and evaluating at nx+t as above with n even would give the same for each torsion t. Marking orientation of a single such cyclic spectrum forces its sign to agree, proving full recovery of the multiplier class. Orienting every infinite cyclic spectrum is an input that works uniformly without knowing which element detects the sign. This gives a direct role for the circle Dirac orientation in a problem where even ordinary Cu with all subgroup and transporter maps loses a sign. For example use L=ℤ² and a clock and shift of order p\textgreater2 inside Q. The two conjugate scalar commutator phases give indistinguishable entire ordinary diagrams and distinct oriented rotation numbers.
+
+\section{Simple fibre classification for all countable abelian norm-inner systems on Q}\hypertarget{result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q}{}\label{result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q}
+
+Let L be a countable abelian group with multiplier σ and alternating commutator b. The multiplier is implemented by unitaries of Q exactly when every b(x,y) is a root of unity. For such a multiplier let R=rad b and r=\(dim_{ℚ}\)((L/R)⊗ℚ). Every fibre of the ordinary crossed algebra of the resulting norm-inner action, over the central character space X=Ŕ, is the same simple unital classifiable algebra \(D_{r}\). For r=0 take D₀=Q. For positive r one can take the tensor product of r copies of the dyadic Bunce--Deddens algebra with one copy of Q, using a countably infinite tensor product if r is infinite. When Ĺ→Ŕ admits a continuous section, in particular whenever R is a torsion group, the whole crossed algebra is C(X,\(D_{r}\)). No finite-generation, torsion-splitting or global lift of the cocycle to real values is assumed. \hyperref[result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics]{Complete UHF classification for norm-inner torsion abelian dynamics} · \hyperref[result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics]{The exact orientation ambiguity for countable abelian dynamics}
+
+\paragraph{Implementability and central fibres}\hypertarget{implementability-and-central-fibres}{}\label{implementability-and-central-fibres}
+
+Every pair of unitaries in Q has ordinary commutator determinant zero modulo τK₀(Q)=ℚ, since K₁(Q)=0. Thus a scalar commutator is a rational phase. Conversely for a finitely generated H≤L the rational-valued commutator has a central finite-index subgroup: finitely many pairings of generators have one common finite denominator. Choose a free finite-index subgroup J inside that centre and rephase the symbols on J to be an ordinary representation. The finite regular representation over \(C^{*}\)(J) embeds \(C^{*}\)(H,σ) into matrices over C(Ĵ). The canonical group trace is the normalized matrix trace followed by Haar integration on Ĵ. Projection ranks on this connected torus are integers, so its K₀ range is rational. Every projection class is represented on a finitely generated stage in the inductive limit. The full algebra is separable unital nuclear UCT (the stages are finite over tori, as below), with faithful amenable canonical trace. The unital trace-preserving embedding into Q now follows from the specified K₀ AF embedding theorem, using the rational rank map. The sign of the implementing cocycle versus the crossed symbol is immaterial in the following results. \href{https://annals.math.princeton.edu/2020/192-2/p01}{Schafhauser}
+
+The central \(C^{*}\)-subalgebra from R becomes C(X) after a rephasing on R. At a central character χ the quotient has one canonical symbol for each coset of R, with the induced scalar multiplier on P=L/R obtained by picking representatives and applying χ to their central products. This identifies the universal quotient with \(C^{*}\)(P,\(σ_{χ}\)). Its alternating pairing is the nondegenerate form induced by b, independent of χ, and is rational at each pair. The nondegenerate twisted algebra is simple and has exactly the coefficient trace. Indeed finite Fourier sums can be averaged in norm to their scalar term by conjugating by group unitaries: for each nonidentity support term choose a commutator witness, use sufficiently long powers to average the resulting nontrivial phase to zero, and compose the finitely many contractions. Traces therefore vanish off the identity. For a nonzero positive element in an ideal, faithfulness gives positive scalar trace and finite approximation lets these averages approximate an invertible scalar multiple of the unit. This proves simplicity. The trace is faithful by amenability and the regular representation.
+
+\paragraph{Integral groups can twist, but rational ranks are exact}\hypertarget{integral-groups-can-twist-but-rational-ranks-are-exact}{}\label{integral-groups-can-twist-but-rational-ranks-are-exact}
+
+For finitely generated H≤P put T=tor H and choose a central finite-index free lattice J≤H as above. The spectrum of the centre of \(C^{*}\)(H,\(σ_{χ}\)) is the character group of its full radical \(R_{H}\) after rephasing, a finite disjoint union of tori of dimension s=rank H. The algebra is an Azumaya field on each torus. In fact restriction of characters Ĥ→R̂\ensuremath{_{H}} is a finite covering; lifting a character locally identifies its fibre with the fixed twisted simple matrix algebra of H/\(R_{H}\). Each Azumaya field has torsion Dixmier--Douady class, zero on a torus because its third integral cohomology is torsion-free. Hence its algebra is the endomorphisms of a vector bundle E on that torus. The central lattice map \(K_{*}\)(\(C^{*}\)(J))\ensuremath{_{ℚ}}→\(K_{*}\)(one component)\ensuremath{_{ℚ}} is an isomorphism: the torus map to Ĵ is a finite isogeny up to translation, and Morita identification multiplies by the class of E, invertible rationally since its rank is positive and the reduced rational ideal is nilpotent. This provides the rational identification simultaneously for all components.
+
+The commutator characters of elements of P induce on H all characters of the finite group T on restriction. Indeed the annihilator of their image in T is trivial by nondegeneracy. They therefore permute the components labelled by characters of tor(\(R_{H}\)) transitively. Conjugation by these elements becomes inner in the full algebra; on the central J subalgebra their action is translation of Ĵ, homotopic to the identity. In the rational central-lattice identification they permute the component copies without changing a vector inside the copy. Consequently the image from H in global K has dimension at most the even or odd exterior dimension of \(ℚ^{s}\). For s=0 these dimensions are one and zero.
+
+The central J classes always survive. In any larger finitely generated H′, replace J by its finite-index sublattice J′=J∩rad(b\textbar H′). Its inclusion into J is a rational K-isomorphism. The pullback on each torus component of R̂\ensuremath{_{H}}′ to Ĵ′ is injective on rational exterior algebras by the injectivity of J′⊗ℚ→\(R_{H′}\)⊗ℚ. The same nonzero-rank Azumaya unit factor leaves it injective. Different choices of the central scalar splittings add only character translations, hence leave these conclusions intact. It follows that the preceding dimension bound on the image from H is exactly attained. Taking an increasing exhaustion yields dimension \(2^{r−1}\) in each parity if 0\textless r\textless∞, countably infinite dimension in each parity if r is infinite, and dimensions one and zero for r=0.
+
+Tensoring by Q makes these into rational vector spaces. The unique trace takes values in ℚ on K₀ and attains all of ℚ. The unit has trace one, and strict comparison gives positivity exactly at positive trace. The simple unital finite nuclear Q-stable UCT classification theorem therefore identifies all algebras with this same r. A concrete model follows from P₁=ℤ⊕\(C_{2^∞}\) with the evaluation commutator between the two factors. Its twisted algebra is the dyadic odometer crossed product, the dyadic Bunce--Deddens algebra. Direct sums of r copies have the orthogonal sum form, giving exactly the asserted tensor model, including countably many factors. These conclusions concern the tracially rationalized algebra and do not assert that the integral unamplified K-theory is untwisted.
+
+If a continuous section s:X→Ĺ exists, the gauge transported neutral-fibre map on a group symbol \(u_{l}\) is the continuous function χ↦s(χ)(l)q₀(\(u_{l}\)), where q₀ evaluates at the neutral central character. Its restriction to C(X) is the identity in the chosen convention, and it is an isomorphism on every fibre. The resulting C(X)-linear homomorphism is onto by the fibrewise norm criterion and partitions of unity, and is injective since the fibres detect the norm. A section exists for torsion R because the base is compact metrizable zero-dimensional and character restriction is an open surjection of compact metrizable groups (use the zero-dimensional selection theorem or nested clopen choices). Over such a base, Cu is exactly the lower semicontinuous functions into the fibre Cu, using finite clopen partitions. Consequently the unmarked output is classified by the finite cardinality of R or the Cantor alternative and by the even rational rank computed above. The r=0 and r=1 cases have identical fibre Cu and distinct K₁. For a base of positive dimension retaining the algebra C(X,\(D_{r}\)) also retains any possible circle bundle effects on Cu. Section \ref{result-central-field-trivialization-without-sections-or-dimension-bounds} removes the section assumption in the important case r=0.
+
+\section{Central field trivialization without sections or dimension bounds}\hypertarget{result-central-field-trivialization-without-sections-or-dimension-bounds}{}\label{result-central-field-trivialization-without-sections-or-dimension-bounds}
+
+Let L be a countable abelian group with multiplier σ and radical R, and assume P=L/R is torsion. The groups L and R can have arbitrary torsion-free rank. With X=Ŕ and a scalar rephasing on R, there is a unital C(X)-linear isomorphism Q⊗\(C^{*}\)(L,σ)≅C(X,Q). This includes arbitrary nonsplit radical extensions and arbitrary covering dimension of X. Thus for a norm-inner action on fixed Q the homeomorphism type of X alone is necessary and sufficient for the unmarked global crossed Cu within this class. The same result holds with an infinite-type UHF algebra U replacing Q when all primes dividing element orders of P occur in U. It is an explicit finite Fourier argument and does not require a general triviality theorem over an infinite-dimensional base. \hyperref[result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics]{Complete UHF classification for norm-inner torsion abelian dynamics} · \hyperref[result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q]{Simple fibre classification for all countable abelian norm-inner systems on Q}
+
+\paragraph{Regular matrices over the centre}\hypertarget{regular-matrices-over-the-centre}{}\label{regular-matrices-over-the-centre}
+
+Write A=\(C^{*}\)(L,σ). Choose an increasing exhaustion of the torsion abelian P by finite groups F. Over each F the preimage subalgebra \(A_{F}\) contains C(X) centrally and is freely spanned over it by lifts \(v_{f}\), f∈F, including \(v_{e}\)=1. The products obey \(v_{f}\)\(v_{t}\)=z(f,t)\(v_{f+t}\) for central unitaries z(f,t) encoding the chosen lifts, the σ-phases and the radical characters. Via the coefficient conditional expectation onto C(X) the \(v_{f}\) form an orthonormal C(X)-basis. The left regular matrix \(j_{F}\):\(A_{F}\)→M\textsubscript{\ensuremath{|F|}}(C(X)) therefore has \(j_{F}\)(\(v_{f}\))\(e_{t}\)=z(f,t)\(e_{f+t}\). It is a faithful unital C(X)-homomorphism.
+
+For F≤K the right multiplications by the unitary lifts of representatives of K/F split the regular C(X)-module \(A_{K}\) into copies of \(A_{F}\). They commute with left multiplication by \(A_{F}\), are C(X)-linear and identify the respective C(X)-valued inner products. Choose successive orthonormal bases by right multiplying the preceding one on each coset. Then \(j_{K}\) restricted to \(A_{F}\) is exactly the direct sum of \textbar K:F\textbar{} copies of \(j_{F}\) in these bases. In particular there is one unital C(X)-linear regular embedding j:A→C(X)⊗U₀, where U₀ is the matrix limit of sizes \textbar F\textbar. Changing the bases from the simple \(v_{f}\) bases conjugates by a C(X)-unitary and preserves all the calculations below. Multiplication of the central phase factors is part of the matrix representation, so no continuous lifting of a character from R to L has been assumed.
+
+\paragraph{The conjugating unitaries}\hypertarget{the-conjugating-unitaries}{}\label{the-conjugating-unitaries}
+
+For each finite F the map P→F̂ defined by pairing against F is onto. Its image is a subgroup of the finite dual, and its annihilator in F consists of elements pairing trivially with all P, hence is zero. Thus every character χ of F is implemented on \(A_{F}\) by conjugation by a unitary symbol from A. Consequently the repeated inclusion a↦a⊗1\textsubscript{\ensuremath{|F|}} of \(A_{F}\) into M\textsubscript{\ensuremath{|F|}}(A) is unitarily equivalent to a↦\(diag_{χ}\)(χ·a), where χ·\(v_{f}\)=χ(f)\(v_{f}\). A scalar Fourier transform takes the latter representation on \(v_{f}\) to \(v_{f}\)⊗\(λ_{f}\). Conjugate it on the left by \(diag_{t}\)(\(v_{t}\)∗) and on the right by its adjoint. The matrix entry from t to f+t becomes \(v_{f+t}\)∗\(v_{f}\)\(v_{t}\)=z(f,t). Thus, simultaneously on all elements of \(A_{F}\), the amplified inclusion is unitarily equivalent inside M\textsubscript{\ensuremath{|F|}}(A) to the purely central regular matrix \(j_{F}\). Every step fixes C(X) pointwise.
+
+Let U be the stated infinite-type UHF algebra. Its matrix sizes absorb U₀ and allow a unital isomorphism U₀⊗U≅U. The regular embedding tensored with U gives ψ:A⊗U→C(X)⊗U, and the central coefficient inclusion gives φ:C(X)⊗U→A⊗U. The composition ψφ is uniformly approximately unitarily equivalent to the identity, since it is the identity on C(X) and a constant unital endomorphism of U, which can be matched on each finite matrix algebra by a unitary of U. To compare φψ with the identity, fix one finite \(A_{F}\) and one finite matrix subalgebra \(M_{d}\)⊂U. The images of \(j_{F}\)'s matrix units and of \(M_{d}\) under the chosen U₀⊗U≅U are commuting full matrix systems. A unitary of U identifies their product with a standard M\textsubscript{\ensuremath{|F|}}⊗\(M_{d}\) in which the second factor is the original \(M_{d}\). This uses equality of ranks for matrix embeddings in U and availability of the required independent finite factor. The preceding Fourier conjugacy, acting on A and the first matrix factor, fixes the second. It makes φψ and the identity agree on \(A_{F}\)⊗\(M_{d}\), up to the C(X)-matrix basis change already described. Density proves approximate unitary equivalence on the full algebra.
+
+The two embeddings are approximate inverses by inner conjugacies. The usual back-and-forth unitary intertwining on increasing finite sets gives a unital isomorphism. All inner corrections commute with C(X), so it is C(X)-linear. The hypotheses are essential to this particular matrix absorption argument: without rational or suitable infinite-type absorption the finite-stage vector bundles and matrix ranks can be nontrivial. For finitely generated L and norm-inner Q-actions the commutator is automatically rational at every pair and therefore has finite quotient P. In particular all norm-inner ℤᵈ-actions on Q give the same global algebra C(𝕋ᵈ,Q), although their conjugation maps on the cyclic subgroup crossings distinguish the alternating pairing up to sign by Section \ref{result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics}. In general the bare Cu necessity follows because its ideal lattice recovers the primitive space X, and sufficiency follows from the explicit algebra isomorphism. \hyperref[result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics]{The exact orientation ambiguity for countable abelian dynamics}
+
+\section{Complete central splitting and global Cu classification for abelian norm-inner Q-actions}\hypertarget{result-complete-central-splitting-and-global-cu-classification-for-abelian-norm-inner-q-actions}{}\label{result-complete-central-splitting-and-global-cu-classification-for-abelian-norm-inner-q-actions}
+
+Let L be any countable abelian group, σ a scalar multiplier, R the radical of its commutator bicharacter, P=L/R and X=Ŕ. Choose a multiplier σ₀ on P with that nondegenerate quotient bicharacter. There is a unital C(X)-linear isomorphism Q⊗\(C^{*}\)(L,σ)≅C(X)⊗Q⊗\(C^{*}\)(P,σ₀). This remains true for irrational as well as rational commutator values, infinite-dimensional base and nonsplit central extension. For the ordinary norm-inner action on Q, Section \ref{result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q} shows that the admissible multipliers are exactly those with rational commutator phases at every pair, and the simple rationalized fibre is the known algebra \(D_{r}\) indexed by r=\(rank_{ℚ}\) P. Consequently the complete ordinary crossed algebra for every such action is C(X,\(D_{r}\)). The following proof replaces the existence of a continuous section Ĺ→X by two explicit embeddings with approximately inner composites. \hyperref[result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q]{Simple fibre classification for all countable abelian norm-inner systems on Q} · \hyperref[result-central-field-trivialization-without-sections-or-dimension-bounds]{Central field trivialization without sections or dimension bounds}
+
+\paragraph{Representing the missing radical characters}\hypertarget{representing-the-missing-radical-characters}{}\label{representing-the-missing-radical-characters}
+
+Because circle coefficients are divisible, the alternating bicharacter determines the multiplier class of an abelian group. One may choose the representative of σ on L to be the inflation of σ₀ along L→P. Denote the symbols in A=\(C^{*}\)(L,σ) by \(u_{l}\) and in B=\(C^{*}\)(P,σ₀) by \(w_{p}\). For r∈R the \(u_{r}\) are genuine central characters, \(u_{l+r}\)=\(u_{l}\) \(u_{r}\), and \(C^{*}\)(R)=C(X).
+
+Choose a countable injective hull I of the abelian group R. It is divisible, the inclusion R⊂I is essential, and T=I/R is torsion: a nonzero cyclic subgroup in I intersects R unless its generator is already torsion in the quotient. Equivalently every element of I has some positive multiple in R. Countability follows from the description of a divisible hull by iterated division and the countability of R. Injectivity extends the inclusion R→I to a homomorphism ρ:L→I. Thus ρ modulo R induces a homomorphism P→T. Neither a group retraction to R nor a choice of roots of functions on X is needed.
+
+Write \(v_{s}\) for the ordinary symbols of \(C^{*}\)(I). There is a unital C(X)-linear embedding j:\(C^{*}\)(I)→C(X,Q) extending the scalar functions of R. Indeed the preimage in I of a finite subgroup F of T gives a free regular module of dimension \textbar F\textbar{} over C(X), with its orthonormal basis indexed by lifts of F and with central unitary multiplication coefficients. Its left regular matrices embed the finite extension over C(X). Upon increasing F, use right multiplication by coset lifts to give the new basis as copies of the old free module. The embeddings of matrices now agree under unital regular amplifications, and along an exhaustion the output UHF embeds unitally in Q. Its coset bases can always be chosen to consist of phases multiplying the single group symbol for each coset. This construction is valid for any abelian extension with torsion quotient and does not use a nondegenerate commutator.
+
+\paragraph{Two central embeddings}\hypertarget{two-central-embeddings}{}\label{two-central-embeddings}
+
+Use independent Q tensor slots whenever products of images are written. The map ψ:A⊗Q→C(X)⊗B⊗Q sends \(u_{l}\) to j(\(v_{ρ(l)}\))\(w_{l+R}\), and sends the extra Q factor to a spare constant slot. Products have the correct multiplier since j is a genuine representation. The reverse map φ:C(X)⊗B⊗Q→A⊗Q fixes the central functions, sends \(w_{l+R}\) to j(\(v_{ρ(l)}\))∗\(u_{l}\), and sends its extra Q to another spare constant slot. Here j uses the centre of A and an independent UHF factor, so it commutes with every \(u_{l}\). Replacing l by l+r contributes the cancelling central factors j(\(v_{r}\))∗\(u_{r}\)=1. Thus the assignment is well-defined, obeys exactly σ₀ and defines a unital homomorphism. Choose fixed identifications of the UHF tensor slots with Q. Both maps fix C(X) and are contractive.
+
+Upon composing in either direction, a tested group unitary acquires a product of two copies j(\(v_{s}\))⊗j(\(v_{s}\))∗, or with both factors inverted, in separate commuting Q slots over the same centre. The auxiliary Q embedding is constant and supported on a further commuting slot. For finitely many tested group elements choose a finite F≤T containing the images of every required s=ρ(l). The discrepancy is a genuine unitary representation of F, since s↦j(\(v_{s}\)) is multiplicative, the two factors commute, and they cancel exactly on R. In the paired coset bases for the regular matrices it permutes (x,y)∈F×F by (x+f,y−f) up to continuous scalar phases. Each orbit of this permutation has \textbar F\textbar{} elements. Choose any coordinate vector on that orbit; acting on it by the genuine F-representation supplies an orthonormal basis of the orbit over C(X). The change of basis is a C(X)-unitary, and in these bases the discrepancy is a direct sum of ordinary regular F-representations. A scalar Fourier transform therefore diagonalizes it to constant characters. Taking adjoints or reversing the two slots only reverses character labels.
+
+Each character χ of F extends to T since the circle group is injective. Composing with P→T makes an ordinary character of P. The characters arising from commutators with elements of P are dense in P̂: their annihilator is precisely the radical of the quotient bicharacter, which is zero. Hence on any finite set of P the χ-gauge, in either sign convention, is arbitrarily well implemented by conjugation by an actual \(w_{y}\). In A use a lift \(u_{l}\) of the same y. Apply these inner corrections on the different diagonal character blocks. They commute with the tested auxiliary finite matrix algebra. A further constant unitary of Q matches the original and composite embeddings of that matrix algebra, placing it in the spare slot and leaving the correction slots independent. Thus the compositions are approximately unitarily equivalent to the identities on finite spans of the group symbols and finite UHF matrices, uniformly in the centre. Density gives the same conclusion on both full algebras. In particular the maps are injective; the usual two-sided approximate intertwining gives an isomorphism which fixes C(X), since every correcting unitary commutes with the centre.
+
+\paragraph{Exact unmarked Cu criterion}\hypertarget{exact-unmarked-cu-criterion}{}\label{exact-unmarked-cu-criterion}
+
+For every admissible norm-inner action on Q the output is C(X,\(D_{r}\)). In Section \ref{result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q} the admissibility proof uses the rational canonical trace on finitely generated stages and a trace-preserving AF embedding. Its necessity is the ordinary determinant obstruction for scalar commutators in Q. The fibres \(D_{r}\) have ordered K₀ a rational vector space of dimension \(2^{r−1}\) at positive finite r, countably infinite dimension for infinite r, and dimension one at r=0. Their trace has range ℚ. They are simple and their K₁ has the same dimension for positive r, while K₁(D₀)=0. Thus if two such unmarked crossed Cu are isomorphic, their primitive spaces are homeomorphic by the ideal lattice, and individual fibre Cu identify the respective even rational ranks. These observations leave only the ambiguity r=0 against r=1.
+
+When X is totally disconnected those two fibre Cu are identical and so are the full Cu, by the pointwise lower-semicontinuous function description on zero-dimensional bases. If X has positive dimension, R has a nontorsion element. A nonzero homomorphism R→ℚ is obtained first on its infinite cyclic subgroup and then extended by divisibility of ℚ. The image V is a torsion-free rank-one abelian group. Its dual Y is a closed one-dimensional connected solenoid in X (including a circle). Its K₀ and K₁ rational dimensions are both one, by its inverse presentation by circles. Any Cu isomorphism identifies the quotient over Y with the quotient over its homeomorphic image. Their groups of compact differences for D₀ and D₁ respectively have rational dimensions one and two by the ordinary Künneth theorem. The quotient algebras are stably finite, so their compact Cuntz classes are projection classes. Taking the Grothendieck group of these classes gives the asserted K₀ comparison. Hence the r=0/1 ambiguity is impossible on a positive-dimensional base.
+
+Conversely matching X and r gives a unital algebra isomorphism; in the exceptional zero-dimensional case the Cu isomorphism preserves the constant unit. This proves the same equivalence criterion for scaled and bare Cu on these systems. For a fixed finite-rank L the rank r equals rank(L) minus dim X and thus the homeomorphism type of X alone characterizes the answer. In contrast, Section \ref{result-complete-uhf-classification-for-norm-inner-torsion-abelian-dynamics} and Section \ref{result-the-exact-orientation-ambiguity-for-countable-abelian-dynamics} compute exactly how much more phase information can be recovered by adding the labelled subgroup and conjugation diagram or the oriented cyclic spectra.
+
+\section{Irrational Pfaffian periods and the complete rational twisted-abelian fibre}\hypertarget{result-irrational-pfaffian-periods-and-the-complete-rational-twisted-abelian-fibre}{}\label{result-irrational-pfaffian-periods-and-the-complete-rational-twisted-abelian-fibre}
+
+Let P be a countable abelian group and b a nondegenerate alternating scalar bicharacter, with associated twisted group algebra B. Write r=\(rank_{ℚ}\)(P). After tensoring by Q, K₀(B) and K₁(B) have dimension \(2^{r−1}\) each at positive finite r, countably infinite dimension in both parities at infinite r, and dimensions one and zero when r=0. The canonical trace range on K₀(B⊗Q) is the ℚ-linear span \(V_{b}\) of 1 and the Pfaffians of all even-dimensional skew submatrices of real lifts of b on finite freely generated subgroups J≤P. This includes arbitrary irrational phases and needs no simultaneous real lift on all of P. B is simple monotracial nuclear UCT and B⊗Q is classifiable. These data determine its unital isomorphism type, taking account also of the dimension of the kernel of its rational trace pairing. For the nondegenerate phase equality check, this last dimension can be computed from the same finite-stage linear maps as the trace itself; it need not be obtained by subtracting two infinite cardinals. \hyperref[result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q]{Simple fibre classification for all countable abelian norm-inner systems on Q}
+
+\paragraph{Transfer over finitely generated subgroups}\hypertarget{transfer-over-finitely-generated-subgroups}{}\label{transfer-over-finitely-generated-subgroups}
+
+Choose a finitely generated subgroup H=J⊕T, with J free abelian and T finite. Write \(B_{H}\) and \(B_{J}\) for the restricted twisted algebras. Induction i on K is induced by inclusion; restriction r₀ uses \(B_{H}\) as a finite free right module over \(B_{J}\) with its coefficient expectation. The two compositions obey r₀i=\(\sum_{t∈T}\)(Ad \(u_{t}\))\ensuremath{_{∗}} and ir₀=\(\sum_{χ∈\widehat{T}}\)(gauge χ)\ensuremath{_{∗}}, where χ is trivial on J. The first identity is decomposition of the restricted left regular module into its \textbar T\textbar{} cosets. For the second, the regular matrix amplified to \(B_{H}\) is equivalent to the direct sum of χ-gauge copies: Fourier transform on T and the diagonal coset lift unitaries identify the two representations. These formulas also follow from finite-index induction and duality for the saturated finite grading. Every Ad \(u_{t}\) restricted to \(B_{J}\) is a gauge rotation by a character of J, homotopic to the identity since J is free and its dual is a torus. Therefore r₀i=\textbar T\textbar·id.
+
+Each χ∈T̂ is realized on T by conjugating with a group unitary from P, since nondegeneracy gives zero annihilator on T. The extra rotation on J is homotopic to the identity on \(B_{H}\) by the connected gauge subgroup dual to J. Therefore the image in global K identifies all the χ-gauge maps. Rationally the image from H is consequently the image from J alone. This gives the upper dimension bound even when the finite-stage free torus has irrational phases.
+
+For any inclusion J₁→J₂ between two finitely generated free abelian groups the induced map on rational twisted K is injective. Choose a skew real lift on J₂ and pull it back to J₁. The simultaneous deformation by real multiples tΘ gives compatible endpoint K-isomorphisms. At t=0 the map is the ordinary exterior-power inclusion, rationally injective. Evaluation K-isomorphism in this special free-lattice deformation also follows by successively writing the continuous torus field as crossed products by ℤ and applying naturality and the five lemma to the Pimsner--Voiculescu sequences. Adjusting representative cocycles by scalar cochains gives the same injectivity. In fact these lattice maps are integrally injective, since integral exterior powers of an inclusion of free lattices are injective. If a bigger H′ has torsion, choose a free complement J₂ to that torsion and replace J₁ temporarily by mJ₁⊂J₂, with m killing the torsion of H′. The finite-index restriction is an isomorphism on rational K, and the map from J₂ to H′ is injective on rational K by the preceding transfer. Thus the rational K from J survives all larger stages. At finite free rank s the two exterior dimensions are \(2^{s−1}\) in positive rank, and one and zero for s=0. Exhaustion proves the assertion, including the infinite-rank case.
+
+\paragraph{The numerical functional}\hypertarget{the-numerical-functional}{}\label{the-numerical-functional}
+
+On matrix projections, restriction to J obeys \(τ_{J}\)(r₀x)=\textbar T\textbar{}\(τ_{H}\)(x) in the unnormalized K₀ convention, as follows from the coefficient trace of the regular matrices. The reverse inclusion preserves the canonical trace. Hence the rational trace range is exactly the span of the ranges on the finitely generated free subgroups. Elliott's trace formula for a noncommutative torus generated by a free lattice gives the integer span of the indicated Pfaffians, including the empty Pfaffian 1. Changing a real lift by an integral skew matrix changes each Pfaffian by an integral linear combination of lower entries and Pfaffians, preserving the span. These are Pfaffians of degree up to half the finite lattice rank, not just pairwise commutator angles. \href{https://ems.press/content/serial-article-files/31010}{Elliott, ∗Operator Algebras and Group Representations∗, vol.~I (1984), pp.~157--184} · \href{https://ems.press/content/serial-article-files/31010}{Chakraborty, Theorem 3.5 and Corollary 3.6 (Elliott’s trace formula)}
+
+At each chosen finite free lattice, one can retain the complete rational trace map on its exterior K-space rather than just its range. The kernel dimension in the direct limit is the supremum of these finite kernel dimensions. Indeed all the finite-stage free K-spaces inject globally; the preceding transfer shows their images cover global rational K as a directed union after using the larger finite free complements. Equalities and trace-zero can thus be tested on a finite free stage, and directed finite-dimensional rank gives the stated supremum. Simplicity and unique trace follow from the commutator averaging argument in Section \ref{result-simple-fibre-classification-for-all-countable-abelian-norm-inner-systems-on-q} without any rationality restriction. Nuclearity is immediate from amenability, and the UCT follows from finite-stage bootstrap for twisted finitely generated abelian groups. For instance first cross by the finite T to get its finite-dimensional projective algebra, then iteratively by the free generators of J, adjusting the residual twisted actions by the usual cyclic untwists. Jiang--Su stability after rational UHF amplification and the classification theorem give the claimed fibre description. The trace determines positivity and K₁ has the dimension already calculated. \href{https://arxiv.org/abs/2307.06480}{Unital classification}
+
+\section{Exact scalar-phase range and crossed reconstruction on simple rationally stable coefficients}\hypertarget{result-exact-scalar-phase-range-and-crossed-reconstruction-on-simple-rationally-stable-coefficients}{}\label{result-exact-scalar-phase-range-and-crossed-reconstruction-on-simple-rationally-stable-coefficients}
+
+Let A be separable unital simple finite exact, Q-stable, with tracial states, and L any countable abelian discrete group. Let b be an alternating bicharacter on L, R its radical, P=L/R and B the simple twisted group algebra of the nondegenerate quotient bicharacter on P. Form the rational Pfaffian period space \(V_{b}\) of \hyperref[result-irrational-pfaffian-periods-and-the-complete-rational-twisted-abelian-fibre]{Irrational Pfaffian periods and the complete rational twisted-abelian fibre}. There is a norm-inner action on A with commutator bicharacter b precisely when every constant function with value in \(V_{b}\) belongs to \(ρ_{A}\) K₀(A) in Aff T(A). One need not assume a unique trace, the UCT or a prescribed approximate action to decide this question.
+
+The multiplier cohomology of a discrete abelian group with divisible circle coefficients is its alternating bicharacter group. Accordingly we can inflate a chosen multiplier on P to L and absorb a scalar coboundary in implementers. If b occurs on A there is a unital homomorphism from the corresponding twisted group algebra of L into A. Tensor with Q. The C(R̂)-linear trivialization of \hyperref[result-complete-central-splitting-and-global-cu-classification-for-abelian-norm-inner-q-actions]{Complete central splitting and global Cu classification for abelian norm-inner Q-actions} produces a unital copy of B⊗Q in the rationalized source, including in the case when central characters had not been scalar in the original representation. Its trace is unique. Thus each trace of A takes the same value on every image K₀ class from this copy. The Q-stability identification of the ranks for A→A⊗Q proves necessity.
+
+For sufficiency let C be a simple unital AF algebra with scaled K₀=(\(V_{b}\),\(V_{b}\)∩ℝ₊,1). This countable rational subgroup is dense in ℝ and has the displayed simple dimension order with unique trace. Schafhauser's specified K₀ embedding theorem gives B⊗Q→C, taking K₀ to its canonical trace. The algebra B⊗Q is nuclear UCT and its trace faithful. Choose a ℚ-linear section on the constant subspace \(V_{b}\) of the rank map into K₀(A), lifting 1 to {[}\(1_{A}\){]}. It is order preserving: every strictly positive constant is uniformly positive on all traces and A has strict comparison; a difference of projections with strictly positive rank is a positive K₀ class. A is stably finite and Jiang--Su stable, hence has stable rank one. Build the actual unital homomorphism C→A by finite-dimensional matrix units with these K₀ labels. At any finite stage positive labels are represented by subprojections of 1 with their specified multiplicities and orthogonal sum 1, by cancellation; any two such matrix-stage maps are unitarily conjugate. The limit is injective by simplicity. Composing and mapping the twisted L algebra to B using the inflation and the neutral central character gives the projective representation and the required action. \href{https://annals.math.princeton.edu/2020/192-2/p01}{Schafhauser, Theorem D}
+
+\paragraph{Reconstruction of the crossing}\hypertarget{reconstruction-of-the-crossing}{}\label{reconstruction-of-the-crossing}
+
+Suppose additionally that A is nuclear UCT. The unital crossed product is isomorphic to C(R̂)⊗F where F=A⊗B⊗Q, using the inverse commutator form for the crossed algebra; its Pfaffian spaces and K dimensions are the same. Norm-inner untwisting separates A as a factor, and Q-stability permits Section \ref{result-complete-central-splitting-and-global-cu-classification-for-abelian-norm-inner-q-actions}'s C(R̂)-linear trivialization. F is again simple finite separable nuclear Q-stable UCT. Any trace on F is uniquely the product of its restriction to A and the unique trace of B⊗Q: slicing on a positive element of A gives a positive tracial functional on the second factor. The rational Künneth formulas compute both K-groups from A and B; on even×even products the pairing is \(ρ_{A}\)(x)\(τ_{B}\)(y), while odd×odd trace pairings vanish by the exterior product of two circle generators and the reduced Bott bundle of rank zero. Thus this formula, together with the scale unit, determines the fibre and crossing up to unital isomorphism.
+
+For two such reconstructions, bare Cu recovers the base up to homeomorphism as the primitive space and the stable Cu of the simple fibre as its point quotient. If the base is positive dimensional it also recovers the rational K₁ of the fibre. Indeed when rank R\textgreater0, choose a nonzero group map R→ℚ (extend a nonzero character from an infinite cyclic subgroup by injectivity) and put U=image. Duality supplies a closed rank-one solenoid Y=Û⊂R̂, connected with K⁰(Y)=ℤ, K¹(Y)=U. Quotienting by its open complement and taking the kernel on compact Grothendieck groups of evaluation at any one point yields U⊗K₁(F), isomorphic as a group to K₁(F). A homeomorphism transports Y and its point to homeomorphic subspaces, so this is an intrinsic test without a given group operation on R̂. Conversely stable Cu agreement of the simple fibres gives agreement of their stable ordered K₀, trace simplex cone and rank pairing. Choose matching full compact corners to fix scales; for positive-dimensional base add K₁ agreement and apply simple classification. In dimension zero the pointwise description of Cu(C(X,F)) needs only Cu(F) (clopen approximation on compact zero-dimensional X). These give necessary and sufficient unmarked Cu conditions. An explicit unit must be retained for unital isomorphism.
+
+\paragraph{A sharp bound on finite tests}\hypertarget{a-sharp-bound-on-finite-tests}{}\label{a-sharp-bound-on-finite-tests}
+
+For each m≥2 take 2m free generators and m independent symplectic 2×2 blocks of alternating angles \(θ_{i}\) algebraically independent over ℚ. Let A be simple unital AF with K₀ equal to the rational span of the proper square-free monomials in these angles, ordered as a subgroup of ℝ with unit 1. It is Q-stable and has one trace. On every subgroup of rank at most 2m−1 the Pfaffian periods are sums of square-free monomials of degree \textless m, by exterior powers of the original block form. Thus every one of these restrictions is realizable on A. The degree-m Pfaffian on all generators is their product, absent by algebraic independence. The full bicharacter cannot occur. This distinguishes true existence of a common action on A from existence on each of arbitrarily high but bounded rank tests.
+
+\section{Integral lifts for torsion-free abelian phases and a p-adic obstruction on fixed AF coefficients}\hypertarget{result-integral-lifts-for-torsion-free-abelian-phases-and-a-p-adic-obstruction-on-fixed-af-coefficients}{}\label{result-integral-lifts-for-torsion-free-abelian-phases-and-a-p-adic-obstruction-on-fixed-af-coefficients}
+
+Let L be countable torsion-free abelian, let σ be a scalar multiplier, and put D=\(C^{*}\)(L,σ) with its canonical trace τ. A separable unital simple nuclear stably finite Jiang--Su-stable target A with traces admits a norm-inner action with this multiplier class exactly when there exists a group map f₀:K₀(D)→K₀(A) taking the unit to the unit and satisfying \(ρ_{A}\)(f₀x)=\(τ_{*}\)(x) as a constant affine function for all x. The source K-group and functional admit a lattice computation below. This integral lift cannot in general be replaced by membership of each individual Pfaffian in the target trace range, even when A is simple AF and every finitely generated subgroup test passes.
+
+\paragraph{Realization}\hypertarget{realization}{}\label{realization}
+
+A norm-inner action with the prescribed class is equivalent by its implementers to a unital representation of D. Every trace of D agrees with τ on projections: the gauge action of the connected compact group L̂ is pointwise trivial on discrete K₀ (norm continuity on every projection), and Haar averaging a trace gives τ by its Fourier coefficients. This proves necessity even when the representation has a kernel.
+
+For sufficiency use the unital homomorphism existence theorem of Carrión, Gabe, Schafhauser, Tikuisis and White. D is nuclear UCT as a direct limit of noncommutative tori. Its canonical trace is faithful. Choose the trace map from T(A) constantly to τ, integral K-map (f₀,0), and a UCT lift giving the total K-map. Both source K-groups are torsion-free: at finite free lattices they are integral exterior groups, and lattice inclusions are injective by simultaneously deforming a real skew lift on the larger lattice and its pullback on the smaller one to 0. Therefore all mod-n source K-classes lift from integral reduction. On the connected Hausdorff determinant term evaluate an affine function at τ and use this constant function on T(A), a compatible map modulo closed periods by the lifting hypothesis. Extend over the split Thomsen sequence with zero on a chosen splitting of K₁(D), noting that the connected quotient is divisible. The secondary maps ζ⁽ⁿ⁾ on the entire source reduce to {[}p{]}↦{[}exp(2πip/n){]} because its K₁ is torsion-free; they commute precisely by the constant rank condition. All trace positivity and faithfulness requirements are met by this τ. The unital existence theorem gives a genuine embedding of D, hence implementers in A. This argument has no UCT assumption on the target beyond the hypotheses required of the simple finite nuclear Jiang--Su-stable target in the cited homomorphism theorem. \href{https://arxiv.org/abs/2307.06480}{CGSTW} · \href{https://arxiv.org/abs/2307.06480v4}{Carrión--Gabe--Schafhauser--Tikuisis--White, Proposition 3.12}
+
+For a cofinal chain of free finite lattices \(J_{j}\) take skew real lifts \(Θ_{j}\) of σ. Deformation to 0 identifies their K-groups with Λ∗\(J_{j}\). The inclusion K-map is the usual exterior inclusion after correcting the source for the integral alternating defect \(Θ_{j}\)−\(A_{j}\)∗\(Θ_{j+1}\) (\(A_{j}\) denotes the lattice inclusion). The correction is the exponential of contraction by that integral alternating matrix, in the convention in which the image of a degree-two generator has trace its θ-entry. This follows by separating the simultaneous lattice deformation from the integral-parameter torus monodromy, generated by the degree-two contractions; these commute and their squares on a single pair vanish. Corresponding scalar rephasings are connected gauge rotations at these free stages and do not affect K. Equivalently one may directly keep the compatible actual Fourier inclusions on the finite lattices and use PV. The traces are the stage Pfaffian functionals. Thus the lifting problem, including the full integral extension, is given by coefficient and group data. \href{https://arxiv.org/abs/0810.0111}{Echterhoff, Nest and Oyono-Oyono, §6}
+
+\paragraph{All finite periods can lift while the global action fails}\hypertarget{all-finite-periods-can-lift-while-the-global-action-fails}{}\label{all-finite-periods-can-lift-while-the-global-action-fails}
+
+Fix an odd or even prime p, let P=ℤ{[}1/p{]}, and L=P⊕ℤ. For each p-adic unit t choose phases on the nth lattice generated by (p⁻ⁿ,0),(0,1) with angle \(θ_{n}\)=(t mod pⁿ)/pⁿ, using 0≤(t mod pⁿ)\textless pⁿ. Then p\(θ_{n+1}\)−\(θ_{n}\) is an integer, so these define a compatible bicharacter. Take the unit class (1,0) and the Bott coordinate (\(θ_{n}\),p⁻ⁿ). Consecutive inclusions fix the unit and send the old Bott element to p times the new one plus (\(θ_{n}\)−p\(θ_{n+1}\)) units. The K₀ limit with trace u is \(G_{t}\)=\{(u,v)∈P²:u−tv∈\(ℤ_{p}\)\}. Indeed at denominator pⁿ the congruence describes exactly the subgroup generated by (1,0) and (\(θ_{n}\),p⁻ⁿ); the union gives the asserted formula. Its trace range is P.
+
+Fix another p-adic unit s, and take the simple unital AF algebra \(A_{s}\) with dimension group \(G_{s}\), positive cone 0 together with u\textgreater0, and order unit (1,0). Its unique state is u, since the trace range P is dense and strict positivity defines the cone. Interpolation follows by choosing a trace strictly between any distinct upper and lower bounds or using equality when bounds coincide; all other dimension group properties follow from the displayed embedding in ℚ². At every finitely generated subgroup the unit and Bott coordinate can be lifted independently using the full trace range P. At full L a pointed rank-preserving group hom \(G_{t}\)→\(G_{s}\) necessarily extends ℚ-linearly to (u,v)↦(u,cv), by preservation of both first coordinate and unit. Its trace-kernel map is ℤ→ℤ, hence c∈ℤ. Taking v=p⁻ⁿ and u=\(θ_{n}\) shows (t−sc)p⁻ⁿ∈\(ℤ_{p}\) for every n.~Thus t=sc. Conversely this equality gives the required hom directly. We have therefore determined the full range at the fixed coefficient \(A_{s}\): exactly those tested p-adic units that are integer multiples of s occur, though they all give the same individual period range, and every finite-subgroup-of-generators test is realizable. \hyperref[result-exact-scalar-phase-range-and-crossed-reconstruction-on-simple-rationally-stable-coefficients]{Exact scalar-phase range and crossed reconstruction on simple rationally stable coefficients}
+
+\section{Exact fixed central-inner-kernel range on Q and O₂ for one two-generator Hall group}\hypertarget{result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}{}\label{result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}
+
+\textbf{Theorem.} Fix one two-generated, torsion-free, amenable Hall group G with centre N=ℚ and quotient H=ℤ wr ℤ. For all genuine actions on the universal UHF algebra Q whose norm-inner subgroup is exactly this N, the possible primitive spaces of the full and reduced crossed products are precisely the duals Â of the nonzero additive subgroups A≤ℚ, up to homeomorphism. On unital O₂ the same list includes A=0, so the point is possible there. Every member in both lists has a realization with the very same homomorphism G→Out of the fixed coefficient, hence the literally same action of G on its norm central sequence algebra and the same coefficient Cu and ordinary unitary-abelianization arrows. The cyclic restrictions are exterior equivalent and the actions are homotopic. In the O₂ realizations the actual crossed algebra is C(Â,O₂). Thus the distinction in rational and arbitrary projective phases has a direct effect on crossed-product reconstruction.
+
+\textbf{The invariant from a fixed action.} Since ∧²ℚ=0, H²(ℚ,𝕋)=0 by universal coefficients for divisible coefficients. Inner implementers can be chosen as a genuine unitary representation n↦\(u_{n}\) of N in the coefficient D. For g∈G, centrality implies \(α_{g}\)(\(u_{n}\))=\(ε_{g}\)(n)\(u_{n}\) with a character \(ε_{g}\) of N. These characters give a homomorphism on G, trivial on N, unchanged by multiplying \(u_{n}\) by a scalar character. The first crossed algebra D⋊N is D⊗C(\(\widehat N\)); use \(u_{n}\)∗\(λ_{n}\) as its character-valued regular units. The residual twisted H-action has translation action by the \(ε_{g}\) on \(\widehat N\), up to simultaneous inversion. The crossed ideal lattice is precisely its invariant open lattice, equivalently O(Â) for A=⋂\ensuremath{_{g}} ker \(ε_{g}\). To see ideal separation, after passing to each invariant closed subset, all nontrivial residual elements either translate by a nonidentity character, moving every point, or fix the base and act by the norm-outer automorphism \(α_{g}\) on the simple coefficient. In the former case a local scalar cutoff separates an evaluation point from its translate. In the latter case Kishimoto's simple-coefficient compression suppresses finitely many off-diagonal terms simultaneously while preserving the large diagonal term at that point. After shrinking the scalar cutoff one obtains residual intersection in every invariant quotient. The argument is unchanged for the residual cocycle; alternatively use Packer--Raeburn and residual proper outerness. Exactness of H follows from amenability. Since orbit closures are precisely the cosets of the closed subgroup generated by the \(ε_{g}\), the invariant opens are the opens of the compact Hausdorff quotient and its dual group is exactly A. This argument uses only simplicity of Q or O₂ for the ideal calculation. \href{../../supplements/dynamics-full-and-reduced/main.pdf\#nameddest=result-all-actions-on-simple-kirchberg-coefficients-with-exact-outer-quotient-and-the-abelian-range}{Inner-kernel reconstruction}.
+
+On Q, apply its invariant ordinary trace determinant U(Q)→ℝ/ℚ to \(α_{g}\)(\(u_{n}\))=\(ε_{g}\)(n)\(u_{n}\). The determinant is automorphism invariant since K₁(Q)=0 and the unique trace is invariant. Hence each \(ε_{g}\)(n) lies in ℚ/ℤ. With finitely many generators for G choose a common positive integer m killing every \(ε_{g}\)(1) on the generators. Then mℤ⊂A. Consequently a simple crossed algebra cannot occur with this fixed central inner subgroup on Q. For O₂ no such restriction follows.
+
+\textbf{Clearing the associativity obstruction.} Write H=L⋊ℤ for L=\(⊕_{i∈ℤ}\)ℤ with shift, let ℓ:H→ℤ be the shift exponent, and write G in central section coordinates with multiplication (n,h)(m,j)=(n+m+k(h,j),hj). The existence of the Hall group with this centre and quotient is recorded in \href{../../supplements/dynamics-full-and-reduced/main.pdf\#nameddest=result-every-compact-metrizable-abelian-primitive-space-on-one-two-generator-group-and-unital-o2}{\emph{Every compact metrizable abelian primitive space on one two-generator group and unital O₂}}. For a homomorphism χ:ℚ→D₀, where D₀=ℚ/ℤ or 𝕋 additively, put b((n,h),(m,j))=ℓ(h)χ(m). Its coboundary is the inflation of the normalized three-cocycle ℓ(h)χ(k(j,l)) on H. This class vanishes on L because ℓ\textbar\ensuremath{_{L}}=0. Restriction H³(H;D₀)→H³(L;D₀) is injective: in the Lyndon--Hochschild--Serre spectral sequence for the shift extension, only columns zero and one occur, and H¹(ℤ;H²(L;D₀)) vanishes. Indeed divisibility of D₀ gives H²(L;D₀)=Hom(∧²L,D₀), the product over distances d\textgreater0 of all bilateral D₀-sequences indexed by i from the pairs (i,i+d). The shift difference is onto this full sequence group by separate forward and backward recursion. Thus correct b by an inflated normalized H two-cochain with values still in D₀. The resulting scalar multiplier ω restricts trivially to N and has mixed commutator ω(g,n)/ω(n,g)=exp(2πi ℓ(gN)χ(n)). \href{../../supplements/dynamics-full-and-reduced/main.pdf\#nameddest=result-every-compact-metrizable-abelian-primitive-space-on-one-two-generator-group-and-unital-o2}{\emph{Every compact metrizable abelian primitive space on one two-generator group and unital O₂}}.
+
+\textbf{Unital realizations.} Every nonzero A≤ℚ gives a countable locally cyclic torsion group ℚ/A: a finite list has a common denominator and hence is cyclic in this quotient; each element is torsion because A contains a fixed nonzero rational. The quotient embeds in ℚ/ℤ (equivalently use the decomposition of divisible torsion groups with at most one Prüfer summand per prime). This gives χ with precisely that kernel. For A=0 take an injective character q↦tq mod ℤ with irrational t. In the ℚ/ℤ-valued case the coefficient-side existence theorem for torsion-valued Schur classes of countable amenable groups gives a unital regular-trace-preserving embedding Cᵣ∗(G,ω)→Q. For 𝕋-valued cocycles the algebra is separable nuclear and therefore embeds in O₂ by Kirchberg. Let \(W_{g}\) be its projective group generators. Define \(α_{g}\)=Ad \(W_{g}\)⊗\(σ_{gN}\) on Q⊗Q≅Q, where σ is a fixed pointwise strongly outer Bernoulli action of H. For O₂ use the analogous tensor product with a separate trivial O₂ factor. These are genuine actions with norm-inner kernel precisely N; tracial strong outerness also holds off N in the Q model. The mixed phases are the characters \(χ^{ℓ}\) just calculated. The field on O₂ is unital separable nuclear and O₂-stable, hence is C(Â,O₂) by ideal-lattice classification. \href{../../supplements/dynamics-scalar-phases-and-traces/main.pdf\#nameddest=result-dirac-fixed-points-give-the-exact-scalar-multiplier-range-in-the-universal-uhf-algebra}{Projective existence on Q}, \href{https://arxiv.org/abs/1706.03690}{Gabe}.
+
+All actions differ from the same σ by inner automorphisms at every group element. On a cyclic subgroup the scalar multiplier may be removed by a scalar cochain since H²(cyclic,𝕋)=0; this supplies genuine exterior equivalence there. The variable inner actions can be moved to infinity through tensor flip paths leaving the fixed σ factor in place, hence all are homotopic while retaining norm-inner kernel N. For an infinite finitely generated torsion subgroup take G×G₀ with fixed strict Grigorchuk matrix action on an auxiliary Q. Since G is torsion free, all finite subgroups lie in G₀ and have exactly the same actions throughout, including their strict towers. Outer kernel off N can be checked by the moved tail factors. Tensoring the auxiliary simple nuclear G₀ crossing retains the displayed ideal lattices, and preserves C(Â,O₂) in the purely infinite case. Finally distinct prime sets give distinct Â for A=ℤ{[}S⁻¹{]}, since first integral Čech cohomology recovers A. This gives continuum distinct ordinary unmarked Cu even with every indicated common input. For arbitrary Q actions the theorem gives all possible ideal lattices; the assertion of an actual function algebra model is made for the O₂ realizations.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Christopher Schafhauser, \emph{Subalgebras of simple AF-algebras}, Ann. of Math. 192 (2020), 309--352. Theorem B. \url{https://doi.org/10.4007/annals.2020.192.2.1}.
+
+\bibitem{input2} George A. Elliott, \emph{On the $K$-theory of the $C^*$-algebra generated by a projective representation of a torsion-free discrete abelian group}, in \emph{Operator Algebras and Group Representations}, Vol. I (Neptun, 1980), Monographs and Studies in Mathematics 17, Pitman, 1984, pp. 157--184. Theorem 3.1. The trace formula is restated in \cite[Theorem~3.5]{input3}.
+
+\bibitem{input3} Sayan Chakraborty, \emph{Tracing projective modules over noncommutative orbifolds}, J. Noncommut. Geom. 17 (2023), 385--406. Theorem 3.5 and Corollary 3.6. \url{https://doi.org/10.4171/JNCG/487}. \url{https://ems.press/content/serial-article-files/31010}.
+
+\bibitem{input4} José R. Carrión, James Gabe, Christopher Schafhauser, Aaron Tikuisis, and Stuart White, \emph{Classifying $^*$-homomorphisms I: Unital simple nuclear $C^*$-algebras}, arXiv:2307.06480v4 (2023). \url{https://arxiv.org/abs/2307.06480v4}.
+
+\bibitem{input5} José R. Carrión, James Gabe, Christopher Schafhauser, Aaron Tikuisis, and Stuart White, \emph{Classifying $^*$-homomorphisms I: Unital simple nuclear $C^*$-algebras}, arXiv:2307.06480v4 (2023). \url{https://arxiv.org/abs/2307.06480v4}. Proposition 3.12.
+
+\bibitem{input6} Siegfried Echterhoff, Ryszard Nest, and Herve Oyono-Oyono, \emph{Principal noncommutative torus bundles}, arXiv:0810.0111v1 (2008). \url{https://arxiv.org/abs/0810.0111v1}.
+
+\bibitem{input7} James Gabe, \emph{A new proof of Kirchberg's $\mathcal O_2$-stable classification}, arXiv:1706.03690v2 (2017). \url{https://arxiv.org/abs/1706.03690v2}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

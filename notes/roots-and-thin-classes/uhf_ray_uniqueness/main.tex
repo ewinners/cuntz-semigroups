@@ -1,0 +1,1054 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Uniqueness of Jiang--Su Cuntz-semigroup maps through UHF and AF algebras},pdfsubject={Bounded torsion, canonical UHF comparison, and AF-factorization obstructions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\Zcu}{Z_{\mathrm{Cu}}}
+\newcommand{\tors}{\mathrm{tor}}
+\setlength{\emergencystretch}{2em}
+\title{Uniqueness of Jiang--Su Cuntz-semigroup maps\newline through UHF and AF algebras}
+\author{}
+\date{December 2026}
+
+\bibcite{Bod}{B}
+\bibcite{Companion}{C}
+\bibcite{EHT}{EHT}
+\bibcite{GP}{GP}
+\bibcite{Rieffel}{R}
+\bibcite{Schochet}{S}
+\bibcite{Toms}{T}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $A$ be a simple unital diagonal inductive limit of full matrix algebras
+over powers of a fixed connected finite CW complex, with matrix sizes
+tending to infinity.  We prove that every unit-preserving morphism
+$\Cu(\mathcal Z)\to\Cu(A)$ that factors, by unit-preserving Cu-morphisms,
+through the Cuntz semigroup of an infinite-dimensional UHF algebra is the
+same canonical morphism.  The intermediate UHF algebra may have any
+supernatural type admitting such a factorization.  The argument combines a
+uniform bound on $K$-theory torsion, cancellation of projections, and
+comparison of compact roots of the unit with a bounded additive error.
+For a target whose scaled ordered $K_0$-group is $(\Q,\Q_+,1)$, a separate
+argument proves uniqueness whenever the soft values are increasing
+suprema of compact classes; this includes all AF factorizations into the
+usual Toms example.  Under an additional independent-coordinate and positive-tail hypothesis,
+we prove uniqueness for every unital AF factorization, with no simplicity
+or trace-uniqueness assumption on the AF source.  For this extension we
+prove a modular characteristic-class rank bound that remains valid after
+subtracting an arbitrary multiple of a fixed prime.  These are restrictions
+on possible solutions of Gardella--Perera's Problem~16.3.  They neither
+prove uniqueness for all Jiang--Su Cu-morphisms into these algebras nor
+construct the two distinct morphisms requested there.
+\end{abstract}
+
+
+
+\section{The statement and its scope}
+
+We write $\Cu(A)$ for the Cuntz semigroup of a $C^*$-algebra $A$.  A
+Cu-morphism preserves zero, addition, order, increasing sequential
+suprema, and the way-below relation $\ll$.  An element $x$ is compact if
+$x\ll x$.  For a unital algebra, a morphism is called unit-preserving
+when it takes the marked class $[1]$ to the marked class $[1]$.
+Throughout the paper, an infinite UHF algebra means an
+infinite-dimensional unital UHF algebra.
+
+Gardella--Perera ask for two distinct unit-preserving morphisms from
+$\Cu(\J)$ into the Cuntz semigroup of a non-$\J$-stable algebra from
+the Toms or first-type Villadsen constructions
+\cite[Problem~16.3]{GP}.  The constant matrix subalgebras of a standard
+diagonal system supply one natural morphism.  The following theorem
+shows that changing the UHF factorization cannot produce a second one
+in the finite-CW setting specified here.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $X$ be a nonempty connected finite CW complex, and let
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ A=\varinjlim(A_i,\varphi_i),\qquad
+ A_i=M_{r_i}(C(X^{n_i})),
+ \qquad r_i\longrightarrow\infty,
+\end{equation}
+where the connecting maps are unital diagonal $*$-homomorphisms and
+$A$ is simple.  More explicitly, the diagonal form is
+\begin{equation}\hypertarget{eq:diagonal}{}\label{eq:diagonal}
+ \varphi_i(f)=\diag(f\circ\lambda_{i,1},\ldots,
+ f\circ\lambda_{i,m_i}),\qquad r_{i+1}=m_i r_i,
+\end{equation}
+with continuous maps $\lambda_{i,j}\colon X^{n_{i+1}}\to X^{n_i}$.
+In particular, the theorem applies when the eigenvalue maps are
+coordinate projections and point evaluations, as in the standard
+full-matrix first-type Villadsen systems.
+
+Let $D_0=\varinjlim M_{r_i}(\C)$ be the UHF algebra of constant
+matrices, and let $\iota\colon D_0\to A$ be its canonical unital
+inclusion.  There is a unit-preserving Cu-morphism
+\[
+ \beta=\Cu(\iota)\circ\rho_{D_0}\colon
+ \Cu(\J)\longrightarrow\Cu(A),
+\]
+where $\rho_{D_0}$ is the canonical morphism defined in
+Lemma~\ref{lem:rho}.  If $D$ is any infinite UHF algebra and
+\[
+ \Cu(\J)\xrightarrow{\rho}\Cu(D)
+ \xrightarrow{\Phi}\Cu(A)
+\]
+is a factorization by unit-preserving Cu-morphisms, then
+$\Phi\circ\rho=\beta$.
+\end{theorem}
+
+The factorization in this statement is entirely at the level of
+Cu-semigroups; it is not necessary to assume that $\Phi$ is induced by
+a $*$-homomorphism.  Consequently the theorem applies, in particular,
+to unital embeddings of $\J$ into $A$ that factor through unital UHF
+subalgebras.  No assumption of $\J$-stability, strict comparison, or
+unperforation is made on $A$.
+
+The proof will use stable rank one exactly where projection
+cancellation is needed.  For \eqref{eq:system}, this hypothesis is
+provided by Elliott--Ho--Toms' theorem for simple unital diagonal AH
+algebras \cite[Theorem~4.1]{EHT}; that result imposes no dimension-growth
+restriction.  In the more general intermediate result below, stable
+rank one is stated explicitly.
+
+\section{Source semigroups and normalized rays}
+
+We distinguish compact and noncompact classes with the same numerical
+rank.  The standard computation of $\Cu(\J)$ gives
+\begin{equation}\hypertarget{eq:zcu}{}\label{eq:zcu}
+ \Zcu:=\Cu(\J)
+ =\{c_n:n\in\N_0\}\sqcup\{s_t:0<t\leq\infty\},
+ \qquad c_0=0.
+\end{equation}
+The $c_n$ are compact, the $s_t$ are noncompact, and the unit is $c_1$.
+Addition within either part is numerical, while
+$c_n+s_t=s_{n+t}$.  The mixed order is
+\begin{equation}\hypertarget{eq:mixed-order}{}\label{eq:mixed-order}
+ s_t\leq c_n\ \Longleftrightarrow\ t\leq n,
+ \qquad
+ c_n\leq s_t\ \Longleftrightarrow\ n<t.
+\end{equation}
+This computation and the corresponding UHF computation are recalled in
+\cite[Theorem~7.3 and Example~4.12]{GP}.
+
+\begin{lemma}\hypertarget{lem:functional}{}\label{lem:functional}
+There is exactly one functional
+$\lambda\colon\Zcu\to[0,\infty]$ with $\lambda(c_1)=1$.
+It satisfies $\lambda(c_n)=n$ and $\lambda(s_t)=t$.
+\end{lemma}
+
+\begin{proof}
+A functional is additive, order-preserving, and preserves increasing
+suprema.  Its values on compact integers are forced by additivity.
+For finite $t>0$ and an integer $k\geq1$, choose integers $a_k,b_k$
+with $a_k<kt\leq b_k$ and $b_k-a_k\leq1$.
+Equation~\eqref{eq:mixed-order} gives
+\[
+ c_{a_k}\leq k s_t\leq c_{b_k},
+ \qquad
+ \frac{a_k}{k}\leq\lambda(s_t)\leq\frac{b_k}{k}.
+\]
+Here one can take $a_k=\lceil kt\rceil-1$ and
+$b_k=\lceil kt\rceil$, so $a_k\geq0$.
+Letting $k$ tend to infinity proves the finite assertion.  The value at
+$s_\infty=\sup_m s_m$ follows by preservation of suprema.  Conversely,
+the numerical values stated in the lemma define a functional directly
+from \eqref{eq:zcu}--\eqref{eq:mixed-order}.
+\end{proof}
+
+Write an infinite UHF algebra as
+\[
+ D=\varinjlim(M_{N_i},\delta_i),\qquad
+ N_i\mid N_{i+1},\quad N_i\longrightarrow\infty,
+\]
+and put $G_D=\bigcup_i N_i^{-1}\Z\subseteq\Q$.  The group $G_D$ is
+dense in $\R$.  With normalized ranks, the UHF calculation is
+\begin{equation}\hypertarget{eq:uhf-cu}{}\label{eq:uhf-cu}
+ \Cu(D)=\{d_q:q\in(G_D)_+\}\sqcup
+ \{u_t:0<t\leq\infty\}.
+\end{equation}
+The $d_q$ are compact, with $d_0=0$ and $[1_D]=d_1$; the $u_t$ are
+noncompact.  Addition and order have the same rules as
+\eqref{eq:zcu}--\eqref{eq:mixed-order}, with compact rational ranks in
+place of compact integers.  This description follows equally by
+completing the increasing union of the projection semigroups of the
+matrix stages: the nonattained increasing cuts have real endpoints.
+
+\begin{lemma}\hypertarget{lem:rho}{}\label{lem:rho}
+There is exactly one unit-preserving Cu-morphism
+$\rho_D\colon\Zcu\to\Cu(D)$.  It is
+\[
+ \rho_D(c_n)=d_n,\qquad \rho_D(s_t)=u_t.
+\]
+If $v_i=d_{1/N_i}$ is the class of a minimal projection in $M_{N_i}$,
+then, for every finite $t>0$,
+\begin{equation}\hypertarget{eq:cuts}{}\label{eq:cuts}
+ \rho_D(s_t)=\sup_i k_i(t)v_i,
+ \qquad k_i(t)=\lceil N_i t\rceil-1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The displayed assignment preserves addition and order.  It preserves
+increasing suprema by the cut descriptions in
+\eqref{eq:zcu} and \eqref{eq:uhf-cu}.  For completeness, when the upper
+element is compact, $x\ll d_q$ is equivalent to $x\leq d_q$.
+For a soft upper element $u_t$, the relation $d_q\ll u_t$ is equivalent
+to $q<t$, while $u_r\ll u_t$ is equivalent to $r<t$ with $r<\infty$.
+The analogous rules hold in $\Zcu$.  Thus the assignment also
+preserves $\ll$, so it is a Cu-morphism.
+
+If $\rho$ is another unit-preserving Cu-morphism, composition with the
+normalized rank functional of $D$ and Lemma~\ref{lem:functional} show
+that $\rho(s_t)$ has numerical rank $t$.  For finite $t$, this value
+cannot be compact.  Indeed, take $0<t_j\uparrow t$ with $t_j<t$.
+If $\rho(s_t)$ were compact, then
+\[
+ \rho(s_t)=\sup_j\rho(s_{t_j})
+\]
+would imply $\rho(s_t)\leq\rho(s_{t_j})$ for some $j$, contradicting
+the rank inequality $t_j<t$.  Formula~\eqref{eq:uhf-cu} therefore
+forces $\rho(s_t)=u_t$.  The compact values follow from the unit, and
+the value at infinity follows by taking suprema.
+
+Finally, $k_i(t)/N_i$ is the largest point of the grid
+$N_i^{-1}\Z$ strictly below $t$.  The nested grids make these numbers
+increasing, and they converge to $t$.  Their compact classes have
+supremum $u_t$, which proves \eqref{eq:cuts}.
+\end{proof}
+
+The last observation also implies that a unital $*$-homomorphism
+$\eta\colon D\to E$ between infinite UHF algebras satisfies
+\begin{equation}\hypertarget{eq:rho-natural}{}\label{eq:rho-natural}
+ \Cu(\eta)\circ\rho_D=\rho_E.
+\end{equation}
+It is enough to apply uniqueness in Lemma~\ref{lem:rho} to the
+composite; no classification of $*$-homomorphisms is needed.
+
+\section{Bounded torsion and comparison of unit roots}
+
+For an abelian group $G$, write $G_{\tors}$ for its torsion subgroup.
+We say that its torsion is bounded by $M\geq1$ if
+$M G_{\tors}=0$.  If the torsion subgroup is zero, $M=1$ is allowed.
+
+For a unital stably finite algebra of stable rank one, the compact
+elements of $\Cu(A)$ are exactly the projection classes $V(A)$, and
+the natural map $V(A)\to K_0(A)$ is injective.  We use the usual
+projection-cancellation consequence of stable rank one
+\cite{Rieffel}.  This is cancellation of an additive summand;
+it does not imply that an integer multiple may be cancelled from an
+order inequality.
+
+\begin{lemma}\hypertarget{lem:root-bound}{}\label{lem:root-bound}
+Let $A$ be unital and stably finite with stable rank one, and suppose
+$M K_0(A)_{\tors}=0$.  If compact classes $x,y\in\Cu(A)$ satisfy
+$N x=N y$ for some positive integer $N$, then $Mx=My$.  Moreover,
+for every integer $k\geq0$,
+\begin{equation}\hypertarget{eq:bounded-error}{}\label{eq:bounded-error}
+ kx\leq(k+M-1)y,
+ \qquad ky\leq(k+M-1)x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In $K_0(A)$ the difference $x-y$ is torsion, since $N(x-y)=0$.
+Thus $Mx=My$ in $K_0(A)$, and injectivity of $V(A)\to K_0(A)$
+gives the same equality in $V(A)$ and in $\Cu(A)$.
+
+Write $k=aM+b$ with $0\leq b<M$.  If $b=0$, then $kx=ky$,
+so the first inequality of \eqref{eq:bounded-error} follows.  If
+$b\geq1$, positivity and $Mx=My$ give
+\[
+ bx\leq Mx=My\leq(b+M-1)y.
+\]
+Adding $aMx=aMy$ yields the first inequality again.  Interchanging
+$x$ and $y$ proves the second.  This proof also covers $M=1$, in
+which case every remainder is zero.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:same-uhf}{}\label{thm:same-uhf}
+Let $A$ be a unital stably finite $C^*$-algebra of stable rank one, and
+suppose that $K_0(A)_{\tors}$ is annihilated by one integer $M\geq1$.
+Let $D$ be an infinite UHF algebra.  If
+$\Phi,\Psi\colon\Cu(D)\to\Cu(A)$ are unit-preserving
+Cu-morphisms, then
+\[
+ \Phi\circ\rho_D=\Psi\circ\rho_D.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the notation of Lemma~\ref{lem:rho} and set
+$e=[1_A]$, $x_i=\Phi(v_i)$, and $y_i=\Psi(v_i)$.
+These classes are compact because Cu-morphisms preserve $\ll$.
+They satisfy
+\[
+ N_i x_i=e=N_i y_i.
+\]
+Consequently Lemma~\ref{lem:root-bound} applies with the same integer
+$M$ for every $i$.
+
+Fix $0<s<t<\infty$.  Since $N_i\to\infty$, one has
+$k_i(t)-k_i(s)\to\infty$.  For all sufficiently large $i$,
+\begin{align*}
+ k_i(s)x_i
+ &\leq(k_i(s)+M-1)y_i\\
+ &\leq k_i(t)y_i
+ \leq\Psi(\rho_D(s_t)).
+\end{align*}
+The sequences in \eqref{eq:cuts} are increasing, so taking their
+suprema, or any of their tails, gives
+\[
+ \Phi(\rho_D(s_s))
+ \leq\Psi(\rho_D(s_t)).
+\]
+Now take a positive increasing sequence $s\uparrow t$.  Preservation
+of suprema yields
+$\Phi(\rho_D(s_t))\leq\Psi(\rho_D(s_t))$.
+Reversing the roles of the two maps gives equality for every finite
+soft parameter.  Both maps take $c_n$ to $ne$, and the value at
+$s_\infty$ is the supremum of the values at $s_m$.  They therefore
+agree everywhere.
+\end{proof}
+
+Theorem~\ref{thm:same-uhf} alone compares two factorizations through
+one UHF algebra.  Different UHF types need a further argument: their
+matrix sizes need not have arbitrarily large common divisors.  The
+constant matrix system will supply the common target needed for this
+comparison in Section~\ref{sec:canonical}.
+
+\section{Uniform torsion in finite CW powers}
+
+The torsion bound in Theorem~\ref{thm:same-uhf} is automatic for the
+systems in Theorem~\ref{thm:main}.  The splitting of the complex
+$K$-theory K\"unneth sequence is essential here; exactness without
+splitting would not give a uniform exponent under repeated products.
+
+\begin{lemma}\hypertarget{lem:powers}{}\label{lem:powers}
+Let $X$ be a finite CW complex.  There is an integer $M\geq1$ such
+that, for every $n\geq1$ and $\epsilon\in\Z/2\Z$,
+\[
+ M K^{\epsilon}(X^n)_{\tors}=0.
+\]
+One may take any $M$ annihilating the torsion of both $K^0(X)$ and
+$K^1(X)$.
+\end{lemma}
+
+\begin{proof}
+The groups $K^0(X)$ and $K^1(X)$ are finitely generated, so such an
+integer exists.  The complex $K$-theory K\"unneth theorem, including
+its noncanonical splitting, gives for finite CW complexes $Y,X$
+\begin{equation}\hypertarget{eq:kunneth}{}\label{eq:kunneth}
+\begin{split}
+ K^{\epsilon}(Y\times X)\cong{}&
+ \bigoplus_{a+b=\epsilon} K^a(Y)\otimes_{\Z}K^b(X)\\
+ &\oplus
+ \bigoplus_{a+b=\epsilon+1}
+ \Tor^{\Z}_1(K^a(Y),K^b(X)),
+\end{split}
+\end{equation}
+where the indices are taken modulo two.  For the exact sequence see
+\cite{Schochet}; its splitting in this topological setting follows
+from \cite[Theorem~5.8]{Bod}.
+
+If finitely generated abelian groups $G,H$ have torsion annihilated by
+$M$, the same is true of the torsion of $G\otimes H$ and of
+$\Tor^{\Z}_1(G,H)$.  To see this directly, decompose the groups into
+free groups and cyclic groups $\Z/d$ with $d\mid M$.  The tensor
+product of two cyclic torsion summands and their first Tor group are
+both $\Z/\gcd(d,e)$; tensoring a free summand with a torsion summand
+does not increase its exponent.  Tensor products of free summands
+are free, and their Tor groups vanish.
+
+Starting with $Y=X$ and applying \eqref{eq:kunneth} inductively to
+$Y=X^{n-1}$ proves the assertion with the original integer $M$.
+All groups encountered remain finitely generated.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:limit-torsion}{}\label{lem:limit-torsion}
+Let $G=\varinjlim(G_i,\theta_i)$ be an inductive limit of abelian
+groups.  If $M(G_i)_{\tors}=0$ for every $i$, then
+$M G_{\tors}=0$.
+\end{lemma}
+
+\begin{proof}
+Let $g\in G$ be torsion and choose a representative $g_i\in G_i$.
+There is a positive integer $k$ with $kg=0$.  The definition of the
+group inductive limit gives a later index $j$ such that
+$k\theta_{i,j}(g_i)=0$.  This representative is torsion in $G_j$, so
+$M\theta_{i,j}(g_i)=0$.  Passing to the limit gives $Mg=0$.
+Injectivity of the connecting maps is not required.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:ah-torsion}{}\label{prop:ah-torsion}
+For the algebra $A$ in \eqref{eq:system}, the torsion subgroups of
+both $K_0(A)$ and $K_1(A)$ are annihilated by the integer $M$ of
+Lemma~\ref{lem:powers}.
+\end{proposition}
+
+\begin{proof}
+Matrix stability identifies $K_{\epsilon}(A_i)$ with
+$K^{\epsilon}(X^{n_i})$.  Apply Lemma~\ref{lem:powers}, continuity of
+$K$-theory for inductive limits, and Lemma~\ref{lem:limit-torsion}.
+\end{proof}
+
+\section{The canonical UHF algebra and different types}
+\hypertarget{sec:canonical}{}\label{sec:canonical}
+
+On constant matrices, \eqref{eq:diagonal} is the usual unital matrix
+embedding with multiplicity $m_i$.  Thus the constant subalgebras
+form an inductive system, and $D_0=\varinjlim M_{r_i}$ is an infinite
+UHF algebra.  The induced map $\iota\colon D_0\to A$ is unital and
+injective: the constant matrix maps are injective and isometric, or
+alternatively one may use simplicity of $D_0$.
+
+\begin{lemma}\hypertarget{lem:matrix-divisibility}{}\label{lem:matrix-divisibility}
+Let $B=\varinjlim M_{r_i}(C(Y_i))$ be a unital inductive limit, where
+each $Y_i$ is nonempty.  If $g\in K_0(B)$ satisfies
+$Ng=[1_B]$ for a positive integer $N$, then $N\mid r_j$ for some
+index $j$.
+\end{lemma}
+
+\begin{proof}
+By continuity, $g$ is the image of some
+$g_i\in K_0(M_{r_i}(C(Y_i)))$.  The equality $Ng=[1_B]$
+holds at a sufficiently late stage: for some $j\geq i$,
+\[
+ N(\varphi_{i,j})_*(g_i)=[1_{M_{r_j}(C(Y_j))}].
+\]
+Choose a point of $Y_j$ and apply the integer-valued fiber rank
+homomorphism on $K_0$.  The resulting equality is $Nz=r_j$ for an
+integer $z$, proving the claim.
+\end{proof}
+
+This rank argument is also the numerical consequence of the familiar
+matrix-unit lifting argument: an exact compact $N$th root of the unit
+gives a unital copy of $M_N$, and finite-dimensional matrix relations
+can be realized at a sufficiently late stage.  Lemma~\ref{lem:matrix-divisibility}
+uses only $K$-theory continuity and needs neither trace uniqueness nor
+positivity of a chosen finite-stage representative.
+
+\begin{lemma}\hypertarget{lem:type}{}\label{lem:type}
+Let $A$ be as in Theorem~\ref{thm:main}.  If an infinite UHF algebra
+$D=\varinjlim M_{N_i}$ admits a unit-preserving Cu-morphism
+$\Phi\colon\Cu(D)\to\Cu(A)$, then there is a unital
+$*$-homomorphism $\eta\colon D\to D_0$.
+\end{lemma}
+
+\begin{proof}
+The algebra $A$ has stable rank one by \cite[Theorem~4.1]{EHT}.
+It is also stably finite.  Indeed, the compact stage trace spaces
+have a nonempty inverse limit, giving a tracial state on $A$;
+simplicity makes this trace faithful, and its matrix amplifications
+establish stable finiteness.
+
+For a minimal projection class $v_i$ in $M_{N_i}$, the class
+$\Phi(v_i)$ is compact and hence a projection class.  The unit
+condition gives
+\[
+ N_i\Phi(v_i)=[1_A].
+\]
+This equality also holds in $K_0(A)$, so
+Lemma~\ref{lem:matrix-divisibility} gives $N_i\mid r_{j_i}$ for some
+$j_i$.  Passing to larger $j_i$ if necessary, arrange that these
+indices increase.  Divisibility persists at later stages because
+$r_j\mid r_{j+1}$.
+
+We can now construct compatible unital embeddings
+$M_{N_i}\to M_{r_{j_i}}$.  At a successor step, choose any unital
+embedding of $M_{N_{i+1}}$ into $M_{r_{j_{i+1}}}$.
+Its restriction to $M_{N_i}$ and the embedding already chosen,
+followed into $M_{r_{j_{i+1}}}$, are two unital embeddings between
+full matrix algebras.  They are unitarily conjugate, since both have
+the same representation multiplicity.  Conjugating the new
+embedding makes the square commute exactly.  The compatible system
+induces a unital embedding $\eta\colon D\to D_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+As just observed, $A$ is stably finite and has stable rank one.
+Proposition~\ref{prop:ah-torsion} supplies a uniform torsion exponent
+for $K_0(A)$.  Lemma~\ref{lem:rho} first shows that the initial
+morphism in the stated factorization is $\rho=\rho_D$.
+Choose $\eta\colon D\to D_0$ from Lemma~\ref{lem:type}, and set
+\[
+ \Psi=\Cu(\iota)\circ\Cu(\eta)\colon
+ \Cu(D)\longrightarrow\Cu(A).
+\]
+The two maps $\Phi$ and $\Psi$ have the same UHF source and preserve
+the unit.  Theorem~\ref{thm:same-uhf} and
+\eqref{eq:rho-natural} therefore give
+\begin{align*}
+ \Phi\circ\rho
+ &=\Phi\circ\rho_D
+  =\Psi\circ\rho_D\\
+ &=\Cu(\iota)\circ\Cu(\eta)\circ\rho_D
+  =\Cu(\iota)\circ\rho_{D_0}
+  =\beta.
+\end{align*}
+This proves the claim for every permitted UHF type.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:types}{}\label{rem:types}
+No common-divisor condition on two possible intermediate UHF types
+appears in the theorem.  Each type is separately compared with the
+constant UHF algebra $D_0$ through a unit-preserving embedding.
+Thus, for example, types $2^\infty$ and $3^\infty$ are both covered
+if they admit the factorizations under consideration.  At no point
+is an order inequality divided by an integer.
+\end{remark}
+
+\section{Algebraic values and rational ordered K-theory}
+
+Call an element of a Cu-semigroup algebraic in the present sense if
+it is the supremum of an increasing sequence of compact elements.
+This is a property of an element, not an assumption that the whole
+semigroup is algebraic.
+
+\begin{theorem}\hypertarget{thm:algebraic}{}\label{thm:algebraic}
+Let $A$ be a unital stably finite $C^*$-algebra of stable rank one
+with a tracial state, and suppose
+\begin{equation}\hypertarget{eq:rational-k0}{}\label{eq:rational-k0}
+ (K_0(A),K_0(A)_+,[1_A])\cong(\Q,\Q_+,1).
+\end{equation}
+Let $\alpha,\beta\colon\Zcu\to\Cu(A)$ be unit-preserving
+Cu-morphisms.  If each of $\alpha(s_t)$ and $\beta(s_t)$ is algebraic
+for every finite $t>0$, then $\alpha=\beta$.
+\end{theorem}
+
+\begin{proof}
+Projection cancellation makes $V(A)\to K_0(A)$ injective, and its
+image is $K_0(A)_+$.  It also reflects order: if $[q]-[p]=[r]$ with
+$r$ a projection class, injectivity gives $[q]=[p]+[r]$ in $V(A)$.
+Thus \eqref{eq:rational-k0} identifies the ordered monoid of compact
+Cu-classes with $\Q_+$.  Denote the rational parameter of a compact
+class $p$ by $\operatorname{r}(p)$.
+
+Fix a tracial state $\tau$ on $A$, and write $d_\tau$ for its
+functional on $\Cu(A)$.  The induced homomorphism on
+$K_0(A)\cong\Q$ takes $1$ to $1$ and therefore is the inclusion
+of $\Q$ into $\R$.  Consequently
+$d_\tau(p)=\operatorname{r}(p)$ for every compact class $p$.
+Lemma~\ref{lem:functional} applied to $d_\tau\circ\alpha$ and
+$d_\tau\circ\beta$ gives
+\begin{equation}\hypertarget{eq:trace-rays}{}\label{eq:trace-rays}
+ d_\tau(\alpha(s_t))=t=d_\tau(\beta(s_t)).
+\end{equation}
+
+Fix $0<s<t<\infty$.  By hypothesis there are increasing compact
+sequences with
+\[
+ \alpha(s_s)=\sup_i p_i,\qquad
+ \beta(s_t)=\sup_j q_j.
+\]
+Equation~\eqref{eq:trace-rays} implies
+$\operatorname{r}(p_i)\leq s$ for every $i$, and
+$\sup_j\operatorname{r}(q_j)=t$.  For each $i$, choose $j$ with
+$\operatorname{r}(q_j)>s$.  The order on compact classes gives
+$p_i\leq q_j\leq\beta(s_t)$.  Taking the supremum over $i$ yields
+$\alpha(s_s)\leq\beta(s_t)$.
+
+Letting $s\uparrow t$ along an increasing sequence gives
+$\alpha(s_t)\leq\beta(s_t)$.  Interchanging the maps gives equality
+on all finite soft classes.  The unit condition gives equality on
+the compact integers, and $s_\infty=\sup_m s_m$ gives equality at
+infinity.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:af}{}\label{cor:af}
+Under the hypotheses on $A$ in Theorem~\ref{thm:algebraic}, any two
+unit-preserving Cu-morphisms $\Cu(\J)\to\Cu(A)$ that factor through
+the Cuntz semigroups of AF algebras, by unit-preserving Cu-morphisms,
+are equal.  The intermediate AF algebras may differ.
+\end{corollary}
+
+\begin{proof}
+The Cuntz semigroup of an AF algebra is algebraic: every class is an
+increasing supremum of projection classes.  This follows from
+finite-dimensional approximation, or from real rank zero.
+Cu-morphisms preserve compactness and increasing suprema, so every
+soft value of either composite is algebraic.  Apply
+Theorem~\ref{thm:algebraic}.
+\end{proof}
+
+The Toms example singled out in \cite[Proposition~9.4 and
+Theorem~9.6]{GP}, originating in \cite{Toms}, has stable rank one
+and scaled ordered $K_0$-group $(\Q,\Q_+,1)$.
+The latter description can also be read directly from its
+contractible building spaces and matrix sizes whose divisibility
+exhausts the positive integers.  It is a simple unital AH algebra,
+so it has a faithful tracial state.  Hence
+Corollary~\ref{cor:af} applies.  In this particular target, replacing
+one AF factorization by another cannot yield the two morphisms
+sought in Problem~16.3.
+
+\section{All AF factorizations for independent coordinates}
+
+For a narrower class of diagonal systems the UHF conclusion extends
+to every unital AF factorization.  The source algebra need not be
+simple or monotracial.  We give the characteristic-class argument
+in full; its fixed-class antecedent is the rank-cost argument in
+\cite[Section~6]{Companion}.  In this section, an AF algebra is
+presented as the inductive limit of a sequence of finite-dimensional
+algebras.
+
+Assume that $A$ is as in Theorem~\ref{thm:main} and that, writing
+the stage spaces as $Y_i$, the system has the more specific form
+\begin{equation}\hypertarget{eq:independent}{}\label{eq:independent}
+ Y_{i+1}=Y_i^{a_{i+1}},\qquad
+ r_{i+1}=r_i(a_{i+1}+b_{i+1}),
+\end{equation}
+where the connecting map uses each of the $a_{i+1}$ independent
+coordinate projections exactly once and $b_{i+1}\geq0$ point
+evaluations.  Suppose that for every $i$,
+\begin{equation}\hypertarget{eq:positive-tail}{}\label{eq:positive-tail}
+ \vartheta_i=\lim_{j\to\infty}
+ \prod_{v=i+1}^{j}\frac{a_v}{a_v+b_v}>0.
+\end{equation}
+In particular, coordinate repetitions are not allowed in this
+additional hypothesis.  Connectedness gives a common normalized
+rank homomorphism
+\[
+ \varrho_A\colon K_0(A)\longrightarrow\Q,
+ \qquad
+ \varrho_A(g)=\frac{\rank(g_i)}{r_i}
+\]
+for a finite-stage representative $g_i$.  Every tracial state of
+$A$ induces this same homomorphism on $K_0$.  The rank group of the
+constant UHF algebra is $G=\bigcup_i r_i^{-1}\Z$; for
+$\lambda\in G_+$, let $q_\lambda$ be its canonical compact class
+in $\Cu(A)$.
+
+\begin{lemma}[A Boolean polynomial bound]\hypertarget{lem:boolean}{}\label{lem:boolean}
+Let $k$ be a field, let
+$B_C=k[h_1,\ldots,h_C]/(h_1^2,\ldots,h_C^2)$, and suppose
+$P,Q\in B_C$ have constant coefficient one and satisfy
+\[
+ Q=P\prod_{j=1}^{C}(1+h_j).
+\]
+If $\deg P\leq a$ and $\deg Q\leq b$, then $a+b\geq C$.
+\end{lemma}
+
+\begin{proof}
+Write $P=\sum_J P_Jh_J$, where $h_J=\prod_{j\in J}h_j$, and
+form the ordinary multilinear polynomial
+$F(t_1,\ldots,t_C)=\sum_JP_J\prod_{j\in J}t_j$.
+For a subset $K\subseteq\{1,\ldots,C\}$, the coefficient of
+$h_K$ in $Q$ is
+\[
+ Q_K=\sum_{J\subseteq K}P_J=F(1_K),
+\]
+where $1_K$ is the Boolean vector of $K$.
+Suppose $C>a+b$, and set
+$H(t)=F(1-t_1,\ldots,1-t_C)$.  This is again multilinear of
+degree at most $a$.  Whenever $|T|\leq a$, the complement of $T$
+has size greater than $b$, so
+\[
+ H(1_T)=F(1_{T^c})=Q_{T^c}=0.
+\]
+For a multilinear polynomial of degree at most $a$, its values on
+Boolean vectors of weight at most $a$ determine every coefficient:
+induction on $|T|$, or Boolean M\"obius inversion, recovers the
+coefficient of $t_T$ from these values.  Hence $H=0$ and then
+$F=0$, contradicting $P_\varnothing=1$.  The argument works in
+every characteristic.
+\end{proof}
+
+\begin{lemma}[Rank cost modulo a fixed prime]\hypertarget{lem:modular-cost}{}\label{lem:modular-cost}
+Assume \eqref{eq:independent}--\eqref{eq:positive-tail}.
+For each non-torsion $g\in\ker\varrho_A$, there are an odd prime
+$p$ and a constant $c_g>0$ such that, for every $h\in K_0(A)$
+and every pair of projections $P,Q\in A\otimes\K$,
+\begin{equation}\hypertarget{eq:modular-cost}{}\label{eq:modular-cost}
+ [Q]-[P]=g-ph
+ \quad\Longrightarrow\quad
+ \varrho_A([P])+\varrho_A([Q])\geq c_g.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Represent $g$ at stage $i$ by a reduced class
+$g_i\in\widetilde K^0(Y_i)$.  It is non-torsion.  By the rational
+Chern character, there is a first index $d\geq1$ for which
+$c_d(g_i)$ is nonzero rationally.  The lower Chern classes are
+torsion.  Since $Y_i$ is a finite CW complex, choose an odd prime
+$p>\dim Y_i$ which divides neither any torsion order in the
+integral cohomology of $Y_i$ nor all free coefficients of
+$c_d(g_i)$.  Then, in cohomology with coefficients in
+$\mathbb F_p$,
+\begin{equation}\hypertarget{eq:first-modp-chern}{}\label{eq:first-modp-chern}
+ c_j(g_i)=0\quad(0<j<d),\qquad c_d(g_i)\ne0.
+\end{equation}
+Choose an $\mathbb F_p$-linear functional
+$\ell\colon H^{2d}(Y_i;\mathbb F_p)\to\mathbb F_p$ with
+$\ell(c_d(g_i))=1$.
+
+For every $C\geq1$, every positive-degree even class in
+$H^*(Y_i^C;\mathbb F_p)$ has zero $p$th power.  Indeed, the field
+K\"unneth formula expresses it as a sum of homogeneous tensor
+monomials of even total degree.  If a monomial has an odd-degree
+factor, its square is zero, since $p$ is odd.  Otherwise it has a
+positive even-degree factor, whose $p$th power vanishes for
+dimensional reasons on $Y_i$.  The even monomials commute, so the
+Frobenius identity proves the assertion for their sum.
+Consequently every virtual bundle $v$ over $Y_i^C$ satisfies
+\begin{equation}\hypertarget{eq:frobenius-chern}{}\label{eq:frobenius-chern}
+ c(pv)=c(v)^p=1\quad\hbox{in }H^*(Y_i^C;\mathbb F_p).
+\end{equation}
+
+Now lift $h,P,Q$ and the equality in \eqref{eq:modular-cost} to a
+common finite stage $j\geq i$, increasing $j$ once more if
+necessary to reflect the $K_0$ equality.  This is possible by
+continuity of $K_0$ and the finite-stage lifting of projections.
+Put $C=\prod_{v=i+1}^{j}a_v$, so $Y_j=Y_i^C$.  The image of
+$g_i$ is
+\[
+ g_j=\sum_{\nu=1}^{C}\pi_\nu^*(g_i).
+\]
+The point-evaluation terms vanish because $g_i$ has rank zero.
+Let $P_j,Q_j$ be the lifted bundles and $h_j$ the lifted virtual
+class.  The equality $[Q_j]-[P_j]=g_j-ph_j$, together with
+\eqref{eq:frobenius-chern}, yields
+\begin{equation}\hypertarget{eq:chern-modular-product}{}\label{eq:chern-modular-product}
+ c(Q_j)=c(P_j)\prod_{\nu=1}^{C}c(\pi_\nu^*g_i)
+ \quad\hbox{modulo }p.
+\end{equation}
+
+Project each factor $H^*(Y_i;\mathbb F_p)$ onto degrees $0$ and
+$2d$, applying $\ell$ in degree $2d$, to obtain a linear map
+\[
+ T\colon H^*(Y_i^C;\mathbb F_p)\longrightarrow
+ \mathbb F_p[h_1,\ldots,h_C]/(h_1^2,\ldots,h_C^2).
+\]
+This map is not asserted to be a ring homomorphism.
+Equation~\eqref{eq:first-modp-chern} gives the precise property
+needed here: multiplication by $c(\pi_\nu^*g_i)$ is carried by
+$T$ to multiplication by $1+h_\nu$.  In the $\nu$th factor,
+only multiplication by $1$ and multiplication of a scalar by
+$c_d(g_i)$ can contribute to retained degrees $0$ and $2d$;
+all other terms vanish or have discarded degree.
+Applying $T$ to \eqref{eq:chern-modular-product} therefore gives
+\[
+ T(c(Q_j))=T(c(P_j))\prod_{\nu=1}^{C}(1+h_\nu).
+\]
+The two polynomials have constant coefficient one and degrees at
+most $\lfloor\rank P_j/d\rfloor$ and
+$\lfloor\rank Q_j/d\rfloor$.  Lemma~\ref{lem:boolean} implies
+\[
+ \rank P_j+\rank Q_j\geq dC.
+\]
+Dividing by $r_j$ proves \eqref{eq:modular-cost}, with
+\[
+ c_g=\frac{d\vartheta_i}{r_i}>0,
+ \qquad
+ \frac{dC}{r_j}
+ =\frac{d}{r_i}\prod_{v=i+1}^{j}\frac{a_v}{a_v+b_v}
+ \geq c_g.
+\]
+The same fixed prime works for every $h$; no divisibility or rank
+assumption on $h$ was used.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:af-blocks}{}\label{lem:af-blocks}
+Let $D=\overline{\bigcup_jD_j}$ be a unital AF algebra, with
+unital finite-dimensional subalgebras
+$D_j=\bigoplus_v M_{s_j(v)}$.  If $D$ has no nonzero
+finite-dimensional quotient, then
+$L_j:=\min_v s_j(v)\to\infty$.
+Moreover, the existence of a unit-preserving Cu-morphism
+$\Zcu\to\Cu(D)$ rules out such a quotient.
+\end{lemma}
+
+\begin{proof}
+If $L_j$ fails to tend to infinity, some fixed $k$ occurs as the
+size of a block at arbitrarily late stages.  Its block
+representations restrict to unital representations of every
+earlier $D_i$ in $M_k$.  The spaces of such representations of a
+finite-dimensional algebra are compact: each is a finite union of
+unitary orbits.  A diagonal compactness argument gives compatible
+unital representations $D_i\to M_k$, and hence a unital
+representation $D\to M_k$.  Its image is a nonzero
+finite-dimensional quotient, a contradiction.
+
+If $D$ had a nonzero finite-dimensional quotient, it would have a
+unital quotient onto some $M_k$.  Composing at the Cu level would
+give a unit-preserving map $\Zcu\to\Cu(M_k)$.  The normalized
+rank functional of $M_k$ takes its finite values in
+$k^{-1}\N_0$, whereas Lemma~\ref{lem:functional} forces its
+composite to take $s_t$ to every real $t>0$.  This is impossible.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:af-compact-torsion}{}\label{lem:af-compact-torsion}
+Suppose $A$ satisfies \eqref{eq:independent}--\eqref{eq:positive-tail},
+and $D$ is a unital AF algebra with no nonzero finite-dimensional
+quotient.  Let $\Phi\colon\Cu(D)\to\Cu(A)$ be a
+unit-preserving Cu-morphism.  For every compact class $z\in\Cu(D)$,
+put $x=\Phi(z)$ and $\lambda=\varrho_A(x)$.  Then
+\begin{equation}\hypertarget{eq:af-compact-torsion}{}\label{eq:af-compact-torsion}
+ x-q_\lambda\in K_0(A)_{\tors}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The class $x$ is compact and is therefore represented by a
+projection in $A\otimes\K$.  Lifting it to a homogeneous stage
+shows that $\lambda\in G_+$, so $q=q_\lambda$ is defined.
+Suppose that $g=x-q$ is non-torsion, and choose the prime $p$ and
+constant $c_g$ of Lemma~\ref{lem:modular-cost}.
+
+Represent $z$ at each sufficiently late finite-dimensional stage
+as $z=\sum_v k_vp_v$, where $p_v$ is a minimal projection class
+in the $v$th block and $k_v\geq0$; matrix amplifications are
+permitted.  Divide each coefficient by $p$:
+$k_v=p\ell_v+t_v$ with $0\leq t_v\leq p-1$.
+Writing $x_v=\Phi(p_v)$ gives a decomposition into compact
+classes
+\[
+ x=p y_j+z_j,\qquad
+ y_j=\sum_v\ell_vx_v,\qquad z_j=\sum_vt_vx_v.
+\]
+Since $\sum_v s_j(v)x_v=[1_A]$, we have
+\[
+ L_j z_j\leq(p-1)[1_A],\qquad
+ \varrho_A(z_j)\leq\frac{p-1}{L_j}\longrightarrow0
+\]
+by Lemma~\ref{lem:af-blocks}.
+
+Independently, express $q$ at successively later stages of the
+constant UHF algebra and divide its integer rank there by $p$.
+This gives canonical compact classes $u_j,w_j$ such that
+\[
+ q=p u_j+w_j,\qquad \varrho_A(w_j)\longrightarrow0.
+\]
+Indeed, the remainder has at most $p-1$ minimal projections at a
+matrix stage whose size tends to infinity.  Thus, in $K_0(A)$,
+\[
+ g-p(y_j-u_j)=z_j-w_j.
+\]
+Apply \eqref{eq:modular-cost} with $h=y_j-u_j$ and with
+projection representatives of $w_j,z_j$.  It gives
+$\varrho_A(z_j)+\varrho_A(w_j)\geq c_g$, contradicting the
+two limits above.  Therefore $g$ is torsion.
+\end{proof}
+
+The lemma includes a stronger version of the monotracial
+infinitesimal conclusion.  If $\theta\colon K_0(D)\to K_0(A)$ is
+induced by $\Phi$, then every class annihilated by
+$\varrho_A\circ\theta$ is sent to torsion: write it as a
+difference of projection classes and apply
+\eqref{eq:af-compact-torsion} to both.  No trace-uniqueness
+hypothesis and no lifting of $\Phi$ to a $*$-homomorphism are
+needed.
+
+\begin{theorem}[Uniqueness for all AF factorizations]\hypertarget{thm:all-af}{}\label{thm:all-af}
+Suppose $A$ satisfies the hypotheses of Theorem~\ref{thm:main}
+and \eqref{eq:independent}--\eqref{eq:positive-tail}.
+Let $D$ be any unital AF algebra.  For any unit-preserving
+Cu-morphisms
+\[
+ \Zcu\xrightarrow{\rho}\Cu(D)
+ \xrightarrow{\Phi}\Cu(A),
+\]
+the composite equals the canonical morphism $\beta$ of
+Theorem~\ref{thm:main}.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:af-blocks} shows that $D$ has no nonzero
+finite-dimensional quotient and that its minimum block size
+$L_j$ tends to infinity.  Let $M$ annihilate $K_0(A)_{\tors}$,
+as supplied by Proposition~\ref{prop:ah-torsion}.  At a finite-dimensional stage
+$D_j=\bigoplus_v M_{s_j(v)}$, let $p_v$ be a minimal projection
+class in the $v$th summand, set $x_v=\Phi(p_v)$, and put
+\[
+ \lambda_v=\varrho_A(x_v),\qquad q_v=q_{\lambda_v}.
+\]
+Lemma~\ref{lem:af-compact-torsion} and projection cancellation give
+\begin{equation}\hypertarget{eq:af-torsion-equality}{}\label{eq:af-torsion-equality}
+ Mx_v=Mq_v\quad\hbox{in }V(A).
+\end{equation}
+Choose a tracial state $\tau$ on $A$ and let
+$\kappa=d_\tau\circ\Phi$, a normalized functional on $\Cu(D)$.
+On compact classes it is $\varrho_A\circ\Phi$.
+
+Fix a compact class $z\in\Cu(D)$.  At every sufficiently late
+stage it is represented by $z=\sum_v k_vp_v$ with integers
+$k_v\geq0$; matrix amplifications allow $k_v>s_j(v)$.
+Define canonical compact classes
+\begin{equation}\hypertarget{eq:af-sandwich}{}\label{eq:af-sandwich}
+ q_j^-=\sum_v\max\{k_v-M+1,0\}q_v,
+ \qquad
+ q_j^+=\sum_v(k_v+M-1)q_v.
+\end{equation}
+The estimate of Lemma~\ref{lem:root-bound}, using
+\eqref{eq:af-torsion-equality}, gives
+\begin{equation}\hypertarget{eq:af-sandwich-order}{}\label{eq:af-sandwich-order}
+ q_j^-\leq\Phi(z)\leq q_j^+.
+\end{equation}
+For the lower bound, a positive coefficient
+$l=k_v-M+1$ satisfies $lq_v\leq(l+M-1)x_v=k_vx_v$;
+a zero coefficient contributes $0\leq k_vx_v$.
+Since $\sum_v s_j(v)\lambda_v=1$, we obtain
+\begin{equation}\hypertarget{eq:af-error}{}\label{eq:af-error}
+ \left|\varrho_A(q_j^\pm)-\kappa(z)\right|
+ \leq(M-1)\sum_v\lambda_v
+ \leq\frac{M-1}{L_j}\longrightarrow0.
+\end{equation}
+These estimates hold for each fixed compact $z$, with arbitrarily
+late choices of $j$.
+
+Set $\alpha=\Phi\circ\rho$.  The functional $\kappa\circ\rho$
+is normalized, so Lemma~\ref{lem:functional} gives
+$\kappa(\rho(s_t))=t$.  Fix $0<t<u<\infty$.
+Every compact $z\leq\rho(s_t)$ has $\kappa(z)\leq t$.
+By \eqref{eq:af-error}, choose $j$ with
+$\varrho_A(q_j^+)<u$.  Canonical compact classes of rank less
+than $u$ lie below $\beta(s_u)$, and hence
+\[
+ \Phi(z)\leq q_j^+\leq\beta(s_u).
+\]
+Because $\Cu(D)$ is algebraic, taking an increasing compact
+approximation to $\rho(s_t)$ gives
+$\alpha(s_t)\leq\beta(s_u)$.
+
+Conversely, algebraicity and preservation of suprema by $\kappa$
+give a compact class $z\leq\rho(s_u)$ with $\kappa(z)>t$.
+For large $j$, \eqref{eq:af-error} implies
+$\varrho_A(q_j^-)>t$, and thus
+\[
+ \beta(s_t)\leq q_j^-\leq\Phi(z)\leq\alpha(s_u).
+\]
+For each fixed $u$, take increasing $t\uparrow u$ in the two
+separated-parameter inequalities.  Preservation of increasing
+suprema gives $\alpha(s_u)=\beta(s_u)$.  The compact integer
+values agree by unitality, and the infinite value by another
+increasing supremum.
+\end{proof}
+
+\section{What these results leave open}
+\hypertarget{sec:scope}{}\label{sec:scope}
+
+For the finite-CW diagonal systems of Theorem~\ref{thm:main}, every
+UHF factorization gives the canonical ray.  The proof depends on
+exact compact roots $N_i x_i=[1_A]$ and a single torsion exponent.
+Neither an arbitrary positive element with a prescribed trace rank
+nor an arbitrary compact class in an AF approximation has this
+exact-root property.
+
+For the independent-coordinate, positive-tail targets of
+Theorem~\ref{thm:all-af}, all unital AF factorizations are now
+excluded as a source of a second morphism, including nonsimple
+and multitracial AF sources.  For the wider diagonal class of
+Theorem~\ref{thm:main}, without those additional target hypotheses,
+only the UHF theorem is asserted here.  The rational ordered-group
+hypothesis of Theorem~\ref{thm:algebraic} separately handles all
+algebraic soft values for the specified Toms target.
+
+The results do not settle morphisms with nonalgebraic soft values,
+including possible constructions through compatible dimension-drop
+systems.  A second morphism into the Toms example would have to
+have a nonalgebraic soft value, since the canonical map has
+algebraic values and Theorem~\ref{thm:algebraic} would otherwise
+force equality.  The modular argument in Section~7 applies to
+projection differences in $K_0$.  Its extension to variable-rank
+spectral subspaces of positive elements is not supplied by this
+paper, and cannot be inferred merely from divisibility of the
+source Cu-ray.
+
+Finally, uniform bounded torsion was obtained from powers of one
+fixed finite CW complex.  No conclusion about an arbitrary
+infinite-dimensional seed, arbitrary homogeneous corners, or an
+arbitrary simple stably finite target follows from that argument.
+The result is a definitive uniqueness theorem for the stated
+factorizations, and a bounded obstruction to the proposed
+construction in Problem~16.3.
+
+\section*{References}
+\noindent\hypertarget{cite.Bod}{\textbf{[B]}}
+C.-F.~B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://doi.org/10.1007/BF01420413}{doi:10.1007/BF01420413}.
+
+\medskip
+\noindent\hypertarget{cite.Companion}{\textbf{[C]}}
+\emph{An ordered sphere-bundle submonoid in the Cuntz semigroup
+of a diagonal AH algebra: A bounded calculation for the Toms cube
+system}, companion manuscript, 5 November 2026, Section~6,
+and its characteristic-class rank-cost arguments.  Included in the
+accompanying collection.
+
+\medskip
+\noindent\hypertarget{cite.EHT}{\textbf{[EHT]}}
+G.~A.~Elliott, T.~M.~Ho, and A.~S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+
+\medskip
+\noindent\hypertarget{cite.GP}{\textbf{[GP]}}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), no.~1, 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\medskip
+\noindent\hypertarget{cite.Rieffel}{\textbf{[R]}}
+M.~A.~Rieffel,
+\emph{Dimension and stable rank in the $K$-theory of $C^*$-algebras},
+Proc. London Math. Soc. (3) \textbf{46} (1983), 301--333.
+\href{https://doi.org/10.1112/plms/s3-46.2.301}{doi:10.1112/plms/s3-46.2.301}.
+
+\medskip
+\noindent\hypertarget{cite.Schochet}{\textbf{[S]}}
+C.~Schochet,
+\emph{Topological methods for $C^*$-algebras II: Geometric
+resolutions and the K\"unneth formula},
+Pacific J. Math. \textbf{98} (1982), 443--458.
+\href{https://doi.org/10.2140/pjm.1982.98.443}{doi:10.2140/pjm.1982.98.443}.
+
+\medskip
+\noindent\hypertarget{cite.Toms}{\textbf{[T]}}
+A.~S.~Toms,
+\emph{On the classification problem for nuclear $C^*$-algebras},
+Ann. of Math. (2) \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

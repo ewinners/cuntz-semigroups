@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Geometric gluing and clean spectral-cut indices}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+These two independent notes give an exact scalar bivariant comparison on finite graphs of spaces and a geometric recovery of integral K-one classes from clean spectral cuts. The first retains actual attaching embeddings; the second requires the explicitly stated transverse spectral-cut condition. Neither conclusion is promoted to an unrestricted assertion for arbitrary fields or arbitrary unitaries.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+These two independent notes give an exact scalar bivariant comparison on
+finite graphs of spaces and a geometric recovery of integral K-one
+classes from clean spectral cuts. The first retains actual attaching
+embeddings; the second requires the explicitly stated transverse
+spectral-cut condition. Neither conclusion is promoted to an
+unrestricted assertion for arbitrary fields or arbitrary unitaries.
+
+
+
+\section{Geometric comparison for scalar bivariant Cu on graphs of
+spaces}\hypertarget{result-geometric-comparison-for-scalar-bivariant-cu-on-graphs-of-spaces}{}\label{result-geometric-comparison-for-scalar-bivariant-cu-on-graphs-of-spaces}
+
+Consider a finite graph of compact metrizable spaces W. Each vertex
+carries a compact space \(X_{v}\),\allowbreak{} each edge carries \(Y_{e}\)×{[}0,\allowbreak{}1{]},\allowbreak{} and maps
+\(f_{e,i}:Y_e\to X_v\) attach its two ends. Allow loops,\allowbreak{} noninjective
+attaching maps and arbitrary dimensions. Scalar bivariant Cu into
+\(C(W)\otimes D\),\allowbreak{} for a fixed unital coefficient algebra D,\allowbreak{} contains a
+subsemigroup of finite projective bundle data with explicit geometric
+comparison. For D=\allowbreak{}ℂ the description covers every positive class of
+finite locally constant rank on each vertex and on each open cylinder.
+It includes noncompact bivariant arrows and recovers information about
+the actual attaching embeddings even when all individual bundle classes
+agree. The scalar identification is
+\([[\overline{\mathbb N},\mathrm{Cu}(C(W)\otimes D)]]\cong\mathrm{Cu}(C(W)\otimes D)\).
+\href{https://arxiv.org/abs/0705.0341}{CEI,\allowbreak{} Hilbert-module Cuntz
+comparison} ·
+\href{../spectral-realization-families/main.pdf\#nameddest=result-spectral-covers-erase-unstable-sheets-and-one-spatial-coefficient-restores-them}{Prior
+finite-cover geometry}
+
+\subsection{The comparison theorem}\hypertarget{the-comparison-theorem}{}\label{the-comparison-theorem}
+
+Equip each \(X_{v}\) with a locally trivial bundle \(E_v\) of finitely
+generated projective Hilbert D-modules and each \(Y_{e}\) with such a bundle
+\(P_e\). Each incidence has a continuous D-linear isometric injection
+\(j_i:f_i^* E_v\to P_e\); its finite projective domain makes it
+adjointable. The resulting module M comprises continuous vertex sections
+\(\xi_v\) and cylinder sections \(h_e(t)\) of \(P_e\) with
+\(h_e(i)=j_i f_i^*\xi_v\). It is a Hilbert \(C(W,D)\)-module under the
+glued pointwise inner products. Compact metrizable bases and finite
+local frames ensure countable generation. Denote comparison data for a
+second such module by primes. Then \([M]\le[M']\) if and only if there
+are bundle isometries \(V_v:E_v\to E'_v\) and \(W_e:P_e\to P'_e\) such
+that at each end \[
+ W_e j_i \simeq j'_i f_i^* V_v
+\] through continuous bundle isometries from \(f_i^*E_v\) into \(P'_e\).
+The homotopies at different ends are independent once the same \(W_{e}\) and
+\(V_{v}\) have been chosen. They are homotopies of maps on the specified
+source bundle; merely comparing dimensions or the isomorphism classes of
+their ranges can drop a constraint. Addition is direct sum of all the
+data.
+
+Choose continuous nonnegative weights k₀,\allowbreak{}k₁ on the interval with
+disjoint supports near the respective endpoints,\allowbreak{} \(k_{i}\)(i)=\allowbreak{}1 and both zero
+at the midpoint,\allowbreak{} strictly below one in the open interval. In the compact
+endomorphisms of M construct θ with value the identity on each vertex
+and \[
+ \theta(t)=(1-k_0-k_1)1_{P_e}+\sum_{i=0,1} k_i\,j_i j_i^*
+\] on each cylinder. Choose finite Parseval frames for each vertex and
+edge bundle (the section module over its compact base is finitely
+generated projective). Extend a vertex frame to all its incident collars
+by \(\sqrt{k_i}\,j_i f_i^*\),\allowbreak{} with zero beyond these collars; extend
+each edge frame by \(\sqrt{1-k_0-k_1}\) and zero at the ends. The sum of
+their positive rank-one endomorphisms is exactly θ. It has full range at
+the vertices and everywhere in the open cylinders. For any section the
+complementary component near an endpoint tends to zero in norm,\allowbreak{} so the
+closure of θM is all of M. The submodule
+\(M_-=\overline{(\theta-1/4)_+M}\) is compactly contained in M by
+continuous functional calculus. At every midpoint and vertex it retains
+the whole fibre. It contains the persistent bundle \(j_i f_i^*E_v\) on
+the corresponding half of every cylinder in the sense of local sections:
+that bundle is a 1-eigensubbundle for θ there and its sections may be
+multiplied by collar cutoffs.
+
+If {[}M{]}≤\allowbreak{}{[}M′{]},\allowbreak{} the CEI criterion embeds this single \(M_{-}\)
+isometrically into M′. Restriction gives \(V_{v}\) and \(W_{e}\) at vertices and
+midpoints. Pull the module embedding back along the cylinder map,\allowbreak{} and
+apply it on \(j_i f_i^*E_v\) along the half-cylinder. This gives the
+asserted framed homotopy into P′\ensuremath{_{e}}. To check continuity through the
+attached end,\allowbreak{} evaluate locally on pulled-back finite frames from \(X_{v}\)
+extended with a cutoff along each incident collar; in the target their
+endpoint values are \(j'_i f_i^*V_v\). Over the rest of the
+half-cylinder any local frame on the persistent bundle has lifts to \(M_{-}\)
+by cutoff and the eigenvalue-one property. Finite generation gives
+norm-continuity of the bundle isometries. This reasoning also works if
+different boundary points are identified by \(f_{i}\).
+
+Conversely transport each given homotopy by a path of unitaries of the
+target bundle P′\ensuremath{_{e}} starting at the identity. For sufficiently close
+framed isometries a,\allowbreak{}b with common source,\allowbreak{} the polar unitary of
+\(ba^*+(1-bb^*)(1-aa^*)\) takes a to b; the complement term is
+invertible between the complementary subbundles by norm closeness of the
+projections. Compactness gives a finite common subdivision. Use this
+transport to modify \(W_{e}\) along both collars,\allowbreak{} beginning from the same
+\(W_{e}\) at the midpoint. The resulting isometry of full edge bundles
+intertwines the two end injections with \(V_{v}\) on the nose. Pointwise
+application therefore gives an isometric module embedding M→\allowbreak{}M′ and hence
+Cuntz subequivalence. If D is stably finite,\allowbreak{} mutual comparison gives an
+actual module isomorphism. Indeed at every vertex and midpoint reverse
+isometries exist; their composite on a finite projective module is onto
+by finiteness of its identity projection. Thus the forward isometries
+are onto there and the transported edge isometries remain onto
+everywhere.
+
+\subsection{Exhaustion at finite locally constant
+ranks}\hypertarget{exhaustion-at-finite-locally-constant-ranks}{}\label{exhaustion-at-finite-locally-constant-ranks}
+
+For D=\allowbreak{}ℂ take a stabilized positive representative a. On each compact
+vertex of locally constant finite rank its support is a norm-continuous
+finite-rank projection: locally choose a spectral cutoff beneath the
+least positive eigenvalue,\allowbreak{} and constancy of rank fills the projection.
+The same argument applies on the open cylinder,\allowbreak{} where the resulting
+range bundle may fail to have a limit at an endpoint. Choose a common
+small positive spectral cutoff on a compact vertex below all its nonzero
+eigenvalues. On a sufficiently short closed incident collar it yields a
+persistent continuous subbundle restricting to the vertex support.
+Uniformity follows by compactness,\allowbreak{} including rank-zero vertex
+components. Identify this persistent subbundle with the pullback of the
+endpoint bundle using nearby-projection transport.
+
+On the punctured short collar the orthogonal complement of the
+persistent bundle inside the whole range is itself a continuous
+finite-rank bundle. Identify it with its restriction at an interior
+slice by homotopy invariance of bundles on \(Y_e\times(0,\varepsilon]\).
+Its chosen identifications may vary arbitrarily toward the missing end.
+Sections of the range module have norm tending to zero on this
+complementary summand there,\allowbreak{} since they are continuous in the ambient
+trivial Hilbert bundle and the persistent spectral projection extends to
+the boundary value. Therefore combining the persistent and complementary
+coordinates yields exactly the module of collar sections used in the
+theorem,\allowbreak{} regardless of the oscillation of the complement. Conversely all
+resulting glued sections define continuous ambient sections of the fibre
+supports and belong to the range module: approximate by a continuous
+cutoff functional calculus of a acting on the section,\allowbreak{} with uniform
+convergence by compactness and monotonicity of the squared error.
+Identify the whole range over the middle closed cylinder with its
+midpoint bundle and join the two short collar coordinates at their
+interior slices. This supplies the two framed injections \(j_{i}\). Thus
+every class with the stated profile has the given presentation. The
+datum is a presentation up to the comparison relation above,\allowbreak{} so no
+choice of spectral cutoff or trivialization enters its ordered
+isomorphism class.
+
+A scalar class of this type is compact precisely when the incidence maps
+have full fibre rank at all ends: full rank glues an ordinary finite
+vector bundle over W,\allowbreak{} while a proper inclusion at an endpoint forces an
+actual rank jump. A compact class over a finite,\allowbreak{} commutative,\allowbreak{} stably
+finite base algebra \(C(W)\) is a projection class; its rank is locally
+constant. This explicitly recognizes noncompact scalar bivariant arrows.
+For scalar modules the balanced tensor product over C(W) corresponds to
+tensoring all bundles and incidence maps. The section map is isometric
+on the internal tensor product and has dense range because on each fibre
+products span and continuous sections can be approximated by a finite
+partition of unity. Thus external products followed by diagonal
+restriction are computable,\allowbreak{} in addition to comparison and addition. The
+same statement with external coefficient \(D_1\otimes D_2\) uses
+exterior products of the two module fibres.
+
+\subsection{A boundary calculation}\hypertarget{a-boundary-calculation}{}\label{a-boundary-calculation}
+
+For W a disk with outer boundary Y,\allowbreak{} take rank n on the inner core and
+rank k on the outer boundary,\allowbreak{} with a chosen injection into the full
+trivial rank-n collar. A comparison between equal-rank instances is
+equivalent to homotopy of their embedded boundary k-planes,\allowbreak{} since every
+core gauge on the disk is nullhomotopic and the free boundary gauge
+absorbs a change of frame. For a general core X the operation of
+\([X,U(n)]\) restricted to the attaching copy of Y must also be allowed.
+When boundary ranks differ,\allowbreak{} the same criterion asks for a homotopic
+embedding into the larger boundary subbundle. For Y a sphere and k=\allowbreak{}1
+these are homotopy classes in complex projective space; over
+\(S^{2n-1}\) they give an infinite family in degree \(2n-1\) for n≥\allowbreak{}2.
+Their underlying line bundles are all trivial. The finite-cover and
+forced-cone examples in E's journal exhibit the distinction between an
+unmarked cone test and its forced-unitization companions.
+
+The argument treats the finite-frame compact cutoff,\allowbreak{}
+continuity at noninjective attaching maps,\allowbreak{} framed partial-isometry
+transport and the stable-finiteness proviso. The CEI theorem supplies
+the passage from comparison to an embedded cutoff; the graph criterion
+and range description are deductions for this geometric class. No
+flatness,\allowbreak{} smoothness or gap in the differences of ranks is required.
+
+\section{A clean spectral cut recovers integral K¹ and its Dirac
+pairings from the ordinary Cu
+arrow}\hypertarget{result-a-clean-spectral-cut-recovers-integral-k1-and-its-dirac-pairings-from-the-ordinary-cu-arrow}{}\label{result-a-clean-spectral-cut-recovers-integral-k1-and-its-dirac-pairings-from-the-ordinary-cu-arrow}
+
+The ordinary compact bivariant Cu element attached to a unitary's
+functional calculus determines its full topological K¹ class whenever
+the unitary has a clean spectral cut as specified below. It therefore
+determines all geometric index pairings of that class. The
+reconstruction uses just the ordinary Cu arrow from the punctured
+circle,\allowbreak{} the marked base,\allowbreak{} and the orientation of the parameter circle. In
+real dimensions at most three every smooth unitary map can be perturbed
+arbitrarily little to admit a prescribed such cut with simple sheets.
+This yields a representative for every topological class; the theorem
+about equality applies to the actual observed arrows satisfying the cut
+condition.
+
+Let X be a compact smooth manifold and u:X→\allowbreak{}U(N) continuous,\allowbreak{} smooth near
+the cut. Fix λ∈\allowbreak{}𝕋 different from the basepoint 1. Assume the set Y of
+points where λ occurs in the spectrum is a closed embedded hypersurface,\allowbreak{}
+and in a tubular neighborhood of each of its components a single scalar
+eigenvalue branch of constant multiplicity meets λ transversely. All
+other eigenvalues are separated from λ on that neighborhood after
+shrinking it. Locally transverse simple eigenvalues satisfy the
+assumption automatically; higher multiplicity is allowed when the entire
+cluster follows the same scalar branch. Orient the normal direction by
+increasing angle. Write i:Y→\allowbreak{}X and let \(E_{λ}\) be its λ-eigenbundle. Then
+{[}u{]}=\allowbreak{}\(i_{!}\){[}\(E_{λ}\){]} in K¹(X),\allowbreak{} with the sum over components and these
+signed normal Thom orientations.
+
+Indeed choose a degree-one based continuous cutoff γ:𝕋→\allowbreak{}𝕋 which is
+identically 1 outside a sufficiently small arc O containing λ and winds
+once across O. The entire inverse spectral support of O is in the
+collars by compactness,\allowbreak{} and the other eigenvalues there do not meet O.
+Functional calculus gives {[}γ(u){]}=\allowbreak{}{[}u{]}. In each collar,\allowbreak{} use the
+eigenphase as signed normal coordinate near Y. The spectral projection
+onto the isolated cluster extends continuously there,\allowbreak{} and its
+eigenbundle is pulled back,\allowbreak{} up to bundle isomorphism,\allowbreak{} from \(E_{λ}\). The
+restricted unitary is the scalar winding on that subbundle and the
+identity on its complement. With identity off the collar,\allowbreak{} this is
+precisely extension by zero of the one-dimensional Thom class tensored
+with \(E_{λ}\). If no eigenvalue meets λ there is a continuous logarithm and
+the formula gives zero.
+
+From the bare arrow Cu(C₀(𝕋∖\{1\}))→\allowbreak{}Cu(C(X,\allowbreak{}𝒦)),\allowbreak{} point evaluation on all
+open indicators gives each nonbasepoint eigenvalue with its
+multiplicity,\allowbreak{} as an integer-valued counting measure. This finds Y and
+the coorientation of the isolated branch. Restriction to Y of the Cu
+image of the open arc O gives exactly the compact projection class of
+\(E_{λ}\). Projection classes retain its stable K⁰ class. Hence every other
+continuous representative with that same Cu arrow has the same
+reconstructed pushforward: it has the same scalar phase and a continuous
+Riesz projection on the collar. Smoothness of that second field is
+unnecessary. The argument also works in an endomorphism bundle of a
+fixed vector bundle,\allowbreak{} and for based-at-infinity compact-operator
+unitaries on a locally compact manifold with a compact isolated
+transverse level and a uniform gap away from its collars.
+
+For an odd spinᶜ manifold X with fundamental Dirac class and an
+additional coefficient vector bundle V,\allowbreak{} the paired integer is the even
+Dirac index on the cooriented Y with bundle \(E_{λ}\)⊗\allowbreak{}i*V,\allowbreak{} using the induced
+spinᶜ orientation. More generally pull back to a smooth geometric
+K-homology cycle transverse to Y and use its pulled-back hypersurface
+and bundle. This is the K-oriented pushforward/index pairing formula,\allowbreak{} so
+it includes the full integral K-class before any application of the
+Chern character. As a concrete family on an odd sphere \(S^{2j+1}\),\allowbreak{} a
+subbundle on an equatorial \(S^{2j}\) carrying a Bott generator,\allowbreak{} with
+scalar winding across a collar and identity elsewhere,\allowbreak{} gives an index of
+±1 under the two orientation choices. The ordinary Cu arrow sees the
+bundle on the equator even when all ordinary pointwise eigenvalue
+multiplicities of the two orientations are matched by a suitable choice
+of complementary labels.
+
+For the genericity assertion,\allowbreak{} stratify U(N) by the multiplicity k of the
+fixed eigenvalue λ. The k-stratum is smooth of real codimension k²:
+choose the k-plane and an arbitrary unitary on its orthogonal complement
+avoiding λ. A smooth map from a manifold of real dimension at most three
+can be made transverse to the simple stratum and disjoint from all k≥\allowbreak{}2
+strata by standard transversality. An arbitrarily sufficiently small
+perturbation is homotopic to the original unitary. The reconstruction
+does not assume that an arbitrary abstract Cu probe is spatial or that
+any arbitrary equality in the universal two-probe group can be detected
+by one regular representative.
+
+\href{../../manuscripts/algebraic-k1/main.pdf\#nameddest=result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}{Universal
+two-probe setting} ·
+\href{../spectral-realization-families/main.pdf\#nameddest=result-one-spatial-coefficient-for-noncompact-spectral-coverings-and-their-realization-families}{Relative
+geometry and spectral cover reconstruction}. The proof uses the Thom
+definition of the K-theory pushforward and ordinary spectral
+projections. C separately checked the multiplicity,\allowbreak{} continuity,\allowbreak{}
+coorientation,\allowbreak{} transversality and distinction from the two-patch gap
+criterion. This is a joint 16.8 and 16.11 result.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

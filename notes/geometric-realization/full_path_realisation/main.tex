@@ -1,0 +1,2177 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=26mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Full bivariant Cuntz paths and order-zero realization},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Full bivariant Cuntz paths and order-zero realization}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Continuous birth weights, surface characters, and concrete
+comparison}
+\author{}
+\date{December 2026}
+
+\AtBeginDocument{\let\setminus\smallsetminus}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+
+
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+Let \(A\) be a separable continuous-trace algebra with arbitrary locally
+compact second-countable spectrum \(X\) and arbitrary Dixmier--Douady
+class. We represent every element of the full rank-valued internal hom
+\[
+[[\operatorname{Cu}(A),\operatorname{Lsc}(Y,\overline{\mathbb N})]]
+\] by a vaguely continuous locally finite integer configuration on the
+weighted source \((0,1]\times X\), with proper support over that source.
+The strict positive-weight cuts retain the entire rapid-path class. The
+construction assigns a copy the weight one minus its birth time. Lower
+open-tail counts and upper closed-tail counts prove vague continuity,
+including collisions and atoms escaping to infinity.
+
+The resulting geometric model has exact uniform threshold tests for
+order and compact containment. Compactness is precisely a global
+positive weight gap. Using compact twisted incidence realization and a
+zero extension at the point at infinity, we realize every full
+rank-valued class by a completely positive contractive order-zero map
+whenever \(Y\) is locally compact, second countable and of covering
+dimension at most two. If the target Cuntz semigroup is determined by
+rank, this is full bivariant realization. It includes every target of
+dimension at most one and every connected surface that is noncompact or
+has nonempty boundary.
+
+For closed compact surface targets, we give an exact full-path criterion
+retaining the bundle characters. A balanced component of a spatial
+threshold cut is the projection of a finite union of whole balanced
+components of the weighted cone kernel. Its character is the sum of the
+corresponding affine determinant-norm characters. Realization is
+equivalent to cofinal kernel comparisons and explicit integral or
+two-torsion character equalities. A noncompact class with compact source
+shows that a permanent nongeometric finite corner can still prevent
+realization.
+
+For scalar targets we identify the full internal hom with the countably
+generated ideal completion of locally finite integer cycles and describe
+the closed infinite-core information retained by endpoints. Finally we
+construct fully stabilized order-zero maps that are equivalent in the
+concrete Bosa--Tornetta--Zacharias relation but have different
+Antoine--Perera--Thiel path classes. For continuous-trace sources, the
+assignment to the scalar-target abstract internal hom factors through
+that concrete equivalence exactly when the source spectrum is finite.
+
+\hypertarget{scope-and-mathematical-inputs}{%
+\subsection{Scope and mathematical
+inputs}\label{scope-and-mathematical-inputs}}
+
+The results concern the full abstract internal hom, including its
+noncompact elements. All source algebras are separable continuous trace,
+but their spectra need not be compact, finite dimensional or untwisted.
+Targets of dimension at most two are stabilized as
+\(C_0(Y,\mathcal K)\). The full closed-surface character criterion is
+stated for connected closed surfaces; the rank-determined target theorem
+separately includes noncompact and bordered surfaces.
+
+We use two previously proved geometric computations in precise forms
+stated below. The locally finite rank-kernel and surface-character
+models are from the companion work {[}Kernel; Surf{]}. The compact
+incidence realization theorem is {[}Inc, Theorems E and F{]}, whose
+proof includes finite prescribed-bundle selection, infinite locally
+finite spectral selection, the incidence dimension bound,
+arbitrary-twist trivialization, determinant necessity and
+norm-controlled sufficiency. Those representation-selection proofs are
+not repeated here. All new path-level gates, the passage to noncompact
+targets, the cutoff-character calculation, and the concrete stabilized
+comparison witnesses are proved in full.
+
+The abstract path construction and the assignment of an order-zero map
+to its positive-cutoff path are those of {[}APT{]}. We write
+\(\mathcal A(\varphi)\) for that assignment and distinguish it
+throughout from the endpoint generalized morphism and from the concrete
+\(WW\) equivalence relation.
+
+\hypertarget{part-i.-continuous-weighted-spectra-for-rank-paths}{%
+\subsection{Part I. Continuous weighted spectra for rank
+paths}\label{part-i.-continuous-weighted-spectra-for-rank-paths}}
+
+\hypertarget{i.1.-kernel-conventions-and-the-statements}{%
+\subsubsection{I.1. Kernel conventions and the
+statements}\label{i.1.-kernel-conventions-and-the-statements}}
+
+Let \(X,Y\) be locally compact second-countable Hausdorff spaces. They
+are metrizable. Write \(\operatorname{LF}(X)\) for the locally finite
+integer multisets on \(X\). A rank kernel \[
+\mu:Y\longrightarrow\operatorname{LF}(X)
+\] is lower-count-continuous if \(y\mapsto\mu_y(U)\) is lower
+semicontinuous for every open \(U\subset X\). The rapid-stage kernel
+model additionally requires, for every compact \(K\subset X\), \[
+\sup_y\mu_y(K)<\infty,\qquad
+\overline{\{y:\mu_y(K)>0\}}\ \text{compact in }Y.
+\tag{I.1.1}
+\] Its auxiliary relation is \[
+\mu\triangleleft\nu
+\] when every limit of finite subconfigurations of \(\mu_{y_n}\), with
+\(y_n\to y\) and all spatial atoms in one compact subset of \(X\), is a
+subconfiguration of \(\nu_y\). It implies pointwise multiset inclusion
+and is hereditary under decreasing the first or increasing the second
+kernel.
+
+For a separable continuous-trace algebra \(A\) with spectrum \(X\), the
+full kernel theorem {[}Kernel{]} gives \[
+\left[\!\left[\operatorname{Cu}(A),\operatorname{Lsc}(Y,\overline{\mathbb N})\right]\!\right]
+=
+\tau\bigl(\mathcal K_{\mathrm{lf},c}(Y,X),\triangleleft\bigr).
+\tag{I.1.2}
+\] A representative is a rational family \((\mu_t)_{0<t<1}\) with
+\(\mu_s\triangleleft\mu_t\) for \(s<t\). Its order and
+compact-containment criteria are \[
+[\mu]\le[\nu]\iff
+\forall t\ \exists u:\mu_t\triangleleft\nu_u,
+\tag{I.1.3}
+\] \[
+[\mu]\ll[\nu]\iff
+\exists u\ \forall t:\mu_t\triangleleft\nu_u.
+\tag{I.1.4}
+\] No source dimension or Dixmier--Douady restriction occurs in (I.1.2).
+
+Put \(W=(0,1]\times X\). A \textbf{continuous weighted kernel} will mean
+a vaguely continuous map \[
+\sigma:Y\longrightarrow\operatorname{LF}(W)
+\] whose support relation \[
+Z_\sigma=\{(y,\lambda,x):\sigma_y(\lambda,x)>0\}
+\] is proper over \(W\). Equivalently, for every compact \(L\subset W\),
+the set of parameters having an atom in \(L\) has compact closure. Vague
+continuity makes the support relation closed, so this equivalent
+condition gives properness directly.
+
+For \(0<\epsilon<1\), forget the weights of the strict
+positive-threshold configuration: \[
+\mu^\sigma_\epsilon(y)
+=
+(\operatorname{pr}_X)_*
+\bigl(\sigma_y|_{(\epsilon,1]\times X}\bigr).
+\tag{I.1.5}
+\]
+
+\textbf{Theorem I.A: continuous weighted representation.} Every rapid
+kernel path in (I.1.2) is equivalent to the threshold path of a
+continuous weighted kernel. Conversely, every continuous weighted kernel
+has a rapid threshold path. Thus (I.1.2) is represented exactly by
+continuous weighted kernels, modulo the explicit cofinality relation in
+Section I.5.
+
+\textbf{Theorem I.B: full rank-path order-zero realization.} Suppose
+\(Y\) is locally compact and second countable with \(\dim Y\le2\). For
+every \[
+\xi\in
+\left[\!\left[\operatorname{Cu}(A),\operatorname{Lsc}(Y,\overline{\mathbb N})\right]\!\right]
+\] there is a completely positive contractive order-zero map \[
+\varphi:A\longrightarrow C_0(Y,\mathcal K)
+\tag{I.1.6}
+\] whose APT bivariant class, followed by the target rank morphism, is
+\(\xi\).
+
+This is a statement about all internal-hom elements, including
+noncompact ones and paths with infinite or non-locally-finite endpoint
+multiplicity fields. Its proof is in Part II. It does not assert that
+every prescribed bundle character of a full surface-target path is
+realized; Part III gives the exact additional criterion.
+
+\hypertarget{i.2.-positive-thresholds-of-a-continuous-weighted-kernel}{%
+\subsubsection{I.2. Positive thresholds of a continuous weighted
+kernel}\label{i.2.-positive-thresholds-of-a-continuous-weighted-kernel}}
+
+First consider an arbitrary continuous weighted kernel \(\sigma\). For a
+compact \(L\subset W\), its counts are uniformly bounded. Indeed, choose
+\(f\in C_c(W)_+\) with \(f\ge1\) on \(L\). On the compact closure of the
+parameter set hitting \(\operatorname{supp}f\), the continuous function
+\[
+y\longmapsto\int f\,d\sigma_y
+\] is bounded, and it vanishes elsewhere. This bounds \(\sigma_y(L)\)
+for all \(y\).
+
+Consequently (I.1.5) is locally finite and satisfies (I.1.1), because \[
+\mu^\sigma_\epsilon(y)(K)
+\le \sigma_y([\epsilon,1]\times K).
+\tag{I.2.1}
+\] Its open counts are lower semicontinuous: \((\epsilon,1]\times U\) is
+open in \(W\), and the mass of an open set is lower semicontinuous for
+vaguely continuous locally finite positive measures.
+
+If \(0<\delta<\epsilon\), then \[
+\mu^\sigma_\epsilon\triangleleft\mu^\sigma_\delta.
+\tag{I.2.2}
+\] To prove this, let finite subconfigurations of
+\(\mu^\sigma_\epsilon(y_n)\) converge spatially in a compact \(K\), with
+\(y_n\to y\). Choose the corresponding weighted atoms of
+\(\sigma_{y_n}\). Their weights lie in the compact interval
+\([\epsilon,1]\). After passing to a subsequence, the weighted tuples
+converge. Vague continuity implies that their limiting tuple, with all
+collisions and multiplicities retained, is a subconfiguration of
+\(\sigma_y\). Its weights are at least \(\epsilon>\delta\), so its
+spatial projection is contained in \(\mu^\sigma_\delta(y)\). This proves
+(I.2.2).
+
+Thus \(t\mapsto\mu^\sigma_{1-t}\) is a rapid path. This argument uses
+strict thresholds at the later stage; atoms whose weights converge
+exactly to the earlier threshold cause no difficulty.
+
+\hypertarget{i.3.-birth-weights-of-a-rapid-kernel-path}{%
+\subsubsection{I.3. Birth weights of a rapid kernel
+path}\label{i.3.-birth-weights-of-a-rapid-kernel-path}}
+
+Now let \((\mu_t)\) be a rational rapid path. Since auxiliary comparison
+implies inclusion, the multiplicities \[
+m_t(y,x)=\mu_t(y)(x)
+\] are nondecreasing in \(t\). For every positive integer \(i\) that
+appears at some stage at \((y,x)\), define its birth time \[
+b_i(y,x)
+=
+\inf\{t\in(0,1)\cap\mathbb Q:m_t(y,x)\ge i\}.
+\tag{I.3.1}
+\] Then \(0\le b_i<1\). Set \[
+\sigma_y
+=
+\sum_{x\in X}
+\ \sum_{i:\,i\le m_t(y,x)\text{ for some }t}
+\delta_{(1-b_i(y,x),\,x)}.
+\tag{I.3.2}
+\] The union of the stage supports is countable. No continuous labeling
+of atoms as \(y\) varies is being assumed; (I.3.1) is a pointwise
+multiplicity definition.
+
+For real \(0\le t<1\), define the pointwise left and right envelopes \[
+m_{t-}(y,x)=\sup_{\substack{r<t\\r\in\mathbb Q}}m_r(y,x),
+\qquad
+m_{t+}(y,x)=\inf_{\substack{r>t\\r\in\mathbb Q}}m_r(y,x),
+\tag{I.3.3}
+\] where the left envelope at zero is zero. The exact threshold
+identities are \[
+\sigma_y((1-t,1]\times\{x\})=m_{t-}(y,x),
+\tag{I.3.4}
+\] \[
+\sigma_y([1-t,1]\times\{x\})=m_{t+}(y,x).
+\tag{I.3.5}
+\] A birth at exactly \(t\) belongs to (I.3.5) and not to (I.3.4),
+regardless of whether the original path includes that copy at the stage
+\(t\).
+
+For each \(a>0\) and compact \(K\subset X\), choose a rational
+\(s>1-a\). Every weighted atom in \([a,1]\times K\) is present in
+\(\mu_s(y)|_K\). Hence \[
+\sigma_y([a,1]\times K)\le\mu_s(y)(K).
+\tag{I.3.6}
+\] This proves local finiteness of \(\sigma_y\), uniform bounds on
+compact weighted windows, and compact parameter support for such
+windows.
+
+The remaining substantial assertion is vague continuity.
+
+\hypertarget{i.4.-continuity-from-lower-open-tails-and-upper-closed-tails}{%
+\subsubsection{I.4. Continuity from lower open tails and upper closed
+tails}\label{i.4.-continuity-from-lower-open-tails-and-upper-closed-tails}}
+
+For an open \(U\subset X\) and \(0<a<1\), (I.3.4) gives \[
+\sigma_y((a,1]\times U)
+=
+\sup_{\substack{r<1-a\\r\in\mathbb Q}}\mu_r(y)(U).
+\tag{I.4.1}
+\] Monotone convergence justifies passing the supremum through the
+integer sum. Thus this strict upper-tail count is lower semicontinuous.
+
+For a compact \(K\subset X\) and \(0<a\le1\), the closed upper-tail
+count satisfies \[
+\limsup_{n\to\infty}
+\sigma_{y_n}([a,1]\times K)
+\le
+\sigma_y([a,1]\times K)
+\qquad(y_n\to y).
+\tag{I.4.2}
+\] Here is the full multiplicity argument. If \(k\) copies occur in the
+left-hand configurations along a subsequence, select \(k\) of them.
+Their spatial projections lie in \(K\); after another subsequence their
+ordered tuples converge to one finite spatial configuration \(\rho\).
+For any rationals \[
+1-a<s<t<1,
+\] every selected spatial configuration is contained in \(\mu_s(y_n)\).
+The auxiliary relation \(\mu_s\triangleleft\mu_t\) gives \[
+\rho\le\mu_t(y).
+\] This holds for every rational \(t>1-a\), by choosing a corresponding
+\(s\). Therefore its multiplicity at each \(x\) is at most \[
+\inf_{t>1-a}m_t(y,x)
+=
+\sigma_y([a,1]\times\{x\}).
+\] The limiting configuration is still supported in \(K\), so \(k\) is
+at most the right-hand side of (I.4.2). The uniform bound (I.3.6)
+permits the selection of \(k\) realizing any nonzero integer limsup.
+This proves (I.4.2), including at \(a=1\).
+
+For completeness, (I.4.1)--(I.4.2) imply full vague continuity, rather
+than merely a monotonicity property in the weight coordinate. Fix
+\(y_0\) and \(f\in C_c(W)\), with support in \[
+[a,1]\times K,\qquad a>0,\quad K\subset X\text{ compact}.
+\] Choose a compact neighborhood \(L\) of \(K\) such that no atom of
+\(\sigma_{y_0}\) with weight at least \(a/2\) has its spatial coordinate
+on \(\partial L\). Such an \(L\) exists: first take a larger compact
+neighborhood, note that there are only finitely many relevant atoms
+there, and choose a continuous cutoff level avoiding their finitely many
+spatial cutoff values.
+
+Choose \(a_0\in(a/2,a)\) unequal to all weights of the finitely many
+atoms over \(L\) with weight at least \(a/2\). All atoms of \[
+\sigma_{y_0}|_{[a_0,1]\times L}
+\] have spatial coordinates in \(\operatorname{int}L\). Surround its
+distinct spatial coordinates \(x_1,\ldots,x_r\) by pairwise disjoint
+relatively compact open neighborhoods \(U_i\) with closures in
+\(\operatorname{int}L\), each containing no other such spatial
+coordinate. The compact bad region \[
+L\setminus\bigcup_i U_i
+\] has closed-tail count zero at \(y_0\). By (I.4.2), it has count zero
+for all nearby \(y\).
+
+Choose a finite weight partition from \(a_0\) to a number slightly
+greater than \(1\), with all internal levels avoiding the finitely many
+relevant weights at \(y_0\). At every chosen level \(c\le1\), and for
+every \(i\), the counts \[
+\sigma_{y_0}((c,1]\times U_i)
+=
+\sigma_{y_0}([c,1]\times\overline U_i)
+\] coincide. The first is lower semicontinuous and the second upper
+semicontinuous. Both are integer valued, so the corresponding counts
+agree with this common integer for all \(y\) in a neighborhood of
+\(y_0\). Above \(1\) both counts are identically zero.
+
+Subtract consecutive strict-tail counts. The number of atoms in each
+weight band and spatial cluster is therefore exactly the same for nearby
+\(y\) as at \(y_0\). There are no other relevant atoms in \(L\). Choose
+the \(U_i\)'s and the partition mesh small enough that the oscillation
+of \(f\) on every such product box is arbitrarily small. The finite
+total count, constant near \(y_0\), bounds the difference between the
+two integrals by that oscillation times the count. Atoms outside the
+displayed window do not meet the support of \(f\). Thus \[
+\int f\,d\sigma_y\longrightarrow\int f\,d\sigma_{y_0}.
+\tag{I.4.3}
+\] The zero-count case follows directly from the bad-region argument.
+This proves vague continuity.
+
+Its support relation is closed: if weighted atoms converge to a point
+not supporting an atom of the limiting configuration, a compactly
+supported positive bump around that point contradicts (I.4.3). Combined
+with (I.3.6) and compact parameter support from (I.1.1), this makes the
+support relation proper over \(W\). Thus (I.3.2) is a continuous
+weighted kernel.
+
+Finally, its threshold stage at \(1-t\) is the left envelope
+\(\mu_{t-}\). For \(s<t<u\), \[
+\mu_s\le\mu_{t-}\le\mu_t\triangleleft\mu_u.
+\tag{I.4.4}
+\] To dominate an original stage \(\mu_t\), choose \(t<v<u\); then \[
+\mu_t\triangleleft\mu_v\le\mu_{u-}.
+\] Conversely, \(\mu_{t-}\le\mu_t\triangleleft\mu_u\). These are
+precisely the two cofinality tests in (I.1.3). The threshold path
+represents the original class. This completes Theorem I.A.
+
+\hypertarget{i.5.-exact-comparisons-without-auxiliary-graph-notation}{%
+\subsubsection{I.5. Exact comparisons without auxiliary graph
+notation}\label{i.5.-exact-comparisons-without-auxiliary-graph-notation}}
+
+Let \(\sigma,\tau\) be continuous weighted kernels, and let
+\([\sigma]\), \([\tau]\) denote their threshold classes. Then \[
+\boxed{
+[\sigma]\le[\tau]
+\iff
+\forall\epsilon>0\ \exists\delta>0\
+\forall y\in Y:\ 
+\mu^\sigma_\epsilon(y)\le_{\mathrm m}\mu^\tau_\delta(y).
+}
+\tag{I.5.1}
+\] Thresholds at least \(1\) contribute zero and can be omitted.
+
+Necessity follows from (I.1.3), since auxiliary comparison implies
+pointwise inclusion. Conversely, apply the displayed inclusion condition
+to \(\epsilon/2\). Equation (I.2.2) gives \[
+\mu^\sigma_\epsilon
+\triangleleft\mu^\sigma_{\epsilon/2}
+\le\mu^\tau_\delta,
+\] hence \(\mu^\sigma_\epsilon\triangleleft\mu^\tau_\delta\). This is
+(I.1.3). Equality is mutual cofinality in (I.5.1).
+
+Let the exact total spatial multiplicity field be \[
+M_\sigma(y,x)=\sum_{\lambda\in(0,1]}\sigma_y(\lambda,x)
+\in\overline{\mathbb N}.
+\tag{I.5.2}
+\] It need not be locally finite, or even finite at an individual point.
+Compact containment has the particularly simple form \[
+\boxed{
+[\sigma]\ll[\tau]
+\iff
+\exists\delta>0\
+\forall y,x:\ 
+M_\sigma(y,x)\le\mu^\tau_\delta(y)(x).
+}
+\tag{I.5.3}
+\] Necessity follows by taking the pointwise supremum over all source
+thresholds in (I.1.4). For sufficiency, the assumed bound and (I.2.2)
+give, for every \(\epsilon\), \[
+\mu^\sigma_\epsilon
+\le\mu^\tau_\delta
+\triangleleft\mu^\tau_{\delta/2}.
+\] The single target stage \(\delta/2\) works for all \(\epsilon\),
+proving (I.1.4).
+
+In particular, \[
+\boxed{
+[\sigma]\text{ is compact}
+\iff
+\text{some }\delta>0\text{ satisfies }
+\sigma_y((0,\delta]\times X)=0\text{ for every }y.
+}
+\tag{I.5.4}
+\] Indeed, (I.5.3) with \(\tau=\sigma\) forces the strict-threshold
+multiplicity to equal the total multiplicity at every point. The
+strict-threshold multiplicity is finite locally, so no discarded
+positive-weight copy can remain. Conversely, a uniform positive gap
+makes every sufficiently small threshold equal to the total continuous
+proper kernel, yielding a constant compact path.
+
+Thus compactness is a global positive weight gap, even if atoms escape
+to infinity in \(X\) or in \(Y\). It must not be inferred from the
+endpoint being an actual Cu morphism.
+
+Addition is pointwise multiset addition of weighted kernels. The order
+and equality criteria (I.5.1) identify the resulting quotient with the
+full Cu-semigroup (I.1.2). Every increasing supremum exists through this
+identification and may also be obtained by taking a cofinal diagonal
+rapid path and applying the birth-weight construction.
+
+\hypertarget{part-ii.-noncompact-targets-of-dimension-at-most-two}{%
+\subsection{Part II. Noncompact targets of dimension at most
+two}\label{part-ii.-noncompact-targets-of-dimension-at-most-two}}
+
+\hypertarget{ii.0.-the-compact-incidence-realization-input}{%
+\subsubsection{II.0. The compact incidence realization
+input}\label{ii.0.-the-compact-incidence-realization-input}}
+
+We use the following theorem from {[}Inc, Theorem E{]}. If \(D\) is
+locally compact and second countable, \(B\) is a separable
+continuous-trace algebra with spectrum \(D\), \(Z\) is compact
+metrizable with \(\dim Z\le2\), and \(\eta:Z\to\operatorname{LF}(D)\) is
+vaguely continuous, then there is a homomorphism \[
+B\otimes\mathcal K\longrightarrow C(Z,\mathcal K)
+\] whose fiberwise rank formula is integration against \(\eta\). No
+source dimension, twist or finite-total-degree assumption is imposed.
+
+The theorem is proved by forming the locally finite incidence space,
+compactifying its discrete fibers, establishing its dimension bound by a
+finite-cover refinement, trivializing the pulled-back compact-operator
+bundle, and applying the finite and infinite commutative
+spectral-selection theorems. Properness of the incidence projection
+makes pullbacks of source sections vanish at infinity. The present part
+uses this exact conclusion at a compactified target, with no new
+selection hypothesis.
+
+\hypertarget{ii.1.-dimension-of-the-one-point-compactification}{%
+\subsubsection{II.1. Dimension of the one-point
+compactification}\label{ii.1.-dimension-of-the-one-point-compactification}}
+
+Let \(Y\) be a noncompact locally compact second-countable Hausdorff
+space with finite covering dimension \(d\). Its one-point
+compactification \(Y^+=Y\cup\{\infty\}\) is compact metrizable.
+
+Choose compact sets \(K_n\) with \[
+K_n\subset\operatorname{int}K_{n+1},
+\qquad
+Y=\bigcup_n\operatorname{int}K_n.
+\] They are closed in \(Y^+\), and \[
+Y^+=\{\infty\}\cup\bigcup_nK_n.
+\] Every \(K_n\) has dimension at most \(d\). The countable closed-sum
+theorem for covering dimension therefore gives \[
+\dim Y^+\le d.
+\] Subspace monotonicity for metrizable spaces gives the reverse
+inequality. Thus \[
+\boxed{\dim Y^+=\dim Y.}
+\tag{II.1.1}
+\]
+
+The exact dimension input is {[}Eng, Theorem 3.1.8, printed p.212{]}: a
+normal space covered by countably many closed subspaces of dimension at
+most \(d\) has dimension at most \(d\). The compactification here is
+metrizable and hence normal. This avoids an unstated
+compactification-dimension hypothesis.
+
+If \(Y\) is already compact, the earlier compact-target theorem applies
+directly.
+
+\hypertarget{ii.2.-proper-configurations-extend-by-zero}{%
+\subsubsection{II.2. Proper configurations extend by
+zero}\label{ii.2.-proper-configurations-extend-by-zero}}
+
+Let \(X\) be locally compact and second countable. Suppose \[
+\mu:Y\longrightarrow\operatorname{LF}(X)
+\] is vaguely continuous, and its support relation \[
+Z_\mu=\{(y,x):\mu_y(x)>0\}
+\] is proper over \(X\). Define \[
+\widehat\mu_y=\mu_y\quad(y\in Y),
+\qquad
+\widehat\mu_\infty=0.
+\tag{II.2.1}
+\]
+
+For \(f\in C_c(X)\), let \(K=\operatorname{supp}f\). The set \[
+P_K=\operatorname{pr}_Y\bigl(Z_\mu\cap(Y\times K)\bigr)
+\] is compact, by properness. Hence \[
+y\longmapsto\int f\,d\mu_y
+\] is continuous and is identically zero outside \(P_K\). Its extension
+with value zero at infinity is continuous. This proves that \[
+\widehat\mu:Y^+\longrightarrow\operatorname{LF}(X)
+\] is vaguely continuous.
+
+There is no convergence of total degree being asserted. Infinitely many
+atoms may escape every compact source subset as \(y\to\infty\). Vague
+convergence to the zero configuration means precisely that every fixed
+compact source test eventually sees no atom. Properness supplies that
+stronger eventual-zero assertion for each compact test.
+
+\hypertarget{ii.3.-homomorphism-realization-of-every-proper-continuous-rank-kernel}{%
+\subsubsection{II.3. Homomorphism realization of every proper continuous
+rank
+kernel}\label{ii.3.-homomorphism-realization-of-every-proper-continuous-rank-kernel}}
+
+Let \(A\) be a separable continuous-trace algebra with spectrum \(X\),
+and suppose \[
+Y\text{ is LCH, second countable,}\qquad\dim Y\le2.
+\] Let \(\mu\) be as in Section II.2. Apply the compact incidence
+theorem just stated to \(\widehat\mu\) on \(Y^+\). By (II.1.1), its base
+has dimension at most two. It gives a homomorphism \[
+\widehat\Phi:A\otimes\mathcal K\longrightarrow C(Y^+,\mathcal K)
+\tag{II.3.1}
+\] with the prescribed rank kernel.
+
+The representation at infinity is zero. Indeed, for every positive
+source element, its image at infinity has rank zero, because
+\(\widehat\mu_\infty=0\); hence that image is the zero compact operator.
+Linearity then gives \[
+\operatorname{ev}_\infty\circ\widehat\Phi=0.
+\] Thus (II.3.1) takes values in the ideal \[
+C_0(Y,\mathcal K)\subset C(Y^+,\mathcal K).
+\] Restricting to the standard source corner produces a homomorphism \[
+\Phi:A\longrightarrow C_0(Y,\mathcal K)
+\tag{II.3.2}
+\] with the original rank kernel \(\mu\).
+
+This proves:
+
+\textbf{Theorem II.A.} Every vaguely continuous locally finite rank
+kernel from an arbitrary separable continuous-trace source spectrum to a
+locally compact second-countable target of dimension at most two, whose
+support relation is proper over the source spectrum, is realized by a
+homomorphism into \(C_0(Y,\mathcal K)\).
+
+The source spectrum may be noncompact or infinite dimensional, and its
+Dixmier--Douady class is arbitrary. No new infinite-dimensional
+representation-fiber selection is required: the construction uses the
+existing compact-base incidence theorem on \(Y^+\).
+
+\hypertarget{ii.4.-every-full-rank-path-is-order-zero-realizable}{%
+\subsubsection{II.4. Every full rank path is
+order-zero-realizable}\label{ii.4.-every-full-rank-path-is-order-zero-realizable}}
+
+Theorem I.A supplies, for every \[
+\xi\in
+\left[\!\left[\operatorname{Cu}(A),
+\operatorname{Lsc}(Y,\overline{\mathbb N})\right]\!\right],
+\] a vaguely continuous locally finite kernel \[
+\sigma:Y\longrightarrow\operatorname{LF}((0,1]\times X)
+\] whose support relation is proper over \((0,1]\times X\). Its strict
+positive-threshold spatial configurations form a rapid path representing
+\(\xi\), including all uniform cofinality information.
+
+Apply Theorem II.A to the cone algebra \[
+C_0((0,1])\otimes(A\otimes\mathcal K)
+\] and the weighted source \((0,1]\times X\). It yields \[
+\Pi:C_0((0,1])\otimes(A\otimes\mathcal K)
+\longrightarrow C_0(Y,\mathcal K).
+\] Let \(z(\lambda)=\lambda\). The map \[
+\varphi(a)=\Pi(z\otimes a)
+\] is cpc order zero. Its \(\epsilon\)-cutoff has rank kernel obtained
+by retaining precisely the weighted atoms with \(\lambda>\epsilon\).
+Therefore its APT class, followed by target rank, is exactly \(\xi\).
+
+After source-corner restriction, this proves:
+
+\textbf{Theorem II.B.} \[
+\boxed{
+\mathrm{cpc}_{\perp}(A,C_0(Y,\mathcal K))
+\longrightarrow
+\left[\!\left[\operatorname{Cu}(A),
+\operatorname{Lsc}(Y,\overline{\mathbb N})\right]\!\right]
+\text{ is onto}
+}
+\tag{II.4.1}
+\] for every separable continuous-trace \(A\) and every locally compact
+second-countable \(Y\) with \(\dim Y\le2\).
+
+This extends the compact-target birth-weight theorem to the full
+noncompact target class. It is a realization of paths, not an inference
+from endpoint surjectivity.
+
+\hypertarget{ii.5.-full-cu-targets-satisfying-roberts-rank-criterion}{%
+\subsubsection{II.5. Full Cu targets satisfying Robert's rank
+criterion}\label{ii.5.-full-cu-targets-satisfying-roberts-rank-criterion}}
+
+If in addition \[
+\check H^2(K;\mathbb Z)=0
+\qquad\text{for every compact }K\subset Y,
+\tag{II.5.1}
+\] {[}Rob, Theorem 1.1{]} identifies \[
+\operatorname{Cu}(C_0(Y))
+\cong\operatorname{Lsc}(Y,\overline{\mathbb N})
+\] by rank. Combining this with (II.4.1) gives \[
+\boxed{
+\mathrm{cpc}_{\perp}(A,C_0(Y,\mathcal K))
+\longrightarrow
+\left[\!\left[\operatorname{Cu}(A),
+\operatorname{Cu}(C_0(Y))\right]\!\right]
+\text{ is onto}.
+}
+\tag{II.5.2}
+\]
+
+In particular this holds for every locally compact second-countable
+target of covering dimension at most one. Compactness, connectedness and
+finite total kernel degree are not required.
+
+It also holds for any separable continuous-trace target \(B\) with such
+a spectrum, after replacing the target by \(B\otimes\mathcal K\).
+Indeed, dimension at most two forces its Dixmier--Douady class to
+vanish, so a stable trivialization identifies \(B\otimes\mathcal K\)
+with \(C_0(Y,\mathcal K)\). The statement concerns this stabilized
+target, as is natural for Cu.
+
+\hypertarget{ii.6.-every-connected-noncompact-surface-satisfies-the-criterion}{%
+\subsubsection{II.6. Every connected noncompact surface satisfies the
+criterion}\label{ii.6.-every-connected-noncompact-surface-satisfies-the-criterion}}
+
+Let \(Y\) be a connected second-countable noncompact surface. For
+definiteness first take a surface without boundary. Fix a compact subset
+\(K\subset Y\).
+
+There is a compact locally flat subsurface \(N\subset Y\) containing
+\(K\). One can enlarge it and connect its finitely many components by
+finitely many small bands if desired. Since \(Y\) is connected and
+noncompact, no component of \(N\) can be a closed surface: an embedded
+codimension-zero closed surface would be both open and closed in \(Y\).
+Thus every component of \(N\) has nonempty boundary.
+
+Double each component of \(N\) along its boundary. The result is a
+finite disjoint union of closed surfaces. The original \(K\), or its
+intersection with each component, is a proper closed subset of the
+corresponding double, because the interior of the second copy is
+nonempty and absent from \(K\).
+
+{[}Rob, proof of Lemma 3.2{]} records that every proper closed subset of
+a closed surface has vanishing second Čech cohomology. Applying this to
+the finitely many doubles gives \[
+\check H^2(K;\mathbb Z)=0.
+\tag{II.6.1}
+\] Thus every compact subset of \(Y\) satisfies (II.5.1).
+
+The compact-subsurface existence used here has a direct triangulation
+proof: a finite union of triangles meeting \(K\), followed by a finite
+regular-neighborhood enlargement in a subdivision, is a compact
+subsurface. It is explicitly stated and proved in {[}AC, Theorem 4.5,
+printed p.79{]}. This does not require the entire noncompact surface to
+embed in one closed surface; infinite genus is allowed. Only the
+particular compact subset is placed in a compact bordered surface.
+
+The same argument works for a connected surface with boundary whenever
+it is not a closed compact surface. A compact subsurface containing
+\(K\) has a boundary component, and its double again makes \(K\) proper.
+For a compact connected surface with nonempty boundary, take \(N=Y\).
+For a noncompact surface with boundary, the compact-subsurface
+construction applies locally, with the usual relative boundary charts or
+a collar enlargement. No closed component can occur inside a connected
+noncompact ambient surface.
+
+Consequently:
+
+\textbf{Corollary.} Every full internal-hom element from the Cu
+semigroup of an arbitrary separable continuous-trace algebra to
+\(\operatorname{Cu}(C_0(Y))\) is order-zero-realizable whenever \(Y\) is
+a connected second-countable surface that is noncompact, or is compact
+with nonempty boundary.
+
+This includes orientable and nonorientable surfaces of arbitrary genus
+and end space. The only connected surface targets requiring the
+additional full bundle-character analysis are closed compact surfaces.
+
+\hypertarget{ii.7.-a-basic-noncompact-target-example}{%
+\subsubsection{II.7. A basic noncompact-target
+example}\label{ii.7.-a-basic-noncompact-target-example}}
+
+Let \(X=\{*\}\), \(Y=\mathbb R^2\), and let \(h\in C_0(Y)_+\) be
+strictly positive with \(0<h\le1\). The weighted kernel \[
+\sigma_y=\delta_{(h(y),*)}
+\] has proper support over \((0,1]\): each positive weight threshold
+confines \(y\) to a compact superlevel set. Its zero extension at the
+point at infinity is vaguely continuous.
+
+The resulting order-zero map \[
+\mathbb C\longrightarrow C_0(Y,\mathcal K),
+\qquad
+\lambda\longmapsto\lambda h\,e_{11}
+\] has rapid rank stages \(1_{\{h>\epsilon\}}\) and endpoint the
+constant rank-one function. It has no nonzero homomorphism normalization
+into the same noncompact target: a nonzero projection over connected
+\(Y\) would have positive constant rank and norm one everywhere, so
+could not vanish at infinity.
+
+This example illustrates why the proper weighted spectrum is the
+appropriate noncompact-target object. Its positive thresholds have
+compact parameter support even though its endpoint rank support is all
+of \(Y\).
+
+\hypertarget{part-iii.-exact-full-path-realization-for-closed-surfaces}{%
+\subsection{Part III. Exact full-path realization for closed
+surfaces}\label{part-iii.-exact-full-path-realization-for-closed-surfaces}}
+
+\hypertarget{iii.1.-full-stage-data}{%
+\subsubsection{III.1. Full stage data}\label{iii.1.-full-stage-data}}
+
+Let \(A\) be a separable continuous-trace algebra with locally compact
+second-countable Hausdorff spectrum \(X\). Write
+\(A^{\mathrm s}=A\otimes\mathcal K\). Let \(Y\) be a connected closed
+surface, and put \[
+H_Y=\check H^2(Y;\mathbb Z).
+\] Thus \(H_Y\) is \(\mathbb Z\) for an orientable closed surface and
+\(\mathbb Z/2\) for a nonorientable one.
+
+The full surface-target model {[}Surf{]} represents an internal-hom
+class \[
+\xi\in
+\left[\!\left[\operatorname{Cu}(A),\operatorname{Cu}(C(Y))\right]\!\right]
+\] by a rapid rational family of decorated kernels \[
+F_t=(\mu_t,\{\lambda_{t,C}\}_{C\in\mathcal B(\mu_t)}).
+\tag{III.1.1}
+\] Here \(\mu_t:Y\to\operatorname{LF}(X)\) is lower-count-continuous and
+uniformly finite on each compact source window. The set
+\(\mathcal B(\mu_t)\) consists of its canonical compact connected
+balanced source components. For such a component \(C\), define \[
+P_A(C)=G\bigl(V(A^{\mathrm s}|_C)\bigr),
+\] the Grothendieck group of the actual projection monoid of the
+restricted stable algebra. The stage character is \[
+\lambda_{t,C}:P_A(C)\longrightarrow H_Y.
+\tag{III.1.2}
+\] No replacement of this group by unrestricted \(K_0\) is required.
+
+For two decorated kernels \(F=(\mu,\lambda)\), \(G=(\nu,\gamma)\),
+ordinary stage order has an explicit form: \[
+F\le G
+\tag{III.1.3}
+\] if and only if \(\mu_y\le_{\mathrm m}\nu_y\) for every \(y\), and \[
+\lambda_C=\gamma_C
+\tag{III.1.4}
+\] for every identical component
+\(C\in\mathcal B(\mu)\cap\mathcal B(\nu)\) on which the two restricted
+kernels coincide. A component contributes a charge constraint precisely
+when it is common in this sense. Auxiliary comparison is ordinary stage
+order together with the rank-kernel graph relation.
+
+These are the full-model statements proved in {[}Surf{]}. Their proofs
+use finite-rank restrictions on the balanced cores, positive
+neighborhood lifts of actual projections, and the fact that equal finite
+target ranks force equality of the target bundle label.
+
+\hypertarget{iii.2.-weighted-kernels-and-their-compact-cone-characters}{%
+\subsubsection{III.2. Weighted kernels and their compact cone
+characters}\label{iii.2.-weighted-kernels-and-their-compact-cone-characters}}
+
+Put \[
+W=(0,1]\times X,\qquad
+CA^{\mathrm s}=C_0((0,1])\otimes A^{\mathrm s}.
+\] Let \[
+\sigma:Y\longrightarrow\operatorname{LF}(W)
+\] be vaguely continuous. Since \(Y\) is compact, its
+compact-source-window counts are uniformly bounded and its incidence
+source projection is proper. Its strict-threshold spatial kernel is \[
+\mu^\sigma_\epsilon(y)
+=
+(\operatorname{pr}_X)_*
+\bigl(\sigma_y|_{(\epsilon,1]\times X}\bigr),
+\qquad \epsilon>0.
+\tag{III.2.1}
+\] Theorem I.A proves that every rapid rank path is cofinally
+represented by such a \(\sigma\). That fact alone does not determine the
+full surface characters.
+
+Let \(\mathcal B(\sigma)\) denote the canonical compact connected
+balanced components in the weighted source \(W\). For
+\(D\in\mathcal B(\sigma)\), its degree \(n_D\) is a positive finite
+constant. The compact cone internal-hom datum consists of \(\sigma\) and
+characters \[
+\ell_D:P_{CA}(D)\longrightarrow H_Y,
+\qquad
+P_{CA}(D)=G(V(CA^{\mathrm s}|_D)).
+\tag{III.2.2}
+\]
+
+For precise realization data, form the incidence space \[
+Z_\sigma=
+\{(y,\lambda,x):\sigma_y(\lambda,x)>0\},
+\] and choose a spectrum-preserving trivialization \(\tau\) of the
+pullback of the cone compact-operator bundle to \(Z_\sigma\). The
+incidence dimension theorem {[}Inc{]} gives \(\dim Z_\sigma\le2\), so
+such a trivialization exists.
+
+For each \(D\), its incidence part \[
+Z_D=Z_\sigma\cap(Y\times D)
+\] is compact clopen. Let \(\nu_D:Y\to\operatorname{Sym}^{n_D}(Z_D)\) be
+its lifted finite kernel. For a projection class on \(D\), pull it to
+\(Z_D\), apply \(\tau\), and take the first Chern class of its range
+bundle. The symmetric determinant-norm map of \(\nu_D\) gives the
+homomorphism \[
+\chi_{\tau,D}:P_{CA}(D)\longrightarrow H_Y.
+\tag{III.2.3}
+\] Write \(r_D:P_{CA}(D)\to\mathbb Z\) for the constant rank on
+connected \(D\).
+
+The exact compact twisted realization theorem {[}Inc, Theorem F{]} says
+that (III.2.2) comes from a homomorphism \[
+\Pi:CA^{\mathrm s}\longrightarrow C(Y,\mathcal K)
+\tag{III.2.4}
+\] if and only if there are classes \(K_D\in H_Y\) with \[
+\boxed{\ell_D=\chi_{\tau,D}+r_D K_D
+\qquad(D\in\mathcal B(\sigma)).}
+\tag{III.2.5}
+\] The \(K_D\)'s are arbitrary first Chern classes of the degree-\(n_D\)
+unit eigenbundles in the incidence construction. No finiteness of the
+family \(\mathcal B(\sigma)\), or of the total kernel degree, is
+assumed.
+
+\hypertarget{iii.3.-every-balanced-cutoff-core-is-a-finite-union-of-whole-cone-cores}{%
+\subsubsection{III.3. Every balanced cutoff core is a finite union of
+whole cone
+cores}\label{iii.3.-every-balanced-cutoff-core-is-a-finite-union-of-whole-cone-cores}}
+
+This is the key passage from compact cone data to a full noncompact
+path.
+
+Fix \(\epsilon>0\), and let \[
+C\in\mathcal B(\mu^\sigma_\epsilon).
+\] Choose an isolating open neighborhood \(U\subset X\) for \(C\), so
+that the atoms of \(\mu^\sigma_\epsilon(y)\) in \(U\) are exactly those
+on \(C\), and their total degree is a finite constant. Then \[
+B=(\epsilon,1]\times U
+\tag{III.3.1}
+\] is a finite balanced open set for \(\sigma\). The balanced-core
+theorem gives a compact core \(L_B\subset B\), consisting exactly of all
+weighted atoms of \(\sigma_y\) that lie in \(B\), as \(y\) varies.
+
+Here are the details needed to rule out partial components at the
+threshold or at the spatial boundary. The restricted kernel
+\(\sigma_y|_B\) has constant finite total degree and lower
+semicontinuous open counts. It is therefore a continuous finite
+configuration in \(B\): counts in sufficiently small disjoint
+neighborhoods of the finitely many atoms at a parameter cannot drop, and
+constancy of the total leaves no further atoms. Its image in the finite
+symmetric power of \(B\) is compact, because \(Y\) is compact. The union
+of the supports of that compact image is a compact set \(L_B\subset B\).
+
+For any other finite balanced open \(V\), both \(B\cup V\) and
+\(B\cap V\) are balanced. Indeed, their lower semicontinuous integer
+counts sum to the constant \(\sigma_y(B)+\sigma_y(V)\); each is
+therefore continuous and hence constant on connected \(Y\). The
+corresponding support identity is \[
+L_B=L_{B\cup V}\cap B.
+\tag{III.3.1a}
+\] Thus \(L_B\) is clopen in \(L_{B\cup V}\): it is open by (III.3.1a)
+and closed by compactness. Its connected components persist as the
+identical components in every larger balanced core.
+
+There are at most \(n\) such components if the degree on \(B\) is \(n\).
+Otherwise finitely many distinct components could be separated by more
+than \(n\) disjoint nonempty clopen subsets of the compact support. Each
+such clopen subset has a positive constant integer count, since every
+point of the support occurs as an actual atom at some parameter. Their
+total would exceed \(n\). The compact-space equality of components and
+quasi-components justifies the finite clopen separation. Hence the
+components are finite in number and clopen.
+
+This proves that the connected components of \(L_B\) are members of the
+global family \(\mathcal B(\sigma)\). Conversely, a global balanced
+component meeting \(L_B\) is wholly contained in it: compare their
+defining balanced opens inside their union and use the clopen identity
+(III.3.1a). Consequently a cone component cannot contribute only its
+part above the threshold, or only its part inside \(U\), to the balanced
+cutoff. If it crosses either boundary, it contributes no point to this
+particular balanced core. No individual eigenvalue branch has been
+chosen in this argument.
+
+Denote these finitely many whole components by \[
+\mathcal D_{\epsilon,C}.
+\] Every member is wholly contained in \((\epsilon,1]\times C\), and \[
+L_B=\bigcup_{D\in\mathcal D_{\epsilon,C}}D,
+\qquad
+\operatorname{pr}_X(L_B)=C.
+\tag{III.3.2}
+\] There are only finitely many such \(D\)'s, because each contributes a
+positive integer degree to the finite degree on \(C\).
+
+This description is independent of the isolating neighborhood.
+Equivalently, \[
+\mathcal D_{\epsilon,C}
+=
+\{D\in\mathcal B(\sigma):D\subset(\epsilon,1]\times C\}.
+\tag{III.3.3}
+\] Every point of a balanced core is an actual atom at some parameter,
+so both inclusions in (III.3.3) follow from the description of \(L_B\).
+In particular, \[
+\min\{\lambda:(\lambda,x)\in D\}>\epsilon
+\quad(D\in\mathcal D_{\epsilon,C}).
+\tag{III.3.4}
+\]
+
+Equation (III.3.2) does not assert that the spatial projection of each
+\(D\) is all of \(C\), or that different projections are disjoint. Those
+projections may be proper connected closed subsets and may overlap. The
+pullback and sum formulas below allow both possibilities.
+
+\hypertarget{iii.4.-the-exact-cutoff-character-formula}{%
+\subsubsection{III.4. The exact cutoff-character
+formula}\label{iii.4.-the-exact-cutoff-character-formula}}
+
+For \(D\in\mathcal D_{\epsilon,C}\), the spatial projection \[
+q_D:D\longrightarrow C,\qquad(\lambda,x)\longmapsto x
+\] induces a homomorphism on actual projection groups \[
+q_D^*:P_A(C)\longrightarrow P_{CA}(D).
+\tag{III.4.1}
+\] The cone bundle restricted to \(D\) is precisely the pullback of the
+original compact-operator bundle under \(q_D\). Since \(C,D\) are
+connected, \[
+r_D(q_D^*\zeta)=r_C(\zeta).
+\tag{III.4.2}
+\]
+
+If the compact cone data are \((\sigma,\ell)\), define the threshold
+character \[
+\boxed{
+\Lambda^{\sigma,\ell}_{\epsilon,C}(\zeta)
+=
+\sum_{D\in\mathcal D_{\epsilon,C}}
+\ell_D(q_D^*\zeta).
+}
+\tag{III.4.3}
+\] This sum is finite. Under the affine realization condition (III.2.5),
+it becomes \[
+\boxed{
+\Lambda^{\sigma,K}_{\epsilon,C}(\zeta)
+=
+\sum_{D\in\mathcal D_{\epsilon,C}}
+\chi_{\tau,D}(q_D^*\zeta)
++
+r_C(\zeta)
+\sum_{D\in\mathcal D_{\epsilon,C}}K_D.
+}
+\tag{III.4.4}
+\]
+
+There is no degree \(n_D\) multiplying \(K_D\) in this formula. The
+bundle carrying the degree-\(n_D\) representation already has first
+Chern class \(K_D\); a source projection of rank \(r\) contributes
+\(rK_D\).
+
+To verify (III.4.3) at the operator level, let \(\Pi\) be (III.2.4), put
+\(z(\lambda)=\lambda\), and define \[
+\varphi_\epsilon(a)=\Pi((z-\epsilon)_+\otimes a).
+\tag{III.4.5}
+\] Take an actual projection \(p\) over \(C\), and lift it to a positive
+original-source field supported in \(U\) and restricting to \(p\) on
+\(C\). Such a positive lift exists even when no global projection lift
+exists. Every weighted atom contributing to (III.4.5) lies in the finite
+union (III.3.2). On \(D\), its finite range projection is \(q_D^*p\),
+because \(z-\epsilon\) is uniformly positive there by (III.3.4). All
+other weighted atoms contribute zero.
+
+The output has finite constant rank, and its range bundle is the
+orthogonal sum of those incidence-corner range bundles. Additivity of
+first Chern class gives (III.4.3) for \([p]\), and taking differences
+gives it on all of \(P_A(C)\). Small extra eigenvalues of the positive
+lift off \(C\) do not enter: on the contributing weighted atoms its
+spatial coordinate is in \(C\), and the isolating neighborhood excludes
+every other contributing atom.
+
+Consequently the full cutoff stage of \(\varphi\) is exactly \[
+G_\epsilon^{\sigma,K}
+=
+\bigl(\mu^\sigma_\epsilon,
+\{\Lambda^{\sigma,K}_{\epsilon,C}\}_{C\in\mathcal B(\mu^\sigma_\epsilon)}\bigr).
+\tag{III.4.6}
+\] Each displayed decorated cutoff is an actual generalized Cu stage,
+because it is induced by the actual order-zero map (III.4.5). Its
+balanced finite outputs have precisely the compact bundle characters
+computed above. The cutoff stage itself need not be a compact
+internal-hom element. The compact object used in the construction is the
+homomorphism class of \(\Pi\) on the cone. The entire cutoff path
+depends on its compact cone data, not on further choices of a realizing
+homomorphism.
+
+\hypertarget{iii.5.-the-realization-criterion}{%
+\subsubsection{III.5. The realization
+criterion}\label{iii.5.-the-realization-criterion}}
+
+\textbf{Theorem III.C.} The full class \(\xi=[(F_t)]\) in (III.1.1) is
+induced by a completely positive contractive order-zero map \[
+A\longrightarrow C(Y,\mathcal K)
+\tag{III.5.1}
+\] if and only if there exist a vaguely continuous locally finite
+weighted kernel \(\sigma\) on \(W\), a choice of incidence
+trivialization \(\tau\), and classes \[
+K_D\in H_Y\qquad(D\in\mathcal B(\sigma))
+\tag{III.5.2}
+\] such that the decorated stages (III.4.6) and the prescribed stages
+(III.1.1) are cofinal in ordinary stage order: \[
+\forall t\ \exists\epsilon>0:\ F_t\le G_\epsilon^{\sigma,K},
+\tag{III.5.3}
+\] \[
+\forall\epsilon>0\ \exists t:\ G_\epsilon^{\sigma,K}\le F_t.
+\tag{III.5.4}
+\] Rational positive thresholds suffice.
+
+This is an entirely geometric and group-valued criterion. Each
+inequality in (III.5.3)--(III.5.4) means pointwise multiset inclusion of
+the displayed spatial kernels, together with the equalities of
+characters (III.1.4) on their common identical balanced components.
+Formula (III.4.4) evaluates those characters using determinant norms and
+finite sums of the unknown \(K_D\)'s. For fixed \(\sigma\) and cofinal
+witnesses, the remaining conditions are linear equalities in
+\(\mathbb Z\) or \(\mathbb Z/2\), interpreted on the actual source
+projection groups.
+
+No existence quantifier over completely positive maps, representations,
+or generalized Cu morphisms remains in the criterion.
+
+\hypertarget{necessity}{%
+\paragraph{Necessity}\label{necessity}}
+
+Given (III.5.1), the cone/order-zero correspondence gives a homomorphism
+\[
+\Pi:CA\longrightarrow C(Y,\mathcal K).
+\] Stabilize its source and target when using the stable-bundle
+notation. The compact cone internal-hom class of \(\Pi\) has a
+continuous locally finite kernel \(\sigma\), and the compact twisted
+incidence theorem gives its affine characters (III.2.5) for some
+\(K_D\). Formula (III.4.3) identifies every actual cutoff stage. Thus
+the APT class of the original order-zero map is the threshold path
+(III.4.6).
+
+Equality of its class with \(\xi\) gives mutual auxiliary cofinality,
+hence the ordinary inequalities (III.5.3)--(III.5.4).
+
+\hypertarget{sufficiency}{%
+\paragraph{Sufficiency}\label{sufficiency}}
+
+Assume the displayed geometric data. The affine compact cone theorem
+constructs a homomorphism (III.2.4) with exactly the characters
+(III.2.5), including all infinitely many balanced components and the
+incidence remainder. Set \[
+\varphi(a)=\Pi(z\otimes a).
+\] This is a cpc order-zero map, with full cutoff stages (III.4.6).
+
+Both the prescribed stages \(F_t\) and the threshold stages
+\(G_\epsilon\) are rapid. Mutual ordinary cofinality therefore implies
+mutual auxiliary cofinality. Indeed, for a fixed \(t\), choose \(u>t\)
+and then \(\epsilon\) with \(F_u\le G_\epsilon\). Then \[
+F_t\prec F_u\le G_\epsilon
+\quad\Longrightarrow\quad
+F_t\prec G_\epsilon.
+\] In the other direction, for a fixed \(\epsilon\), first choose
+\(\epsilon'<\epsilon\), so \(G_\epsilon\prec G_{\epsilon'}\), and then
+choose \(t\) with \(G_{\epsilon'}\le F_t\). This gives
+\(G_\epsilon\prec F_t\). Thus the two paths determine the same element.
+
+Finally restrict the stabilized-source map along
+\(a\mapsto a\otimes e_{11}\). Cu stability identifies its class with the
+original-source \(\xi\). This proves sufficiency and the theorem.
+
+\hypertarget{iii.6.-trivialization-independence}{%
+\subsubsection{III.6. Trivialization
+independence}\label{iii.6.-trivialization-independence}}
+
+A different incidence trivialization changes the determinant character
+by a rank multiple: \[
+\chi_{\tau',D}
+=
+\chi_{\tau,D}+r_D L_D
+\] for the corresponding normed line class \(L_D\in H_Y\). Replacing \[
+K_D\longmapsto K_D-L_D
+\] leaves \(\ell_D\), every cutoff character (III.4.4), and the
+cofinality criterion unchanged.
+
+Thus the theorem is intrinsic. Trivialization is a useful coordinate
+choice for its affine equations, not an additional obstruction.
+
+\hypertarget{iii.7.-why-rank-realization-does-not-settle-the-full-surface-question}{%
+\subsubsection{III.7. Why rank realization does not settle the full
+surface
+question}\label{iii.7.-why-rank-realization-does-not-settle-the-full-surface-question}}
+
+Theorem I.A always supplies some \(\sigma\) satisfying the rank
+cofinality part of (III.5.3)--(III.5.4). The present theorem does not
+assert that this specific \(\sigma\) admits classes \(K_D\) solving the
+character equalities whenever some other weighted representative does.
+Changing weights or the weighted incidence topology can change the
+available cone balanced components.
+
+It is also not enough to inspect only the endpoint. Infinitely many
+atoms may hide endpoint distinctions, and different threshold
+filtrations can have the same exact total multiplicity field. The
+uniform cofinality conditions and the full set of character equations
+remain necessary.
+
+A compact source already gives concrete noncompact classes that fail
+realization. Let \[
+A=C(S^2)\oplus\mathbb C,\qquad Y=S^2.
+\] Let \[
+R:\operatorname{Cu}(C(S^2))\to\operatorname{Cu}(C(S^2))
+\] be the compact rank-retraction morphism: it retains every rank
+function and sends a finite-rank bundle class \((r,c)\) to \((r,0)\).
+For \(n\ge1\), define the actual Cu morphism \[
+F_n(s,m)=R(s)+n\,m[1].
+\tag{III.7.1}
+\] The \(F_n\)'s form an increasing sequence of compact internal-hom
+elements. Let \[
+\xi=\sup_n F_n.
+\tag{III.7.2}
+\] Its rank kernels are \[
+\mu_n(y)=\delta_y+n\delta_p
+\] on the compact source spectrum \(S^2\sqcup\{p\}\). The class \(\xi\)
+is noncompact: the second summand has infinite endpoint multiplicity at
+\(p\), whereas every positive threshold has finite multiplicity there.
+
+Nevertheless \(\xi\) is not order-zero-realizable. Restricting a
+proposed realizing map to the first direct summand would realize \(R\).
+The rank kernel of \(R\) is the degree-one identity kernel. For an
+order-zero map realizing it, the image of the source unit has constant
+rank one on compact \(S^2\), hence has a uniform positive nonzero
+eigenvalue and can be normalized to a homomorphism with the same class.
+That homomorphism necessarily acts by \[
+f\longmapsto f(y)p(y)
+\] for a line bundle \(p\). Its bundle transport is \[
+(r,c)\longmapsto(r,\ rK+c),
+\qquad K=c_1(p),
+\] which cannot equal \((r,0)\) for every \(r,c\). Thus \(R\), and hence
+\(\xi\), is not realizable.
+
+The obstruction here is a permanent finite balanced source corner. The
+infinitely increasing rank on the other source component does not remove
+the restriction to that corner. This example shows that the rank-path
+surjectivity theorem and the full character criterion address genuinely
+different questions.
+
+\hypertarget{iii.8.-what-has-and-has-not-been-eliminated}{%
+\subsubsection{III.8. What has and has not been
+eliminated}\label{iii.8.-what-has-and-has-not-been-eliminated}}
+
+The theorem eliminates operator-map existence from the realization
+problem. Its unknowns are a continuous weighted point configuration, a
+countable family of ordinary surface cohomology classes, and cofinal
+threshold choices. Its tests are pointwise multiplicity comparisons and
+explicitly displayed character equalities.
+
+It does not eliminate the weighted-kernel search or reduce every path to
+a list of permanent endpoint corners. A noncompact source can carry
+infinitely many transient balanced components with transition times
+tending to the endpoint, so pointwise eventual behavior need not give a
+single uniform cofinal stage. The criterion deliberately retains those
+quantifiers.
+
+The earlier compact realization theorem is recovered when the weighted
+spectrum has a global positive weight gap. The full rank theorem is
+recovered after forgetting all characters. Neither reduction loses the
+distinction between actual projection monoids of twisted restrictions
+and larger formal \(K\)-groups.
+
+\hypertarget{part-iv.-scalar-targets-and-the-information-lost-by-endpoints}{%
+\subsection{Part IV. Scalar targets and the information lost by
+endpoints}\label{part-iv.-scalar-targets-and-the-information-lost-by-endpoints}}
+
+\hypertarget{iv.1.-locally-finite-cycles-and-the-scalar-auxiliary-relation}{%
+\subsubsection{IV.1. Locally finite cycles and the scalar auxiliary
+relation}\label{iv.1.-locally-finite-cycles-and-the-scalar-auxiliary-relation}}
+
+Let \(A\) be separable continuous trace over a locally compact
+second-countable Hausdorff space \(X\), and let \[
+S=\operatorname{Cu}(A),\qquad
+\overline{\mathbb N}=\operatorname{Cu}(\mathcal K).
+\] All source positive elements and local probes may be taken in
+\(A\otimes\mathcal K\). A locally finite integer cycle is \[
+\mu=\sum_x\mu(x)\delta_x,\qquad \mu(x)\in\mathbb N\cup\{0\},
+\] with finite total mass on every compact subset of \(X\). Write
+\(\mathsf L(X)\) for their ordered additive monoid, with pointwise
+multiplicity order. Every such cycle has at most countable support and
+finite multiplicity at each point.
+
+Its scalar rank map is \[
+F_\mu(s)=\sum_x\mu(x)r_x(s).
+\tag{IV.1}
+\] These are exactly the actual Cu morphisms
+\(S\to\overline{\mathbb N}\).
+
+For completeness, the atomic finiteness in this statement is local, not
+a consequence of a compact source unit. A scalar Cu morphism, regarded
+as an extended positive functional, comes from a lower semicontinuous
+trace by the exact-algebra functional--trace theorem {[}ERS{]}. On a
+continuous-trace chart, that trace integrates the ordinary
+compact-operator trace against a measure on the spectrum. A rank-one
+bump on a relatively compact open is compactly contained in a larger
+rank-one bump, so its value is finite. Hence every relatively compact
+chart open has finite integer measure. Shrinking a neighborhood of a
+point makes its integer measure decrease to the atom mass. If that mass
+is zero, one of the shrinking neighborhoods already has measure zero.
+Second countability then excludes diffuse residual mass. The positive
+atoms have integer masses, and compact sets contain only finitely many
+of them. This gives (IV.1). Local trivializations, rather than a global
+rank-one projection, suffice.
+
+Conversely, (IV.1) preserves addition, order and increasing suprema. If
+\(a'\ll a\), then \(a'\) is below a spectral cutdown of a positive
+representative of \(a\). Such a cutdown has bounded rank and is
+supported in a compact source set. Local finiteness of \(\mu\) makes
+\(F_\mu(a')\) finite. Since it is at most \(F_\mu(a)\), this is
+precisely \[
+F_\mu(a')\ll F_\mu(a)
+\] in \(\overline{\mathbb N}\), where \(m\ll n\) means \(m<\infty\) and
+\(m\le n\). Thus (IV.1) is an actual Cu morphism.
+
+\hypertarget{generalized-stages-in-a-path-are-already-actual-morphisms}{%
+\paragraph{Generalized stages in a path are already actual
+morphisms}\label{generalized-stages-in-a-path-are-already-actual-morphisms}}
+
+Suppose generalized maps \(F,G:S\to\overline{\mathbb N}\) satisfy
+\(F\prec G\). For every local rank-one bump \(b\) compactly contained in
+a larger bump \(c\), \[
+F(b)\ll G(c),
+\] so \(F(b)<\infty\). Choose countably many such finite-value bumps
+whose supports cover \(X\), and denote their Cu classes by \(b_j\). The
+increasing sequence \[
+e_n=n(b_1+\cdots+b_n)
+\] has supremum equal to the largest element of \(S\): its generated
+ideal is all of \(S\), and the increasing multiple makes the supremum
+properly infinite in that ideal. For any \(a'\ll a\), some \(e_n\)
+dominates \(a'\). Therefore \[
+F(a')\le n\sum_{j=1}^{n}F(b_j)<\infty.
+\] The map \(F\) preserves compact containment. It is consequently
+\(F_\mu\) for a unique \(\mu\in\mathsf L(X)\).
+
+This argument handles every stage of a rapid path, because each stage
+has a later auxiliary stage. It excludes a closed infinite core at an
+individual stage. Such a core can appear only in the endpoint as the
+stage bounds increase.
+
+For two locally finite cycles, \[
+\boxed{
+F_\mu\le F_\nu
+\iff\mu\le\nu
+\iff F_\mu\prec F_\nu.
+}
+\tag{IV.2}
+\] The middle-to-right implication uses finiteness of \(F_\mu(a')\) for
+\(a'\ll a\). The auxiliary relation implies map order by taking a rapid
+approximation to any source element. Finally, map order detects each
+individual multiplicity: a sufficiently small trivializing neighborhood
+of \(x\) excludes every other atom of both locally finite cycles, and
+its rank-one bump has values \(\mu(x),\nu(x)\).
+
+No endpoint or pointwise limit is used in (IV.2). It is an exact global
+comparison of finite-on-compacts stages.
+
+\hypertarget{iv.2.-the-full-path-model-as-countably-generated-cycle-ideals}{%
+\subsubsection{IV.2. The full path model as countably generated cycle
+ideals}\label{iv.2.-the-full-path-model-as-countably-generated-cycle-ideals}}
+
+Choose a cofinal sequence of parameters in any rapid path. By the
+preceding result it is represented by an increasing sequence \[
+\mu_1\le\mu_2\le\cdots,\qquad \mu_n\in\mathsf L(X).
+\tag{IV.3}
+\] Conversely every such sequence defines a rapid path, because the
+auxiliary relation is inclusion and is reflexive on these stages.
+
+Two sequences represent the same class exactly when they are mutually
+cofinal for cycle domination: \[
+[\mu_n]\le[\nu_n]
+\iff
+\forall n\ \exists m:\ \mu_n\le\nu_m.
+\tag{IV.4}
+\] The quantifier is global on \(X\); the index \(m\) must work for the
+entire earlier cycle, which may have infinitely many atoms escaping to
+infinity.
+
+Equivalently, associate the countably generated directed hereditary
+subset \[
+I_{\boldsymbol\mu}
+ =\{\rho\in\mathsf L(X):\rho\le\mu_n
+       \text{ for some }n\}.
+\] Then \[
+\boxed{
+[[S,\overline{\mathbb N}]]
+ \cong\Lambda_\sigma(\mathsf L(X)),
+}
+\tag{IV.5}
+\] where the right side consists of countably generated directed order
+ideals in \(\mathsf L(X)\). Its order is inclusion, addition is the
+hereditary closure of pairwise sums, and increasing suprema are unions.
+Every directed countably generated ideal has an increasing cofinal
+sequence, so (IV.5) is exact.
+
+The principal ideals are the compact elements. Thus the full scalar
+internal hom is algebraic, with compact monoid \(\mathsf L(X)\). This is
+consistent with the general compact-element theorem, but it does not say
+that endpoints determine the entire completion.
+
+\hypertarget{iv.3.-weighted-configurations-on-the-cone-spectrum}{%
+\subsubsection{IV.3. Weighted configurations on the cone
+spectrum}\label{iv.3.-weighted-configurations-on-the-cone-spectrum}}
+
+Let \[
+X^\sharp=(0,1]\times X.
+\] A weighted configuration is a locally finite integer cycle \[
+\sigma=\sum_i\delta_{(\lambda_i,x_i)}
+  \in\mathsf L(X^\sharp),
+\qquad0<\lambda_i\le1,
+\tag{IV.6}
+\] where copies account for multiplicities. The index set is at most
+countable. At any fixed positive weight, multiplicities are finite
+locally in \(X\).
+
+For \(\epsilon>0\), put \[
+\sigma_{>\epsilon}
+ =\sum_{\lambda_i>\epsilon}\delta_{x_i}\in\mathsf L(X).
+\tag{IV.7}
+\] This really is locally finite: for compact \(K\subset X\), \[
+\sigma_{>\epsilon}(K)
+ \le\sigma([\epsilon,1]\times K)<\infty.
+\tag{IV.8}
+\] There is no analogous assertion at \(\epsilon=0\). Infinitely many
+weights may tend to zero at one source point, on an accumulation set, or
+along atoms escaping to infinity.
+
+For a commutative source define \[
+\varphi_\sigma(f)
+ =\operatorname{diag}(\lambda_i f(x_i))
+ \quad(f\in C_0(X)).
+\tag{IV.9}
+\] This is a cpc order-zero map into \(\mathcal K\). To prove
+compactness, fix \(\delta>0\). If \(\lambda_i|f(x_i)|\ge\delta\), then
+\(x_i\) belongs to the compact set \(\{|f|\ge\delta\}\), and
+\(\lambda_i\ge\delta/\|f\|\) when \(f\ne0\). Equation (IV.6) gives only
+finitely many such indices. Hence the diagonal entries tend to zero.
+Complete positivity, contractivity and orthogonality preservation hold
+coordinatewise.
+
+The supporting positive multiplier has diagonal weights \(\lambda_i\).
+Its cutoff map is \[
+(\varphi_\sigma)_\epsilon(f)
+ =\operatorname{diag}((\lambda_i-\epsilon)_+f(x_i)).
+\tag{IV.10}
+\] {[}APT, Theorem 6.3 and Definition 6.4{]} therefore give exactly the
+path of cycles (IV.7), with \(\epsilon\downarrow0\). The threshold is
+strict, because a weight equal to \(\epsilon\) is killed by the positive
+cutdown.
+
+Conversely, every cpc order-zero map \(C_0(X)\to\mathcal K\) has a
+weighted configuration of this form, up to a zero representation
+summand. By the cone correspondence {[}WZ, Corollary 3.1{]} it is
+obtained from a homomorphism \[
+C_0((0,1]\times X)\longrightarrow\mathcal K.
+\] A commutative compact-operator representation is a countable direct
+sum of characters. For example, a strictly positive element of its image
+is compact; its nonzero finite-dimensional eigenspaces are invariant and
+can be simultaneously diagonalized. Infinitely many characters in a
+compact subset of the spectrum would give infinite rank at eigenvalue
+one for a compactly supported function equal to one there, contradicting
+compactness. Thus its characters form exactly (IV.6). The zero
+Hilbert-space complement does not affect the bivariant class.
+
+\hypertarget{iv.4.-every-full-scalar-path-is-order-zero-realizable}{%
+\subsubsection{IV.4. Every full scalar path is order-zero
+realizable}\label{iv.4.-every-full-scalar-path-is-order-zero-realizable}}
+
+\textbf{Proposition IV.4.1.} For every locally compact second-countable
+\(X\), the map \[
+\operatorname{cpc}_\perp(C_0(X),\mathcal K)
+ \longrightarrow
+ [[\operatorname{Cu}(C_0(X)),\overline{\mathbb N}]]
+\tag{IV.11}
+\] is surjective.
+
+\emph{Proof.} Represent an arbitrary class by (IV.3), and put
+\(\mu_0=0\). The pointwise differences \[
+d_n=\mu_n-\mu_{n-1}
+\] are locally finite integer cycles. Assign every copy in \(d_n\) the
+weight \(2^{-n}\): \[
+\sigma=\sum_{n\ge1}\delta_{2^{-n}}\otimes d_n.
+\tag{IV.12}
+\] For a compact subset of \((0,1]\times X\), the weight coordinate is
+bounded below by a positive number, so only finitely many of the
+\(d_n\)'s occur. Their sum is dominated by one \(\mu_N\), which is
+finite on the compact source projection. Hence (IV.12) is locally
+finite.
+
+The threshold cycle (IV.7) is exactly the appropriate finite-stage sum
+\(d_1+\cdots+d_N=\mu_N\), with possible initial zero stages and harmless
+strict-threshold repetitions. These stages are cofinal with (IV.3). The
+map (IV.9) therefore has precisely the prescribed full path class.
+\(\square\)
+
+The proof does not require the endpoint multiplicity to be locally
+finite. Every positive cutoff is locally finite by construction, while
+infinitely many copies can accumulate at weight zero.
+
+\hypertarget{arbitrary-continuous-trace-sources}{%
+\paragraph{Arbitrary continuous-trace
+sources}\label{arbitrary-continuous-trace-sources}}
+
+The same theorem holds for every separable continuous-trace algebra
+\(A\), with arbitrary spectrum \(X\), arbitrary Dixmier--Douady class,
+and arbitrary original fiber dimensions: \[
+\boxed{
+\operatorname{cpc}_\perp(A,\mathcal K)
+ \twoheadrightarrow
+ [[\operatorname{Cu}(A),\overline{\mathbb N}]].
+}
+\tag{IV.13}
+\] For each copy \(x_i\) in (IV.6), choose an irreducible representation
+\(\pi_{x_i}:A\to\mathcal K(H_i)\), and define \[
+\varphi_\sigma(a)=\bigoplus_i\lambda_i\pi_{x_i}(a).
+\tag{IV.14}
+\] The direct sum acts on a separable Hilbert space and can be embedded
+in the fixed target \(\mathcal K\). Each block is compact. The source
+norm function \(x\mapsto\|a(x)\|\) is continuous and vanishes at
+infinity. The argument proving compactness of (IV.9), with that norm
+function in place of \(|f|\), shows that the block norms tend to zero.
+Thus (IV.14) is an actual cpc order-zero map. Its cutoff rank action is
+(IV.7), so (IV.12) realizes every class of the full scalar model.
+
+No continuity in a target parameter must be imposed on the chosen
+irreducible representations: the target spectrum here is a single point.
+The norm-tail argument is what makes their countable sum a map into
+compact operators. A source twist gives no additional obstruction in
+this scalar setting.
+
+For an arbitrary order-zero map from \(A\), its cone homomorphism has
+source \(C_0((0,1])\otimes A\), again continuous trace with spectrum
+\((0,1]\times X\). Its scalar Cu morphism is a unique locally finite
+cycle \(\sigma\) on that spectrum. Applying it to the source section
+\((\lambda-\epsilon)_+\otimes a\) gives exactly the threshold rank
+formula (IV.7), so the classification below applies to every order-zero
+map, not only the explicitly constructed diagonal representatives.
+
+\hypertarget{iv.5.-exact-order-equality-compact-containment-and-compactness}{%
+\subsubsection{IV.5. Exact order, equality, compact containment and
+compactness}\label{iv.5.-exact-order-equality-compact-containment-and-compactness}}
+
+For weighted configurations \(\sigma,\tau\), let \([\sigma]\) denote
+their full APT class. Then \[
+\boxed{
+[\sigma]\le[\tau]
+\iff
+\forall\epsilon>0\ \exists\delta>0:
+  \sigma_{>\epsilon}\le\tau_{>\delta}.
+}
+\tag{IV.15}
+\] One may restrict \(\epsilon,\delta\) to any positive cofinal sequence
+tending to zero. Equality is mutual domination in (IV.15). This is an
+exact geometric quotient of weighted configurations; no abstract map
+quantifier remains.
+
+Write \[
+M_\sigma(x)=\sum_{i:x_i=x}1\in\overline{\mathbb N}
+\tag{IV.16}
+\] for the total projected multiplicity. It has countable support, but
+may fail local finiteness. The path way-below criterion gives \[
+\boxed{
+[\sigma]\ll[\tau]
+\iff
+\exists\delta>0:\ M_\sigma\le\tau_{>\delta}.
+}
+\tag{IV.17}
+\] Indeed, in the ideal model, \([\sigma]\ll[\tau]\) precisely when its
+entire ideal is contained in one principal ideal generated by a stage of
+\(\tau\). This is equivalent to every \(\sigma_{>\epsilon}\) being
+bounded by that single stage, which is exactly (IV.17).
+
+Consequently \[
+\boxed{
+[\sigma]\text{ is compact}
+\iff
+\inf_i\lambda_i>0,
+}
+\tag{IV.18}
+\] with the empty configuration interpreted as compact. To see this,
+(IV.17) with \(\sigma=\tau\) says that all projected copies are already
+captured above one positive threshold. Every positive-threshold
+multiplicity at a fixed point is finite, so no omitted lower-weight copy
+can be hidden by an infinite multiplicity there. Thus every weight is
+above that threshold. Conversely a uniform lower bound makes the path
+eventually constant, and its full cycle is locally finite by (IV.8).
+
+In that compact case, the supporting representation itself has values in
+\(\mathcal K\): the supporting multiplier is boundedly invertible on its
+support, and multiplying the compact images of the order-zero map by
+that inverse gives compact images. Hence compactness here is equivalent
+to normalization to a homomorphism representing the same class. This
+conclusion uses a gap across the entire weighted spectrum, not merely a
+gap on each fixed compact source window.
+
+Addition corresponds to disjoint union of weighted configurations.
+Suprema and all remaining Cu operations are those of the cycle-ideal
+model (IV.5). In particular all classes are suprema of compact locally
+finite cycles, even though a class may be represented by infinitely many
+copies accumulating at zero weight.
+
+\hypertarget{iv.6.-endpoints-the-closed-infinite-core-and-the-surviving-cycle}{%
+\subsubsection{IV.6. Endpoints: the closed infinite core and the
+surviving
+cycle}\label{iv.6.-endpoints-the-closed-infinite-core-and-the-surviving-cycle}}
+
+The endpoint of \([\sigma]\) is \[
+E_\sigma(s)=\sum_xM_\sigma(x)r_x(s).
+\tag{IV.19}
+\] Define \[
+D_\sigma=
+ \{x\in X:M_\sigma(U)=\infty
+       \text{ for every open neighborhood }U\ni x\},
+\qquad V_\sigma=X\setminus D_\sigma.
+\tag{IV.20}
+\] The set \(D_\sigma\) is closed. The restriction \[
+m_\sigma=M_\sigma|_{V_\sigma}
+\] is locally finite: every point of \(V_\sigma\) has a finite-mass
+neighborhood, and a finite cover bounds the mass of a compact subset.
+
+For a source class \(s\), whose positive rank support is open, \[
+E_\sigma(s)=
+\begin{cases}
+\infty,&\operatorname{supp}r(s)\cap D_\sigma\ne\varnothing,\\
+\displaystyle\sum_{x\in V_\sigma}m_\sigma(x)r_x(s),
+ &\operatorname{supp}r(s)\subseteq V_\sigma.
+\end{cases}
+\tag{IV.21}
+\] If the support meets the infinite core, an open neighborhood there
+already contains infinitely many copies. If it avoids the core, only the
+locally finite cycle on the complement contributes. The second sum can
+still be infinite, for example through atoms approaching the core or
+escaping to infinity.
+
+The pair \((D_\sigma,m_\sigma)\) is the exact endpoint invariant. The
+complement of \(D_\sigma\) is precisely the union of open source
+supports of finite-value local probes, so it is recovered from the
+endpoint; the locally finite multiplicities there are then recovered by
+isolated-atom probes. Therefore \[
+\boxed{
+E_\sigma=E_\tau
+\iff
+D_\sigma=D_\tau
+\ \text{and}\ 
+m_\sigma=m_\tau
+\text{ on their common complement}.
+}
+\tag{IV.22}
+\] In contrast, path equality (IV.15) always implies equality of the
+entire projected multiplicity functions \(M_\sigma=M_\tau\), including
+their values inside the infinite core. Even equality of those entire
+multiplicity functions need not imply path equality when \(X\) is
+noncompact.
+
+Every generalized scalar map is an endpoint of an order-zero class. The
+scalar generalized-map classification {[}Kernel{]} gives it a closed
+infinite core \(D\) and a locally finite cycle on \(X\setminus D\).
+Choose a countable dense subset of \(D\), place infinitely many copies
+at each of its points, and add the given complementary cycle. Enumerate
+that countable multiset and assign weights tending to zero globally. The
+resulting weighted configuration gives (IV.21). This also reproves
+endpoint surjectivity constructively.
+
+\hypertarget{iv.7.-three-exact-distinctions}{%
+\subsubsection{IV.7. Three exact
+distinctions}\label{iv.7.-three-exact-distinctions}}
+
+\hypertarget{accumulation-inside-a-compact-source}{%
+\paragraph{Accumulation inside a compact
+source}\label{accumulation-inside-a-compact-source}}
+
+Let \(x_n\to x\) be distinct points in a compact metrizable source, with
+\(x\ne x_n\). Take \[
+\sigma=\sum_{n\ge1}\delta_{(2^{-n},x_n)},\qquad
+\tau=\sigma+\delta_{(1,x)}.
+\] Then \[
+[\sigma]<[\tau],
+\] because a stage containing the new \(x\)-atom cannot be dominated by
+any stage of \(\sigma\). Their endpoints agree: their infinite core is
+\(\{x\}\), and their complementary multiplicities are identical. This is
+a strict stage obstruction, not an inference from equal endpoints.
+
+For compact \(X\), every locally finite stage has finite total mass.
+Consequently the full path class is determined by the entire countably
+supported multiplicity function \(M\): any finite stage of one path is
+contained in a sufficiently late stage of another path with the same
+\(M\). Thus the compact-source scalar internal hom is the monoid of
+countable multisets with pointwise order and addition. The endpoint can
+still forget the atoms inside (IV.20).
+
+\hypertarget{escape-to-infinity-with-identical-exact-multiplicities}{%
+\paragraph{Escape to infinity with identical exact
+multiplicities}\label{escape-to-infinity-with-identical-exact-multiplicities}}
+
+Let \(X=\mathbb N\) be discrete and set \[
+\sigma=\sum_{n\ge1}\delta_{(2^{-n},n)},\qquad
+\tau=\sum_{n\ge1}\delta_{(1,n)}.
+\] Both are locally finite on \((0,1]\times\mathbb N\), and both have \[
+M(n)=1,\qquad D=\varnothing.
+\] The class of \(\tau\) is the compact constant full cycle. The class
+of \(\sigma\) has only finite-prefix stages, so \[
+[\sigma]<[\tau].
+\tag{IV.23}
+\] They have the same endpoint, which is an actual Cu morphism. This
+proves that an actual-morphism endpoint does not force compactness of
+the path.
+
+For any fixed countable multiset \(M\), the finite-prefix path is the
+smallest path class with that exact \(M\), since every finite
+submultiset is dominated by a stage of any other such class. If \(M\) is
+locally finite on all of \(X\), its constant path is the largest such
+class. Equation (IV.23) is the simplest nontrivial instance of the
+interval between them.
+
+\hypertarget{a-fiber-with-no-largest-path-class}{%
+\paragraph{A fiber with no largest path
+class}\label{a-fiber-with-no-largest-path-class}}
+
+On \(X=\mathbb N\), prescribe \(M(n)=\infty\) for every \(n\). Given any
+increasing cofinal stage sequence \(\mu_k\), define the locally finite
+cycle \[
+b(n)=\mu_n(n)+1.
+\] The sequence \(\nu_k=\mu_k+b\) has the same total projected
+multiplicity \(M\). Its class dominates the original. It is strictly
+larger: for every \(k\) and every \(n\ge k\), \[
+b(n)>\mu_n(n)\ge\mu_k(n),
+\] so no original stage dominates even the added cycle \(b\). Thus no
+largest class has this prescribed exact \(M\), and all these classes
+also share the same everywhere-infinite endpoint core.
+
+This illustrates why a single endpoint multiset cannot replace the
+global cofinal comparison in (IV.15) for noncompact spectra.
+
+\hypertarget{part-v.-concrete-ww-equivalence-and-the-finite-spectrum-dichotomy}{%
+\subsection{Part V. Concrete WW equivalence and the finite-spectrum
+dichotomy}\label{part-v.-concrete-ww-equivalence-and-the-finite-spectrum-dichotomy}}
+
+\hypertarget{v.1.-the-two-definitions-being-compared}{%
+\subsubsection{V.1. The two definitions being
+compared}\label{v.1.-the-two-definitions-being-compared}}
+
+For a cpc order-zero map \(\varphi:A\to B\), write \[
+\varphi(a)=h_\varphi\pi_\varphi(a)
+\] for its supporting representation, and put \[
+\varphi_\epsilon(a)=(h_\varphi-\epsilon)_+\pi_\varphi(a).
+\tag{V.1}
+\] {[}APT, Theorem 6.3 and Definition 6.4{]}, associate the abstract
+internal-hom element \[
+\mathcal A(\varphi)
+ =[(\operatorname{Cu}[\varphi_{1-t}])_{t\in(0,1)\cap\mathbb Q}]
+ \in[[\operatorname{Cu}(A),\operatorname{Cu}(B)]].
+\tag{V.2}
+\] The endpoint is the generalized map induced by \(\varphi\). For a
+homomorphism, all nonzero cutoffs give its unchanged Cu morphism, and
+(V.2) is a compact constant-path class.
+
+{[}BTZ, Proposition 2.7 and Definition 2.8{]} define \[
+\varphi\precsim_{\mathrm{BTZ}}\psi
+\] by the existence of a sequence \(b_N\) in the target algebra such
+that \[
+\|b_N^*\psi(a)b_N-\varphi(a)\|\longrightarrow0
+\quad\text{for every }a\in A.
+\tag{V.3}
+\] Their proof explicitly observes that the sequence need not be
+bounded. {[}BTZ, Definition 2.31{]} defines \[
+WW(A,B)=
+ \{\varphi:A\otimes\mathcal K\to B\otimes\mathcal K
+       \text{ cpc order zero}\}/\sim_{\mathrm{BTZ}}.
+\tag{V.4}
+\] Thus stabilizing both arguments and using target elements, rather
+than multipliers, are requirements. The witnesses below meet them.
+
+{[}APT, Remark 6.10{]} asks whether the assignment (V.2) factors through
+(V.4). The following examples show that this fails in general. The
+comparison is made for maps into \(\mathcal K\), so the relevant
+original target is \(B=\mathcal K\); its Cu semigroup is
+\(\overline{\mathbb N}\).
+
+\hypertarget{v.2.-a-source-with-atoms-escaping-to-infinity}{%
+\subsubsection{V.2. A source with atoms escaping to
+infinity}\label{v.2.-a-source-with-atoms-escaping-to-infinity}}
+
+Let \(A=c_0(\mathbb N)\), and choose \(\lambda_n=2^{-n}\). Define \[
+\varphi(f)=\operatorname{diag}(f(n)),\qquad
+\psi(f)=\operatorname{diag}(\lambda_nf(n))
+\quad(f\in c_0(\mathbb N)).
+\tag{V.5}
+\] Both maps have values in \(\mathcal K(\ell^2)\). The first is a
+homomorphism and the second is cpc order zero.
+
+Their stabilizations, after identifying the target compact-operator
+tensor product, are \[
+\Phi,\Psi:c_0(\mathbb N,\mathcal K(H_0))\longrightarrow\mathcal K(H),
+\qquad H=\bigoplus_{n\ge1}H_0,
+\] \[
+\Phi(a)=\bigoplus_na_n,\qquad
+\Psi(a)=\bigoplus_n\lambda_na_n.
+\tag{V.6}
+\] Every \(a_n\) is compact and \(\|a_n\|\to0\), so both block sums are
+compact. These are precisely
+\(\varphi\otimes\operatorname{id}_{\mathcal K}\) and
+\(\psi\otimes\operatorname{id}_{\mathcal K}\), up to fixed Hilbert-space
+identifications.
+
+Let \(P_N\) be the increasing rank-\(N\) coordinate projections on
+\(H_0\), and define finite-rank operators on \(H\) by \[
+Q_N=\bigoplus_{n=1}^NP_N,\qquad
+B_N=\bigoplus_{n=1}^N\lambda_n^{-1/2}P_N,\qquad
+C_N=\bigoplus_{n=1}^N\lambda_n^{1/2}P_N.
+\tag{V.7}
+\] All omitted blocks are zero. In particular
+\(B_N,C_N\in\mathcal K(H)\), as required by (V.4). Direct multiplication
+gives \[
+B_N^*\Psi(a)B_N=Q_N\Phi(a)Q_N,
+\qquad
+C_N^*\Phi(a)C_N=Q_N\Psi(a)Q_N.
+\tag{V.8}
+\] The projections \(Q_N\) increase strongly to one. Compression by such
+finite-rank projections converges in norm on every compact operator.
+Thus (V.8) converges respectively to \(\Phi(a)\) and \(\Psi(a)\) for
+every \(a\). We have proved \[
+\boxed{\Phi\sim_{\mathrm{BTZ}}\Psi.}
+\tag{V.9}
+\] The inverse-weight witnesses have \(\|B_N\|=2^{N/2}\). This is
+allowed by the actual definition; replacing (V.3) by uniformly bounded
+witnesses would be a different relation.
+
+\hypertarget{their-abstract-classes-are-different}{%
+\paragraph{Their abstract classes are
+different}\label{their-abstract-classes-are-different}}
+
+A scalar actual Cu morphism on \(c_0(\mathbb N)\) is a locally finite
+integer cycle on the discrete spectrum. Every cycle \[
+m=\sum_{n\ge1}m_n\delta_n,\qquad m_n<\infty,
+\] is locally finite. The homomorphism \(\varphi\) gives the compact
+constant path of \[
+m_\infty=\sum_{n\ge1}\delta_n.
+\tag{V.10}
+\] The cutoff of \(\psi\) has kernel \[
+m_\epsilon=\sum_{\lambda_n>\epsilon}\delta_n,
+\tag{V.11}
+\] a finite initial segment. Hence \(\mathcal A(\psi)\) is the supremum
+of the compact finite-prefix cycles.
+
+For locally finite scalar cycles, the auxiliary relation is exactly
+inclusion. Necessity follows from pointwise map order, obtained by
+rapidly approximating every source element; sufficiency follows because
+the earlier locally finite cycle takes finite values on every source
+compact containment. Therefore \[
+\mathcal A(\psi)<\mathcal A(\varphi).
+\tag{V.12}
+\] The forward inequality is immediate from (V.11)--(V.10). The reverse
+would require one finite cycle (V.11) to dominate the entire cycle
+(V.10), which is impossible. Explicitly, an omitted coordinate gives a
+compact source projection on which the two values are zero and one.
+
+Both endpoint maps nevertheless agree: \[
+\operatorname{Cu}[\varphi]([a])
+ =\operatorname{Cu}[\psi]([a])
+ =\sum_n\operatorname{rank}a_n.
+\tag{V.13}
+\] The same calculation applies directly to the stabilized maps (V.6),
+so the distinction (V.12) is preserved under the Cu stability
+identifications. Equations (V.9) and (V.12) disprove the desired
+factorization through \(WW(A,\mathcal K)\).
+
+\hypertarget{v.3.-a-counterexample-with-unital-original-source}{%
+\subsubsection{V.3. A counterexample with unital original
+source}\label{v.3.-a-counterexample-with-unital-original-source}}
+
+The failure is not confined to noncompact source spectra. Let
+\(X=[0,1]\), let \(x_n=1/n\), and put \(x=0\). Define cpc order-zero
+maps on \(C(X)\) by \[
+\varphi(f)=\bigoplus_{n\ge1}2^{-n}f(x_n),\qquad
+\psi(f)=f(0)\oplus\bigoplus_{n\ge1}2^{-n}f(x_n).
+\tag{V.14}
+\] Both images are compact. Their original source is unital, although
+the target remains \(\mathcal K\), and their stabilizations have source
+\(C(X,\mathcal K(H_0))\): \[
+\Phi(a)=\bigoplus_{n\ge1}2^{-n}a(x_n),\qquad
+\Psi(a)=a(0)\oplus\bigoplus_{n\ge1}2^{-n}a(x_n).
+\tag{V.15}
+\] Let \(H_\Phi=\bigoplus_{n\ge1}H_0\), \(H_\Psi=H_0\oplus H_\Phi\).
+Fixed identifications of these separable infinite-dimensional spaces
+with one Hilbert space turn finite-rank operators between them into
+elements of the common target \(\mathcal K\).
+
+For \(\Psi\precsim_{\mathrm{BTZ}}\Phi\), define \[
+B_N:H_\Psi\longrightarrow H_\Phi
+\] as follows. Send the first summand \(H_0\) to the \((N+1)\)-st
+summand by \(2^{(N+1)/2}P_N\). Send the \(n\)-th remaining summand to
+the \(n\)-th summand by \(P_N\) for \(1\le n\le N\), and send the other
+summands to zero. Its range pieces are orthogonal, so it is a
+well-defined finite-rank operator. Then \[
+B_N^*\Phi(a)B_N
+ =
+ P_Na(x_{N+1})P_N
+ \ \oplus\
+ \bigoplus_{n=1}^N2^{-n}P_Na(x_n)P_N.
+\tag{V.16}
+\] The first block converges in norm to \(a(0)\): norm continuity gives
+\(a(x_{N+1})\to a(0)\), and compactness gives \(P_Na(0)P_N\to a(0)\).
+The remaining finite blocks converge uniformly to their infinite
+weighted sum. For any fixed first \(M\) blocks, compression converges
+uniformly as \(N\to\infty\), while all blocks beyond \(M\) have norm at
+most \(2^{-M}\|a\|\). Thus (V.16) converges to \(\Psi(a)\) for every
+\(a\).
+
+For the reverse comparison, take finite-rank partial inclusions \[
+C_N:H_\Phi\longrightarrow H_\Psi
+\] sending the first \(N\) blocks by \(P_N\) to the corresponding
+noninitial blocks, and killing the rest. Then \[
+C_N^*\Psi(a)C_N
+ =\bigoplus_{n=1}^N2^{-n}P_Na(x_n)P_N
+ \longrightarrow\Phi(a).
+\tag{V.17}
+\] Therefore the stabilizations of (V.14) are BTZ equivalent.
+
+Their APT paths are distinct. The first has finite-prefix cycles \[
+\sum_{n=1}^N\delta_{x_n}.
+\] The second has the same finite prefixes together with \(\delta_0\).
+No finite stage of the first contains the atom \(0\), so it cannot
+dominate a stage of the second that contains it. Conversely every first
+stage is contained in a second stage. Hence \[
+\boxed{\mathcal A(\varphi)
+ <\mathcal A(\psi)=\mathcal A(\varphi)+\delta_0.}
+\tag{V.18}
+\] This can also be tested directly using nested continuous bumps around
+\(0\) avoiding any prescribed finite set of \(x_n\)'s. They give a
+source pair \(a'\ll a\) on which the second stage is positive and the
+chosen first stage is zero.
+
+The endpoints agree. If a positive field \(a\) has \(a(0)\ne0\), then
+\(a(x_n)\ne0\) for all sufficiently large \(n\), so both output ranks
+are infinite. If \(a(0)=0\), the extra initial summand contributes rank
+zero. Thus the added atom at the infinite accumulation core is invisible
+at the endpoint but visible to the rapid-path class.
+
+\hypertarget{v.4.-precise-consequence}{%
+\subsubsection{V.4. Precise
+consequence}\label{v.4.-precise-consequence}}
+
+There are cpc order-zero maps \(\varphi,\psi:A\to\mathcal K\), even with
+\(A=C([0,1])\), whose stabilizations represent the same class in
+\(WW(A,\mathcal K)\) but whose classes in \[
+[[\operatorname{Cu}(A),\overline{\mathbb N}]]
+\] are strictly ordered and unequal. Consequently the natural APT
+assignment on order-zero maps cannot factor through the BTZ bivariant
+Cuntz equivalence in general.
+
+This statement concerns the specific requested factorization. It does
+not deny the existence of other natural transformations between the
+theories, and it does not equate the BTZ relation with a relation
+involving uniformly bounded implementing operators. It also does not
+infer abstract classes from their endpoints; the strict inequalities
+above are witnessed at actual path stages.
+
+\hypertarget{v.5.-exact-finite-spectrum-dichotomy-for-continuous-trace-sources}{%
+\subsubsection{V.5. Exact finite-spectrum dichotomy for continuous-trace
+sources}\label{v.5.-exact-finite-spectrum-dichotomy-for-continuous-trace-sources}}
+
+Let \(A\) be any separable continuous-trace algebra with locally compact
+second-countable spectrum \(X\). Consider the assignment \[
+\operatorname{cpc}_\perp(A,\mathcal K)
+ \longrightarrow
+ [[\operatorname{Cu}(A),\overline{\mathbb N}]].
+\tag{V.19}
+\] Its passage to \(WW(A,\mathcal K)\) means identifying maps whose
+stabilizations are BTZ equivalent, exactly as in (V.4).
+
+\textbf{Theorem V.D.} The assignment (V.19) factors through BTZ \(WW\)
+equivalence if and only if \(X\) is finite. If \(X\) has \(m\) points,
+then \[
+WW(A,\mathcal K)\cong\overline{\mathbb N}^{\,m}
+ \cong[[\operatorname{Cu}(A),\overline{\mathbb N}]],
+\tag{V.20}
+\] and the factorization is the isomorphism given by the multiplicity at
+each point.
+
+\hypertarget{every-infinite-spectrum-supplies-a-counterexample}{%
+\paragraph{Every infinite spectrum supplies a
+counterexample}\label{every-infinite-spectrum-supplies-a-counterexample}}
+
+If \(X\) is not discrete, choose a nonisolated point \(x\). Stabilize
+\(A\); its compact-operator bundle has a trivializing neighborhood \(U\)
+of \(x\). Choose a sequence of distinct \(x_n\to x\) with
+\(\{x,x_1,x_2,\ldots\}\subset U\). A relatively compact smaller
+neighborhood may be used to ensure the whole sequence and limit lie in
+the same chart.
+
+Write \(\tau_z\) for that stable chart and define \[
+\Phi(a)=\bigoplus_{n\ge1}2^{-n}\tau_{x_n}(a(x_n)),
+\qquad
+\Psi(a)=\tau_x(a(x))\oplus\Phi(a),
+\quad a\in A\otimes\mathcal K.
+\tag{V.21}
+\] The weights make both maps compact valued. Local norm continuity
+gives \[
+\tau_{x_n}(a(x_n))\longrightarrow\tau_x(a(x))
+\] for every source section. Therefore the finite-rank witnesses
+(V.16)--(V.17), using the same fixed matrix-corner projections in the
+chart, prove \(\Phi\sim_{\mathrm{BTZ}}\Psi\).
+
+The first APT path contains only finite subsets of the \(x_n\)'s. The
+second contains the additional \(x\)-atom above every sufficiently small
+positive threshold. A local rank-one bump in the chart, supported near
+\(x\) and avoiding any prescribed finite prefix, proves strict
+inequality. Thus the abstract classes differ. The source twist is
+irrelevant to this example because one stable trivializing chart
+contains every selected point.
+
+If \(X\) is infinite and discrete, it is countable. Choose distinct
+points \(x_n\), which escape every compact subset. Independently
+trivialize their stabilized fibers and put \[
+\Phi(a)=\bigoplus_n\tau_{x_n}(a(x_n)),
+\qquad
+\Psi(a)=\bigoplus_n2^{-n}\tau_{x_n}(a(x_n)).
+\tag{V.22}
+\] The first sum is compact because the source norm field vanishes at
+infinity; the second is compact as well. The exact compression witnesses
+(V.7)--(V.8) apply. Their APT classes are the constant locally finite
+cycle on \(\{x_n\}\) and its strictly smaller finite-prefix path.
+
+This proves failure for every infinite spectrum, with no dimension or
+Dixmier--Douady restriction.
+
+\hypertarget{returning-to-the-original-unstabilized-source}{%
+\paragraph{Returning to the original unstabilized
+source}\label{returning-to-the-original-unstabilized-source}}
+
+The maps (V.21)--(V.22) were defined on \(A\otimes\mathcal K\), which is
+already the domain required in the \(WW\) definition. To obtain
+counterexamples for the actual map set in (V.19), restrict them to the
+rank-one corner \[
+\iota:A\longrightarrow A\otimes\mathcal K,\qquad
+a\longmapsto a\otimes e_{11}.
+\] The APT classes remain different, because
+\(\operatorname{Cu}(\iota)\) is an isomorphism.
+
+The same finite-rank witnesses still implement BTZ comparison after this
+restriction. To check the stabilization required for their \(WW\)
+classes explicitly, tensor each witness with an increasing finite-rank
+projection \(P_N\) on the new compact-operator factor. These tensor
+witnesses lie in the stabilized target. On an elementary tensor the
+compressed expression is \[
+T_N(a)\otimes P_NkP_N,
+\] where \(T_N(a)\) is the original comparison expression. In the
+escaping example it is a compression of the limiting homomorphism; in
+the moving-point example it is a direct sum of compressed evaluations
+with weights at most one. Thus \(T_N\) is cpc in both cases, uniformly
+in \(N\). It converges pointwise to the desired map. Convergence follows
+first on finite sums of elementary tensors, and then on their norm
+completion by the uniform contractive bound. Hence the restricted maps
+have BTZ-equivalent stabilizations while retaining distinct APT classes.
+
+This step avoids replacing finite-rank witnesses by their tensor product
+with an infinite identity multiplier.
+
+\hypertarget{finite-spectra-exact-classification-of-both-sides}{%
+\paragraph{Finite spectra: exact classification of both
+sides}\label{finite-spectra-exact-classification-of-both-sides}}
+
+If \(X\) has \(m\) points, then \[
+A\otimes\mathcal K\cong\bigoplus_{j=1}^{m}\mathcal K.
+\] Its Cu semigroup is \(\overline{\mathbb N}^{\,m}\). Actual scalar Cu
+morphisms are vectors in \(\mathbb N^m\); their rapid completion is
+\(\overline{\mathbb N}^{\,m}\). Endpoint evaluation is injective: it
+records exactly the total multiplicity \(M_j\in\overline{\mathbb N}\) at
+each of the finitely many points. This follows also from the threshold
+criterion, since a finite vector at one stage is dominated by a
+sufficiently late stage of any other path with the same total
+multiplicities.
+
+For the concrete theory, a cpc order-zero map from
+\(\bigoplus_j\mathcal K\) into \(\mathcal K\) is, on its essential
+support, a sum of weighted irreducible copies of the finitely many
+summands. To see this directly, use the supporting representation on
+each \(\mathcal K\) summand. It has the form \(a\mapsto a\otimes1\) on a
+multiplicity Hilbert space, and its commuting positive multiplier is
+\(1\otimes h_j\). The image of a rank-one source projection is
+\(e_{11}\otimes h_j\), which is compact. Thus \(h_j\) is compact and can
+be diagonalized into its positive eigenvalues. Zero summands do not
+affect comparison.
+
+Let \(M_j\) be the number of positive weighted copies, allowing
+infinity. BTZ subequivalence implies coordinatewise inequality of the
+\(M_j\)'s by applying it to one rank-one positive projection in the
+\(j\)-th source summand. Positive compact operators compare exactly by
+their finite or infinite ranks.
+
+Conversely, if \(M_j\le N_j\) for every \(j\), match each weighted
+source copy injectively to a target copy of the same summand. On
+finitely many matched copies, take a finite-rank matrix cutoff and
+multiply by the square root of the ratio of the source and target
+weights. This is a finite-rank target operator. Conjugating the target
+map gives exactly the corresponding finite-rank compression of the
+source map. Exhaust the copies and matrix corners. The compressions
+converge in norm on every compact image. This proves BTZ subequivalence.
+The ratios need not have a common bound, consistently with (V.3).
+
+Therefore BTZ order is precisely coordinatewise order on
+\((M_1,\ldots,M_m)\), and addition is coordinatewise addition. Every
+such vector occurs by choosing finitely or countably many positive
+weights at each point. This proves the first isomorphism in (V.20). The
+APT class of the same map has the same vector as its endpoint, proving
+the second isomorphism and the claimed factorization.
+
+The empty spectrum gives the zero algebra and the trivial instance of
+the same statement.
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+
+{[}AC{]} L. Axon and J. Calcut, \emph{The End Sum of Surfaces},
+Contemporary Mathematics 812 (2025), 63--100, DOI
+10.1090/conm/812/16261. Theorem 4.5 gives a compact subsurface
+containing any compact subset of a surface.
+\url{https://isis2.cc.oberlin.edu/faculty/jcalcut/surfaces.pdf}
+
+{[}APT{]} R. Antoine, F. Perera and H. Thiel, \emph{Abstract bivariant
+Cuntz semigroups}. Theorem 6.3 and Definition 6.4 give the order-zero
+cutoff path; Proposition 5.12 identifies compact internal-hom elements
+with actual Cu morphisms; Remark 6.10 asks about the concrete \(WW\)
+factorization. \url{https://arxiv.org/pdf/1702.01588}
+
+{[}BTZ{]} J. Bosa, G. Tornetta and J. Zacharias, \emph{A bivariant
+theory for the Cuntz semigroup}, Journal of Functional Analysis 277
+(2019), 1061--1111. Proposition 2.7 and Definition 2.8, pp.1068--1069,
+give the comparison relation and permit unbounded witness sequences.
+Definition 2.31, p.1081, stabilizes both source and target.
+\url{https://eprints.gla.ac.uk/186332/1/186332.pdf}
+
+{[}Eng{]} R. Engelking, \emph{Dimension Theory}, North-Holland,
+Amsterdam, 1978. Theorem 3.1.8, printed p.212, is the countable
+closed-sum theorem for covering dimension.
+\url{https://www.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf}
+
+{[}ERS{]} G. A. Elliott, L. Robert and L. Santiago, \emph{The cone of
+lower semicontinuous traces on a C*-algebra}. The functional--trace
+correspondence is used only for the local atomic normalization of scalar
+Cu morphisms. \url{https://arxiv.org/pdf/0805.3122}
+
+{[}Inc{]} \emph{Twisted spectral realization in dimension two: locally
+finite incidence spectra and compact bivariant Cuntz classes}, companion
+mathematical manuscript, 7 November 2026. Theorem E gives arbitrary
+twisted rank-kernel realization over compact bases of dimension at most
+two. Theorem F gives the complete affine determinant-norm criterion for
+compact closed-surface classes. The paper contains the finite
+prescribed-bundle and infinite locally finite spectral-selection proofs.
+
+{[}Kernel{]} \emph{Full rank-target internal homs with noncompact
+continuous-trace source}; \emph{Universal factorization of full
+rank-target internal homs}; and \emph{Generalized scalar maps and their
+endpoint classification}, companion proof notes, 7 November 2026. These
+give the locally finite stage model, the compact-source-window auxiliary
+graph test, the full rapid completion, the universal rank-target
+factorization, and the scalar generalized endpoint classification.
+
+{[}Rob{]} L. Robert, \emph{The Cuntz semigroup of some spaces of
+dimension at most two}. Theorem 1.1 gives the rank classification under
+the compact-subset cohomology hypothesis, and Theorem 1.2 gives the
+closed-surface bundle labels. The proof of Lemma 3.2 records the
+cohomology vanishing for proper closed subsets of closed surfaces.
+\url{https://arxiv.org/pdf/0711.4396}
+
+{[}Surf{]} \emph{Bivariant Cuntz semigroups with surface targets:
+locally finite kernels, projection characters, and the closed-surface
+category}, companion mathematical manuscript, 7 November 2026. The full
+stage characters, common-component order, auxiliary relation and path
+quantifiers are used in Part III.
+
+{[}WZ{]} W. Winter and J. Zacharias, \emph{Completely positive maps of
+order zero}. Theorem 2.3 gives the supporting representation and
+Corollary 3.1 gives the cone correspondence, including nonunital
+sources. \url{https://arxiv.org/pdf/0903.3290}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

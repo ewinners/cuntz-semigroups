@@ -1,0 +1,606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thb}{\theta}
+\title{Constant-shape Cuntz comparison in unitized cones\\
+\large Free summands, compact containment, and unstable bundle order}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $A$ be any nonzero unital $C^*$-algebra and let $B$ be the
+unitization of $C_0((0,1])\otimes A$. For
+$x=[a]\in\Cu(A)$ and $0\leq e<1$, write
+$T_e(x)=[(r-e)_+a]\in\Cu(B)$.
+We compute exactly the order and ambient way-below
+relation between $T_e(x)+L[1_B]$ and
+$T_t(y)+D[1_B]$. Necessarily $D\geq L$; putting
+$k=D-L$, ordinary order is equivalent to
+$x\leq y+k[1_A]$ when $e\geq t$, and to
+$x\leq k[1_A]$ when $e<t$.
+For way-below, the first condition becomes
+$x\ll y+k[1_A]$ and requires $e>t$; at $e\leq t$
+the second condition remains unchanged.
+The proof follows the orthogonal complement of the
+finite global free-source frame in a fixed Hilbert
+$A$-module. It requires no cancellation, stable-rank,
+or commutativity hypothesis.
+For finite projections, comparison is equivalent to
+an actual module embedding. In particular cone
+localization preserves the unstable embedding order
+of vector bundles despite arbitrary common free
+stabilization. A rank-two bundle on $S^6$ gives an
+exact one-coordinate obstruction invisible to its
+stable K-class and Chern classes.
+\end{abstract}
+
+
+
+\section{The constant-shape family}
+
+Fix a nonzero unital $C^*$-algebra $A$, and set
+\begin{equation}\hypertarget{eq:algebra}{}\label{eq:algebra}
+B=\{f\in C([0,1],A):f(0)\in\C1_A\}
+   =\widetilde{C_0((0,1])\otimes A}.
+\end{equation}
+Write $u_A=[1_A]$ and $u_B=[1_B]$. For
+$a\in(A\otimes\K)_+$ and $0\leq e<1$ define
+\begin{equation}\hypertarget{eq:radial}{}\label{eq:radial}
+a_e(r)=(r-e)_+a,
+\qquad T_e([a])=[a_e].
+\end{equation}
+The order theorem below proves that the latter class
+depends only on $[a]$. The terminology
+\emph{constant shape} refers to the fixed range
+module $\HH_a$ on the interval where the scalar
+coefficient is positive. General fields whose
+$A$-module shape changes with $r$ are not covered
+by this notation.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $x,y\in\Cu(A)$, $0\leq e,t<1$, and
+$L,D\in\N_0:=\{0,1,\ldots\}$. If $D\geq L$, put $k=D-L$.
+Then the ordinary-order criterion is
+\begin{equation}\hypertarget{eq:order}{}\label{eq:order}
+T_e(x)+Lu_B\leq T_t(y)+Du_B
+\quad\Longleftrightarrow\quad
+\begin{cases}
+D\geq L,\ x\leq y+ku_A,& e\geq t,\\
+D\geq L,\ x\leq ku_A,& e<t.
+\end{cases}
+\end{equation}
+The ambient way-below criterion is
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+T_e(x)+Lu_B\ll T_t(y)+Du_B
+\quad\Longleftrightarrow\quad
+\begin{cases}
+D\geq L,\ x\ll y+ku_A,& e>t,\\
+D\geq L,\ x\leq ku_A,& e\leq t.
+\end{cases}
+\end{equation}
+All relations on the right are in $\Cu(A)$.
+\end{theorem}
+
+The equality $e=t$ belongs to the first ordinary-order
+branch and the second way-below branch. The formulas
+include zero classes. If $y=0$, the target is the
+compact projection $Du_B$ and both branches reduce
+to $x\leq ku_A$. If $x=0$, the source is the
+compact projection $Lu_B$ and comparison is exactly
+$L\leq D$, detected by evaluation at the scalar
+vertex. In particular $0\ll0$ is included.
+
+The proof uses the Hilbert-module description of
+Cuntz comparison from Coward--Elliott--Ivanescu
+\cite{CEI}. The commutative specialization is related
+to the classical clutching theory of Dupr\'e
+\cite{DupreI,DupreII} and Robert--Tikuisis
+\cite[Section~6.1]{RT}. The complement argument below
+is valid for arbitrary $A$.
+
+\section{Radial modules and a complement lemma}
+
+For $a\geq0$ let
+$\HH_a=\overline{a\ell^2(A)}$. The range module
+of $a_e$ is canonically
+\begin{equation}\hypertarget{eq:module}{}\label{eq:module}
+\HH_{a_e}=C_0((e,1],\HH_a),
+\end{equation}
+viewed as continuous $\HH_a$-valued sections on
+$[0,1]$ vanishing for $r\leq e$, with the natural
+$B$-action. To verify this, approximate compactly
+supported continuous sections by finite partitions
+of unity with values in the dense range
+$a\ell^2(A)$. The resulting sections lie in the
+range-module closure of the product field. The
+reverse inclusion is immediate.
+
+For $\delta,\eps>0$ with $e+\delta<1$, put
+\begin{equation}\hypertarget{eq:productcut}{}\label{eq:productcut}
+c_{\delta,\eps}(r)=(r-e-\delta)_+(a-\eps)_+.
+\end{equation}
+Its range module is compactly contained in
+$\HH_{a_e}$. On the closure of its support,
+in every relevant spectral direction, the original
+field has value at least $\delta\eps$. A continuous
+spectral function equal to one on
+$[\delta\eps,\infty)$ and zero near zero gives a
+compact endomorphism of $\HH_{a_e}$ acting as the
+identity on this submodule. These product cuts
+converge in norm to $a_e$, and their classes have
+supremum $[a_e]$. Adding an unchanged finite free
+summand preserves compact containment because its
+identity operator is compact.
+
+\begin{lemma}\hypertarget{lem:complement}{}\label{lem:complement}
+Let $M$ be a Hilbert $A$-module and
+$v_1(r),\ldots,v_L(r)$ a norm-continuous
+orthonormal frame in $M$, for $r\in[0,1]$.
+The orthogonal-complement modules of these frames
+are all isomorphic. If
+$M=\HH_b\oplus A^D$ and the initial frame is a
+complex $L$-frame in the last $D$ coordinates,
+every complement is isomorphic to
+$\HH_b\oplus A^{D-L}$.
+\end{lemma}
+\begin{proof}
+The finite-rank operators
+\[
+P(r)=\sum_{i=1}^L\theta_{v_i(r),v_i(r)}
+\]
+form a norm-continuous path of compact projections
+in $\K(M)$, and hence of projections in the unital
+algebra $\mathcal L(M)$. Close projections are
+unitarily conjugate: if $\|P-Q\|<1$, the polar
+unitary of
+$QP+(1-Q)(1-P)$ conjugates $P$ to $Q$ and
+depends continuously on $Q$. Subdivide the compact
+parameter interval into finitely many such
+neighborhoods and compose these local conjugations.
+This gives a continuous unitary path carrying
+$P(0)$ to $P(r)$. Its restrictions identify
+$(1-P(0))M$ and $(1-P(r))M$.
+The stated initial complement follows from a
+constant complex change of basis in $\C^D$.
+No finite-generation or cancellation assumption
+on $M$ is involved. The zero module case is immediate.
+\end{proof}
+
+For later use, an isometric embedding of a Hilbert
+module need not be adjointable on its full domain.
+Its restriction to a finite free source nevertheless
+has finitely many columns and therefore has the
+compact range projection in the lemma. This is
+the only range projection needed in the proof.
+
+\section{Proof of ordinary order}
+
+Suppose the comparison in \eqref{eq:order} holds. Evaluation at zero
+maps the two classes to $L,D\in\Cu(\C)$, so
+$D\geq L$. Fix the source product cut
+\eqref{eq:productcut} and retain the full free
+source $B^L$. Compact containment and Cuntz
+comparison give an isometric module embedding
+\begin{equation}\hypertarget{eq:cutembedding}{}\label{eq:cutembedding}
+\HH_{c_{\delta,\eps}}\oplus B^L
+\longrightarrow
+C_0((t,1],\HH_b)\oplus B^D.
+\end{equation}
+Its target can first be a compactly contained
+submodule; including it in the displayed target
+only weakens the requirement.
+
+Let $v_i(r)$ be the images of the standard free
+source basis. They are norm-continuous paths in
+the fixed Hilbert $A$-module
+\begin{equation}\hypertarget{eq:fixedmodule}{}\label{eq:fixedmodule}
+M=\HH_b\oplus A^D.
+\end{equation}
+Indeed the first component is a continuous
+$\HH_b$-valued section vanishing for $r\leq t$,
+and the other components are continuous $A$-valued
+functions. At $r=0$ the frame lies in the last
+$D$ scalar coordinates and is independent of any
+$A$-variable. Lemma~\ref{lem:complement} identifies
+its complement at $r=1$ with
+$\HH_b\oplus A^k$.
+
+The nonglobal source fiber at $r=1$ is
+$\HH_{(a-\eps)_+}$, since $e+\delta<1$.
+Its image is orthogonal to the entire free-source
+image, and therefore embeds in that complement.
+Consequently
+\[
+[(a-\eps)_+]\leq[b]+ku_A.
+\]
+Taking the supremum over $\eps\downarrow0$ gives
+$x\leq y+ku_A$. This conclusion holds for every
+relative position of $e$ and $t$.
+
+If $e<t$, choose $\delta<t-e$ and select
+$r_0\in(e+\delta,t)$. Throughout $[0,r_0]$ the
+nonglobal target is zero. Apply the same complement
+lemma in $A^D$ alone. Its initial complement is
+$A^k$, so its complement at $r_0$ is also $A^k$.
+The active source fiber
+$\HH_{(a-\eps)_+}$ embeds there. Taking its
+supremum proves the stronger condition
+$x\leq ku_A$. This proves necessity.
+
+Conversely assume $e\geq t$ and
+$x\leq y+ku_A$. For each $\eps>0$, base Cuntz
+comparison gives an actual isometric embedding
+\begin{equation}\hypertarget{eq:baseembedding}{}\label{eq:baseembedding}
+J_\eps:\HH_{(a-\eps)_+}\longrightarrow
+\HH_b\oplus A^k.
+\end{equation}
+Apply it pointwise to the product-cut module
+$C_0((e+\delta,1],\HH_{(a-\eps)_+})$.
+Its $\HH_b$ component is supported where
+$r>e+\delta>t$, so it lies in the nonglobal
+target module. Its extra free component vanishes
+at the source threshold and at the cone vertex.
+Norm preservation guarantees the continuity of
+these zero extensions. Send the common $B^L$
+identically into separate common free target
+coordinates. Every product source cut therefore
+compares to the full target. Taking their supremum
+proves \eqref{eq:order}.
+
+If $e<t$ and $x\leq ku_A$, use
+\eqref{eq:baseembedding} with target $A^k$ alone.
+No nonglobal target component is needed. The
+same argument proves sufficiency in this case.
+This completes the ordinary-order part of
+Theorem~\ref{thm:main}. In particular it establishes
+the well-definedness and order reflection of $T_e$.
+
+\section{Ambient compact containment and the fixed-level sector}
+
+A cofinal family of compact target approximants is
+\begin{equation}\hypertarget{eq:targetapprox}{}\label{eq:targetapprox}
+T_{t+\delta}([(b-\eps)_+])+Du_B,
+\qquad \delta,\eps>0,\quad t+\delta<1.
+\end{equation}
+The product-cut argument of Section~2 proves their
+compact containment, and their supremum is the
+target. If the way-below relation in \eqref{eq:waybelow} holds, the source
+compares to one such approximant and hence to
+every later one in a decreasing cofinal sequence.
+
+When $e>t$, choose a later approximation with
+$t+\delta<e$. Ordinary order gives
+\begin{equation}\hypertarget{eq:basecompact}{}\label{eq:basecompact}
+x\leq[(b-\eps)_+]+ku_A.
+\end{equation}
+The right side is way below $y+ku_A$, because
+$[(b-\eps)_+]\ll[b]$ and $ku_A$ is compact.
+Thus $x\ll y+ku_A$. Conversely that way-below
+condition gives \eqref{eq:basecompact} for some
+$\eps>0$. Choose $0<\delta<e-t$ and use ordinary
+order to compare the source to
+\eqref{eq:targetapprox}. It is therefore way below
+the original target.
+
+When $e\leq t$, every positive outer radial cut
+has $t+\delta>e$. The reverse ordinary-order
+branch forces $x\leq ku_A$. Conversely this
+condition puts the source below the compact
+projection $Du_B$, which lies below the target.
+Hence the source is way below the target. This
+proves \eqref{eq:waybelow} in all cases.
+
+\begin{corollary}\hypertarget{cor:embedding}{}\label{cor:embedding}
+For fixed $e$, the map $T_e$ is an additive order
+embedding of $\Cu(A)$ in $\Cu(B)$ preserving
+increasing suprema. Its image together with
+finite global free summands is the ordered monoid
+$\Cu(A)\times\N_0$, with addition componentwise and
+\begin{equation}\hypertarget{eq:monoid}{}\label{eq:monoid}
+(x,L)\leq(y,D)
+\quad\Longleftrightarrow\quad
+D\geq L\ \text{and}\ x\leq y+(D-L)u_A.
+\end{equation}
+It need not be a Cu-subsemigroup with its induced
+way-below relation.
+\end{corollary}
+\begin{proof}
+Additivity follows from block sum. Order reflection
+is the equal-level, $L=D=0$ case of the theorem.
+If $x=\sup_nx_n$, every compact base cut
+$[(a-\eps)_+]\ll x$ lies below some $x_n$.
+The corresponding compact radial product cut
+therefore lies below $T_e(x_n)$. Take the
+supremum of all source cuts to obtain
+$T_e(x)=\sup_nT_e(x_n)$.
+
+Equality of two displayed pairs forces $L=D$
+at the scalar vertex and then $x=y$ by order
+reflection, proving the monoid description.
+A nonzero compact projection class in $A$ maps
+to a noncompact class at fixed radial level:
+the way-below formula with $e=t$ and $L=D=0$
+would require that class to be zero. Rapid
+approximation in the cone changes the radial
+level, so the fixed-level monoid alone need
+not satisfy the Cu approximation axiom.
+\end{proof}
+
+All projections in $B\otimes\K$ are equivalent
+to scalar constant projections. A projection
+$p(r)$ is homotopic to its scalar value $p(0)$
+through $p(sr)$, and a norm-continuous projection
+homotopy gives Murray--von Neumann equivalence.
+Thus
+\begin{equation}\hypertarget{eq:VB}{}\label{eq:VB}
+V(B)\cong\N_0,
+\end{equation}
+while the noncompact family in
+Corollary~\ref{cor:embedding} retains the full
+ordered semigroup $\Cu(A)$. This is a statement
+about a specified sector, not about cancellation
+or weak cancellation throughout $\Cu(B)$.
+
+\section{Finite projections and cone localization of bundles}
+
+If $p,q\in A\otimes\K$ are projections, write
+$p\precsim_{\rm MvN}q$ for actual
+Murray--von Neumann subequivalence. On projections,
+Cuntz comparison is precisely this relation.
+The proof of sufficiency can then use one fixed
+partial isometry instead of a family of compact
+source-cut embeddings. It follows that the
+ordinary comparison in Theorem~\ref{thm:main}
+is equivalent to an actual embedding of the
+uncut cone modules for this projection family.
+
+Take $A=C(Y)$ for a compact Hausdorff space $Y$.
+Then $B=C(CY)$, where
+$CY=(Y\times[0,1])/(Y\times\{0\})$.
+For finite bundles $E,F$ represented by
+projections $p_E,p_F$, write
+$a_E([y,r])=rp_E(y)$ and similarly for $F$.
+
+\begin{corollary}\hypertarget{cor:bundle}{}\label{cor:bundle}
+For every $L,q\geq0$,
+\begin{equation}\hypertarget{eq:bundle}{}\label{eq:bundle}
+[a_E]+[\thb^L]\leq[a_F]+[\thb^{L+q}]
+\quad\Longleftrightarrow\quad
+E\hookrightarrow F\oplus\thb^q.
+\end{equation}
+The right side is an actual vector-bundle embedding.
+For equal ranks and $q=0$, comparison holds exactly
+when $E$ and $F$ are isomorphic. The order is
+independent of the common free rank $L$.
+\end{corollary}
+
+Geometrically the proof follows a continuous
+free-source frame over $Y\times[0,1]$.
+Its complement in $F\oplus\thb^{L+q}$ at the
+cone vertex is $F\oplus\thb^q$, because the
+vertex frame is a single constant complex frame.
+Homotopy invariance identifies that complement
+with its value at the core, where it contains
+the image of $E$. Thus the argument retains
+actual bundle order and does not replace it
+by stable K-theory.
+
+There is also a version inside a cube. Let
+$S^n$ be a round sphere bounding a ball in the
+interior of a cube $X$. Choose a radial tube
+function $h$, zero on a smaller inner ball and
+outside a larger outer ball, positive on its
+tube, and one near the sphere. Choose an inward
+normal transition on which $h$ is strictly
+monotone. Pull back $E,F$ radially and extend
+$hp_E,hp_F$ by zero.
+
+\begin{corollary}\hypertarget{cor:tube}{}\label{cor:tube}
+For these localized fields,
+\[
+[hp_E]+[\thb^L]\leq[hp_F]+[\thb^{L+q}]
+\quad\Longleftrightarrow\quad
+E\hookrightarrow F\oplus\thb^q.
+\]
+The same holds for source $(h-e)_+p_E$ and target
+$(h-t)_+p_F$ when $0\leq t\leq e<1$.
+When $0\leq e<t<1$, the condition is instead
+$E\hookrightarrow\thb^q$.
+\end{corollary}
+\begin{proof}
+On the inner complementary ball the target
+nonglobal module is zero. The complement of
+the free-source frame in $\thb^{L+q}$ is a
+rank-$q$ bundle over that ball and is therefore
+trivial. Along the radial transition the full
+ambient complement in $F\oplus\thb^{L+q}$
+is consequently isomorphic to
+$F\oplus\thb^q$, and at the core it contains
+$E$. The ordered-cutoff proof is unchanged.
+For the reverse cutoff choose a compact source
+cut still below $t$ and evaluate in the annulus
+where its bundle is active but the target is
+still zero. The free-frame complement remains
+trivial from the inner ball through that
+annulus, forcing $E\hookrightarrow\thb^q$.
+
+Conversely pull back the required bundle
+embedding radially, retain the common free
+summand, and extend all nonglobal source
+sections by zero. Their preserved norm gives
+continuity at both support boundaries.
+\end{proof}
+
+For $q>0$ the inner-ball condition is material:
+an arbitrary tubular neighborhood need not
+trivialize the low-normal free complement.
+For $q=0$ the low-normal free source fills
+the whole free target, so its complement
+in the full ambient bundle is literally $F$;
+no such additional trivialization is needed.
+
+\section{An exact unstable torsion obstruction}
+
+The determinant fibration and $SU(2)=S^3$ give
+\begin{equation}\hypertarget{eq:pi5}{}\label{eq:pi5}
+\pi_5U(2)=\pi_5S^3=\Z/2.
+\end{equation}
+Let $E$ be the nontrivial rank-two complex
+bundle on $S^6$ clutched by its generator.
+The sphere-group computation is classical
+\cite[Theorem~5.41(a)]{HatcherSS}.
+Bott stability gives $\pi_5U(3)=\Z$, so the
+map from the finite group in \eqref{eq:pi5}
+to $\pi_5U(3)$ is zero. Hence
+\begin{equation}\hypertarget{eq:torsionbundle}{}\label{eq:torsionbundle}
+E\not\cong\thb^2,
+\qquad E\oplus\thb^1\cong\thb^3.
+\end{equation}
+Its reduced complex K-class and all Chern
+classes vanish. The standard clutching and
+stable-range facts are recalled in \cite{Hatcher}.
+
+\begin{corollary}\hypertarget{cor:torsion}{}\label{cor:torsion}
+For every common free rank $L\geq0$, the
+smallest extra target rank $q$ satisfying
+\[
+[h p_E]+[\thb^L]
+\leq[h1_2]+[\thb^{L+q}]
+\]
+is exactly one. This holds on the cone
+$CS^6\cong D^7$ and for the round-sphere
+tube inside a seven-dimensional cube.
+\end{corollary}
+\begin{proof}
+At $q=0$, Corollary~\ref{cor:bundle} or
+\ref{cor:tube} would identify $E$ with
+$\thb^2$, contradicting \eqref{eq:torsionbundle}.
+At $q=1$, the embedding
+$E\hookrightarrow\thb^3$ gives comparison.
+\end{proof}
+
+For $L\geq1$, the restrictions of the two
+modules to the positive-support constant-rank
+stratum are isomorphic, since
+$E\oplus\thb^L$ is trivial. Their zero-support
+stratum also carries the same trivial bundle.
+Nevertheless their global zero-excess comparison
+fails. Relative clutching invisible on rank
+strata is an established phenomenon
+\cite[Example~6.2 and Proposition~6.3]{RT};
+the point here is the exact cost and its
+independence of every common global free rank.
+
+For copies on the \emph{same} sphere coordinate,
+$E^{\oplus\nu}$ is trivial for every $\nu\geq2$.
+It is stably trivial and has rank $2\nu\geq4$,
+where $\pi_5U(2\nu)=\Z$ is already stable.
+Thus the corresponding cost is one at
+$\nu=1$ and zero at every $\nu\geq2$.
+For $C$ independent localized sphere
+coordinates of multiplicity one, restricting
+all but one outside their tubes gives the
+lower bound one; separate comparison gives
+the upper bound $C$. No additive lower bound
+or asymptotic formula for those independent
+torsion factors is asserted here.
+
+This example also marks a limitation of
+integer-labelled Bott support graphs. Assigning
+the unstable bundle $E$ only its stable
+integer zero would lose the obstruction.
+A theorem for canonical Bott blocks with
+trivial index-zero blocks therefore cannot
+be extended to arbitrary low-rank stably
+trivial blocks on that basis alone.
+
+\section{Scope and attribution}
+
+Theorem~\ref{thm:main} computes the specified
+constant-shape radial family and its finite
+free enlargements for every unital $A$.
+It does not classify arbitrary positive
+fields in the unitized cone. In particular,
+the reverse-cutoff proof uses an initial
+interval on which the target has never
+appeared. It cannot be applied unchanged
+to a source appearing after a target has
+already died: earlier target activity can
+change a free-frame complement.
+
+Broader interval and pullback descriptions are available
+from Antoine--Perera--Santiago
+\cite[Theorems~3.2--3.4]{APS} under stable-rank-one
+and ideal $K_1$ hypotheses. The specified radial-family
+formula here applies to arbitrary unital $A$.
+
+The underlying relative clutching phenomena
+and their distinction from stable K-theory
+are classical. The proof here is written
+as a direct complement calculation and an
+explicit order and compact-containment
+formula, with no unproved cancellation step.
+A bounded literature search found the
+published Dupr\'e, CEI, and Robert--Tikuisis
+inputs but no identical statement of the
+arbitrary-positive constant-shape formula.
+This is not an exhaustive priority claim.
+The unstable torsion groups used in the
+example are not new computations.
+
+\clearpage
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{APS} R.~Antoine, F.~Perera, and L.~Santiago,
+Pullbacks, $C(X)$-algebras, and their Cuntz semigroup,
+\href{https://arxiv.org/abs/1101.4776}{arXiv:1101.4776} (2011).
+\bibitem{CEI} K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for C*-algebras,
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{DupreI} M.~J.~Dupr\'e, Classifying Hilbert bundles,
+J. Funct. Anal. \textbf{15} (1974), 244--278.
+\bibitem{DupreII} M.~J.~Dupr\'e, Classifying Hilbert bundles. II,
+J. Funct. Anal. \textbf{22} (1976), 295--322.
+\bibitem{Hatcher} A.~Hatcher, Vector Bundles and K-Theory,
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{author's online text}.
+\bibitem{HatcherSS} A.~Hatcher, Spectral Sequences in
+Algebraic Topology, Chapter~5, Theorem~5.41,
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATch5.pdf}{author's online text}.
+\bibitem{RT} L.~Robert and A.~Tikuisis, Hilbert C*-modules
+over a commutative C*-algebra,
+Proc. Lond. Math. Soc. \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

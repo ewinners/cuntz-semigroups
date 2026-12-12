@@ -1,0 +1,815 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Bivariant relations, spatial lifts and family indices for purely infinite fields}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the stated locally trivial stable Kirchberg fields, ordinary bivariant Cuntz data have a geometric relation model. Actual representatives carry additional equivariant Kasparov information. This paper retains the full lift fibre, its composition law, the family K-homology interpretation, and the diagonal Thom test in the smooth vertically spin-c case. The hypotheses of the ideal-related classification inputs, the finite-cover scope of explicit postcomposition, and the distinction between smooth and singular compact relations remain part of the statements.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+For the stated locally trivial stable Kirchberg fields,\allowbreak{} ordinary
+bivariant Cuntz data have a geometric relation model. Actual
+representatives carry additional equivariant Kasparov information. This
+paper retains the full lift fibre,\allowbreak{} its composition law,\allowbreak{} the family
+K-homology interpretation,\allowbreak{} and the diagonal Thom test in the smooth
+vertically spin-c case. The hypotheses of the ideal-related
+classification inputs,\allowbreak{} the finite-cover scope of explicit
+postcomposition,\allowbreak{} and the distinction between smooth and singular compact
+relations remain part of the statements.
+
+
+
+\section{Ordinary bivariant Cu of purely infinite fields as a category
+of relations}\hypertarget{result-ordinary-bivariant-cu-of-purely-infinite-fields-as-a-category-of-relations}{}\label{result-ordinary-bivariant-cu-of-purely-infinite-fields-as-a-category-of-relations}
+
+For separable stable locally trivial fields of nuclear stable Kirchberg
+algebras with Hausdorff spectra X and Y,\allowbreak{} the ordinary bivariant Cuntz
+semigroup admits a description in terms of relations between X and Y.
+Compact arrows are exactly the closed relations proper over the source
+and open over the target. A noncompact arrow is a controlled increasing
+family of lower semicontinuous relations,\allowbreak{} with cofinal equivalence
+specified below. The composition law and a spatial height model can be
+read geometrically. Ordinary spatial-coefficient diagrams likewise miss
+all locally trivial twists of the purely infinite fibres. This
+complements the geometric classification for finite fibres,\allowbreak{} the
+exact-source realization theorem and the prior analysis of Kirchberg
+targets.
+\href{../../supplements/order-zero-realization/main.pdf\#nameddest=result-exactness-and-primitive-ideal-geometry-from-kirchberg-target-bivariant-cu}{\emph{Exactness and primitive ideal geometry from Kirchberg-target bivariant Cu}}
+·
+\href{../../supplements/order-zero-realization/main.pdf\#nameddest=result-exact-order-zero-realization-for-every-nuclear-o-absorbing-target}{\emph{Exact order-zero realization for every nuclear O∞-absorbing target}}
+·
+\href{../../supplements/order-zero-realization/main.pdf\#nameddest=result-endpoint-comparison-and-ww-equivalence-for-all-nuclear-o-absorbing-targets}{\emph{Endpoint comparison and WW-equivalence for all nuclear O∞-absorbing targets}}
+
+\subsection{Generalized arrows and their
+closures}\hypertarget{generalized-arrows-and-their-closures}{}\label{generalized-arrows-and-their-closures}
+
+Assume X,\allowbreak{}Y are second-countable locally compact Hausdorff. The local
+field algebras are strongly purely infinite: on each trivial patch this
+follows by fibrewise \(\mathcal O_\infty\)-absorption,\allowbreak{} and it passes
+through extensions and increasing unions of these ideals. Their Cu
+semigroups are \(\mathcal O(X),\mathcal O(Y)\) with union as addition.
+Indeed a positive element in a separable purely infinite algebra is
+classified for Cuntz comparison by the ideal it generates,\allowbreak{} and each
+ideal has a strictly positive element. For these open-set semigroups
+\(U\ll V\) means that the closure of U is compact and contained in V.
+\href{https://doi.org/10.1353/ajm.2000.0021}{Kirchberg and Rørdam,\allowbreak{}
+Non-simple purely infinite C*-algebras}
+
+A generalized Cu morphism \(F:\mathcal O(X)\to\mathcal O(Y)\) preserves
+arbitrary unions (second countability reduces them to increasing
+countable finite unions). It corresponds bijectively to a relation
+\(R\subset X\times Y\) whose fibres \(R_y\subset X\) are closed,\allowbreak{} with
+\(\operatorname{pr}_Y:R\to Y\) open. The formula is
+\(F(U)=\{y:R_y\cap U\ne\varnothing\}\). Conversely \(R_y\) is the
+complement of the union of all open U with \(y\notin F(U)\). Union
+preservation proves the hit formula,\allowbreak{} and openness follows on rectangles.
+Empty fibres are allowed. For two such generalized arrows the auxiliary
+relation of the APT path construction satisfies \[
+    F'\prec F\quad\Longleftrightarrow\quad
+    \overline{R'}\subseteq R\quad\hbox{and}\quad
+    \overline{R'}\longrightarrow X\ \hbox{is proper}.
+\] The closure here is in the full product,\allowbreak{} rather than separately on
+each fibre. If \(F'\prec F\),\allowbreak{} choose nested relatively compact open
+neighbourhoods \(U\Subset V\) of any x; the first-coordinate points of
+R′ in U have target points in \(F'(U)\Subset F(V)\). This proves
+inclusion in the closed fibre \(R_y\) at every product limit by
+shrinking V. It gives properness by covering each compact set of X by
+finitely many such U,\allowbreak{} and using the resulting compact bounds in Y for
+closures over that set. Conversely if the displayed condition holds and
+\(U\Subset V\),\allowbreak{} the image in Y of
+\(\overline{R'}\cap(\overline U\times Y)\) is compact,\allowbreak{} is contained in
+F(V) and contains F′(U).
+
+It follows that a compact internal-hom arrow is exactly a relation R
+that is closed in the product,\allowbreak{} proper over X and open over Y. For two
+such arrows the composite is ordinary relational composition:
+restricting over a compact subset of X bounds the intermediate points by
+a compact set in Y and in turn bounds the output in Z. The image
+defining the composite is closed by this properness,\allowbreak{} and the
+open-projection condition follows from its hit formula. The categorical
+direction for the graph of a proper continuous map f:Y→\allowbreak{}X gives
+\(F(U)=f^{-1}(U)\). Sums correspond to finite unions.
+
+The complete internal hom consists of paths \(R_t\),\allowbreak{}
+0\textless t\textless1 rational,\allowbreak{} whose members are relations as in the
+generalized description and satisfy \(\overline{R_t}\subset R_s\)
+properly over X for t\textless s (properness refers to
+\(\overline{R_t}\to X\)). A path is below another precisely when for
+every t there is an s with \(\overline{R_t}\subset S_s\). Quotient by
+mutual comparison. Composition at a common parameter uses relational
+composition followed by closure of each source fibre,\allowbreak{} since hits of open
+subsets are unchanged by fibre closure. Upper stages dominate the whole
+product closure of earlier composites. The procedure is associative by
+the hit maps and the APT composition theorem. This works even when the
+raw stage relation fails to be closed in the product.
+
+\subsection{Recovering spatial representatives and identifying the
+loss}\hypertarget{recovering-spatial-representatives-and-identifying-the-loss}{}\label{recovering-spatial-representatives-and-identifying-the-loss}
+
+The path also has a concrete cone support. On \((0,1]\times X\times Y\)
+take the downward-closed positive height relation determined by \[
+ H(x,y)=\sup\bigl(\{1-t:(x,y)\in R_t\}\cup\{0\}\bigr),\qquad
+ P=\{(h,x,y):0<h\le H(x,y)\}.
+\] For a positive cutoff c,\allowbreak{} \(\{H>c\}=\bigcup_{t<1-c}R_t\); its
+fibrewise closure gives the same hits. Also
+\(\{H\ge c\}=\bigcap_{s>1-c}\overline{R_s}\) for 0\textless c≤\allowbreak{}1,\allowbreak{} using
+the nesting through intermediate rational stages (for c=\allowbreak{}1 take the
+intersection over all s\textgreater0). Thus P is closed. On compacts in
+the positive height variable it is properly bounded over X by one
+later-stage graph closure. Its projection to Y is open by applying the
+hit formula on open height intervals; because all lower heights occur,\allowbreak{}
+only a strict lower height bound matters. Thus P is a compact Cu
+relation from the cone spectrum. The nuclear ideal-map existence theorem
+realizes it by a *-homomorphism on the cone into the stable target. Its
+order-zero representative has cut supports sandwiched between earlier
+and later \(R_t\) by the strict-height formula,\allowbreak{} so recovers the given
+path. This supplies the relation model for the existence established in
+the wider scope of \href{../../supplements/order-zero-realization/main.pdf\#nameddest=result-exact-order-zero-realization-for-every-nuclear-o-absorbing-target}{\emph{Exact order-zero realization for every nuclear O∞-absorbing target}}. \href{https://arxiv.org/pdf/1910.06504}{Gabe,\allowbreak{}
+Theorem 14.1}
+
+In the discrete case each compact relation is a row-finite subset of
+\(X\times Y\) (finitely many outputs for each source point). Every path
+is a countably generated lower ideal,\allowbreak{} closed under finite unions,\allowbreak{} in the
+partially ordered row-finite relations. The correspondence sends an
+increasing path to the relations contained in at least one stage,\allowbreak{} and
+any countable generation is realized by taking increasing finite unions
+and repeating stages. For \(X=\mathbb N,\ Y=\{*\}\),\allowbreak{} a fixed full
+endpoint already includes every ideal of the form
+\(\{T:T\setminus S\text{ is finite}\}\),\allowbreak{} obtained by growing
+\(S\cup\{1,\ldots,n\}\). Two such ideals agree exactly when S has finite
+symmetric difference from the other choice. Thus all have the same
+endpoint although the path order includes the inclusion order of subsets
+modulo finite sets.
+
+For a fixed stable nuclear Kirchberg fibre D and a separable spatial
+coefficient C (which can be noncommutative),\allowbreak{} the primitive spectrum of
+the tensor with any locally trivial D-field is
+\(X\times\operatorname{Prim}(C)\). On trivial patches this is the ideal
+correspondence for a tensor product with a simple nuclear factor: every
+ideal of \(D\otimes C\) is \(D\otimes J\) and every automorphism of D
+fixes the resulting labels. Local tensor restrictions remain exact,\allowbreak{} for
+instance using completely positive splittings for the restriction of the
+nuclear field to closed pieces,\allowbreak{} or a partition of unity in the field
+charts. The labels glue canonically. The tensor remains
+\(\mathcal O_\infty\)-absorbing,\allowbreak{} so its ordinary Cu is the open-set
+ideal lattice of this product. This assertion uses the ideal lattice
+also for non-Hausdorff coefficient spectra,\allowbreak{} without using the preceding
+Hausdorff closed-relation model for those spaces. For a *-map on
+coefficients the image ideal at each x is the ideal generated by the
+image of the corresponding C-ideal. The description therefore commutes
+with every coefficient map,\allowbreak{} base restriction and ordinary external
+product.
+
+For example,\allowbreak{} glue stable \(\mathcal O_\infty\) over two hemispheres of
+\(S^{2j+1}\) by a positive unit \(1+k\beta\) on \(S^{2j}\),\allowbreak{} j≥\allowbreak{}1,\allowbreak{}
+\(k\ne0\). Dadarlat--Pennig's clutching theorem realizes these fields.
+Mayer--Vietoris on the even groups is \((r,s)\mapsto(r-s,-ks)\),\allowbreak{} with
+zero odd groups on the patches and overlap. The section algebra has
+\(K_0=0,\ K_1=\mathbb Z/|k|\). Taking k=\allowbreak{}2 and 3 gives different outputs
+even in ordinary K-theory,\allowbreak{} although the entire spatial-coefficient
+ordinary Cu functors and induced internal-hom constructions coincide.
+This example concerns the stable tensor algebras themselves.
+\href{https://arxiv.org/pdf/1302.4468}{Dadarlat--Pennig,\allowbreak{} Theorem 2.22}
+
+The proper-product-closure criterion requires fibrewise closure in
+compositions of generalized arrows. The local tensor ideal argument
+applies to arbitrary separable coefficients. The
+ideal-map existence result and the earlier exact-source theorem are
+credited above; the topological path and composition descriptions apply
+to locally compact Hausdorff primitive bases.
+
+\section{Spatial lifts of purely infinite Cu relations,\allowbreak{} twisted K-theory
+and height
+composition}\hypertarget{result-spatial-lifts-of-purely-infinite-cu-relations-twisted-k-theory-and-height-composition}{}\label{result-spatial-lifts-of-purely-infinite-cu-relations-twisted-k-theory-and-height-composition}
+
+Fix separable stable nuclear fields \(A,B,C\) of stable Kirchberg
+algebras over second-countable locally compact Hausdorff spaces
+\(X,Y,Z\). Assume the fields are locally trivial. A compact ordinary
+bivariant Cu arrow is a closed relation \(R\subset X\times Y\) proper
+over \(X\) with open projection to \(Y\). Write
+\(R_!V=\{y:\exists x\in V,\ (x,y)\in R\}\). Every such arrow has spatial
+representatives. This argument identifies the full set of asymptotic
+equivalence classes of those representatives,\allowbreak{} their composition and the
+corresponding answer for order-zero representatives of noncompact
+arrows. For finite-sheet relations it computes the answer as twisted
+K-cohomology.
+\hyperref[result-ordinary-bivariant-cu-of-purely-infinite-fields-as-a-category-of-relations]{Relations,\allowbreak{} paths
+and coefficient tests}
+
+\subsection{Full fibres of the forgetful
+map}\hypertarget{full-fibres-of-the-forgetful-map}{}\label{full-fibres-of-the-forgetful-map}
+
+Give \(B_R\) the generalized action of the opens of \(X\) on ideals
+defined by \(B_R(V)=B(R_!V)\). This is an ideal assignment in Gabe's
+sense. Distinct open sets can have overlapping image ideals even when
+disjoint. The assignment preserves joins and compact containment. Hence
+it is upper semicontinuous and \(X\)-compact,\allowbreak{} exactly the target
+hypotheses of Gabe's Theorem E. The standard action on \(A\) is tight.
+The algebras absorb \(\mathcal O_\infty\),\allowbreak{} by local absorption,\allowbreak{}
+extensions and an exhaustion by finite unions of trivial patches. A map
+induces \(R_!\) precisely when it is \(X\)-full for these ideal
+assignments. This follows by applying fullness to every positive
+generator of each ideal. Nuclearity of the source makes ideal-compatible
+cycles residually nuclear,\allowbreak{} and \(\mathcal O_\infty\)-absorption makes
+the maps strongly \(\mathcal O_\infty\)-stable. Thus the full fibre over
+\(R\),\allowbreak{} modulo asymptotic Murray--von Neumann equivalence,\allowbreak{} is
+\(KK(X;A,B_R)\). Every class,\allowbreak{} including zero,\allowbreak{} has a representative
+inducing exactly \(R\). In the stable target this equivalence is also
+asymptotic conjugacy by multiplier unitaries. The approximate version is
+\(KL(X;A,B_R)\),\allowbreak{} the quotient by the convergent-family subgroup used in Gabe's definition (15.12): a class belongs to this subgroup when it is the limiting evaluation of a class with coefficient $C(\mathbb N^+)\otimes B_R$ whose finite evaluations are zero. This definition is sufficient for the approximate uniqueness theorem and does not require a separately established topology on general ideal-related $KK$ groups. \href{https://arxiv.org/pdf/1910.06504}{Gabe,\allowbreak{}
+Theorems E,\allowbreak{} F and 15.9}
+
+For \(S\subset Y\times Z\) of the same kind,\allowbreak{} the composite ordinary
+arrow has relation \(S\circ R\),\allowbreak{} with \((S\circ R)_!=S_!R_!\). To
+compose the labels,\allowbreak{} restrict the ideal tests on a \(Y\)-cycle for
+\(B\to C_S\) along \(V\mapsto R_!V\). This yields a cycle over \(X\) for
+\(B_R\to C_{S\circ R}\). Take its Kasparov product with the first label.
+On representatives this is the usual composition of homomorphisms. The
+existence and uniqueness above therefore prove associativity and
+independence of choices. The compact ordinary arrows retain the supports
+of the composites,\allowbreak{} including cases where the KK product vanishes.
+
+\subsection{Noncompact arrows and the height
+variable}\hypertarget{noncompact-arrows-and-the-height-variable}{}\label{noncompact-arrows-and-the-height-variable}
+
+Let \(T=(0,1]\). For an ordinary arrow \(a\),\allowbreak{} take all closed relations
+\(P\subset (T\times X)\times Y\) proper over \(T\times X\),\allowbreak{} open over
+\(Y\),\allowbreak{} for which the cut maps \(V\mapsto P_!((c,1]\times V)\),\allowbreak{}
+\(0<c<1\),\allowbreak{} form the path \(a\) as \(c\downarrow0\). For each such \(P\)
+use the group \(KK(T\times X; C_0(T)\otimes A,B_P)\). The disjoint union
+of these groups is exactly the set of c.p.c. order-zero representatives
+of \(a\) up to asymptotic Murray--von Neumann equivalence of the
+associated cone maps. Indeed,\allowbreak{} the Winter--Zacharias correspondence gives
+a unique cone homomorphism. Its ideal action is compact between the cone
+and target ideal lattices. The preceding fibre theorem realizes and
+classifies it. Equivalence preserves every cone image ideal,\allowbreak{} so distinct
+cone supports give disjoint fibres. The cut formula follows by applying
+the cone homomorphism to the ideals generated by \((t-c)_+\otimes a_0\)
+for positive \(a_0\). Every path has at least one such support by the
+existence theorem or its height construction. At a fixed support the
+approximate equivalence answer follows from the same argument with
+\(KL\). \href{https://arxiv.org/abs/0903.3290}{Winter and Zacharias} ·
+\href{../../supplements/order-zero-realization/main.pdf\#nameddest=result-exact-order-zero-realization-for-every-nuclear-o-absorbing-target}{\emph{Exact order-zero realization for every nuclear O∞-absorbing target}}
+
+Composition is computable before forgetting heights. For
+\(\widehat\phi:C_0(T)\otimes A\to B\) and
+\(\widehat\psi:C_0(T)\otimes B\to C\),\allowbreak{} the composite cone map is
+\(\widehat\psi\,(1\otimes\widehat\phi)(\Delta\otimes1_A)\),\allowbreak{} where
+\(\Delta g(s,t)=g(st)\). The inverse image of a compact positive height
+window under multiplication is compact,\allowbreak{} so \(\Delta\) takes its values
+in \(C_0(T^2)\). Evaluation on the coordinate function tensored with
+\(a_0\) verifies the formula. A pair of composable edges of heights
+\(t,s\) contributes an edge of height \(st\). On labels take the
+exterior product with the identity,\allowbreak{} change ideal tests as above and
+compose with the class of \(\Delta\otimes1\). Ordinary bivariant Cu
+identifies all height supports giving cofinally equivalent cut paths.
+
+\subsection{The integral calculation for finite
+coverings}\hypertarget{the-integral-calculation-for-finite-coverings}{}\label{the-integral-calculation-for-finite-coverings}
+
+Suppose now \(X,Y\) are compact metrizable and the fibres are
+\(\mathcal O_\infty\otimes\mathcal K\). Let \(\xi,\eta\) denote their
+Dadarlat--Pennig twists. Suppose \(q:R\to Y\) is a finite covering,\allowbreak{} with
+\(f:R\to X\) the other projection. The lift group above \(R\) is
+\(K^0(R;q^*\eta-f^*\xi)\). In twist notation this denotes the
+degree-zero group of the section algebra of the indicated difference
+field. Choices of field identifications are understood when writing a
+group using twist classes alone. The intrinsic group and its product are
+specified by \(KK_R(f^*A,q^*B)\).
+\href{https://arxiv.org/abs/1302.4468}{Dadarlat and Pennig}
+
+To prove the formula,\allowbreak{} extend each spatial representative by
+\(C(Y)\)-linearity. The map on \(C(Y)\otimes A\) factors through
+\(F=\Gamma(R,f^*\mathcal A)\),\allowbreak{} by the fibre kernels: at \(y\) the kernel
+of the original evaluation is precisely the ideal of sections vanishing
+at every \(x\) on the finite fibre \(R_y\). Conversely a \(Y\)-linear
+map from \(q_*F\) to \(B\) nonzero on every sheet recovers exactly
+\(R\). The extension is unique by density of restrictions of sums
+\(b(y)a(x)\). Multiplier conjugacy passes to extensions and
+restrictions. Apply Gabe directly over \(Y\). The action
+\(W\mapsto F(q^{-1}W)\) preserves increasing joins and arbitrary lattice
+infima because \(q\) is continuous and open. For a section whose nonzero
+locus is \(V\subset R\) the smallest open of \(Y\) containing its
+support in the ideal sense is \(q(V)\). Thus \(Y\)-fullness is exactly
+nonzero action on every sheet. This gives \(KK_Y(q_*F,B)\).
+
+Finite-cover adjunction identifies this last group with
+\(KK_R(F,q^*B)\). Pull back a cycle by \(q\),\allowbreak{} then precompose with the
+diagonal summand of \(q^*q_*F\) on \(R\times_YR\). The diagonal is
+clopen. In the other direction forget to \(Y\) and compose with the
+correspondence on \(q_*q^*B\) having \(B\)-valued inner product given by
+summation over each finite fibre. The triangle identities follow by
+splitting the finite orthogonal summands over evenly covered opens: the
+diagonal picks the original sheet,\allowbreak{} and summation reconstitutes the
+original module. The splittings and the identities are independent of
+the sheet numbering. Tensor both variables over \(R\) by the inverse
+twist of \(f^*A\),\allowbreak{} which is an equivalence on the
+\(\mathcal O_\infty\)-absorbing objects. The resulting source is the
+constant stable \(\mathcal O_\infty\) field,\allowbreak{} \(KK_R\)-equivalent to
+\(C(R)\) via the unit inclusion and stabilization. This is the claimed
+twisted group.
+
+For a second finite-cover relation,\allowbreak{} form the fibre product of the two
+relations over the intermediate space. If the resultant relation is
+again finite étale over the target,\allowbreak{} the natural surjection from the
+fibre product to it is itself a finite cover,\allowbreak{} by local sheet
+trivializations. Pull both labels back,\allowbreak{} multiply in twisted K-theory,\allowbreak{}
+then take the finite-cover pushforward onto the resultant relation.
+Indeed,\allowbreak{} restriction of an iterated correspondence to a final sheet is
+the orthogonal sum over its intermediate sheets,\allowbreak{} which is precisely the
+transfer module of the preceding paragraph. Label products cancel the
+two intermediate twists. Ordinary Cu takes the union of these same
+sheets and identifies branches with the same endpoints.
+
+\subsection{Graphs,\allowbreak{} indices and an infinite-height
+example}\hypertarget{graphs-indices-and-an-infinite-height-example}{}\label{graphs-indices-and-an-infinite-height-example}
+
+A graph of \(\rho:Y\to X\) has \(q=1_Y\),\allowbreak{} and its lift group is
+\(K^0(Y;\eta-\rho^*\xi)\). On identity graphs of trivial fields the
+composition ring is \(K^0(Y)\). Over \(\mathbb CP^m\) it is
+\(\mathbb Z[u]/(u^{m+1})\),\allowbreak{} with \(u=[\mathcal O(1)]-1\). Over the
+Riemann sphere the representatives labelled by \(\mathcal O(n)\),\allowbreak{}
+\(n\in\mathbb Z\),\allowbreak{} have spin-c Dolbeault indices \(n+1\). They all
+induce the same ordinary bivariant arrow. Tensoring these maps with any
+separable spatial coefficient still gives the same ideal action,\allowbreak{} by the
+simple nuclear tensor ideal correspondence on trivializing patches. At a
+point a nonzero full lift having KK class zero also illustrates why a
+zero label cannot be used to delete an edge from a relation.
+
+For open \(U\subset Y\) use a continuous \(\rho:U\to X\) and a strictly
+positive contraction \(h\in C_0(U)\),\allowbreak{} with \(X,Y\) compact metrizable.
+Assign the height \(h(y)\) to the edge \((\rho(y),y)\) for \(y\in U\).
+This defines a proper graph over the cone source because a compact
+positive height window cuts down to a compact subset of \(U\). Cone maps
+take values in \(B(U)\). Extending them by \(C_0(U)\)-linearity
+identifies the fixed graph with full \(C_0(U)\)-linear maps from
+\(\Gamma_0(U,\rho^*\mathcal A)\) into \(B(U)\). Properness ensures
+restrictions of cone sections vanish at infinity,\allowbreak{} and products with
+scalar sections span a dense subalgebra. Restriction to the cone and
+this extension preserve the equivalence: asymptotic Murray--von Neumann
+implementing contractions can be cut down by approximate units in
+\(B(U)\) on increasing finite sets,\allowbreak{} interpolating the cutoffs
+continuously. The intrinsic group is
+\(KK_U(\rho^*A,B(U))=RK^0(U;\eta|_U-\rho^*\xi)\),\allowbreak{} representable twisted
+K-cohomology. For noncompact \(U\) this distinction matters. With \(X\)
+a point,\allowbreak{} \(Y\) the one-point compactification of \(\mathbb N\),\allowbreak{}
+\(U=\mathbb N\),\allowbreak{} and \(h(n)=1/n\),\allowbreak{} the group is
+\(\prod_{n\ge1}\mathbb Z\) by sheetwise restriction and the direct sum
+of Hilbert modules in the reverse direction. The ordinary path exhausts
+\(U\) through finite sets and is noncompact. Every strictly positive
+height vanishing at infinity gives the same path and all of its
+sheetwise integer labels disappear from ordinary Cu,\allowbreak{} even after spatial
+coefficient tests. Absolute KK of any such cone map vanishes by
+contractibility of the cone.
+
+The argument uses the finite-cover factorization,\allowbreak{} the use of genuine \(Y\)-linear cycles,\allowbreak{} and
+the diagonal/summation adjunction. The general ideal-related existence
+and uniqueness inputs are published theorems. The support
+stratification,\allowbreak{} label composition and spatial examples are deductions
+here. The calculation describes equivalence classes of representatives
+and does not assert a weak homotopy type for the unstabilized mapping
+space.
+
+\section{Family Dirac labels,\allowbreak{} singular relations and uncountable fibres
+of approximate
+equivalence}\hypertarget{result-family-dirac-labels-singular-relations-and-uncountable-fibres-of-approximate-equivalence}{}\label{result-family-dirac-labels-singular-relations-and-uncountable-fibres-of-approximate-equivalence}
+
+Let \(A_\xi,B_\eta\) be locally trivial stable
+\(\mathcal O_\infty\)-fields over compact metrizable \(X,Y\). For every
+closed relation \(R\subset X\times Y\) with open target projection
+\(q:R\to Y\),\allowbreak{} the complete integral group of asymptotic spatial classes
+above the ordinary arrow is a family K-homology group over \(Y\). Smooth
+positive-dimensional relations recover a Dirac pushforward and its index
+theory as labels. Singular compact relations can carry uncountable
+groups of classes,\allowbreak{} even for faithful embeddings with one fixed
+approximate unitary equivalence class.
+\hyperref[result-spatial-lifts-of-purely-infinite-cu-relations-twisted-k-theory-and-height-composition]{General lift
+fibre and finite-cover calculation}
+
+\subsection{A family K-homology formula for every compact
+relation}\hypertarget{a-family-k-homology-formula-for-every-compact-relation}{}\label{a-family-k-homology-formula-for-every-compact-relation}
+
+Let \(f:R\to X\) be the source projection and let
+\(F=\Gamma(R,f^*\mathcal A_\xi)\). Regard \(F\) as a \(C(Y)\)-algebra
+along \(q\). Then the desired lift group is \(KK_Y(q_*F,B_\eta)\). A
+spatial representative extends from \(A_\xi\) to \(C(Y)\otimes A_\xi\)
+by central multiplication. At \(y\) its primitive kernel corresponds to
+the complement of the closed set \(R_y\): an ideal acts nontrivially
+there exactly when its open set hits \(R_y\). Hence the extension
+annihilates the ideal off \(R\) and factors uniquely through \(F\). The
+factor's fibre representation of \(\Gamma(R_y,\mathcal A_\xi)\) is
+faithful. Conversely,\allowbreak{} these \(Y\)-linear maps faithful on each fibre
+give all the representatives. The open map \(q\) makes the inverse-image
+action on open ideals preserve arbitrary lattice infima. For a positive
+section with nonzero locus \(V\) the least open of \(Y\) carrying it is
+\(q(V)\). Thus fibrewise faithfulness here is exactly \(Y\)-fullness,\allowbreak{}
+including when the target fibre sees infinitely many source points.
+Gabe's existence and uniqueness theorems applied over \(Y\) supply all
+the indicated classes and identify equality with asymptotic
+multiplier-unitary equivalence. This formulation uses a genuine central
+\(C(Y)\)-action throughout.
+\href{https://arxiv.org/pdf/1910.06504}{Gabe,\allowbreak{} Theorems E and F}
+
+\subsection{Smooth correspondences and how the index
+composes}\hypertarget{smooth-correspondences-and-how-the-index-composes}{}\label{smooth-correspondences-and-how-the-index-composes}
+
+Suppose \(q\) is a smooth bundle of closed \(d\)-manifolds with a
+vertical spin-c structure. Parametrized Poincaré duality gives the lift
+group \(K^{d}(R;q^*\eta-f^*\xi)\),\allowbreak{} with parity modulo two. More
+precisely the pre-twist expression is \(KK_R^{d}(f^*A_\xi,q^*B_\eta)\).
+The duality sends a cohomology label to the family of vertical Dirac
+classes with that coefficient. To apply the twisted version take a
+fibrewise tubular neighborhood of the diagonal. The two projection maps
+from that neighborhood to \(R\) are homotopic over \(Y\) by short
+geodesics,\allowbreak{} fixing the diagonal. Homotopy invariance of numerable bundles
+identifies the pullbacks of the given locally trivial coefficient field.
+Correct its diagonal restriction by pulling the inverse automorphism
+back from \(R\); it now restricts to the identity. This supplies the
+local transport required in Emerson--Meyer's strong local triviality
+condition. Tensoring the source and target with the inverse source twist
+identifies the displayed group with the twisted cohomology group. For a
+general real orientation the vertical Clifford twist is still required.
+\href{https://nyjm.albany.edu/j/2010/16-12v.pdf}{Emerson and Meyer,\allowbreak{}
+Theorems 7.11 and 7.18}
+
+Consider two such relations,\allowbreak{} and suppose their fibre product over the
+intermediate base is smooth,\allowbreak{} the resultant closed relation is smooth
+over the target,\allowbreak{} and the surjection \(p\) from the fibre product to that
+relation is a proper spin-c submersion. Require the chosen spin-c
+orientations to be compatible under the vertical tangent exact
+sequences,\allowbreak{} including the composite orientation. For labels
+\(\alpha,\beta\) the composite label is
+\(p_!(\operatorname{pr}_1^*\alpha\cdot\operatorname{pr}_2^*\beta)\).
+Indeed pullback of the first family of vertical Dirac operators and
+composition with the second gives the iterated family index on the fibre
+product. Factoring its vertical orientation first along \(p\) and then
+along the resultant projection gives precisely this formula by
+functoriality of the Kasparov wrong-way element. The intermediate
+coefficient twists cancel. For a finite cover \(p\) this is the
+finite-sheet summation formula. For a positive-dimensional collapsed
+fibre the summation is replaced by its family index. The formula
+requires the indicated smoothness and compatibility. The ideal-related
+product on the general lift Page remains available for singular
+composition. \href{https://arxiv.org/abs/0812.4949}{Emerson and Meyer,\allowbreak{}
+bivariant K-theory via correspondences}
+
+For example,\allowbreak{} factor the unique relation from a point to itself through
+the Riemann sphere,\allowbreak{} using the full relations in both directions and
+trivial fields. The first lift group is \(K^0(S^2)\),\allowbreak{} the second is the
+even K-homology of \(S^2\),\allowbreak{} and the composite takes their index pairing
+in \(\mathbb Z\). Choose the first label \([\mathcal O(n)]\) and the
+second the spin-c Dolbeault class. For \(n\ge0\) its kernel consists of
+the polynomials of degree at most \(n\),\allowbreak{} with zero cokernel. Serre
+duality gives index \(n+1\) also for negative \(n\). Hence all integers,\allowbreak{}
+including zero,\allowbreak{} occur as labels on one fixed nonempty composite
+relation. The ordinary arrows of both factors stay fixed as \(n\)
+varies.
+
+\subsection{Approximate equivalence and the size of an invisible
+fibre}\hypertarget{approximate-equivalence-and-the-size-of-an-invisible-fibre}{}\label{approximate-equivalence-and-the-size-of-an-invisible-fibre}
+
+For a compact connected metrizable space \(X\),\allowbreak{} set \(Y=\{*\}\) and
+\(R=X\times Y\). Take the trivial fields. The spatial representatives
+are faithful homomorphisms
+\(C(X)\otimes\mathcal O_\infty\otimes\mathcal K\to\mathcal O_\infty\otimes\mathcal K\);
+their full-support lift group is \(KK(C(X),\mathbb C)\). At a fixed
+induced integer-valued map on \(K^0(X)\),\allowbreak{} the UCT gives a torsor for
+\(\operatorname{Ext}^1(K^1(X),\mathbb Z)\). The subgroup invisible to
+approximate multiplier-unitary equivalence is the pure extension
+subgroup,\allowbreak{} by Gabe's approximate uniqueness theorem and the UCT
+description of the closure of zero. Every element in these torsors
+represents an actual faithful spatial map. Every such map has the very
+same Cu action after tensoring with every separable spatial coefficient.
+On the product primitive spectra the relation is the original full
+relation times the identity on the coefficient labels.
+\href{https://arxiv.org/pdf/1910.06504}{Gabe,\allowbreak{} Theorem 15.9} ·
+\href{https://arxiv.org/abs/math/0107071}{Schochet,\allowbreak{} The Fine Structure
+of the Kasparov Groups II}
+
+Given any countable torsion-free abelian group \(H\),\allowbreak{} write it as an
+increasing union of finitely generated free groups. Realize the
+successive integer matrices on reduced \(K^1\) by based maps between
+finite bouquets of circles in the inverse direction: each source loop
+traces an edge word of the prescribed exponent sums. Add null
+backtracking excursions to cover any missing arcs. For \(H=0\) a point
+suffices; otherwise start with positive rank. The inverse limit \(X\) is
+compact connected metrizable. Continuity yields
+\(K^0(X)=\mathbb Z,\ K^1(X)=H\). Every extension of \(H\) by
+\(\mathbb Z\) is pure since each finitely generated subgroup is free.
+The full group \(\operatorname{Ext}^1(H,\mathbb Z)\) therefore occurs
+within one approximate multiplier-unitary equivalence class at each
+fixed degree on \(K^0\). Choosing a basepoint splits the degree map; the
+existence conclusion does not need such a splitting.
+
+For \(H=\mathbb Z[1/p]\),\allowbreak{} \(X\) can be the \(p\)-adic solenoid. The
+invisible group is \(\mathbb Z_p/\mathbb Z\),\allowbreak{} which has continuum
+cardinality. In the direct system with multiplication by \(p\),\allowbreak{} the
+\(\lim^1\) quotient of sequences \((a_n)\) by \((b_n-pb_{n+1})\) maps
+isomorphically to this group by
+\((a_n)\mapsto\sum_{n\ge0}p^na_n\bmod\mathbb Z\). Surjectivity follows
+from digit expansions. If the sum is an integer one solves the
+recurrence recursively starting at that integer,\allowbreak{} since at each step the
+remainder is divisible by the next power of \(p\). Thus even complete
+approximate equivalence of the original maps can conceal uncountably
+many distinct asymptotic classes at a compact geometric source.
+
+A complementary finite example uses the suspension \(X=\Sigma L(p,1)\)
+of the three-dimensional lens space,\allowbreak{} \(p\ge2\). Its reduced even and odd
+topological K-groups are \(\mathbb Z\) and \(\mathbb Z/p\),\allowbreak{}
+respectively,\allowbreak{} by suspension and the ordinary lens-space cell
+computation. Thus the even K-homology UCT has kernel \(\mathbb Z/p\).
+All \(p\) lifts above one fixed map on integral K-groups agree on every
+ordinary spatial-coefficient Cu arrow,\allowbreak{} while none of their nonzero
+differences are pure because the quotient is a finite cyclic group. They
+already yield distinct approximate equivalence classes. The solenoid and
+lens examples distinguish forgetting ordinary Cu,\allowbreak{} forgetting torsion
+coefficient maps and passing from asymptotic to approximate equivalence.
+
+The argument uses the vertical spin-c requirement,\allowbreak{} the section-algebra
+factorization,\allowbreak{} the bouquet realization and the pure-extension
+calculation. The group computed here classifies actual spatial
+representatives up to the stated equivalence. It does not assign a Dirac
+orientation from the unlabelled Cu relation.
+
+\section{A single diagonal Thom test for complete smooth bivariant Cu
+lifts}\hypertarget{result-a-single-diagonal-thom-test-for-complete-smooth-bivariant-cu-lifts}{}\label{result-a-single-diagonal-thom-test-for-complete-smooth-bivariant-cu-lifts}
+
+For a compact smooth relation of the kind in the family index theorem,\allowbreak{}
+the full integral label can be read from one spatial-coefficient Cu map
+if the tensor product is forced-unitized after a suspension. This gives
+an explicit geometric test of actual representatives. It distinguishes
+the smooth case from the compact singular sources where even all such
+tests lose the pure extension subgroup.
+\hyperref[result-family-dirac-labels-singular-relations-and-uncountable-fibres-of-approximate-equivalence]{Family Dirac
+labels} ·
+\href{../../supplements/determinants-and-observations.pdf\#nameddest=result-one-forced-fifth-suspension-cu-test-for-maps-to-stable-kirchberg-algebras}{A
+single test for approximate classes with simple target}
+
+\subsection{The diagonal test}\hypertarget{the-diagonal-test}{}\label{the-diagonal-test}
+
+Use compact metrizable \(X,Y\),\allowbreak{} stable \(\mathcal O_\infty\)-fields
+\(A_\xi,B_\eta\),\allowbreak{} and an ordinary compact arrow with closed support
+\(R\subset X\times Y\). Write \(f:R\to X\),\allowbreak{} \(q:R\to Y\) for the
+projections. Assume \(q\) is a smooth bundle of closed vertically spin-c
+\(d\)-manifolds. A finite covering is the case \(d=0\). Choose a field
+on \(R\) with twist \(-f^*\xi\) and choose an evaluation identifying its
+tensor product with \(f^*A_\xi\) on the diagonal with the trivial stable
+\(\mathcal O_\infty\) field,\allowbreak{} up to the calibrated \(KK_R\)-equivalence.
+Let \(D\) be its section algebra. The coefficient in the test is
+\(C_0(\mathbb R^m)\otimes D\),\allowbreak{} where \(m=1\) for odd \(d\) and \(m=2\)
+for even \(d\). The orientation,\allowbreak{} the base ideals and this diagonal
+evaluation are marked. Changes of these choices may change label
+coordinates.
+
+For a representative \(\phi:A_\xi\to B_\eta\) take its tensor product
+with this coefficient,\allowbreak{} force-unitize,\allowbreak{} and apply ordinary Cu. Quotient
+the target ideal by sections vanishing on \(y=q(r)\) in \(Y\times R\),\allowbreak{}
+retaining the suspension and scalar quotient. In the source quotient by
+the kernel of the resulting map. After removing the suspension the
+source is exactly the field on \(P=R\times_YR\) with twist
+\(\operatorname{pr}_1^* f^*\xi-\operatorname{pr}_2^* f^*\xi\); the
+target has twist \(q^*\eta-f^*\xi\) on \(R\). In fact
+\((r_1,r_2)\mapsto(f(r_1),r_2)\) is injective because \(f\) separates
+distinct points in a \(q\)-fibre; it is a closed embedding by
+compactness. At \(r_2\) the kernel before adding the inverse field is
+the ideal vanishing on the whole fibre \(R_{q(r_2)}\); the
+representation on that quotient is faithful. Tensoring with the fixed
+fibre of the inverse field preserves faithfulness. This proves the
+kernel assertion and identifies the induced homomorphism,\allowbreak{} denoted
+\(\Phi\). These ideal quotients can be performed in Cu since positive
+elements of quotients lift.
+
+The suspended section algebras over these compact sets have no nonzero
+matrix projections,\allowbreak{} by norm continuity and vanishing at infinity in the
+suspension direction. Their forced unitizations are stably finite,\allowbreak{} and
+their compact projection monoids and scalar ranks recover the \(K_0\)
+map of the suspended ideals. By Bott periodicity the supplied Cu arrow
+therefore determines the following concrete map.
+
+\[
+\Phi_*:K^d(P;\operatorname{pr}_1^*f^*\xi-\operatorname{pr}_2^*f^*\xi)\ \longrightarrow\ K^d(R;q^*\eta-f^*\xi).
+\]
+
+Apply this map to the diagonal Thom class \(\Delta_!(1)\). Its normal
+bundle is \(T_qR\) with the chosen spin-c orientation,\allowbreak{} and the twist on
+the diagonal is trivialized by the evaluation above. With the matching
+Dirac and Thom conventions,\allowbreak{} the result is the full spatial label
+\(\alpha_\phi\in K^d(R;q^*\eta-f^*\xi)\). To verify,\allowbreak{} extend \(\phi\) to
+the fibrewise faithful \(Y\)-linear representative from \(q_*f^*A_\xi\).
+Pull it back by \(q\) and tensor with the inverse field. This is
+precisely \(\Phi\). In the second parametrized Poincaré duality
+isomorphism,\allowbreak{} applying the pulled-back arrow to the diagonal coevaluation
+is the inverse of capping a coefficient with the vertical Dirac class;
+the duality triangle identifies the output with \(\alpha_\phi\). Over a
+finite cover the diagonal is clopen and its Thom class is just its
+degree-zero diagonal unit. The computation uses a specified geometric
+K-class of the probe source; no choice of a spatial representative of
+the label is required as test input.
+\href{https://nyjm.albany.edu/j/2010/16-12v.pdf}{Emerson and Meyer,\allowbreak{}
+second duality and Theorem 7.18} ·
+\href{https://arxiv.org/abs/0811.0958}{Brown and Ciuperca}
+
+\subsection{Consequences for equivalence,\allowbreak{} composition and
+index}\hypertarget{consequences-for-equivalence-composition-and-index}{}\label{consequences-for-equivalence-composition-and-index}
+
+Two maps of the same smooth support are asymptotically
+multiplier-unitarily equivalent if and only if the outputs on this one
+class agree,\allowbreak{} by the spatial realization theorem. Moreover approximate
+multiplier-unitary equivalence already implies asymptotic equivalence at
+fixed support. In the stable target,\allowbreak{} approximate multiplier conjugacies
+give the same forced tensor maps on Cu by the unitary approximation
+argument in the fifth-suspension proof. They therefore have equal
+diagonal labels and the ideal-related asymptotic uniqueness theorem
+applies. Conversely every label in the target group occurs. For a graph
+this recovers all of \(K^0(Y;\eta-f^*\xi)\) from the degree-zero
+diagonal test,\allowbreak{} even when \(Y\) is compact metrizable of infinite
+dimension.
+
+For smooth compositions with a spin-c pushforward as in the family
+theorem,\allowbreak{} these tested labels multiply on the fibre product and push
+forward along its map to the resultant relation. On the
+point--sphere--point example the tested factors therefore recover the
+arbitrary integer Dolbeault pairing formerly lost to ordinary Cu. At a
+singular solenoid source the family Poincaré duality hypothesis fails,\allowbreak{}
+and every passive forced test agrees throughout a continuum of
+asymptotic classes. This is a proved limitation of extending this
+reconstruction verbatim to all compact relations.
+\hyperref[result-family-dirac-labels-singular-relations-and-uncountable-fibres-of-approximate-equivalence]{Composition and
+the solenoid obstruction}
+
+The argument uses the fibre-product embedding,\allowbreak{} quotient kernel,\allowbreak{} need to mark a
+diagonal evaluation for the inverse twist,\allowbreak{} and the contraction of the
+Thom coevaluation with the spatial map. This is a source-adapted test
+for a fixed known support and spin-c geometry. The earlier universal
+fifth-suspension test has a different hypothesis,\allowbreak{} namely a simple stable
+Kirchberg target.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

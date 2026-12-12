@@ -1,0 +1,1024 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A one-sided completion for constant-rank Cuntz classes},pdfsubject={Thin classes, scalar localization, and a trace-localized cone obstruction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\LAff}{\operatorname{LAff}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\triv}{\theta}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{A one-sided completion for constant-rank Cuntz classes\\
+\large Scalar localization and a trace-localized obstruction}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Let $A$ be a simple infinite-dimensional non-$\mathcal Z$-stable
+Villadsen algebra of the first type with finite CW seed.  The soft
+thin Cuntz classes form a cancellative refinement monoid, whose
+Grothendieck group has a canonical affine trace section.  We show
+that every soft class with finite constant rank is an increasing
+supremum of thin classes with constant ranks.  Consequently the
+entire finite constant-rank sector has an exact sequence presentation
+in terms of a one-sided cost $\nu$ on the trace kernel.  At finite
+radius, ordinary comparison is expressed by an iterated limiting
+cost, while compact containment retains a finite-approximant condition.
+In the cube systems the cost is maximally asymmetric: arbitrarily
+small forward cost can coexist with reverse cost arbitrarily
+close to the radius of comparison.
+After scalar localization the units are precisely the trace kernel,
+but the resulting monoid is not a semilattice of groups: an explicit
+proper strip element has a finite power equal to the absorbing
+supersoft element.  A Hopf-line construction in the cube
+systems shows that positivity in nonconstant affine directions
+cannot be decided by the minimum rank and the scalar cost alone.
+For a quaternionic clutching pair we also compute the exact scalar
+padding threshold, including its endpoint, although all separate
+rank-stratum bundles are trivial at every stage.
+The cost $\nu$ itself remains a geometric invariant that is not
+computed here; the results are structural reductions and obstructions,
+not a full calculation of $\Cu(A)$.
+\end{abstract}
+
+
+
+\section{Setting and precise inputs}
+
+Throughout Sections~\ref{sec:cost}--\ref{sec:localization}, let $A$
+be a simple, unital, infinite-dimensional, non-$\mathcal Z$-stable
+Villadsen algebra of the first type with finite CW seed.  Put
+$S=\Cu(A)$ and $u=[1_A]$.  We use the standard whole-coordinate
+and point-evaluation decomposition.  Repeated coordinate maps and
+disconnected seeds are allowed.  The stable-rank-one result of
+Elliott--Ho--Toms and the first-type terminology are as in
+\cite{EHT,TW}.
+
+The proofs below use the following established and companion inputs,
+with their roles made explicit.  The two-colour refinement theorem
+of \cite{D} gives $\dim S_{\soft}=0$.  The thin-basis theorem of
+Thiel--Vilalta \cite[Theorem~7.8]{TV} therefore applies.  The scalar
+point blocks make constant compact projection classes coinitial
+among nonzero elements.  If $G\subseteq\Q$ is the dense scalar
+rank group, write
+\[
+ \beta_t=\sup\{qu:q\in G,\ 0\leq q<t\},\qquad 0<t<\infty.
+\]
+These are soft thin classes, and
+$\beta_s+\beta_t=\beta_{s+t}$.
+
+An element $x\in S$ is \emph{thin} if $x\ll x+z$ for every
+nonzero $z\in S$.  Let $M$ consist of zero and the soft thin
+classes, and put $H=G(M)$.  Thin cancellation makes $M\to H$
+injective.  Its algebraic group order is denoted $\leq_{\alg}$;
+it differs from unrestricted ambient Cu order.
+By \cite[Lemmas~6.8--6.10, Proposition~6.13, Theorem~6.16 and
+Proposition~7.3]{TV}, $M$ is a cancellative refinement monoid,
+thinness passes to summands, and a thin element compactly contained
+in a soft target has a complement.  The inclusion of the soft part
+preserves the ambient way-below relation, and the largest-soft
+retraction $\gamma:S\to S_{\soft}$ is additive and preserves
+increasing suprema \cite[Proposition~3.16]{TV}.
+
+Every thin class has finite continuous affine rank on $T(A)$
+\cite[Example~6.5]{TV}.  The rank-retract construction of \cite{R},
+with its disconnected-seed extension in \cite{G}, supplies an
+additive Cu section
+\[
+ j:\LAff(T(A))_{++}\longrightarrow S_{\soft}.
+\]
+For strictly positive finite continuous affine $f$, the class
+$j(f)$ is thin and has rank $f$.  The section sends the constant
+$t$ to $\beta_t$.  It extends to an additive section
+\[
+ J:\Aff(T(A))\longrightarrow H,
+ \qquad J(f)=[j(f+C)]-[\beta_C]
+ \quad(C>\|f\|_\infty).
+\]
+Let $\rho:H\to\Aff(T(A))$ be the rank map, let
+$K=\ker\rho$, and put $b(t)=J(t)$ for $t\in\R$.
+The scalar gauge
+\begin{equation}\hypertarget{eq:gauge}{}\label{eq:gauge}
+ \ell(h)=\inf\{r>0:b(r)+h\in M,\ b(r)-h\in M\}
+\end{equation}
+is a separated complete group metric, and $J$ is isometric for
+the supremum norm.  The companion calculation \cite{G} also proves
+\begin{equation}\hypertarget{eq:radius}{}\label{eq:radius}
+ \sup_{k\in K}\ell(k)=\rc(A).
+\end{equation}
+These statements do not identify the metric group $K$ or its order
+interaction with nonconstant affine directions.
+
+The new arguments here start with the one-sided cost, constant-rank
+cofinality, and their completion.  The trace-localized obstruction
+in Section~\ref{sec:localized} specializes to the independent-coordinate
+cube systems, whose exact strip is computed in \cite{Strip}.
+
+\section{The one-sided cost}\hypertarget{sec:cost}{}\label{sec:cost}
+
+\begin{definition}
+For $k\in K$ define
+\[
+ \nu(k)=\inf\{r>0:b(r)+k\in M\}.
+\]
+This is a one-sided group cost.  No real scalar multiplication
+on $K$, symmetry of $\nu$, or homogeneity is assumed.
+\end{definition}
+
+\begin{proposition}\hypertarget{prop:cost}{}\label{prop:cost}
+The function $\nu:K\to[0,\infty)$ is finite and subadditive,
+$\nu(0)=0$, and
+\begin{equation}\hypertarget{eq:costmetric}{}\label{eq:costmetric}
+ \ell(k)=\max\{\nu(k),\nu(-k)\},\qquad
+ |\nu(k)-\nu(l)|\leq\ell(k-l).
+\end{equation}
+For $t>0$, the group element $b(t)+k$ belongs to $M$ precisely
+when $t>\nu(k)$.  Write $z(t,k)$ for that thin class when it exists.
+Then
+\begin{align}
+ z(s,k)+z(t,l)&=z(s+t,k+l),\hypertarget{eq:thinaddition}{}\label{eq:thinaddition}\\
+ z(s,k)\leq z(t,l)&\quad\Longleftrightarrow\quad
+                  \nu(l-k)\leq t-s,\hypertarget{eq:thinorder}{}\label{eq:thinorder}\\
+ z(s,k)\ll z(t,l)&\quad\Longleftrightarrow\quad
+                  \nu(l-k)<t-s.\hypertarget{eq:thinwaybelow}{}\label{eq:thinwaybelow}
+\end{align}
+Both classes in the last two formulas are required to exist.
+Moreover, for $t\in\R$ and $k\in K$,
+\begin{equation}\hypertarget{eq:lineformula}{}\label{eq:lineformula}
+ \ell(b(t)+k)=\max\{\nu(k)-t,\nu(-k)+t\}.
+\end{equation}
+In particular $\nu(k)=\ell(b(R)-k)-R$ for sufficiently large $R$,
+and $\sup_K\nu=\rc(A)$.
+\end{proposition}
+
+\begin{proof}
+Every element of $H$ is algebraically bounded by a large scalar,
+so $\nu$ is finite.  Positivity gives subadditivity, and upward
+closure of the radius conditions in \eqref{eq:gauge} gives the
+first formula in \eqref{eq:costmetric}.  Subadditivity and
+$\nu(h)\leq\ell(h)$ give its second formula.
+
+Every nonzero thin class algebraically dominates $b(\varepsilon)$
+for some $\varepsilon>0$.  Indeed, choose a scalar compact
+projection $qu$ below the class, take its complement, and apply
+softification.  Thus membership of $b(t)+k$ in $M\setminus\{0\}$
+implies membership after a small downward scalar translation.
+It follows that $b(t)+k\in M$ if and only if $t>\nu(k)$.
+The zero-element exception occurs only at $t=0,k=0$.
+
+We record the scalar-limit cancellation used to pass from algebraic
+to ambient order.  If soft $x,y$ satisfy
+$x\leq y+\beta_\varepsilon$ for every $\varepsilon>0$, then
+$x\leq y$.  To see this, choose a soft thin cutoff $x'\ll x$.
+Softness and scalar coinitiality give $\delta>0$ with
+$x'+\beta_\delta\leq x$.  Hence
+\[
+ x'+\beta_\delta\leq x\leq y+\beta_\delta.
+\]
+The thin common summand cancels by \cite[Lemma~6.9]{TV}.
+Taking the supremum of the thin basis gives $x\leq y$.
+
+For thin $x,y$, ambient $x\leq y$ implies
+$x\ll y+\beta_\varepsilon$ and therefore an algebraic thin
+complement after every positive scalar buffer.  Conversely, such
+buffered complements give ambient comparison by the preceding
+argument.  Applying this to the difference
+$b(t-s)+(l-k)$ proves \eqref{eq:thinorder}.
+The thin complement characterization
+\cite[Theorem~6.16]{TV} proves \eqref{eq:thinwaybelow}.
+Addition is the group addition on the embedded monoid.
+
+Finally, the two gauge tests for $b(t)+k$ are
+$r+t>\nu(k)$ and $r-t>\nu(-k)$, apart from harmless zero endpoints.
+Their infimum is \eqref{eq:lineformula}.  Taking negatives in $K$
+and using \eqref{eq:radius} gives the final assertion.
+\end{proof}
+
+\begin{remark}
+A nonzero $k$ is not assumed to have $\nu(k)>0$.  What separation
+proves is that $\nu(k)=\nu(-k)=0$ forces $k=0$.
+The direction of the one-sided cost is therefore part of the data.
+\end{remark}
+
+\section{Cofinal constant-rank thin subelements}
+
+\begin{theorem}\hypertarget{thm:cofinal}{}\label{thm:cofinal}
+If $x\in S$ is soft and has finite constant rank
+$\widehat x=t>0$ on $T(A)$, then there is a rapidly increasing
+sequence of soft thin classes $y_n$ with constant ranks $s_n$
+such that $x=\sup_n y_n$.  Necessarily $s_n\uparrow t$.
+\end{theorem}
+
+\begin{proof}
+Take a rapidly increasing thin basis sequence $x_n$ with supremum
+$x$, and write $f_n=\widehat{x_n}$.  Each $f_n$ is finite continuous
+affine, and $f_n\uparrow t$.  Dini's theorem gives uniform
+convergence on the compact trace simplex.  After discarding zero
+initial terms, fix a nonzero scalar compact $qu\leq x_1$.
+
+Choose $0<s_n<\min f_n$ with $s_n\to t$ so that
+$g_n=f_n-s_n$ is strictly positive and
+$\|g_n\|_\infty\to0$.  For large $n$, $\max g_n<q$.
+Comparison in the canonical rank retract gives
+\[
+ j(g_n)\ll qu\leq x_n.
+\]
+Thin complementability, followed by softification if necessary,
+gives a soft thin $y_n$ with
+\begin{equation}\hypertarget{eq:normalization}{}\label{eq:normalization}
+ x_n=j(g_n)+y_n.
+\end{equation}
+Its rank is the constant $s_n$, and $y_n\leq x_n\ll x$.
+Thinness passes to the summand.
+
+The first sequence $y_n$ need not be increasing, so we prove
+cofinality explicitly.  It suffices to test a soft thin
+$a'\ll x$.  Choose $a'\ll a''\ll x$, use softness of $x$ to
+obtain a nonzero remainder, and choose a scalar
+$\beta_{2\varepsilon}$ below that remainder.  Then
+\[
+ a'+\beta_\varepsilon
+ \ll a''+\beta_{2\varepsilon}\leq x.
+\]
+Some basis term $x_N$ therefore dominates
+$a'+\beta_\varepsilon$.  For $n\geq N$ sufficiently large,
+$g_n\leq\varepsilon$ pointwise, so
+\[
+ a'+\beta_\varepsilon
+ \leq x_n=y_n+j(g_n)
+ \leq y_n+\beta_\varepsilon.
+\]
+Both $a'$ and $y_n$ are soft.  Thin common-summand cancellation
+gives $a'\leq y_n$.  An arbitrary cutoff can first be dominated
+by a soft thin basis element, so the constant-rank classes are
+cofinal below $x$.  Successively choosing above an intermediate
+cutoff gives a rapidly increasing sequence with supremum $x$.
+Continuity of functionals gives its limiting rank $t$.
+\end{proof}
+
+This theorem does not assert that $x$ is thin.  In particular it
+applies to nonthin supersoft classes.  The use of a soft thin
+cofinal source in the proof avoids any cancellation of a compact
+source against a soft scalar.
+
+\section{The exact sequence presentation}\hypertarget{sec:sequences}{}\label{sec:sequences}
+
+\begin{definition}
+An \emph{admissible sequence} is a sequence $(t_n,k_n)$ with
+$k_n\in K$ satisfying
+\begin{equation}\hypertarget{eq:admissible}{}\label{eq:admissible}
+ t_n>\nu(k_n),\qquad
+ \nu(k_{n+1}-k_n)<t_{n+1}-t_n,\qquad
+ t_n\uparrow t<\infty.
+\end{equation}
+It represents the constant-rank class
+$x=\sup_n z(t_n,k_n)$.
+\end{definition}
+
+\begin{theorem}\hypertarget{thm:sequence}{}\label{thm:sequence}
+Every soft class with finite constant rank is represented by an
+admissible sequence.  For representatives $(t_n,k_n)$ and
+$(s_m,l_m)$ of $x$ and $y$, respectively,
+\begin{align}
+ x\leq y
+ &\Longleftrightarrow
+ (\forall n)(\exists m)\quad
+       \nu(l_m-k_n)<s_m-t_n,\hypertarget{eq:seqorder}{}\label{eq:seqorder}\\
+ x\ll y
+ &\Longleftrightarrow
+ (\exists m)(\forall n)\quad
+       \nu(l_m-k_n)<s_m-t_n.\hypertarget{eq:seqcompact}{}\label{eq:seqcompact}
+\end{align}
+Equality is mutual domination in \eqref{eq:seqorder}, and addition
+is termwise addition after a common reindexing.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:cofinal} gives existence, and
+\eqref{eq:thinwaybelow} gives admissibility.
+If $x\leq y$, every $z(t_n,k_n)$ is way below $y$, so lies below
+one approximant of $y$ and is way below a later one.
+This is \eqref{eq:seqorder}.  Its converse follows by taking the
+supremum.  Compact containment $x\ll y$ means $x$ lies below a
+single approximant $z(s_m,l_m)$.  Each source approximant is then
+way below that target; conversely the inequalities for every $n$
+put $x$ below it.  This proves \eqref{eq:seqcompact}.
+Subadditivity of $\nu$ preserves admissibility under termwise
+addition, and Cu addition preserves the corresponding suprema.
+\end{proof}
+
+The quantifier difference between \eqref{eq:seqorder} and
+\eqref{eq:seqcompact} is essential.  The presentation retains
+compact containment, rather than only the order of limiting ranks.
+
+\section{The forward-Cauchy description at finite radius}
+
+Assume in this section that $R=\rc(A)<\infty$.  Then
+$0\leq\nu\leq R$.  For an admissible sequence with limiting
+rank $t$, put $\varepsilon_n=t-t_n$.  Equation
+\eqref{eq:admissible} gives
+\begin{equation}\hypertarget{eq:forward}{}\label{eq:forward}
+ \nu(k_m-k_n)<\varepsilon_n-\varepsilon_m
+ \qquad(m>n).
+\end{equation}
+This is a one-sided Cauchy condition.  The reverse costs need not
+tend to zero, so it is not Cauchy convergence for the complete
+symmetric metric on $K$.
+
+Conversely, any sequence satisfying \eqref{eq:forward} for a
+strictly decreasing null sequence represents a finite constant-rank
+class after choosing a sufficiently large scalar baseline:
+$t>R+\varepsilon_1$ suffices.  A general forward-Cauchy sequence
+has a subsequence with summable forward increments and hence such
+a parametrization.  Adding $\beta_c$ changes $t_n$ and $t$ by
+$c$ but leaves $k_n$ and $\varepsilon_n$ unchanged.
+
+\begin{proposition}\hypertarget{prop:limitingcost}{}\label{prop:limitingcost}
+For admissible representatives $(t_n,k_n)$ and $(s_m,l_m)$ with
+finite limiting ranks $t,s$, the iterated limit
+\[
+ D(\mathbf k,\mathbf l)
+   =\lim_{n\to\infty}\lim_{m\to\infty}\nu(l_m-k_n)
+\]
+exists, lies in $[0,R]$, and satisfies
+\begin{equation}\hypertarget{eq:distanceorder}{}\label{eq:distanceorder}
+ x\leq y\quad\Longleftrightarrow\quad
+ D(\mathbf k,\mathbf l)\leq s-t.
+\end{equation}
+At equal normalized ranks, mutual zero cost is the equality
+relation.  The induced cost obeys the triangle inequality.
+\end{proposition}
+
+\begin{proof}
+Put $\delta_m=s-s_m$.  For fixed $n$ and $m'\geq m$,
+\[
+ \nu(l_{m'}-k_n)
+ \leq\nu(l_m-k_n)+\delta_m.
+\]
+The bounded real sequence therefore has a limit as $m\to\infty$;
+write it as $a_n$.  The sharper forward estimates give
+\[
+ a_n\leq a_{n'}+\varepsilon_n-\varepsilon_{n'}
+ \qquad(n'\geq n).
+\]
+Thus $a_n-\varepsilon_n$ increases, proving the outer limit.
+
+If $x\leq y$, the sequence comparison test gives
+$a_n<s-t+\varepsilon_n$ and hence $D\leq s-t$.
+Conversely, suppose $D\leq d=s-t$.  For every fixed $n$, one
+strict step followed by the forward bounds gives
+\begin{align*}
+ a_n&\leq a_{n+1}+\nu(k_{n+1}-k_n)\\
+    &\leq D+\varepsilon_{n+1}+\nu(k_{n+1}-k_n)
+     <d+\varepsilon_n.
+\end{align*}
+Consequently a sufficiently late $m$ satisfies
+\[
+ \nu(l_m-k_n)+\delta_m<d+\varepsilon_n,
+\]
+which is exactly \eqref{eq:seqorder}.
+
+For the triangle inequality, insert an intermediate sequence
+$\mathbf l$ in the triangle inequality for $\nu$.  First take
+the target limit, then the intermediate limit, and finally the
+source limit.  These give
+$D(\mathbf k,\mathbf m)\leq
+ D(\mathbf k,\mathbf l)+D(\mathbf l,\mathbf m)$.
+The order interpretation and arbitrary scalar shifts show that
+$D$ is independent of equivalent representatives.
+\end{proof}
+
+The resulting description is a forward, or Yoneda-type, completion
+of the asymmetric group $(K,\nu)$.  The sequence formulas specify
+the convention; no external completion theorem is being assumed.
+Compact containment still requires \eqref{eq:seqcompact}.
+For example, the normalized supersoft class has zero $D$-distance
+to itself, whereas in the cube strip
+$\sigma_s\ll\sigma_t$ holds precisely when $t-s>R$.
+Thus $D<s-t$ alone is not the way-below relation.
+
+\section{Scalar localization and its non-group boundary}\hypertarget{sec:localization}{}\label{sec:localization}
+
+\begin{definition}
+Let $\CC$ be the monoid of pairs $(x,t)$, where $x$ is soft with
+finite constant rank $t>0$, modulo
+\[
+ (x,t)\sim(y,s)
+ \quad\Longleftrightarrow\quad x+\beta_s=y+\beta_t.
+\]
+Addition is induced by direct sum.  The order is induced by
+$x+\beta_s\leq y+\beta_t$.
+\end{definition}
+
+Scalar thin cancellation proves that this is an equivalence relation
+and that addition and order are well defined.  Its identity is the
+common class of all $(\beta_t,t)$.  Adding a canonical scalar does
+not change a normalized element.
+
+\begin{proposition}\hypertarget{prop:units}{}\label{prop:units}
+The group of units of $\CC$ is canonically $K$.  For every
+$c\in\CC$, the stabilizer
+\[
+ L_c=\{k\in K:c+k=c\}
+\]
+is a closed subgroup of the scalar-gauge group $K$.
+If $e\in\CC$ is idempotent, its orbit $e+K$ is a group naturally
+isomorphic to $K/L_e$, and is a subgroup of the maximal group at $e$.
+\end{proposition}
+
+\begin{proof}
+The point $k\in K$ is represented by $z(t,k)$ at a sufficiently
+large constant rank.  Its inverse is represented by $z(s,-k)$,
+and their sum is canonical.  Conversely, an inverse relation for
+$(x,t)$ and $(y,s)$, followed by scalar cancellation, gives
+$x+y=\beta_{t+s}$.  The right side is thin, so both summands are
+thin.  This identifies the units exactly.
+
+The stabilizer is a subgroup because $K$ acts by units.
+Suppose $k_j\to k$ and $c+k_j=c$.  Choose one large $L$ so that
+all $z(L,k_j)$ and $z(L,k)$ exist, and represent $c$ by $x$.
+Scalar cancellation reduces the stabilized equalities to
+\[
+ x+z(L,k_j)=x+\beta_L.
+\]
+For every $\varepsilon>0$, the gauge estimate for large $j$
+gives comparisons in both directions after adding
+$\beta_\varepsilon$.  Scalar-limit cancellation yields
+$x+z(L,k)=x+\beta_L$, so $L_c$ is closed.
+If $e+e=e$, the elements $e+k$ have identity $e$ and inverse
+$e-k$; the kernel of this homomorphism is $L_e$.
+\end{proof}
+
+Surjectivity onto the maximal group at $e$ is not asserted.
+It would require showing that every relevant complemented nonthin
+range is stably a thin translate; thin sup-density does not supply
+that statement.
+
+\begin{proposition}\hypertarget{prop:absorbing}{}\label{prop:absorbing}
+The normalized supersoft class is an absorbing element
+$\Omega\in\CC$.
+For a positive-tail cube algebra with radius $R>0$, the monoid
+$\CC$ is not a union of groups and hence is not a semilattice of
+groups.  It cannot be modeled injectively by nonempty subgroup
+cosets of $K$ with addition given by Minkowski sum, thin translates
+represented by singletons, and scalar shifts leaving the subset
+unchanged.
+\end{proposition}
+
+\begin{proof}
+Write $\sigma_t=\alpha(t\widehat u)$ for the supersoft class.
+The absorption identity is an established theorem:
+\cite[Theorem~8.4(i), arXiv version~3]{APRT} says
+\[
+ \alpha(f+\widehat x)=\alpha(f)+x
+\]
+for a separable unital stable-rank-one algebra with no nonzero
+finite-dimensional quotients, full $f$, and
+$\widehat x\leq\infty f$.  For a finite constant-rank class
+$\widehat x=t\widehat u$, take $f=s\widehat u$ to obtain
+\begin{equation}\hypertarget{eq:absorption}{}\label{eq:absorption}
+ \sigma_s+x=\sigma_{s+t}.
+\end{equation}
+Equality of rank functions on normalized traces extends to all
+functionals by fullness.  Thus all $(\sigma_t,t)$ have one
+normalized class $\Omega$, and \eqref{eq:absorption} makes it
+absorbing in the entire monoid.
+
+The exact cube strip of \cite{Strip} contains
+\[
+ x_{t,a}=\sigma_t\wedge\beta_{t+a},\qquad 0\leq a\leq R,
+\]
+with
+\[
+ x_{t,a}+x_{s,b}=x_{t+s,\min\{a+b,R\}},\qquad
+ x_{t,a}+\beta_v=x_{t+v,a}.
+\]
+For $0<a<R$, its normalized element $c_a$ differs from $\Omega$,
+including after scalar localization, but
+$n c_a=\Omega$ when $n\geq\lceil R/a\rceil$.
+It is not von Neumann regular.  Indeed, if $2c_a+d=c_a$, induction
+gives $c_a=(m+1)c_a+md$ for all $m$.  For $m+1\geq n$ the right
+side is $\Omega$, a contradiction.  Every group element is
+regular, proving the first obstruction.
+
+In a subgroup-coset model, \eqref{eq:absorption} makes the subset
+for $\Omega$ invariant under translation by every $k\in K$,
+since every $k$ has a thin representative at a large rank.
+That nonempty subset is therefore $K$.  But for a coset $C=k+L$
+one has $nC=nk+L$.  If $nC=K$, then $L=K$ and $C=K$.
+This contradicts the proper strip element just exhibited.
+\end{proof}
+
+On the normalized upper strip, the limiting order-distance of
+Proposition~\ref{prop:limitingcost} is
+\[
+ D(a,b)=\max\{a-b,0\},\qquad 0\leq a,b\leq R,
+\]
+while addition is $\min\{a+b,R\}$.  General closed subsets or
+rounded ideals are not excluded by the coset obstruction.
+
+\begin{proposition}\hypertarget{prop:maximalasymmetry}{}\label{prop:maximalasymmetry}
+For a positive-tail cube algebra of finite positive radius $R$,
+one has, for every $\varepsilon>0$,
+\begin{equation}\hypertarget{eq:maximalasymmetry}{}\label{eq:maximalasymmetry}
+ \sup\{\nu(-k):k\in K,\ \nu(k)<\varepsilon\}=R.
+\end{equation}
+The normalized absorbing element satisfies
+$D(0,\Omega)=0$ and $D(\Omega,0)=R$.
+For an element with $pk=0$, where $p\geq1$ is an integer,
+\begin{equation}\hypertarget{eq:torsionasymmetry}{}\label{eq:torsionasymmetry}
+ \nu(-k)\leq(p-1)\nu(k).
+\end{equation}
+Consequently, examples with forward costs tending to zero and
+reverse costs tending to $R$ cannot have uniformly bounded
+finite order.
+\end{proposition}
+
+\begin{proof}
+Fix $0<t<\varepsilon$ and $0<\delta<R$.
+The exact strip comparison gives
+$\sigma_t\not\leq\beta_{t+R-\delta}$.
+By constant-rank thin cofinality, write
+\[
+ \sigma_t=\sup_n z(t_n,k_n),\qquad t_n\uparrow t.
+\]
+Some term is not below $\beta_{t+R-\delta}$, for otherwise
+the same comparison would hold for the supremum.  For that term,
+\eqref{eq:thinorder} and positivity give
+\[
+ \nu(-k_n)>t+R-\delta-t_n>R-\delta,
+ \qquad \nu(k_n)<t_n<t<\varepsilon.
+\]
+Since $\nu\leq\ell\leq R$ on $K$, letting $\delta$ decrease
+to zero proves \eqref{eq:maximalasymmetry}.  The two distances
+to $\Omega$ are the endpoint cases of the preceding strip formula.
+Finally, $pk=0$ gives $-k=(p-1)k$, and subadditivity proves
+\eqref{eq:torsionasymmetry}.
+\end{proof}
+
+In particular, no uniform constant bounds $\nu(-k)$ by $\nu(k)$.
+The forward completion is therefore substantially different from
+the completion for the symmetric gauge $\ell$, which is already
+complete on $K$.
+
+\section{A trace-localized obstruction to a scalar-threshold cone}\hypertarget{sec:localized}{}\label{sec:localized}
+
+We now specialize to the independent-coordinate positive-tail cube
+system of \cite{R,Strip}.  At a fixed stage,
+\[
+ A_i=M_{r_i}(C(X_i)),\qquad X_i=[0,1]^{6C_i},\qquad r_i\geq4.
+\]
+Let $M_{i,j}$ be the total multiplicity and $C_{i,j}$ the number
+of independent pure coordinate branches in $\phi_{i,j}$; each
+such branch occurs once.  Set
+\[
+ \eta_i=\lim_{j\to\infty}\frac{C_{i,j}}{M_{i,j}}>0,
+ \qquad r_j=r_iM_{i,j}.
+\]
+The coordinate fraction decreases to $\eta_i$.
+
+\begin{theorem}\hypertarget{thm:localized}{}\label{thm:localized}
+At one fixed stage $i$ there is a constant $\delta>0$ such that
+for arbitrarily small $\epsilon>0$ there are $k\in K$ and a
+strictly positive finite continuous affine $F$ satisfying
+\[
+ J(F)+k\in M,\qquad \nu(k)>\delta,\qquad \min F<\epsilon.
+\]
+In particular, the positive cone is not described by
+$J(F)+k\in M$ if and only if $\min F>\nu(k)$.
+The ratio $\nu(k)/\min F$ is unbounded among these examples.
+\end{theorem}
+
+\begin{proof}
+Collect the constant eigenvalue branches of $\phi_{i,j}$ into
+\[
+ \mu_{i,j}=\frac1{M_{i,j}}
+       \sum_{\lambda\text{ constant}}\delta_\lambda.
+\]
+These finite measures increase with $j$.  Once a branch becomes
+constant, every later branch repeats it with the full later
+multiplicity, preserving its normalized weight; newly constant
+branches only add mass.  Thus $\mu_{i,j}\uparrow\mu_i$, an atomic
+measure of mass $1-\eta_i$, and $\mu_{i,j}\leq\mu_i$.
+
+For each $y\in X_i$ there is a trace $\tau_y$ whose restriction
+to stage $i$ has normalized rank functional
+\begin{equation}\hypertarget{eq:survivingtrace}{}\label{eq:survivingtrace}
+ d_{\tau_y}(a)=\frac1{r_i}
+   \left(\eta_i\rank(a(y))+
+         \int\rank(a(z))\,d\mu_i(z)\right).
+\end{equation}
+Indeed, at stage $j$ put every active old coordinate equal to
+$y$, take the normalized fiber trace, and extend it to a state
+on $A$.  A weak-star cluster point is tracial on every fixed
+earlier stage and hence on $A$.  Its stage-$i$ measure is
+$\eta_i\delta_y+\mu_i$.  This argument uses state extensions,
+not surjectivity of a restriction map on trace spaces.
+
+Fix
+\[
+ \delta=\frac{\eta_i}{4r_i}.
+\]
+Choose a non-atom in the interior of $X_i$.  A sufficiently small
+ball $B$ around it has closure in the interior and
+$\mu_i(B)<\eta_i/8$; its mass can in fact be prescribed
+arbitrarily small.  Embed $Y=S^2$ in $B$, choose a tubular open
+neighborhood $U\Subset B$ with a retraction to $Y$, and let $L$
+be the pulled-back Hopf line.  It embeds in the trivial rank-two
+bundle.  Choose $h:X_i\to[0,1]$ equal to one on $Y$ and positive
+exactly on $U$.  In a fixed matrix corner define, extending by
+zero outside $U$,
+\[
+ a_L=h p_L,\qquad a_0=h e_{11}.
+\]
+Their fiber-rank profiles agree.  The composite of the rank
+retraction and canonical section therefore sends $[a_L]$ to
+$[a_0]$.  Both classes are soft: by
+\eqref{eq:survivingtrace}, their inside and outside trace ranks
+differ by $\eta_i/r_i$, while all compact classes in the cube
+limit have constant trace rank.
+
+We prove the fixed comparison obstruction
+\begin{equation}\hypertarget{eq:fixedobstruction}{}\label{eq:fixedobstruction}
+ [a_0]\not\leq[a_L]+\beta_\delta.
+\end{equation}
+Choose $0<\varepsilon<1/2$ with
+\[
+ \mu_i(\{0<h\leq\varepsilon\})<\eta_i/4.
+\]
+This is possible because these sets decrease to the empty set.
+If the comparison held, compact containment of a smaller source
+cutoff, the scalar approximation to $\beta_\delta$, and Cu
+inductive-limit comparison would give a scalar $s<\delta$ and
+a late stage $j$ where the image of $(a_0-\varepsilon)_+$ is
+below the image of $a_L$ plus a constant projection of rank
+$sr_j$.  Use $\varepsilon/2$ first in the limit and
+$\varepsilon$ at the finite stage to keep this prescribed cutoff.
+
+Restrict to $Y^{C_{i,j}}$ in the active coordinate factors and
+fix unused coordinates.  The source support is trivial of rank
+$C_{i,j}+B_\varepsilon$, where $B_\varepsilon$ counts point
+branches with $h>\varepsilon$.  The target support is
+\[
+ \bigoplus_{v=1}^{C_{i,j}}L_v
+       \ \oplus\ \triv^{B+sr_j},
+\]
+where $B$ counts point branches with $h>0$.
+At this fixed finite stage all nonzero eigenvalues on the core
+are bounded away from zero, so comparison is comparison of the
+support projections.  It gives a bundle complement $Q$ of rank
+\[
+ \rank Q=sr_j+B-B_\varepsilon.
+\]
+Since the source is trivial, the top Chern class of the target
+is also that of the complement:
+\[
+ c_{C_{i,j}}(Q)=\prod_{v=1}^{C_{i,j}}h_v\ne0
+ \quad\text{in }H^{2C_{i,j}}((S^2)^{C_{i,j}};\Z).
+\]
+Thus $\rank Q\geq C_{i,j}$, by the rank-vanishing property of
+Chern classes \cite{MS}.  On the other hand,
+\[
+ \frac{B-B_\varepsilon}{r_j}
+ =\frac{\mu_{i,j}(\{0<h\leq\varepsilon\})}{r_i}
+ <\frac{\eta_i}{4r_i},
+\]
+so
+\[
+ \frac{\rank Q}{r_j}<\frac{\eta_i}{2r_i}
+ <\frac{\eta_i}{r_i}\leq\frac{C_{i,j}}{r_j}.
+\]
+This contradiction proves \eqref{eq:fixedobstruction}, including
+all point-evaluation contributions with one uniform cutoff.
+
+Choose $y_0\notin B$.  Equation~\eqref{eq:survivingtrace} gives
+\[
+ d_{\tau_{y_0}}(a_L)=\frac{\mu_i(U)}{r_i}<\delta/2.
+\]
+Let $x_n$ be a rapidly increasing thin basis for $[a_L]$ and
+put $F_n=\widehat{x_n}$.  The canonical section preserves
+increasing suprema, so $\sup_n j(F_n)=[a_0]$.
+If $j(F_n)\leq x_n+\beta_\delta$ held for every $n$, taking
+suprema would contradict \eqref{eq:fixedobstruction}.
+For some $n$ it therefore fails.
+Set $F=F_n$ and $k=[x_n]-J(F)$.  Then $k\in K$ and
+$J(F)+k=x_n\in M$.
+If $\nu(k)\leq\delta$, every $b(\delta+\epsilon)+k$ is
+positive, giving
+$j(F)\leq x_n+\beta_\delta+\beta_\epsilon$.
+Scalar-limit cancellation contradicts the choice of $n$.
+Hence $\nu(k)>\delta$, whereas
+\[
+ \min F\leq F(\tau_{y_0})
+ \leq d_{\tau_{y_0}}(a_L)<\delta/2.
+\]
+Finally, shrink the initial ball so that $\mu_i(B)/r_i$ is
+arbitrarily small.  The stage and $\delta$ remain fixed,
+which gives the stated stronger conclusion.
+\end{proof}
+
+This obstruction is trace localized: the same thin positive class
+retains a fixed bundle cost but has arbitrarily little rank at a
+surviving trace outside the support.  It rules out a uniform
+scalar-threshold cone, but not a more refined nonlinear or
+trace-dependent cost profile.
+
+\section{An exact scalar-padding threshold for clutching}
+\hypertarget{sec:clutching}{}\label{sec:clutching}
+
+Continue with the independent-coordinate cube system of
+Section~\ref{sec:localized}.  We strengthen the persistent
+rank-stratum clutching example of \cite{Clutch}.  That companion
+gives the finite-space construction and proves that its separate
+rank-stratum bundles remain trivial after every connecting map.
+We recall the construction and give the new comparison calculation
+in full.  Throughout this section, $\beta_0=0$.
+
+Let $E$ be the quaternionic Hopf line on $Y=S^4$, regarded as a
+complex rank-two subbundle of the trivial rank-four bundle.  Its
+projection is $P_E$, and $c_1(E)=0$, $c_2(E)=v$, where $v$ generates
+$H^4(S^4;\Z)$.  Choose a unit section of $E$ away from the north
+pole and let $e$ be its line projection.  A height function
+$f:Y\to[0,1]$ is chosen to vanish on the closed lower hemisphere,
+to be positive on the open upper hemisphere, and to equal one
+near the north pole.  The positive fields
+\[
+ a_Y=e+f(P_E-e),\qquad b_Y=\operatorname{diag}(1,f,0,0)
+\]
+are continuous, interpreting $a_Y=P_E$ where $f=1$ near the
+north pole.  Both have eigenvalues $1,f,0,0$.
+
+Embed $Y$ in an interior ball of $X_i$, retract a tubular
+neighborhood onto $Y$, and multiply the pullbacks of these fields
+by a continuous scalar $h$.  Choose $h=1$ near $Y$, positive
+exactly on a smaller tubular neighborhood, and zero outside the
+larger neighborhood.  Extend by zero to obtain positive
+contractions $a,b\in A_i$, in a fixed rank-four corner.  Their
+possibly nonzero eigenvalues are $h$ and $hf$.  On each exact-rank
+stratum the range bundles are trivial: the rank-one stratum uses
+the chosen section, and the rank-two stratum pulls back $E$ from
+the contractible open upper hemisphere.  This property persists
+under diagonal pullback and sum.  Indeed, on a fixed total-rank
+stratum every summand rank is both lower and upper semicontinuous,
+so the finitely many rank-vector pieces are clopen, and their
+trivializations assemble.  Thus $a_j$ and $b_j$ have identical
+spectra and trivial separate rank-stratum bundles at every stage.
+
+\begin{theorem}\hypertarget{thm:exactclutching}{}\label{thm:exactclutching}
+Let $a_\infty,b_\infty$ be the limit classes of these fields, and
+put $\kappa_i=\eta_i/r_i>0$.  Then, for every $s\geq0$,
+\begin{equation}\hypertarget{eq:exactclutching}{}\label{eq:exactclutching}
+ b_\infty\leq a_\infty+\beta_s
+ \quad\Longleftrightarrow\quad s\geq\kappa_i.
+\end{equation}
+In particular, the least scalar soft padding is exactly
+$\eta_i/r_i$, and this threshold is attained.
+\end{theorem}
+
+\begin{proof}
+Use the constant-branch measures $\mu_{i,j}\uparrow\mu_i$ from
+the preceding section.  They converge in total variation because
+their masses increase to $1-\eta_i$.  For $0<\varepsilon<1/2$ set
+\[
+ \ell_\varepsilon(x)=\rank a(x)-\rank((b(x)-\varepsilon)_+),
+ \qquad L_\varepsilon=\int\ell_\varepsilon\,d\mu_i.
+\]
+The equality of the eigenvalue multisets implies
+$0\leq\ell_\varepsilon\leq2$ and
+$\ell_\varepsilon\downarrow0$ as $\varepsilon\downarrow0$.
+Hence $L_\varepsilon\to0$.  If $B_j$ and $B'_j$ are the respective
+total point-block ranks of $a_j$ and $(b_j-\varepsilon)_+$, then
+\begin{equation}\hypertarget{eq:clutchloss}{}\label{eq:clutchloss}
+ \Delta_j:=B_j-B'_j,\qquad
+ \frac{\Delta_j}{M_{i,j}}=
+       \int\ell_\varepsilon\,d\mu_{i,j}
+       \longrightarrow L_\varepsilon,
+ \qquad \frac{\Delta_j}{M_{i,j}}\leq L_\varepsilon.
+\end{equation}
+
+Suppose first that $0\leq s<\kappa_i$.  Choose $\varepsilon$
+so that $L_\varepsilon<\eta_i-sr_i$.  If the comparison in
+\eqref{eq:exactclutching} held, a cutoff at $\varepsilon/2$,
+the scalar approximation to $\beta_s$, and finite-stage comparison
+would give, when $s>0$, at some later stage $j$,
+\[
+ (b_j-\varepsilon)_+\precsim a_j\oplus\triv^{tr_j},
+ \qquad 0\leq t<s.
+\]
+When $s=0$, the same statement uses $t=0$ and no scalar summand.
+The two cutoffs ensure legitimate finite-stage reflection.
+
+Restrict to $Y^{C_{i,j}}$ in all active coordinate factors.
+The source contains a trivial projection of rank $C_{i,j}+B'_j$,
+while the target is contained in the bundle
+\[
+ P_j\oplus\triv^{tr_j},\qquad
+ P_j=\bigoplus_{v=1}^{C_{i,j}}\pi_v^*E\oplus\triv^{B_j}.
+\]
+Its Chern class in index $2C_{i,j}$ is the nonzero product of
+the degree-four generators.  The trivial source would therefore
+have a complement of rank
+$C_{i,j}+\Delta_j+tr_j$ with that same nonzero Chern class.
+Consequently $\Delta_j+tr_j\geq C_{i,j}$.  Division by $M_{i,j}$
+and \eqref{eq:clutchloss} imply
+\[
+ L_\varepsilon+tr_i\geq
+ \frac{C_{i,j}}{M_{i,j}}\geq\eta_i,
+\]
+contrary to the choice of $\varepsilon$.  This proves necessity.
+
+For sufficiency, a finite-stage comparison costs only one trivial
+line:
+\begin{equation}\hypertarget{eq:clutchoneline}{}\label{eq:clutchoneline}
+ [b]\leq[a]+[\triv^1].
+\end{equation}
+The scalar summand $h$ of $b=h\oplus hf$ is below the trivial
+line.  On $V=\{hf>0\}$, the bundle $E$ pulls back from the open
+upper hemisphere, so choose a continuous unit section $v$ there.
+The section $w=\sqrt{hf}\,v$, extended by zero, is continuous and
+belongs pointwise to the range of $a$.  It actually belongs to
+the Hilbert module $\overline{aC(X_i)^4}$: the functions
+$g_n(t)=t/(t+1/n)$ satisfy $g_n(a)w\to w$ pointwise, and the
+squared errors decrease continuously to zero.  Dini's theorem
+makes the convergence uniform.  Since $w^*w=hf$, this proves
+$[hf]\leq[a]$ and hence \eqref{eq:clutchoneline}.
+
+At stage $j$, the coordinate branches require at most $C_{i,j}$
+trivial lines, while the point blocks of $a_j$ and $b_j$ are
+unitarily equivalent constant matrices.  For the fixed source
+cutoff $\varepsilon$, the target point blocks contain the source
+point blocks and an additional trivial summand of rank $\Delta_j$.
+It follows that
+\begin{equation}\hypertarget{eq:clutchbudget}{}\label{eq:clutchbudget}
+ [(b_j-\varepsilon)_+]\leq[a_j]+[\triv^k]
+ \quad\text{whenever}\quad k+\Delta_j\geq C_{i,j}.
+\end{equation}
+This uses a direct-sum embedding, with no cancellation of a
+variable-rank module.
+
+The limiting measure $\mu_i$ has full support.  To see this,
+choose a nonzero continuous scalar function supported in a
+prescribed nonempty proper open set $O\subset X_i$.  Simplicity
+and injectivity make its image full at some later stage.  If no
+constant branch entered $O$, all independent coordinate variables
+could be placed outside the support, giving a zero fiber.  Thus
+some constant branch enters $O$, and $\mu_i(O)>0$.
+The open set $\{0<h<\varepsilon\}$ is nonempty and the cutoff
+loses at least one eigenvalue there.  Hence $L_\varepsilon>0$.
+
+Choose $q$ in the dense canonical projection rank group with
+\[
+ 0<q<\kappa_i,\qquad
+ \eta_i-qr_i<L_\varepsilon/2.
+\]
+At a sufficiently late stage representing that scalar projection,
+\eqref{eq:clutchloss} and
+$C_{i,j}/M_{i,j}\to\eta_i$ imply
+$C_{i,j}-\Delta_j<qr_j$.  Equation~\eqref{eq:clutchbudget} gives
+\[
+ [(b-\varepsilon)_+]\leq a_\infty+qu
+                         \leq a_\infty+\beta_{\kappa_i}.
+\]
+Take the increasing supremum over source cutoffs.  This proves
+the endpoint $b_\infty\leq a_\infty+\beta_{\kappa_i}$ and
+therefore all $s\geq\kappa_i$.  No decreasing-infimum continuity
+is used.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:clutchcost}{}\label{cor:clutchcost}
+For every $0<s<\kappa_i$ there is a thin class $x$ of finite
+constant rank $C$ such that $k=[x]-b(C)\in K$ and $\nu(k)\geq s$.
+\end{corollary}
+
+\begin{proof}
+Write $g$ for the common rank of $a_\infty,b_\infty$.
+The scalar diagonal field $b$ gives the canonical soft class $j(g)$.
+Softness follows, for example, from the distinct surviving trace
+ranks inside and outside its tubular support; compact cube classes
+have constant trace rank.  The same argument applies to $a_\infty$.
+Choose canonical thin classes $j(f_n)$ increasing rapidly to
+$j(g)$.  Theorem~\ref{thm:exactclutching} gives some $n$ with
+$j(f_n)\not\leq a_\infty+\beta_s$.
+Take an increasing thin basis $z_m$ for $a_\infty$ and put
+$g_m=\widehat{z_m}$.  Since $f_n\ll g$, an increasing-open-cover
+argument on the compact trace simplex gives $g_m>f_n$ everywhere
+for some $m$.  Thus $j(g_m)\not\leq z_m+\beta_s$.
+Set $k=[z_m]-J(g_m)$.  Positivity of $b(t)+k$ for any $t<s$
+would imply that forbidden comparison, so $\nu(k)\geq s$.
+For $C>\|g_m\|_\infty$, the thin class
+$x=z_m+j(C-g_m)$ has constant rank $C$ and $[x]-b(C)=k$.
+\end{proof}
+
+Theorem~\ref{thm:exactclutching} computes a genuine asymptotic
+comparison threshold from cross-stratum clutching.  Global
+finite-stage $K$-theory and the separate constant-rank restriction
+bundles do not detect it.  The corollary transfers every strict
+lower bound for that threshold to the one-sided thin-group cost;
+it does not assert that one kernel element attains the endpoint.
+
+\section{What remains to be computed}
+
+Theorem~\ref{thm:sequence} is an exact presentation of the finite
+constant-rank sector once the asymmetric group $(K,\nu)$ is known.
+Proposition~\ref{prop:limitingcost} describes its directed boundary,
+while Proposition~\ref{prop:absorbing} excludes the simpler
+semilattice-of-groups and subgroup-coset models.  Theorem
+\ref{thm:localized} shows why nonconstant affine directions require
+additional information about where the rank is available.
+The exact clutching threshold in Theorem~\ref{thm:exactclutching}
+also shows that compatibility across changing-rank strata carries
+a positive comparison cost even when each separate stratum bundle
+is trivial.
+
+The abstract divisible group underlying $K$, its Hilbert-space
+topology, and the number $\sup\nu=\rc(A)$ do not identify
+$\nu$ itself.  Nor do they determine its interaction with
+nonconstant affine directions.  Evaluating those geometric data
+on an external presentation remains necessary for a full
+calculation of $\Cu(A)$.  No such full calculation is claimed
+in this paper.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem[APRT]{APRT}
+R. Antoine, F. Perera, L. Robert and H. Thiel,
+\emph{C*-algebras of stable rank one and their Cuntz semigroups},
+Duke Math. J. \textbf{171} (2022), 33--99;
+\href{https://arxiv.org/abs/1809.03984}{arXiv:1809.03984v3},
+Theorem~8.4.
+\bibitem[EHT]{EHT}
+G. A. Elliott, T. Ho and A. S. Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\bibitem[MS]{MS}
+J. W. Milnor and J. D. Stasheff,
+\emph{Characteristic Classes}, Annals of Mathematics Studies~76,
+Princeton University Press, 1974, Chapter~14.
+\bibitem[TV]{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\bibitem[TW]{TW}
+A. S. Toms and W. Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J. Funct. Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+\bibitem[D]{D}
+\emph{Covering dimension one for the Cuntz semigroups of Toms and
+Villadsen algebras: two-colour refinement and exact almost divisibility},
+companion proof paper, 5 November 2026,
+\href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+\bibitem[C]{Clutch}
+\emph{Persistent clutching beyond constant-rank bundle data:
+a comparison obstruction in Toms cube systems},
+companion proof paper, 5 November 2026,
+\href{../persistent_rank_stratum_clutching/main.pdf}{\emph{Persistent clutching beyond constant-rank bundle data A comparison obstruction in Toms cube systems}}.
+\bibitem[G]{G}
+\emph{The abstract multiplier $K_0$ group of a nonregular
+Villadsen algebra}, companion proof paper, 5 November 2026,
+\href{../../torsion-and-multipliers/canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier K\_0 group of a nonregular Villadsen algebra Thin Cuntz classes, completeness, and maximal divisible torsion}}.
+\bibitem[R]{R}
+\emph{The scalar-rank retract of a diagonal AH Cuntz semigroup},
+companion proof paper, 5 November 2026,
+\href{../scalar_rank_retract/main.pdf}{\emph{A scalar-rank retract for diagonal AH algebras: an exact model and a split Jiang--Su stabilization map}}.
+\bibitem[S]{Strip}
+\emph{The supersoft strip in the Cuntz semigroup of a Toms cube algebra},
+companion proof paper, 5 November 2026,
+\href{../supersoft_strip_cube_systems/main.pdf}{\emph{An exact constant-rank strip in the Cuntz semigroup of a Toms cube system Supersoft elements and ambient compact containment}}.
+\end{thebibliography}\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

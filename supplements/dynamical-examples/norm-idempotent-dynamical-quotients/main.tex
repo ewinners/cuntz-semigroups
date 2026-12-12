@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\W}{\mathrm W}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\E}{\mathcal E}
+\setlength{\emergencystretch}{3em}
+\title{Norm maps and idempotent dynamical Cuntz quotients}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two elementary completeness mechanisms for the raw dynamical
+quotient of Bosa--Perera--Wu--Zacharias.
+For an action of a finite group of order \(n\), the completed quotient
+admits a norm map back to the original Cuntz semigroup, and the
+composite with the quotient map is multiplication by \(n\).
+Consequently every completion element missing from the raw quotient
+is an unrepresented \(n\)-th root of a represented element.
+For an idempotent Cuntz semigroup, the raw quotient is computed
+exactly by orbit suprema: it is the invariant ordered semigroup with
+its intrinsic way-below relation. This applies to countable groups,
+or to arbitrary groups when the semigroup is countably based.
+The intrinsic way-below relation need not be inherited from the
+original semigroup.
+We also spell out the application of the independently established
+thin-soft completeness theorem to ordinary first-type
+Toms--Villadsen systems.
+These results do not establish raw completeness for every
+nonalgebraic semigroup satisfying (O5), nor do they identify a raw
+quotient with the Cuntz semigroup of a crossed product.
+\end{abstract}
+
+\section{The quotient and its completion}\hypertarget{sec:quotient-conventions}{}\label{sec:quotient-conventions}
+
+A \(\Cu\)-semigroup is a positively ordered abelian monoid satisfying
+the usual axioms (O1)--(O4): increasing sequences have suprema,
+every element has a rapidly increasing approximation, and addition
+preserves increasing suprema and the way-below relation.
+We write \(x\ll y\) for that relation.
+A \(\Cu\)-morphism preserves zero, addition, order, increasing
+suprema, and \(\ll\).
+
+Let a group \(G\) act on a \(\Cu\)-semigroup \(S\) by
+\(\Cu\)-automorphisms. We use the raw dynamical quotient
+\(P=S/G\) of \cite{BPWZ}, not the ordinary set of group orbits.
+Its order is the antisymmetrization of the least additive preorder
+\(\le_G\) containing the original order and the orbit
+identifications, and closed under left approximation:
+\begin{equation}\hypertarget{eq:left}{}\label{eq:left}
+ \bigl(x'\le_G y\text{ for every }x'\ll x\bigr)
+      \ \Longrightarrow\ x\le_G y.
+\end{equation}
+The quotient auxiliary relation is
+\begin{equation}\hypertarget{eq:aux}{}\label{eq:aux}
+ [x]\prec_G[y]
+ \quad\Longleftrightarrow\quad
+ x\le_G y'\ll y\text{ for some }y'\in S.
+\end{equation}
+These conventions are \cite[Paragraphs 3.10 and 8.2]{BPWZ}.
+
+Let
+\[
+ T=\gamma(P),\qquad
+ j:P\longrightarrow T,\qquad
+ q:S\longrightarrow T
+\]
+denote the \(\Cu\)-completion, its canonical map, and the composite
+quotient map. The map \(j\) reflects order and the auxiliary relation.
+Every element of \(T\) is the supremum of a rapid sequence from
+\(j(P)=q(S)\). The completed quotient has the following universal
+property: every invariant \(\Cu\)-morphism \(S\to R\), with
+\(R\) a \(\Cu\)-semigroup, factors uniquely through \(q\) by a
+\(\Cu\)-morphism \(T\to R\); see
+\cite[Theorem 8.6, Corollary 9.8, and Paragraph 10.2]{BPWZ}.
+In particular, surjectivity of \(q\) implies that \(P\) is already
+\(\Cu\), with precisely the prescribed relation \(\prec_G\).
+
+The raw-completeness question is recorded in
+\cite[Paragraph 9.9]{BPWZ}.
+An algebraic example whose quotient lacks an increasing supremum
+is constructed in \cite{Counterexample}; that example fails (O5).
+The present note gives further positive mechanisms and a restriction
+on what a finite-group failure can look like.
+The arguments are elementary consequences of the quotient framework.
+They are not a claim of novelty for that framework, the
+invariant-ideal correspondence, or general fixed-point constructions.
+
+\section{A finite-group norm and the missing-root obstruction}\hypertarget{sec:norm-map}{}\label{sec:norm-map}
+
+\begin{theorem}\hypertarget{thm:norm}{}\label{thm:norm}
+Suppose \(G\) is finite of order \(n\). There is a
+\(\Cu\)-morphism
+\[
+ \overline N:T\longrightarrow S
+\]
+such that
+\begin{equation}\hypertarget{eq:norm}{}\label{eq:norm}
+ \overline N(q(x))=\sum_{g\in G}gx,\qquad
+ q\overline N=n\,\id_T.
+\end{equation}
+Consequently \(nT\subseteq q(S)\).
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+ N:S\longrightarrow S,\qquad N(x)=\sum_{g\in G}gx.
+\]
+Finite addition and the Cu axioms show that \(N\) is a
+\(\Cu\)-morphism. For \(h\in G\), right multiplication by \(h\)
+permutes the summands, so \(N(hx)=N(x)\).
+The universal property gives a \(\Cu\)-morphism
+\(\overline N:T\to S\) with \(\overline Nq=N\).
+
+For every \(x\in S\), invariance of \(q\) gives
+\[
+ q\overline Nq(x)=qN(x)
+       =\sum_{g\in G}q(gx)=nq(x).
+\]
+The two \(\Cu\)-morphisms \(q\overline N\) and \(n\,\id_T\)
+agree on the sequentially sup-dense subset \(q(S)\), hence
+agree on all of \(T\). For \(t\in T\), taking
+\(x=\overline N(t)\) gives \(nt=q(x)\), as asserted.
+\end{proof}
+
+The proof takes the norm as a map into \(S\).
+It does not presuppose that the ambient fixed-point subset
+is a Cu subsemigroup.
+Pointwise, its image is invariant; the same is true of
+\(\overline N(T)\), by rapid approximation and continuity of
+the action.
+
+\begin{corollary}\hypertarget{cor:division}{}\label{cor:division}
+If multiplication by \(n\) is surjective on \(S\) and
+multiplication by \(n\) is injective on \(T\), then
+\(S/G\) is already a \(\Cu\)-semigroup.
+\end{corollary}
+
+\begin{proof}
+Given \(t\in T\), choose \(x\in S\) with
+\(nx=\overline N(t)\). Equation \eqref{eq:norm} gives
+\[
+ nq(x)=q(nx)=q\overline N(t)=nt.
+\]
+Injectivity of multiplication by \(n\) on \(T\) implies
+\(q(x)=t\). Thus \(q\) is onto, and the faithful
+completion embedding \(j\) is an isomorphism.
+\end{proof}
+
+Division on \(S\) in this criterion may be nonunique.
+The uniqueness hypothesis is instead imposed on the completed
+quotient. This differs from the averaging theorem in
+\cite{Counterexample}, which assumes that multiplication by
+\(n\) is a Cu automorphism of \(S\).
+It remains a conditional criterion: no claim is made that (O5)
+forces the two stated division properties.
+
+Equation \eqref{eq:norm} also describes any possible failure
+without extra hypotheses. If \(t\in T\setminus q(S)\), its
+multiple \(nt\) nevertheless belongs to \(q(S)\).
+Thus a completion point missing from a finite-group raw quotient
+is an unrepresented \(n\)-th root of a represented element.
+The theorem does not say that such a root is unique, nor that
+it can be chosen in the original semigroup.
+
+\section{Idempotent semigroups and orbit suprema}\hypertarget{sec:idempotent}{}\label{sec:idempotent}
+
+Call \(S\) idempotent when \(x+x=x\) for every \(x\in S\).
+In this situation addition is the join operation.
+Indeed, \(x+y\) is an upper bound of \(x,y\), and if
+\(x,y\le z\), then \(x+y\le z+z=z\).
+We may therefore write \(x+y=x\vee y\).
+
+\begin{lemma}\hypertarget{lem:countable-join}{}\label{lem:countable-join}
+Suppose \(S\) is countably based and idempotent.
+Every subset \(H\subseteq S\) has a join, and that join
+is the supremum of a sequence of finite joins of elements of \(H\).
+\end{lemma}
+
+\begin{proof}
+The empty set has join zero. Otherwise fix a countable Cu basis
+\(B\). For each \(b\in B\) which is way below some element of
+\(H\), choose one such element \(h_b\in H\).
+Let \(u\) be the supremum of the increasing finite joins of
+these chosen elements. Every \(h\in H\) is a supremum of basis
+elements way below \(h\); each such basis element is below its
+selected \(h_b\), and therefore below \(u\). Thus \(u\) is
+an upper bound of \(H\). Every upper bound of \(H\) bounds all
+the finite joins used to construct \(u\), so it bounds \(u\).
+\end{proof}
+
+This argument gives a countable reduction for the join.
+It does not assert that the finite subsets of an arbitrary
+uncountable \(H\) have a countable cofinal family.
+
+\begin{theorem}\hypertarget{thm:idempotent}{}\label{thm:idempotent}
+Let \(S\) be an idempotent \(\Cu\)-semigroup.
+Assume either that \(G\) is countable or that \(S\) is countably
+based. Then the raw dynamical quotient is a \(\Cu\)-semigroup.
+The orbit-supremum map
+\begin{equation}\hypertarget{eq:saturation}{}\label{eq:saturation}
+ \E(x)=\bigvee_{g\in G}gx
+\end{equation}
+induces an isomorphism of ordered semigroups
+\[
+ S/G\ \cong\ S^G
+   :=\{y\in S:gy=y\text{ for every }g\in G\}.
+\]
+On \(S^G\), order, addition, and increasing suprema are inherited
+from \(S\), while the way-below relation is the intrinsic one
+for this ordered semigroup.
+Under the isomorphism, the quotient auxiliary relation
+\(\prec_G\) is exactly that intrinsic relation.
+\end{theorem}
+
+\begin{proof}
+If \(G\) is countable, \eqref{eq:saturation} is the supremum
+of the increasing finite joins of an enumeration of the orbit.
+For arbitrary \(G\) and countably based \(S\), it exists by
+Lemma \ref{lem:countable-join}.
+In both cases it is a supremum of countably many finite orbit joins.
+
+The map \(\E\) is order preserving, invariant, and idempotent.
+Its image is \(S^G\), and it fixes that image.
+It is additive: \(\bigvee_g(gx\vee gy)\) is the least upper
+bound of the union of the two orbits, hence equals
+\(\E(x)\vee\E(y)\).
+It preserves increasing suprema as well. If \(x=\sup_kx_k\),
+then \(\sup_k\E(x_k)\) bounds every \(gx_k\), hence every
+\(gx=\sup_kgx_k\), so it bounds \(\E(x)\).
+The reverse inequality follows from monotonicity.
+
+We first give \(S^G\) its intrinsic Cu structure.
+Increasing suprema of invariant elements are invariant and
+are the same suprema as in \(S\).
+If \(a'\ll_S a\), then
+\begin{equation}\hypertarget{eq:intrinsic}{}\label{eq:intrinsic}
+ \E(a')\ll_{S^G}\E(a).
+\end{equation}
+To see this, suppose \(\E(a)\le\sup_k y_k\) for an increasing
+sequence of invariant elements. Then
+\(a\le\E(a)\le\sup_k y_k\), so \(a'\le y_k\) for some \(k\).
+Applying \(\E\) gives \(\E(a')\le y_k\).
+
+For \(y\in S^G\), choose an ambient rapid approximation
+\(a_1\ll_Sa_2\ll_S\cdots\) with supremum \(y\).
+Equation \eqref{eq:intrinsic} makes
+\((\E(a_k))\) intrinsically rapid with supremum \(y\).
+This proves (O2).
+Addition preserves increasing suprema by inheritance.
+For (O3), let \(u_i\ll_{S^G}v_i\), \(i=1,2\).
+Using the just-constructed rapid approximations of \(v_i\),
+choose \(a_i\ll_Sv_i\) with \(u_i\le\E(a_i)\).
+Then
+\[
+ u_1+u_2\le\E(a_1+a_2)
+       \ll_{S^G}\E(v_1+v_2)=v_1+v_2,
+\]
+where \eqref{eq:intrinsic} applies because
+\(a_1+a_2\ll_Sv_1+v_2\).
+Thus \(S^G\) is a Cu semigroup, and \(\E:S\to S^G\)
+is a Cu morphism.
+
+Each finite orbit join of \(y\) is below \(y\) in
+\(\le_G\): every summand is orbit-equivalent to \(y\), and
+every finite sum of \(y\) is \(y\).
+Every \(z\ll_S\E(y)\) lies below one finite orbit join, by
+the countable representation of \(\E(y)\).
+Left-approximation closure \eqref{eq:left} therefore gives
+\begin{equation}\hypertarget{eq:collapse}{}\label{eq:collapse}
+ \E(y)\le_G y.
+\end{equation}
+Since \(\E\) is an invariant Cu morphism,
+\(x\le_G y\) implies \(\E(x)\le\E(y)\).
+Conversely, if \(\E(x)\le\E(y)\), then
+\[
+ x\le\E(x)\le\E(y)\le_G y.
+\]
+We have proved
+\begin{equation}\hypertarget{eq:orbit-order}{}\label{eq:orbit-order}
+ x\le_G y\quad\Longleftrightarrow\quad\E(x)\le\E(y).
+\end{equation}
+This identifies the raw ordered quotient with \(S^G\).
+
+It remains to check the auxiliary relation.
+If \(x\le_G y'\ll_Sy\), then
+\[
+ \E(x)\le\E(y')\ll_{S^G}\E(y)
+\]
+by \eqref{eq:intrinsic}.
+Conversely, suppose \(\E(x)\ll_{S^G}\E(y)\).
+Choose \(y_k\ll_Sy_{k+1}\) with supremum \(y\).
+The elements \(\E(y_k)\) increase to \(\E(y)\), so
+\(\E(x)\le\E(y_k)\) for some \(k\).
+Equation \eqref{eq:orbit-order} gives
+\(x\le_Gy_k\ll_Sy\), which is \eqref{eq:aux}.
+The ordered isomorphism is therefore a W isomorphism onto
+the Cu semigroup \(S^G\), proving the theorem.
+\end{proof}
+
+Idempotent Cu-semigroups satisfy (O5).
+In the usual (O5) test
+\(x'+y'\ll x+y\le z\), the choice of
+complement \(c=z\) gives
+\(x'+c=z=x+c\) and \(y'\ll c\).
+Thus Theorem~\ref{thm:idempotent} supplies
+a positive class within (O5), including
+nonalgebraic examples.
+
+\begin{proposition}[A nonalgebraic example]\hypertarget{prop:open-set-translation}{}\label{prop:open-set-translation}
+Let \(S=\OO(\R)\), the open subsets of
+\(\R\), with union as addition and inclusion
+as order. Let \(\Z\) act by integer
+translation. Then
+\[
+ \OO(\R)/\Z\cong\OO(\R/\Z)
+\]
+as Cu-semigroups.
+\end{proposition}
+
+\begin{proof}
+The open-set semigroup is Cu:
+increasing suprema are unions,
+compact containment is containment with
+compact closure inside the target open set,
+and each open set has a rapid exhaustion
+by relatively compact open subsets.
+Finite unions preserve these relations.
+It is countably based and idempotent.
+The invariant opens are exactly the
+inverse images of opens of \(\R/\Z\).
+That ordered correspondence preserves unions
+and hence the intrinsic way-below relation.
+Apply Theorem~\ref{thm:idempotent}.
+The only compact element of \(\OO(\R)\)
+is the empty set, so this example is
+nonalgebraic.
+\end{proof}
+
+
+\begin{remark}\hypertarget{rem:not-ambient}{}\label{rem:not-ambient}
+The inclusion \(S^G\hookrightarrow S\) need not preserve
+compact containment. Let \(S=\mathcal P(\Z)\), ordered by
+inclusion, with union as addition. This is a countably based
+algebraic Cu semigroup, whose compact elements are the finite
+subsets. Let \(\Z\) act by translations.
+Then \(S^G=\{\varnothing,\Z\}\), and its nonzero element is
+intrinsically compact, while \(\Z\not\ll_S\Z\).
+Thus Theorem \ref{thm:idempotent} cannot be restated using the
+restriction of the ambient relation.
+\end{remark}
+
+This distinction agrees with the care required in fixed-point
+constructions elsewhere in Cu theory.
+For comparison, \cite[Paragraph 7.6 and Lemma 7.7]{AVTV}
+distinguishes invariant elements from an ambient fixed-point
+Cu subsemigroup and gives a finite-group result under an
+inf-semilattice hypothesis.
+The orbit-supremum computation above uses idempotent addition,
+allows the specified infinite groups, and has the intrinsic
+relation from Remark \ref{rem:not-ambient}.
+
+\section{Ideal lattices and ordinary first-type systems}\hypertarget{sec:ideals-and-first-type}{}\label{sec:ideals-and-first-type}
+
+For countably based idempotent \(S\), every Cu ideal is
+principal. Indeed, if \(I\) is an ideal, apply
+Lemma \ref{lem:countable-join} to \(H=I\).
+Its finite joins and their increasing supremum \(x\) belong
+to \(I\), and heredity gives \(I=\{y:y\le x\}\).
+Conversely, every such principal lower interval is an ideal,
+because addition is join.
+The ideal is invariant exactly when \(x\) is invariant.
+Theorem \ref{thm:idempotent} is therefore closely related to
+the invariant-ideal correspondence in
+\cite[Proposition 10.5]{BPWZ}.
+Its proof additionally computes the quotient elements and
+their auxiliary relation; these conclusions were not inferred
+from the ideal correspondence alone.
+
+For any separable \(C^*\)-algebra whose Cu semigroup is
+idempotent, Theorem \ref{thm:idempotent} applies to every
+action, including an action of an uncountable group.
+When a purely infinite ideal model has already identified
+\(\Cu(A)\) with its ideal lattice, the result computes the
+raw quotient as the invariant ideals, with their intrinsic
+sequential compact-containment structure.
+No crossed-product ideal correspondence is assumed.
+
+There is a separate application to the stably finite first-type
+systems in the Section 16 research program.
+We state its external inputs explicitly to distinguish it
+from a consequence of the idempotent theorem.
+The thin-soft completeness theorem \cite{ThinSoft} says that
+\begin{equation}\hypertarget{eq:thin-soft-input}{}\label{eq:thin-soft-input}
+ \dim(S_{\soft})=0
+ \quad\Longrightarrow\quad
+ S/G\cong\gamma(S/G)
+\end{equation}
+for every group action when \(S\) is countably based, simple,
+nonelementary, weakly cancellative, and satisfies (O5) and (O6).
+The two-colour theorem \cite{TwoColour} supplies the
+dimension-zero hypothesis for the ordinary diagonal systems
+described next.
+
+\begin{corollary}\hypertarget{cor:first-type}{}\label{cor:first-type}
+Let
+\[
+ A=\varinjlim\bigl(M_{r_i}(C(X_i)),\phi_i\bigr)
+\]
+be a separable, simple, unital, infinite-dimensional ordinary
+diagonal system covered by \cite{TwoColour}.
+Assume its fixed-stage multiplicities tend to infinity and
+it has the scalar-point property: every nonzero finite-stage
+positive element eventually has a nonzero constant
+eigenvalue block. Then for every action of every group \(G\)
+by Cu automorphisms,
+\[
+ \Cu(A)/G\ \cong\ \gamma(\Cu(A)/G).
+\]
+For an action induced from \(A\), this is the completed
+BPWZ invariant \(\Cu_G(A)\).
+In particular, the conclusion applies to the stipulated
+Toms cube system and the ordinary simple first-type
+coordinate-and-point Villadsen systems with the stated
+growth hypotheses.
+\end{corollary}
+
+\begin{proof}
+The soft-part theorem of \cite{TwoColour} gives
+\(\dim(\Cu(A)_{\soft})=0\).
+Separability gives countable basis; simplicity and infinite
+dimensionality give the simple nonelementary setting.
+Cuntz semigroups satisfy (O5) and (O6).
+By \cite[Theorem 4.1]{EHT}, a simple unital diagonal AH
+algebra has stable rank one, so \(\Cu(A)\) is weakly
+cancellative. All hypotheses of
+\eqref{eq:thin-soft-input} hold.
+For an algebraic action, the identification with
+\(\Cu_G(A)\) is \cite[Corollary 9.10]{BPWZ}.
+\end{proof}
+
+For clarity, the scalar-point property is verified for
+the ordinary independent whole-coordinate-and-point models
+in \cite[Proposition labelled \texttt{prop:point}]{TwoColour}.
+If a nonzero positive matrix field is positive at a point,
+it is nonzero on an open neighborhood. A scalar positive
+function supported in that neighborhood is full in the
+simple limit. A sufficiently late image is nonzero at every
+fiber. If every constant branch missed its support,
+independence would allow all coordinate values to be placed
+at a common zero, giving a zero fiber. Some constant branch
+therefore meets the neighborhood and supplies a nonzero
+constant positive block of the original matrix field.
+Such a block contains a nonzero scalar projection in its
+hereditary algebra.
+The fixed-stage multiplicity hypothesis is retained
+separately; it is not replaced by simplicity alone in the
+stated corollary.
+
+The action in Corollary \ref{cor:first-type} need not
+preserve the diagonal decomposition.
+There is no amenability, outerness, or Rokhlin hypothesis,
+and no cardinality restriction on \(G\).
+Completeness is the assertion that the raw quotient has
+all required increasing suprema and the correct auxiliary
+relation. It does not by itself evaluate the action's
+orbit order numerically or identify
+\(\Cu(A\rtimes G)\).
+
+\section{Scope of the approximate-complement arguments}\hypertarget{sec:scope}{}\label{sec:scope}
+
+The preceding criteria give positive classes of nonalgebraic
+(O5) semigroups, but completeness fails in general. The
+interval tensor-flip construction in \cite{IntervalCompletion}
+gives an outer involution on a unital separable nuclear stably
+finite Jiang--Su stable \(C^*\)-algebra whose raw quotient has
+an increasing sequence with no least upper bound. Its source
+satisfies (O5) and (O6), is weakly cancellative and unperforated,
+and admits \(\Cu(\mathcal Z)\)-multiplication. Thus the
+unrestricted completeness question has a negative answer;
+the remaining task is to identify additional hypotheses
+ensuring completeness.
+
+The algebraic-order proof in
+\cite{Counterexample} lifts quotient chains using exact
+algebraic complements. The thin-soft proof in \cite{ThinSoft}
+finds such complements in a canonical thin monoid.
+In a general (O5) semigroup one only obtains
+\[
+ x'+z\le y\le x+z
+       \qquad(x'\ll x\le y).
+\]
+The lower comparison uses \(x'\), while the upper comparison
+uses \(x\). Passing through a finite chain of separate
+orbit moves has not supplied one coherent increasing
+sequence of representatives. Replacing these two bases
+by one without proof would assume the missing exact
+complement or cancellation property.
+
+The norm identity narrows a finite-group obstruction to
+roots, but does not create roots in \(S\) or prove their
+uniqueness in \(T\). The idempotent result instead works
+because orbit sums are joins.
+Neither mechanism yields a raw-completeness theorem
+for every \(\Cu(A)\).
+
+The recent dynamical construction in \cite{ACFMT}
+uses a subquotient of the compactly contained part of
+\(\Cu(A)\) and a transitive path relation, and its
+comparison with BPWZ is made in its Remark 4.12.
+Its finiteness and pure-infiniteness dichotomies do not
+supply the missing completeness assertion for the raw
+quotient used here.
+The present note contributes explicit elementary
+proofs and exact hypothesis checks within the BPWZ
+framework; its literature search is not a certification
+of first priority.
+
+These intrinsic quotient results address part of
+Gardella--Perera Problem~16.10 \cite{GP}. Completeness alone
+does not recover a crossed-product Cuntz semigroup.
+The product actions in \cite{DynamicsLoss} induce identical
+Cu actions and have different crossed-product Cu-semigroups,
+even though their raw quotients are complete. That
+representation-multiplicity obstruction is separate from
+the missing-supremum phenomenon in \cite{IntervalCompletion}.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACFMT}
+B. Armstrong, L. O. Clark, A. an Huef,
+D. Mart\'inez, and I. Tolich,
+\emph{A dichotomy for inverse-semigroup crossed products
+via dynamical Cuntz semigroups},
+arXiv:2601.07100v2, 7 July 2026.
+\href{https://arxiv.org/abs/2601.07100}{arXiv record}.
+
+\bibitem{AVTV}
+M. A. Asadi-Vasfi, H. Thiel, and E. Vilalta,
+\emph{Ranks of soft operators in nowhere scattered
+\(C^*\)-algebras}, arXiv:2310.00663.
+\href{https://arxiv.org/pdf/2310.00663}{Primary preprint}.
+The cited numbering is that of the October 2023 version.
+
+\bibitem{BPWZ}
+J. Bosa, F. Perera, J. Wu, and J. Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free
+quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{EHT}
+G. A. Elliott, T. M. Ho, and A. S. Toms,
+\emph{A class of simple \(C^*\)-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}
+{doi:10.1016/j.jfa.2008.08.001}.
+
+\bibitem{Counterexample}
+\emph{A dynamical quotient of an algebraic Cuntz semigroup
+that is not a Cuntz semigroup},
+cumulative Section 16 research manuscript, 5 November 2026.
+Complete source and independent audit are included in the
+accompanying research archive.
+
+\bibitem{ThinSoft}
+\emph{Completeness of dynamical Cuntz quotients
+with zero-dimensional soft part},
+cumulative Section 16 research manuscript, 5 November 2026,
+Theorem 1.1.
+Complete source and independent audit are included in the
+accompanying research archive.
+
+\bibitem{TwoColour}
+\emph{Covering dimension one for the Cuntz semigroups
+of Toms and Villadsen algebras},
+inherited cumulative Section 16 research manuscript,
+soft-part theorem labelled \texttt{thm:soft}.
+The source, proof, and selected independent audit are
+preserved in the accompanying research archive.
+
+
+\bibitem{GP}
+E. Gardella and F. Perera,
+\emph{The modern theory of Cuntz semigroups of \(C^*\)-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{DynamicsLoss}
+\emph{Information lost by induced Cuntz-semigroup actions:
+strongly outer examples and an explicit crossed-product calculation},
+companion manuscript in this collection.
+\href{../../../manuscripts/product-actions/main.pdf\#nameddest=thm:main}{The explicit product-action obstruction}.
+
+\bibitem{IntervalCompletion}
+\emph{Completing a pointwise tensor-flip Cuntz quotient},
+companion manuscript in this collection.
+\href{../interval-flip-dynamical-completion/main.pdf\#nameddest=thm:main}{The completed interval quotient and the missing raw supremum}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,661 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Nonconvex affine fibers of the thin Cuntz cone},pdfsubject={Localized clutching buffers and an obstruction to trace-halfspace models}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\thb}{\theta}
+\newcommand{\alg}{\mathrm{alg}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.12em}
+\title{Nonconvex affine fibers of the thin Cuntz cone\\
+\large Localized clutching buffers and the limits of trace-halfspace models}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For simple positive-tail diagonal AH algebras built from cubes,
+let $H$ be the Grothendieck group of the soft thin Cuntz classes,
+let $K$ be its trace kernel, and let $J$ be the canonical affine
+rank section.  We prove that, for a fixed $k\in K$, the set of
+continuous affine functions $f$ for which $J(f)+k$ is positive
+need not be convex.  Three strictly positive affine functions
+can belong to this set while their average lies at positive
+distance from its closure.  The construction uses a quaternionic
+clutching pair.  A rank-two scalar buffer supported in any one
+of three disjoint balls removes its finite-stage obstruction,
+whereas the average buffer has rank below the surviving global
+Chern cost.  Simultaneous thin approximation transfers these
+three comparisons to one fixed trace-zero group element.
+Such examples occur arbitrarily close to zero in the scalar
+gauge.  Thus even trace-dependent affine halfspace inequalities
+cannot describe these positivity fibers in general.
+This is an obstruction to a proposed ordered model, not a full
+calculation of the Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{The setting and the result}
+
+Consider a simple inductive limit of the following ordinary
+diagonal cube system.  For positive integers $n_i$, $i\geq2$, put
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{h=2}^i n_h,\qquad
+ Q_i=\prod_{h=2}^i(n_h+h),\qquad r_i=4Q_i,
+\]
+and set
+\[
+ X_i=[0,1]^{6C_i},\qquad A_i=M_{r_i}(C(X_i)).
+\]
+The map $A_{i-1}\to A_i$ has the $n_i$ independent coordinate
+projections, each once, and $i$ point evaluations as its diagonal
+eigenvalue maps.  Assume that the evaluations make
+$A=\varinjlim A_i$ simple and that
+\begin{equation}\hypertarget{eq:tail}{}\label{eq:tail}
+ \theta=\lim_i C_i/Q_i>0.
+\end{equation}
+These are the positive-tail cube systems considered in
+\cite{Toms,PC}.  The hypotheses are compatible.
+Write
+\[
+ c_{i,j}=C_j/C_i,\quad
+ M_{i,j}=Q_j/Q_i,\quad
+ \eta_{i,j}=c_{i,j}/M_{i,j},\quad
+ \eta_i=\lim_j\eta_{i,j}=\theta Q_i/C_i.
+\]
+Then $\eta_i>0$ and $\eta_i\to1$.
+
+We specify the structural inputs used below.
+The stable-rank-one theorem for simple diagonal AH algebras is
+\cite{EHT}.  The soft part of $\Cu(A)$ has dimension zero by the
+diagonal refinement theorem of \cite{D}; the thin-basis theorem
+of Thiel--Vilalta \cite[Theorem~7.8]{TV} therefore applies.
+In particular, every soft class is an increasing supremum of
+soft thin classes, and one can choose a rapidly increasing
+sequence.  An element $x$ is \emph{thin} if
+$x\ll x+z$ for every nonzero $z$.
+Soft thin classes have finite continuous affine rank on $T(A)$
+\cite[Example~6.5]{TV}.
+
+Let $M$ be the monoid consisting of zero and the soft thin
+classes, and let $H=G(M)$.  Thin cancellation makes $M\to H$
+injective.  A thin element compactly contained in a soft thin
+target has a nonzero soft thin complement; equivalently,
+\begin{equation}\hypertarget{eq:thincomplement}{}\label{eq:thincomplement}
+ x\ll y\quad\Longleftrightarrow\quad
+ y=x+z\text{ for some }z\in M\setminus\{0\},
+ \qquad x,y\in M\setminus\{0\}.
+\end{equation}
+These are the thin-complement and algebraic-order results of
+\cite[Proposition~6.13, Theorem~6.16 and Proposition~7.3]{TV}.
+
+The scalar rank retract of \cite{R} supplies additive classes
+$j(f)$ for strictly positive lower semicontinuous affine rank
+functions.  It preserves order, and $j(f)$ is thin when $f$ is
+finite and continuous.  It sends the constant $t>0$ to
+\[
+ \beta_t=\sup\{qu:0\leq q<t,\ q\in G\},\qquad
+ u=[1_A],\qquad G=\bigcup_i r_i^{-1}\Z,
+\]
+where $qu$ denotes the canonical constant compact projection
+class.  The group-level section is
+\[
+ J:\Aff(T(A))\longrightarrow H,\qquad
+ J(f)=[j(f+R)]-[\beta_R]\quad(R>\|f\|_\infty).
+\]
+Let $\rho:H\to\Aff(T(A))$ be the rank map and
+$K=\ker\rho$.  The scalar gauge is
+\begin{equation}\hypertarget{eq:gauge}{}\label{eq:gauge}
+ \ell(h)=\inf\{r>0:J(r)+h\in M,\ J(r)-h\in M\}.
+\end{equation}
+It is a separated group metric, and $J$ is isometric for the
+supremum norm \cite{G}.  These facts concern a canonical
+section and do not assume that ranks determine all Cuntz classes.
+
+For $k\in K$, define the affine positivity fiber
+\begin{equation}\hypertarget{eq:Uk}{}\label{eq:Uk}
+ U_k=\{f\in\Aff(T(A)):J(f)+k\in M\setminus\{0\}\}.
+\end{equation}
+Every function in $U_k$ is strictly positive, because it is
+the rank of a nonzero thin class.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There are a nonzero $k\in K$ and strictly positive finite
+continuous affine functions $F_1,F_2,F_3$ such that
+\[
+ F_l\in U_k\quad(l=1,2,3),\qquad
+ \overline F=\frac{F_1+F_2+F_3}{3}
+       \notin\overline{U_k}.
+\]
+The closure is in the supremum norm, and in fact an open ball
+of positive radius around $\overline F$ misses $U_k$.
+Such examples can be chosen with $\ell(k)$ arbitrarily small.
+\end{theorem}
+
+Thus even the closure of $U_k$ need not be convex.
+The element $k$ is fixed for the three vertices in each example;
+the small-gauge assertion allows $k$ to vary between examples.
+
+\section{The clutching pair and its scalar obstruction}
+
+Let $Y=S^4=\mathbb H P^1$, and let $E$ be its tautological
+quaternionic line bundle, regarded as a complex rank-two
+subbundle of $\thb^4$.  Write $P_E$ for its projection.  Its
+Chern classes satisfy
+\begin{equation}\hypertarget{eq:chern}{}\label{eq:chern}
+ c_1(E)=0,\qquad c_2(E)=v,
+\end{equation}
+where $v$ generates $H^4(S^4;\Z)$.
+For example, the sphere-bundle Gysin sequence for
+$S^7\to S^4$ identifies the Euler class with a generator,
+and the complex top Chern class is that Euler class.
+
+Let $D_-$ be the closed lower hemisphere and $H_+$ the open
+upper hemisphere.  Choose a unit section of $E$ away from
+the north pole and let $e$ be its line projection.
+Choose a height function $f:Y\to[0,1]$ which vanishes on
+$D_-$, is positive on $H_+$, and is one near the north pole.
+Define
+\begin{equation}\hypertarget{eq:fields}{}\label{eq:fields}
+ a_Y=e+f(P_E-e),\qquad
+ b_Y=\operatorname{diag}(1,f,0,0),
+\end{equation}
+interpreting $a_Y=P_E$ where $f=1$ near the pole.
+These are continuous.  Both have eigenvalues $1,f,0,0$;
+their ranges have rank one on $D_-$ and rank two on $H_+$.
+The range bundles are trivial on both individual strata.
+Their compatibility is the quaternionic clutching studied
+in \cite[Example~6.2 and Proposition~6.3]{RT}.
+
+Embed a small round copy of $Y$ in the interior of $X_i$,
+using five coordinate directions.  Its normal bundle is
+trivial.  Choose a tubular neighborhood $Y\times B$ and a
+continuous normal scalar function $h$ which is one near
+the zero section, positive exactly on a smaller normal ball
+$B_0$, and zero outside a compact subset of $B$.
+Pull back \eqref{eq:fields}, multiply both fields by $h$,
+and extend by zero.  This gives positive contractions
+$a,b\in A_i$ in a fixed rank-four corner.  Write
+$a_\infty,b_\infty$ for their limit Cuntz classes.
+
+The following lower bound is the part of the exact
+clutching threshold from \cite{CR} needed here.  We include
+the proof so that the quantitative obstruction is explicit.
+
+\begin{lemma}\hypertarget{lem:cost}{}\label{lem:cost}
+For $0\leq s<\eta_i/r_i$ one has
+\[
+ b_\infty\not\leq a_\infty+\beta_s,
+\]
+where $\beta_0=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\nu_{i,j}$ assign mass $M_{i,j}^{-1}$ to each constant
+eigenvalue map from stage $i$ to stage $j$, with multiplicity.
+The measures increase to a finite measure $\nu_i$ in total
+variation: their masses are $1-\eta_{i,j}$.
+For $0<\varepsilon<1/2$, put
+\[
+ L_\varepsilon=
+ \int_{X_i}\bigl(\rank a(x)-\rank(b(x)-\varepsilon)_+\bigr)
+             \,d\nu_i(x).
+\]
+The integrand lies between zero and two and decreases to zero
+as $\varepsilon\downarrow0$, because $a,b$ have identical
+eigenvalues.  Hence $L_\varepsilon\to0$.
+Choose $\varepsilon$ with
+$L_\varepsilon<\eta_i-sr_i$.
+
+If the claimed noncomparison failed and $s>0$, a cutoff at
+$\varepsilon/2$, scalar compact approximation to $\beta_s$,
+and a further finite-stage cutoff would give at some stage $j$
+\[
+ (b_j-\varepsilon)_+\precsim
+       a_j\oplus\thb^{tr_j},\qquad 0\leq t<s.
+\]
+For $s=0$, use $t=0$ and no scalar summand.
+The two cutoffs justify finite-stage reflection of the
+comparison.
+
+Restrict to the product core $Y^{c_{i,j}}$.
+If $B_j$ is the total rank of the target point blocks and
+$B'_j$ the rank of the source cutoff point blocks, the source
+contains a trivial projection of rank $c_{i,j}+B'_j$.
+The target is contained in
+\[
+ P_j\oplus\thb^{tr_j},\qquad
+ P_j=\bigoplus_{q=1}^{c_{i,j}}\pi_q^*E\oplus\thb^{B_j}.
+\]
+By \eqref{eq:chern}, its Chern class in index $2c_{i,j}$
+is the nonzero product of the degree-four generators.
+The trivial source projection would have a complement of
+rank $c_{i,j}+B_j-B'_j+tr_j$ with that same Chern class.
+Therefore
+\[
+ B_j-B'_j+tr_j\geq c_{i,j}.
+\]
+On the other hand,
+\[
+ \frac{B_j-B'_j}{M_{i,j}}\leq L_\varepsilon.
+\]
+Divide the preceding rank inequality by $M_{i,j}$ and use
+$r_j=r_iM_{i,j}$ and $\eta_{i,j}\geq\eta_i$.
+The result is $L_\varepsilon+tr_i\geq\eta_i$, contrary to
+the choice of $\varepsilon$.
+\end{proof}
+
+\section{A buffer in any one upper ball}
+
+For a positive field $d$, write $H_d$ for its range Hilbert
+module.  We use the standard Hilbert-module description of
+Cuntz comparison \cite{CEI}.  An isometric module embedding
+implies Cuntz comparison, without a stable-rank-one assumption.
+
+\begin{lemma}\hypertarget{lem:buffer}{}\label{lem:buffer}
+Let $U$ be a small open round four-ball with
+$\overline U\subset H_+$.  Then there is an isometric
+$C(S^4)$-module embedding
+\begin{equation}\hypertarget{eq:localembedding}{}\label{eq:localembedding}
+ H_{b_Y}\longrightarrow H_{a_Y}\oplus C_0(U)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First choose a unitary frame of $E$ on
+$Y\setminus U$ whose first vector agrees with the retained
+unit section $e$ over $D_-$.
+Here and below, agreement with $e$ means agreement with its
+chosen unit vector, not just its line projection.
+We justify this relative choice.
+The space $Y\setminus U$ is a closed four-ball, so $E$ is
+trivial there.  Over the contractible lower hemisphere the
+chosen first vector extends to a full frame.
+The inclusion
+\[
+ D_-\hookrightarrow Y\setminus U
+\]
+is a cofibration: the lower hemisphere is a closed
+codimension-zero submanifold with a collar in $Y\setminus U$.
+Both spaces are contractible, so the inclusion is also a
+homotopy equivalence and therefore a strong deformation
+retract.  In any initial trivialization of $E$ on
+$Y\setminus U$, the lower frame is a map $D_-\to U(2)$.
+Composing it with this retraction extends the frame as
+required.
+
+On $Y\setminus U$ the resulting frame identifies
+$H_{b_Y}$ with $H_{a_Y}$.  On $D_-$ it sends the first
+source line to the retained line of $a_Y$; on the upper
+part both modules have the full rank-two fiber.
+Choose another trivialization of $E$ on the closed ball
+$\overline U$.  In that trivialization the boundary
+identification, augmented by two zero coordinates, is a map
+\[
+ \partial U=S^3\longrightarrow V_2(\C^4).
+\]
+The Stiefel manifold $V_2(\C^4)$ is four-connected.
+For instance, the frame-forgetting sphere fibrations give
+that $V_n(\C^N)$ is $2(N-n)$-connected.
+The boundary two-frame therefore extends over $\overline U$.
+Use the extension as an isometric embedding of the full
+rank-two source over $U$ into $E\oplus\thb^2$.
+
+The last two coordinates vanish on $\partial U$, since
+the prescribed boundary frame had that property.
+They thus belong to $C_0(U)^2$, rather than to unrestricted
+global free summands.  The two embeddings agree on the
+boundary and assemble continuously.
+At the rank-changing equator, the outside frame agrees
+with the retained first line, while the second source
+coordinate vanishes with its open upper-hemisphere support.
+Thus the assembled map takes every source section into
+the target module and preserves its inner product.
+This proves \eqref{eq:localembedding}.
+\end{proof}
+
+Choose three balls $U_1,U_2,U_3$ as in the lemma with pairwise
+disjoint closures.  In the tubular neighborhood put
+\[
+ \Omega_l=U_l\times B_0\subset X_i,\qquad l=1,2,3.
+\]
+Their closures are pairwise disjoint and contained in the
+larger tubular neighborhood.  Pulling back the embeddings
+of Lemma~\ref{lem:buffer} and multiplying the whole module
+by the common normal support gives
+\begin{equation}\hypertarget{eq:threeembeddings}{}\label{eq:threeembeddings}
+ b_\infty\leq a_\infty+z_l,\qquad
+ z_l=[C_0(\Omega_l)^2].
+\end{equation}
+More explicitly, the isometry has norm one in each fiber.
+Sections of both original modules vanish at the boundary
+of the normal support.  Their images do too, and the
+additional coordinates vanish both at $\partial U_l$ and
+at that normal boundary.  They are exactly sections of
+$C_0(\Omega_l)^2$.  Hence extension by zero to the cube
+preserves the actual module embedding.
+
+\section{Three affine comparisons and a failed average}
+
+Choose the stage $i$ sufficiently late that $\eta_i>2/3$.
+Choose continuous functions
+$\psi_l:X_i\to[0,1]$ which are one on
+$\overline{\Omega_l}$ and have pairwise disjoint supports.
+Then $\sum_l\psi_l\leq1$.
+For $\tau\in T(A)$, let $\mu_\tau$ be the probability
+measure describing the restriction of $\tau$ to $A_i$,
+with the normalized matrix trace.  In particular,
+\begin{equation}\hypertarget{eq:zrank}{}\label{eq:zrank}
+ \widehat z_l(\tau)=
+       \frac2{r_i}\mu_\tau(\Omega_l).
+\end{equation}
+The factor $r_i^{-1}$ is essential: $z_l$ has two scalar
+matrix lines, not two copies of the unit of $A_i$.
+
+Choose $\varepsilon>0$ with
+\begin{equation}\hypertarget{eq:s0}{}\label{eq:s0}
+ s_0=\frac2{3r_i}+\varepsilon<\frac{\eta_i}{r_i},
+\end{equation}
+and define
+\begin{equation}\hypertarget{eq:fi}{}\label{eq:fi}
+ f_l(\tau)=\frac2{r_i}
+             \int_{X_i}\psi_l\,d\mu_\tau+\varepsilon.
+\end{equation}
+These functions are finite, continuous, affine, and strictly
+positive.  Since $z_l$ is an elementary scalar module, it
+belongs to the canonical rank retract.  Equations
+\eqref{eq:zrank}--\eqref{eq:fi} give
+$\widehat z_l+\varepsilon\leq f_l$; order in that retract
+therefore gives
+\[
+ z_l\leq j(f_l).
+\]
+Consequently
+\begin{equation}\hypertarget{eq:threecomparisons}{}\label{eq:threecomparisons}
+ b_\infty\leq a_\infty+j(f_l),\qquad l=1,2,3.
+\end{equation}
+But, writing $\bar f=(f_1+f_2+f_3)/3$, we have
+\begin{equation}\hypertarget{eq:averagebound}{}\label{eq:averagebound}
+ \bar f\leq\frac2{3r_i}+\varepsilon=s_0.
+\end{equation}
+
+Choose $\delta>0$ and $s$ such that
+\[
+ s_0+2\delta<s<\eta_i/r_i.
+\]
+The rank section and \eqref{eq:averagebound} give
+$j(\bar f)+\beta_{2\delta}\leq\beta_s$.
+Lemma~\ref{lem:cost} therefore yields
+\begin{equation}\hypertarget{eq:averagefails}{}\label{eq:averagefails}
+ b_\infty\not\leq
+      a_\infty+j(\bar f)+\beta_{2\delta}.
+\end{equation}
+Thus the average affine buffer fails even after a fixed
+positive scalar increment.
+
+\section{One fixed thin-group element}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The classes $a_\infty,b_\infty$ are noncompact and soft.
+For example, surviving coordinate traces give different
+fiber-rank values inside and outside their tubular support,
+whereas compact projection classes in the cube limit have
+constant trace rank.
+Take a rapidly increasing thin basis $(b_q)$ with
+supremum $b_\infty$.
+By \eqref{eq:averagefails}, some element $b'=b_q$ satisfies
+\begin{equation}\hypertarget{eq:thinwitness}{}\label{eq:thinwitness}
+ b'\not\leq a_\infty+j(\bar f)+\beta_{2\delta}.
+\end{equation}
+Choose a later basis element $b''$ with
+$b'\ll b''\ll b_\infty$.
+Let $(a_p)$ be an increasing thin basis with supremum
+$a_\infty$.  For each $l$, \eqref{eq:threecomparisons} gives
+\[
+ b''\ll a_\infty+j(f_l)
+       =\sup_p\bigl(a_p+j(f_l)\bigr).
+\]
+Choose a common $p$ sufficiently large for all three
+comparisons, and write $a'=a_p$.
+Then
+\[
+ b'\ll a'+j(f_l),\qquad l=1,2,3.
+\]
+By thin complementation \eqref{eq:thincomplement}, there
+are nonzero soft thin classes $z'_l$ with
+\begin{equation}\hypertarget{eq:complements}{}\label{eq:complements}
+ b'+z'_l=a'+j(f_l).
+\end{equation}
+
+The ranks of $a'$ and $b'$ are finite and continuous.
+Set
+\begin{equation}\hypertarget{eq:k}{}\label{eq:k}
+ g=\widehat{a'}-\widehat{b'},\qquad
+ k=[a']-[b']-J(g)\in K,\qquad F_l=f_l+g.
+\end{equation}
+Equation \eqref{eq:complements} gives
+\[
+ J(F_l)+k=[z'_l]\in M\setminus\{0\}.
+\]
+Moreover, $F_l=\widehat{z'_l}$ is strictly positive and
+continuous.  Hence $F_l\in U_k$.
+
+Their average is $\overline F=\bar f+g$.
+Even $J(\overline F+2\delta)+k$ cannot belong to $M$.
+Otherwise
+\[
+ [a']-[b']+J(\bar f)+J(2\delta)\in M.
+\]
+Since $M$ embeds in its Grothendieck group, this would
+give a positive complement and therefore
+\[
+ b'\leq a'+j(\bar f)+\beta_{2\delta}
+       \leq a_\infty+j(\bar f)+\beta_{2\delta},
+\]
+contrary to \eqref{eq:thinwitness}.
+If the group element were zero, equality would give the
+same contradiction.
+
+Suppose now that $F\in U_k$ and
+$\|F-\overline F\|_\infty<\delta$.
+Then $\overline F+\delta-F$ is strictly positive.
+Adding its canonical thin class to $J(F)+k$ would give
+$\overline F+\delta\in U_k$, and adding $\beta_\delta$
+would give $\overline F+2\delta\in U_k$, a contradiction.
+Thus the open ball of radius $\delta$ around
+$\overline F$ misses $U_k$.
+The closure is nonconvex, since it contains all three
+vertices but does not contain their average.
+
+Finally, $k\ne0$, because $U_0$ is exactly the strictly
+positive continuous affine cone and is convex.
+The small-gauge assertion follows from the next corollary.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:small}{}\label{cor:small}
+For the construction at stage $i$ one can arrange
+\[
+ 0<\ell(k)\leq\frac6{r_i},\qquad
+ 0<\|F_l\|_\infty\leq\frac4{r_i}+\varepsilon.
+\]
+Consequently nonconvex affine fibers occur for nonzero
+kernel elements arbitrarily close to zero.
+\end{corollary}
+
+\begin{proof}
+The fields $a,b$ lie in a fixed rank-four matrix corner.
+Thus $a',b'\leq q_{4/r_i}$, the corresponding constant
+compact projection class.
+For every $\zeta>0$ they are compactly contained in
+$\beta_{4/r_i+\zeta}$.
+Their thin complements imply
+\[
+ J(4/r_i+\zeta)\pm([a']-[b'])\in M.
+\]
+Hence $\ell([a']-[b'])\leq4/r_i$.
+Every normalized rank of $a'$ or $b'$ lies in
+$[0,2/r_i]$, since each original field has fiber rank
+at most two.  Thus $\|g\|_\infty\leq2/r_i$.
+The triangle inequality and the isometry of $J$ give
+$\ell(k)\leq6/r_i$.
+Likewise \eqref{eq:fi} gives
+$F_l\leq4/r_i+\varepsilon$.
+The ranks $r_i$ tend to infinity, and the construction
+applies at every sufficiently late stage.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:midpoint}{}\label{cor:midpoint}
+For the same element $k$ there are two strictly positive
+finite continuous affine functions $P,Q\in U_k$ whose
+midpoint lies at positive distance from $\overline{U_k}$.
+\end{corollary}
+
+\begin{proof}
+A closed midpoint-convex subset of a normed real vector
+space is convex: repeated midpoint operations give all
+dyadic convex combinations, and closure gives their limits.
+Since $\overline{U_k}$ is closed and nonconvex, there are
+$P_0,Q_0\in\overline{U_k}$ with
+$(P_0+Q_0)/2\notin\overline{U_k}$.
+Its distance from that closed set is positive.
+Approximate $P_0,Q_0$ by $P,Q\in U_k$ closely enough to
+retain a positive distance for their midpoint.
+Membership in $U_k$ makes both approximating functions
+strictly positive.
+\end{proof}
+
+\section{Consequences for proposed cone models}
+
+The fibers $U_k$ are open and upward closed in the pointwise
+order, despite their possible nonconvexity.
+For openness, every nonzero thin class algebraically
+dominates a small scalar class $\beta_\epsilon$;
+this follows from scalar compact coinitiality and
+\eqref{eq:thincomplement}.
+Small changes of an affine rank function can then be
+absorbed by that scalar margin.
+If $F\in U_k$ and $G\geq F$, subtract such a small scalar
+margin from $J(F)+k$ and add the strictly positive
+canonical class $j(G-F+\epsilon)$.
+This proves $G\in U_k$ even when $G-F$ has zeros.
+
+For the element $k$ in Theorem~\ref{thm:main}, no family
+of real thresholds $c_k(\tau)$ can satisfy
+\[
+ J(f)+k\in M\setminus\{0\}
+ \quad\Longleftrightarrow\quad
+ f(\tau)>c_k(\tau)\text{ for every }\tau\in T(A).
+\]
+The right side is convex, whereas the left side is not.
+The same argument excludes arbitrary intersections of
+affine halfspaces, including descriptions with non-strict
+inequalities.  The robust separation from the closure
+also excludes a description obtained merely by closing
+such a convex set.
+
+The obstruction comes from compatible rank-changing
+geometry.  A rank-two buffer in any one of three disjoint
+balls removes the same Hopf clutching, but averaging their
+affine ranks leaves less than the surviving global
+comparison cost.
+The passage to \eqref{eq:k} preserves these different
+geometric choices for one fixed trace-zero element.
+The result does not rule out nonlinear or disjunctive
+trace-dependent descriptions, or descriptions retaining
+the full compatible rank-ordered family.
+It supplies no full computation of $\Cu(A)$.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{EHT}
+G. A. Elliott, T. M. Ho and A. S. Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert C*-modules over a commutative C*-algebra},
+Proc. Lond. Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://doi.org/10.1112/plms/pdq017}{doi:10.1112/plms/pdq017};
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+
+\bibitem{Toms}
+A. S. Toms,
+\emph{On the classification problem for nuclear C*-algebras},
+Ann. of Math. (2) \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\bibitem{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+
+\bibitem{D}
+\emph{Covering dimension one for the Cuntz semigroups of
+Toms and Villadsen algebras},
+companion research paper, 5 November 2026.
+Source: \href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+
+\bibitem{R}
+\emph{A scalar-rank retract for diagonal AH algebras:
+an exact model and a split Jiang--Su stabilization map},
+companion research paper, 5 November 2026.
+Source: \href{../scalar_rank_retract/main.pdf}{\emph{A scalar-rank retract for diagonal AH algebras: an exact model and a split Jiang--Su stabilization map}}.
+
+\bibitem{G}
+\emph{The abstract multiplier $K_0$ group of a nonregular
+Villadsen algebra: Thin Cuntz classes, completeness, and
+maximal divisible torsion},
+companion research paper, 5 November 2026.
+Source: \href{../../torsion-and-multipliers/canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier K\_0 group of a nonregular Villadsen algebra Thin Cuntz classes, completeness, and maximal divisible torsion}}.
+
+\bibitem{PC}
+\emph{Persistent clutching beyond constant-rank bundle data:
+A comparison obstruction in Toms cube systems},
+companion research paper, 5 November 2026.
+Source: \href{../persistent_rank_stratum_clutching/main.pdf}{\emph{Persistent clutching beyond constant-rank bundle data A comparison obstruction in Toms cube systems}}.
+
+\bibitem{CR}
+\emph{A one-sided completion for constant-rank Cuntz classes:
+Scalar localization and a trace-localized obstruction},
+companion research paper, 5 November 2026.
+Source: \href{../constant_rank_cu_completion/main.pdf}{\emph{A one-sided completion for constant-rank Cuntz classes Scalar localization and a trace-localized obstruction}}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

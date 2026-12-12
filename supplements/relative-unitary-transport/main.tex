@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\title{Relative unitary transport and exact inactive kernels\\Mathematical supplement}
+\author{}
+\date{December 2026}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Editorial introduction}\hypertarget{editorial-introduction}{}\label{editorial-introduction}
+
+These supporting mathematical notes preserve the product-transport construction, suspension-natural gauge homotopy and the exact kernel calculations cited in the six-field proof. Intermediate calculations are retained within their stated scope: computation of a universal cokernel does not identify a particular geometric class with zero. Their relation to the completed projected-puncture construction is recorded in the companion supplement.
+
+The sources were developed in an AI-assisted research program and retain their stated mathematical assumptions. Internal acceptance is not external peer review. These supplementary proofs are assembled for an independent repository audit; no new mathematical audit was performed during editorial consolidation. The current overview governs the final Section 16 status.
+
+\section{The exact product-transport defect in the five-factor construction}\hypertarget{result-the-exact-product-transport-defect-in-the-five-factor-construction}{}\label{result-the-exact-product-transport-defect-in-the-five-factor-construction}
+
+Research record, 2026-11-06. The factorization below is proved. Its vanishing or absorption has not been proved. In particular this record does not assert a five-factor comparison theorem.
+
+Use the natural subgroup-preserving family \(H_V\) constructed in \texttt{once suspended gauge and natural transport}. Fix two disjoint outside complex two-planes \(V_l,V_m\), sharing only the distinguished free buffer line. Put \(V=V_l\oplus V_m\). The gauge \(w(x)\), \(x\in S^{19}\), acts in a separate four-plane plus that same buffer. Thus every unitary below acts in \(\mathbb C^4\oplus V\oplus\mathbb C\), of complex dimension nine.
+
+For \(g\in U(V_l\oplus\mathbb C)\) and \(h\in U(V_m\oplus\mathbb C)\), write \(H(g,t)\) for the larger family \(H_V(x,g,t)\). Its restrictions to the two smaller groups agree exactly with their smaller families. The commutator identity is
+
+\[
+ [w,gh]=[w,g]\,g[w,h]g^{-1}.
+\tag{1}
+\]
+
+Define a based loop, using a pointwise quotient rather than a concatenated path followed by its reverse,
+
+\[
+ D(x,g,h,t)=H(gh,t)
+       \bigl(H(g,t)\,gH(h,t)g^{-1}\bigr)^{-1}.
+\tag{2}
+\]
+
+Both endpoints of (2) equal the identity, by (1) at \(t=0\) and by the terminal values of \(H\) at \(t=1\). The loop is the identity for the basepoint of \(S^{19}\).
+
+Let \(k_l\in U(V_l)\) fix the buffer. It commutes with \(h\) and with every value of \(H(h,t)\): the latter assertion uses the proved subgroup preservation, not merely the endpoint values. Right-stabilizer invariance then gives
+
+\[
+ H(gk_lh,t)=H(ghk_l,t)=H(gh,t),\qquad H(gk_l,t)=H(g,t).
+\]
+
+Consequently (2) is unchanged by \(g\mapsto gk_l\). Similarly it is unchanged by \(h\mapsto hk_m\), \(k_m\in U(V_m)\). If \(g\) itself lies in \(U(V_l)\), both numerator and denominator in (2) equal \(H(h,t)\), pointwise in time; the analogous assertion holds when \(h\in U(V_m)\). Therefore (2) descends to a based map
+
+\[
+ S^{19}\wedge\bigl(U(3)/U(2)\bigr)
+          \wedge\bigl(U(3)/U(2)\bigr)\wedge S^1
+       \cong S^{30}\longrightarrow U(9).
+\tag{3}
+\]
+
+Denote its class by \(\delta\in\pi_{30}U(9)\). This definition requires no global lift of a nontrivial seed \(S^6\to S^5\) to \(U(3)\): the right-coset calculation precedes all seed substitutions.
+
+Substituting the two actual last-column seed maps \(\eta_5:S^6\to S^5\) gives the defect
+
+\[
+ \delta\circ
+ (1_{S^{19}}\wedge\eta_5\wedge\eta_5\wedge1_{S^1})
+ \in\pi_{32}U(9).
+\tag{4}
+\]
+
+Up to the harmless sphere-coordinate sign, the intervening map \(S^{32}\to S^{30}\) represents the stable class \(\eta^2\). Thus (4) is precisely \(\delta\eta^2\), and it is killed by two. Neither this order bound nor the separate surjectivity \(\pi_{33}U(9)\to\pi_{33}U(11)\) proves that (4) vanishes.
+
+The ambient last-column projection sends \(\delta\) to \(\pi_{30}S^{17}\cong\pi_{13}^S\cong\mathbb Z/3\). In particular its two-primary component lifts to \(U(8)\), by the unitary fibration. That lift does not yet fix the precise source blocks required by the five-factor face prescription, and has not been used as an absorption claim.
+
+For reference, the last column of the product of the two outside operations has a concrete formula. If \(v_l=(u_l,z_l)\in V_l\oplus\mathbb C\) and \(v_m=(u_m,z_m)\in V_m\oplus\mathbb C\), then
+
+\[
+ \mu(v_l,v_m)=(z_m u_l,u_m,z_lz_m)
+                 \in S(V_l\oplus V_m\oplus\mathbb C).
+\tag{5}
+\]
+
+The pointwise formula (5) is useful for a possible Hopf-construction or Toda-bracket calculation of (3), but no such identification has yet been proved. In particular, a plausible stable \(\eta\)-description of a Hopf construction on (5) must not be substituted for an actual relative-boundary nullhomotopy.
+
+The remaining geometric obligation is to choose the product transport on the pair-parameter cylinder with exactly the prescribed concatenated transports at its two endpoints, and with the smaller angular-face families fixed. If (4) vanishes in a subgroup that preserves those frames, it supplies the relevant homotopy of homotopies. Otherwise a separate support-compatible gauge routing or partial-frame extension would be needed. That obligation is not resolved by this argument in the saved handoff.
+
+\section{Once-suspended gauge vanishing and natural subgroup-preserving transport}\hypertarget{result-once-suspended-gauge-vanishing-and-natural-subgroup-preserving-transport}{}\label{result-once-suspended-gauge-vanishing-and-natural-subgroup-preserving-transport}
+
+Research record, 2026-11-06. The EHP calculation is independently passed by root and the Moore agent. The point-set consequence below is a proved construction; its application to all five-factor shared facets is still unresolved.
+
+\subsection{A stronger unstable vanishing}\hypertarget{a-stronger-unstable-vanishing}{}\label{a-stronger-unstable-vanishing}
+
+Let \(w\in\pi_{19}U(5)\) be the integral order-two class used to absorb the three-factor coherence obstruction. Write \(p:U(5)\to S^9\) for the last-column map. Oguchi's original Lemma 6.4(1), printed page 95, gives at the prime two
+
+\[
+ p_*w=4\sigma_9\nu_{16}.
+\]
+
+We prove the integral equality
+
+\[
+ \Sigma(p_*w)=0\quad\text{in }\pi_{20}S^{10}.
+\tag{1}
+\]
+
+The classical stable product \(\sigma\nu\) vanishes. The argument treats primary source is Dugger--Isaksen, *Motivic Hopf elements and relations*, New York J. Math. 19 (2013), 823--871, Theorem 1.4 on printed page 826: its \(\nu\sigma=0\) relation gives the classical relation under complex realization, discussed in Section 2.1 on page 829. Graded commutativity gives the reversed product. The original PDF is preserved as \texttt{sources/\allowbreak{}dugger\_\allowbreak{}isaksen\_\allowbreak{}motivic\_\allowbreak{}hopf\_\allowbreak{}2013.pdf}; the displayed theorem was visually inspected in \texttt{sources/\allowbreak{}dugger\_\allowbreak{}hopf\_\allowbreak{}p826-04.png}.
+
+Put \(y=\sigma_{10}\nu_{17}\in\pi_{20}S^{10}_{(2)}\). The group \(\pi_{22}S^{12}\) is in the injective stable range, so \(E^2y=0\). The metastable EHP sequences give
+
+\[
+\begin{aligned}
+\ker\bigl(E:\pi_{21}S^{11}\to\pi_{22}S^{12}\bigr)
+ &\subseteq \langle[\iota_{11},\iota_{11}]\rangle,\\
+\ker\bigl(E:\pi_{20}S^{10}\to\pi_{21}S^{11}\bigr)
+ &=\operatorname{im}\bigl(P:\pi_{22}S^{21}\to\pi_{20}S^{10}\bigr).
+\end{aligned}
+\]
+
+The odd-dimensional Whitehead square in the first line is killed by two, by anti-commutativity. The domain in the second line is \(\pi_{22}S^{21}\cong\mathbb Z/2\). Consequently \(2Ey=0\), then \(2y\) lies in a subgroup killed by two, and \(4y=0\). Suspending Oguchi's formula proves (1) after localization at two. Since \(w\) is an integral order-two class, its image has no odd-primary component, so (1) holds integrally. This argument does not require identifying either EHP kernel exactly or asserting that either Whitehead square is nonzero.
+
+\subsection{A natural family of commutator nullhomotopies}\hypertarget{a-natural-family-of-commutator-nullhomotopies}{}\label{a-natural-family-of-commutator-nullhomotopies}
+
+Represent \(p_*w\) by a based map \(u:S^{19}\to S^9\). Fix one based nullhomotopy
+
+\[
+ N_t:S^{19}\wedge S^1\longrightarrow S^9\wedge S^1,
+ \qquad N_0=u\wedge1,\quad N_1=*.
+\tag{2}
+\]
+
+Let \(V\) be a finite-dimensional complex inner-product space. The last column sphere of \(U(V\oplus\mathbb C)\), based at its distinguished buffer vector, admits the natural stereographic model
+
+\[
+ S(V\oplus\mathbb C)\cong(\mathbb R\oplus V)^+
+                          \cong S^1\wedge V^+.
+\tag{3}
+\]
+
+Here \(+\) denotes one-point compactification. The real coordinate is the remaining buffer-phase coordinate after stereographic projection. These identifications commute with unitary maps of \(V\) and with isometric inclusions of complex subspaces, and use the same real coordinate in every dimension.
+
+Smash (2) with \(1_{V^+}\). Via (3) this gives a nullhomotopy of \(u\wedge1_{S(V\oplus\mathbb C)}\) that is natural in \(V\). In particular, if \(V_0\subseteq V\), its restriction to \(S^{19}\wedge S(V_0\oplus\mathbb C)\) takes values in \(S^9\wedge S(V_0\oplus\mathbb C)\) at every time and is precisely the homotopy constructed using \(V_0\).
+
+Use the pointwise double-coset commutator map, already proved in the C4 paper,
+
+\[
+ c_{4,b}:S^9\wedge S^{2b+1}\longrightarrow U(b+5),
+ \qquad b=\dim_{\mathbb C}V.
+\]
+
+Composing it with this natural nullhomotopy and the last-column map of \(g\in U(V\oplus\mathbb C)\) produces
+
+\[
+ H_V(x,g,t),\qquad H_V(x,g,0)=[w(x),g],\quad H_V(x,g,1)=1.
+\tag{4}
+\]
+
+Throughout the homotopy, (4) is right-\(U(V)\)-invariant in \(g\), is the identity when \(g\in U(V)\), and is the identity at the basepoint of \(S^{19}\). Its restriction to \(U(V_0\oplus\mathbb C)\) lies in \(U(\mathbb C^4\oplus V_0\oplus\mathbb C)\), fixes \(V_0^\perp\) pointwise, and equals the smaller-dimensional construction. The last assertion follows from the naturality of the pointwise commutator map under the same block inclusions. It therefore holds simultaneously for any finite collection of outside subspaces, including the two disjoint rank-two blocks that share the buffer in the five-factor problem.
+
+This strengthens the former arbitrary once-chosen \(H_4\): the old homotopy might leave the embedded \(U(7)\) on an outside-based angular face. The construction (2)--(4) preserves every such subgroup directly. It also removes any need for the earlier quotient-based repair for this particular angular restriction. That earlier repair remains a valid, separately scoped argument and has not been deleted from the history.
+
+\subsection{What this does not prove}\hypertarget{what-this-does-not-prove}{}\label{what-this-does-not-prove}
+
+The family (4) has not been shown multiplicative in its second variable. In particular, it has not been proved that its value on a product of two shared-buffer operations is homotopic, relative to all prescribed boundary data, to the concatenation of the two individual commutator transports. Right-stabilizer invariance and naturality under block inclusions do not imply this assertion.
+
+For the five-factor problem, this leaves an explicit pair-parameter endpoint compatibility question. The new independently audited surjectivity \(\pi_{33}U(9)\to\pi_{33}U(11)\) removes the final central quotient obstruction once a coherent boundary diagram exists; it does not by itself construct that diagram. No claim \(q_5^\pm=1\) is made.
+
+\section{Stabilized last-column image for the six-factor frontier}\hypertarget{result-stabilized-last-column-image-for-the-six-factor-frontier}{}\label{result-stabilized-last-column-image-for-the-six-factor-frontier}
+
+Proposed by \texttt{full\_\allowbreak{}cu\_\allowbreak{}resume}; independently reconstructed by \texttt{moore\_\allowbreak{}parity\_\allowbreak{}resume} with the homotopy-excision ranges below. 
+
+Let \(p:U(9)\to S^{17}\) be the last-column map, and let \(p^{\mathrm s}_*\) denote its composite with stabilization. Then \[
+ \boxed{\quad
+ \operatorname{im}[p^{\mathrm s}_*:\pi_{33}U(9)\to\pi_{16}^{\mathrm s}]
+ =\ker[\pi_{16}^{\mathrm s}\longrightarrow
+              \pi_{32}^{\mathrm s}(\mathbb CP^{17}/\mathbb CP^7)].
+ \quad}
+\] The map on the right is the inclusion of the bottom sixteen-cell. The equality is of subgroups of the indicated sphere stem; no generator or order of the subgroup is claimed.
+
+\subsection{Natural diagrams and ranges}\hypertarget{natural-diagrams-and-ranges}{}\label{natural-diagrams-and-ranges}
+
+Put \(X_8=\mathbb CP^{17}/\mathbb CP^7\), \(X_9=\mathbb CP^{17}/\mathbb CP^8\), and \(V_r=U(18)/U(r)\). There is a cofibration \[
+ S^{17}\longrightarrow\Sigma X_8\longrightarrow\Sigma X_9
+\] and a homogeneous fibration \[
+ S^{17}=U(9)/U(8)\longrightarrow V_8\longrightarrow V_9.
+\] The natural reflection maps \((z,\ell)\mapsto I+(z-1)p_\ell\) give a map from the cofibration diagram to the fibration diagram, with the specified null composite on the bottom sphere.
+
+The bottom map \(S^{17}\to S^{17}\) has degree \(\pm1\). One can check this directly without a Bott-generator normalization. In coordinates \(\mathbb C^8\oplus\mathbb C\), its value is \[
+ e_9+(z-1)\langle e_9,\ell\rangle\ell.
+\] The value \(-e_9\) has the unique preimage \(z=-1,\ell=\mathbb Ce_9\). Near that point the complex eight-plane coordinates have derivative \(-2\) and the phase direction has nonzero imaginary derivative. The local degree is therefore a unit. The map is based on the lower projective subspace and on \(z=1\), so it descends to the stated bottom sphere. A global sign does not change the asserted image subgroup.
+
+The inclusion \(S^{17}\to\Sigma X_8\) is 18-connected: its relative cells start in dimension 19. The collapse \(S^{17}\to *\) is 17-connected. The Blakers--Massey homotopy-excision theorem consequently says that the cofiber square is 34-cartesian. Thus the canonical map \[
+ S^{17}\longrightarrow
+ \operatorname{hofib}(\Sigma X_8\to\Sigma X_9)
+\] is 34-connected and in particular is an isomorphism on \(\pi_{33}\). This is exactly the unstable endpoint needed for the boundary of \(\pi_{34}\) of the base. No claim that \(\pi_{33}S^{17}\) is itself already stable is used.
+
+The reflection map for \(r=8\) has its first missing product homology in degree \(17+19=36\), so relative Hurewicz gives the required isomorphism in degree 34. For \(r=9\), the first product degree is larger. These are the same primitive integral reflection calculations established in the degree-thirty-three paper. Moreover \(\Sigma X_9\) is 18-connected, so its degree-34 group is in the injective Freudenthal range \(34\leq36\). Hence \[
+ \pi_{34}V_9\cong\pi_{34}(\Sigma X_9)
+                    \cong\pi_{33}^{\mathrm s}X_9.
+\]
+
+\subsection{Identifying the boundary with the last column}\hypertarget{identifying-the-boundary-with-the-last-column}{}\label{identifying-the-boundary-with-the-last-column}
+
+The quotient map \(U(18)\to V_8\) gives a map of fibrations \[
+ (U(9)\to U(18)\to V_9)
+ \longrightarrow
+ (S^{17}\to V_8\to V_9),
+\] whose fiber map is exactly \(p\). The first boundary is the natural isomorphism \(\pi_{34}V_9\cong\pi_{33}U(9)\) proved in the degree-thirty-three paper. Equivalently, \(\pi_{34}U(18)=0\), and the map from the stable integral group \(\pi_{33}U(18)\) to \(\pi_{33}V_9\) is injective by the nonzero Bott top coefficient. Fibration naturality therefore identifies the second boundary with \(p_*\) under this isomorphism.
+
+The reflection diagram and the homotopy-excision isomorphism identify that boundary with the unstable cofibration boundary in the stated range. On stabilization it becomes the ordinary stable boundary \[
+ \partial:\pi_{33}^{\mathrm s}X_9
+              \longrightarrow\pi_{32}^{\mathrm s}S^{16}
+              =\pi_{16}^{\mathrm s}.
+\] This compatibility follows directly by mapping the homotopy fiber to the fiber of the suspension-spectrum map; the latter is the suspension spectrum of the bottom cell. Thus the argument remains valid at the sphere's unstable endpoint.
+
+The stable cofibration \(S^{16}\to X_8\to X_9\) has exact sequence \[
+ \pi_{33}^{\mathrm s}X_9\xrightarrow{\partial}\pi_{16}^{\mathrm s}
+ \longrightarrow\pi_{32}^{\mathrm s}X_8.
+\] Its exactness proves the boxed equality.
+
+\subsection{Consequence and limitation}\hypertarget{consequence-and-limitation}{}\label{consequence-and-limitation}
+
+For a C5 absorption gauge \(\zeta\in\pi_{33}U(9)\), the commutator with a sixth eta seed factors through the actual sphere map \[
+ p\zeta\wedge\eta_5:S^{39}\longrightarrow S^{22}.
+\] The source-to-sphere group here is injectively stable. Its class is eta times the stabilized last column. Consequently showing that eta kills the boxed kernel would suffice for this particular lower-face sphere-nullity condition. The kernel itself and its eta image are not computed in this note. Other C6 conditions, including the C4 two-outsider product defect and full relative P6 assembly, remain separate even if that eta image vanishes.
+
+\section{The bottom nu--kappa class and the surviving order-thirty-two summand}\hypertarget{result-the-bottom-nukappa-class-and-the-surviving-order-thirty-two-summand}{}\label{result-the-bottom-nukappa-class-and-the-surviving-order-thirty-two-summand}
+
+Research continuation, 6 November 2026. The direct three-cell proof below has been independently reconstructed by root. The projectivity/duality proof of the surviving mu class is a complete candidate submitted for a separate index and source audit. No exact value of the remaining order-two ambiguity is claimed.
+
+Subsequent resolution: \texttt{six field central kernel z20 toda proof} now supplies a published positive-index duality proof of the exact bottom kernel, avoiding the mu-name ambiguity below, and an actual Toda calculation showing that the bottom eta--kappa class in \(Y\) vanishes. The resulting central kernel is abstractly \(\mathbb Z/20\). The present note is retained as the earlier derivation; its unresolved trichotomy and named-mu qualification have been superseded by that complete proof.
+
+\subsection{The central source and the direct three-cell calculation}\hypertarget{the-central-source-and-the-direct-three-cell-calculation}{}\label{the-central-source-and-the-direct-three-cell-calculation}
+
+Let \[
+A=\mathbb CP^{12}/\mathbb CP^{10}\simeq\Sigma^{22}C\eta,
+\quad B=\mathbb CP^{13}/\mathbb CP^{10},
+\quad X=\mathbb CP^{21}/\mathbb CP^{10}.
+\] Omae's Lemma 3.1 gives \[
+\pi_{39}^S(A)_{(2)}
+=\mathbb Z/32\{a\}\oplus\mathbb Z/4\{b\},
+\quad a=(\eta,2\iota)\rho_{15},\quad b=(\eta,\eta\kappa),
+\] with \[
+16a=i\mu_{17},\qquad2b=i\nu\kappa.
+\tag{1}
+\] Here \(i\) is the bottom twenty-two-cell inclusion, with suspensions understood. The square \(Sq^2x^{11}=x^{12}\) identifies the first two cells with the indicated eta cofiber.
+
+The twenty-six-cell of \(B\) attaches by a stable map \[
+\alpha:S^{25}\longrightarrow A.
+\] The eta cofiber sequence gives \[
+\pi_{25}^S(A)_{(2)}=\pi_3(C\eta)_{(2)}
+\cong\mathbb Z/4\{i\nu\}.
+\tag{2}
+\] In detail, the map \(\eta:\pi_2^S\to\pi_3^S\) has image generated by \(\eta^3=4\nu\) at two, and \(\eta:\pi_1^S\to\pi_2^S\) is an isomorphism. The cofiber exact sequence therefore identifies (2) with \(\mathbb Z/8\{\nu\}/\langle4\nu\rangle\).
+
+Write \(\alpha=k,i\nu\). In \(B\), \[
+Sq^4x^{11}=\binom{11}{2}x^{13}=x^{13}\pmod2.
+\tag{3}
+\] The parity of \(k\) is exactly the coefficient of this square. To see this without an unstated attaching-map convention, form the cofiber of \(k\nu:S^{25}\to S^{22}\) and map it to the cofiber of \(ki\nu\), using \(i\) on the lower skeleton and the identity on the new cell. This map is an isomorphism in the two cohomology degrees involved in (3). The Hopf-invariant-one property of \(\nu\) says that \(Sq^4\) in the two-cell cofiber is multiplication by \(k\) modulo two. Naturality of the square gives \(k\) odd.
+
+Compose \(\alpha\) with \(\kappa:S^{39}\to S^{25}\). The result is \(k,i\nu\kappa=i\nu\kappa\), because the latter is the order-two element \(2b\) by (1). A cell attachment is null in its cofiber. Consequently \[
+i\nu\kappa=0\quad\hbox{in }\pi_{39}^S(B)_{(2)},
+\qquad
+2b\in\ker\bigl[\pi_{39}^S A\to\pi_{39}^S X\bigr].
+\tag{4}
+\] In fact the kernel of \(\pi_{39}^S A\to\pi_{39}^S B\) is exactly \(\langle2b\rangle\). The relevant boundary is \(\alpha_*:\pi_{14}^S\to\pi_{39}^S A\); its source is generated at two by \(\sigma^2\) and \(\kappa\). The relation \(\nu\sigma=0\) makes the first image zero, and the second is \(2b\ne0\). The lower-bound statement (4) needs only the kappa part and remains valid independently of this exact-kernel refinement.
+
+This actual stable nullity also explains the exploratory cobar result. The A(2) computations verify \(h_0e_0=h_2d_0\) in the sphere and in \(A\), and both bottom classes become boundaries in \(X\). The topological proof of (4) does not rely on interpreting an E2 boundary as stable vanishing.
+
+\subsection{A precise projectivity reformulation of the bottom kernel}\hypertarget{a-precise-projectivity-reformulation-of-the-bottom-kernel}{}\label{a-precise-projectivity-reformulation-of-the-bottom-kernel}
+
+Write \(P_a^b=\mathbb CP^b/\mathbb CP^{a-1}\) when the indices are nonnegative, and use the Thom-spectrum definition \[
+P_a^b=(\mathbb CP^{b-a})^{aL}
+\] for arbitrary integers \(a\le b\). The real dimension of the bottom cell is \(2a\). Atiyah's Thom duality theorem gives the natural identification \[
+DP_a^b\simeq\Sigma^2 P_{-b-1}^{-a-1}.
+\tag{5}
+\] The dual of the bottom-cell inclusion is the top-cell collapse in (5), up to an orientation sign. This follows either from the dual cell filtration or directly from the Thom-collapse construction of the duality.
+
+For \(X=P_{11}^{21}\), (5) reads \[
+DX\simeq\Sigma^2P_{-22}^{-12}.
+\tag{6}
+\] A class \(f\in\pi_{17}^S\), viewed as a map \(S^{39}\to S^{22}\), dies under the bottom inclusion precisely when the composite \[
+P_{-22}^{-12}\longrightarrow S^{-24}
+\xrightarrow{f}S^{-41}
+\tag{7}
+\] is null. Apply stable cohomotopy to the top-cell cofibration \[
+S^{-25}\xrightarrow{\alpha_{\mathrm{top}}}P_{-22}^{-13}
+\longrightarrow P_{-22}^{-12}\longrightarrow S^{-24}.
+\tag{8}
+\] Exactness says that (7) is zero if and only if \(f\) factors, up to a harmless sign, as \[
+S^{-25}\xrightarrow{\alpha_{\mathrm{top}}}P_{-22}^{-13}
+\longrightarrow S^{-42}.
+\tag{9}
+\] The stable stem in (9) is \((-25)-(-42)=17\), exactly as required.
+
+To relate (9) to the usual positive-dimensional definition, choose a positive integer \(N>22\) such that the stable spherical fibration of \(NL\) over \(\mathbb CP^{10}\) is trivial, and also require \(128\mid N\). Such an \(N\) exists: the reduced stable spherical fibration class of \(L\) over a finite projective space has finite order, and one may multiply any annihilating integer by 128. The Thom equivalence then gives \[
+\Sigma^{2N}P_{-22}^{-12}\simeq P_{N-22}^{N-12},
+\tag{10}
+\] compatibly with the base skeletal filtration, hence with the top-cell cofibration (8). It need not be chosen with the least possible period. Multiplying the period is deliberate: it preserves the residue needed for Oshima's obstruction.
+
+After applying (10), put \(n=N-21\). Then (9) becomes the composite \[
+S^{2n+17}\longrightarrow P_{n-1}^{n+8}\longrightarrow S^{2n}.
+\tag{11}
+\] The first arrow is the top attaching Hopf projection, stably. The extra bottom cell of \(P_{n-1}^{n+8}\) has dimension \(2n-2\), below the target sphere. Maps from that cell and its suspension to \(S^{2n}\) are both zero. Therefore stable maps from \(P_{n-1}^{n+8}\) to \(S^{2n}\) are naturally the same as maps from \(P_n^{n+8}\). Likewise the cofiber sequence collapsing \(\mathbb CP^{n-1}\) shows \[
+[P_n^{n+8},S^{2n}]\cong[\mathbb CP^{n+8},S^{2n}],
+\tag{12}
+\] since \(\mathbb CP^{n-1}\) and its suspension have dimension below \(2n\). Thus the kernel of the original bottom map is exactly the group of complex-projective stable classes \[
+\ker\bigl[\pi_{17}^S\to\pi_{39}^S X\bigr]
+=\pi_{2n+17}^{SC}(S^{2n}),\qquad n=N-21.
+\tag{13}
+\] The right side means the image of precomposition with the standard Hopf projection \(S^{2n+17}\to\mathbb CP^{n+8}\). Oshima's convention writes \(CP_r\) for \(\mathbb CP^{r-1}\), so the corresponding projection has index \(r=n+9\). Equations (11)--(13) make that conversion explicit.
+
+The relevant finite width is ten for the base of (6). A stable spherical trivialization over \(\mathbb CP^{10}\) restricts over \(\mathbb CP^9\), giving the compatibility needed for (8). The argument does not require extension over an infinite projective space.
+
+\subsection{The mu obstruction and its consequence for the source summand}\hypertarget{the-mu-obstruction-and-its-consequence-for-the-source-summand}{}\label{the-mu-obstruction-and-its-consequence-for-the-source-summand}
+
+Oshima, Proposition 2.22, printed p.527, states that the conventional class \(\bar\mu\in\pi_{17}^S\) and the Adams class \(\mu_2\in\pi_{17}^S\) are not in \(\pi_{2n+17}^{SC}(S^{2n})\) if \[
+n\not\equiv3\pmod{2^7}.
+\tag{14}
+\] In (13), the chosen period gives \[
+n=N-21\equiv107\pmod{128}.
+\] Hence the bottom images of both named mu classes are nonzero in \(\pi_{39}^S X\). Omae's \(\mu\) in the relation \(16a=i\mu\) is the conventional seventeen-stem \(\bar\mu\); it is distinguished from the nine-stem \(\mu\) by the degrees and Toda's notation. The fact that Oshima excludes both conventional choices avoids dependence on the possible change by the other low-filtration generators.
+
+Subject to the naming and duality audit just described, this proves \[
+16j_*(a)\ne0,
+\qquad \operatorname{ord}(j_*(a))=32.
+\tag{15}
+\] Thus the previously computed periodic J detector order four is much smaller than the actual stable order of this image. Its vanishing on \(4a\) cannot be used to claim \(4a\) is in the stable kernel.
+
+One can also recover (4) from (13): Oshima's Corollary 2.23 says that when \(n\equiv3\pmod4\), the C-projective subgroup contains \(\nu\kappa\), \(\eta\eta^*\), and \(\eta^2\rho\). Our \(n\equiv3\pmod4\), so it contains the first class. This is an independent consistency check, while the direct three-cell proof is shorter and stronger about where nullity occurs.
+
+\subsection{The remaining exact two-primary alternative}\hypertarget{the-remaining-exact-two-primary-alternative}{}\label{the-remaining-exact-two-primary-alternative}
+
+Set \(A'=j_*(a)\), \(B'=j_*(b)\). Equations (4) and (15) say \[
+\operatorname{ord}(A')=32,\qquad 2B'=0.
+\] Consequently the actual kernel in \(\mathbb Z/32\{a\}\oplus\mathbb Z/4\{b\}\) has exactly three possible forms: \[
+K_{(2)}=\langle2b\rangle\cong\mathbb Z/2,
+\quad\text{or}\quad
+K_{(2)}=\langle b\rangle\cong\mathbb Z/4,
+\quad\text{or}\quad
+K_{(2)}=\langle16a+b\rangle\cong\mathbb Z/4.
+\tag{16}
+\] The first occurs when \(B'\) is independent of \(A'\); the second when \(B'=0\); the third when \(B'=16A'\). Indeed if a kernel element has even b-coefficient, its a-coefficient must be zero modulo 32. If it has odd b-coefficient, its equation gives \(B'\) as a multiple of \(A'\); because \(B'\) has order at most two, that multiple is either zero or sixteen. The last two cases are exclusive by (15).
+
+To distinguish these cases, one useful quotient is \[
+Y=X/S^{22}=\mathbb CP^{21}/\mathbb CP^{11}.
+\] The top-collapse image of \(B'\) is the bottom \(\eta\kappa\) class in \(\pi_{39}^S Y\), whereas the image of \(16A'\) is zero. Therefore survival of that \(\eta\kappa\) class would force the first case of (16). The corresponding Oshima fifteen-stem theorem leaves an ambiguity for the odd parameter \(n=N-21\), so the displayed statements alone do not decide it. An exploratory A(2) calculation finds a nonzero bottom \(h_1d_0\) E2 class in \(Y\), with possible incoming d2 and d3 source groups, and thus also does not yet decide its stable survival.
+
+\subsection{Primary sources and certificates}\hypertarget{primary-sources-and-certificates}{}\label{primary-sources-and-certificates}
+
+The primary Oshima paper is available at \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/8046/ojm16_02_16.pdf}. The definition is on printed page 505, the finite-periodicity argument is Proposition 1.5 on pages 506--508, and the mu obstruction and nu--kappa inclusion are on page 527.
+
+Oshima's later paper, ``On C-projective 8 and 10 stems,'' Osaka Journal of Mathematics 17 (1980), 619--623, Lemma 1, gives the same projectivity/bottom-kernel duality in positive indices. Its primary PDF is \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12326/ojm17_03_05.pdf} ,  It provides an independent source for the shape of (13), while the indices above were derived directly.
+
+The source relations are in Omae, ``Stable self-homotopy groups of complex projective plane,'' Mathematical Journal of Okayama University 47 (2005), Lemma 3.1, printed p.151; source URL and exact retrieval record are in the companion odd-primary note. Atiyah's ``Thom complexes,'' Theorem (3.3), provides (5).
+
+The exploratory exact A(2) output is saved under \texttt{computations/\allowbreak{}central\_\allowbreak{}bottom\_\allowbreak{}nu\_\allowbreak{}kappa\_\allowbreak{}a2.py/\allowbreak{}.json} and \texttt{computations/\allowbreak{}central\_\allowbreak{}top\_\allowbreak{}eta\_\allowbreak{}kappa\_\allowbreak{}a2.py/\allowbreak{}.json}. It is retained as algebraic evidence with explicit limitations. The three-cell proof is an actual stable argument, and the three possibilities in (16) are not asserted to have been resolved.
+
+\section{The odd-primary part of the conditional six-field central kernel}\hypertarget{result-the-odd-primary-part-of-the-conditional-six-field-central-kernel}{}\label{result-the-odd-primary-part-of-the-conditional-six-field-central-kernel}
+
+The exact polynomial calculations have been rerun with rational arithmetic. The Thom normalization, the image of the actual bottom two-cell inclusion, and the connective-to-periodic comparison are displayed explicitly because an abstract K-group calculation does not suffice.
+
+\subsection{Statement and scope}\hypertarget{statement-and-scope}{}\label{statement-and-scope}
+
+Let \[
+X=\mathbb CP^{21}/\mathbb CP^{10},\qquad
+A=\mathbb CP^{12}/\mathbb CP^{10}\simeq\Sigma^{22}C\eta,
+\] and write \(j:A\to X\) for the cellular inclusion. Define \[
+K=\ker\bigl[\pi_{39}^S A\xrightarrow{j_*}\pi_{39}^S X\bigr]
+=\ker\bigl[\pi_{17}C\eta\longrightarrow\pi_{39}^S X\bigr].
+\tag{1}
+\] The candidate conclusion is \[
+K_{(3)}=0,\qquad K_{(5)}\cong\mathbb Z/5,
+\qquad K_{(\mathrm{odd})}\cong\mathbb Z/5.
+\tag{2}
+\] The notation in the last expression means the direct sum of the odd-primary torsion subgroups. The same calculation gives a two-primary detector bound. In the generators of Omae's Lemma 3.1, \[
+(\pi_{17}C\eta)_{(2)}
+=\mathbb Z/32\{a\}\oplus\mathbb Z/4\{b\},
+\quad a=(\eta,2\iota)\rho_{15},\quad b=(\eta,\eta\kappa),
+\tag{3}
+\] one has \[
+K_{(2)}\subseteq\langle4a,b\rangle
+\cong\mathbb Z/8\oplus\mathbb Z/4.
+\tag{4}
+\] Equation (4) is a bound, not the exact two-primary kernel. In particular the real K-theory detector does not establish injectivity at two.
+
+The inherited Stiefel reduction identifies (1) with the cokernel of \(\pi_{40}U(11)\to\pi_{40}U(13)\), conditional on the precise version of that reduction already recorded. Thus (2), after audit, shows that this unitary inclusion is not integrally onto: its cokernel has an exact \(\mathbb Z/5\) odd-primary part. This does not itself obstruct a geometric class known to be two-primary, and it does not construct the complete six-field boundary.
+
+\subsection{The source}\hypertarget{the-source}{}\label{the-source}
+
+At an odd prime the map \(\eta\) is zero, so \[
+(\pi_{17}C\eta)_{(p)}
+\cong(\pi_{17}^S\oplus\pi_{15}^S)_{(p)}.
+\] The odd-primary part is \(\mathbb Z/15\), all from the fifteen-stem. Hence only the primes three and five occur in the odd-primary source. At either prime the source is cyclic of order \(p\), represented by the top-cell lift of the corresponding image-of-\(J\) class in \(\pi_{15}^S\). The stable sphere groups in this range are tabulated in Isaksen--Wang--Xu, Table 1, and their image-of-\(J\) interpretation is in their Section 3.
+
+For the two-primary source, Omae, Lemma 3.1, gives (3) and the relations \[
+16a=i\mu_{17},\qquad 2b=i\nu\kappa.
+\tag{5}
+\] Here \(i\) is the bottom inclusion in \(C\eta\). The notation \((\eta,\alpha)\) denotes a coextension, and the top-cell collapse sends \(a\) to \(2\rho_{15}\) and \(b\) to \(\eta\kappa\). These named generators are useful for keeping the two-primary statement precise; the odd-primary calculation does not depend on an integral choice of them.
+
+\subsection{Duality and the KO lattice}\hypertarget{duality-and-the-ko-lattice}{}\label{duality-and-the-ko-lattice}
+
+There is a Thom identification \[
+X\cong\operatorname{Th}(11L_{\mathbb R}\longrightarrow\mathbb CP^{10}),
+\] where \(L\) is either tautological-line convention. The tangent identity as real bundles is \[
+T\mathbb CP^{10}\oplus\mathbb R^2\cong11L_{\mathbb R}.
+\] Atiyah's Thom duality theorem therefore gives \[
+DX\simeq(\mathbb CP^{10})^{W},\qquad
+W=\mathbb R^2-22L_{\mathbb R}.
+\tag{6}
+\] The virtual real rank is \(-42\). Its second Stiefel--Whitney class is \(-22x=0\) modulo two; its first class is zero. Thus \(W\) has a spin orientation. The ABS Thom isomorphism and Spanier--Whitehead duality yield \[
+KO_{40}(X)=KO^{-40}(DX)\cong KO^2(\mathbb CP^{10}).
+\tag{7}
+\] All localizations used below are specified prime by prime, and the underlying integral lattice in (7) is free of rank five.
+
+Put \[
+u=L-L^{-1},\qquad y=L+L^{-1}-2.
+\] If \(\beta_K\in KU^{-2}(\mathrm{pt})\) is the complex Bott element, a basis for the complexification of (7) is \[
+f_j=\beta_K^{-1}u y^j,\qquad 0\le j\le4.
+\tag{8}
+\] Fujii, Theorem 2(vi), gives the integral basis \(\mu_3\mu_0^j\) in \(KO^{-6}(\mathbb CP^{10})\). His definitions imply \(c(\mu_0)=y\) and \(c(\mu_3)=\beta_K^3u\). Dividing by the real Bott class in degree minus eight, whose complexification is \(\beta_K^4\), gives (8). Complexification is injective here because the group is free and realification composed with complexification is multiplication by two. Thus rational polynomial identities in this lattice determine the KO operations exactly.
+
+It is also useful to see the top filtration directly. Set \(x=L-1\), so \(x^{11}=0\). Then \[
+f_4=\beta_K^{-1}(2x^9-9x^{10}).
+\tag{9}
+\] The elements in (8) have respective lowest cohomology degrees \(2,6,10,14,18\). On the top two degrees, the anti-invariance condition under \(L\mapsto L^{-1}\) forces the degree-nine coefficient to be even, and (9) generates the resulting integral rank-one lattice.
+
+\subsection{The image of the actual inclusion}\hypertarget{the-image-of-the-actual-inclusion}{}\label{the-image-of-the-actual-inclusion}
+
+The source coefficient group is \[
+KO_{40}(A)=KO_{18}(C\eta)\cong\mathbb Z.
+\tag{10}
+\] Indeed the KO sequence of \(S^1\xrightarrow\eta S^0\to C\eta\) identifies (10), under top-cell collapse, with the subgroup \(2\mathbb Z\subset KO_{16}(S^0)\). The preceding map \(KO_{17}\xrightarrow\eta KO_{18}\) is an isomorphism, and \(KO_{16}\xrightarrow\eta KO_{17}\) is reduction modulo two. At odd primes the factor two is a unit, so the localized top collapse is an isomorphism.
+
+Under (7), the image of (10) lies in cohomological filtration at least eighteen. This is the filtration reversal for the dual of the inclusion of the cells in dimensions twenty-two and twenty-four: the relevant dual dimensions are minus twenty-four and minus twenty-two, which become base degrees eighteen and twenty after the rank minus forty-two Thom shift. The source generator has leading coefficient two on the original twenty-four-cell. The Thom orientation restricts to the unit on a fiber, so this coefficient is preserved, up to sign, by the dual Thom identification. Comparing with (9) gives \[
+j_*KO_{40}(A)=\mathbb Z\{f_4\}\subset KO_{40}(X),
+\tag{11}
+\] up to the harmless orientation sign. For the odd-primary arguments it would suffice that the image is a unit multiple of \(f_4\). The stronger normalization in (11) is what gives the claimed exact two-primary detector order.
+
+This step uses the actual inclusion and its cellular filtration. An unspecified isomorphism of the abstract KO groups would not determine (11).
+
+\subsection{Adams operations with the Thom factor retained}\hypertarget{adams-operations-with-the-thom-factor-retained}{}\label{adams-operations-with-the-thom-factor-retained}
+
+For an odd integer \(r\), invert \(r\) in the coefficient ring and let \(\psi^r\) be the stable Adams operation. Define \[
+D_r(L)=\frac{L^{r/2}-L^{-r/2}}{L^{1/2}-L^{-1/2}}
+=\sum_{k=-(r-1)/2}^{(r-1)/2}L^k.
+\] The graded spin Thom class of a real oriented complex line has normalized cannibalistic factor \(D_r(L)/r\). One can check the normalization without a convention about ungraded Bott classes: the ordinary complex Thom class has Euler value \(1-L^{-1}\); passing to the spin Thom class multiplies it by \(L^{1/2}\); passing to a Thom class in degree two contributes \(r^{-1}\) to its Adams factor. Consequently the factor is \[
+\frac1r\,\frac{L^{r/2}-L^{-r/2}}{L^{1/2}-L^{-1/2}}.
+\] For the virtual bundle \(W=\mathbb R^2-22L_{\mathbb R}\), multiplicativity gives the factor \((r/D_r(L))^{22}\). The trivial real two-plane has graded factor one. Although a half-line notation is convenient in the calculation, the bundle \(-22L\) has determinant square root \(L^{-11}\), so the resulting expression is an honest integral spin calculation.
+
+The coefficient \(\beta_K^{-1}\) in (8) contributes a further \(r^{-1}\). Thus the operation on the polynomial factor in the basis (8) is exactly \[
+T_r(f(L))=r^{21}D_r(L)^{-22}f(L^r).
+\tag{12}
+\] This is not the uncorrected substitution \(f(L)\mapsto f(L^r)\). Its diagonal eigenvalues below are \(1,r^2,r^4,r^6,r^8\), agreeing with the rational KO coefficient weights of the cells in dimensions forty, thirty-six, thirty-two, twenty-eight, and twenty-four. This is a useful independent grading check.
+
+For \(r=3\), one has \(D_3=y+3\), \[
+u(L^3)=u(1+y)(3+y),\qquad y(L^3)=y(3+y)^2.
+\] Equation (12) becomes \[
+T_3(f_j)=3^{2j}f_j(1+y)(1+y/3)^{2j-21}\pmod{uy^5}.
+\tag{13}
+\] With columns denoting input coordinates in \(f_0,\ldots,f_4\), the matrix of \(T_3-I\) is \[
+M_3=\begin{pmatrix}
+0&0&0&0&0\\
+-6&8&0&0&0\\
+56/3&-48&80&0&0\\
+-1078/27&133&-378&728&0\\
+1771/27&-760/3&918&-2916&6560
+\end{pmatrix}.
+\tag{14}
+\] For \(r=5\), \[
+D_5=y^2+5y+5,\quad
+u(L^5)=u(y^4+8y^3+21y^2+20y+5),\quad
+y(L^5)=yD_5^2.
+\] The corresponding matrix is \[
+M_5=\begin{pmatrix}
+0&0&0&0&0\\
+-18&24&0&0&0\\
+824/5&-400&624&0&0\\
+-5096/5&3255&-8750&15624&0\\
+119091/25&-17860&62250&-187500&390624
+\end{pmatrix}.
+\tag{15}
+\] The script \texttt{computations/\allowbreak{}central\_\allowbreak{}ko\_\allowbreak{}adams\_\allowbreak{}matrix.py} reconstructs (14)--(15) from the power series, verifies the relations below using exact fractions, and saves a JSON certificate. It is a check of the algebra, not a replacement for (6)--(12).
+
+\subsection{The bottom cokernel orders}\hypertarget{the-bottom-cokernel-orders}{}\label{the-bottom-cokernel-orders}
+
+An explicit relation in (14) is \[
+M_3(-4320,-3240,-936,-131,0)^t
+=60188f_4=4\cdot15047f_4.
+\tag{16}
+\] The integer 60188 is a unit at five. Therefore \(f_4\) lies in the image of \(M_3\) after localization at five.
+
+For completeness, the exact two-primary order is four. If \(M_3z=kf_4\), the first three nonzero equations force \[
+z_1=\frac34z_0,\quad
+z_2=\frac{13}{60}z_0,\quad
+z_3=\frac{131}{4320}z_0.
+\tag{17}
+\] Two-local integrality therefore forces \(z_0\in32\mathbb Z_{(2)}\). The last coordinate is \[
+k=-\frac{15047}{1080}z_0+6560z_4.
+\] For \(z_0=32s\), this becomes \(-60188s/135+6560z_4\). Its possible values form exactly \(4\mathbb Z_{(2)}\). Thus the class of \(f_4\) has exact order four in \(\operatorname{coker}M_3\) at two.
+
+At three, use (15). The first three equations again give (17), now forcing \(z_0\in27\mathbb Z_{(3)}\). The last coordinate is \[
+k=-\frac{1493323}{1800}z_0+390624z_4.
+\tag{18}
+\] Substituting \(z_0=27s\) gives \(-4479969s/200+390624z_4\). Both coefficients have exact three-adic valuation one. Hence the possible values are exactly \(3\mathbb Z_{(3)}\), and the bottom class has exact order three in \(\operatorname{coker}M_5\).
+
+\subsection{Passing from KO to periodic J}\hypertarget{passing-from-ko-to-periodic-j}{}\label{passing-from-ko-to-periodic-j}
+
+Set \[
+\mathcal J_{(p)}=\operatorname{hofib}
+\bigl(\psi^r-1:KO_{(p)}\to KO_{(p)}\bigr),
+\] using \(r=3\) for \(p=2,5\), and \(r=5\) for \(p=3\). The chosen \(r\) generates units modulo \(p^2\) when \(p\) is odd. Bousfield, Section 4, constructs the compatible unit \(S\to j_{(p)}\to\mathcal J_{(p)}\), with a split epimorphism on all positive sphere stems. At odd primes \(j_{(p)}\) is the nonnegative connective cover of this periodic fiber.
+
+The smashed fiber sequence gives an injective boundary from the cokernel, \[
+\operatorname{coker}\bigl[KO_{40}(Y)\xrightarrow{\psi^r-1}KO_{40}(Y)\bigr]
+\hookrightarrow\pi_{39}(\mathcal J_{(p)}\wedge Y),
+\tag{19}
+\] for \(Y=A,X\). For \(A\), \(KO_{39}(A)=KO_{17}(C\eta)=0\), so (19) is an isomorphism. The source cokernel is \(\mathbb Z/32\) at two and \(\mathbb Z/p\) at \(p=3,5\). This follows from (10): Adams acts there by \(r^8\), and the relevant valuations of \(r^8-1\) are five at two and one at three and five.
+
+At an odd prime the stable source generator maps to a generator of (19). Its top-cell image is a generator of the image-of-\(J\) summand in \(\pi_{15}^S\), and the unit on that summand is an isomorphism. Equations (11), (14), and (15) now show that the stable source has nonzero image in the periodic detector at three, and zero image in that detector at five. Since the three-primary source has order three, its actual stable map is injective. This proves \(K_{(3)}=0\).
+
+At two, the same argument with the top collapse shows that \(a\) maps to an odd generator of \(\pi_{17}(\mathcal J_{(2)}\wedge C\eta)=\mathbb Z/32\). The top-collapse map on this latter group is multiplication by two into \(\pi_{15}\mathcal J_{(2)}=\mathbb Z/32\), and \(a\) collapses to \(2\rho\). The class \(b\) has top image \(\eta\kappa\), whose J-image is zero, so its J-image is either zero or the unique order-two element \(16a\). Upon mapping to \(X\), both possibilities vanish because the detected image of \(a\) has order four. Consequently the composite of the actual stable source map with the J detector is the quotient of (3) sending \(a\) to a class of order four and \(b\) to zero. This proves the upper bound (4).
+
+\subsection{Why vanishing in the five-primary detector is actual vanishing}\hypertarget{why-vanishing-in-the-five-primary-detector-is-actual-vanishing}{}\label{why-vanishing-in-the-five-primary-detector-is-actual-vanishing}
+
+This last step is essential. Vanishing in periodic J would not by itself prove a stable kernel statement at a general prime or in a general degree.
+
+At five, the unit \(S_{(5)}\to j_{(5)}\) is an isomorphism on all homotopy groups from zero through eighteen. Indeed the only nonzero positive five-primary sphere stems in that range are the cyclic groups of order five in degrees seven and fifteen. The J fiber has exactly these groups, and its unit is onto. The degree-zero unit is an isomorphism as well. It follows that the cofiber \(F\) of \(S_{(5)}\to j_{(5)}\) has \(\pi_qF=0\) for \(q\le18\). Since the bottom cell of \(X\) has degree twenty-two, \[
+\pi_{39}^S X_{(5)}\xrightarrow{\cong}
+\pi_{39}(j_{(5)}\wedge X).
+\tag{20}
+\] For example this follows by smashing the cofiber sequence: \(F\wedge X\) has no homotopy in degrees at most forty.
+
+Next let \(N\) be the cofiber of \(j_{(5)}\to\mathcal J_{(5)}\). Then \(\pi_qN=0\) for all \(q\ge0\), and \(\pi_{-2}N=0\). The latter is immediate from the periodic KO fiber at five. Although \(\pi_{-1}N\cong\mathbb Z_{(5)}\), it cannot contribute to degree forty after smashing with \(X\), whose cells are all even and lie between twenty-two and forty-two. More explicitly, the homological AHSS diagonal \[
+H_p(X;\pi_qN),\qquad p+q=40,
+\] has only \(q\ge0\) when \(p\le40\), while the last possible cell \(p=42\) gives \(q=-2\). Every term is zero. Hence \(\pi_{40}(N\wedge X)=0\). The cofiber exact sequence therefore gives an injection \[
+\pi_{39}(j_{(5)}\wedge X)
+\hookrightarrow\pi_{39}(\mathcal J_{(5)}\wedge X).
+\tag{21}
+\] Combining (20) and (21), the periodic J detector is injective on the actual target stable group in precisely the needed degree. Equation (16) says that the source generator has zero image under this injective detector, so its actual stable image is zero. The whole source \(\mathbb Z/5\) lies in the kernel. Together with the three-primary injection and the absence of other odd-primary source groups, this proves (2).
+
+\subsection{Source record and remaining question}\hypertarget{source-record-and-remaining-question}{}\label{source-record-and-remaining-question}
+
+Atiyah, ``Thom complexes,'' Proceedings of the London Mathematical Society (3) 11 (1961), 291--310, Theorem (3.3) and Section 4, provides (6) and the stunted-projective Thom identification. The primary PDF was inspected at \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/atiyahthom.pdf} . Branch refs turn50view0 and turn51view4.
+
+Atiyah--Bott--Shapiro, ``Clifford modules,'' Topology 3, Supplement 1 (1964), 3--38, Theorem (12.3), supplies the spin Thom orientation and multiplicativity. The primary PDF was inspected at \url{https://www.math.ens.psl.eu/~benoist/refs/ABS.pdf} . The graded Adams normalization in (12) is derived above from the spinor Euler character; it is not quoted as an ungraded formula.
+
+Fujii, ``KO-groups of projective spaces,'' Osaka Journal of Mathematics 4 (1967), 141--149, Theorem 2(vi), gives the integral lattice used in (8). The primary PDF is \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/6753/ojm04_01_10.pdf} . Branch refs turn45view0 and turn49view1.
+
+Bousfield, ``The localization of spectra with respect to homology,'' Topology 18 (1979), 257--281, Section 4, constructs the periodic fiber, the compatible connective spectrum and unit, and states the split epimorphism in the proof of Proposition 4.2. The primary PDF is \url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Bousfield_LocalnSpectraHomol.pdf} . Branch refs turn50view4 and turn51view0; the displayed construction begins on printed p.267 and the unit statement is on p.268. This argument uses the periodic fiber directly and does not identify it with the rationally corrected K-local sphere.
+
+Omae, ``Stable self-homotopy groups of complex projective plane,'' Mathematical Journal of Okayama University 47 (2005), 147--158, Lemma 3.1, gives (3) and (5). The institutional record is \url{https://doi.org/10.18926/mjou/33601} and the primary PDF was read via \url{https://www.math.okayama-u.ac.jp/mjou/mjou47/\_13\_Omae.pdf} . Branch ref turn52view0. Isaksen--Wang--Xu, ``Stable homotopy groups of spheres,'' Table 1 and Section 3, is preserved as PDF and text in the inherited Moore source directory.
+
+The exact two-primary group \(K_{(2)}\) is not resolved by this argument in this note. Exploratory A(2) cobar calculations show that the bottom \(e_0\) class in bidegree \((4,21)\) survives in \(A\) but is already a boundary in \(X\), so this simplest tmf detector does not finish the central calculation. The calculation and raw output are saved separately, and no stable vanishing claim is inferred from that E2 boundary.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

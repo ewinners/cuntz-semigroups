@@ -1,0 +1,1135 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An explicit finite-torsion Cuntz subsemigroup},pdfsubject={Projection cones, interval completion, and exact comparison in Villadsen algebras}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\triv}{\vartheta}
+\newcommand{\pc}{\mathsf c}
+\newcommand{\ps}{\mathsf s}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.13em}
+\title{An explicit finite-torsion Cuntz subsemigroup\\
+\large Projection cones and exact comparison in first-type Villadsen algebras}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute a specified torsion-containing subsemigroup of the
+Cuntz semigroup of a simple unital first-type Villadsen algebra.
+For a finite abelian \(p\)-group \(F\), the compact elements have
+labels \((r,k)\) with rational rank \(r\) in a prescribed dense
+subgroup and \(r>\delta(k)\), where \(\delta\) is an explicit
+weighted residue cost.  Its increasing-supremum completion has
+one additional soft element \((t,k)\) for each real \(t>\delta(k)\),
+and one infinite element.  We give all addition, order, and
+way-below relations and prove that they are the ambient
+relations in \(\Cu(A)\).  The finite soft elements are thin and
+have exact scalar packing \(t-\delta(k)\).  The proof combines
+the projective-unitary line bundles used in the companion
+finite-group construction with projection cancellation and a
+direct interval-completion argument.  Every nontrivial finite label
+group gives an infinite-dimensional subobject of an ambient Cuntz
+semigroup of dimension one, and the subobject fails (O6).
+A separate bounded-torsion criterion excludes coherent noncanonical
+rays in the entire algebraic part of finite-CW torsion-seed targets.
+For positive-tail projective-plane targets, even the entire algebraic
+subobject fails (O6).
+This is a full
+computation of the stated subobject, not of the entire
+Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{The explicit semigroup}
+
+Fix a prime \(p\), integers \(n_l=p^{a_l}\geq2\), and positive
+integer weights \(w_l\), where \(1\leq l\leq d\).
+Put
+\[
+ F=\bigoplus_{l=1}^d\Z/n_l\Z.
+\]
+For \(k\in F\), write \(j_l(k)\in\{0,\ldots,n_l-1\}\) for
+its coordinates and set
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ J(k)=\sum_{l=1}^d w_lj_l(k),\qquad
+ \delta(k)=\theta J(k),
+\end{equation}
+where \(0<\theta<1\) is the coordinate-tail proportion of
+the inductive system constructed below.
+The cost satisfies
+\[
+ \delta(0)=0,\qquad \delta(k)>0\quad(k\ne0),\qquad
+ \delta(k+l)\leq\delta(k)+\delta(l).
+\]
+Let \(G=\bigcup_iQ_i^{-1}\Z\), where \(Q_i\) are the matrix
+sizes of that system.  This is a dense subgroup of \(\Q\)
+containing \(1\).
+
+Define a set \(S(G,F,\delta)\) with zero, an infinite element,
+compact labels, and finite soft labels:
+\begin{equation}\hypertarget{eq:set}{}\label{eq:set}
+ \begin{split}
+ S(G,F,\delta)
+  ={}&\{0,\infty\}\\
+   &{}\sqcup\{\pc(r,k):r\in G,\ r>\delta(k)\}\\
+   &{}\sqcup\{\ps(t,k):t\in\R,\ t>\delta(k)\}.
+ \end{split}
+\end{equation}
+The two kinds of labels remain distinct even when their ranks
+and group coordinates agree.
+Zero is the additive identity and \(\infty\) is absorbing.
+For finite nonzero labels, addition adds ranks and group
+coordinates; a sum is compact exactly when both summands are
+compact.  Thus, for example,
+\[
+ \pc(r,k)+\ps(t,l)=\ps(r+t,k+l).
+\]
+Subadditivity of \(\delta\) makes every displayed sum an
+allowed label.
+
+Zero is least and \(\infty\) is greatest.
+The order between finite nonzero labels is
+\begin{align}
+ \pc(r,k)\leq\pc(s,l)
+ &\iff (r,k)=(s,l)\ \text{or}\ s-r>\delta(l-k),
+       \hypertarget{eq:cc}{}\label{eq:cc}\\
+ \pc(r,k)\leq\ps(t,l)
+ &\iff t-r>\delta(l-k),\hypertarget{eq:cs}{}\label{eq:cs}\\
+ \ps(t,k)\leq\pc(r,l)
+ &\iff r-t\geq\delta(l-k),\hypertarget{eq:sc}{}\label{eq:sc}\\
+ \ps(t,k)\leq\ps(s,l)
+ &\iff s-t\geq\delta(l-k).\hypertarget{eq:ss}{}\label{eq:ss}
+\end{align}
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There is a simple, infinite-dimensional, unital, nuclear,
+stably finite, stable-rank-one first-type Villadsen algebra
+\(A\), with finite connected simplicial seed, and a
+unit-preserving order embedding
+\[
+ \iota:S(G,F,\delta)\longrightarrow\Cu(A)
+\]
+which preserves addition, increasing suprema, and the
+way-below relation.  It also reflects the way-below relation.
+Its image is precisely the increasing-supremum closure of
+the projection classes from a specified ordered subgroup
+\(G\oplus F\subseteq K_0(A)\).
+
+The compact elements are \(0\) and the labels \(\pc(r,k)\).
+Every finite element is way below \(\infty\), whereas
+\(\infty\not\ll\infty\).  For a finite compact target,
+\(x\ll\pc(r,k)\) is equivalent to \(x\leq\pc(r,k)\).
+For a finite soft target one has
+\begin{align}
+ \pc(r,k)\ll\ps(t,l)
+   &\iff t-r>\delta(l-k),\hypertarget{eq:way-cs}{}\label{eq:way-cs}\\
+ \ps(t,k)\ll\ps(s,l)
+   &\iff s-t>\delta(l-k).\hypertarget{eq:way-ss}{}\label{eq:way-ss}
+\end{align}
+Zero is way below every element.
+The unit of the subsemigroup is \(\pc(1,0)\).
+\end{theorem}
+
+The nonzero finite soft elements in this statement are also
+soft and thin in the ambient semigroup \(\Cu(A)\).
+Their ranks are constant on the normalized trace simplex.
+These facts, and the exact scalar packing formula, are proved
+in Section~\ref{sec:thin}.
+The construction gives a non-\(\mathcal Z\)-stable algebra;
+its comparison radius is \(N\theta\), with \(N\) as below.
+The proof of the subsemigroup computation needs only the
+explicit projection obstruction, not a classification of
+the full positive-element semigroup.
+For every nontrivial \(F\), the explicitly computed subsemigroup
+has infinite covering dimension, even though the ambient
+Cuntz semigroup has dimension one.
+
+\section{The seed and the diagonal system}
+
+We record the precise topological input.
+For a prime power \(m=p^a\), choose a finite triangulation of
+\(\operatorname{PU}(m)\) and let \(Y_m\) be its
+\((2m-2)\)-skeleton.
+The canonical line bundle \(L_m\), restricted to \(Y_m\),
+satisfies
+\begin{equation}\hypertarget{eq:line}{}\label{eq:line}
+ mL_m\cong\triv^m,\qquad
+ x_m^j\ne0\text{ in }H^{2j}(Y_m;\Fp)
+           \quad(1\leq j<m),
+\end{equation}
+where \(x_m\) is the reduction of \(c_1(L_m)\).
+The actual trivialization follows from the defining
+principal circle bundle
+\(U(m)\to\operatorname{PU}(m)\): the columns of a unitary
+matrix identify the associated sum of \(m\) copies of
+the line with \(\C^m\).
+For the cohomology assertion, Duan's computation identifies
+the subring generated by the Euler class and its additive
+position in the full cohomology
+\cite[Corollaries~5.4--5.5]{Duan}.
+When \(m=p^a\), the powers in indices \(1,\ldots,m-1\)
+are not divisible by \(p\) in integral cohomology, so their
+reductions are nonzero.
+Restriction to the \((2m-2)\)-skeleton is injective in all
+these degrees, by the relative cellular cochain complex.
+
+Choose an integer \(N\geq\sum_lw_ln_l\), put
+\(b=N-\sum_lw_ln_l\), and take the connected finite
+simplicial seed
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+ X=\prod_{l=1}^d(Y_{n_l}\times S^2)^{w_l}
+                  \times(S^2)^b.
+\end{equation}
+Its dimension is \(2N\).
+On \(X\), let \(E_l\) be the sum of the \(w_l\) line bundles
+pulled back from the \(Y_{n_l}\) factors.
+Thus \(E_l\) has rank \(w_l\), and
+\begin{equation}\hypertarget{eq:torsion}{}\label{eq:torsion}
+ n_lE_l\cong\triv^{n_lw_l}.
+\end{equation}
+All these bundles are represented by projections after
+matrix amplification.
+
+Set \(C_1=Q_1=1\).
+Choose integers \(c_i\geq1\) and \(e_i\geq0\), with
+infinitely many \(e_i>0\), such that
+\[
+ C_{i+1}=c_iC_i,\qquad Q_{i+1}=(c_i+e_i)Q_i,\qquad
+ \frac{C_i}{Q_i}\downarrow\theta>0.
+\]
+The sequence is chosen with
+\begin{equation}\hypertarget{eq:strict-tail}{}\label{eq:strict-tail}
+ \frac{C_i}{Q_i}>\theta
+ \quad\text{for every finite }i.
+\end{equation}
+This follows automatically from positive point
+multiplicities at arbitrarily late stages.
+Take
+\[
+ A_i=M_{Q_i}(C(X^{C_i})).
+\]
+The connecting map has each of the \(c_i\) independent
+whole-coordinate projections once, together with \(e_i\)
+point evaluations.
+Choose the evaluations so that their pullbacks are
+tail dense in every earlier seed power.  The usual
+fullness argument makes the unital injective limit
+\(A=\varinjlim A_i\) simple.
+Such positive-tail schedules exist; for example
+\(c_i=i(i+2)\), \(e_i=1\) give
+\[
+ \frac{C_j}{Q_j}=\frac{j+1}{2j}\longrightarrow\frac12,
+\]
+and the points can be chosen successively to meet a
+countable collection of earlier open sets.
+More general tail proportions give the weighted
+normalizations in the companion construction
+\cite[Theorem~6.1]{Patterns}.
+
+The system is diagonal and has connected spectra.
+The stable-rank-one theorem of Elliott--Ho--Toms applies
+\cite{EHT}; in particular
+\begin{equation}\hypertarget{eq:cancel}{}\label{eq:cancel}
+ V(A)\longrightarrow K_0(A)
+ \quad\text{is injective}.
+\end{equation}
+Here \(V(A)\) is the monoid of projection classes in the
+stabilization.  Nuclearity and stable finiteness follow
+from the homogeneous building blocks and the unital
+injective inductive limit.
+The finite-group construction in
+\cite[Theorem~6.1 and Lemma~6.2]{Patterns} gives
+\(\rc(A)=N\theta>0\); it uses the same seed and system.
+Consequently \(A\) is not \(\mathcal Z\)-stable.
+
+\section{The exact compact cone}
+
+Let \(u=[1_A]\).
+The constant projections give the ordered subgroup
+\(G u\), where \(G=\bigcup_iQ_i^{-1}\Z\).
+Put
+\[
+ g_l=[E_l]-w_lu\in K_0(A).
+\]
+Equation~\eqref{eq:torsion} gives \(n_lg_l=0\).
+For \(k\in F\), set
+\[
+ g(k)=\sum_lj_l(k)g_l,\qquad
+ E(k)=\bigoplus_l E_l^{\oplus j_l(k)}.
+\]
+The bundle \(E(k)\) has rank \(J(k)\), and
+\[
+ g(k)=[E(k)]-J(k)u.
+\]
+Its image at stage \(i\) is
+\begin{equation}\hypertarget{eq:stage}{}\label{eq:stage}
+ E_i(k)=
+   \bigoplus_{\alpha=1}^{C_i}\pi_\alpha^*E(k)
+           \ \oplus\
+        \triv^{\,J(k)(Q_i-C_i)}.
+\end{equation}
+The second summand is the entire point-evaluation part.
+
+\begin{lemma}\hypertarget{lem:chern}{}\label{lem:chern}
+For \(k\ne0\), the mod-\(p\) Chern class
+\[
+ c_{J(k)C_i}(E_i(k))
+\]
+is nonzero at every stage \(i\).
+\end{lemma}
+
+\begin{proof}
+On one seed factor the top Chern class of \(E(k)\) is
+\[
+ \prod_{l=1}^d\prod_{s=1}^{w_l}
+       x_{l,s}^{\,j_l(k)}.
+\]
+Every factor is nonzero by \eqref{eq:line}, with zero
+exponents interpreted as \(1\).
+The field K\"unneth theorem makes their external product
+nonzero.  Repeating over all \(C_i\) independent coordinate
+factors proves the assertion.  The trivial summand in
+\eqref{eq:stage} does not change the Chern class.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:cone}{}\label{thm:cone}
+The homomorphism
+\[
+ G\oplus F\longrightarrow K_0(A),\qquad
+ (r,k)\longmapsto ru+g(k)
+\]
+is injective.  Its positive cone is exactly
+\begin{equation}\hypertarget{eq:cone}{}\label{eq:cone}
+ P=\{(0,0)\}\ \cup\
+       \{(r,k):r\in G,\ r>\delta(k)\}.
+\end{equation}
+The order on this subgroup is the difference order
+defined by \(P\).
+\end{theorem}
+
+\begin{proof}
+Every normalized trace takes \(ru+g(k)\) to \(r\).
+If its image is zero, then \(r=0\).
+For nonzero \(k\), equality \(g(k)=0\), together with
+\eqref{eq:cancel}, would make \(E(k)\) equivalent in the
+limit to the constant projection of rank \(J(k)\).
+Projection equivalence in an inductive limit is reflected
+at a sufficiently late finite stage; equivalently one can
+use compactness of projection classes and continuity of
+\(\Cu\) \cite{CEI}.
+It would therefore make \(E_i(k)\) trivial for some \(i\),
+contradicting Lemma~\ref{lem:chern}.
+This proves injectivity.
+
+Fix \(k\ne0\), and abbreviate \(J=J(k)>0\).
+Suppose first that \(ru+g(k)\) is positive.
+If \(r\geq J\), then \(r>\theta J=\delta(k)\).
+If \(r<J\), its positivity and \eqref{eq:cancel} give an
+actual projection equivalence
+\[
+ E(k)\ \cong\ q\oplus (J-r)u
+\]
+in the stabilization of \(A\), for a projection \(q\)
+of normalized rank \(r\).
+Represent the scalar projection and \(q\), and reflect
+the equivalence, at a sufficiently late stage \(i\).
+The resulting bundle \(q_i\) has rank \(rQ_i\), and
+\[
+ E_i(k)\cong q_i\oplus\triv^{(J-r)Q_i}.
+\]
+Lemma~\ref{lem:chern} forces
+\[
+ rQ_i\geq JC_i.
+\]
+By \eqref{eq:strict-tail}, this implies
+\(r\geq JC_i/Q_i>\theta J=\delta(k)\).
+This also excludes rank zero.
+
+Conversely, suppose \(r>\theta J\).
+If \(r\geq J\), the class is represented by \(E(k)\)
+plus a constant projection.
+If \(r<J\), choose \(i\) so large that \(rQ_i\) is an
+integer and \(rQ_i>JC_i\).
+The trivial block in \eqref{eq:stage} contains a trivial
+subbundle of rank \((J-r)Q_i\), because
+\[
+ J(Q_i-C_i)-(J-r)Q_i=rQ_i-JC_i>0.
+\]
+Removing that subbundle gives an actual projection
+representing \(ru+g(k)\).
+
+For \(k=0\), positive scalar rank gives a constant
+projection, and a nonzero projection has positive
+normalized trace.  Thus only \((0,0)\) is positive
+at rank zero.  The cone is exactly \eqref{eq:cone}.
+Since projection order agrees with positivity of the
+difference in the cancellative monoid \(V(A)\),
+the subgroup order is the asserted difference order.
+\end{proof}
+
+The strict inequality at the boundary is part of the
+computation.  It is a consequence of the remaining point
+evaluations at every finite stage, rather than a rounding
+convention for \(\delta\).
+No cancellation of a positive integer multiple in a
+perforated ordered group has been used.
+
+\section{The increasing-supremum completion}
+
+We prove the embedding and identify its underlying set.
+An interval in \(P\) means a nonempty hereditary directed
+subset.  Consider only intervals with a countable cofinal
+subset.  Each has an increasing cofinal sequence.
+Order these intervals by inclusion and add them by
+taking the hereditary closure of their pointwise sum.
+Write \(\mathcal I(P)\) for the resulting monoid.
+
+\begin{lemma}\hypertarget{lem:completion}{}\label{lem:completion}
+The monoid \(\mathcal I(P)\) is an algebraic
+\(\Cu\)-semigroup.  Its compact elements are precisely
+the principal intervals \(\downarrow a\), \(a\in P\).
+Sending an interval with increasing cofinal sequence
+\((a_n)\) to \(\sup_n[a_n]\) defines a \(\Cu\)-embedding
+\[
+ \mathcal I(P)\longrightarrow\Cu(A).
+\]
+Its image is the increasing-supremum closure of \(P\).
+\end{lemma}
+
+\begin{proof}
+An increasing union of countably generated intervals is
+again a countably generated interval and is their supremum.
+Every interval is the increasing union of the principal
+intervals of an increasing cofinal sequence.
+A principal interval is compact: if it is contained in an
+increasing union, its generator already belongs to one
+member of that union.
+Conversely, compactness against the principal-interval
+approximation makes any compact interval principal.
+These facts give the first two \(\Cu\) axioms.
+The sum of principal intervals is the principal interval
+of their sum.  This verifies compatibility of addition
+with the way-below relation, and pointwise addition
+commutes with increasing unions.  Thus all \(\Cu\)
+axioms hold.
+
+The proposed map is independent of the cofinal sequence.
+If the image of an interval \(I\) is below that of \(J\),
+each generator \(a\in I\) has compact image in \(\Cu(A)\).
+It is therefore below some cofinal generator \(b\in J\).
+Theorem~\ref{thm:cone} reflects this projection order,
+so \(a\leq b\) in \(P\), and \(a\in J\).
+Thus \(I\subseteq J\), proving order reflection and
+injectivity.
+The map plainly preserves addition and increasing
+suprema.
+If \(I'\ll I\), then \(I'\) lies below a principal
+interval contained in \(I\); the image of that interval
+is compact.  This proves preservation of \(\ll\).
+Conversely, an order embedding which preserves increasing
+suprema reflects \(\ll\): apply the ambient way-below
+condition to the image of any increasing sequence whose
+supremum dominates the given target.
+The image description follows from the construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to classify the intervals and read their
+relations.
+Put
+\[
+ \epsilon_F=\min\{\delta(k):k\in F,\ k\ne0\}>0.
+\]
+Let \((r_n,k_n)\) be an increasing cofinal sequence
+of nonzero elements of an interval.
+The ranks \(r_n\) are nondecreasing.
+Whenever \(k_{n+1}\ne k_n\), the cone formula gives
+\[
+ r_{n+1}-r_n>\delta(k_{n+1}-k_n)\geq\epsilon_F.
+\]
+If the ranks are bounded, there can be only finitely
+many changes of group coordinate.
+After discarding finitely many terms, write the fixed
+coordinate as \(k\).
+An eventually constant rank produces the principal
+interval with label \(\pc(r,k)\).
+Otherwise an increasing subsequence has ranks strictly
+increasing to some \(t\).
+Its first rank is greater than \(\delta(k)\), so
+\(t>\delta(k)\).
+Any two such sequences with the same \(t,k\) are cofinal
+in one another.  They define the label \(\ps(t,k)\).
+Conversely, density of \(G\) supplies such a sequence for
+every \(t>\delta(k)\).
+
+If the ranks are unbounded, the interval contains every
+element of \(P\), since \(\delta\) is bounded on the
+finite group \(F\).  All such sequences give one interval,
+labelled \(\infty\).
+The interval \(\{0\}\) gives zero.
+This proves \eqref{eq:set}.
+
+Order between principal intervals is exactly
+\eqref{eq:cc}.
+A principal interval lies below \(\ps(t,l)\) exactly
+when its generator lies below some compact approximant
+whose rank is strictly smaller than \(t\).
+This gives \eqref{eq:cs}.
+Testing every compact approximant of a soft source
+against a principal target gives \eqref{eq:sc}.
+Testing against the compact approximants of a soft
+target gives \eqref{eq:ss}.
+These arguments also prove uniqueness of all labels.
+Adding cofinal sequences gives the stated addition.
+
+For a compact target, order is equivalent to
+compact containment.
+For a soft target, compact containment means that the
+source lies below one compact approximant of that target.
+Equations~\eqref{eq:cs}--\eqref{eq:ss} then give
+\eqref{eq:way-cs}--\eqref{eq:way-ss}.
+Every finite label lies below some scalar compact
+\(\pc(m,0)\), while \(\infty=\sup_m\pc(m,0)\)
+is not compact.
+Lemma~\ref{lem:completion} finishes all ambient
+embedding assertions.
+\end{proof}
+
+\section{Thin classes, scalar packing, and finite roots}
+\hypertarget{sec:thin}{}\label{sec:thin}
+
+Write \(\beta_t=\iota(\ps(t,0))\) for the canonical
+scalar soft class.
+The notation agrees with its usual description as
+the supremum of constant projections of rank less
+than \(t\).
+
+\begin{proposition}\hypertarget{prop:thin}{}\label{prop:thin}
+For \(t>\delta(k)\), the ambient class
+\(z(t,k)=\iota(\ps(t,k))\) is noncompact, soft, and thin.
+It has constant normalized rank \(t\), and
+\begin{align}
+ \sup\{q\in G:q[1_A]\leq z(t,k)\}
+     &=t-\delta(k),\hypertarget{eq:packing}{}\label{eq:packing}\\
+ \beta_s\leq z(t,k)
+     &\iff s\leq t-\delta(k)\qquad(s>0).
+       \hypertarget{eq:softpacking}{}\label{eq:softpacking}
+\end{align}
+The scalar compact packing threshold in
+\eqref{eq:packing} is strict: a positive scalar compact
+of that exact rank is not below \(z(t,k)\).
+\end{proposition}
+
+\begin{proof}
+The compact approximants have ranks increasing to \(t\),
+so every normalized trace has dimension value \(t\).
+Compactness would be reflected by the embedding and
+would contradict the interval classification.
+To see softness directly, dominate any \(x'\ll z(t,k)\)
+by a compact approximant of rank \(r<t\).
+For large \(n\), the rank difference
+\(n(t-r)-r\) exceeds \(\delta(-k)\).
+The order formulas then give
+\((n+1)x'\leq nz(t,k)\), which is softness.
+
+Every nonzero ambient class dominates a nonzero scalar
+compact \(q[1_A]\), with \(q\in G\).
+Indeed, a nonzero finite-stage cutoff has a nonzero
+point-evaluation block later, by the tail-dense schedule;
+that constant block contains a scalar projection.
+Approximating a nonzero limit class by such a cutoff
+gives the assertion.
+For this \(q\), the explicit way-below formula yields
+\[
+ z(t,k)\ll z(t+q,k)=z(t,k)+q[1_A].
+\]
+Consequently \(z(t,k)\ll z(t,k)+y\) for every nonzero
+\(y\in\Cu(A)\), which is thinness.
+Finally \eqref{eq:cs} and \eqref{eq:ss} with zero
+source group coordinate give
+\eqref{eq:packing}--\eqref{eq:softpacking}.
+\end{proof}
+
+The finite group is therefore visible inside the
+Grothendieck group of ambient soft thin classes.
+For any \(t>\delta(k)\), the expression
+\[
+ [z(t,k)]-[\beta_t]
+\]
+is independent of \(t\), is additive in \(k\), and gives
+an injective copy of \(F\).
+Independence follows by adding a scalar soft class;
+injectivity follows from thin cancellation and the
+distinctness of the labels.
+This is the same group copy defined by the global
+projection differences in the companion construction
+\cite{Patterns}.
+For a compact label \(q=\iota(\pc(r,k))\), its largest
+ambient soft predecessor is \(z(r,k)\).
+Indeed \(z(r,k)\leq q\).  If a soft \(x\) satisfies
+\(x\leq q\), then, for every \(\varepsilon>0\),
+\[
+ x+\beta_\varepsilon
+   \leq q+\beta_\varepsilon
+   =z(r+\varepsilon,k)
+   =z(r,k)+\beta_\varepsilon.
+\]
+Thin common-summand cancellation gives \(x\leq z(r,k)\)
+\cite[Lemma~6.9]{TV}.  Thus no additional predecessor
+classification is needed.
+
+Finite roots are explicit.  If \(nk=0\), then
+\[
+ nz(t,k)=\beta_{nt}.
+\]
+For \(k\ne0\), this is a noncanonical thin root.
+The calculation does not supply roots of all orders
+inside this fixed subsemigroup.
+In fact there is a precise obstruction.
+
+\begin{corollary}\hypertarget{cor:Z}{}\label{cor:Z}
+The only unit-preserving \(\Cu\)-morphism
+\[
+ \Cu(\mathcal Z)\longrightarrow S(G,F,\delta)
+\]
+is the canonical scalar one.
+\end{corollary}
+
+\begin{proof}
+Use the standard description of \(\Cu(\mathcal Z)\)
+as compact nonnegative integers together with soft
+positive real numbers and \(\infty\).
+The rank map on \(S(G,F,\delta)\), normalized at
+\(\pc(1,0)\), composed with such a morphism is the
+unique normalized functional on \(\Cu(\mathcal Z)\).
+Hence the image of the soft real \(t\) has rank \(t\).
+It cannot be compact: write \(t\) as an increasing
+supremum of smaller soft reals, and use compactness
+to obtain the impossible inequality \(t\leq s<t\)
+for the ranks of an earlier image.
+Thus its image is \(\ps(t,k(t))\).
+Additivity gives
+\[
+ k(s+t)=k(s)+k(t).
+ \]
+If \(m\) is the exponent of \(F\), then
+\[
+ k(t)=m\,k(t/m)=0.
+\]
+The compact integers are fixed by the unit condition,
+and the infinite element is fixed by its scalar
+supremum.  This proves uniqueness.
+The scalar formulas plainly define a \(\Cu\)-morphism,
+so the unique map exists.
+\end{proof}
+
+Thus the computed subobject contains finite noncanonical
+roots but is not closed under the ambient exact
+soft-divisibility operation.
+Any noncanonical coherent Jiang--Su ray in the ambient
+algebra must leave every one of these fixed finite-group
+subobjects.
+The interval calculation gives no claim that every
+ambient class is generated by these projections.
+
+\section{An infinite-dimensional subobject in dimension one}
+
+Covering dimension of a \(\Cu\)-semigroup is defined by
+colored refinement \cite[Definition~3.1]{TV}.
+The condition \(\dim S\leq n\) requires that whenever
+\[
+ x'\ll x\ll y_1+\cdots+y_m,
+\]
+there are \(z_{j,l}\), \(1\leq j\leq m\),
+\(0\leq l\leq n\), such that
+\[
+ z_{j,l}\ll y_j,\qquad
+ x'\ll\sum_{j,l}z_{j,l},\qquad
+ \sum_jz_{j,l}\ll x\quad(0\leq l\leq n).
+\]
+No inheritance of this property by arbitrary
+\(\Cu\)-subsemigroups is assumed.
+
+\begin{corollary}\hypertarget{cor:dimension}{}\label{cor:dimension}
+For every nontrivial \(F\) in the construction,
+\[
+ \dim S(G,F,\delta)=\infty.
+\]
+In the embedding of Theorem~\ref{thm:main}, the ambient
+semigroup satisfies \(\dim\Cu(A)=1\).
+Moreover \(S(G,F,\delta)\) fails (O6), so it is not
+itself the Cuntz semigroup of any \(C^*\)-algebra.
+\end{corollary}
+
+\begin{proof}
+Put \(d_0=\min_{k\ne0}\delta(k)>0\).
+Choose \(h\ne0\), of order \(m\), and choose \(r\in G\)
+with \(0<r\leq2d_0\) and \(r<m\delta(h)\).
+Fix a proposed number of colors \(L\geq1\).
+By density of \(G\), choose \(s\in G\) with
+\[
+ s>\delta(h),\qquad mL(s-\delta(h))<r.
+\]
+Set \(x'=x=\pc(r,0)\) and \(y_j=\pc(s,h)\)
+for \(1\leq j\leq m\).
+These are valid compact labels, and
+\[
+ x'\ll x\ll\sum_{j=1}^my_j=\pc(ms,0),
+\]
+because \(ms>r\).
+
+If the required \(L\) colors existed, every refinement
+entry would be below \(x\) and below its corresponding
+\(y_j\).
+An entry of nonzero group coordinate \(k\) has rank
+strictly greater than \(\delta(k)\geq d_0\).
+Its comparison into \(x\), however, forces rank at most
+\(r-\delta(-k)\leq d_0\), by
+\eqref{eq:cc} or \eqref{eq:sc}.
+This is impossible.  Every entry therefore has label zero,
+and its comparison into \(y_j\) forces rank at most
+\(s-\delta(h)\).
+The \(mL\) entries have total rank at most
+\(mL(s-\delta(h))<r\), contradicting coverage of \(x'\).
+Thus the dimension is infinite.
+
+The ambient algebra is a simple infinite-dimensional
+non-\(\mathcal Z\)-stable first-type algebra with finite
+CW seed.  The companion dimension theorem applies
+and gives \(\dim\Cu(A)=1\) \cite{Dimension}.
+
+Finally use the same choice with \(L=1\).
+If (O6) held, iterative application to the compact
+inequality \(x\leq\sum_jy_j\) would give an exact
+compact decomposition \(x=\sum_jv_j\), with \(v_j\leq y_j\).
+Indeed, compactness permits compact approximants in each
+(O6) decomposition; the algebraic order on the compact
+cone then replaces the second summand by the positive
+difference from \(x\), and induction applies.
+Each \(v_j\) is below \(x\), so the preceding label-zero
+argument bounds the total rank by \(m(s-\delta(h))<r\),
+a contradiction.
+All Cuntz semigroups of \(C^*\)-algebras satisfy (O6)
+\cite[Definition 4.1 and Proposition 4.6]{APT}, proving
+the last assertion.
+\end{proof}
+
+The inclusion preserves ambient order, increasing suprema,
+and compact containment.  The refinements required in the
+ambient semigroup must sometimes leave the computed subobject.
+
+\section{An obstruction for the entire algebraic part}
+
+The preceding scalar-ray uniqueness concerns a selected
+finite subgroup.  A separate criterion applies to every
+projection class at once.  Here an \emph{algebraic class}
+means an increasing supremum of projection classes; the
+term does not assert that the whole Cuntz semigroup is
+algebraic.
+
+\begin{proposition}\hypertarget{prop:bounded-algebraic}{}\label{prop:bounded-algebraic}
+Let \(B\) be a unital stably finite algebra with
+\(V(B)\to K_0(B)\) injective and with a normalized
+Cu functional.  Suppose a dense subgroup \(G_B\subseteq\Q\)
+containing one has scalar projection classes \(c_q\),
+\(q\in(G_B)_+\), such that
+\[
+ c_1=[1_B],\quad c_q+c_r=c_{q+r},\quad
+ c_q\leq c_r\Longleftrightarrow q\leq r.
+\]
+Suppose further that
+\[
+ K_0(B)=G_B\oplus T,\qquad [c_q]=(q,0),\qquad mT=0
+\]
+for one positive integer \(m\), with first coordinate
+the normalized projection rank.
+Put \(\beta_t=\sup_{q<t}c_q\).
+Every finite-rank noncompact algebraic class \(x\), of
+rank \(t\), satisfies
+\[
+ mx=\beta_{mt}.
+\]
+Consequently the only unit-preserving
+\(\Cu(\mathcal Z)\)-morphism whose finite soft values
+are all algebraic is the canonical scalar morphism.
+\end{proposition}
+
+\begin{proof}
+For a projection \(p\) of rank \(r\), the group
+hypothesis gives \(m[p]=[c_{mr}]\) in \(K_0(B)\).
+Injectivity of \(V(B)\to K_0(B)\) gives the actual
+projection equality \(m[p]=c_{mr}\).
+No integer multiplier is cancelled.
+
+Write \(x=\sup_j[p_j]\) with an increasing sequence
+of projection classes and ranks \(r_j\).
+Comparable equal-rank projection classes have a
+rank-zero projection complement \(e\).
+The preceding equality gives \(m[e]=0\), and conicality
+of \(V(B)\) forces \([e]=0\).
+Thus comparable equal-rank projections have equal classes.
+Since \(x\) is noncompact, the sequence is not eventually
+constant.  Pass to a cofinal subsequence with strictly
+increasing ranks.  Then \(r_j\uparrow t\), with \(r_j<t\),
+and
+\[
+ mx=\sup_jm[p_j]=\sup_jc_{mr_j}=\beta_{mt}.
+\]
+The rank limit follows by the normalized functional;
+all normalized functionals agree on these projection classes.
+
+For a unit-preserving map \(\alpha\), uniqueness of the
+normalized functional on \(\Cu(\mathcal Z)\) gives
+\(\rank\alpha(t)=t\).
+A finite soft value \(\alpha(t)\) cannot be compact,
+since \(t\) is an increasing supremum of smaller soft
+reals and compactness would imply \(t\leq s<t\) for
+the ranks of an earlier image.
+If every finite soft value is algebraic, the first
+part applied at \(t/m\) gives
+\[
+ \alpha(t)=m\alpha(t/m)=\beta_t.
+\]
+The compact integers and the infinite soft value are
+then fixed as well.  Conversely the dense scalar
+projection classes define the usual scalar map, by
+increasing suprema and their exact scalar order.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:torsion-seed}{}\label{cor:torsion-seed}
+Let \(X\) be a connected finite CW complex such that
+\(\widetilde K^0(X)\) and \(K^1(X)\) are finite torsion
+groups annihilated by \(m\).
+Let \(B\) be a simple infinite-dimensional ordinary
+diagonal limit of full matrix algebras over powers of \(X\),
+with coordinate and point-evaluation eigenvalue maps.
+Then every finite noncompact algebraic class \(x\) satisfies
+\[
+ mx=\beta_{m\rank(x)}.
+\]
+Every unit-preserving Jiang--Su Cu-morphism whose finite
+soft values are all algebraic is the scalar morphism.
+\end{corollary}
+
+\begin{proof}
+The split complex \(K\)-theory K\"unneth theorem
+\cite[Theorem 5.8]{Bod} gives
+\(K^0(X^C)=\Z\oplus T_C\) and \(K^1(X^C)=T'_C\),
+with both torsion groups killed by the same \(m\).
+For the induction, tensor products and Tor groups of
+finite cyclic groups of orders dividing \(m\) again
+have orders dividing \(m\); free summands contribute
+only the scalar \(\Z\) in even degree.
+The splitting excludes larger-exponent extensions.
+
+Connectedness canonically splits the scalar rank from
+\(K^0(X^C)\).  Ordinary diagonal maps preserve this
+splitting, since trivial bundles remain trivial and
+virtual rank zero remains rank zero.
+Thus \(K_0(B)=G_B\oplus T\), with \(mT=0\).
+The constant matrix system supplies all scalar classes
+for \(G_B=\bigcup_i r_i^{-1}\Z\).
+The matrix sizes are unbounded: otherwise the diagonal
+multiplicities are eventually one and a simple limit
+is a full matrix algebra.
+Hence \(G_B\) is dense.
+Stable rank one follows from \cite{EHT}, and traces
+supply normalized Cu functionals.
+Proposition~\ref{prop:bounded-algebraic} applies.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:rp2-algebraic}{}\label{cor:rp2-algebraic}
+Let \(B\) be a simple infinite-dimensional ordinary
+diagonal AH limit with stages
+\[
+ B_i=M_{r_i}\bigl(C((\R P^2)^{C_i})\bigr),
+\]
+where the eigenvalue maps are whole-coordinate projections
+and point evaluations.  Every finite noncompact algebraic
+class \(x\) satisfies
+\(2x=\beta_{2\rank(x)}\).
+Every noncanonical unit-preserving Jiang--Su Cu-morphism
+into \(\Cu(B)\) has a finite soft value that is not an
+increasing supremum of projections.
+\end{corollary}
+
+\begin{proof}
+The scalar rank group is \(G_B=\bigcup_i r_i^{-1}\Z\),
+and the constant matrix subalgebras provide the classes
+\(c_q\).  The matrix sizes tend to infinity, so this
+group is dense.  Elliott--Ho--Toms gives stable rank
+one, hence projection cancellation \cite{EHT}.
+
+The two-dimensional complex-bundle computation gives
+\[
+ K^0(\R P^2)=\Z\oplus\Z/2,\qquad K^1(\R P^2)=0.
+\]
+The nontrivial reduced class is \([L]-1\).
+The split complex \(K\)-theory K\"unneth theorem
+\cite[Theorem 5.8]{Bod} implies inductively that
+\[
+ K^0((\R P^2)^C)=\Z\oplus T_C,\qquad
+ K^1((\R P^2)^C)=T'_C,\qquad 2T_C=2T'_C=0.
+\]
+Indeed tensor products and Tor groups introduce only
+free groups and groups killed by two; the splitting
+excludes an exponent-four extension.
+The scalar summand is canonically split by the trivial
+line and the rank map.  Ordinary diagonal maps preserve
+it and the rank-zero summand, so the limit has
+\(K_0(B)=G_B\oplus T\), with \(2T=0\).
+Traces supply normalized Cu functionals.
+Proposition~\ref{prop:bounded-algebraic} applies with \(m=2\).
+\end{proof}
+
+The last conclusion is nonvacuous.  The positive-tail
+projective-plane example in \cite[Section 8]{Nonunique}
+has a noncanonical unit-preserving Jiang--Su Cu-morphism.
+The corollary forces that coherent ray to leave the
+entire algebraic part, although a noncanonical finite
+algebraic square root can still exist.
+This criterion concerns the whole projection monoid
+of those projective-plane targets, not merely the
+particular finite subgroup computed above.
+
+\section{The full algebraic subobject of a projective-plane target}
+
+Let \(S_{\mathrm{alg}}\) be the increasing-supremum closure
+of \emph{all} projection classes in \(\Cu(B)\).
+The interval map
+\[
+ \Lambda_\sigma(V(B))\longrightarrow\Cu(B),\qquad
+ I\longmapsto\sup I,
+\]
+is a Cu-embedding with image \(S_{\mathrm{alg}}\).
+The proof of Lemma~\ref{lem:completion} applies verbatim:
+projection classes are compact, so every comparison
+against a supremum is detected at a compact approximant.
+This also proves that the embedding reflects compactness.
+The notation \(\Lambda_\sigma\) denotes countably generated
+hereditary directed intervals.
+
+\begin{theorem}\hypertarget{thm:full-algebraic-O6}{}\label{thm:full-algebraic-O6}
+Consider a simple positive-coordinate-tail system
+\[
+ B_i=M_{2Q_i}\bigl(C((\R P^2)^{C_i})\bigr),\qquad
+ C_i/Q_i\longrightarrow\theta>0,
+\]
+starting with \(C_1=Q_1=1\), whose maps have independent
+whole-coordinate projections and tail-dense point evaluations.
+Then the entire algebraic subobject \(S_{\mathrm{alg}}\)
+fails (O6).  In particular it is not itself the Cuntz
+semigroup of any \(C^*\)-algebra.
+\end{theorem}
+
+\begin{proof}
+Let \(p\) be the image of the nontrivial line projection
+from the first \(M_2(C(\R P^2))\) stage.
+Then \(p\leq1_B\) and \(2[p]=[1_B]\).
+At stage \(i\), its bundle is
+\[
+ P_i=\bigoplus_{v=1}^{C_i}L_v\oplus\triv^{Q_i-C_i}.
+\]
+If \(h_v\) is the nonzero mod-two reduction of \(c_1(L_v)\),
+the formal inverse total Chern class has component
+\[
+ \bigl[c(P_i)^{-1}\bigr]_{2C_i}
+ =\prod_{v=1}^{C_i}h_v\ne0.
+\]
+Thus embedding \(P_i\) in a trivial bundle of rank
+\(2sQ_i\) forces complementary rank
+\((2s-1)Q_i\geq C_i\).
+Projection comparison in the limit reflects at a
+finite stage.  It follows that
+\begin{equation}\hypertarget{eq:wholealg-packing}{}\label{eq:wholealg-packing}
+ [p]\not\leq c_s
+ \qquad\left(\frac12<s<\frac{1+\theta}{2},\ s\in G_B\right).
+\end{equation}
+Here \(G_B=\bigcup_i(2Q_i)^{-1}\Z\), so \(1/2\in G_B\).
+
+A later point-evaluation block supplies a nonzero
+scalar projection \(c_{\varepsilon_0}\leq[p]\).
+Choose strictly decreasing \(\varepsilon_j\in(G_B)_+\)
+tending to zero, all smaller than \(\varepsilon_0\).
+The positive projection differences
+\[
+ q_j=[p]-c_{\varepsilon_j},\qquad x=\sup_jq_j
+\]
+are well-defined by projection cancellation.
+Their ranks increase strictly to \(1/2\), so \(x\)
+is noncompact and algebraic.
+Its defining interval is soft.
+Indeed, if \(k>j\), then
+\[
+ Nq_k-(N+1)q_j
+ =c_{N(\varepsilon_j-\varepsilon_k)+\varepsilon_j}-[p]
+\]
+is positive for sufficiently large \(N\), since that
+scalar eventually dominates \([1_B]\geq[p]\).
+This is the softness condition on a cofinal sequence,
+and hence on the entire interval and its ambient image.
+
+For every \(s>0\),
+\begin{equation}\hypertarget{eq:wholealg-absorb}{}\label{eq:wholealg-absorb}
+ x+\beta_s=[p]+\beta_s.
+\end{equation}
+The upper inequality follows from \(x\leq[p]\).
+For the reverse one, fix \(r\in G_B\) with \(0\leq r<s\).
+Choose \(j\) and \(q\in G_B\), \(q<s\), such that
+\(q-\varepsilon_j\geq r\).
+Then \(q_j+c_q=[p]+c_{q-\varepsilon_j}\geq[p]+c_r\).
+Taking suprema proves \eqref{eq:wholealg-absorb}.
+If \(x=\beta_{1/2}\), choose \(s>0\) and \(r\in G_B\)
+with \(1/2+s<r<(1+\theta)/2\).
+Equation~\eqref{eq:wholealg-absorb} would give
+\[
+ [p]\leq[p]+\beta_s=x+\beta_s
+ =\beta_{1/2+s}\leq c_r,
+\]
+contrary to \eqref{eq:wholealg-packing}.
+Thus \(x\ne\beta_{1/2}\).
+
+In fact \(x\) is the largest ambient soft predecessor
+of \([p]\), customarily denoted \(\gamma([p])\).
+The scalar classes \(\beta_s\) are thin because nonzero
+ambient classes dominate scalar compact classes, as in
+Proposition~\ref{prop:thin}.
+If a soft \(y\leq[p]\) is given, then
+\(y+\beta_s\leq[p]+\beta_s=x+\beta_s\).
+Thin common-summand cancellation
+\cite[Lemma 6.9]{TV} gives \(y\leq x\).
+
+Suppose that \(S_{\mathrm{alg}}\) satisfied (O6).
+The compact-extraction argument in
+Corollary~\ref{cor:dimension} would make \(V(B)\)
+a Riesz-decomposition monoid, hence, by cancellation,
+a refinement monoid.
+It is conical and simple because \(B\) is simple and
+every nonzero projection is full.
+It is non-atomic: every nonzero projection dominates
+a nonzero scalar projection of strictly smaller rank,
+leaving a nonzero projection complement.
+The interval theorem of Ortus--Pardo
+\cite[Proposition 3.8]{OP} therefore gives an interval
+\(Y\) with \(2Y=X\), where \(X\) is the soft interval
+representing \(x\).
+Here the scale is the whole monoid \(V(B)\);
+there is no unperforation hypothesis.
+The interval \(Y\) is nonprincipal, since its double
+would otherwise be principal.
+Its ambient image \(y\) is a noncompact algebraic
+class of rank \(1/4\).
+Corollary~\ref{cor:rp2-algebraic} gives
+\[
+ 2y=\beta_{1/2},
+\]
+whereas \(2y=x\ne\beta_{1/2}\).
+This contradiction proves the theorem.
+\end{proof}
+
+Thus some ambient (O6) refinements of projection
+inequalities must use classes outside the entire
+increasing-supremum closure of projections.
+No covering-dimension value for \(S_{\mathrm{alg}}\)
+is asserted here.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{APT}
+R. Antoine, F. Perera and H. Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1199.
+\href{https://arxiv.org/abs/1410.0483}{arXiv:1410.0483v3}.
+
+\bibitem{Bod}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in \(K\)-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://doi.org/10.1007/BF01420413}{doi:10.1007/BF01420413}.
+
+\bibitem{CEI}
+K.~T. Coward, G.~A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for \(C^*\)-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{Duan}
+H. Duan,
+\emph{The cohomology of projective unitary groups},
+arXiv:1710.09222v6, 25 July 2024.
+\href{https://arxiv.org/pdf/1710.09222}{Primary manuscript}.
+
+\bibitem{Dimension}
+\emph{Covering dimension one for the Cuntz semigroups
+of Toms and Villadsen algebras},
+companion research paper, 5 November 2026.
+Source: \href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+
+\bibitem{EHT}
+G.~A. Elliott, T.~M. Ho and A.~S. Toms,
+\emph{A class of simple \(C^*\)-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}.
+
+\bibitem{Nonunique}
+\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms
+for Villadsen algebras of the first type},
+companion research paper, 5 November 2026.
+Source: \href{../../../manuscripts/jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}}.
+
+\bibitem{OP}
+F. Ortus and E. Pardo,
+\emph{Monoids of intervals of simple refinement monoids and
+non-stable \(K\)-theory of multiplier algebras},
+Comm. Algebra \textbf{31} (2003), no. 10, 5011--5037.
+\href{https://doi.org/10.1081/AGB-120023145}{doi:10.1081/AGB-120023145}.
+
+\bibitem{Patterns}
+\emph{Finite abelian patterns in the asymmetric scalar cost
+of a Cuntz semigroup},
+companion research paper, 5 November 2026.
+Source: \href{../finite_abelian_thin_cost_patterns/main.pdf}{\emph{Finite abelian patterns in the asymmetric scalar cost of a Cuntz semigroup}}.
+
+\bibitem{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

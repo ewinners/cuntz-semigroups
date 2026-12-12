@@ -1,0 +1,912 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A dimension-drop embedding in a rank-eight bundle corner},pdfsubject={An explicit six-dimensional obstruction calculation and a projective-plane example}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sq}{Sq}
+\DeclareMathOperator{\Cu}{Cu}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\red}[1]{\overline{#1}}
+\newcommand{\triv}{\theta}
+\setlength{\emergencystretch}{2em}
+\title{A dimension-drop embedding\newline in a rank-eight bundle corner}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $L_1,L_2,L_3$ be the complexifications of the tautological real lines
+on the three factors of $(\RP^2)^3$.  We prove that the prime
+dimension-drop algebra $I_{2,3}$ embeds unitally into the section algebra
+of $\End(\triv^5\oplus L_1\oplus L_2\oplus L_3)$.  The bundle has
+nonzero third Chern class modulo two, although its double is trivial.
+In particular, the existence of this dimension-drop action does not
+supply an actual bundle of rank at most $\lfloor8/3\rfloor$ representing
+the unit bundle modulo $2K^0$.
+The proof computes the representation space in dimension eight and its
+Borel construction.  It yields a general criterion for a rank-eight
+bundle $E$ over a finite CW complex of dimension at most six to admit a
+unital $I_{2,3}$ action: there must be an integral class $w\in H^4$ with
+$\red{c_3(E)}=\Sq^2\red w+\red{c_1(E)}\red w$.
+We include the integral cohomology lattices and the low homotopy
+calculation establishing that this is the complete obstruction.
+The result concerns a single finite dimension-drop algebra.  It does
+not construct a coherent Jiang--Su embedding in a simple inductive
+limit, and hence does not resolve Gardella--Perera's Problem~16.3.
+For comparison, we prove that in rank $2q+2$, with $q\ge3$ odd,
+seven or more independent projective-plane line summands prevent
+a unital $I_{2,q}$ action.
+\end{abstract}
+
+
+
+\section{The finite-stage result}
+
+We use the convention
+\[
+ D=I_{2,3}
+ =\{f\in C([0,1],M_2\otimes M_3):
+       f(0)\in M_2\otimes1_3,\quad
+       f(1)\in1_2\otimes M_3\}.
+\]
+Its endpoint irreducible representations have dimensions two and three;
+its interior irreducible representations have dimension six.
+For a complex bundle $E$ over a compact space $X$, a unital
+$D$ action on $E$ means a unital $*$-homomorphism
+$D\to\Gamma(\End E)$.
+We write $\red\xi$ for the reduction modulo two of an integral
+cohomology class $\xi$.
+
+\begin{theorem}\hypertarget{thm:criterion}{}\label{thm:criterion}
+Let $X$ be a finite CW complex of dimension at most six, and let $E$ be
+a complex rank-eight bundle over $X$.  There is a unital $I_{2,3}$ action
+on $E$ if and only if there is a class $w\in H^4(X;\Z)$ satisfying
+\begin{equation}\hypertarget{eq:criterion}{}\label{eq:criterion}
+ \red{c_3(E)}=\Sq^2\red w+\red{c_1(E)}\,\red w
+ \qquad\text{in }H^6(X;\F).
+\end{equation}
+\end{theorem}
+
+The criterion is a finite-dimensional obstruction-theoretic statement.
+The operation $\Sq^2$ is the second Steenrod square.  Its elementary
+properties used below are naturality, the Cartan formula, commutation
+with suspension, and the usual formulas on Chern classes.  References
+for these facts and for the bundle and obstruction machinery are
+\cite{HatcherAT,HatcherVB}.  The only stable homotopy calculation needed
+for complex bundles is Bott's periodicity theorem and its integrality
+consequence on $S^6$ \cite{Bott,HatcherVB}.
+
+\begin{theorem}\hypertarget{thm:example}{}\label{thm:example}
+Let $X=(\RP^2)^3$, and let $L_i$ be the complexification of the
+tautological real line on the $i$th factor.  The bundle
+\begin{equation}\hypertarget{eq:E}{}\label{eq:E}
+ E=\triv^5\oplus L_1\oplus L_2\oplus L_3
+\end{equation}
+admits a unital injective $*$-homomorphism
+\[
+ I_{2,3}\longrightarrow\Gamma(\End E).
+\]
+One has $E\oplus E\cong\triv^{16}$.  Nevertheless there is no actual
+complex bundle $F$ of rank at most two such that
+\[
+ [E]-[F]\in2K^0(X).
+\]
+\end{theorem}
+
+The final assertion is relevant to a tempting divisibility argument.
+For a globally decomposed finite-dimensional representation, endpoint
+multiplicity bundles can impose strong characteristic-class bounds.
+A dimension-drop representation can interpolate between endpoint
+types, and its multiplicity bundles need not exist globally.  Theorem
+\ref{thm:example} shows that replacing this interpolation by a small
+actual bundle modulo two is invalid, even over a six-dimensional
+product of familiar spaces.
+
+\section{The universal rank-eight representation space}
+
+Put $G=U(8)$ and
+\[
+ \mathcal R=\Hom_1(D,M_8),
+\]
+with the point-norm topology.  The group $G$ acts by conjugation.
+A finite-dimensional representation is specified by endpoint
+multiplicities $a,b$ and interior evaluation representations.  In
+dimension eight the possible multiplicities are precisely
+\[
+ (a,b,l)=(4,0,0),\qquad (1,2,0),\qquad (1,0,1).
+\]
+In the last case there is a single interior evaluation parameter
+$t\in(0,1)$.  Its commutant has unitary group $U(1)\times U(1)$.
+At $t=0$ the interior summand becomes three copies of the
+2-dimensional endpoint representation; at $t=1$ it becomes two copies
+of the 3-dimensional endpoint representation.
+
+\begin{proposition}\hypertarget{prop:borel}{}\label{prop:borel}
+The space $\mathcal R$ is the double mapping cylinder of the
+$G$-equivariant maps
+\begin{equation}\hypertarget{eq:orbits}{}\label{eq:orbits}
+ G/U(4)\ \longleftarrow\ G/(U(1)\times U(1))
+ \ \longrightarrow\ G/(U(1)\times U(2)).
+\end{equation}
+Consequently its Borel construction $Y=EG\times_G\mathcal R$ has the
+homotopy-pushout model
+\begin{equation}\hypertarget{eq:pushout}{}\label{eq:pushout}
+ Y=BU(4)\mathop{\cup}^{h}_{BU(1)\times BU(1)}
+            (BU(1)\times BU(2)).
+\end{equation}
+There is a natural map $p:Y\to BU(8)$, with associated rank-eight
+bundle $\mathcal E$, whose restrictions to the two ends are
+\begin{equation}\hypertarget{eq:univbundle}{}\label{eq:univbundle}
+ 2F,\qquad 2L\oplus3G_2.
+\end{equation}
+On the common space the maps of bundles are
+\begin{equation}\hypertarget{eq:edge}{}\label{eq:edge}
+ F=L\oplus3H,\qquad G_2=2H.
+\end{equation}
+A bundle over a finite CW complex admits a unital $D$ action if and only
+if its classifying map lifts, up to homotopy, through $p$.
+\end{proposition}
+
+\begin{proof}
+The classification of finite-dimensional representations just given
+identifies the interior stratum with
+$G/(U(1)\times U(1))\times(0,1)$.  The enlarged endpoint commutants give
+exactly the endpoint identifications in \eqref{eq:orbits}.  This is a
+continuous bijection from a compact mapping cylinder to the Hausdorff
+representation space and is therefore a homeomorphism.  Applying the
+Borel construction to this equivariant mapping-cylinder model gives
+\eqref{eq:pushout}, since $EG\times_G(G/K)=EG/K\simeq BK$.
+The isotropy embeddings send $(L,H)$ to $L\oplus3H$ on the left and to
+$(L,2H)$ on the right, proving \eqref{eq:univbundle}--\eqref{eq:edge}.
+
+For the last statement, a unital action on a bundle with unitary frame
+bundle $P$ is a section of $P\times_G\mathcal R$.  Equivalently it is
+a $G$-equivariant map $P\to\mathcal R$.  The usual universal associated
+bundle construction identifies these data, up to bundle isomorphism
+and homotopy, with lifts of the classifying map to
+$EG\times_G\mathcal R$.  Conversely, pullback of the universal
+associated action along a lift gives an actual continuous action on the
+pulled-back bundle.  A homotopy of classifying maps gives an isomorphism
+with the specified bundle and transports that action.
+\end{proof}
+
+\section{Integral cohomology and the required lattices}
+
+Let
+\[
+ a_j=c_j(F),\qquad x=c_1(L),\qquad
+ y=c_1(G_2),\qquad z=c_2(G_2).
+\]
+On the common $BU(1)\times BU(1)$ write $l=c_1(L)$ and $h=c_1(H)$.
+The restriction maps are
+\begin{equation}\hypertarget{eq:restrictions}{}\label{eq:restrictions}
+ \begin{aligned}
+ a_1&\longmapsto l+3h,&
+ a_2&\longmapsto3lh+3h^2,&
+ a_3&\longmapsto3lh^2+h^3,\\
+ x&\longmapsto l,&y&\longmapsto2h,&z&\longmapsto h^2.
+ \end{aligned}
+\end{equation}
+All the spaces at the ends and the common space have torsion-free
+cohomology concentrated in even degrees.  The difference of the two
+restriction maps is onto in degrees two, four, and six.  In degree two
+one uses the relatively prime coefficients two and three.  In degree
+four, $x^2,z$ give $l^2,h^2$, while $xy,a_2$ give coefficients two and
+three on $lh$.  In degree six, $x^3,xz$ give $l^3,lh^2$; $a_3$ then
+gives $h^3$, and $x^2y,a_1a_2$ give coefficients two and three on $l^2h$.
+Thus Mayer--Vietoris gives
+\begin{equation}\hypertarget{eq:oddzero}{}\label{eq:oddzero}
+ H^3(Y;\Z)=H^5(Y;\Z)=H^7(Y;\Z)=0,
+\end{equation}
+and identifies the even cohomology through degree six with the kernels
+of the corresponding difference maps.  These groups are free abelian.
+The same kernel description holds with coefficients in $\F$ in these
+degrees, either directly or by the integral universal coefficient
+sequence.
+
+Put $u=c_1(\mathcal E)$.  Its restrictions are
+\begin{equation}\hypertarget{eq:u}{}\label{eq:u}
+ u=(2a_1;\,2x+3y).
+\end{equation}
+This class is a primitive generator of $H^2(Y;\Z)$.
+Indeed, a degree-two kernel pair $(A a_1;B x+C y)$ must satisfy
+$A=B$ and $3A=2C$, so it is an integral multiple of
+$(2a_1;2x+3y)$.
+
+\begin{lemma}\hypertarget{lem:h4}{}\label{lem:h4}
+The following classes form an integral basis of $H^4(Y;\Z)$:
+\begin{equation}\hypertarget{eq:h4basis}{}\label{eq:h4basis}
+ \begin{aligned}
+ V_4&=(a_1^2;\ x^2+3xy+9z),\\
+ W_4&=(2a_2;\ 3xy+6z),\\
+ U_4&=(0;\ y^2-4z).
+ \end{aligned}
+\end{equation}
+In that basis,
+\begin{equation}\hypertarget{eq:threebasis}{}\label{eq:threebasis}
+ u^2=(4,0,9),\qquad c_2(\mathcal E)=(1,1,3),
+ \qquad w:=W_4+U_4=(0,1,1).
+\end{equation}
+In particular $u^2,c_2(\mathcal E),w$ form an integral basis.
+\end{lemma}
+
+\begin{proof}
+A degree-four kernel element is uniquely specified by integers
+$(\alpha,b,\varepsilon)$: its left component is
+$\alpha a_1^2+2b a_2$, and its right component is
+\[
+ \alpha x^2+(3\alpha+3b)xy+\varepsilon y^2
+       +(9\alpha+6b-4\varepsilon)z.
+\]
+These are exactly the solutions to the three restriction equations
+in \eqref{eq:restrictions}.  This proves the basis assertion.
+The Chern formulas for $2F$ and $2L\oplus3G_2$ give
+\eqref{eq:threebasis}.  The determinant of the three displayed column
+vectors is $-8+9=1$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:h6}{}\label{lem:h6}
+There is an integral coordinate system
+$(A,b,c,f,h_0)\in\Z^5$ for $H^6(Y;\Z)$ in which
+\begin{equation}\hypertarget{eq:h6columns}{}\label{eq:h6columns}
+ \begin{aligned}
+ uV_4&=(2,1,0,9,0),&
+ uW_4&=(0,2,0,9,0),\\
+ uU_4&=(0,0,0,2,3),&
+ c_3(\mathcal E)&=(0,1,1,6,1).
+ \end{aligned}
+\end{equation}
+Multiplication by $u$ from $H^4(Y;\Z)$ to $H^6(Y;\Z)$ is injective
+and has primitive image.  The image of $c_3(\mathcal E)$ in
+$H^6(Y;\Z)/uH^4(Y;\Z)$ is primitive.
+\end{lemma}
+
+\begin{proof}
+In the indicated coordinates the left polynomial has coefficients
+$A,2b-A,2c$ on $a_1^3,a_1a_2,a_3$, and the right polynomial has
+coefficients
+\begin{equation}\hypertarget{eq:h6coordinates}{}\label{eq:h6coordinates}
+ A,\quad3A+3b,\quad f,\quad15A+24b+6c-4f,
+ \quad h_0,\quad9A+9b+c-4h_0
+\end{equation}
+on $x^3,x^2y,xy^2,xz,y^3,yz$, respectively.
+Substituting \eqref{eq:restrictions} verifies the four restriction
+equations.  Conversely, those equations first give equality of the
+$l^3$ coefficients, then force the coefficient of $a_1a_2$ to have the
+same parity as that of $a_1^3$, and finally force the coefficient of
+$a_3$ to be even.  Solving leaves exactly the five free integers in
+\eqref{eq:h6coordinates}.
+
+Multiplying the basis in \eqref{eq:h4basis} by $u$ gives the first three
+columns in \eqref{eq:h6columns}.  On the left,
+$c_3(2F)=2a_3+2a_1a_2$; on the right,
+\[
+ c_3(2L\oplus3G_2)
+ =y^3+6yz+6xy^2+6xz+3x^2y.
+\]
+These give the last column.  The maximal minors of the first three
+columns include $8,12,54,-27$, whose greatest common divisor is one.
+Their image is therefore a primitive rank-three subgroup of $\Z^5$.
+Finally the third coordinate vanishes on that subgroup and takes value
+one on $c_3(\mathcal E)$, proving the last assertion.
+\end{proof}
+
+\section{Steenrod squares and low homotopy}
+
+We first justify the homotopy groups used in the obstruction argument.
+The homotopy pushout $Y$ is simply connected.  The preceding cohomology
+and the universal coefficient theorem give $H_2(Y;\Z)=\Z$ and
+$H_3(Y;\Z)=0$, with $u$ dual to a generator of $H_2$.
+Hence $\pi_2(Y)=\Z$, and $p$ induces an isomorphism on $\pi_2$.
+
+\begin{lemma}\hypertarget{lem:pi3}{}\label{lem:pi3}
+One has $\pi_3(Y)=0$.
+\end{lemma}
+
+\begin{proof}
+Choose a map $S^2\to Y$ inducing an isomorphism on $\pi_2$, and replace
+it by its mapping-cylinder inclusion.  The pair is 2-connected.
+Relative Hurewicz and $H_3(Y,S^2;\Z)=0$ make it 3-connected, and then
+identify $\pi_4(Y,S^2)$ with $H_4(Y,S^2;\Z)=H_4(Y;\Z)$.
+The pair sequence gives
+\[
+ H_4(Y;\Z)\longrightarrow\pi_3(S^2)=\Z
+       \longrightarrow\pi_3(Y)\longrightarrow0.
+\]
+The first arrow is the Hopf attaching coefficient, which is evaluation
+of $u^2$.  A copy of $\CP^2$ in the $BU(4)$ end, obtained by taking a
+line plus three trivial summands, gives evaluation four.  A copy in the
+$BU(2)$ factor at the other end gives evaluation nine.  Their greatest
+common divisor is one, so the first arrow is onto.  This is the usual
+cup-square detection of the Hopf attaching map; see
+\cite[Sections~4.2 and~4.B]{HatcherAT}.
+\end{proof}
+
+Let $Y'$ be the total space of the principal circle bundle over $Y$
+with first Chern class $u$.  Equivalently, $Y'$ is the homotopy fiber of
+the classifying map $u:Y\to K(\Z,2)$.  Its homotopy sequence and
+Lemma~\ref{lem:pi3} show that $Y'$ is 3-connected.  The Gysin sequence
+\cite[Section~4.D]{HatcherAT}, together with
+Lemmas~\ref{lem:h4} and~\ref{lem:h6}, gives
+\begin{equation}\hypertarget{eq:gysin}{}\label{eq:gysin}
+ H^4(Y';\Z)=\Z^2,\qquad H^5(Y';\Z)=0,
+ \qquad H^6(Y';\Z)=\Z^2.
+\end{equation}
+Here $H^4(Y';\Z)=H^4(Y;\Z)/\Z u^2$, and
+$H^6(Y';\Z)=H^6(Y;\Z)/uH^4(Y;\Z)$.
+The universal coefficient theorem gives
+\begin{equation}\hypertarget{eq:h5homology}{}\label{eq:h5homology}
+ H_4(Y';\Z)=\Z^2,\qquad H_5(Y';\Z)=0.
+\end{equation}
+For the second assertion, the vanishing of $H^5$ makes $H_5$ torsion,
+and the torsion-free $H^6$ excludes that torsion.  These groups are
+finitely generated, as all the spaces involved have finite type in
+these degrees.
+
+\begin{lemma}\hypertarget{lem:squares}{}\label{lem:squares}
+The following identity holds in $H^6(Y;\F)$:
+\begin{equation}\hypertarget{eq:squareidentity}{}\label{eq:squareidentity}
+ \red{c_3(\mathcal E)}=\Sq^2\red w+\red u\,\red w.
+\end{equation}
+On $Y'$, the reductions of $V_4,W_4$ form a basis of $H^4(Y';\F)$.
+Their second squares are respectively zero and the nonzero reduction
+of $c_3(\mathcal E)$.
+\end{lemma}
+
+\begin{proof}
+On the two ends of the pushout the reductions are
+\begin{equation}\hypertarget{eq:mod2classes}{}\label{eq:mod2classes}
+ \begin{aligned}
+ \red u&=(0;y),&
+ \red{V_4}&=(a_1^2;x^2+xy+z),\\
+ \red{W_4}&=(0;xy),&
+ \red{U_4}&=(0;y^2).
+ \end{aligned}
+\end{equation}
+The formulas $\Sq^2 c_1=c_1^2$ and
+$\Sq^2 c_2=c_1c_2+c_3$ modulo two, and the Cartan formula, give
+\[
+ \Sq^2\red{V_4}=\red u\,\red{V_4},\qquad
+ \Sq^2\red{W_4}=(0;x^2y+xy^2).
+\]
+These are identities on $Y$, since restriction to the two ends is
+injective in degree six.  Moreover
+\[
+ \red{c_3(\mathcal E)}=(0;x^2y+y^3)
+       =\Sq^2(\red{W_4}+\red{U_4})
+          +\red u(\red{W_4}+\red{U_4}),
+\]
+which is \eqref{eq:squareidentity}.
+On $Y'$, $u$ vanishes and $\red{U_4}=\red{u^2}$ vanishes, so the
+remaining assertions follow.  Nonvanishing of the square of $W_4$
+follows from the primitivity of $c_3(\mathcal E)$ in the integral
+quotient of Lemma~\ref{lem:h6}.
+\end{proof}
+
+For clarity we give the low-dimensional homotopy argument rather than
+use a general exact-sequence calculation as a black box.
+
+\begin{lemma}\hypertarget{lem:homotopy}{}\label{lem:homotopy}
+One has $\pi_5(Y)=\Z/2$, and the homomorphism
+\[
+ \pi_6(Y)\longrightarrow\pi_6(BU(8))=\Z
+\]
+induced by $p$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Choose $K=S^4\vee S^4\to Y'$ inducing an isomorphism on $H_4$, and
+replace it by its mapping-cylinder inclusion.  The pair $(Y',K)$ is
+4-connected.  Relative Hurewicz gives
+$\pi_5(Y',K)=H_5(Y',K;\Z)=0$ by
+\eqref{eq:h5homology}; thus it is 5-connected, and
+\[
+ \pi_6(Y',K)=H_6(Y',K;\Z)=H_6(Y';\Z).
+\]
+The homotopy sequence of the pair yields
+\begin{equation}\hypertarget{eq:relative}{}\label{eq:relative}
+ \pi_6(Y')\longrightarrow H_6(Y';\Z)
+ \longrightarrow(\Z/2)^2
+ \longrightarrow\pi_5(Y')\longrightarrow0.
+\end{equation}
+Here $\pi_5(K)=(\Z/2)^2$, since $\pi_5(S^4)=\Z/2$ and the first
+mixed Whitehead product has degree seven.
+The two components of the middle arrow are dual to $\Sq^2$ on the
+chosen degree-four basis.  Indeed, a relative six-cell attaches to $K$
+by two coefficients of the suspended Hopf map
+$\eta\in\pi_5(S^4)$; its mapping cone detects each coefficient by
+$\Sq^2$.  This is the suspended $\CP^2$ calculation, using suspension
+stability of Steenrod squares \cite[Section~4.L]{HatcherAT}.
+Lemma~\ref{lem:squares} says that the image of that arrow is
+one-dimensional over $\F$.  Hence $\pi_5(Y')=\Z/2$.
+
+The same exact sequence says that a class in $H_6(Y';\Z)$ is spherical
+exactly when it pairs trivially with both of those squares.
+Since $H_5(Y';\Z)=0$, the universal coefficient theorem identifies
+$H^6(Y';\Z)$ with $\Hom(H_6(Y';\Z),\Z)$.  Primitivity of the third
+Chern class therefore gives $t\in H_6(Y';\Z)$ with
+$\langle c_3(\mathcal E),t\rangle=1$.
+The class $2t$ pairs trivially with both squares and is spherical by
+\eqref{eq:relative}.  Its image in $BU(8)$ has third Chern number two.
+A generator of $\pi_6(BU(8))$ has third Chern number $\pm2$, by Bott
+integrality \cite[Corollary~4.4]{HatcherVB}.  Thus $\pi_6(Y')\to\pi_6(BU(8))$
+is onto.  The circle fibration identifies $\pi_k(Y')$ with $\pi_k(Y)$
+for $k\ge3$, proving the lemma.
+\end{proof}
+
+\section{The complete obstruction in dimension six}
+
+Let $v\in H^4(K(\Z,4);\Z)$ be the fundamental class, and choose the
+map representing $w$ to form
+\begin{equation}\hypertarget{eq:j}{}\label{eq:j}
+ j=(p,w):Y\longrightarrow B:=BU(8)\times K(\Z,4).
+\end{equation}
+The cohomology basis in Lemma~\ref{lem:h4} implies that $j$ induces
+isomorphisms on $\pi_2$ and $\pi_4$.
+For $\pi_4$, one may pass to the 3-connected circle fiber $Y'$ and use
+Hurewicz: $c_2(\mathcal E),w$ form the integral dual basis after
+quotienting by $u^2$.  Both source and target have zero $\pi_3$.
+Lemma~\ref{lem:homotopy} gives surjectivity on $\pi_6$, since
+$K(\Z,4)$ has zero $\pi_6$.
+It follows from the homotopy sequence that the homotopy fiber $J$ of
+$j$ is 4-connected and
+\begin{equation}\hypertarget{eq:fiber}{}\label{eq:fiber}
+ \pi_5(J)=\Z/2.
+\end{equation}
+
+\begin{proposition}\hypertarget{prop:obstruction}{}\label{prop:obstruction}
+The first obstruction to lifting a map to $B$ through $j$ is the class
+\begin{equation}\hypertarget{eq:k}{}\label{eq:k}
+ k=\red c_3+\Sq^2\red v+\red c_1\,\red v
+       \quad\text{in }H^6(B;\F),
+\end{equation}
+where the $c_i$ are pulled back from $BU(8)$.  For a CW complex of
+dimension at most six, vanishing of the pulled-back class is necessary
+and sufficient for a lift.
+\end{proposition}
+
+\begin{proof}
+Replace $j$ by a fibration with fiber $J$.
+By \eqref{eq:fiber}, obstruction theory has no obstruction below degree
+six, and the first obstruction takes values in $\Z/2$.  All local
+coefficient systems here are trivial because $B$ is simply connected.
+The class in \eqref{eq:k} is nonzero, since its restriction to
+$BU(8)\times\{*\}$ is the nonzero universal third Chern class modulo
+two.  Its pullback through $j$ vanishes by
+\eqref{eq:squareidentity}.
+
+In the cohomology Serre spectral sequence for $J\to Y\to B$, the
+kernel of $H^6(B;\F)\to H^6(Y;\F)$ is the image of the transgression
+from $H^5(J;\F)=\F$.  There are no earlier positive-degree fiber
+terms because $J$ is 4-connected.  Thus this kernel has dimension at
+most one, and the nonzero class in \eqref{eq:k} is exactly the
+transgression, or equivalently the first obstruction class.
+Once its pullback vanishes, a lift exists over the six-skeleton.
+There are no higher-dimensional cells in the specified source, so no
+further obstruction occurs; see \cite[Section~4.3]{HatcherAT}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+A unital action gives a lift $f:X\to Y$ by
+Proposition~\ref{prop:borel}.  The class $f^*w$ then satisfies
+\eqref{eq:criterion} by \eqref{eq:squareidentity}.
+Conversely, choose $w_X\in H^4(X;\Z)$ satisfying that equality.
+The classifying map of $E$, together with a map representing $w_X$,
+defines $X\to B$ whose pullback of \eqref{eq:k} is zero.
+Proposition~\ref{prop:obstruction} gives a lift to $Y$.
+The associated universal action, transported across the resulting
+isomorphism with $E$, is the required unital action.
+\end{proof}
+
+\section{The projective-plane bundle and faithfulness}
+
+Write
+\begin{equation}\hypertarget{eq:rpcohom}{}\label{eq:rpcohom}
+ H^*((\RP^2)^3;\F)
+ =\F[\alpha_1,\alpha_2,\alpha_3]/
+        (\alpha_1^3,\alpha_2^3,\alpha_3^3),
+ \qquad |\alpha_i|=1,
+\end{equation}
+and put $x_i=\alpha_i^2$.  The reduction of $c_1(L_i)$ is $x_i$.
+For the bundle in \eqref{eq:E},
+\begin{equation}\hypertarget{eq:chernE}{}\label{eq:chernE}
+ \red{c_1(E)}=x_1+x_2+x_3,
+ \qquad \red{c_3(E)}=x_1x_2x_3\ne0.
+\end{equation}
+Let $\beta:H^3(X;\F)\to H^4(X;\Z)$ be the integral Bockstein
+associated to multiplication by two, and set
+\begin{equation}\hypertarget{eq:bockstein}{}\label{eq:bockstein}
+ w_X=\beta(\alpha_1\alpha_2\alpha_3).
+\end{equation}
+Since the integral Bockstein followed by reduction is $\Sq^1$,
+the reduction of this class is
+\begin{equation}\hypertarget{eq:wX}{}\label{eq:wX}
+ \red{w_X}
+ =\alpha_1^2\alpha_2\alpha_3
+  +\alpha_1\alpha_2^2\alpha_3
+  +\alpha_1\alpha_2\alpha_3^2.
+\end{equation}
+More precisely, the identity used is
+$\rho\beta=\Sq^1$, with $\rho$ the reduction map.
+Cartan's formula gives
+\begin{equation}\hypertarget{eq:rpidentity}{}\label{eq:rpidentity}
+ \Sq^2\red{w_X}=x_1x_2x_3,
+ \qquad \red{c_1(E)}\,\red{w_X}=0.
+\end{equation}
+For the first equality, each of the three summands in \eqref{eq:wX}
+contributes the top monomial once.  Every term in the product in the
+second equality has an exponent at least three and vanishes.
+Equations \eqref{eq:chernE} and \eqref{eq:rpidentity} verify
+\eqref{eq:criterion}, so Theorem~\ref{thm:criterion} supplies a unital
+action.
+
+\begin{lemma}\hypertarget{lem:squarezero}{}\label{lem:squarezero}
+For every virtual complex bundle $H$ over $X=(\RP^2)^3$,
+\begin{equation}\hypertarget{eq:total-square}{}\label{eq:total-square}
+ \red{c(H)}^{\,2}=1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In degree two, the reductions of integral classes lie in the span of
+$x_1,x_2,x_3$.  This follows either from the integral K\"unneth
+calculation or from the fact that integral reductions are in
+$\ker\Sq^1$: on the three additional monomials
+$\alpha_i\alpha_j$, the images under $\Sq^1$ are nonzero with
+disjoint monomial supports.  Each $x_i$ has square zero.
+Every monomial in degrees four or six in \eqref{eq:rpcohom} has an
+exponent at least two, so its square is zero as well.
+Consequently the reduction of every positive-degree integral Chern
+class has square zero.  Squaring a total Chern class in characteristic
+two therefore gives one.  The same conclusion holds for virtual
+bundles by multiplicativity and inversion of total Chern classes.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:faithful}{}\label{lem:faithful}
+Every unital $*$-homomorphism $D\to\Gamma(\End E)$ for the bundle
+\eqref{eq:E} is injective.
+\end{lemma}
+
+\begin{proof}
+Let $t1_D$ be the central coordinate function.  If its image had
+spectrum omitting a point $s\in(0,1)$, its spectral projection below
+$s$ would split $E$ into two actual bundles.  The restriction quotient of $D$ on the left truncated
+interval contains a unital copy of $M_2$, given by
+constant matrices on the first tensor factor.  The restriction quotient on the right truncated
+interval contains a unital copy of $M_3$, given by the second
+factor.  The splitting would therefore have the form
+\begin{equation}\hypertarget{eq:forbiddenFD}{}\label{eq:forbiddenFD}
+ E\cong2F\oplus3G
+\end{equation}
+for actual bundles $F,G$.  In particular $\rank G\le2$.
+Lemma~\ref{lem:squarezero} and multiplicativity give
+\[
+ \red{c(E)}=\red{c(F)}^{\,2}\red{c(G)}^{\,3}
+           =\red{c(G)}.
+\]
+This contradicts $\red{c_3(E)}\ne0$.
+Thus the central spectrum is all of $[0,1]$.
+Every irreducible representation of $D$ is an endpoint or interior
+evaluation.  The union of the fiberwise spectra of the central
+coordinate is compact and equals its spectrum in the section algebra.
+Thus every evaluation is detected, and the kernel is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:example}]
+The action was obtained from \eqref{eq:bockstein}--\eqref{eq:rpidentity},
+and it is faithful by Lemma~\ref{lem:faithful}.
+The rank-two bundle $L_i\oplus L_i$ over $\RP^2$ has zero first Chern
+class and is trivial: complex bundles of rank two over a
+2-dimensional CW complex are classified by their first Chern class.
+Pulling back and summing proves $E\oplus E\cong\triv^{16}$.
+Finally, if $[E]-[F]=2H$ in $K^0(X)$ with $\rank F\le2$, then
+Lemma~\ref{lem:squarezero} gives
+\[
+ \red{c(E)}=\red{c(F)}\red{c(H)}^{\,2}
+           =\red{c(F)}.
+\]
+Again the third Chern class contradicts this equality.
+\end{proof}
+
+\section{A quantitative obstruction to preserving the finite action}
+
+The finite action cannot be retained exactly in the usual positive-tail
+coordinate construction and then extended through the Jiang--Su algebra.
+We give both the tracial obstruction and its Cuntz-semigroup form.
+
+Start with $X_0=X=(\RP^2)^3$, $E_0=E$ from \eqref{eq:E}, and
+$B_0=\Gamma(\End E_0)$.  Recursively let
+\[
+ X_{i+1}=X_i^{a_{i+1}},\qquad
+ E_{i+1}=\bigoplus_{j=1}^{a_{i+1}}\pi_j^*E_i
+             \oplus\triv^{b_{i+1}\rank E_i},
+\]
+where $a_{i+1}\ge1$ and $b_{i+1}\ge0$ are integers.  Put
+$B_i=\Gamma(\End E_i)$.  The maps
+$B_i\to B_{i+1}$ are the corresponding diagonal sums of the coordinate
+pullbacks and $b_{i+1}$ point evaluations.  Write
+$B=\varinjlim B_i$ and assume
+\begin{equation}\hypertarget{eq:tail}{}\label{eq:tail}
+ \vartheta=\lim_{j\to\infty}
+       \prod_{i=1}^{j}\frac{a_i}{a_i+b_i}>0.
+\end{equation}
+Point evaluations may be chosen to make the limit simple; simplicity
+is not needed for the following obstruction.
+
+\begin{proposition}\hypertarget{prop:persistence}{}\label{prop:persistence}
+Let $\varphi:D\to B_0$ be any unital action, and let
+$\varphi_\infty:D\to B$ be its composition with the limit map.
+For the central positive contraction $h(t)=t1_D$, there are normalized
+traces $\tau_-,\tau_+$ on $B$ such that
+\begin{equation}\hypertarget{eq:tracegap}{}\label{eq:tracegap}
+ \tau_+(\varphi_\infty(h))-\tau_-(\varphi_\infty(h))
+       =\frac34\vartheta.
+\end{equation}
+For every $0\le s<1$ the associated dimension functions satisfy
+\begin{equation}\hypertarget{eq:dimensiongap}{}\label{eq:dimensiongap}
+ d_{\tau_+}([(\varphi_\infty(h)-s)_+])
+ -d_{\tau_-}([(\varphi_\infty(h)-s)_+])
+       =\frac34\vartheta.
+\end{equation}
+Consequently $\Cu(\varphi_\infty)$ does not factor as a composition of
+unit-preserving Cu-morphisms
+\[
+ \Cu(D)\longrightarrow\Cu(\J)\longrightarrow\Cu(B).
+\]
+Moreover, if $b\in B$ is self-adjoint and has the same value under all
+normalized traces of $B$, then
+\begin{equation}\hypertarget{eq:normgap}{}\label{eq:normgap}
+ \|\varphi_\infty(h)-b\|\ge\frac38\vartheta.
+\end{equation}
+In particular this bound holds with $b=\psi(h)$ for any unital
+$*$-homomorphism $\psi:D\to B$ factoring through a unital algebra
+with a unique tracial state.
+\end{proposition}
+
+\begin{proof}
+The representation description in Section~2 shows that every fiber
+of $\varphi(h)$ has eigenvalues zero with multiplicity two and
+$t(x)$ with multiplicity six, where $t:X\to[0,1]$ is continuous.
+At the left endpoint all eight eigenvalues are zero.  Explicitly,
+$t(x)=\frac16\operatorname{Tr}(\varphi(h)(x))$.
+Lemma~\ref{lem:faithful} implies $t(X)=[0,1]$.  Choose $x_-,x_+$
+with $t(x_-)=0$ and $t(x_+)=1$.
+
+Let $\operatorname{tr}_x$ denote normalized fiber trace on $B_0$.
+At stage $j$, evaluate at the point of $X_j$ with every original
+$X$ coordinate equal to $x$.  The restriction of this normalized
+fiber trace to $B_0$ is
+\[
+ \vartheta_j\operatorname{tr}_x+\nu_j,
+ \qquad
+ \vartheta_j=\prod_{i=1}^{j}\frac{a_i}{a_i+b_i},
+\]
+where $\nu_j$ is a positive tracial functional of mass
+$1-\vartheta_j$, independent of $x$.  Indeed, each diagonal branch
+that uses only coordinates contributes evaluation at $x$, whereas
+every branch containing a point evaluation is independent of the
+chosen final point.
+Extend the two stage-$j$ fiber states, for $x=x_-$ and $x=x_+$,
+to states on $B$, and pass to simultaneous weak-star limits along a
+subsequence on which $\nu_j$ converges to $\nu$.
+Each limit is tracial because its restriction to any fixed stage is
+eventually tracial.  They satisfy
+\begin{equation}\hypertarget{eq:survivingtrace}{}\label{eq:survivingtrace}
+ \tau_\pm|_{B_0}=\vartheta\operatorname{tr}_{x_\pm}+\nu.
+\end{equation}
+The normalized fiber values of $\varphi(h)$ at $x_-,x_+$ are
+zero and $6/8$, which proves \eqref{eq:tracegap}.
+The corresponding support ranks of $(\varphi(h)-s)_+$ are zero and
+six for every $0\le s<1$.  Applying \eqref{eq:survivingtrace} to
+the increasing root-limit defining $d_\tau$ proves
+\eqref{eq:dimensiongap}; the contribution of $\nu$ is the same on
+both sides.
+
+The semigroup $\Cu(\J)$ has a unique functional normalized at its
+compact unit, as is immediate from its usual description
+$\mathbb N\sqcup(0,\infty]$; see \cite{GP}.
+In a proposed unit-preserving factorization, composing the second
+map with $d_{\tau_-}$ and $d_{\tau_+}$ would therefore give the same
+functional on $\Cu(\J)$, contradicting \eqref{eq:dimensiongap}.
+Finally, if $\tau_+(b)=\tau_-(b)$, then
+\[
+ \frac34\vartheta
+   =\big|(\tau_+-\tau_-)(\varphi_\infty(h)-b)\big|
+   \le2\|\varphi_\infty(h)-b\|,
+\]
+which is \eqref{eq:normgap}.  A unital factorization through an
+algebra with a unique tracial state has constant tracial values,
+so the last assertion follows.
+\end{proof}
+
+\section{An exclusion with more projective-plane line summands}
+
+The preceding existence result does not persist for every bundle made
+from the same line summands.  The next obstruction uses only
+restrictions of global Chern identities.  In particular it does not
+assume that Chern classes of locally defined bundles have square zero.
+
+\begin{theorem}\hypertarget{thm:exclusion}{}\label{thm:exclusion}
+Let $q\ge3$ be odd, let $N=2q+2$, and let $7\le C\le N$.
+On $X_C=(\RP^2)^C$, write $L_i$ for the complexified tautological
+line from the $i$th factor.  The rank-$N$ bundle
+\[
+ E_C=\triv^{N-C}\oplus\bigoplus_{i=1}^C L_i
+\]
+admits no unital $I_{2,q}$ action.  In particular, in rank eight
+there is no unital $I_{2,3}$ action when $C=7$ or $C=8$.
+\end{theorem}
+
+\begin{proof}
+The dimension equation $2a+qb+2q\ell=2q+2$ has exactly three
+solutions:
+\[
+ (a,b,\ell)=(q+1,0,0),\qquad(1,2,0),\qquad(1,0,1).
+\]
+Thus an action would determine a continuous scalar parameter
+$t:X_C\to[0,1]$.  Its representation space has the same double
+mapping-cylinder description as in Proposition~\ref{prop:borel},
+with Borel model
+\[
+ BU(q+1)\ \underset{BU(1)\times BU(1)}{\cup^{h}}\
+       (BU(1)\times BU(2)).
+\]
+The bundle maps on the common space are $F=L\oplus qH$ and
+$G=2H$, and the universal rank-$N$ bundle restricts to $2F$ and
+$2L\oplus qG$ on the two ends.  This follows by the same stabilizer
+calculation as in Section~2.
+
+The open sets $U=\{t<1\}$ and $V=\{t>0\}$ cover $X_C$.
+The restriction quotient on the left truncated interval has a
+unital $M_2$, so $E_C|_U=2F_U$ for a bundle $F_U$.
+The portion of the mapping cylinder over $t>0$ retracts to its
+right endpoint.  Consequently
+\[
+ E_C|_V=2L\oplus qG,\qquad \rank L=1,\quad\rank G=2.
+\]
+These bundles are defined on the indicated open sets; neither is
+being extended to $X_C$.
+
+Write $e_j=\red{c_j(E_C)}$.  Globally, the $e_j$ are the elementary
+symmetric polynomials in $x_i=\red{c_1(L_i)}$, with $x_i^2=0$.
+They therefore satisfy
+\begin{equation}\hypertarget{eq:globalboolean}{}\label{eq:globalboolean}
+ e_1^2=e_2^2=0,\qquad e_2e_4=e_6,\qquad e_1e_6=e_7.
+\end{equation}
+The product coefficients are $15$ and $7$, both odd.
+Since $E_C|_U=2F_U$, one has $e_1|_U=0$.
+
+On $V$, put $x=\red{c_1(L)}$, $y=\red{c_1(G)}$ and
+$z=\red{c_2(G)}$, and let
+$\varepsilon=q(q-1)/2\bmod2$.
+The first two global square-zero identities in
+\eqref{eq:globalboolean}, restricted to $V$, give
+$y^2=0$ and $z^2=x^4$, because $e_1=y$ and $e_2=z+x^2$.
+Expanding $(1+x^2)(1+y+z)^q$ gives
+\begin{equation}\hypertarget{eq:localchern}{}\label{eq:localchern}
+ e_2=z+x^2,\qquad
+ e_4=x^2e_2+(\varepsilon+1)x^4,\qquad
+ e_6=\varepsilon x^4e_2.
+\end{equation}
+For the last formula, $q(q-1)(q-2)/6\equiv\varepsilon\pmod2$
+because $q$ is odd.
+Restricting $e_2e_4=e_6$ to $V$ and using $e_2^2=0$ now gives
+\[
+ (\varepsilon+1)x^4e_2=\varepsilon x^4e_2.
+\]
+Hence $x^4e_2=0$, and \eqref{eq:localchern} gives $e_6|_V=0$.
+
+The classes $e_1,e_6$ lift to $H^2(X_C,U;\F)$ and
+$H^{12}(X_C,V;\F)$, respectively.  Their relative cup product
+lies in $H^{14}(X_C,U\cup V;\F)=0$, so $e_1e_6=0$.
+But \eqref{eq:globalboolean} identifies this product with $e_7$,
+which is a nonzero sum of distinct square-free monomials
+$x_{i_1}\cdots x_{i_7}$ when $C\ge7$.  This contradiction proves
+the theorem.
+\end{proof}
+
+The theorem concerns the rank $N=2q+2$, where at most one interior
+evaluation parameter occurs.  It does not provide a uniform
+obstruction for arbitrary $N$.  At rank eight the cases
+$C=4,5,6$ are not decided by the results here.
+
+\section{Scope for Jiang--Su constructions}
+
+The doubled trivialization makes $E$ a rank-half projection bundle in a
+full matrix algebra.  Its nonzero third Chern class remains a genuine
+bundle obstruction, while the Bockstein class in
+\eqref{eq:bockstein} permits a dimension-drop action.  Thus this example
+separates a dimension-drop representation from the proposed small
+actual multiplicity-bundle reduction.
+
+Prime dimension-drop algebras are the building blocks used in the
+Jiang--Su algebra \cite{JS}, and their unital embeddings are closely
+related to divisibility of the unit in the Cuntz semigroup
+\cite{RW,RR}.  A single embedding of $I_{2,3}$ is not a unital embedding
+of $\J$.  Passing to $\J$ requires compatible maps from stages whose
+endpoint dimensions grow, with the required norm control.  Theorem
+\ref{thm:example} supplies no such compatible sequence.
+Indeed, Proposition~\ref{prop:persistence} rules out retaining this
+particular finite action in a positive-tail coordinate system and
+extending it exactly through $\J$, even at the level of the induced
+unit-preserving Cu-morphism.  An approximate construction would have
+to change its central coordinate by at least the positive bound in
+\eqref{eq:normgap}.  This leaves open constructions whose finite
+actions themselves change substantially as the stages grow.
+
+Gardella--Perera's Problem~16.3 asks for two distinct unit-preserving
+Cu-morphisms from $\Cu(\J)$ into a non-$\J$-stable Toms or first-type
+Villadsen algebra \cite{GP}.  The present paper resolves a finite-stage
+geometric obstruction relevant to a possible construction.  It does
+not claim that either the needed coherent $\J$ embedding or those two
+Cu-morphisms have been obtained.
+
+\begin{thebibliography}{99}
+\bibitem{Bott}
+R.~Bott, \emph{The stable homotopy of the classical groups},
+Ann. of Math. (2) \textbf{70} (1959), 313--337.
+\href{https://doi.org/10.2307/1970106}{doi:10.2307/1970106}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera, \emph{The modern theory of Cuntz semigroups
+of $C^*$-algebras}, EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{HatcherAT}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press,
+2002. Author's edition:
+\url{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}.
+
+\bibitem{HatcherVB}
+A.~Hatcher, \emph{Vector Bundles and K-Theory}, version 2.2, 2017.
+Author's text:
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{JS}
+X.~Jiang and H.~Su, \emph{On a simple unital projectionless
+$C^*$-algebra}, Amer. J. Math. \textbf{121} (1999), 359--413.
+\href{https://doi.org/10.1353/ajm.1999.0012}{doi:10.1353/ajm.1999.0012}.
+
+\bibitem{RR}
+L.~Robert and M.~R\o rdam, \emph{Divisibility properties for
+$C^*$-algebras}, Proc. Lond. Math. Soc. (3) \textbf{106} (2013),
+1330--1370.
+\href{https://arxiv.org/abs/1106.5523}{arXiv:1106.5523}.
+
+\bibitem{RW}
+M.~R\o rdam and W.~Winter, \emph{The Jiang--Su algebra revisited},
+J. Reine Angew. Math. \textbf{642} (2010), 129--155.
+\href{https://arxiv.org/abs/0801.2259}{arXiv:0801.2259}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

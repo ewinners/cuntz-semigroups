@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Trace-simplex realization and integral fixed-coefficient range for compact Rokhlin actions}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every continuous affine action of a second-countable compact group on a metrizable Choquet simplex is realized on traces of a strict Rokhlin action. The fixed algebra may be prescribed as any simple unital infinite-dimensional AF algebra with the required invariant trace simplex, including its integral dimension group and infinitesimals. A relative construction preserves the component AF action; finite torsion restrictions can be fixed exactly, with a counterexample to the corresponding infinite-torsion inference. Component multiplicities and harmonic measures compute the regular crossed Cu. A separate fixed-coefficient compact Lie construction and a sharp calculation of uniform trace periods complete the account.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Trace dynamics is a mathematical output in its own right, beyond the action induced on individual Cuntz classes. The first construction realizes the entire affine action on an arbitrary metrizable Choquet simplex. Its positive approximation is equivariant before passage to matrix blocks. Exact rational and integral corrections then preserve a prescribed AF fixed algebra, rather than changing that coefficient by a denominator amplification.
+
+The range statements are ordered by their dependencies. The rational correction isolates the positive interpolation mechanism; the integral refinement keeps all infinitesimal labels in the actual dimension group. The relative theorem preserves a component action under its stated translation-model hypotheses. Exact finite markings, the harmonic-measure formula and the infinite-torsion counterexample describe what that extra input determines. The last two sections treat a different but complementary fixed-coefficient range for compact connected Lie dynamics and identify the period obstruction for Hausdorff determinants. Complete proofs are retained throughout.
+
+\section{The fixed-coefficient range}\hypertarget{the-fixed-coefficient-range}{}\label{the-fixed-coefficient-range}
+
+For a continuous compact-group action on a trace simplex, the invariant simplex consists of its Haar averages. The integral range theorem preserves the specified identification of that simplex with the traces of the fixed algebra.
+
+\begin{theorem}[Prescribed AF fixed algebra]
+Let \(F\) be a separable simple unital infinite-dimensional AF algebra and let \(G\) be second-countable and compact. Suppose a continuous affine \(G\)-action on a metrizable Choquet simplex \(S\) has invariant simplex identified with \(T(F)\). There is a simple unital classifiable UCT algebra \(B\) with an ordinary Rokhlin \(G\)-action, together with compatible identifications \(T(B)\cong S\) and \(B^G\cong F\). No rational divisibility or absence of infinitesimals is required of \(K_0(F)\).
+\end{theorem}
+
+When \(G\) is the dual of a countable discrete abelian group, the construction has a locally representable predual on the same \(F\). The relative and finite-marking refinements below retain their additional hypotheses. They do not infer one global conjugacy from separate conjugacies on every finite subgroup.
+
+\section{Every continuous compact-group action on a metrizable Choquet simplex occurs on traces of a strict Rokhlin action}\hypertarget{result-every-continuous-compact-group-action-on-a-metrizable-choquet-simplex-occurs-on-traces-of-a-strict-r}{}\label{result-every-continuous-compact-group-action-on-a-metrizable-choquet-simplex-occurs-on-traces-of-a-strict-r}
+
+Let a second-countable compact group G act continuously by affine homeomorphisms on an arbitrary nonempty metrizable Choquet simplex S. There exists a simple, separable, unital, nuclear, rationally stable classifiable UCT algebra A with an ordinary Rokhlin G-action and an equivariant affine identification T(A)=S. Its fixed algebra is simple AF and has trace simplex Sᴳ. No closedness of the extreme boundary is assumed. The construction acts on the entire group at once.
+
+Use the real order-unit space V=Aff(S) with the induced isometric action. It admits positive unital factorizations QP, V→ℝᵏ→V, approximating identity uniformly on any compact set. Indeed express the metrizable simplex as an inverse limit of finite simplices with surjective affine maps. The union of their affine functions is dense; choose one state in S over each vertex to give a positive contractive left inverse on the finite stage. The finite-simplex case is immediate. Write \(P_{i}\) for the evaluation states and \(q_{j}\)=Q(\(e_{j}\)), a continuous nonnegative affine partition of 1. Given such a factorization, define Φf(g)=P(g⁻¹f) and Ψb=∫g Q(b(g))dg between V and C(G,ℝᵏ), with left translation on the latter. They are unital positive equivariant maps. The composite ΨΦ approximates identity on the selected tests if QP does so on their compact group orbits. \href{https://doi.org/10.1007/BF02392030}{Lazar--Lindenstrauss, Theorem 5.2 and its corollary}
+
+Between two choices, the i-th row of Φ′Ψ is integration of ∑ⱼ kᵢⱼ(s)bⱼ(gs), with kᵢⱼ(s)=P′ᵢ(s qⱼ). All entries are continuous nonnegative and the row has total mass 1. On any finite set of functions, uniformly in g, approximate this kernel by a finite rational convex combination of right translates and source vertices. Uniformity uses compactness of the translation orbit, or uniform continuity in g,s. Add arbitrarily small total rational weight for a fine list of translations from EVERY old vertex to each new one. These maps are exactly the normalized trace actions of unital diagonal embeddings ⊕C(G,Mₙ)→⊕C(G,Mₘ): use common matrix sizes at each stage and increase m to clear all denominators.
+
+For precision in passing to the limit, at step n choose Φₙ,Ψₙ so that ΨₙΦₙ approximates a growing dense set of V and the Ψₙ₋₁ images of the finite stage tests, with summable errors on compact group orbits. Approximate Φₙ₊₁Ψₙ by the actual finite Markov map on an increasing collection of earlier propagated tests, including Φₙ of the selected V-tests. These dependencies can be met in this order, since choosing the next factorization only requires earlier maps and tests; unknown earlier test propagations at the current bonding step can be added to the NEXT finite collection. The finite lists can instead include neutral products with independent group translates of the earlier tests, compact at each fixed stage, so all their later convex combinations obey the same estimates. The maps from V into the limit and back are limits on the dense sets of these almost-commuting positive contractions. The errors in the composites tend to zero on each test, so they are mutually inverse unital order isomorphisms, equivariantly. This identifies the actual inverse limit of the trace spaces with S. No approximation in total variation by atomic measures is used.
+
+The extra tiny lists may be chosen increasingly dense in an invariant metric and retained between every pair of vertices. Each old function retains at least one translated copy with its whole support, and every nonempty support test eventually becomes nonzero in all fibres. This proves simplicity. The central C(G) in every stage defines continuous equivariant central sequences, hence ordinary Rokhlin. The fixed algebras are the finite-dimensional constant matrices and compact averaging commutes with the limit. A fixed trace corresponds to Haar in the group coordinate at each stage: the invariant probability measures on each G copy are precisely scalar multiples of Haar, compatible across the stochastic matrices. This identifies T(F)=Sᴳ. Tensor the entire construction with trivial Q; traces do not change, the fixed algebra stays AF, and the simple separable nuclear UCT limit is ℤ-stable and classifiable. The UCT uses commutative building blocks and does not require finite-dimensional G.
+
+When G is connected the K-groups of the limit are K∗(G)⊗ℚ tensored over ℚ with D=K₀(F), since every right translation acts identically on K by continuity into the discrete K-classes. At every stage the trace pairing on a class uses its common rank on each connected G-component. Thus its pairing is the fixed period associated with rank, pulled to S by Haar averaging. If Sᴳ is a singleton the row masses ∫kᵢⱼ are independent of i. Choose exactly the same rational row masses in every target row, approximating the conditional group distributions by separate finite lists. The connecting K₀ matrices of F then have rank one, giving F≅Q after stabilization by the unital universal UHF algebra. In this case S is necessarily the probability simplex of one transitive compact homogeneous space: each extreme orbit has an invariant Haar probability and distinct compact extreme orbits have distinct barycentres by uniqueness of extreme representing measures. This also explains the orbit fibres over extreme invariant traces in the general case. For disconnected groups the trace existence and AF fixed-algebra conclusions remain valid. Different right translations can act differently on K there. Independent C review verified kernel discretization, dimension normalization and the exact rank-one mass condition, and identified this connectedness restriction on the simple K formula.
+
+\section{Prescribing the fixed simple AF algebra in the equivariant Choquet-simplex realization}\hypertarget{result-prescribing-the-fixed-simple-af-algebra-in-the-equivariant-choquet-simplex-realization}{}\label{result-prescribing-the-fixed-simple-af-algebra-in-the-equivariant-choquet-simplex-realization}
+
+Let Δ be a metrizable Choquet simplex, and D a countable rational vector subgroup of Aff(Δ,ℝ), containing 1, uniformly dense, with the strict pointwise order and unit 1. Let \(F_{D}\) be the simple unital AF algebra with this dimension group. For EVERY second-countable compact group G and every continuous affine G-action on a metrizable Choquet simplex S, with Sᴳ identified with Δ, there is a simple unital rationally stable classifiable algebra B carrying an ordinary Rokhlin action with marked trace action S and fixed algebra identified with this SAME \(F_{D}\). Under the identification, restriction of an arbitrary trace of B to \(F_{D}\) is its Haar average in Δ. The construction works for non-Bauer simplexes and keeps the entire prescribed countable trace-period group, with no infinitesimals in the fixed K₀.
+
+Put V=Aff(S), and write bar for Haar averaging and the induced identification of Vᴳ with Aff(Δ). Use the positive equivariant approximations Φf(g)=P(g⁻¹f), Ψb=∫gQ(b(g))dg from the \hyperref[result-every-continuous-compact-group-action-on-a-metrizable-choquet-simplex-occurs-on-traces-of-a-strict-r]{Every continuous compact-group action on a metrizable Choquet simplex occurs on traces of a strict Rokhlin action}. Here a positive unital Q from ℝᵏ is a continuous affine partition (qᵢ), and P is a list of states Pᵢ. The masses of the i-th row of a bonding kernel Φ′Ψ, from the old colour a into the new colour i, are P′ᵢ(dₐ) where dₐ=bar(qₐ). We modify the construction so each dₐ∈D is strictly positive everywhere, and with rational stochastic masses pᵢₐ each step satisfies dₐ=∑ᵢ pᵢₐ d′ᵢ exactly. Every rational relation among the old dₐ is annihilated by all new rows, and successive spans of the new d′ᵢ contain a prescribed enumeration of D. These two extra conditions force the AF dimension group.
+
+Here are the positivity and exactness details of one step. The old columns dₐ are already fixed and strictly positive, so the ideal row vectors tₖ=(P′ₖ(dₐ)) lie a fixed positive distance from the boundary of the simplex. They lie in the rational affine plane H of vectors with sum one annihilating all rational relations among the dₐ. Choose a rational basis w₁,\ldots,\(w_{s}\) of its translation space. Fix a small rational h\textgreater0 such that changing a row by ±h wᵣ stays positive and within the desired finite-test tolerances whenever the initial row is close to an ideal one. Fix also a small mixing proportion η\textgreater0. These choices depend only on the old data and the desired testing accuracy. Choose the next ordinary factorization to approximate the old invariant dₐ to arbitrarily higher accuracy than hη times the basis- and duplication-dependent constants below, in addition to the finite orbit tests for the rest of V.
+
+Start from its new columns Qₖ, adding an arbitrarily tiny uniform positive reserve if necessary. Approximate bar(Qₖ) by d′ₖ∈D, with total one and errors small compared with the individual positive reserves. Adding d′ₖ−bar(Qₖ), as invariant functions, realizes these exact averaged columns. Mix each new column with its own average in proportion η. The resulting q′ₖ have q′ₖ≥ηd′ₖ, and the mixture affects no d′ₖ. In particular the high accuracy already required on the averaged invariant tests is retained. Choose rational rows pₖ arbitrarily close to tₖ in H, possible by its rational equations. The residual vector eₐ=dₐ−∑ₖpₖₐd′ₖ is a vector of elements of D. It lies in the translation space of H at every point of Δ, since its coordinate sum vanishes and it satisfies all the rational relations. Applying a fixed rational left inverse for the basis yields e=∑ᵣeᵣwᵣ with eᵣ∈D uniformly as small as required. Smallness uses the preceding high accuracy applied to invariant dₐ, and the subsequent arbitrarily fine rational row choices.
+
+For each r decompose eᵣ=∑ₖ zₖᵣ with \textbar zₖᵣ\textbar≤c d′ₖ, for a fixed rational c≪hη/(2s). Indeed for ‖eᵣ‖\textless c the element (c+eᵣ)/2 lies between zero and c in D, and the Riesz decomposition property splits it into pieces between zero and c d′ₖ. Subtract c d′ₖ after doubling the pieces. The ordered rational group D has interpolation by density and the Choquet simplex property, hence this decomposition is available. Duplicate each new vertex k into 2s copies with rows pₖ±h wᵣ and new columns q′ₖ/(2s)±zₖᵣ/(2h). The columns are strictly positive with a reserve proportional to their averages and sum to q′ₖ. Their barycentric contribution is exactly pₖd′ₖ+∑ᵣzₖᵣwᵣ, giving the required exact moments. When H has zero-dimensional translation space no duplication or correction is needed. To insert any prescribed next generator d of D into the new rational span, make a further equal-row duplication. Distribute a small rational multiple of d among the current averaged columns using the same Riesz bound, and shift the two halves of each column by opposite invariant amounts. They remain positive; the sum of the differences of their averages recovers the chosen multiple of d.~This changes none of the row equations. All copies of an old new-vertex state retain that same state P′ₖ, so splitting its column does not change Q′P′.
+
+Use the prescribed rational masses for the actual translated matrix blocks. For each target row and source colour the original Haar kernel has strictly positive total mass. Approximate its conditional law on the finite translate tests uniformly in the base point by a rational empirical list, weighted by the prescribed nearby rational total. Within that fixed mass insert arbitrarily small strictly positive weight for sufficiently fine dense translations, preserving both the exact masses and simplicity. Clearing denominators in common matrix sizes realizes the required equivariant diagonal maps. All discrepancies on finite orbits are as small as required since only the original rows were perturbed by small amounts, irrespective of the number of duplicate copies. The usual summable-error positive intertwining identifies T(B)=S equivariantly. The fixed trace restrictions are Haar averages by the equivariance formulas.
+
+Before the final tensor with trivial Q, finite fixed stages are finite-dimensional constant matrices. In their rationalized normalized K₀ coordinates the actual bonding maps are exactly the rows p.~The map from the rational inductive limit to D taking each old basis vector to its prescribed dₐ is well-defined by the moment equations, injective since every rational kernel is killed one stage later, and onto by the inserted generators. It is an ordered isomorphism: the fixed AF limit is simple, the fixed trace simplex is Δ and the tracial functions of those generators are their actual dₐ (exact moment and the limiting averaging maps). A simple dimension group with faithful order unit is strictly ordered at every element whose state values are uniformly positive; this follows by separation or the late-row compactness argument. The unit maps to 1. Unital AF classification identifies the rationalized fixed algebra with \(F_{D}\), preserving the specified trace identification. The final tensor has no effect on S and supplies rational stability and ℤ-stability of B.
+
+When G is abelian, let Γ be its discrete character group. Every displayed B is genuinely \(F_{D}\)⋊βΓ for a locally representable action. At the first stage the evaluation characters give an honest commuting representation wγ transforming by the characters. At each later finite stage its image is the central scalar character times a constant unitary representation on each matrix vertex, by the translate form of the maps. Conjugation by wγ on the fixed AF algebra is locally implemented by these honest representations. The Fourier spectral subspace at γ is exactly \(F_{D}\) wγ, which proves the crossed-product identification by the gauge expectation. β is approximately representable and pointwise outer: if βγ were inner for γ≠0, its implementer would be fixed by all βδ by approximate representability in norm, and its product with wγ∗ would be a nonscalar central eigenunitary in simple B.
+
+For torsion-free countable abelian Γ the full scaled crossed-Cu range of simple locally representable Γ-crossings of this one \(F_{D}\) is therefore explicit. Let S run over the metrizable Choquet simplexes with continuous Γ̂-action having fixed simplex Δ. In each case the group of compact classes after completion is D⊗ΛᵉᵛᵉⁿΓ, with unit 1⊗1. Its rank on S is given by applying exterior degree zero, evaluating the resulting d∈D at the Haar average, and its positive cone is zero together with the elements of strictly positive rank. The soft classes are the nonzero strictly positive lower semicontinuous affine functions on S together with zero. The odd group, if desired, is D⊗ΛᵒᵈᵈΓ. For necessity in any such locally representable system, cross the implementing finite-dimensional heads to obtain finite direct sums of matrices over C(Γ̂). The connecting maps are character translations with multiplicities; translations act identically on K since Γ̂ is connected. Its K-ring is the exterior algebra on Γ by continuity from finitely generated free subgroups. The pairings use constant vector-bundle ranks on each connected dual and project to the fixed trace by restriction. The simple crossing absorbs ℤ by equivariant ℤ-stability for amenable actions on simple nuclear unital ℤ-stable algebras; the general result is also available as a \href{https://arxiv.org/abs/2611.00995v1}{Gardella, Theorem A and Corollary C}. For the constructed examples this regularity follows already from tensoring with trivial Q. This is a genuine realization result for every allowed marked simplex, not a computation requiring the unknown crossed algebra.
+
+\section{Integral fixed AF range for Rokhlin trace dynamics, including arbitrary infinitesimals}\hypertarget{result-integral-fixed-af-range-for-rokhlin-trace-dynamics-including-arbitrary-infinitesimals}{}\label{result-integral-fixed-af-range-for-rokhlin-trace-dynamics-including-arbitrary-infinitesimals}
+
+Fix ANY separable simple unital infinite-dimensional AF algebra F, with dimension group D=K₀(F), unit u and trace simplex Δ. For every continuous affine action of a second-countable compact group G on a metrizable Choquet simplex S with Sᴳ identified with Δ, there is a simple unital classifiable UCT algebra B carrying an ordinary Rokhlin G-action with T(B)=S equivariantly and Bᴳ=F with its given trace marking. Neither rational divisibility nor trace injectivity of D is required. If G=Γ̂ is compact abelian, B is the crossed product of this fixed F by a pointwise outer locally representable Γ-action. If Γ is torsion-free, the exact locally representable crossed-Cu range in the \hyperref[result-prescribing-the-fixed-simple-af-algebra-in-the-equivariant-choquet-simplex-realization]{Prescribing the fixed simple AF algebra in the equivariant Choquet-simplex realization} holds with THIS integral D, without rationalizing its K-groups.
+
+We give the integral step, since multiplying all dimensions by denominators could otherwise replace the specified F by F⊗Q. For d∈D write d̂ for its evaluation on Δ, also regarded as an invariant affine function on S. D is torsion-free and its simple order is strict on traces: a uniformly strictly positive evaluation implies positivity, including in the presence of infinitesimals. Its evaluation image is uniformly dense in Aff(Δ). For density approximate a real affine function by real traces of a finite AF head, pass forward to a head with very large minimum matrix size and round its continuous row evaluations to normalized integers. The minimum sizes tend to infinity in a simple infinite-dimensional AF presentation after telescoping. The group \(D_{Q}\)=D⊗ℚ still has Riesz decomposition and strict order. It may be non-Archimedean. All estimates of smallness below are on trace functions, while equalities of labels are in the actual group.
+
+Keep, at each existing stage, matrix sizes \(r_{i}\), strictly positive minimal-projection labels \(g_{i}\)∈D with ∑\(r_{i}\) \(g_{i}\)=u, and a strictly positive affine partition \(q_{i}\) on S with Haar average \(r_{i}\) \(\hat{g}_{i}\). Begin with r₁=1,g₁=u,q₁=1. The next stage will have nonnegative integer incidence rows \(m_{t}\)=(\(m_{ti}\)), new matrix sizes \(r′_{t}\)=∑\(m_{ti}\) \(r_{i}\) and new minimal-projection labels \(y_{t}\)∈D satisfying \(g_{i}\)=∑\(m_{ti}\) \(y_{t}\) EXACTLY. As in the equivariant approximation the new states \(P′_{k}\) and candidate columns \(Q_{k}\) approximate an increasing family of tests on compact group orbits. Before duplication one may make their Haar averages equal d̂′\ensuremath{_{k}} for abstract \(d′_{k}\)∈\(D_{Q}\) with sum u and strict positivity, by arbitrarily small uniform invariant corrections. Choose the final label to restore the sum. Mix \(Q_{k}\) with that average in proportion η so \(Q_{k}\)≥η d̂′\ensuremath{_{k}}. This costs only the planned small η in general tests and leaves the averages fixed.
+
+Let H₀=∑ℤ\(g_{i}\)⊂D; it is finite-rank free. Regard the lattice L=Hom(H₀,ℤ) as integral row vectors via evaluation on the \(g_{i}\), and choose a basis w₁,\ldots,\(w_{l}\). Each ideal functional \(P′_{k}\) applied to the hats gives a real row \(v_{k}\)∈L⊗ℝ with entries \(P′_{k}\)(\(\hat{g}_{i}\))\textgreater0 and \(v_{k}\)·r=1. Their lower bounds are positive uniformly in k as the old columns are fixed. Choose a small h\textgreater0 controlling the allowed row error and positivity, with h\textbar{}\(w_{a}\)·r\textbar{} small for every a. The test accuracy on the old invariant functions may be chosen arbitrarily tighter than hη and all fixed old basis constants. For a large common N take \(m_{k}\)∈L within a fixed basis-dependent bound of \(Nv_{k}\), by rounding its lattice coordinates. Put \(N_{k}\)=\(m_{k}\)·r, which is N+O(1), and J=⌊hN⌋. At k use s=1+4l rows consisting of \(m_{k}\) and the pairs \(m_{k}\)±\(Jw_{a}\) and \(m_{k}\)±\(w_{a}\). All entries are positive when h is small and N large, and all normalized probabilities \(m_{ti}\) \(r_{i}\)/\(r′_{t}\) are within the desired tolerance of \(P′_{k}\)(\(r_{i}\)\(\hat{g}_{i}\)). The unnormalized rows generate all of L integrally, since the differences from \(m_{k}\) include its lattice basis. This primitive generation condition is essential.
+
+First solve the exact incidence equations in \(D_{Q}\) close to the raw weights \(d′_{k}\)/(s \(N_{k}\)) in every row of group k. The residual vector E=(\(g_{i}\))\textsubscript{\ensuremath{i}}−\(∑_{k}\) \(m_{k}\) \(d′_{k}\)/\(N_{k}\) belongs algebraically to L⊗\(D_{Q}\): the first term is the identity of H₀, expressed in dual bases, and the other terms belong there by construction. Write E=\(∑_{a}\) \(w_{a}\) \(z_{a}\). The hats of the \(z_{a}\) are as small as required by the high-accuracy factorization of the old invariant tests and O(1/N) rounding, with the change of basis fixed in advance. Moreover \(∑_{a}\)(\(w_{a}\)·r)\(z_{a}\)=0 because the provisional raw weights already give unit u after normalization. Take rational c\textgreater0 as small compared with hη/s as necessary. By the Riesz splitting used in the rational proof, write \(z_{a}\)=\(∑_{k}\) \(z_{ka}\) with −c \(d′_{k}\)≤\(z_{ka}\)≤c \(d′_{k}\) in \(D_{Q}\). Alter the raw weights of the two \(Jw_{a}\) rows by opposite ±\(z_{ka}\)/(2J), leaving all others alone. The incidence correction is exactly E and all weights are strictly positive.
+
+For these rationalized labels the paired columns on S are \(r′_{t}\) times \(Q_{k}\)/(\(sN_{k}\)) plus the corresponding signed invariant correction inside these parentheses. They are strictly positive since \(Q_{k}\)≥η d̂′\ensuremath{_{k}} and \(N_{k}\)/J is uniformly bounded by a constant times 1/h. Globally they sum to 1: the provisional sum per k is \(Q_{k}\) by the symmetric incidence list, and the corrections across k sum to ∑(\(w_{a}\)·r)\(\hat{z}_{a}\)=0. For a fixed k the total correction is ∑(\(w_{a}\)·r)ẑ\textsubscript{\ensuremath{k,a}}. The aggregate pointwise absolute error over k is at most c∑\textbar{}\(w_{a}\)·r\textbar, so duplicating the states \(P′_{k}\) with these columns changes Q′P′ only within the chosen test tolerance. This addresses the possible variation in the new matrix dimensions \(r′_{t}\) across a paired list.
+
+Now write π:\(ℤ^{rows}\)→L for \(e_{t}\)↦\(m_{t}\). It splits surjectively over ℤ by the unit differences in the row list. Hence the incidence equation \(π_{D}\)(y)=(\(g_{i}\))\ensuremath{_{i}} has an integral D-valued solution, and the difference from the preceding rationalized solution belongs to (kerπ)⊗\(D_{Q}\). In a finite integral basis of this free kernel its coordinates can be approximated in tracial norm as accurately as desired by elements of D, since the trace range of D is dense. The resulting actual D-valued solution still satisfies EVERY incidence equation exactly. Readjust each new normalized affine column by \(r′_{t}\) times the arbitrarily small invariant difference of label evaluations. There are only finitely many rows at the step, so one keeps strict positivity, closeness in the positive approximation and the exact sum 1. Infinitesimal components cause no error in the tracial estimates and have not been divided in the integral solution.
+
+To put the next prescribed d∈D in the integral span, split one new row label b into four identical-incidence vertices. Pick M so large, and g∈D so close in trace norm to d̂/M, that ĝ and the trace of k=d−Mg are both arbitrarily small relative to the strictly positive reserves at this row. Pick v∈D with trace arbitrarily near b̂/4. Use the labels v, v+g, v+k, b−3v−g−k. Their sum is b, their differences generate g,k, and hence their integer span contains d.~Their normalized S-columns are one quarter of the previous column with the corresponding invariant corrections, which may be made arbitrarily small after fixing M and the finite rows. The states and incidence rows are identical among these copies, so neither the moment equations nor the factorization change. This realizes also generators with zero trace. All old integral relations among \(g_{i}\) are killed at the next stage because every incidence row lies in L.
+
+Implement the normalized rows using exactly \(m_{ti}\) copies of the ith irreducible matrix representation at each new vertex. Choose their right translates to approximate the old equivariant kernel conditional on that source colour, and include fine dense test translates for simplicity. The counts per edge can be made arbitrarily large by increasing N AFTER all old tolerances and provisional new factorization are chosen. The duplicated and generator-inserting rows have the same sample sizes or the same lower bounds. The one-step operator errors stay within a prescribed summable tolerance. The \hyperref[result-every-continuous-compact-group-action-on-a-metrizable-choquet-simplex-occurs-on-traces-of-a-strict-r]{Every continuous compact-group action on a metrizable Choquet simplex occurs on traces of a strict Rokhlin action} therefore gives B with T(B)=S marked and the central C(G) sequences give ordinary Rokhlin. The integral dimension group of its fixed finite-dimensional stages maps onto D by the inserted generators, and injects by the one-step kernel test. The moment equations and limiting trace correspondence identify its state pairing and unit, hence its ordered dimension group, since the system is simple. Unital AF classification yields exactly F.
+
+The constructed B is regular without an extra UHF factor. For a normal subgroup N′ of G with compact Lie quotient, \(B^{N′}\) is the inductive limit of the same matrices over C(G/N′) with projected translations; this system is simple by the same dense-translate test and has bounded base dimension and diverging minimum matrix size. Hence it has finite decomposition rank, bounded by \(\dim(G/N′)\). It is separable, simple, unital and nonelementary because the minimum matrix sizes diverge. Winter’s finite-decomposition-rank theorem therefore implies that it absorbs the Jiang--Su algebra \cite[Theorem~5.1]{WinterDR}. By Peter--Weyl, a decreasing sequence of normal kernels of finite-dimensional representations gives Lie quotients whose functions have dense union in C(G). Consequently these \(B^{N′}\) have dense increasing union in B, which also absorbs ℤ. It is nuclear, UCT and classifiable. For abelian G the first-stage character representation gives a genuine locally representable predual as in the rational proof. For torsion-free Γ the stages of any locally representable crossing have K-ring factors K⁎(Γ̂)=Λ⁎Γ with translations acting trivially. The exact range on the fixed F is consequently all compact groups D⊗ΛᵉᵛᵉⁿΓ with unit u⊗1 and trace ranks given by exterior degree zero evaluated on the Haar average in Δ, with soft ranks on the permissible S and the usual regular mixed order. The general resulting group need not be divisible. The circle and general finite-rank torus cases already distinguish this integral conclusion from rational amplification.
+
+The construction was checked against the incidence arithmetic and positive approximation separately. C found the integral lattice-row and small residual mechanism and verified that the abstract Riesz estimates also cover infinitesimals. The splitting of the primitive incidence map supplies a single integral lift keeping all equations exact. The Haar-measure discretization is on finite compact-orbit tests, without any total-variation approximation assumption.
+
+\section{Relative integral trace range with prescribed component AF action and the torsion restriction of a discrete abelian group}\hypertarget{result-relative-integral-trace-range-with-prescribed-component-af-action-and-the-torsion-restriction-of-a-d}{}\label{result-relative-integral-trace-range-with-prescribed-component-af-action-and-the-torsion-restriction-of-a-d}
+
+Fix a compact metrizable group G, its identity component G₀, and its profinite quotient P. Suppose C is a given simple unital infinite-dimensional AF algebra with a P-action presented by finite sums of matrix algebras over C(P) and equivariant right-translate diagonal embeddings, with minimum matrix sizes tending to infinity. Let S be a metrizable Choquet simplex carrying a continuous affine G-action. A P-affine identification of \(S^{G₀}\) with T(C) is necessary and sufficient for a simple right-translate G-system B with T(B)=S and \(B^{G₀}\) equivariantly isomorphic to this C, realizing the identification. Equivalently its fixed algebra is Cᴾ with the induced marking. Together with \href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-equivariant-isomorphism-of-simple-compact-translation-ah-systems-and-cocycle-conjugacy-of-locally-re}{equivariant classification}, these are the entire marked range and the uniqueness theorem for this class.
+
+For a countable abelian Γ, G=Γ̂ and P is dual to the torsion subgroup T. A given pointwise outer locally representable T-action on a simple unital infinite-dimensional AF algebra F supplies C=F⋊T with its gauge action. The resulting B is the crossed product of the same F by a pointwise outer locally representable Γ-action; the restriction to T is cocycle conjugate to the specified action. The crossed dual at the subgroup is recovered because Haar over G₀ kills precisely the Fourier modes outside T. This statement also describes all possible trace actions of extensions with the specified cocycle-conjugacy class on T. An exact prescribed implementer marking on T would entail a separate lifting problem.
+
+Choose a decreasing cofinal sequence of open normal subgroups \(U_{j}\) of P, with \(R_{j}\)=P/\(U_{j}\), and set \(N_{j}\) equal to the inverse image of \(U_{j}\) in G. \(E_{j}\)=K₀(\(C^{U_j}\)) embeds in E=K₀(C) with union E. At the original translation stages its models are sums of free permutation lattices ℤ{[}\(R_{j}\){]}, with the usual component projections. If R′→R is a later quotient, \(E_{j}\) identifies with the kernel-subgroup invariants in E′: fixed finite integer functions do at the stages, and invariants of a finite group commute with filtered unions or filtered colimits. The same stage argument, or compact averaging on every matrix block, identifies T(\(C^{U_j}\)) with T(C)\textsuperscript{\(U_{j}\)}, hence with \(S^{N_j}\). Each \(C^{U_j}\) is simple AF with unbounded minimum sizes by the dense-support criterion in C. Consequently evaluations of \(E_{j}\) are uniformly dense in Aff(\(S^{N_j}\)), and strict positive evaluation on that compact simplex implies positivity in \(E_{j}\). We regard all these functions on S by Haar averaging. In particular infinitesimals stay in the algebraic groups throughout.
+
+At an old head keep matrix sizes \(r_{i}\), columns \(q_{i}\)∈Aff(S) strictly positive, and labels \(g_{i,a}\)=a \(g_{i,1}\)∈\(E_{j}\) for the minimal projections of the i-th colour on the \(R_{j}\)-cosets. The order-unit relation is \(\sum_{i,a}\)\(r_{i}\) \(g_{i,a}\)=u. Require \(avg_{N_j}\) \(q_{i}\)=\textbar{}\(R_{j}\)\textbar{}\(r_{i}\) \(\hat{g}_{i,1}\). The equivariant integration Ψ(b)=∫\ensuremath{_{G}} g{[}\(\sum_{i}\) \(q_{i}\) \(b_{i}\)(g){]}dg then sends each corresponding normalized projection test to its labeled evaluation. It is unital since the Haar average of \(\sum_{i}\) \(q_{i}\) is 1. At the initial trivial quotient take one row of size one, labelled u and q=1. The maps \(Φ_{k}\) f(g)=\(P_{k}\)(g⁻¹f), where \(P_{k}\) are states of S, are unital by construction. These are the two positive contractions used in the \hyperref[result-every-continuous-compact-group-action-on-a-metrizable-choquet-simplex-occurs-on-traces-of-a-strict-r]{Every continuous compact-group action on a metrizable Choquet simplex occurs on traces of a strict Rokhlin action}.
+
+For the next positive approximation choose a unital finite factorization QP′ of identity on the desired compact G-orbits in Aff(S), including the old label tests with arbitrarily high separate accuracy. Write \(Q_{k}\) for its columns, perturb them to be strictly positive and mix slightly with their N′-averages to get a uniform reserve \(Q_{k}\)≥η \(avg_{N′}\) \(Q_{k}\). The preliminary uniformizing and mixing errors on the old tests can be made arbitrarily small independently of η: for the mixed part, N′ averaging of the column functions in QP′ changes the factorization on the entire orbit of an old N′-invariant label test at most twice its approximation error, since the test is fixed by N′. Take R′ later than \(R_{j}\), including the next desired quotient. Approximate each average in E′⊗ℚ by a strictly positive \(d′_{k}\), with \(\sum_{k}\) \(d′_{k}\)=u, correcting the last term. Add the tiny invariant differences to \(Q_{k}\) to give exact averages d̂′\ensuremath{_{k}} and keep a strict reserve, decreasing η if needed.
+
+Let H=\(\sum_{i,a}\)ℤ\(g_{i,a}\), a finitely generated free abelian group with an R′-action, and L=Hom(H,ℤ). Its row coordinates are evaluation on all \(g_{i,a}\). For each k round the real lattice point N \(P′_{k}\)(\(\hat{g}_{i,a}\)) to a lattice row \(m_{k}\)∈L, with uniformly bounded error. Its weighted size \(N_{k}\)=\(\sum_{i,a}\) \(r_{i}\) \(m_{k}\)(\(g_{i,a}\)) equals N+O(1). If \(w_{1}\),\ldots,\(w_{l}\) is an integral basis of L, use s=1+4l rows \(m_{k}\), \(m_{k}\)±\(Jw_{a}\), \(m_{k}\)±\(w_{a}\), with J=⌊hN⌋ at small fixed h\textgreater0. All row counts are positive and large since every \(g_{i,a}\) is an order unit. Their normalized counts approximate the desired colour-coset masses \(P′_{k}\)(\(r_{i}\) \(\hat{g}_{i,a}\)) within the allowed kernel tolerance. Their differences span L integrally. Matrix sizes \(r′_{t}\) are their weighted row sizes.
+
+The exact equations on a new identity-coset label \(y_{t}\)∈E′ are Nm(\(\sum_{t}\) \(m_{t}\)⊗\(y_{t}\))=ι, where ι∈(L⊗E′)\ensuremath{^{R′}} is the inclusion H→E′ and Nm sums simultaneous translates over R′. Indeed, on \(g_{i,a}\) the contribution from target coset b is \(m_{t}\)(\(g_{i,b⁻¹a}\)) b \(y_{t}\), exactly the transported integer multiplicity. Initially put \(y_{t}\)=\(d′_{k}\)/(s\textbar R′\textbar{}\(N_{k}\)) in E′⊗ℚ within group k. The invariant residual Z=ι−Nm(\(\sum_{t}\) \(m_{t}\)⊗\(y_{t}\)) has arbitrarily small tracial coordinates in a basis of L. Before rounding, evaluating on an old \(g_{i,a}\) gives the error in (∫g QP′g⁻¹dg)\(\hat{g}_{i,a}\). The finite sum over b gives this Haar integral exactly since these tests are fixed by N′ and \(avg_{N′}\)\(Q_{k}\)=d̂′\ensuremath{_{k}}. Rounding adds O(1/N) on the fixed tests. Thus strict positivity reserves can be fixed before demanding the small residual, as in the \hyperref[result-integral-fixed-af-range-for-rokhlin-trace-dynamics-including-arbitrary-infinitesimals]{Integral fixed AF range for Rokhlin trace dynamics, including arbitrary infinitesimals}.
+
+Write Z=\(\sum_{a}\) \(w_{a}\)⊗\(z_{a}\). In the rational dimension group, split \(z_{a}\)=\(\sum_{k}\) \(z_{ka}\) with −c \(d′_{k}\)≤\(z_{ka}\)≤c \(d′_{k}\), for arbitrarily small preassigned c after sufficiently accurate approximation. This follows by Riesz decomposition applied to \(z_{a}\)+cΣ\(d′_{k}\) between 0 and 2cΣ\(d′_{k}\). Correct the pair of large-displacement rows at k,a by opposite ±\(z_{ka}\)/(2J\textbar R′\textbar). Their unaveraged moment correction is Z/\textbar R′\textbar, whose norm is Z by invariance. The associated S-columns start at \(r′_{t}\) \(Q_{k}\)/(\(sN_{k}\)), corrected by \textbar R′\textbar{}\(r′_{t}\) times the corresponding signed evaluation. They remain strictly positive because \(N_{k}\)/J is bounded in terms of h and \(Q_{k}\) has its η reserve. For each k the total column error is bounded by c·d̂′\ensuremath{_{k}} times a constant depending only on the old lattice and sizes, since the paired difference of row sizes is 2JΣ \(r_{i}\) \(w_{a}\)(\(g_{i,b}\)). Consequently the whole perturbation of the equivariant factorization is small. Exact Haar-unitality of its columns follows from evaluating the now exact norm equation on u=Σ \(r_{i}\) \(g_{i,a}\). Pointwise unitality of the unaveraged sum is unnecessary for Ψ.
+
+Integral lifting uses the group action. The map \(ℤ^{rows}\)→L is split surjective as an abelian-group map. The norm induces an isomorphism (L⊗E′)\ensuremath{_{R′}}→(L⊗E′)\ensuremath{^{R′}}: at each original finite AF stage E′ is a sum of regular ℤ{[}R′{]} modules, and tensoring such a module with the free lattice L under the diagonal action is again a sum of regular modules. Finite-group invariants, coinvariants and the norm commute with these filtered colimits. Accordingly there is an integral tuple of \(y_{t}\) solving the exact equation. Its difference from the rational positive solution goes under the unaveraged row map to a rational norm-zero element, which is a finite sum of group differences (b−1)\(v_{b}\). Approximate the coordinates of \(v_{b}\) in L⊗E′⊗ℚ arbitrarily well in tracial norm by L⊗E′, preserving the norm-zero condition exactly on their group differences. Lift these differences by the fixed integral row splitting. The remaining rational row-kernel coordinates are approximated independently in E′ using an integral free basis. Adding these corrections to the first integral solution yields an integral solution as close as required to the rational one in all tracial coordinates. Alter each S-column by the corresponding invariant difference times \textbar R′\textbar{}\(r′_{t}\). This keeps positivity, approximate factorization and exact Haar-unitality.
+
+To include the next prescribed d of E, take R′ large enough that d∈E′. Split a new row label b into four identical rows with labels v,v+g,v+k,b−3v−g−k, where k=d−Mg. Approximate b̂/4 by v̂ and d̂/M by ĝ so well that both ĝ and k̂ fit the old positive reserves. This is possible by choosing M large first and then approximating integrally. These labels sum to b and their differences generate d.~Split and adjust the affine column by its quarter and the same invariant corrections. The induced maps are now chosen with exactly the prescribed \(m_{t}\)(\(g_{i,a}\)) copies in each source colour and \(R_{j}\)-coset. Sample the continuous equivariant kernels conditionally in those clopen sets, inserting fine dense right translates with arbitrarily small normalized weight. Their masses are positive and their counts arbitrarily large, and the required tests have compact translation orbits. The resulting simple system has trace space S by the summable positive intertwining. Every relation in an old head is killed at the next head since the rows factor through H. Exhaust the increasing component quotient partitions: any earlier locally constant integer rank function pushes forward to a later stage where it uses a recorded partition, since right translates preserve that partition. Thus the labels give an order-unit P-isomorphism of the component dimension group onto E. It preserves the trace marking, and the equivariant uniqueness theorem for P identifies the component action with C. The Lie-quotient argument of the integral fixed-AF proof gives ℤ-stability. Necessity follows from unique fibrewise Haar lifting of component traces.
+
+For abelian G the initial character unitaries inside C(G) persist as an honest representation implementing the predual. In each constant matrix head the induced automorphisms are inner by honest representations obtained from the finitely many translate lists, so this predual is locally representable. Each nonidentity predual automorphism is outer: an inner automorphism would make its canonical mode differ by a coefficient unitary from an element in F′∩(F⋊Γ); in this abelian setting simplicity of the locally representable crossing rules it out as follows. A locally representable commuting action is approximately representable on the increasing heads by unitary representations that may be chosen fixed under the entire action on each head. If \(β_{g}\)=Ad(v) then \(β_{h}\)(v)v∗ is scalar. At each head \(β_{h}\) is approximated by its honest implementers fixed by \(β_{g}\), hence commuting with v. Thus all \(β_{h}\)(v)=v. The corrected g-mode is central in the crossed product and is nonscalar by its gauge character, contradicting simplicity. The equivariant component isomorphism gives exactly cocycle conjugacy on T by its action on spectral unitaries. D identified the additional cocycle-extension obstruction for any proposed upgrade from cocycle conjugacy to exact conjugacy of prescribed discrete actions.
+
+\section{Exact finite torsion restrictions and the failure of pointed Cuntz data for infinite torsion conjugacy}\hypertarget{result-exact-finite-torsion-restrictions-and-the-failure-of-pointed-cuntz-data-for-infinite-torsion-conjuga}{}\label{result-exact-finite-torsion-restrictions-and-the-failure-of-pointed-cuntz-data-for-infinite-torsion-conjuga}
+
+Let Γ be countable discrete abelian, G=Γ̂ and H a finite subgroup of Γ. In the \hyperref[result-relative-integral-trace-range-with-prescribed-component-af-action-and-the-torsion-restriction-of-a-d]{Relative integral trace range with prescribed component AF action and the torsion restriction of a discrete abelian group} the predual may be taken to agree EXACTLY on H with the original specified T-action, after identifying the coefficient with the original F, where T is the full torsion subgroup. In particular the range is an exact extension theorem when T is finite, with the entire S and component marking prescribed as there. The argument works for any one finite H at a time. It also describes all possible simultaneous markings of the finite character algebra under the full G-action.
+
+Set R=Ĥ, a finite quotient of G. The component isomorphism in the relative theorem carries the original inclusion C(R)=\(C^{*}\)(H) inside F⋊H to an R-equivariant unital map into \(B^{ker(G→R)}\). A map of this kind amounts to a projection p with its R-translates orthogonal and summing to 1. Its class z in the dimension group of \(B^{ker(G→R)}\) satisfies z≥0 and \(\sum_{a∈R}\) a z=u. Conversely every such class arises already as the image of an equivariant partition at a finite component head. Lift z by nonnegative integral rank functions on the finitely many head matrix blocks over R, and pass forward until the finite unit relation holds exactly at every block and coset. At each identity block choose orthogonal projections with the resulting ranks for the R atoms and transport the partition to all finite cosets by the R-action. This gives a finite-head equivariant mark δ₀ with the specified class. If δ is the original mark, equality of the identity atom classes in the AF limit gives a partial isometry v between those atoms. The sum of the R-translates of v is a unitary in Bᴳ transporting δ₀ to δ. This uses the free translation action on the atoms.
+
+At that same full G-head, in each identity block choose a lift \(h_{a}\)∈G of each a∈R. With the identity-block projections \(p_{a}\) from δ₀, the map f↦{[}g↦\(\sum_{a}\) f(g \(h_{a}\))\(p_{a}\){]} is a unital G-equivariant representation of C(G) into this matrix algebra over G. Its restriction to C(R) is δ₀ (choose the atom convention accordingly). At all later heads its Fourier unitaries act on constant matrices by honest finite-dimensional representations, because connecting maps consist of right translations. Hence they produce a locally representable Γ-predual on Bᴳ. Conjugate the whole predual by the single fixed-algebra unitary above to obtain its H spectral unitaries exactly as δ. Transport it to the given F along the component isomorphism. The induced H action on F is now the original one pointwise, and the crossed G-system with its marked invariant is unchanged up to equivariant isomorphism. Finite-head stages here have base G itself, even if Lie quotient sublimits were used separately to prove regularity.
+
+For infinite T a concrete pair distinguishes exact conjugacy from this finite result. Take T=⊕ℕ C₂, P=∏ℕ C₂, and F=⊗ℕ M₂. Choose a linearly independent sequence \(p_{n}\) in the binary vector space P meeting every nonempty clopen cylinder infinitely often. Enumerate the cylinders with repetitions and choose the next point outside the finite linear span already used. Use the product actions α and β from the diagonal 2-dimensional representations 1⊕\(p_{n}\), with each \(p_{n}\) used once in α and twice in β; identify both infinite tensor products with the same F. For every finite H≤T the restrictions of the lists to Ĥ contain every character infinitely many times in both models. Indeed a finite collection of binary evaluation constraints is clopen and every character of H extends to T. Reordering the tensor factors gives an actual conjugacy on H.
+
+At a finite head of α all tensor-word characters are distinct by the linear independence of the \(p_{n}\). The T-fixed algebra of F is the standard diagonal abelian AF algebra. To pass to the limit take Haar expectation for the compact point-norm closure of T in the product of the diagonal unitary automorphism groups; it preserves all heads. In β, two adjacent equal \(p_{n}\) give equivalent characters on the two mixed words and an M₂ in their finite fixed algebra. The full T-actions are therefore not conjugate. They even have the same marked subgroup of eigencharacters in P, generated by the \(p_{n}\). The multiplicities at those characters matter.
+
+Nevertheless all scaled crossed Cu, the entire dual action up to equivariant isomorphism, and the induced maps of the original canonical C(P) projection classes agree. For each finite quotient of P the transition on the integer rank functions is repeated convolution by δ₀+\(δ_{p_n}\). On any given quotient its late factors contain characters forming a basis of this finite binary group, and multiplying those factors convolves with the exact unnormalized Haar sum. It kills every mean-zero function at a finite stage. Mean values are dyadic, and every dyadic value occurs as soon as the matrix sizes grow. Thus in either crossed AF algebra the scaled integral group is ℤ{[}1/2{]} with the ordinary order and trivial component action, and there is one trace. Simplicity follows from the same eventual full-support convolution, first on every finite quotient and then on every clopen test. The \href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-equivariant-isomorphism-of-simple-compact-translation-ah-systems-and-cocycle-conjugacy-of-locally-re}{translation classification} gives an actual equivariant isomorphism of the P-systems and therefore cocycle conjugacy of the T-actions. Under either canonical C(P) inclusion a clopen atom of a given finite quotient maps to its normalized Haar weight in the common dimension group, since exact Haar convolution occurs along its tail. This proves the failure of the infinite prescribed-mark inference even with agreement on all its finite parts and all these projection classes. It does not rule out constructing particular full extensions of either action by independent means.
+
+\section{Crossed Cu from component multiplicities and harmonic measures for every locally representable abelian action}\hypertarget{result-crossed-cu-from-component-multiplicities-and-harmonic-measures-for-every-locally-representable-abeli}{}\label{result-crossed-cu-from-component-multiplicities-and-harmonic-measures-for-every-locally-representable-abeli}
+
+Let B be any simple infinite-dimensional unital right-translate system for a compact metrizable group G as in the \href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-equivariant-isomorphism-of-simple-compact-translation-ah-systems-and-cocycle-conjugacy-of-locally-re}{classification theorem}. Write N=G°, P=G/N, E=K₀(Bᴺ), S=T(B) and r:S→T(Bᴺ) for restriction. Then Kᵢ(B)=E⊗Kⁱ(N) for i=0,1. The unit is \(u_{E}\)⊗1, and its trace map sends e⊗k to (rank k)·ê∘r in degree zero. On these tensors G acts by its component action on E and by conjugation on K∗(N), with pullbacks using the action convention. The compact monoid is \{0\}∪\{k∈E⊗K⁰(N): its evaluation is strictly positive on S\}, and the noncompact part is LAff₊₊(S) including infinity. The scaled mixed order has k≤f exactly when k̂\textless f everywhere and f≤k exactly when f≤k̂ everywhere, for nonzero compact k and soft f.~Sums of mixed elements use evaluation. The scale is the interval below the unit. These formulas retain torsion and infinitesimals. They include finite-dimensional N=\{e\} in the notation.
+
+The reconstruction inputs for a discrete countable abelian Γ acting locally representably on an AF coefficient F can be computed before forming any crossed algebra. Choose its defining increasing finite-dimensional heads and honest implementing representations there. For an edge from old vertex i to new vertex j, decompose the difference between the new representation and the old one on that summand into a list of characters h∈G=Γ̂ in its finite multiplicity space. Write \(r_{i}\) and \(r′_{j}\) for the two matrix sizes. Form measures \(μ_{n,i}\) on G with total mass one summed over the vertices. The compatible families satisfying \(μ_{n,i}\)=\(\sum_{j}\) (\(r_{i}\)/\(r′_{j}\)) \(\sum_{h:i→j}\)(\(R_{h}\))\ensuremath{_{∗}} \(μ_{n+1,j}\) form the compact metrizable simplex S, acted on by left translation. The same construction on P gives its component marginal r by pushforward. E is calculated by sending an integer-valued locally constant rank label \(f_{i}\) on P to \(\sum_{i,h:i→j}\) \(f_{i}\)(· h̄) in each new row, and taking the scaled ordered colimit. Pair a family of measures with a component class by integration of the rank divided by its matrix size. The finite-head identity \(F_{n}\)⋊Γ=\(⊕_{i}\) \(M_{r_i}\)(C(G)) proves these assertions, with the lists inverted if the opposite identification of the Fourier generator is used. In particular the formula requires finite-dimensional spectral multiplicities of the original action, or their specified inverse-limit invariants, as opposed to an oracle giving the full crossed product. For pointwise outer actions the crossing is simple here, and full and reduced agree because Γ is amenable. The formula assumes simplicity if formulated directly on right-translate systems.
+
+Topological step. The open quotient G→P has a continuous section even when the group extension does not split. For a direct proof use compactness, a compatible complete invariant metric and a summable sequence of small errors. Choose representatives on a finite clopen partition of P so that each coset has a lift uniformly close to the representative of its cell; this is possible because images of open balls are open. Split each old cell further using such open images centred at actual lifts within the old error bound, and use a smaller radius at this refinement. The locally constant representatives converge uniformly by the summable successive displacements, and their images converge to the identity map on P. Their limit is a section s. Then (a,p)↦a s(p) is a homeomorphism N×P→G. Functions on this product are uniform limits of functions with finite clopen dependence on P. Continuity of K-theory gives Kⁱ(G)=\(C_{lc}\)(P,Kⁱ(N)). Changing a representative for a component acts by right translation of N on that fibre. Right translation on the projection or unitary representing any K-class varies norm-continuously, and its class is locally constant. Connectedness makes this action the identity, even for connected groups that are not path connected. Hence the identification is independent of the section, and right translation by h simply permutes its P variable. Left translation contributes, in addition, conjugation by the translating element on N.
+
+Finite-head K-groups are thus copies of \(C_{lc}\)(P,ℤ)⊗Kⁱ(N), with the same integer translation matrices on the first factor in both parities. Tensor products commute with the filtered colimit. No splitting of the original group, Künneth theorem or torsion-freeness of Kⁱ(N) is used. The trace of a projection at every component is its constant rank divided by the head matrix size; integrating proves the asserted pairing. Regularity follows without rational amplification: the Lie-quotient subsystem has simple AH inductive models with bounded base dimension and diverging minimum matrix sizes, and their increasing union is dense. This gives ℤ-stability as in the \hyperref[result-integral-fixed-af-range-for-rokhlin-trace-dynamics-including-arbitrary-infinitesimals]{Integral fixed AF range for Rokhlin trace dynamics, including arbitrary infinitesimals}. Stable rank one, strict comparison and the regular simple Cu description now give the compact cone and mixed order. A difference of projections with positive trace difference is positive by strict comparison. Conversely every nonzero projection has strictly positive trace at every trace. A full unital scale is determined by its compact unit.
+
+In the discrete abelian application put T=tor Γ. The annihilator N is dual to Γ/T, so K∗(N)=Λ∗(Γ/T) in the two parities. Indeed finitely generated subgroups of the torsion-free character group are free; their dual quotients are finite tori. Continuity of K and naturality of the exterior-algebra description for tori yield the identification for the limit, including infinite rank and nonfree Γ/T. Rank projects to exterior degree zero. Thus for a prescribed locally representable pointwise outer T-action one uses just its component dimension system and r; the \hyperref[result-relative-integral-trace-range-with-prescribed-component-af-action-and-the-torsion-restriction-of-a-d]{Relative integral trace range with prescribed component AF action and the torsion restriction of a discrete abelian group} specifies precisely which marked S can occur up to cocycle conjugacy on T. For fixed group and coefficient this simultaneously supplies existence, reconstruction, and equivariant isomorphism classification in the right-translate class. The unmarked crossed Cu only uses the resulting ordered compact group, its normalized pairing, and the simplex. Keeping the full G-action is natural for the stronger equivariant classification.
+
+The component group can contribute information absent from the coefficient and even from the entire trace action. On F=⊗M₄ take product C₂-actions with head representations repeated on each M₄ having multiplicities (2,2) or (3,1). Their finite dual matrices are respectively {[}{[}2,2{]},{[}2,2{]}{]} and {[}{[}3,1{]},{[}1,3{]}{]}. Both limits are simple unital AF with a single trace: the constant eigenrow grows as 4ⁿ and the signed row has normalized eigenvalue 0 or 1/2 per step. They are the crossed algebras of honest locally representable actions; both actions are outer by the unique trace and vanishing normalized signed products, or by the simplicity/approximate-representability argument in the relative range proof. Their component dimension groups have rational rank one and two respectively. For Γ=C₂⊕ℤ choose S a singleton for both extensions in the relative range. The coefficient is still the same UHF algebra, its induced scaled Cu action is trivial, and the full trace action is the same singleton. The two crossed compact groups still have rational ranks one and two since K⁰(𝕋)=ℤ. Their unmarked crossed Cu are different.
+
+The identification between marginal traces and component classes can also be essential. Take G=𝕋, F simple AF with D=ℤ{[}1/2{]}⊕ℤ{[}1/3{]}, unit (1,1) and strict product order. The group is dense in ℝ²; interpolation follows by choosing an interior coordinatewise interpolant unless a lower bound equals an upper bound, in which case that equal element works. It is simple and its state simplex is the segment with endpoints the two coordinate evaluations. Let S be the probability simplex of the disjoint union of a point and a circle. G fixes the point and rotates the circle. Its invariant simplex is the segment joining the point mass and Haar measure. Realize this S on the same F with each of the two identifications of that segment with T(F). Formula K⁰(𝕋)=ℤ shows that at the unique isolated extreme trace the compact period group is dyadic in one case and triadic in the other. Even an unscaled Cu isomorphism must preserve the unique isolated extreme trace ray, up to positive rescaling: normalizing on any full compact unit yields homeomorphic extreme boundaries. The two period groups cannot be scalar multiples since only the dyadic group is 2-divisible. Thus even the same separate E and entire G-simplex S do not determine the output without their pairing. The AF actions on F induce the identity on its scaled Cu in both cases.
+
+A limited extra reconstruction from marked maps is available. Let δ:B→C(N)⊗B be the coaction from restricting the compact action, and ι the constant-in-N inclusion. The equalizer of K₀(δ),K₀(ι) is exactly E⊗1, and the K₁ equalizer is zero. Indeed equality of a class in the limit is witnessed at a finite later head by K-theory continuity. At that head restrict the second group coordinate to the section s(p); the map a↦a⁻¹s(p) identifies N with its component, so its pullback being a constant class forces the fibre class to be scalar rank (zero in odd degree). Conversely every component scalar class is invariant in this sense. Unit-marked compact projection Cu of the two actual maps computes the even comparison after group completion, since the algebras are stably finite, and the split circle device computes the odd comparison. This detects the subgroup intrinsically. It need not choose a retraction onto it from an abstract comodule with traces: with N=𝕋² and E having an infinitesimal, any nonzero homomorphism γ:E→Inf(E) yields the additive shear e·(z₁z₂)↦e·(z₁z₂)+γ(e) fixing the other exterior summands. This respects the regular coaction and all traces. Such γ exist, for example E=D⊕ℤ with strict order tested on a dense scalar dimension group D, taking γ the projection onto the second factor.
+
+\section{Arbitrary compact Lie dynamics on the extreme traces of a single fixed simple coefficient}\hypertarget{result-arbitrary-compact-lie-dynamics-on-the-extreme-traces-of-a-single-fixed-simple-coefficient}{}\label{result-arbitrary-compact-lie-dynamics-on-the-extreme-traces-of-a-single-fixed-simple-coefficient}
+
+Fix a compact connected Lie group G and a nonempty connected finite-dimensional compact metrizable space X. For EVERY continuous action of G on X there is an ordinary Rokhlin action on one fixed simple unital nuclear classifiable rationally stable UCT algebra A(G,X) with T(A)=Prob(X), inducing exactly the given action on point-mass traces. No prescribed G-space structure is needed in choosing the isomorphism class of A(G,X). With the natural scale its K-groups are K∗(G×X)⊗ℚ with unit 1 and constant rank pairing. Its fixed algebra is classifiable, with K∗(F)=K∗(X)⊗ℚ, unit 1 and trace simplex Prob(X/G) with constant rank pairing. Consequently the compact part of the crossed Cu is the strictly rank-ordered positive cone of K⁰(X)⊗ℚ, and its regular soft part is determined by probability measures on X/G. These formulas use the space, base group and trace dynamics as inputs.
+
+On \(M_{mₙ}\)(C(G×X)) use the diagonal G-action. A majority of the connecting branches take f(g,x) to f(\(gk_{i}\),x) along finite right lists that converge to Haar. The remaining rational proportion εₙ\textgreater0 is summable and consists of branches f(g \(l_{j}\),g·\(x_{j}\)). These also commute with diagonal left translation. Choose the pairs (\(l_{j}\),\(x_{j}\)) fine enough that all simultaneous translates are dense for the finitely many old open-support tests propagated to that stage. One may fix invariant compatible metrics by Haar averaging; the left translates then preserve density. Keeping at least one invertible good branch ensures injectivity, and the exceptional evaluations make every nonzero old positive full at some later stage, by a countable basis argument. A central copy of C(G) from the first coordinate at every stage defines equivariant central towers in the limit; the orbit continuity of the resulting sequences follows from the fixed translation modulus of functions on G. Tensor trivially with the universal UHF algebra for rational stability. Simplicity, nuclearity, UCT and ℤ-stability give classifiability.
+
+Traces at each stage are probabilities on G×X. The Markov transition on real functions differs from the unperturbed good-list operator by at most 2εₙ in operator norm. The inverse limits therefore have canonically equivariantly isomorphic state spaces: from either inductive order-unit system to the other use the limit of identity comparisons at later stages. The telescoping difference on a fixed norm-one input is bounded by the tail sum of 2εₙ, and both composite maps equal the identity in the limit. In the unperturbed system repeated right-list averaging converges on every f uniformly to ∫f(h,x)dh, as a function of x. The final list can be chosen to average all right translates of any chosen finite set uniformly, by compactness of the translation orbits and a finite-net argument. Translated convex combinations of earlier tests obey the same estimate. The limiting function space is C(X) and the action is exactly the prescribed action there. Discrete approximants are required to converge on these compact tests only.
+
+Under normalized rational K-theory the majority branches induce identity as right translations are homotopic to identity. Each exceptional map factors through K∗(G) pulled back from the first coordinate and restricts to the identity there. Their rational average Jₙ therefore satisfies Jₙ²=Jₙ. Each normalized incidence map (1−εₙ)id+εₙJₙ is invertible rationally, including when K∗(X) is infinitely generated. All fibre ranks agree on the connected spaces, so every normalized trace pairs with a projection by its constant rational rank. Thus the full Elliott invariant of A is the one claimed independently of the X-action. Classification transports the action to A(G,X) while retaining the chosen identification of traces.
+
+The fixed-stage algebra is \(M_{mₙ}\)(C(X)), identifying a fixed function with h(g⁻¹·x). Good branches act on it by h(\(k_{i}\)⁻¹·x) and exceptional ones by h(\(l_{j}\)⁻¹·\(x_{j}\)). The first induce identity on integral K-theory, the second the rank projection; the normalized rational transition is again invertible. Compact averaging identifies the limit of fixed stages with the fixed algebra. The \hyperref[result-uniform-trace-periods-and-the-hausdorff-determinant-for-compact-rokhlin-fixed-algebras]{Uniform trace periods and the Hausdorff determinant for compact Rokhlin fixed algebras} then gives T(F)=Prob(X)ᴳ=Prob(X/G), using Haar measures on the compact orbits. The simple fixed algebra absorbs Q and has strict comparison and stable rank one, giving the stated Cu. Example: circle actions on a disk can be trivial, rotation, or periodic rotations of any nonzero winding. The same fixed coefficient supports all of them; the first two give different crossed trace spaces at the level of marked extreme boundaries (disk and interval), whereas all nonzero windings give the same crossed Cu. The action on traces distinguishes the different winding stabilizers. Independent D review checked the two Markov limits, the idempotent calculation and the fixed-stage identification.
+
+\section{Uniform trace periods and the Hausdorff determinant for compact Rokhlin fixed algebras}\hypertarget{result-uniform-trace-periods-and-the-hausdorff-determinant-for-compact-rokhlin-fixed-algebras}{}\label{result-uniform-trace-periods-and-the-hausdorff-determinant-for-compact-rokhlin-fixed-algebras}
+
+Let G be a second-countable compact group acting with the ordinary Rokhlin property on a separable unital A with traces, F=Aᴳ and E:A→F the Haar expectation. Restriction gives a homeomorphism T(A)ᴳ→T(F), with inverse τ↦τ∘E. Write \(R_{F}\) for the uniform closure of \(ρ_{F}\)(K₀F) in Aff(T(F)) and identify the trace spaces by this homeomorphism. Then \(R_{F}\) equals the uniform closure of the restrictions of all functions \(ρ_{A}\)(x) which are G-invariant on T(A), x∈K₀A. The same equality holds using only x fixed in K₀A. When G fixes every trace, or when it is connected, every x qualifies.
+
+Here are the uniformity details. The Rokhlin averaging construction gives a homomorphism ψ:A→F∞ agreeing on F with constant inclusion. For a given finite set, choose approximate coordinates satisfying its linear, multiplicative and positivity relations; equivalently take any separable lift algebra in ∏F and evaluate representative sequences. For τₙ∈T(F) and a free ultrafilter ω, the resulting trace θ=(\(lim_{ω}\) τₙ)∘ψ, where \(lim_{ω}\) τₙ denotes the trace on F∞, extends τ=\(lim_{ω}\) τₙ\textbar F. Averaging θ shows τ∘E is tracial, and any invariant extension must be τ∘E. For x={[}p{]}−{[}q{]}, choose stabilized coordinates pₙ,qₙ of ψ(p),ψ(q) by spectral correction. If \(ρ_{A}\)(x) is G-invariant, θ(x) equals (τ∘E)(x). If the ranks of pₙ−qₙ failed to approximate uniformly the function τ′↦(τ′∘E)(x), take a contradicting subsequence τₙ and an ultralimit there, changing sign or passing to a further subsequence. Continuity of evaluation on fixed x gives a contradiction. Conversely \(i_{*}\) from F takes values in pointwise fixed K₀ classes and realizes its own tracial functions exactly.
+
+For any x the orbit in K₀ is finite: the continuous orbit of a stabilized projection is locally constant in its K-class, and G is compact. For the size m of the orbit of x, the transfer sum over that orbit belongs to K₀(A)ᴳ and has restricted period m\(ρ_{A}\)(x)\textbar T(A)ᴳ. One can equally average the finite orbit of the period FUNCTION when smaller, as the sum of selected representative classes then has an invariant period function. Consequently each restricted period belongs to (1/m)\(R_{F}\), where m divides the order of a finite component quotient. If G/G° is finite of order d, the quotient of the uniform closures of unrestricted and fixed periods is killed by d.~For translation on G itself, F=ℂ and the invariant trace is Haar. For finite G the two groups are (1/\textbar G\textbar)ℤ and ℤ. For infinite metrizable profinite G their closures are ℝ and ℤ, since clopen cosets with arbitrarily small Haar mass give arbitrarily small positive periods. These examples attain both the finite obstruction and failure of any bounded exponent for arbitrary profinite groups.
+
+This supplies an intrinsic closed-period calculation for the Hausdorff determinant contribution of a fixed algebra, with A and the trace and K₀ actions as inputs. It also isolates the obstruction for the ordinary determinant, which retains the actual period subgroup. If F is simple, nuclear, stably finite and pure, the stabilized Hausdorff connected determinant is Aff(T(F))/\(R_{F}\), by the determinant exact sequence. Independent D review supplied the period-function refinement and both sharp translation tests. \href{https://doi.org/10.1142/S0129167X16501056}{Rokhlin sequential splitting} · \href{../../supplements/bivariant-realization-and-dynamics.pdf\#nameddest=result-strict-circle-action-range-on-a-fixed-rationally-stable-real-rank-zero-coefficient-with-prescribed-o}{Circle angle and ordinary periods}
+
+\begin{thebibliography}{99}
+\bibitem{input1} A. J. Lazar and J. Lindenstrauss, \emph{Banach spaces whose duals are $L_1$ spaces and their representing matrices}, Acta Math. 126 (1971), 165--193. Theorem 5.2 and its corollary, pp. 185--186. \url{https://doi.org/10.1007/BF02392030}.
+
+\bibitem{input2} Eusebio Gardella, \emph{Equivariant $\mathcal{Z}$-stability for amenable actions}, arXiv:2611.00995v1 (2026). \url{https://arxiv.org/abs/2611.00995v1}.
+
+\bibitem{input3} Selçuk Barlak and Gábor Szabó, \emph{Sequentially split $*$-homomorphisms between $C^*$-algebras}, Int. J. Math. 27 (2016), 1650105. \url{https://doi.org/10.1142/S0129167X16501056}.
+
+\bibitem{WinterDR} Wilhelm Winter, \emph{Decomposition rank and $\mathcal Z$-stability}, Invent. Math. 179 (2010), 229--301. Theorem 5.1. \url{https://doi.org/10.1007/s00222-009-0216-4}. \url{https://arxiv.org/abs/0806.2948}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

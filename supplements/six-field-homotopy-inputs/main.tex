@@ -1,0 +1,1560 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\title{Relative homotopy inputs for six independent torsion fields\\Mathematical supplement}
+\author{}
+\date{December 2026}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Editorial introduction}\hypertarget{editorial-introduction}{}\label{editorial-introduction}
+
+These supporting notes supply specified subgroup-relative gauges, a coherent lower hierarchy, exact nonzero cokernels, a counterexample to unrestricted eta annihilation, and the projected-puncture construction for the six-field comparison. The nonzero universal obstructions and the vanishing of the particular geometric class are different statements.
+
+The sources were developed with AI assistance and retain their stated mathematical assumptions. The proofs are supplied for independent assessment; inclusion in this supplement does not constitute external peer review.
+
+\section{Mixed three- and four-field gauges: exact absorption and eta removal}\hypertarget{result-mixed-three-and-four-field-gauges-exact-absorption-and-eta-removal}{}\label{result-mixed-three-and-four-field-gauges-exact-absorption-and-eta-removal}
+
+The following unitary-group statements are proved below. Their application to an entire mixed permutohedral boundary also requires the fixed-face construction in \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=the-relative-boundary-assembly}{\emph{Six independent localized unitary torsion fields}, the relative boundary assembly}; the group calculation alone does not supply that construction. The mixed three-field hexagon, its order-two property, and its eta pullback are established in Section~\ref{mixed-hexagon-order-two}.
+
+\subsection{The mixed three-field hexagon and its eta pullback}\hypertarget{mixed-hexagon-order-two}{}\label{mixed-hexagon-order-two}
+
+The absorption argument permits a nonzero \(U(5)\) gauge. The following calculation shows that this gauge can be omitted for the actual three-eta hexagon.
+
+\subsubsection{Mixed seeds and based pair paths}\hypertarget{mixed-hexagon-order-two--mixed-seeds-and-based-pair-paths}{}\label{mixed-hexagon-order-two--mixed-seeds-and-based-pair-paths}
+
+Use three rank-two hyperplane seeds, with last-column maps
+\[v_1=1_{S^5}:S^5\longrightarrow S^5,
+\qquad v_2,v_3=\eta_5:S^6\longrightarrow S^5.
+\tag{HX1}\]
+Write \(E_i=v_i^\perp\) and \(\sigma_i(e,z)=e+zv_i\). Every ordering of the operations gives a full trivialization of \(E_1\oplus E_2\oplus E_3\oplus\theta^1\) with fixed target \(\mathbb C^7\).
+
+For any pair, the difference of the two ordered trivializations is exactly the descended commutator
+\[P_{21}P_{12}^{-1}=c_{2,2}(v_1\wedge v_2).
+\tag{HX2}\]
+To verify (HX2), choose pointwise orthonormal frames of the two hyperplanes and let \(a_i\in U(3)\) be the resulting matrices with last columns \(v_i\). In those local source coordinates, the two ordered maps are \(a_2a_1\) and \(a_1a_2\), so their target difference is \([a_1,a_2]\). Changing either local frame right-multiplies \(a_i\) by a unitary acting only on its own two-plane, which commutes with the other operation. Thus the commutator is independent of the local frames and descends continuously through both last columns. It is the identity when either seed is based. No global frame of \(E_i\) is introduced.
+
+For a mixed pair, (HX2) is a based map
+\[S^5\wedge S^6=S^{11}\longrightarrow U(5).\]
+Kervaire's Lemma I.4 gives \(\pi_{11}U(5)=0\), so the difference has an actual nullhomotopy on the smash quotient. Hence a mixed ordered pair has a path through full trivializations, constant on its angular wedge. The eta/eta pair has the based pair path of the three-field comparison. This direct commutator argument avoids the otherwise relevant endpoint gauge \(\pi_5U(5)\cong\mathbb Z\) in an attempted join-framing proof.
+
+\subsubsection{The mixed hexagon is a well-defined integral class}\hypertarget{mixed-hexagon-order-two--the-mixed-hexagon-is-a-well-defined-integral-class}{}\label{mixed-hexagon-order-two--the-mixed-hexagon-is-a-well-defined-integral-class}
+
+Use these three pair paths around the usual six ordered vertices of the triple permutohedron. Divide by the reference ordered trivialization. The based loop is canonically null on the angular fat wedge, and the natural suspension splitting isolates its unique top class
+\[\widehat\kappa\in\pi_{5+6+6+1}U(7)=\pi_{18}U(7).
+\tag{HX3}\]
+The same splitting and fat-wedge argument as in the three-field comparison proof applies to these unequal sphere dimensions.
+
+Changing the eta/eta pair path produces a class \(\alpha\in\pi_{13}U(5)\). Its last column is in \(\pi_{13}S^9=\pi_4^S=0\), so it can be represented by a buffer-fixing \(U(4)\) loop. The two occurrences before and after the universal third operation then cancel exactly, using the same transport square as in the three-field comparison proof.
+
+Changing either mixed pair path produces \(\alpha\in\pi_{12}U(5)\). The remaining seed is eta, so the variation of (HX3) is its relative commutator with that seed. By the last-column factorization this is
+\[S^{18}\xrightarrow{\ p\alpha\wedge\eta_5\ }S^{14}
+\xrightarrow{c_{4,2}}U(7).
+\tag{HX4}\]
+Here \(p\alpha\in\pi_{12}S^9\) is stably in stem three; the sphere map in (HX4) is in \(\pi_{18}S^{14}=\pi_4^S=0\), safely in the injective stable range. Thus this variation is zero integrally as well. Both before/after occurrences of the changed pair path have been included; no independent choice of six edges is being asserted.
+
+It follows that \(\widehat\kappa\) is independent of every allowed based pair-path choice. The ordinary transport-of-nullhomotopies argument therefore gives based homotopy invariance in each seed. Precomposition by a degree-two map on either eta sphere multiplies the top class by two. That seed becomes null; when it is constant, the mixed hexagon is the surviving pair path followed by its reverse. Hence
+\[2\widehat\kappa=0
+\quad\text{integrally}.
+\tag{HX5}\]
+
+\subsubsection{Pull back the universal seed and use the actual group exponents}\hypertarget{mixed-hexagon-order-two--pull-back-the-universal-seed-and-use-the-actual-group-exponents}{}\label{mixed-hexagon-order-two--pull-back-the-universal-seed-and-use-the-actual-group-exponents}
+
+Oguchi's Theorem 7.2 on printed p.100 gives
+\[\pi_{18}U(7)_{(2)}\cong\mathbb Z/32,
+\qquad
+\pi_{19}U(7)_{(2)}\cong\mathbb Z/8.
+\tag{HX6}\]
+By (HX5), \(\widehat\kappa\) is zero or sixteen times a generator of the first cyclic group, and it has no odd-primary component. Precomposition with the suspended eta map is a homomorphism from the first homotopy group in (HX6) to the second. Every such homomorphism kills the order-two subgroup of \(\mathbb Z/32\): sixteen times any element of \(\mathbb Z/8\) is zero. Consequently
+\[\widehat\kappa\,\eta_{18}=0.
+\tag{HX7}\]
+
+Pulling the universal coordinate in (HX1) back along \(\eta_5:S^6\to S^5\) gives the original three eta seeds and the pullbacks of the mixed pair paths. On the top angular-and-loop smash this pullback is precisely the suspended eta \(S^{19}\to S^{18}\), up to an irrelevant orientation sign. Hence its actual hexagon class is \(\widehat\kappa\eta_{18}\). The choice-independence theorem for the three-field comparison for three eta seeds makes this the actual class for any compatible selection of their based pair paths. Equation (HX7) proves
+\[\boxed{\kappa_3=0\quad\text{in }\pi_{19}U(7).}
+\tag{HX8}\]
+
+Thus a construction may choose every C3 absorption gauge to be zero and fill the uncorrected triple hexagon relative to the strict angular lower-family prescription. The nonzero-gauge mechanism remains a valid absorption theorem, but it is unnecessary for the actual three-eta hexagon. In particular, failure to eta-divide the nonzero \(U(5)\) gauge does not contradict (HX8): that gauge is not required by this geometric class.
+
+\subsubsection{Primary sources and supporting constructions}\hypertarget{mixed-hexagon-order-two--primary-sources-and-supporting-constructions}{}\label{mixed-hexagon-order-two--primary-sources-and-supporting-constructions}
+
+Kervaire's ``Some nonstable homotopy groups of Lie groups,'' Illinois Journal of Mathematics 4 (1960), 161--169, Lemma I.4 on printed p.164 states \(\pi_{4k-1}U(2k-1)=0\). Taking \(k=3\) gives the exact mixed pair group used above. Primary text: \href{https://www.maths.ed.ac.uk/~v1ranick/papers/kervnon.pdf}{Kervaire's original article}.
+
+Oguchi's ``Generators of 2-primary components of homotopy groups of spheres, unitary groups and symplectic groups,'' Journal of the Faculty of Science, University of Tokyo 11 (1964), 65--111, Theorem 7.2 on printed p.100 gives both groups in (HX6). Primary text: \href{https://doi.org/10.15083/00039896}{Oguchi's original article}.
+
+The universal double-coset commutator and relative before/after variation are proved directly in (HX2) and (HX4). The angular-fat-wedge splitting and pair-path transport square are supplied in the \href{../../notes/unstable-bundle-topology/three_independent_torsion_fields/main.pdf\#nameddest=lem:top}{top-class lemma} and \href{../../notes/unstable-bundle-topology/three_independent_torsion_fields/main.pdf\#nameddest=lem:independence}{pair-path independence lemma} of Three independent localized unitary torsion fields. Their dimension-independent arguments apply to the mixed dimensions \((5,6,6)\); the altered mixed-pair variation is supplied explicitly by (HX4).
+
+\subsection{A mixed three-field absorber can fix the buffer}\hypertarget{a-mixed-three-field-absorber-can-fix-the-buffer}{}\label{a-mixed-three-field-absorber-can-fix-the-buffer}
+
+The mixed seed dimensions are \((5,6,6)\), with the first last-column map the identity of \(S^5\), and the other two equal to \(\eta_5\). Its based hexagon class satisfies \[
+\widehat\kappa_3\in\pi_{18}U(7),\qquad 2\widehat\kappa_3=0.
+\tag{1}
+\] Oguchi's original tables give \[
+\pi_{18}U(5)_{(2)}=\mathbb Z/8,
+\quad \pi_{18}U(6)_{(2)}=\mathbb Z/32,
+\quad \pi_{18}U(7)_{(2)}=\mathbb Z/32.
+\tag{2}
+\] The first group is in the image of \(\pi_{18}U(4)_{(2)}\). If \(u\) is a generator of the middle group, the last-column map in \(U(5)\to U(6)\to S^{11}\) sends \(u\) to \(4\sigma_{11}\). Since \(\pi_{18}S^{11}_{(2)}=\mathbb Z/16\{\sigma_{11}\}\), exactness shows that the image of \(\pi_{18}U(5)\) is exactly \(4\mathbb Z/32\). The next inclusion \(\pi_{18}U(6)_{(2)}\to\pi_{18}U(7)_{(2)}\) is onto, because \(\pi_{18}S^{13}=\pi_5^S=0\); it is an isomorphism by (2).
+
+Choose \(g\in\pi_{18}U(4)_{(2)}\) whose image in \(\pi_{18}U(5)_{(2)}\) is a generator. Adjusting that generator by an odd unit, its image in \(\pi_{18}U(7)_{(2)}\) is \(4u\). The class (1) is zero or \(16u\), so it has the particular preimage \(w=0\) or \(w=4g\). Represent it by a based gauge \[
+w:S^{18}\longrightarrow U(4)\subset U(5).
+\tag{3}
+\] The \(U(4)\) acts on the four-plane of the two preceding seed blocks and fixes the common buffer line. It therefore commutes pointwise with every outside operation, and with every full family built on disjoint outside blocks and that buffer. This is stronger than a nullhomotopy of a commutator in a larger unitary group.
+
+Pulling the universal coordinate back by \(\eta_5\) changes the top gauge sphere by the suspended eta. Since \(\eta_{18}\) has order two and precomposition by this suspended map is additive, the chosen divisible preimage satisfies \[
+w\eta_{18}=4(g\eta_{18})=0
+\quad\text{already in }\pi_{19}U(4).
+\tag{4}
+\] Choose its based nullhomotopy there. Pulled back along the angular-and-parameter smash quotient, it is relative to every collapsed face. Since every value fixes the buffer, it commutes pointwise with outside operations throughout the nullhomotopy. The pulled-back mixed three-field correction can therefore be removed in its original inactive subgroup without changing a surviving outside frame.
+
+The numerical data in (2) and the image statements were checked in the original Oguchi scans: Theorem 6.6 on printed p.96, Lemma 6.10(1) on p.98, and Theorem 7.2 on p.100. The proof uses the last-column coefficient \(4\sigma\), so it does not depend on ambiguous cross-page generator names.
+
+Oguchi's Lemma 6.8 on printed p.97 asserts only that the image of \(\pi_{19}U(4)_{(2)}\) in \(\pi_{19}U(5)\) is zero. It does not assert that \(\pi_{19}U(4)_{(2)}\) itself vanishes. The specific four-divisible choice of \(w\), and equation (4), provide the subgroup-relative nullhomotopy needed here.
+
+\subsection{Eta vanishes from degree twenty-five in U(9)}\hypertarget{eta-vanishes-from-degree-twenty-five-in-u9}{}\label{eta-vanishes-from-degree-twenty-five-in-u9}
+
+Let \[
+X_9=\mathbb CP^{13}/\mathbb CP^8.
+\] The natural reflection model gives, in the degrees below, \[
+\pi_{26}(U(14)/U(9))\cong\pi_{25}^S X_9,
+\quad
+\pi_{27}(U(14)/U(9))\cong\pi_{26}^S X_9.
+\tag{5}
+\] These are in the injective stable range of the suspended projective quotient. The reflection and connecting maps are natural with respect to precomposition by a suspended sphere map. The exact primitive normalization, naturality and stable range are proved in \href{../../notes/unstable-bundle-topology/four_independent_torsion_fields/main.pdf\#nameddest=prop:quotient}{the four-field unitary-quotient proposition}.
+
+Every element \(\alpha\in\pi_{25}U(9)\) lifts through the connecting map from the first group in (5). Indeed \(\pi_{25}U(9)\) is finite, while the next group \(\pi_{25}U(14)=\mathbb Z\) is torsion-free. Let \(\widetilde\alpha\in\pi_{25}^S X_9\) be a lift. Oshima's Lemma 2(iv) in *On C-projective 8 and 10 stems*, with \(m=9\), gives the exact torsion-free group \[
+\pi_{26}^S X_9=\mathbb Z.
+\tag{6}
+\] The element \(\widetilde\alpha\eta\) is killed by two, so (6) forces it to be zero. Naturality of the connecting map now gives \[
+\boxed{\eta:\pi_{25}U(9)\longrightarrow\pi_{26}U(9)
+\text{ is identically zero}.}
+\tag{7}
+\] No cyclic-group exponent guess is involved: the vanishing occurs in the actual stable Stiefel lift before taking its Bott quotient.
+
+\subsection{The same eta vanishing holds in the inactive U(7)}\hypertarget{the-same-eta-vanishing-holds-in-the-inactive-u7}{}\label{the-same-eta-vanishing-holds-in-the-inactive-u7}
+
+The fibration \(U(7)\to U(9)\to U(9)/U(7)\) gives \[
+\pi_{27}(U(9)/U(7))
+\longrightarrow\pi_{26}U(7)
+\longrightarrow\pi_{26}U(9).
+\tag{8}
+\] Set \(A=\mathbb CP^8/\mathbb CP^6\). Since \(Sq^2(x^7)=x^8\), its two-cell spectrum is \(\Sigma^{14}C\eta\). The reflection map \[
+\Sigma A\longrightarrow U(9)/U(7)
+\] is an integral homology isomorphism below the first product cell in degree \(15+17=32\). Relative Hurewicz therefore makes it an isomorphism on \(\pi_{27}\). The suspended source is 14-connected, so Freudenthal is also an isomorphism in degree 27. It follows that \[
+\pi_{27}(U(9)/U(7))_{(2)}
+\cong\pi_{26}^S A_{(2)}
+\cong\pi_{12}(C\eta)_{(2)}=0.
+\tag{9}
+\] The final zero is the \(k=14\) entry of Omae's Lemma 3.1, since \(\mathbb CP^2=\Sigma^2C\eta\). Thus (8) proves that \[
+\pi_{26}U(7)_{(2)}\longrightarrow\pi_{26}U(9)_{(2)}
+\quad\text{is injective}.
+\tag{10}
+\] It is also onto at two by the integral cokernel calculation \(\mathbb Z/9\) in \href{../../notes/unstable-bundle-topology/four_independent_torsion_fields/main.pdf\#nameddest=prop:quotient}{the four-field unitary-quotient proposition}, though surjectivity is not needed here.
+
+For arbitrary \(\gamma\in\pi_{25}U(7)\), the element \(\gamma\eta_{25}\) has order at most two. Its image under (10) is zero by (7). Injectivity therefore proves the integral statement \[
+\boxed{\eta:\pi_{25}U(7)\longrightarrow\pi_{26}U(7)
+\text{ is identically zero}.}
+\tag{11}
+\] In particular, every mixed C4 absorber, once constructed, has null eta pullback in its original inactive \(U(7)\). There is no need to choose that absorber two-primary for this conclusion. This is the additional argument needed to remove the pulled-back gauge while retaining its fixed surviving outside frame; vanishing after inclusion in \(U(9)\) alone would not have justified that removal.
+
+\subsection{Exact scope for coherent regeneration}\hypertarget{exact-scope-for-coherent-regeneration}{}\label{exact-scope-for-coherent-regeneration}
+
+A mixed C4 boundary class lives in \(\pi_{25}U(9)\). Its pullback by the universal-coordinate eta is zero by (7). If the mixed lower facets pull back to the specified pure lower facets, including the removal of mixed C3 gauges through (3)--(4), this gives a pure four-field filling with those fixed lower facets. If a full mixed C4 filling uses an inactive absorber \(\gamma\in\pi_{25}U(7)\), equation (11) allows its eta pullback to be removed inside that same inactive subgroup. Each removal is a based nullhomotopy of the top gauge sphere and therefore extends relatively across the retained angular deletion prescription.
+
+The existence of a mixed C4 absorber still requires showing that the actual mixed class lies in the image of \(\pi_{25}U(7)\). At two the inclusion is automatically onto: the corresponding cokernel embeds in \(\pi_{24}^S A=\pi_{10}(C\eta)\), whose two-primary part vanishes by the \(k=12\) entry of Omae's table. At odd primes this group can have a three-primary component, so an integral absorption statement must also use the geometric order or homotopy-naturality argument. The required geometric argument is supplied in Section~\ref{mixed-four-field-integral-absorption}; it is separate from the unconditional eta-removal theorem (11).
+
+\subsection{Integral absorption of the mixed four-field boundary}\hypertarget{mixed-four-field-integral-absorption}{}\label{mixed-four-field-integral-absorption}
+
+Assume the mixed C3 absorbers of Section~\ref{a-mixed-three-field-absorber-can-fix-the-buffer} have been chosen in the buffer-fixing \(U(4)\), with two-primary classes, and the pure eta C3 hexagon has been filled without a correction. Then the mixed four-field boundary admits an inactive \(U(7)\) absorption. The argument below verifies the lower-choice issue without assuming an unproved integral two-outsider coherence for an arbitrary mixed pair-path variation.
+
+There is one universal \(S^5\) seed and three eta \(S^6\) seeds. The boundary class has degree \[5+6+6+6+2=25,\] and its inactive quotient is \[Q_4^{\mathrm{mix}}
+=\operatorname{coker}[\pi_{25}U(7)\to\pi_{25}U(9)].
+\tag{MA1}\] The relative Stiefel reduction injects (MA1) into \[\pi_{25}(U(9)/U(7))
+\cong\pi_{10}C\eta.\] The eta cofiber has zero two-primary ten-stem and only a three-primary odd part. Thus multiplication by a power of two is invertible on the entire quotient. We use actual large-degree sphere maps below, so every unitary formula remains a literal formula in the original matrix group.
+
+\subsubsection{Ordinary triple-filler variations}\hypertarget{mixed-four-field-integral-absorption--ordinary-triple-filler-variations}{}\label{mixed-four-field-integral-absorption--ordinary-triple-filler-variations}
+
+A pure three-eta filler variation is \[\alpha\in\pi_{20}U(7).\] Its commutator with the remaining universal \(S^5\) seed factors through \[S^{25}\xrightarrow{\Sigma^5p\alpha}S^{18}
+ \xrightarrow{c_{6,2}}U(9),\] where \(p:U(7)\to S^{13}\). After projection to \(U(9)/U(7)\), the universal map belongs, under the stable reflection, to \[\pi_3C\eta=\mathbb Z/12\{i\nu\}.\] The stable class \(p\alpha\) belongs to \(\pi_7^S=\mathbb Z/240\{\sigma\}\). Since \(\nu\sigma=0\) integrally, the quotient variation is zero integrally. The unknown coefficient of the universal projected commutator does not matter.
+
+For a mixed C3 filler variation, \[\beta\in\pi_{19}U(7),\] the outside seed is eta. Its last column has stable class in \(\pi_6^S=\mathbb Z/2\{\nu^2\}\), and the commutator precomposition is \[p\beta\wedge\eta_5.\] It vanishes because \(\nu^2\eta=0\). This variation is already zero in the full \(U(9)\).
+
+\subsubsection{Changing the mixed C3 absorber}\hypertarget{mixed-four-field-integral-absorption--changing-the-mixed-c3-absorber}{}\label{mixed-four-field-integral-absorption--changing-the-mixed-c3-absorber}
+
+Changing a mixed C3 absorber is not the same as changing a filler with fixed boundary. Let two buffer-fixing absorbers differ by \(\delta\), and compare the corresponding corrected C3 fillers. Their quotient family \(D\) on the C3 disk has buffer-fixing values on its parameter boundary: the absorber difference acts in the same first two target blocks, and commutes with the distinguished third operation because it fixes the buffer.
+
+Consequently the last column \(pD\) is based on the whole parameter boundary. After retaining the prescribed angular wedge, it represents a relative sphere class \[[pD]\in\pi_{19}S^{13}=\pi_6^S.\] Commuting the disk family past the outside eta seed is therefore controlled by \[pD\wedge\eta_5=0.\] The same \(\nu^2\eta\) relation proves that changing these buffer-fixing absorber choices introduces no additional C4 quotient indeterminacy. This argument explicitly treats the nonconstant corrected boundary; it does not pretend that \(D\) was a based absolute sphere map into \(U(7)\).
+
+\subsubsection{Why pair paths still need attention}\hypertarget{mixed-four-field-integral-absorption--why-pair-paths-still-need-attention}{}\label{mixed-four-field-integral-absorption--why-pair-paths-still-need-attention}
+
+For a pure eta/eta pair, a relative pair-path variation is in \(\pi_{13}U(5)\). Since \[\pi_{13}S^9=\pi_4^S=0,\] it has a representative in the buffer-fixing \(U(4)\). Such a representative commutes pointwise with every operation on the two outside blocks and their buffer. Its contextual propagation is the single reference gauge pulled back by the pair-deletion map, and that reference extends over the whole parameter ball. Thus pure-pair variations cause no quotient change.
+
+A mixed pair-path variation instead lies in \(\pi_{12}U(5)\), and its last column need not vanish. Although each one-outside commutator with an eta seed vanishes in the stable fourth stem, that fact alone does not prove a chosen two-outside product coherence. It would be unjustified to omit this distinction in an integral choice-independence argument.
+
+For the absorption question (MA1), the quotient has only three-primary torsion. There is a simpler exact argument using large powers of two in the actual angular spheres.
+
+\subsubsection{Actual large-degree normalization of the eta seeds}\hypertarget{mixed-four-field-integral-absorption--actual-large-degree-normalization-of-the-eta-seeds}{}\label{mixed-four-field-integral-absorption--actual-large-degree-normalization-of-the-eta-seeds}
+
+Precompose each of the three eta angular coordinates by a based degree-\(2^N\) self-map of \(S^6\), for a sufficiently large integer \(N\). Each resulting last-column seed is actually nullhomotopic in \(S^5\), since eta has order two. Every mixed C3 absorber contains two of these eta coordinates, so its pulled-back sphere class is multiplied by \(2^{2N}\). Choose \(N\) large enough to kill the finitely many two-primary absorber classes in the actual group \(\pi_{18}U(4)\).
+
+The top C4 obstruction quotient class is multiplied by \(2^{3N}\). This is an automorphism of the sole three-primary quotient in (MA1). It therefore suffices to prove that the pulled-back boundary class is zero.
+
+Homotope the three pulled-back seed maps to the constant last column, retaining the universal seed. The ordered full trivializations vary continuously under these based homotopies. Pair paths and corrected C3 disk fillers are transported by homotopy extension, retaining their boundary prescriptions; the source bundles are identified along the interval. The absorber gauges continue to act in the same fixed target blocks.
+
+The pulled-back mixed C3 absorbers are actually null in \(U(4)\), so remove them through based buffer-fixing unitary homotopies. Their transports remain strict. If simultaneous support separation is desired, retain the original collapse of the universal angular coordinate for each gauge throughout its nullhomotopy. The other degree maps commute with that collapse, and the universal-coordinate support balls for the different mixed triples are disjoint. Thus these nullhomotopies can also retain disjoint supports.
+
+At the terminal constant-eta configuration all correction gauges can consequently be taken to be the identity. No localized sphere or localized unitary group is being used as if it were a space of actual matrix frames.
+
+Now compare the transported pair paths with the constant pair paths appropriate to this configuration. A pure pair variation still has a buffer-fixing representative, so it commutes with the universal outsider as well as the constant outsider. A mixed pair variation has two remaining eta outsiders, both now literally identity. It too commutes with both remaining operations, regardless of whether it fixes the buffer.
+
+In either case the entire contextual variation is the global deletion-reference gauge. All products and higher ordering identities are literal, and the reference extends over the parameter ball. Thus no unproved secondary two-outsider nullhomotopy is being used at this terminal configuration.
+
+Once pair choices have been replaced, any residual C3 filler differences are covered by the ordinary variation calculations above. The pure-triple quotient variation is zero by \(\nu\sigma=0\); a mixed-triple variation commutes with its constant outside operation. The absorber-choice change was already handled separately.
+
+We have consequently compared the terminal boundary, without changing its quotient class, with the family in which all pair paths and C3 fillers are constant. There is only one nonconstant elementary operation, the universal seed, and it occurs in every ordering in the same full trivialization. After dividing by that common reference, this boundary is constant. Its class is zero.
+
+Therefore \(2^{3N}[\widehat\kappa_4]=0\) in the actual quotient. Since multiplication by \(2^{3N}\) is invertible on that three-primary group, and there is no other quotient component, \[\boxed{[\widehat\kappa_4]=0\in Q_4^{\mathrm{mix}}.}
+\tag{MA2}\] This proves the existence of an integral inactive \(U(7)\) absorber.
+
+\subsubsection{Scope of the absorption theorem}\hypertarget{mixed-four-field-integral-absorption--scope-of-the-absorption-theorem}{}\label{mixed-four-field-integral-absorption--scope-of-the-absorption-theorem}
+
+The argument proves absorption of the actual mixed C4 boundary class. It does not claim, merely from quotient choice-independence, that the absolute class in \(\pi_{25}U(9)\) is itself killed by two. The actual large-degree normalization is sufficient for (MA2).
+
+The later mixed C5 problem has a new issue. Ordinary C4 filler variations have been shown to induce zero maps on its two-primary quotient, but changing a C4 absorber gives a relative class in \[\pi_{26}(U(9),U(7))\cong\pi_{26}(U(9)/U(7)),\] rather than an ordinary class in \(\pi_{26}U(9)\). The preceding mixed-C3 argument worked because its boundary was buffer-fixing. A general C4 absorber does not have that property. Thus the present proof does not silently establish full lower-choice independence or the order-two claim for the actual mixed C5 quotient obstruction.
+
+The primary stable cofiber groups used here are in Omae's Lemma 3.1, https://doi.org/10.18926/mjou/33601 . The sphere products \(\nu\sigma=0\), \(\nu\eta=0\), and the stable fourth-stem vanishing are the classical stable-sphere relations used in the relative commutator arguments. The full current sphere-group table is Isaksen--Wang--Xu, https://arxiv.org/pdf/2001.04247 .
+
+
+The sphere products are integral. A direct geometric primary proof is
+D. Dugger and D. C. Isaksen, \emph{Motivic Hopf elements and relations},
+New York Journal of Mathematics 19 (2013), 823--871,
+Theorem1.4 and Propositions5.4--5.5, printed pp.826,849--851,
+\url{https://nyjm.albany.edu/j/2013/19-39v.pdf}.
+Complex topological realization, described in Section2.1 and at the end
+of Section4, sends their Hopf elements to the classical ones and therefore
+gives \(\eta\nu=\nu\sigma=0\) in the integral stable homotopy ring.
+Graded commutativity gives \(\nu\eta=0\), hence \(\nu^2\eta=0\).
+In particular, the three-primary vanishing needed for the quotient
+argument is not inferred from a two-primary table. It is also stated as
+\(\alpha_1\alpha_2=0\) in H.-J. Baues and F. Muro,
+\emph{The algebra of secondary homotopy operations in ring spectra},
+Example3.7, printed p.10 of the authors' MPIM preprint,
+\url{https://archive.mpim-bonn.mpg.de/id/eprint/3213/1/preprint_2006_137.pdf}
+(published in Proceedings of the London Mathematical Society 102(4)
+(2011), 637--696, \url{https://doi.org/10.1112/plms/pdq034}).
+
+The mixed three-field input is proved in Section~\ref{mixed-hexagon-order-two}. The right-stabilizer descent used in the commutator calculations is the \href{../../notes/unstable-bundle-topology/four_independent_torsion_fields/main.pdf\#nameddest=lem:universal}{universal-commutator lemma}. The required rigid-block and deletion-reference construction is given in \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=the-relative-boundary-assembly}{the relative boundary assembly}; its buffer-fixing special case is the \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=buffer-fixing-three-label-corrections-require-no-higher-transport-choices}{three-label correction argument}.
+
+\subsection{Primary sources}\hypertarget{primary-sources}{}\label{primary-sources}
+
+T. Oshima, *On C-projective 8 and 10 stems*, Osaka Journal of Mathematics 17 (1980), 619--623, Lemma 2(iv), \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12326/ojm17_03_05.pdf} . The specialization (6), the primitive normalization and the common Bott quotient are explained in \href{../../notes/unstable-bundle-topology/four_independent_torsion_fields/main.pdf\#nameddest=prop:quotient}{the four-field unitary-quotient proposition}.
+
+S. Omae, *Stable self-homotopy groups of complex projective plane*, Mathematical Journal of Okayama University 47 (2005), 147--158, Lemma 3.1, printed p.151, \url{https://doi.org/10.18926/mjou/33601} . Its \(k=12\) and \(k=14\) two-primary entries are both zero.
+
+K. Oguchi, \emph{Generators of 2-primary components of homotopy groups of spheres, unitary groups and symplectic groups}, Journal of the Faculty of Science, University of Tokyo 11 (1964), 65--111, \url{https://doi.org/10.15083/00039896}.
+
+\section{The C4 two-outsider product defect vanishes in U(11)}\hypertarget{result-the-c4-two-outsider-product-defect-vanishes-in-u-11}{}\label{result-the-c4-two-outsider-product-defect-vanishes-in-u-11}
+
+The spare-line contraction, stabilizer invariances, natural square homotopy and fibration argument below resolve this specific C4 two-outsider product defect. They make no assertion that eta cubed annihilates every element of \(\pi_{36}U(11)\).
+
+\subsection{The existing geometric input and the precise conclusion}\hypertarget{the-existing-geometric-input-and-the-precise-conclusion}{}\label{the-existing-geometric-input-and-the-precise-conclusion}
+
+The EHP argument in \href{../additional-results/torsion-coherence-and-local-gauges/main.pdf\#nameddest=why-the-c5-eta-four-repair-does-not-automatically-repeat}{the two-primary C4 last-column EHP calculation} applies to a two-primary C4 absorption gauge \[
+\gamma:S^{26}\longrightarrow U(7),
+\qquad u=p\gamma:S^{26}\longrightarrow S^{13}.
+\] It gives \(Eu=0\) and a based homotopy \[
+u\simeq W\beta,\qquad
+W=[\iota_{13},\iota_{13}]:S^{25}\longrightarrow S^{13},
+\qquad\beta=0\text{ or }\eta_{25}:S^{26}\longrightarrow S^{25}.
+\tag{1}
+\] Lift this homotopy through \(U(7)\to S^{13}\), beginning with the actual gauge. Its endpoint remains an actual gauge in the same homotopy class and has last column exactly \(W\beta\). Choose a based nullhomotopy \(N_W\) of \(\Sigma W\), and choose the null of \(\Sigma u\) by precomposing with \(\Sigma\beta\). These are the normalized choices in that EHP construction.
+
+The natural transport built from \(N_W\) has a two-outside product defect \[
+D_0:S^{25}\wedge S^5\wedge S^5\wedge S^1
+=S^{36}\longrightarrow U(11).
+\tag{2}
+\] Substituting the actual gauge and the two outside eta seeds precomposes (2) by \[
+\beta\wedge\eta_5\wedge\eta_5\wedge1:
+S^{39}\longrightarrow S^{36}.
+\tag{3}
+\] It is zero when \(\beta=0\), and otherwise represents \(\eta^3\). We prove \[
+2[D_0]=0\quad\text{in }\pi_{36}U(11),
+\qquad
+[D_0]\eta^3=0\quad\text{in }\pi_{39}U(11).
+\tag{4}
+\] The resulting nullhomotopy stays in \(U(11)\) and is based on the full smash quotient, so it preserves the angular fat wedge, the product-defect loop endpoints, and the remaining rank-two source block fixed by this \(U(11)\).
+
+\subsection{A multiplicative contraction after adding one line}\hypertarget{a-multiplicative-contraction-after-adding-one-line}{}\label{a-multiplicative-contraction-after-adding-one-line}
+
+Let \(A\) be the complex six-plane on which the C4 gauge acts apart from the common buffer line \(L\). Let \(V\) be an arbitrary outside complex space. Initially the target is \[
+U(A\oplus V\oplus L).
+\] Add one spare line \(L'\). Define \(R_s\), \(0\le s\le1\), to be the real unitary rotation through angle \(\pi s/2\) in \(L\oplus L'\), fixing \(A\oplus V\) pointwise. Thus \(R_0=1\) and \(R_1L=L'\).
+
+For \(a\in U(A\oplus L)\) and \(g\in U(V\oplus L)\), define \[
+\widetilde F_V(a,g,s)
+=[R_saR_s^{-1},g]
+\in U(A\oplus V\oplus L\oplus L').
+\tag{5}
+\] This is a continuous formula on actual unitary groups. It starts at the universal commutator and ends at the identity: at \(s=1\), the rotated gauge acts on \(A\oplus L'\), which is disjoint from \(V\oplus L\).
+
+The formula descends through both last-column quotient maps. Indeed, replacing \(a\) by \(ak\), \(k\in U(A)\), gives \[
+R_sakR_s^{-1}=(R_saR_s^{-1})k,
+\] because \(R_s\) fixes \(A\). Since \(k\) commutes with \(g\), the commutator is unchanged. Replacing \(g\) by \(gh\), \(h\in U(V)\), also leaves it unchanged, because the rotated gauge acts only on \(A\oplus L\oplus L'\) and hence commutes with \(h\). If either last column is based, the corresponding commutator is identically one. Therefore (5) induces a continuous based homotopy \[
+F_V:S^{13}\wedge S(V\oplus L)\times I
+\longrightarrow U(A\oplus V\oplus L\oplus L'),
+\] with \[
+F_V(-,0)=c_{6,\dim V},\qquad F_V(-,1)=1.
+\tag{6}
+\] Continuity follows from the quotient property of the compact unitary spaces; no continuous global lift of a sphere last column is used.
+
+The contraction is natural under every complex subspace inclusion \(V_0\subseteq V\). Its restriction to \(S^{13}\wedge S(V_0\oplus L)\) lies in \[
+U(A\oplus V_0\oplus L\oplus L')
+\] and is exactly \(F_{V_0}\), since the same rotation fixes every outside space. This is an exact subgroup-preservation statement throughout the homotopy.
+
+It also retains the commutator product identity at every time. Using any pointwise lift of \(v\in S^{13}\), one has \[
+F_V(v,p(gh),s)
+=F_V(v,pg,s)\,gF_V(v,ph,s)g^{-1}.
+\tag{7}
+\] The identity is independent of the chosen lift by the already verified invariance. Thus (7) is an identity of continuous maps even if no global lift of \(v\) exists. In particular, the product defect of this contraction is identically the identity, not merely nullhomotopic.
+
+\subsection{Comparing the old transport with the multiplicative contraction}\hypertarget{comparing-the-old-transport-with-the-multiplicative-contraction}{}\label{comparing-the-old-transport-with-the-multiplicative-contraction}
+
+The stereographic model in \href{../relative-unitary-transport/main.pdf\#nameddest=a-natural-family-of-commutator-nullhomotopies}{the natural commutator construction} uses the same real buffer-phase axis in all outside dimensions: \[
+S(V\oplus L)\cong S^1\wedge V^+.
+\] Smashing the chosen nullhomotopy of \(\Sigma W\) with \(V^+\) gives a based, subspace-natural nullhomotopy \[
+\Phi_{V,t}:S^{25}\wedge S(V\oplus L)
+\longrightarrow S^{13}\wedge S(V\oplus L),
+\qquad
+\Phi_{V,0}=W\wedge1,\quad\Phi_{V,1}=*.
+\tag{8}
+\] The old transport is \[
+H_V(y,g,t)=c_{6,\dim V}\bigl(\Phi_{V,t}(y,pg)\bigr).
+\tag{9}
+\] Regard it in the enlarged target with the spare line. The square \[
+Q_V(y,g;s,t)
+=F_V\bigl(\Phi_{V,t}(y,pg),s\bigr)
+\tag{10}
+\] has the old transport along \(s=0\), the rotated transport \(F_V(W(y),pg,s)\) along \(t=0\), and the constant value one along \(s=1\) and \(t=1\). It therefore supplies a homotopy between these two paths relative to their common endpoints.
+
+For an explicit parametrization, let \[
+s_r(\tau)=\min(2r\tau,1),\qquad
+t_r(\tau)=\min(2(1-r)\tau,1),
+\quad0\le r,\tau\le1,
+\] and put \[
+H_{V,r}(y,g,\tau)
+=Q_V(y,g;s_r(\tau),t_r(\tau)).
+\tag{11}
+\] At \(\tau=0\), this is the original commutator for every \(r\). At \(\tau=1\), at least one of \(s_r(1)\) and \(t_r(1)\) equals one, so it is the identity for every \(r\). At \(r=0\), it is the old transport run in the first half of the interval and then held constant; at \(r=1\), it is the rotated transport with the same harmless reparametrization. Such a reparametrization is homotopic to the original path relative endpoints.
+
+Every value in (11) depends on \(g\) only through its last column, is based in both smash variables, and respects every outside subspace exactly. These statements follow from the corresponding properties of both \(F_V\) and \(\Phi_V\). They are the properties needed to take the product-defect quotient through the same smash product throughout the comparison.
+
+\subsection{The product defect is null after one unitary stabilization}\hypertarget{the-product-defect-is-null-after-one-unitary-stabilization}{}\label{the-product-defect-is-null-after-one-unitary-stabilization}
+
+Now set \(V=V_1\oplus V_2\), with \(\dim_{\mathbb C}V_1=\dim_{\mathbb C}V_2=2\). For \(g\in U(V_1\oplus L)\) and \(h\in U(V_2\oplus L)\), form \[
+D_r(y,g,h,\tau)
+=H_{V,r}(y,gh,\tau)
+\bigl(H_{V,r}(y,g,\tau)\,gH_{V,r}(y,h,\tau)g^{-1}\bigr)^{-1}.
+\tag{12}
+\] It is a based loop because every \(H_{V,r}\) begins at the same commutator and ends at one. It is invariant under \(g\mapsto gk_1\), \(k_1\in U(V_1)\): the last-column invariance applies to the product, and \(k_1\) commutes with every value of \(H_{V,r}(y,h,\tau)\), which lies in the subgroup acting on \(A\oplus V_2\oplus L\oplus L'\). The analogous right \(U(V_2)\) invariance is immediate. When either outside last column is based, the numerator and denominator agree exactly. The original angular basepoint also gives the identity.
+
+Thus (12) descends continuously, for every \(r\), to \[
+S^{25}\wedge S^5\wedge S^5\wedge S^1
+\longrightarrow U(12).
+\tag{13}
+\] At \(r=0\), it is the inclusion of \(D_0\) into \(U(12)\), up to the fixed endpoint reparametrization. At \(r=1\), equation (7) makes it identically one. Consequently \[
+\operatorname{im}\bigl([D_0]\in\pi_{36}U(11)
+\longrightarrow\pi_{36}U(12)\bigr)=0.
+\tag{14}
+\] This is an actual based nullhomotopy after one stabilization. It was not inferred from the target's dimension or from a stable approximation to the commutator.
+
+\subsection{Return to U(11) and annihilate the actual substitution}\hypertarget{return-to-u11-and-annihilate-the-actual-substitution}{}\label{return-to-u11-and-annihilate-the-actual-substitution}
+
+The unitary fibration gives the exact sequence \[
+\pi_{37}S^{23}\xrightarrow{\partial}\pi_{36}U(11)
+\longrightarrow\pi_{36}U(12).
+\tag{15}
+\] By (14), \([D_0]\) lies in the image of \(\partial\). The sphere group in (15) is already in the injective stable range and is the fourteen-stem: \[
+\pi_{37}S^{23}=\pi_{14}^S
+\cong\mathbb Z/2\{\sigma^2\}\oplus\mathbb Z/2\{\kappa\}.
+\tag{16}
+\] It follows that \(2[D_0]=0\) in the original \(U(11)\), proving the first assertion of (4).
+
+The stable Hopf relation says \(\eta^3=4\nu\) with a two-local generator \(\nu\), or \(\eta^3=12\nu\) with the integral generator of \(\pi_3^S\cong\mathbb Z/24\). The intervening sphere map in (3) is safely stable. Precomposition by its suspended representative is additive in the target homotopy group. Therefore \[
+[D_0]\eta^3
+=12[D_0]\nu=0
+\quad\text{in }\pi_{39}U(11).
+\tag{17}
+\] This proves the required actual smaller-group nullity. Equivalently, (15) proves the bottom-cell factorization anticipated by the stable Stiefel filtration argument, but supplies it through a concrete one-line stabilization nullhomotopy.
+
+The nullhomotopy furnished by (17) is based on \(S^{39}\). Pulling it back along the full angular and loop smash quotient fixes all collapsed angular faces and loop endpoints. The standard path-space argument then turns it into a homotopy, relative endpoints, between transport of the two-operation product and the prescribed concatenation of individual transports. Endpoint collars and homotopy extension give the same form of pair-parameter repair as in the proved five-field construction, with target \(U(11)\) throughout. The spare line is used only to prove the order statement through (15); it is not an additional line in the final field construction.
+
+\subsection{Stronger consequence: one eta already annihilates this stabilization kernel}\hypertarget{stronger-consequence-one-eta-already-annihilates-this-stabilization-kernel}{}\label{stronger-consequence-one-eta-already-annihilates-this-stabilization-kernel}
+
+The order-two argument above is sufficient for the original C4 substitution. There is a stronger conclusion that also handles the mixed-dimensional C4 gauges. Let \[
+\chi_{11}:S^{22}\longrightarrow U(11)
+\] be the characteristic map of \(U(11)\to U(12)\to S^{23}\). Suppose \(d=36\) or \(37\), and let \(\delta\in\pi_dU(11)\) become zero in \(U(12)\). Exactness gives \(a'\in\pi_{d+1}S^{23}\) with \(\delta=\partial a'\). This sphere group lies in the injective stable range, so there is a desuspension \(a\in\pi_dS^{22}\), with \(a'=\Sigma a\). Naturality of the connecting map gives \[
+\delta=\chi_{11}a.
+\tag{18}
+\] The compositions \(a\eta_d\) and \(\eta_{22}\Sigma a\) represent the same stable composition, up to sign. Both are in the injective stable range of \(S^{22}\), so the equality holds already before stabilization. Kervaire's Lemma I.4, now with \(k=6\), gives \[
+\pi_{23}U(11)=0.
+\tag{19}
+\] Consequently \(\chi_{11}\eta_{22}=0\), and (18) implies \[
+\boxed{\delta\eta_d
+=\chi_{11}\eta_{22}\Sigma a=0\quad\text{in }\pi_{d+1}U(11).}
+\tag{20}
+\] In particular, \(D_0\eta_{36}=0\), which strengthens (17). This does not assert that eta annihilates all of \(\pi_{36}U(11)\), or all of \(\pi_{37}U(11)\). It annihilates precisely the stabilization-kernel classes to which the spare-line construction applies.
+
+For a mixed C4 gauge on \(S^{25}\), the same natural transport construction produces a universal two-outsider product defect on \(S^{36}\). The spare-line homotopy again puts it in the kernel of \(\pi_{36}U(11)\to\pi_{36}U(12)\), whether or not the gauge itself has an extra eta factor. Substituting the two outside eta seeds precomposes this defect by \(\eta^2\); equation (20) therefore kills it in the original \(U(11)\). This conclusion requires the same based once-suspended last-column nullhomotopy used to define the transport, but no order-two hypothesis on the mixed gauge.
+
+\subsection{Scope and evidence}\hypertarget{scope-and-evidence}{}\label{scope-and-evidence}
+
+The geometric inputs are the \href{../relative-unitary-transport/main.pdf}{unitary transport constructions} described in the accompanying supplement. More precisely, the product-defect definition and its two right-coset descents are given in \href{../relative-unitary-transport/main.pdf#nameddest=result-the-exact-product-transport-defect-in-the-five-factor-construction}{The exact product-transport defect in the five-factor construction}; the stereographic, subspace-natural construction is given in \href{../relative-unitary-transport/main.pdf#nameddest=result-once-suspended-gauge-vanishing-and-natural-subgroup-preserving-transport}{Once-suspended gauge vanishing and natural subgroup-preserving transport}. The six-factor boundary is described in \href{../additional-results/torsion-coherence-and-local-gauges/main.pdf#nameddest=result-six-factor-frontier-after-the-evaluated-five-factor-theorem}{Six-factor frontier after the evaluated five-factor theorem}.
+
+The only new homotopy-group input after the explicit construction is the classical stable fourteen-stem (16) and the Hopf relation in (17), both already used elsewhere in this continuation and recorded in the retained primary low-stem sources. The source-table input is independent of the exact central kernel computation. In particular, this proof does not rely on a spectral-sequence extension claim, on the five-primary calculation, or on the new Toda proof of \(K\cong\mathbb Z/20\).
+
+The argument applies to the normalized two-primary C4 gauges in (1). It does not prove that all C4 absorption choices have automatically been made two-primary, that the actual six-field central obstruction vanishes in its now-computed \(\mathbb Z/20\) quotient, or that every higher support face has been assembled compatibly. Those are separate construction obligations. It does prove that this previously isolated C4 two-outsider defect can be filled without adding a permanent buffer line.
+
+\section{Eta kills every stabilized last column from pi32 U9}\hypertarget{result-eta-kills-every-stabilized-last-column-from-pi32-u9}{}\label{result-eta-kills-every-stabilized-last-column-from-pi32-u9}
+
+The theorem is integral and concerns the stabilized last column. Its geometric consequence is an actual sphere-null commutator with one eta outsider. It does not assert an unsuspended eta-null in \(\pi_{33}S^{17}\), a universal-outside null, or higher coherent choices of these nullhomotopies.
+
+Let \(p:U(9)\to S^{17}\) be the last-column map and \(p_*^{s}\) its stable value. Then \[
+ \boxed{\quad
+ \eta\,p_*^{s}\bigl(\pi_{32}U(9)\bigr)=0
+ \quad\text{in }\pi_{16}^{s}.
+ \quad}
+ \tag{1}
+\] More precisely, \[
+ \operatorname{im}p_*^{s}
+ =
+ \ker\left[
+ \pi_{15}^{s}\xrightarrow{i_*}
+ \pi_{31}^{s}(\mathbb CP^{16}/\mathbb CP^7)
+ \right],
+ \tag{2}
+\] and the two-primary subgroup in (2) has exponent at most sixteen. This is enough for (1); its exact order and its possible \(\eta\kappa\) summand are not evaluated.
+
+\subsection{The finite unitary diagram gives the exact kernel}\hypertarget{the-finite-unitary-diagram-gives-the-exact-kernel}{}\label{the-finite-unitary-diagram-gives-the-exact-kernel}
+
+Use the finite ambient \(U(18)\) and put \[
+ V_8=U(18)/U(8),\qquad V_9=U(18)/U(9),
+\] \[
+ X_8=\mathbb CP^{17}/\mathbb CP^7.
+\] There is a map of homogeneous fibrations \[
+ (U(9)\longrightarrow U(18)\longrightarrow V_9)
+ \longrightarrow
+ (S^{17}\longrightarrow V_8\longrightarrow V_9),
+ \tag{3}
+\] whose map on fibers is \(p\).
+
+Bott stability gives \(\pi_{32}U(18)=0\), since the degree is even and below the stable boundary. Hence \[
+ \pi_{33}V_9\longrightarrow\pi_{32}U(9)
+\] is onto. Naturality of the two boundary maps in (3), followed by exactness of the lower fibration, gives \[
+ p_*\pi_{32}U(9)
+ =
+ \ker\left[\pi_{32}S^{17}\longrightarrow\pi_{32}V_8\right].
+ \tag{4}
+\] No injectivity assertion about a Bott generator in odd degree is needed for this equality.
+
+The natural reflection \[
+ \Sigma X_8\longrightarrow V_8
+\] is the integral primitive reflection in \href{../relative-unitary-transport/main.pdf\#nameddest=result-stabilized-last-column-image-for-the-six-factor-frontier}{the stabilized last-column reduction}. Its first omitted product homology is in degree \(17+19=36\); relative Hurewicz therefore gives the required isomorphism in degree thirty-two. Its bottom sphere map has degree \(\pm1\), as established by the actual last-column regular-value calculation in that reduction. Thus (4) is the kernel of the bottom inclusion into \(\Sigma X_8\), up to a harmless orientation sign.
+
+Both \(S^{17}\) and \(\Sigma X_8\) are sixteen-connected. Freudenthal identifies their degree-thirty-two groups with their stable groups; this is the endpoint \(32=2\cdot16\) of the injective range. Desuspending stably converts (4) to \[
+ \ker\left[\pi_{15}^{s}\longrightarrow\pi_{31}^{s}X_8\right].
+\] The top cell of \(X_8\) has dimension thirty-four. It cannot affect stable degree thirty-one or the bottom kernel there. Removing it replaces \(X_8\) by \(\mathbb CP^{16}/\mathbb CP^7\). This proves (2).
+
+This argument does not use the unstable group \(\pi_{33}S^{17}\). That next degree would be outside the injective suspension range and is deliberately avoided.
+
+\subsection{Published duality identifies the relevant projective stem}\hypertarget{published-duality-identifies-the-relevant-projective-stem}{}\label{published-duality-identifies-the-relevant-projective-stem}
+
+Oshima's *On C-projective 8 and 10 stems*, Osaka J. Math. 17 (1980), Lemma 1 on printed page 619, states \[
+ \pi^{SC}_{2n+2l-1}(S^{2n-k})
+ =
+ \ker\left[
+ \pi^{s}_{2m+2l+k-1}(S^{2m})
+ \longrightarrow
+ \pi^{s}_{2m+2l+k-1}(P_{m+l+1,l+1})
+ \right],
+ \tag{5}
+\] where \[
+ m=jM_{l+1}(\mathbb C)-n-l-1,\qquad k=0\text{ or }1,
+\] for sufficiently large \(j\). The notation is \(P_{a,b}=\mathbb CP^{a-1}/\mathbb CP^{a-b-1}\).
+
+Take \[
+ m=8,\qquad l=8,\qquad k=0.
+\] Then the bottom sphere has dimension sixteen, the degree is thirty-one, and \[
+ P_{m+l+1,l+1}=P_{17,9}
+ =\mathbb CP^{16}/\mathbb CP^7.
+\] Thus (2) is the C-projective fifteen-stem \[
+ \pi^{SC}_{2n+15}(S^{2n}),
+ \qquad n=jM_9(\mathbb C)-17.
+ \tag{6}
+\] The phrase ``for sufficiently large \(j\)'' in (5) must be used with the projective index fixed. First fix \(j_0\), divisible by sixty-four and large enough that \[
+ n=j_0M_9(\mathbb C)-17>0.
+\] Hold this \(n\) fixed. Apply (5) with \(j=j_0+t\), where \(t\) is then arbitrarily large. Its bottom index is \[
+ m=(j_0+t)M_9-n-9=8+tM_9.
+ \tag{6a}
+\] Thus the published duality theorem initially identifies the projective stem at this fixed positive \(n\) with the bottom kernel for \[
+ \mathbb CP^{16+tM_9}/\mathbb CP^{7+tM_9}.
+ \tag{6b}
+\]
+
+Here is the bottom-preserving James-period argument which returns (6b) to the original kernel, including the needed primary source. In Oshima's notation, \(M_9(\mathbb C)\) is the order of the canonical line in the stable spherical \(J\)-group over \(\mathbb CP^8\). Let \(\lambda\) denote that line, with the same Thom convention as in the primary paper. The stunted space in (6b) is the Thom space of \((8+tM_9)\lambda\), whereas \(\mathbb CP^{16}/\mathbb CP^7\) is the Thom space of \(8\lambda\). The equality \[
+ tM_9(\lambda-1)=0\quad\text{in }J(\mathbb CP^8)
+\] means that, after adding a trivial real bundle, the corresponding sphere bundles are fiber-homotopy equivalent over the identity of \(\mathbb CP^8\). Coning the fiber maps gives an equivalence of the disk/sphere pairs. Taking their fiberwise sum with \(8\lambda\), and then their Thom quotients, gives a stable equivalence \[
+ \mathbb CP^{16+tM_9}/\mathbb CP^{7+tM_9}
+ \simeq_s
+ \Sigma^{2tM_9}(\mathbb CP^{16}/\mathbb CP^7).
+ \tag{6c}
+\] This is precisely the stable spherical Thom construction in the proof of Proposition 1.5 of Oshima's *On F-projective stable stems*, printed pages 506--508, especially the disk/sphere-pair construction on page 507. Its restriction to the fiber over the basepoint is a homotopy equivalence of spheres and therefore has degree \(\pm1\). Consequently (6c) carries the bottom inclusion to its suspended bottom inclusion up to that unit; it preserves its kernel in the stable fifteen-stem. It is not merely an abstract equivalence of the target homotopy groups.
+
+Applying (6c) to the kernel supplied by (5) proves (6) at \(m=8\) without varying \(n\) while invoking the large-\(j\) clause. Since \(j_0\) is divisible by sixty-four, \[
+ n\equiv-17\equiv47\pmod{64}.
+ \tag{7}
+\] All projectivity results are thus applied at a fixed actual positive index. No exact value of \(M_9\), no negative-index extension, and no unproved uniform interpretation of ``sufficiently large'' is required.
+
+The two source indices \(8\) in this computation have different roles: \(m=8\) specifies the bottom sixteen-cell, while \(l=8\) specifies the fifteen-stem and the nine-cell projective quotient. Keeping both explicit avoids a shift to the neighboring sixteen-stem problem.
+
+\subsection{The projective subgroup has no element of order thirty-two}\hypertarget{the-projective-subgroup-has-no-element-of-order-thirty-two}{}\label{the-projective-subgroup-has-no-element-of-order-thirty-two}
+
+Oshima's *On F-projective stable stems*, Osaka J. Math. 16 (1979), Theorem 2.20 on printed page 526, gives \[
+ \pi^{SC}_{2n+15}(S^{2n})
+ \cong
+ \begin{cases}
+ \mathbb Z/2\{\eta\kappa\}\oplus\mathbb Z/w(n),
+     & n\text{ even},\\
+ \mathbb Z/2\{\eta\kappa\}\oplus\mathbb Z/w(n)
+     \text{ or }\mathbb Z/w(n),
+     & n\text{ odd},
+ \end{cases}
+ \tag{8}
+\] where \(w(n)=\operatorname{den}[C\{n,8\}a_C(n,8)]\).
+
+The sentence immediately following that theorem states \[
+ \nu_2(w(n))=5
+ \quad\Longleftrightarrow\quad n\equiv50\pmod{64}.
+ \tag{9}
+\] The group is a subgroup of the fifteen-stem, whose two-primary exponent is thirty-two. Consequently (7)--(9) imply \(\nu_2(w(n))\le4\), and every group in the applicable odd-\(n\) alternative of (8) has two-primary exponent at most sixteen.
+
+Only that exponent bound is used. The theorem need not decide whether the separate \(\eta\kappa\) factor occurs, and no identification of a particular cyclic generator of the projective subgroup is required.
+
+The primary paper records \[
+ (\pi_{15}^{s})_{(2)}
+ =\mathbb Z/32\{\rho\}\oplus\mathbb Z/2\{\eta\kappa\}.
+ \tag{10}
+\] Every element with odd \(\rho\)-coefficient in (10) has order thirty-two, regardless of its \(\eta\kappa\)-coefficient. Therefore the exponent bound proves \[
+ \bigl(\operatorname{im}p_*^{s}\bigr)_{(2)}
+ \subseteq
+ \langle 2\rho,\eta\kappa\rangle.
+ \tag{11}
+\] This conclusion is invariant under the orientation signs in the reflection and duality formulas. It uses the order of the actual sphere element, rather than a potentially ambiguous named projective generator.
+
+\subsection{The named eta-kappa relation is zero}\hypertarget{the-named-eta-kappa-relation-is-zero}{}\label{the-named-eta-kappa-relation-is-zero}
+
+The required relation is \[
+ \eta^2\kappa=0.
+ \tag{12}
+\] It is not inferred merely from the abstract ranks of cofiber groups.
+
+Omae, *Stable self-homotopy groups of complex projective plane*, Lemma 3.1 on printed page 151, explicitly lists the named coextension \((\eta,\eta\kappa)\) in \(\pi_{19}^{s}(\mathbb CP^2)\). The exact sequence immediately above that table has quotient \[
+ \pi_{19}^{s}(\mathbb CP^2)
+ \xrightarrow{\pi_*}
+ G_{15}\cap\ker\eta.
+\] By the stated definition of \(\operatorname{Coext}(\eta,\eta\kappa)\), the listed element maps to \(\eta\kappa\). Exactness therefore proves \(\eta(\eta\kappa)=0\).
+
+The same relation is independently visible in Omae's Lemma 3.2 on printed page 152, which explicitly lists the extension \([\eta\kappa,\eta]\). Its existence is exactly the vanishing of the composite \((\eta\kappa)\eta\). Thus (12) uses actual named maps and their cofiber exact sequences, with no hidden-extension assumption.
+
+Since \(2\eta=0\), eta kills \(2\rho\). Together with (11)--(12), it kills the entire two-primary last-column image. Eta also kills every odd-primary element, because its own order is two. This proves the integral theorem (1).
+
+\subsection{The actual one-eta outsider commutator is null}\hypertarget{the-actual-one-eta-outsider-commutator-is-null}{}\label{the-actual-one-eta-outsider-commutator-is-null}
+
+Let \(\gamma:S^{32}\to U(9)_0\) be an arbitrary actual inactive mixed C5 gauge. A fresh eta outsider has column \(\eta_5:S^6\to S^5\). Their descended commutator factors through the actual sphere map \[
+ p\gamma\wedge\eta_5:S^{38}\longrightarrow S^{22}
+ \tag{13}
+\] followed by the characteristic map \[
+ c_{8,2}:S^{22}\longrightarrow U(11)_0.
+\] The right outside stabilizer commutes with the old gauge, so this is the actual coset descent, without any global lift of the eta column.
+
+The group in (13) is injectively stable: \(38\le2\cdot22-2\). Its stable class is precisely \((p_*^s\gamma)\eta\), which is zero by (1). Hence (13) has an actual based nullhomotopy. Composing it with \(c_{8,2}\) gives an actual commutator null entirely in the inactive \(U(11)_0\), still fixing the retained global \(0\)-plane.
+
+This supplies the next native one-outsider repair for every mixed C5 gauge. It can retain the full support boundary, outside-based side and whisker by using their exact collapsed sphere pair before choosing the null. Its cap dimension is thirty-nine and its remaining choice group is \(\pi_{39}U(11)_0\). That choice is genuine data; no automatic two-outsider compatibility or equality with a separately selected projected cap is inferred.
+
+The once-suspended last column \(\Sigma p\gamma\in\pi_{33}S^{18}\) need not be zero. The proof instead kills its product with the actual outside eta after the safely stable fivefold smash suspension. It does not provide a universal-outside transport.
+
+\subsection{Scope and source record}\hypertarget{scope-and-source-record}{}\label{scope-and-source-record}
+
+Equation (2) is an exact last-column reduction. The new arithmetic conclusion is its two-primary exponent bound and the integral eta-annihilation (1). The geometric consequence is the single actual eta-outsider commutator null just proved. These statements are independent of the pending fresh C5 global/integral synthesis; they hold for every element of \(\pi_{32}U(9)\).
+
+The reflection and bottom-degree inputs are the \href{../relative-unitary-transport/main.pdf#nameddest=result-stabilized-last-column-image-for-the-six-factor-frontier}{stabilized last-column reduction}, used one degree lower where the sphere itself is already stable. The finite fibration argument (3)--(4) is given in full here and needs only even Bott stability.
+
+The primary sources are \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12326/ojm17_03_05.pdf}, Lemma 1 on printed page 619, and \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/8046/ojm16_02_16.pdf}, Theorem 2.20 and its following valuation statement on printed page 526. The latter paper supplies the stable spherical Thom construction in Proposition 1.5 and its proof on pages 506--508, including the fixed-index periodicity argument.
+
+Omae's original paper is available at \url{https://www.math.okayama-u.ac.jp/mjou/mjou47/_13_Omae.pdf}. The named coextension and extension are Lemmas 3.1--3.2, printed pages 151--152.
+
+The nearby blanket assertions \(\eta\pi_{15}^{s}=0\), \(\Sigma p\gamma=0\), and \(p\gamma\eta_{32}=0\) in the unstabilized sphere group are not used or claimed.
+
+\section{A coherent correction-free hierarchy through four pure eta fields}\hypertarget{result-a-coherent-correction-free-hierarchy-through-four-pure-eta-fields}{}\label{result-a-coherent-correction-free-hierarchy-through-four-pure-eta-fields}
+
+The least-index hierarchy below fixes every shared lower family as the same stored family. It supplies one compatible system of pure pair, triple and quadruple families on a finite ordered label set, including the specified shared-face data.
+
+The input is the already proved mixed triple construction, its specifically divisible buffer-fixing absorber, and \[
+\eta_*:\pi_{25}U(9)\longrightarrow\pi_{26}U(9),
+\qquad \eta_*=0.
+\tag{1}
+\] No mixed C4 absorption is needed for this particular result. Only its boundary, constructed from the mixed triple data, is used.
+
+\subsection{Fix all pair paths first}\hypertarget{fix-all-pair-paths-first}{}\label{fix-all-pair-paths-first}
+
+Give the finite pure label set a total order. For each pair \(i<j\), choose once and for all a mixed ordered pair path \[
+Q_{ij}\quad\text{on }S^5_i\times S^6_j,
+\] with the first last-column map universal and the second equal to eta. Such a path exists because the actual ordered difference belongs to \(\pi_{11}U(5)=0\). Define the stored pure pair path by \[
+P_{ij}=(\eta_i\times1)^*Q_{ij}.
+\tag{2}
+\] Choose the paths with the strict angular-wedge normalization proved in Section~\ref{mixed-hexagon-order-two}. Equation (2) is a literal choice of families, not only an equality of homotopy classes.
+
+\subsection{Store one mixed triple and one removal for each pure triple}\hypertarget{store-one-mixed-triple-and-one-removal-for-each-pure-triple}{}\label{store-one-mixed-triple-and-one-removal-for-each-pure-triple}
+
+For every pure triple \(J=\{i<j<k\}\), use \(i\) as its auxiliary universal index. Its mixed boundary uses the already chosen \(Q_{ij}\), \(Q_{ik}\), and the stored pure pair \(P_{jk}\). Thus no edge path is chosen again independently.
+
+The mixed hexagon has order at most two in \(\pi_{18}U(7)\). The Oguchi calculation in Section~\ref{a-mixed-three-field-absorber-can-fix-the-buffer} supplies an absorber in the buffer-fixing \(U(4)\) of the particular form \[
+w_J=0\quad\text{or}\quad w_J=4g_J.
+\tag{3}
+\] It may be placed on the facet consisting of the other two labels before the distinguished label \(i\). Choose the absorber support, corrected mixed full triple family \(\widehat F_J\), and every collar once and for all. Since \(\eta\) has order two, \[
+w_J\eta=4(g_J\eta)=0
+\quad\text{inside }U(4).
+\tag{4}
+\] Choose one based nullhomotopy \(T_J\) for (4), also once and for all.
+
+Pull \(\widehat F_J\) back in coordinate \(i\). Its boundary is the stored pure hexagon from (2), modified by the pulled-back edge gauge \(w_J\eta\). Use \(T_J\) on that edge and the fixed collars to remove the gauge. Homotopy extension over the triple disk defines the stored pure family \(F_J\) with the uncorrected pure hexagon as its boundary. Store the entire chosen disk homotopy as well as its endpoint \(F_J\); later contextual occurrences use this same disk homotopy.
+
+Every value of \(T_J\) fixes the buffer. Consequently it commutes pointwise with every operation or full family on disjoint outside blocks and that buffer. The removal is therefore compatible with later contextual placements, using the same homotopy \(T_J\), not a separately chosen nullhomotopy after an outside operation. It remains relative to the angular fat wedge and pair endpoints because it is pulled back from a based gauge-sphere nullhomotopy.
+
+These choices produce a single stored pure triple family for every triple, with no C3 absorption gauge left in its boundary.
+
+\subsection{Every quadruple uses those same stored triples}\hypertarget{every-quadruple-uses-those-same-stored-triples}{}\label{every-quadruple-uses-those-same-stored-triples}
+
+Fix a quadruple \(I=\{i<j<k<l\}\), and make its least index \(i\) universal. For a triple face \(J\subset I\) that contains \(i\), use precisely the stored mixed family \(\widehat F_J\) above: its least index is \(i\), so its mixed edge paths agree with the current mixed pair choices. For the one triple \(J\subset I\) that does not contain \(i\), use its already stored pure family \(F_J\). This latter triple may have another least index, which causes no conflict because it is used as a pure family here.
+
+The mixed C3 gauges in these faces all fix the buffer. Their transports across the one remaining outside operation are therefore strict, including the entire chosen edge gauge and its deletion reference. The buffer-fixing special case of \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=the-relative-boundary-assembly}{the relative boundary assembly} gives a mixed four-field boundary whose top class is \[
+\widehat\kappa_I\in\pi_{5+6+6+6+2}U(9)
+=\pi_{25}U(9).
+\tag{5}
+\] This constructs only the boundary; no claim that (5) vanishes, or that it has already been absorbed, is being made.
+
+Pull this complete boundary back along \(\eta_i\). Its top class is \(\widehat\kappa_I\eta_{25}\), with the usual irrelevant orientation sign. On each triple containing \(i\), use the same stored disk homotopy that removed \(w_J\eta\) and defined \(F_J\). Compose that disk homotopy with the outside operation in each of its two contextual placements. Its interior need not commute with the outside operation: those are interiors of different facets. On their shared lower faces, the only moving term is the boundary gauge homotopy \(T_J\), which does fix the buffer and commutes pointwise with the outside operation. Therefore the two contextual homotopies fit exactly on the common pair faces and angular-deletion prescription. One can choose the finitely many mixed triple supports disjoint in their common \(i\)-coordinate, and use collar homotopy extension retaining those supports. No interaction between different removals is introduced.
+
+For clarity, the eta naturality of the top class does not require treating the unstable target \(U(9)\) as a spectrum. Let \((B,A)\) be the mixed relative parameter pair, with \(B=K_I\times P_4\) and \(A=K_I\times\partial P_4\cup\operatorname{FW}(K_I)\times P_4\). It has one relative cell of dimension twenty-six; its subspace \(A\) is four-connected because \(B\simeq K_I\) is four-connected and that cell is attached far above degree five. Thus \((B,A)\) is twenty-five-connected and \((CA,A)\) is five-connected. Homotopy excision identifies \(\pi_k(B,A)\) with \(\pi_k(B/A)\) for \(k<30\), in particular in dimensions twenty-six and twenty-seven. The pure-to-mixed parameter map induces the smash eta map \(S^{27}\to S^{26}\) on the quotients. Consequently its relative characteristic class is the eta composition of the mixed relative characteristic class. Applying the relative boundary map and then the prescribed map \(A\to U(9)\) gives exactly \(\widehat\kappa_I\eta_{25}\). This supplies unstable naturality, including the fixed angular-deletion data, before using the group-theoretic vanishing (1).
+
+After these removals, every triple face is exactly its stored pure family \(F_J\), including the face not containing \(i\), which was already that family. All pair faces remain the fixed \(P_{ab}\). Hence the resulting boundary is the pure quadruple boundary built from the single previously fixed lower hierarchy.
+
+By (1), its class is \[
+\kappa_I=\widehat\kappa_I\eta_{25}=0
+\quad\text{in }\pi_{26}U(9).
+\tag{6}
+\] Choose a full pure quadruple filling relative to that boundary and its strict angular prescription. Its C4 absorption gauge is zero.
+
+The argument applies to every quadruple independently after the pair and triple hierarchy has been frozen. Two quadruples sharing a triple use the same stored \(F_J\); they do not choose incompatible versions of it. Their quadruple interiors need not agree, since those are distinct parameter families. Thus (6) produces a globally coherent correction-free pure hierarchy through four labels.
+
+\subsection{Application to the distinguished universal index in P6}\hypertarget{application-to-the-distinguished-universal-index-in-p6}{}\label{application-to-the-distinguished-universal-index-in-p6}
+
+Apply this hierarchy first to the five labels \(1,\ldots,5\) that do not contain the distinguished global universal index \(0\). All pure C3 and C4 gauges on those label sets may be zero. The existing pure C5 construction then supplies the full family on \(\{1,\ldots,5\}\); its one possible C5 absorber can be transported past the universal \(0\)-seed by the already proved once-suspended last-column vanishing.
+
+Now construct the mixed families containing \(0\), using these fixed pure pairs, triples, and quadruples whenever a face excludes \(0\). Their mixed C3 gauges are buffer-fixing, and their mixed C4 absorbers exist by Section~\ref{mixed-four-field-integral-absorption}. Those mixed C4 gauges only have eta outsiders. Therefore the mixed partial P6 construction has exactly the local transport inputs already proved: strict C3 transport, the mixed C4 two-outsider repair, and the pure C5 single-outside transport. There is no remaining pure C4 gauge requiring an additional universal-outsider argument.
+
+For the final pure six-field comparison, retain the literal eta pullbacks of the mixed lower families containing \(0\), including their gauges. The gauge removals above were used only to construct the auxiliary pure hierarchy on label sets not containing \(0\). Retaining the later mixed pullbacks keeps the full projected puncture comparison literal away from its C5 corridors and caps.
+
+\subsection{Supporting constructions}\hypertarget{source-and-audit-dependencies}{}\label{source-and-audit-dependencies}
+
+The mixed pair paths and hexagon are proved in Section~\ref{mixed-hexagon-order-two}; the precise \(4g\) absorber and its \(U(4)\)-relative nullhomotopy are constructed in Section~\ref{a-mixed-three-field-absorber-can-fix-the-buffer}. Equation (1) is proved in Section~\ref{eta-vanishes-from-degree-twenty-five-in-u9}, using the natural reflection model and Oshima's torsion-free group \(\pi_{26}^S(\mathbb CP^{13}/\mathbb CP^8)=\mathbb Z\). Subgroup-relative transport of a buffer-fixing gauge is the exact disjoint-block matrix identity in \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=buffer-fixing-three-label-corrections-require-no-higher-transport-choices}{the buffer-fixing correction construction}.
+
+The result does not infer four-field vanishing merely from three-field vanishing. It uses the stored mixed triple fillings, their specified divisible absorbers, the same buffer-fixing nullhomotopies on every contextual occurrence, and the exact eta map (1). Those are the additional data that make the shared-face hierarchy coherent.
+
+For the precise homotopy-excision range, see A. Hatcher, *Algebraic Topology*, Theorem 4.23, printed p.360, \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf} . Apply that theorem to the triad \(B\cup_A CA\), with the connectivities just computed. This reference was checked directly in the author's current PDF on 6 November 2026.
+
+\section{The central stable kernel is cyclic of order twenty}\hypertarget{result-the-central-stable-kernel-is-cyclic-of-order-twenty}{}\label{result-the-central-stable-kernel-is-cyclic-of-order-twenty}
+
+The Toda calculation below retains the coextension choices and indeterminacies. The bottom seventeen-stem argument uses Oshima's positive-index duality formula and does not depend on a naming convention for its mu class. The result computes a unitary cokernel; it does not itself construct a complete six-field boundary or identify the obstruction of a particular boundary.
+
+\subsection{Statement and notation}\hypertarget{statement-and-notation}{}\label{statement-and-notation}
+
+Let \[
+A=\mathbb CP^{12}/\mathbb CP^{10}\simeq\Sigma^{22}C\eta,
+\qquad X=\mathbb CP^{21}/\mathbb CP^{10},
+\qquad j:A\longrightarrow X.
+\] Then the stable kernel is \[
+K=\ker\bigl[\pi_{39}^S(A)\longrightarrow\pi_{39}^S(X)\bigr]
+\cong\mathbb Z/20.
+\tag{1}
+\] The established Stiefel-reflection and two-cell reduction identifies the corresponding unitary cokernel with this group: \[
+\operatorname{coker}\bigl[\pi_{40}U(11)\longrightarrow\pi_{40}U(13)\bigr]
+\cong K.
+\tag{2}
+\] Equation (2) is the conditional obstruction group when the preceding geometric faces have been supplied. The computation of (1) makes no assertion that an actual six-field central obstruction represents zero in that group.
+
+Work at two until the final assembly. Put \[
+Y=X/S^{22}=\mathbb CP^{21}/\mathbb CP^{11}.
+\] The key new assertion is \[
+S^{39}\xrightarrow{\eta\kappa}S^{24}\longrightarrow Y
+\quad\text{is stably null.}
+\tag{3}
+\] It is already null in the six-cell subcomplex \(\mathbb CP^{17}/\mathbb CP^{11}\). The proof of (3) occupies the next three sections.
+
+All spectra in those sections are desuspended by twenty-four. Define \[
+\begin{aligned}
+C&=\Sigma^{-24}(\mathbb CP^{14}/\mathbb CP^{11}),\\
+D&=\Sigma^{-24}(\mathbb CP^{15}/\mathbb CP^{11}),\\
+E&=\Sigma^{-24}(\mathbb CP^{16}/\mathbb CP^{11}),\\
+F&=\Sigma^{-24}(\mathbb CP^{17}/\mathbb CP^{11}).
+\end{aligned}
+\] Their cell dimensions are respectively \(\{0,2,4\}\), \(\{0,2,4,6\}\), \(\{0,2,4,6,8\}\), and \(\{0,2,4,6,8,10\}\). Write \(i:S^0\to C\) for the bottom inclusion and \(s:S^2\to C\) for the inclusion of the second cell. The first two cells split because the corresponding \(Sq^2\) coefficient is twelve modulo two.
+
+\subsection{The three-cell complex and its Toda product}\hypertarget{the-three-cell-complex-and-its-toda-product}{}\label{the-three-cell-complex-and-its-toda-product}
+
+Oshima's notation in ``On the homotopy group \(\pi_{2n+9}(U(n))\) for \(n\ge6\)'' is \[
+P_{n+k,k}=\mathbb CP^{n+k-1}/\mathbb CP^{n-1}.
+\] We set \(n=12\). His attaching-map calculation on printed p.498 gives \[
+C\simeq\operatorname{cofib}\bigl((6\nu,\eta):S^3\longrightarrow S^0\vee S^2\bigr).
+\tag{4}
+\] Let \(q:C\to S^4\) collapse the first two cells. Oshima's equation (2.2), with \(e_{12}=1\), gives \[
+\pi_7C=\mathbb Z/16\{i\sigma\}\oplus\mathbb Z/8\{u\},
+\qquad q u=\nu.
+\tag{5}
+\] The precise choice of \(u\) in (5) will not matter.
+
+We first establish the product identity \[
+u\varepsilon=i\eta\kappa\quad\text{in }\pi_{15}C.
+\tag{6}
+\] Collapse the \(S^2\) summand in (4), obtaining \(r:C\to C(6\nu)\). The image \(ru\) is a coextension of \(\nu\). Thus \((ru)\varepsilon\) is the bottom image of the Toda bracket \[
+\langle6\nu,\nu,\varepsilon\rangle.
+\tag{7}
+\] The bracket is defined: \(6\nu^2=0\) and \(\nu\varepsilon=0\). Its indeterminacy is \[
+6\nu\cdot\pi_{12}^S+\pi_7^S\cdot\varepsilon=0.
+\tag{8}
+\] Here \(\pi_{12}^S=0\), and \(\sigma\varepsilon=0\). The latter relation is also the vanishing indeterminacy explicitly used in Omae's Lemma 2.4.
+
+Stable Spanier--Whitehead duality reverses a triple Toda bracket, up to sign. Therefore \[
+\langle2\nu,\nu,\varepsilon\rangle
+=\pm\langle\varepsilon,\nu,2\nu\rangle
+=\{\eta\kappa\},
+\tag{9}
+\] where the last equality is Omae's Lemma 2.4. Both reversed brackets have zero indeterminacy by the same calculation as (8). Linearity of the first entry and the singleton property give \[
+\langle6\nu,\nu,\varepsilon\rangle
+=3\langle2\nu,\nu,\varepsilon\rangle
+=\{\eta\kappa\},
+\tag{10}
+\] because \(\eta\kappa\) has order two. Finally, the cofiber sequence \[
+S^2\longrightarrow C\xrightarrow{r} C(6\nu)
+\] makes \(r_*:\pi_{15}C\to\pi_{15}C(6\nu)\) injective: its possible kernel is an image of \(\pi_{15}S^2=(\pi_{13}^S)_{(2)}=0\). Equation (10) consequently proves (6) in \(C\), not only in its quotient. Changing \(u\) by a multiple of \(i\sigma\) does not change (6), since \(\sigma\varepsilon=0\).
+
+We will also use \[
+u\eta\sigma=0.
+\tag{11}
+\] One way to check this is Oshima's equation (2.3): \(\pi_8C\) is generated by the images of \(\varepsilon\), \(\bar\nu\), and \(s\nu^2\). The first two products with \(\sigma\) vanish because \(\varepsilon\sigma=0\), \(\bar\nu=\eta\sigma+\varepsilon\), and \(\eta\sigma^2=0\); the third vanishes because \(\nu\sigma=0\). Equivalently, his Lemma 5 on p.502 gives directly \(u\eta=3i\varepsilon+s\nu^2\), and each displayed summand kills \(\sigma\). Omae's Lemma 2.2 supplies \(\eta\sigma^2=0\); it is not to be confused with the nonzero class \(\eta\kappa\).
+
+\subsection{The next two attachments}\hypertarget{the-next-two-attachments}{}\label{the-next-two-attachments}
+
+The attaching map of the six-cell is Oshima's \(p_{n+3,3}\). On printed p.499 he proves \[
+p_{n+3,3}=\frac{n+4}{2}\,s(\nu+\alpha_1).
+\] At two, \(n=12\) makes this \(8s\nu=0\). Hence \[
+D\simeq C\vee S^6.
+\tag{12}
+\] Choose a section \(t:S^6\to D\) of the six-cell collapse. All subsequent expressions use this actual splitting.
+
+The eight-cell attaches by a map \(p_4:S^7\to D\). Equations (2.5), (2.9), and (2.11) of Oshima give \[
+p_4=\alpha\,i\sigma+\beta\,u+t\eta,
+\qquad\beta\text{ odd}.
+\tag{13}
+\] Here and below inclusions of \(C\) into the later skeleta are implicit. To check that the coefficient parity in (13) survives the change to our splitting, Oshima initially writes the last summand as an order-two lift \([\eta]\) of \(\eta\). Both \([\eta]\) and \(t\eta\) have order two. Their difference lies in \(\pi_7C\) and has order at most two. By (5), its \(u\)-coefficient is divisible by four. Thus replacing \([\eta]\) by \(t\eta\) changes the coefficient of \(u\) by an even integer. Oshima's congruence is \(2\beta e_n\equiv n+2\pmod8\); at \(n=12\) this says \(2\beta\equiv6\pmod8\), so the needed parity is odd.
+
+Now let \(p_5:S^9\to E\) attach the ten-cell. Oshima's construction immediately before (2.15), on printed p.503, gives a lift \[
+\widetilde p_5:S^9\longrightarrow D,
+\qquad (D\to E)\widetilde p_5=p_5,
+\] whose six-cell projection is \[
+q_3\widetilde p_5=\frac{12+6}{2}\nu=9\nu.
+\tag{14}
+\] Consequently, using (12), \[
+\widetilde p_5=z+d\,t\nu,
+\qquad z\in\pi_9C,\quad d\text{ odd}.
+\tag{15}
+\] This conclusion also follows from his parity statement (2.16). It is independent of Oshima's earlier ``Appointment'' choosing \([[\nu]]\): replacing that class by \(t\nu\) changes it only by an element of \(\pi_9C\).
+
+The generators of \(\pi_9C\), obtained from Oshima's equation (2.7) and the splitting (12), are \[
+s\sigma,\qquad i\mu_9,\qquad i\eta\varepsilon,\qquad i\nu^3.
+\tag{16}
+\] Every one of these annihilates \(\nu^2\). For \(s\sigma\), use \(\sigma\nu=0\); for \(i\mu_9\), use \(\mu_9\nu\in\pi_{12}^S=0\); for \(i\eta\varepsilon\), commute \(\eta\) past the other stable sphere factors and use \(\eta\nu=0\); for \(i\nu^3\), use \(\nu^4\in\pi_{12}^S=0\). Hence (15) gives \[
+p_5\nu^2=d\,t\nu^3\quad\text{in }\pi_{15}E.
+\tag{17}
+\]
+
+\subsection{The ten-cell kills the bottom eta--kappa class}\hypertarget{the-ten-cell-kills-the-bottom-etakappa-class}{}\label{the-ten-cell-kills-the-bottom-etakappa-class}
+
+The classical sphere relation \[
+\nu^3=\eta^2\sigma+\eta\varepsilon
+=\eta(\eta\sigma+\varepsilon)
+\tag{18}
+\] is explicitly recorded as \(\eta^2\sigma=\nu^3+\eta\varepsilon\) in Oshima's 1979 paper on printed pp.515 and 517; it is also used in equation (2.13) of the 1980 paper on p.502.
+
+The attaching map \(p_4\) is zero in \(E\). Compose (13) with \(\eta\sigma+\varepsilon\) and use (18): \[
+\begin{aligned}
+t\nu^3
+&=-(\alpha\,i\sigma+\beta\,u)(\eta\sigma+\varepsilon)\\
+&=-\beta\,u\varepsilon\\
+&=i\eta\kappa
+\qquad\text{in }\pi_{15}E.
+\end{aligned}
+\tag{19}
+\] The \(i\sigma\) products vanish by \(\eta\sigma^2=0\) and \(\sigma\varepsilon=0\); the term \(u\eta\sigma\) vanishes by (11); the last equality uses (6) and oddness of \(\beta\). Combining (17), (19), and oddness of \(d\), we obtain \[
+p_5\nu^2=i\eta\kappa\quad\text{in }\pi_{15}E.
+\tag{20}
+\] Since \(p_5\) is null in its cofiber \(F\), equation (20) proves that the bottom \(\eta\kappa\) is zero in \(\pi_{15}F\). Resuspending twenty-four times gives (3), already in \(\mathbb CP^{17}/\mathbb CP^{11}\).
+
+This proof is an actual Toda and attaching-map computation. The exploratory A(2) cobar calculation finding a possible incoming differential to the bottom \(h_1d_0\) class is consistent with it, but is not used as a substitute for stable nullity.
+
+\subsection{The exact bottom seventeen-stem image}\hypertarget{the-exact-bottom-seventeen-stem-image}{}\label{the-exact-bottom-seventeen-stem-image}
+
+For completeness, the independent bottom-sphere argument needed to turn (3) into the group computation is recorded here. Oshima's 1980 paper ``On C-projective 8 and 10 stems,'' Lemma 1 on printed p.619, identifies \[
+\pi^{SC}_{2n+2l-1}(S^{2n-k})
+=\ker\left[
+\pi^S_{2m+2l+k-1}(S^{2m})
+\longrightarrow
+\pi^S_{2m+2l+k-1}(P_{m+l+1,l+1})
+\right],
+\tag{21}
+\] where \(m=jM_{l+1}(\mathbb C)-n-l-1\) and \(k=0\) or \(1\). Here \(\pi^{SC}\) is the image of precomposition by the complex Hopf projection, as defined in Oshima's 1979 paper. The James number supplies a finite stable period; the multiplier \(j\) can be chosen arbitrarily large.
+
+Choose \(l=9\), \(k=0\), \(m=11\), and choose \(j\) divisible by 128 and large enough for the stable formula. Then \[
+n=jM_{10}(\mathbb C)-21\equiv107\pmod{128}.
+\tag{22}
+\] The target in (21) is \(P_{21,10}=\mathbb CP^{20}/\mathbb CP^{10}\). Adding the forty-two-cell to obtain \(X\) changes neither \(\pi_{39}\) nor the bottom kernel, since the adjacent stable homotopy groups of that cell vanish in these dimensions. Thus (21) computes exactly the bottom map \(\pi_{17}^S\to\pi_{39}^SX\).
+
+Oshima gives a basis on printed p.526: \[
+(\pi_{17}^S)_{(2)}
+=(\mathbb Z/2)\{\eta\eta^*,\nu\kappa,\eta^2\rho,\bar\mu\}.
+\tag{23}
+\] His Corollary 2.23 says that the first three displayed classes are C-projective when \(n\equiv3\pmod4\), and his Proposition 2.22 excludes \(\bar\mu\) when \(n\not\equiv3\pmod{128}\). Both hypotheses hold in (22). Since the C-projective classes form a subgroup, (23) proves the exact equality \[
+\ker[\pi_{17}^S\longrightarrow\pi_{39}^SX]_{(2)}
+=\langle\eta\eta^*,\nu\kappa,\eta^2\rho\rangle.
+\tag{24}
+\] In particular, the bottom image is precisely one copy of \(\mathbb Z/2\).
+
+Omae's Lemma 3.1 gives \[
+\pi_{39}^S(A)_{(2)}
+=\mathbb Z/32\{a\}\oplus\mathbb Z/4\{b\},
+\qquad16a=i\mu_{17},\quad2b=i\nu\kappa,
+\tag{25}
+\] with \(a=(\eta,2\iota)\rho_{15}\) and \(b=(\eta,\eta\kappa)\). The eta cofiber exact sequence identifies its bottom image as \[
+\operatorname{im}[\pi_{17}^S\to\pi_{17}C\eta]
+=\langle16a,2b\rangle\cong(\mathbb Z/2)^2.
+\tag{26}
+\] The two classes \(\eta\eta^*\) and \(\eta^2\rho\) die already in \(C\eta\), since they lie in \(\eta\pi_{16}^S\). Equations (24)--(26) therefore show, without any ambiguity about the convention for \(\mu_{17}\), that \[
+16j_*(a)\ne0,\qquad j_*(2b)=0.
+\tag{27}
+\] The image of \(a\) has exact order 32, and the full bottom image in \(X\) is generated by \(16j_*(a)\).
+
+For the second assertion in (27), there is also a shorter direct proof. The twenty-six-cell of \(\mathbb CP^{13}/\mathbb CP^{10}\) attaches to \(A\) by an odd multiple of \(i\nu\), because \(\pi_{25}^SA=\pi_3C\eta=\mathbb Z/4\{i\nu\}\) and \(Sq^4x^{11}=x^{13}\). Composing this attachment with \(\kappa\) kills \(i\nu\kappa=2b\). That proof is detailed in \href{../relative-unitary-transport/main.pdf\#nameddest=result-the-bottom-nukappa-class-and-the-surviving-order-thirty-two-summand}{the bottom nu--kappa calculation}.
+
+\subsection{Assembly of the kernel}\hypertarget{assembly-of-the-kernel}{}\label{assembly-of-the-kernel}
+
+Set \(A'=j_*(a)\) and \(B'=j_*(b)\). The quotient map \(X\to Y\) sends \(B'\) to the bottom \(\eta\kappa\), because the top-cell collapse of \(b=(\eta,\eta\kappa)\) is \(\eta\kappa\). Equation (3) makes that quotient image zero. Exactness for the cofibration \(S^{22}\to X\to Y\), together with (24), now gives \[
+B'\in\{0,16A'\}.
+\tag{28}
+\] Since \(A'\) has exact order 32, (28) determines \[
+K_{(2)}=\langle b\rangle\cong\mathbb Z/4
+\quad\text{or}\quad
+K_{(2)}=\langle16a+b\rangle\cong\mathbb Z/4.
+\tag{29}
+\] The two alternatives concern the embedding with a preselected coextension \(b\), not the abstract group. Changing \(b\) to \(b+16a\) preserves its order four, its double \(i\nu\kappa\), and its top collapse \(\eta\kappa\). Thus a coextension generator can always be chosen so that the two-primary kernel is generated by that generator.
+
+The odd-primary kernel calculation gives \[
+K_{(3)}=0,\qquad K_{(5)}\cong\mathbb Z/5,
+\qquad K_{(p)}=0\text{ for other odd primes}.
+\tag{30}
+\] It is proved in \href{../relative-unitary-transport/main.pdf\#nameddest=result-the-odd-primary-part-of-the-conditional-six-field-central-kernel}{the odd-primary kernel calculation}. At five, that proof establishes injectivity of the periodic-\(J\) detector on the actual target in degree39 and shows that the source generator has zero image; hence the source five-primary class dies. Combining (29) and (30) proves (1).
+
+\subsection{Source record and remaining geometric scope}\hypertarget{source-record-and-remaining-geometric-scope}{}\label{source-record-and-remaining-geometric-scope}
+
+H. Ōshima, \emph{On the homotopy group \(\pi_{2n+9}(U(n))\) for \(n\ge6\)}, Osaka Journal of Mathematics 17 (1980), 495--511. The institutional record is \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12788/} and the primary PDF is \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12788/ojm17_02_20.pdf}. The attaching-map formulas used here are on printed pages 499, 502 and 503.
+
+The projectivity paper is H. Ōshima, ``On F-projective stable stems,'' Osaka Journal of Mathematics 16 (1979), 505--527, \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/8046/ojm16_02_16.pdf} . The basis and the exact projectivity exclusions are on printed pp.526--527; the relation (18) is explicitly stated on pp.515 and 517. The positive-index duality formula is H. Ōshima, ``On C-projective 8 and 10 stems,'' Osaka Journal of Mathematics 17 (1980), 619--623, Lemma 1, \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12326/ojm17_03_05.pdf} .
+
+The Toda relations and source generators are S. Omae, ``Stable self-homotopy groups of complex projective plane,'' Mathematical Journal of Okayama University 47 (2005), 147--158, Lemmas 2.2, 2.4, and 3.1; institutional DOI \url{https://doi.org/10.18926/mjou/33601} . The zero-indeterminacy relation used in (9) is on printed p.150. Its PDF was retrieved at \url{https://www.math.okayama-u.ac.jp/mjou/mjou47/\_13\_Omae.pdf} .
+
+The full six-field construction still requires the missing compatibility and the value of its actual central obstruction. This note supplies the exact abstract obstruction group, the actual nullity (3), and the exact bottom image (24). It does not identify a chosen geometric obstruction with the zero element merely because a corresponding universal group has now been computed.
+
+\section{The mixed five-field inactive cokernel is Z/4 at two}\hypertarget{result-the-mixed-five-field-inactive-cokernel-is-z-4-at-two}{}\label{result-the-mixed-five-field-inactive-cokernel-is-z-4-at-two}
+
+This exact homotopy-group calculation shows that an arbitrary mixed five-field boundary cannot automatically be absorbed in the inactive \(U(9)\). It does not determine the particular geometric mixed boundary class.
+
+\subsection{Statement and natural Stiefel reduction}\hypertarget{statement-and-natural-stiefel-reduction}{}\label{statement-and-natural-stiefel-reduction}
+
+The exact result is \[
+\boxed{\operatorname{coker}\bigl[\pi_{32}U(9)\longrightarrow
+\pi_{32}U(11)\bigr]_{(2)}\cong\mathbb Z/4.}
+\tag{1}
+\] Use the common ambient unitary group \(U(18)\), and put \[
+X=\mathbb CP^{17}/\mathbb CP^8,
+\quad Z=\mathbb CP^{17}/\mathbb CP^{10},
+\quad A=\mathbb CP^{10}/\mathbb CP^8.
+\tag{2}
+\] The common reflection maps identify the relevant Stiefel homotopy groups naturally with the homotopy of the suspended projective quotients. The first decomposable Stiefel cell has degree at least \(19+21=40\), while the relevant degree is 33. Freudenthal for the suspended source is also an isomorphism there. Thus the argument of \href{../../notes/unstable-bundle-topology/unitary_inclusion_thirty_three/main.pdf\#nameddest=lem:stiefel}{the natural Stiefel-space reduction} applies one degree lower, within the ranges stated here.
+
+Specifically, each \(\pi_{32}U(r)\), \(r=9,11\), is the quotient of \(\pi_{32}^S(\mathbb CP^{17}/\mathbb CP^{r-1})\) by the image of the common generator of \(\pi_{33}U(18)=\mathbb Z\). The quotient map takes one Bott image to the other. It follows that the Bott relation disappears from the cokernel, and the cofiber sequence \(A\to X\to Z\) gives the natural identification \[
+\operatorname{coker}[\pi_{32}U(9)\to\pi_{32}U(11)]
+\cong\ker[\pi_{31}^S A\to\pi_{31}^S X].
+\tag{3}
+\] Since \(Sq^2(x^9)=x^{10}\), one has \(A\simeq\Sigma^{18}C\eta\). Omae's Lemma 3.1 gives \[
+\pi_{31}^S A_{(2)}=\pi_{13}(C\eta)_{(2)}
+\cong\mathbb Z/8\{c\},
+\qquad c=(\eta,\zeta_{11}).
+\tag{4}
+\] Top-cell collapse maps \(c\) to the generator \(\zeta_{11}\) of \(\pi_{11}^S{}_{(2)}\cong\mathbb Z/8\). In fact it is an isomorphism on this group, because \(\pi_{13}^S{}_{(2)}=0\) and \(\pi_{12}^S=0\).
+
+\subsection{Collapse the bottom cell and reduce to C-projectivity}\hypertarget{collapse-the-bottom-cell-and-reduce-to-c-projectivity}{}\label{collapse-the-bottom-cell-and-reduce-to-c-projectivity}
+
+Let \[
+Y=X/S^{18}=\mathbb CP^{17}/\mathbb CP^9.
+\] In the cofiber sequence \(S^{18}\to X\to Y\), the group preceding \(\pi_{31}^S X\) is \[
+\pi_{31}^S S^{18}_{(2)}=\pi_{13}^S{}_{(2)}=0.
+\] Therefore \[
+\pi_{31}^S X_{(2)}\longrightarrow\pi_{31}^S Y_{(2)}
+\quad\text{is injective}.
+\tag{5}
+\] The composite of (4) with this injection is precisely the bottom-cell map \[
+\mathbb Z/8\{\zeta_{11}\}=\pi_{31}^S S^{20}_{(2)}
+\longrightarrow\pi_{31}^S Y_{(2)}.
+\tag{6}
+\] Consequently the kernel in (3), at two, is exactly the kernel of (6). No information is lost by the bottom-cell collapse.
+
+The thirty-four-cell of \(Y\) does not change \(\pi_{31}\), so replace it by \[
+Y^{(32)}=\mathbb CP^{16}/\mathbb CP^9=P_{17,7}.
+\tag{7}
+\] Oshima's published positive-index duality formula, Lemma 1 in *On C-projective 8 and 10 stems*, states \[
+\pi^{SC}_{2n+2l-1}(S^{2n-k})
+=\ker\left[
+\pi^S_{2m+2l+k-1}(S^{2m})
+\longrightarrow
+\pi^S_{2m+2l+k-1}(P_{m+l+1,l+1})
+\right],
+\tag{8}
+\] where \(m=jM_{l+1}(\mathbb C)-n-l-1\) and \(k=0\) or \(1\). Apply (8) with \[
+l=6,\qquad k=0,\qquad m=10,
+\qquad n=jM_7(\mathbb C)-17.
+\tag{9}
+\] Then the source dimension is \(2m+2l-1=31\), the bottom sphere is \(S^{20}\), and the projective target is exactly \(P_{17,7}\). Thus (6) has the C-projective eleven-stem as its kernel. Choose \(j\) large enough to make \(n\) positive and to make \(jM_7(\mathbb C)\) divisible by the finitely many congruence denominators specified below. This avoids making any assertion about projective spaces at negative dimensions.
+
+\subsection{Evaluate the exact projective-stem formula}\hypertarget{evaluate-the-exact-projective-stem-formula}{}\label{evaluate-the-exact-projective-stem-formula}
+
+Oshima's Theorem 2.13 in *On F-projective stable stems*, printed pp.523--524, gives, when \(n\equiv7\pmod8\), \[
+\pi^{SC}_{2n+11}(S^{2n})
+\cong\mathbb Z/
+\left(2\operatorname{den}\left[C\{n,6\}\alpha_C(n,6)\right]\right).
+\tag{10}
+\] Our \(j\) can be chosen so that every polynomial and residue in (10) takes the same denominator as at the formal residue \(n=-17\). Concretely, require \(jM_7(\mathbb C)\) to be divisible by 32, 24, and the denominators of the two polynomial formulas below. Such a \(j\) always exists; no numerical value of the James period is needed.
+
+The exact formulas are Lemma 1.16 and Theorem 3.1 of Oshima's *On stable James numbers of stunted complex or quaternionic projective spaces*. They give \[
+\alpha_C(n,4)=
+\frac{n(15n^3+150n^2+485n+502)}{2^7 3^2 5},
+\] \[
+\alpha_C(n,6)=
+\frac{n(63n^5+1575n^4+15435n^3+73801n^2+171150n+152696)}
+{2^{10}3^4\cdot5\cdot7}.
+\tag{11}
+\] At \(n=-17\), these are \[
+\alpha_C(-17,4)=\frac{8993}{80},
+\qquad
+\alpha_C(-17,6)=\frac{1790423}{20160}.
+\tag{12}
+\] Since \(-17\equiv3\pmod4\), Theorem 3.1(iii) gives \[
+C\{-17,4\}=\frac{24}{\gcd(17,24)}=24.
+\] Then Theorem 3.1(iv) gives \[
+C\{-17,5\}
+=24\operatorname{den}\left(24\cdot\frac{8993}{80}\right)
+=240.
+\] Finally \(-17\equiv15\pmod{32}\), which is outside the exceptional residues \(1,11,27\) in Theorem 3.1(v). Hence \[
+C\{-17,6\}=2C\{-17,5\}=480.
+\tag{13}
+\] Combining (12)--(13) gives \[
+C\{-17,6\}\alpha_C(-17,6)
+=\frac{1790423}{42},
+\qquad
+2\operatorname{den}\left(\frac{1790423}{42}\right)=84.
+\tag{14}
+\] Thus the projective subgroup of the integral cyclic eleven-stem \(\pi_{11}^S\cong\mathbb Z/504\) has order 84. Its two-primary subgroup has order four. Equations (3)--(6) therefore prove the more precise form of (1): \[
+\boxed{\ker[\pi_{13}(C\eta)_{(2)}\to\pi_{31}^S X_{(2)}]
+=\langle2c\rangle\cong\mathbb Z/4.}
+\tag{15}
+\] In particular, the image of \(c\) in \(\pi_{31}^S X\) has exact order two. This agrees with the independently reconstructed KO--Adams detector: its bottom-two-cell generator also has exact order two. Here the C-projectivity theorem removes the possibility that an additional height-two class survives beyond that detector.
+
+\subsection{Consequence and remaining question}\hypertarget{consequence-and-remaining-question}{}\label{consequence-and-remaining-question}
+
+The sole order-two element of the group (15) is represented in (4) by \(4c\). Therefore, if the actual mixed five-field quotient class is shown by geometric naturality to have order at most two, it is either zero or this specific nonzero element. The group calculation by itself cannot distinguish these alternatives. The earlier possibility that the entire mixed inclusion might be onto at two is now ruled out.
+
+Omae's Proposition 4.5(2) uses the defined Toda bracket \(\langle(\eta,\zeta),\eta,2\rangle\), so \(c\eta=0\). This explains why pulling the mixed quotient down by eta does not force the mixed class itself to vanish. It also shows that the desired full mixed P6 construction cannot be justified solely from the already known pure five-field surjection: the mixed obstruction group is different and nonzero.
+
+\subsection{Verification record}\hypertarget{verification-record}{}\label{verification-record}
+
+The original Oshima 1979 projective-stem text was read at printed pp.523--524; the exact formula is Theorem 2.13(i). The source is \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/8046/ojm16_02_16.pdf} . The positive-index duality formula is Lemma 1, printed p.619, in \url{https://ir.library.osaka-u.ac.jp/repo/ouka/all/12326/ojm17_03_05.pdf} . The James-number polynomial and congruence formulas were checked in the retained original text and scans at printed pp.490 and 493 of *On stable James numbers of stunted complex or quaternionic projective spaces*, Osaka Journal of Mathematics 16 (1979), 479--504.
+
+Omae's source group, generator, and eta relation are Lemma 3.1 and Proposition 4.5(2), printed pp.151 and 154, in \url{https://doi.org/10.18926/mjou/33601} . The exact rational arithmetic (12)--(14) is specified by the retained \href{../../verification/additional-inputs/mixed_c5_projectivity_exact.py}{rational-arithmetic program} and \href{../../verification/additional-inputs/mixed_c5_projectivity_exact.json}{its output}. No Adams spectral-sequence extension inference is used in (15).
+
+\section{A nonzero eta action from pi32 U(11)}\hypertarget{result-a-nonzero-eta-action-from-pi32-u-11}{}\label{result-a-nonzero-eta-action-from-pi32-u-11}
+
+The following counterexample disproves the proposed universal vanishing \(\eta:\pi_{32}U(11)\to\pi_{33}U(11)=0\). The finite full-Steenrod cobar calculation has explicit dual linear functionals, followed by the permanence argument. The constructed element is not identified with the actual mixed five-field geometric boundary.
+
+\subsection{Statement}\hypertarget{statement}{}\label{statement}
+
+There is an element of exact order two \[
+b_U\in\pi_{32}U(11)
+\] such that \[
+\boxed{b_U\eta_{32}\ne0\quad\text{in }\pi_{33}U(11).}
+\tag{1}
+\] It is constructed from the top \(\nu^2\) class in the three-cell complex \(\mathbb CP^{13}/\mathbb CP^{10}\). The argument is entirely two-primary until the final observation that an order-two element in a localized homotopy group is represented by its integral two-primary summand.
+
+\subsection{A geometric order-two class on the first three cells}\hypertarget{a-geometric-order-two-class-on-the-first-three-cells}{}\label{a-geometric-order-two-class-on-the-first-three-cells}
+
+Put \[
+A=\mathbb CP^{12}/\mathbb CP^{10}\simeq\Sigma^{22}C\eta,
+\quad B=\mathbb CP^{13}/\mathbb CP^{10},
+\quad X=\mathbb CP^{17}/\mathbb CP^{10}.
+\tag{2}
+\] The twenty-six-cell attaches to \(A\) by an odd multiple of \(i\nu\in\pi_{25}A_{(2)}=\pi_3(C\eta)_{(2)}\cong\mathbb Z/4\). Indeed the attaching class is determined by a multiple of \(i\nu\), and \(Sq^4(x^{11})=x^{13}\) detects odd parity. This attachment argument is given in Section~\ref{the-exact-bottom-seventeen-stem-image}.
+
+Omae's \(k=12\) table entry gives \(\pi_{10}(C\eta)_{(2)}=0\). The cofiber exact sequence therefore gives \[
+0\longrightarrow\pi_{32}^S B_{(2)}
+\longrightarrow\pi_6^S{}_{(2)}\{\nu^2\}
+\xrightarrow{\ i\nu\circ-\ }\pi_9(C\eta)_{(2)}.
+\tag{3}
+\] The last map is zero because \[
+i\nu^3=i(\eta^2\sigma+\eta\varepsilon)=0;
+\tag{4}
+\] the bottom inclusion \(i:S^0\to C\eta\) annihilates \(\eta\). Thus \[
+\pi_{32}^S B_{(2)}\cong\mathbb Z/2\{b\},
+\tag{5}
+\] where top-cell collapse sends \(b\) to \(\nu^2\). Let \(b_X\) be its image in \(\pi_{32}^S X\). It remains to prove that both \(b_X\) and \(b_X\eta\) survive all the higher cells.
+
+\subsection{Full Steenrod cobar conventions}\hypertarget{full-steenrod-cobar-conventions}{}\label{full-steenrod-cobar-conventions}
+
+Write \(b_j\) for the homology generator of the projective cell in dimension \(2j\). For \(X\), desuspend by 22, so \(b_j\) has relative degree \(2(j-11)\). Use the opposite Milnor coproduct, paired with the right projective homology coaction. The corresponding cohomology operation is obtained from \[
+x\longmapsto x\otimes1+x^2\otimes\xi_1^2
++x^4\otimes\xi_2^2+x^8\otimes\xi_3^2+\cdots.
+\tag{6}
+\] The degrees of \(\xi_1,\xi_2,\xi_3\) are \(1,3,7\). These are the conventions of the supplied full-Steenrod certificate. The finite verifier checks coassociativity for every cell used here and checks \(d^2=0\) on every incoming column used in its nonboundary certificates.
+
+There is a five-term cobar cycle in bidegree \((s,t)=(2,12)\): \[
+\begin{aligned}
+\alpha={}&b_{11}[\xi_1^2\mid\xi_1^4\xi_2^2]
++b_{11}[\xi_2^2\mid\xi_2^2]
++b_{11}[\xi_1^2\xi_2^2\mid\xi_1^4]\\
+&+b_{12}[\xi_1^2\mid\xi_1^8]
++b_{13}[\xi_1^4\mid\xi_1^4].
+\end{aligned}
+\tag{7}
+\] Multiplication by \(h_1\) appends \([\xi_1^2]\), giving a cycle \(\alpha h_1\) in \((3,14)\).
+
+The supplied \href{../../verification/additional-inputs/mixed_c5_nonzero_eta_certificate.json}{full-Steenrod certificate}, replayed by \href{../../scripts/check_mixed_c5_eta.py}{the portable certificate checker}, establishes \[
+\operatorname{Ext}^{2,12}_X=\mathbb F_2\{\alpha\},
+\qquad \alpha h_1\ne0\in\operatorname{Ext}^{3,14}_X.
+\tag{8}
+\] It also proves the vanishings \[
+\operatorname{Ext}^{0,10}_X=
+\operatorname{Ext}^{1,11}_X=
+\operatorname{Ext}^{1,13}_X=
+\operatorname{Ext}^{0,12}_X=0.
+\tag{9}
+\] These refer to the full Steenrod algebra, not to a subalgebra approximation.
+
+For clarity, the finite algebra behind (8) has the following exact sizes. At \((2,12)\), the cobar chain group has dimension 179, its incoming boundary rank is 21, and the outgoing differential rank is 157. At \((3,14)\), the chain group has dimension 1416 and the incoming boundary rank is 286. The JSON certificate supplies a linear functional on that 1416-dimensional chain group which is zero on every one of the 317 incoming columns and is one on the explicit five-term cycle \(\alpha h_1\). Thus its nonvanishing is certified directly, independently of a claimed cohomology dimension.
+
+\subsection{Prove permanence of the source class}\hypertarget{prove-permanence-of-the-source-class}{}\label{prove-permanence-of-the-source-class}
+
+Let \[
+Y=X/A=\mathbb CP^{17}/\mathbb CP^{12}.
+\] Its bottom cell is \(S^{26}\). After desuspending by26, the bottom image of the classical \(\nu^2\) detector is \[
+b_{13}[\xi_1^4\mid\xi_1^4]
+\in\operatorname{Ext}^{2,8}_Y.
+\tag{10}
+\] The verifier supplies a second dual functional certifying that (10) is not a boundary. In this degree its cobar group has dimension44, and its boundary rank is8. The only possible incoming Adams differential is a \(d_2\) from \(\operatorname{Ext}^{0,7}_Y\), which is zero because the projective homology is in even degrees. Every later incoming source has negative Adams filtration. Naturality from the permanent sphere class \(\nu^2\) rules out every outgoing differential. Therefore the bottom \(\nu^2\) image survives, with exact Adams filtration two, in \(\pi_{32}^S Y\).
+
+The class \(b_X\) maps to this bottom \(\nu^2\) image, by its construction in (3)--(5). Hence \(b_X\ne0\). Its Adams filtration is at most two because filtration is preserved by the quotient map to \(Y\), whose image has filtration two. Its filtration is at least two by the first two vanishings in (9). It is therefore detected precisely by the unique class \(\alpha\) in (8), and \(\alpha\) is a permanent cycle. In particular this establishes permanence using an actual order-two stable homotopy class, not a guess from an E2 chart.
+
+\subsection{Prove permanence of its eta product}\hypertarget{prove-permanence-of-its-eta-product}{}\label{prove-permanence-of-its-eta-product}
+
+The Adams spectral sequence for \(X\) is a module over the sphere Adams spectral sequence. Since \(\alpha\) and \(h_1\) are permanent, the nonzero product \(\alpha h_1\) has no outgoing differential. An incoming \(d_r\) into its bidegree \((3,14)\) would have source \[
+(s,t)=(3-r,15-r).
+\] For \(r=2\) this is \((1,13)\), and for \(r=3\) it is \((0,12)\); both vanish by (9). For \(r\ge4\), the source filtration is negative. Thus \(\alpha h_1\) cannot be removed on any page. It detects a nonzero associated-graded part of the actual product \[
+\boxed{b_X\eta\ne0\quad\text{in }\pi_{33}^S X.}
+\tag{11}
+\] Possible hidden extensions cannot make a surviving associated-graded class zero. They also do not affect the exact order-two assertion for \(b_X\), which came from the actual group (5).
+
+\subsection{Pass to U(11)}\hypertarget{pass-to-u11}{}\label{pass-to-u11}
+
+Use \(U(11)\to U(18)\to W=U(18)/U(11)\). The natural reflection map \(\Sigma X\to W\) induces the needed isomorphisms in degrees33 and34: the first product cell has degree \(23+25=48\), and both degrees are well within the injective suspension range. The relevant connecting maps are therefore \[
+\partial:\pi_{32}^S X\longrightarrow\pi_{32}U(11),
+\qquad
+\partial:\pi_{33}^S X\longrightarrow\pi_{33}U(11).
+\tag{12}
+\] The second map in (12) is injective because the preceding group is \(\pi_{34}U(18)=0\). Connecting maps commute with suspended precomposition, so \[
+(\partial b_X)\eta=\partial(b_X\eta)\ne0
+\] by (11). Set \(b_U=\partial b_X\). Its order divides two by (5), and the nonzero eta product forces \(b_U\ne0\), proving (1).
+
+\subsection{Scope and sources}\hypertarget{scope-and-sources}{}\label{scope-and-sources}
+
+The original proposed implication from a mixed five-field boundary was that every class of \(\pi_{32}U(11)\), or every order-two class, might have zero eta action. Equation (1) disproves both universal forms. It leaves open whether the particular geometric boundary can be chosen in the eta kernel, or whether its quotient class can be handled by a relative construction. In particular this note does not identify the image of \(b_U\) in the mixed inactive cokernel \(\mathbb Z/4\).
+
+The primary group and composition inputs are Omae, Lemma3.1, and the relation \(\nu^3=\eta^2\sigma+\eta\varepsilon\) stated in Oshima's 1979 projective-stem paper and again used in Oshima's 1980 unitary calculation. Their exact source records are in the completed central Toda proof. The Steenrod coaction (6) and the Adams differential indexing are standard algebraic topology; all nontrivial finite computations needed here are provided in the saved script and JSON certificate. The portable checker binds the retained coproduct/coaction definitions and certificate by SHA256, reconstructs the finite differentials and ranks, and checks the displayed dual functionals. These finite checks do not replace the permanence and unitary-passage arguments above.
+
+\section{Mapping-cone transport of an unfilled mixed C5 face}\hypertarget{result-mapping-cone-transport-of-an-unfilled-mixed-c5-face}{}\label{result-mapping-cone-transport-of-an-unfilled-mixed-c5-face}
+
+The geometric application of the algebraic lemma below requires Section~\ref{result-projected-paired-c5-punctures-and-the-six-field-central-class}, with the coherent lower hierarchy of Section~\ref{result-a-coherent-correction-free-hierarchy-through-four-pure-eta-fields}. Those arguments construct actual projected paired caps, preserve the inactive corridor in its quotient fiber, compare the full angular fat-wedge extension and identify the local two-disk differences. These geometric identifications are separate hypotheses of the algebraic application; they do not follow from stable group calculations alone.
+
+The eta-null mapping cone and relative Stiefel action below give a stable transport lemma without requiring an actual mixed C5 filling or a choice of Toda-bracket representative. Identifying the entire geometric P6 boundary with the sum of these local contributions is a separate requirement, proved in Section~\ref{result-projected-paired-c5-punctures-and-the-six-field-central-class}.
+
+\subsection{Stable algebra statement}\hypertarget{stable-algebra-statement}{}\label{stable-algebra-statement}
+
+Write \(C=C\eta=S^0\cup_\eta e^2\), and write \(G_d(C)=[\Sigma^d C,C]^S\). Suppose \[
+e\in G_{13}(C),\qquad \theta\in G_1(C).
+\tag{1}
+\] The eta map acting on a spectrum is central up to the usual grading sign. Therefore \[
+(\theta\Sigma e)\eta_C
+=\pm(\theta\eta_C)\Sigma e.
+\tag{2}
+\] Here the left side is an element of \(G_{15}(C)\). The group \(G_2(C)\) is torsion-free: applying stable maps into \(C\) to its eta cofiber sequence gives an injection \[
+G_2(C)\hookrightarrow\pi_2 C,
+\tag{3}
+\] because \(\pi_4 C=0\), while \(\pi_2 C\cong\mathbb Z\). The first zero follows either directly from the sphere cofiber sequence or from Omae's \(k=6\) entry for \(\mathbb CP^2=\Sigma^2C\); the second is the subgroup \(2\mathbb Z\) of the top-cell coefficient group under collapse. Since eta has order two, \(\theta\eta_C\) is two-torsion and hence vanishes by (3). Thus \[
+\boxed{(\theta\Sigma e)\eta_C=0\quad\text{in }G_{15}(C)
+\text{ for every }e,\theta\text{ as in (1)}.}
+\tag{4}
+\] This argument is integral. At odd primes eta vanishes, while the displayed torsion-freeness also holds integrally.
+
+To extract the top-cell class, consider the cofiber sequence \[
+S^{16}\xrightarrow{\eta}S^{15}\longrightarrow\Sigma^{15}C
+\xrightarrow{q}S^{17}\xrightarrow{\eta}S^{16}.
+\] Applying maps into \(C\) gives \[
+\pi_{16}C\xrightarrow{\eta}\pi_{17}C
+\xrightarrow{q^*}G_{15}(C).
+\tag{5}
+\] Omae's Lemma3.1 and Proposition4.5(3) give \[
+\pi_{16}C_{(2)}=\mathbb Z/4\{(\eta,\sigma^2)\},
+\qquad(\eta,\sigma^2)\eta=0.
+\tag{6}
+\] The odd-primary eta action is zero as well. Thus \(q^*\) in (5) is injective. If the map in (4) is made constant on its bottom cell by any nullhomotopy, it factors through \(q\), and the resulting top-cell class must be zero. Furthermore, different bottom-cell nullhomotopies change that top class only by the first map in (5), which is zero. The top-cell extraction is therefore uniquely zero, independent of that nullhomotopy.
+
+\subsection{Actual dimensions for the Stiefel quotients}\hypertarget{actual-dimensions-for-the-stiefel-quotients}{}\label{actual-dimensions-for-the-stiefel-quotients}
+
+Let \[
+V=U(11)/U(9),\qquad W=U(13)/U(11).
+\] Their suspended two-cell reflection models are respectively \[
+\Sigma^{19}C\longrightarrow V,
+\qquad
+\Sigma^{23}C\longrightarrow W.
+\tag{7}
+\] The first product cell in \(V\) has degree \(19+21=40\), and the first product cell in \(W\) has degree \(23+25=48\). The reflection maps and suspension comparisons are therefore injective isomorphisms in all degrees used below.
+
+Let \[
+x:S^{32}\longrightarrow V
+\] be the projected mixed C5 defect, and suppose that a chosen pure C5 relative filling provides a based nullhomotopy \[
+H:x\eta_{32}\simeq*.
+\tag{8}
+\] The pair \((x,H)\) gives the actual mapping-cone extension \[
+e_H:\Sigma^{32}C=S^{32}\cup_{\eta_{32}}e^{34}
+\longrightarrow V.
+\tag{9}
+\] No filling of \(x\) itself is required. The source in (9) has dimension34 and the target reflection source in (7) is18-connected, so the stable identification of (9) with an element of \(G_{13}(C)\) is in the injective range.
+
+The relative universal frame-action, after subtracting its restriction at the outside basepoint, has stable reduced cross-effect \[
+\Theta:\Sigma^5V\longrightarrow W.
+\tag{10}
+\] On the two-cell reflection models, its stable class is some \(\theta\in G_1(C)\): indeed \(19+5-23=1\). Nothing in the following argument requires knowing which element of this group it is. Combining (9) with (10) gives \[
+\Theta\Sigma^5e_H:\Sigma^{37}C\longrightarrow W.
+\tag{11}
+\] Replacing the universal outside \(S^5\) seed by its eta pullback precomposes (11) with the suspended eta on that smash factor: \[
+\Phi_H:\Sigma^{38}C\longrightarrow W.
+\tag{12}
+\] Stably this is exactly the map in (4), shifted by23. Hence \(\Phi_H\) is null. Its source has cells38 and40, so this stable nullhomotopy is an actual one in the safe range of \(W\).
+
+After nulling the bottom thirty-eight-cell, the top class lies in \(\pi_{40}W\). The shifted version of (5) is \[
+\pi_{39}W\xrightarrow{\eta}\pi_{40}W
+\xrightarrow{q^*}[\Sigma^{38}C,W].
+\tag{13}
+\] The first map is the zero map (6), under the natural reflection identification. Therefore the top forty-cell contribution extracted from (12) is uniquely zero. This includes any nullhomotopy choices already specified on the bottom cell, provided they represent the same based mapping-cone diagram.
+
+\subsection{Relation with the Toda formulation}\hypertarget{relation-with-the-toda-formulation}{}\label{relation-with-the-toda-formulation}
+
+The vanishing needed to construct a mixed projected cap holds integrally for every degree-one cross-effect, not just for the two-primary generator. The source cofiber exact sequence gives a surjection \[
+\pi_3C\xrightarrow{\pi^*}G_1(C),
+\] because \(\pi_1C=0\). Also \(\pi_3C=\mathbb Z/12\{i\nu\}\), by the sphere cofiber sequence. Hence every \(\theta\in G_1(C)\) is a multiple of \(i\nu\pi\). For arbitrary \(x\in\pi_{13}C\), its top collapse \(\pi x\) lies in \(\pi_{11}^S\cong\mathbb Z/504\). Multiplication by \(\nu\) vanishes on this whole group. At two, Omae's relation \((\eta,\zeta)\nu=0\), followed by top collapse, gives \(\zeta\nu=0\). At odd primes the target fourteen-stem has no torsion, so the product is zero automatically. Therefore \[
+\boxed{\theta x=0\quad
+\text{for every }\theta\in G_1(C),\ x\in\pi_{13}C.}
+\tag{14a}
+\] In particular no two-primary normalization or order-two hypothesis on the mixed C5 defect is needed to cap its projected transport.
+
+If one uses the standard two-primary generator \(\theta=i\nu\pi\), and writes the two-primary part of \(x\) as a multiple of \(c=(\eta,\zeta)\), this reduces to \[
+\theta x=i\nu\pi x=0
+\] by \(\nu\zeta=0\). It follows that \(\theta\Sigma e_H\in G_{14}(C)\) factors through its top cell as \[
+\theta\Sigma e_H=u\pi,
+\qquad u\in\pi_{16}C.
+\tag{14}
+\] The possible \(u\)'s are exactly the relevant Toda-bracket values \(\langle\theta,x,\eta\rangle\), with the chosen extension encoded by \(H\). Substituting the outside eta yields \(u\eta=0\) by (6). Equations (4)--(5) prove the same conclusion without choosing \(u\), and show explicitly that the top-cell class has no residual indeterminacy.
+
+This is consistent with the nonzero relation \(\langle c,\eta,2\rangle\ni i\rho\) in Omae's Proposition4.5(2). That relation warns that arbitrary eta-null data can contain secondary information. The argument here does not discard that information: it keeps the entire extension \(e_H\), then proves that its specific transport-and-outside-eta interaction has zero extracted top class for every such extension.
+
+\subsection{The exact geometric identification still required}\hypertarget{the-exact-geometric-identification-still-required}{}\label{the-exact-geometric-identification-still-required}
+
+There is an explicit two-disk model for the local comparison, which is useful when checking that identification. Choose a nullhomotopy \(N:C(S^{32}\wedge S^5)\to W\) of \(\Theta(x\wedge1)\), and retain \(H:CS^{33}\to V\) from (8). The two maps \[
+\Theta(H\wedge1),\qquad
+N\circ(C\eta_{32}\wedge1)
+\tag{15}
+\] have common domain \(CS^{33}\wedge S^5\simeq CS^{38}\) and agree on its boundary. In the second expression, \(C\eta_{32}:CS^{33}\to CS^{32}\) is the reduced cone on the eta map. Gluing these two disks with opposite orientations gives a map \(S^{39}\to W\), whose stable class is the \(u\) in (14). Replacing the outside identity of \(S^5\) by \(\eta_5:S^6\to S^5\) precomposes both disks in (15) by the same smash map. Their glued difference is therefore precisely \(u\eta_{39}\in\pi_{40}W\), which is zero by (6). This is a literal comparison of relative null disks; it does not interpret the inverse image of a ball under eta as another ball.
+
+The before-facet inclusion part cancels separately if a single nullhomotopy of the reflection inclusion \(\Sigma^{19}C\to W\) is used. Applying that fixed nullhomotopy to \(H\) gives a square between the before-cap pulled through \(C\eta\) and the inclusion of the pure relative filling. On the after-facet, subtracting this same inclusion part leaves exactly (15). Thus the only required geometric statement is that the actual projected before/after pair uses these two relative operations, with the inactive absorption corridor invisible under the projection.
+
+For a local before/after pair of C5 facets, the desired identification is that the pure projected facet filling and its lower mixed boundary form the cone diagram (9), and that the difference of placing this relative filling before or after the outside seed is the reduced frame-action (10). If this is proved on the actual rigid-block collar, relative to every lower C4 face and angular deletion face, then the local central contribution is exactly (12) and is zero by the lemma.
+
+To deduce the complete six-field central vanishing, one must additionally prove that the full projected P6 boundary decomposes into these paired local contributions and a part that is an ordinary eta pullback from \(\pi_{39}W\). The latter part would also vanish by (6). Pairwise disjoint correction-support cylinders may permit this excision, because all five-element label sets intersect, but disjointness alone is not a proof of the boundary decomposition. In particular this note does not assert the existence of missing mixed C5 fillers, and it does not replace a fixed-face comparison by a free homotopy of abstract quotient groups. The required global and relative identification is proved in Sections~\ref{the-direct-two-disk-comparison} and \ref{relative-excision-naturality-and-addition-of-the-local-differences}.
+
+\subsection{Primary evidence and dependency status}\hypertarget{primary-evidence-and-dependency-status}{}\label{primary-evidence-and-dependency-status}
+
+The cofiber facts used in (3), (5), and (6) are direct stable exact-sequence statements. The source generator and eta annihilation in (6) are Omae's Lemma3.1 and Proposition4.5(3), printed pp.151 and154, in *Stable self-homotopy groups of complex projective plane*, \url{https://doi.org/10.18926/mjou/33601} . The same primary paper gives \(G_1(C)_{(2)}=\mathbb Z/2\{i\nu\pi\}\) and \(G_2(C)_{(2)}=\mathbb Z_{(2)}\) in Theorem1.1, although the proof above needs only the torsion-freeness derived directly in (3).
+
+The finite reflection model and its naturality are given in \href{../../notes/unstable-bundle-topology/unitary_inclusion_thirty_three/main.pdf\#nameddest=lem:stiefel}{the natural Stiefel-space reduction}. The actual frame-action descent and its identification with relative disk placements are proved in Sections~\ref{low-dimensional-inclusion-and-the-reduced-action}, \ref{the-direct-two-disk-comparison} and \ref{relative-excision-naturality-and-addition-of-the-local-differences}. These geometric statements are required alongside this lemma; the stable algebra alone does not establish them.
+
+\section{Projected paired C5 punctures and the six-field central class}\hypertarget{result-projected-paired-c5-punctures-and-the-six-field-central-class}{}\label{result-projected-paired-c5-punctures-and-the-six-field-central-class}
+
+This geometric construction uses the mixed families through C4, including Section~\ref{mixed-four-field-integral-absorption}, the pure C5 inclusion-surjectivity theorem and the subgroup-relative C4/C5 transports. It proves vanishing of the central six-field obstruction after projection to \(U(13)/U(11)\). It does not construct a full mixed six-field unitary family or assume that the nonzero mixed C5 quotient vanishes.
+
+The argument constructs a mixed \textbf{projected} boundary by capping punctures in a two-frame space. A direct two-disk comparison identifies every difference from an actual pure boundary as an eta product in the stable sixteenth stem of the eta cofiber. That product is zero.
+
+\subsection{Fixed notation and the lower data}\hypertarget{fixed-notation-and-the-lower-data}{}\label{fixed-notation-and-the-lower-data}
+
+Label the distinguished universal angular variable by \(0\), and the five other variables by \(1,\ldots,5\). The mixed angular product is \[
+K_{\mathrm m}=S^5_0\times\prod_{j=1}^5S^6_j.
+\] The universal seed \(v_0:S^5\to S^5\) has degree one; it will be represented as constant on specified support neighborhoods. Each other seed is a representative of \(\eta_5:S^6\to S^5\). Let \[
+W=U(13)/U(11),\qquad W_{\mathrm{low}}\simeq\Sigma^{23}C\eta.
+\] The inactive \(U(11)\) fixes the standard two-plane belonging to label \(0\). The quotient map is denoted by \(q_0\).
+
+Make the support choices before constructing any lower family. Fix the suspended Hopf map in the distinguished pullback coordinate, the finitely many regular-value balls that will support the mixed C5 punctures, embedded spanning disks for their fiber circles, and small six-ball neighborhoods of those disks. Choose the degree-one universal seed \(v_0\) constant on the needed target neighborhoods, and reserve the other angular support balls. The detailed existence argument appears below in the eta-enlargement section. At this point all these maps and neighborhoods are fixed. Only then construct the lower families and the puncture classes \(x_j\). Thus the later enlargement argument makes no change to a seed or to already fixed lower data.
+
+Use constant-seed regions for every own angular coordinate of a puncture. For each label other than \(0\), represent its eta map with essential support in a small angular ball disjoint from the finitely many reserved puncture and correction balls. This based compression preserves the eta class. Thus all five elementary operations belonging to \(I_j\) are the identity throughout its puncture support; after enlargement, (10) retains this assertion for label \(0\) as well. The intrinsic lower paths and fillers are not assumed constant there. On a paired puncture support, the old ordered elementary reference is consequently the identity and the global ordered reference is precisely the single outside operation, independently of its ordering. This also removes a possible variable-reference action in the mirrored quotient argument.
+
+Fix the common ordered reference full trivialization with label \(0\) processed last. Dividing a full family by this reference gives a globally defined target unitary matrix. The quotient \(q_0\) of this matrix is globally defined even though the universal hyperplane bundle has no global frame. Wherever \(v_0\) is the base last column, the reference fixes the standard \(0\)-plane, and \(q_0\) has the literal surviving-frame interpretation used below.
+
+Use the coherent correction-free pure hierarchy described in the next section for subsets of \(\{1,\ldots,5\}\). Then construct the mixed families containing \(0\), on at most four labels, using those fixed pure families on their proper faces. They have strict angular deletion. Mixed C3 corrections fix the buffer and therefore have strict outside transport. Mixed C4 corrections have the required one-outside transports and the required two-outside product repair in the subgroup \(U(11)\). The pure five-label family on \(\{1,\ldots,5\}\) is obtained using the known C5 inclusion surjection, and its absorption gauge has the previously proved transport past the universal outside seed. These are precisely the proper-family and local-transport inputs in the earlier disjoint-support boundary assembly. In particular, there is no pure C4 absorption gauge that silently requires transport past universal label \(0\).
+
+For each mixed five-label set \[
+I_j=\{0,\ldots,5\}\setminus\{j\},\qquad j=1,\ldots,5,
+\] the proper data prescribe its C5 boundary and its angular fat-wedge family. We do not suppose that this mixed C5 boundary admits an inactive absorption.
+
+\subsection{A coherent correction-free pure hierarchy}\hypertarget{a-coherent-correction-free-pure-hierarchy}{}\label{a-coherent-correction-free-pure-hierarchy}
+
+Fix the order \(1<2<3<4<5\). For each pure pair \(i<j\), choose and store a mixed pair path with label \(i\) universal and label \(j\) eta. Define its pure path by eta pullback in label \(i\). The mixed path exists by \(\pi_{11}U(5)=0\).
+
+For a pure triple \(J\), use its least label as the universal one. Its mixed pair paths containing that label are exactly the stored paths just chosen; the remaining pair uses the already fixed pure path. Store a mixed C3 filler with buffer-fixing absorber \(w_J=0\) or \(4g_J\in\pi_{18}U(4)\). Fix once a based nullhomotopy of \(w_J\eta\) inside \(U(4)\), which exists by this divisibility. Pull the mixed filler back by eta and remove the pulled-back correction using that fixed nullhomotopy. This defines the pure C3 filler with the chosen pair edges and no correction gauge.
+
+For a pure quadruple \(I\), let \(i=\min I\). Construct its mixed C4 boundary with \(i\) universal. Every triple containing \(i\) uses the very same stored mixed C3 filler used to define that pure triple; the triple omitting \(i\) uses its already fixed pure C3 filler. Pull this boundary back by eta in coordinate \(i\), and remove each \(w_J\eta\) through its previously fixed \(U(4)\) nullhomotopy. These nullhomotopies fix the buffer and commute pointwise with every outside operation. Their disjoint support convention makes their contextual modifications compatible. The resulting boundary is exactly the boundary prescribed by the already fixed pure triples, not an independently re-chosen collection of homotopic faces.
+
+Its top class is the eta product of a class in \(\pi_{25}U(9)\), up to the null changes just specified. The independently proved integral map \[
+\eta:\pi_{25}U(9)\longrightarrow\pi_{26}U(9)
+\] is zero. Hence the pure C4 boundary admits a filler with no absorption gauge. Choose one such filler for each quadruple. This produces a single coherent pure hierarchy on all subsets of \(\{1,\ldots,5\}\) through size four. The construction is also available with all facet prescriptions reflected for the reverse argument.
+
+Only after fixing this hierarchy construct the mixed C3 and C4 families containing the globally distinguished label \(0\). Every pure proper face is now a previously fixed family, while the mixed absorbers and their transports are chosen once on their respective labels. Thus all remaining C3 and C4 correction labels contain \(0\), and their outside labels in the six-field mixed problem are eta labels. The issue of an unnormalized pure C4 gauge crossing a universal seed is absent.
+
+\subsection{Puncturing a mixed C5 family}\hypertarget{puncturing-a-mixed-c5-family}{}\label{puncturing-a-mixed-c5-family}
+
+The relative pair for \(I_j\) is \[
+\left(K_{I_j}\times P_5,\ 
+K_{I_j}\times\partial P_5\ \cup\
+\operatorname{FW}(K_{I_j})\times P_5\right).
+\] It has one relative cell of dimension \[
+5+4\cdot6+4=33.
+\] Remove a small open ball from the interior of this relative cell. A radial retraction of the punctured characteristic ball onto its outer boundary extends the already prescribed family over the complement of the removed ball. Thus an actual mixed unitary C5 family exists on this punctured domain.
+
+Choose the puncture as a product ball with corners \[
+B_0^{\,5}\times B_{I_j\setminus\{0\}}^{\,24}
+      \times B_P^{\,4},
+\tag{1}
+\] rounded if desired. All angular balls avoid the angular basepoints. Choose the radial retraction so one inner boundary point maps to the fixed identity reference point on the outer boundary. The normalized inner boundary then gives a based class in \(\pi_{32}U(11)\). Project to the two-frame space for the distinguished \(0\)-block: \[
+Z_j=U(11)/U(9),\qquad
+Z_{j,\mathrm{low}}\simeq\Sigma^{19}C\eta.
+\] The puncture class becomes \[
+x_j:S^{32}\longrightarrow Z_{j,\mathrm{low}}.
+\tag{2}
+\] A collar implements the cellular approximation into the low model. The next cell of \(Z_j\) has dimension forty, so this approximation is valid for the sphere in (2) and for the later thirty-four-dimensional relative filling.
+
+Choose all five puncture supports disjoint from one another and from the elementary correction supports. Reserve disjoint small balls for distinct labels in each common angular coordinate. The size-five puncture label meets every correction label of size at least three in at least two coordinates. This extra common coordinate will retain support separation even after enlarging the \(0\)-coordinate support under eta pullback.
+
+The partial P6 boundary is now built by the existing relative collar construction. On each \(5|1\) or \(1|5\) facet, use the corresponding punctured C5 family; every C4 contextual transport is attached in its existing boundary collar. All those correction modifications have angular supports disjoint from the punctures. Thus they introduce no further holes. The sole missing regions are the two copies of (1) for each \(I_j\), with the outside \(j\)-angular variable retained.
+
+This assertion only uses the C5 families on their punctured domains. It does not invoke an unproved mixed C5 filler.
+
+\subsection{The two appearances of a puncture}\hypertarget{the-two-appearances-of-a-puncture}{}\label{the-two-appearances-of-a-puncture}
+
+Work on the support of the \(I_j\) puncture, where the distinguished seed \(v_0\) is the base seed. Write \[
+\mathbb C^{11}=R\oplus 0\oplus L,
+\qquad \dim_{\mathbb C}R=8,\quad \dim_{\mathbb C}0=2.
+\] Adding the outside two-plane \(j\) gives \(\mathbb C^{13}\). Let \(e_0\) be the standard two-frame in the \(0\)-plane.
+
+The actual frame action is \[
+A:Z_j\times S^5\longrightarrow W,\qquad
+A([h],[g])=g\,h(e_0).
+\tag{3}
+\] Here \(h\in U(R\oplus0\oplus L)\) and \([g]\in U(j\oplus L)/U(j)\). The map descends because right multiplication of \(h\) by \(U(R\oplus L)\) fixes \(e_0\), and right multiplication of \(g\) by \(U(j)\) commutes with \(h\) and fixes \(e_0\).
+
+The two contextual placements of the punctured C5 family are before and after the outside operation. After dividing by their common ordered reference, their projected hole boundaries are exactly \[
+i\,x_j,\qquad A(x_j,g),
+\tag{4}
+\] where \(i:Z_j\to W\) is the block inclusion. There is no extra moving-frame term. On this support the \(0\)-operation is the identity, and every ordered elementary reference involving only the other labels fixes \(e_0\); right multiplication by such a reference disappears on taking the \(0\)-frame. The intrinsic C5 partial family itself need not be constant.
+
+On the angular face \(j=*\), the two expressions in (4) are equal. If any coordinate of \(I_j\) is based, the localized puncture is absent. These are the exact deletion identities needed for the global cap construction.
+
+\subsection{Low-dimensional inclusion and the reduced action}\hypertarget{low-dimensional-inclusion-and-the-reduced-action}{}\label{low-dimensional-inclusion-and-the-reduced-action}
+
+The old low model has cells in degrees nineteen and twenty-one, whereas \(W\) is twenty-two-connected. Therefore \[
+i|_{Z_{j,\mathrm{low}}}\simeq *.
+\] Fix a based nullhomotopy \(J\). It is unique up to based homotopy relative endpoints at this dimension, since the suspension of the old low model still has dimension at most twenty-two.
+
+The restrictions of (3) are \(A(z,*)=i(z)\) and \(A(*,s)=*\). Using \(J\) on the first wedge summand, the homotopy extension property reduces (3) to a map on the smash: \[
+\Theta:Z_{j,\mathrm{low}}\wedge S^5\longrightarrow W.
+\tag{5}
+\] It represents a stable degree-one self-map of \(C\eta\): \[
+\Theta\in[\Sigma^{24}C\eta,\Sigma^{23}C\eta].
+\]
+
+For every \(x_j\) in (2), \[
+\Theta(x_j\wedge1_{S^5})=0
+       \quad\text{in }\pi_{37}W.
+\tag{6}
+\] At two, Omae's degree-one endomorphism group is generated by \(i\nu\pi\), while \((\pi_{13}C\eta)_{(2)}\) is generated by \((\eta,\zeta)\). Equation (6) is therefore the relation \(\nu\zeta=0\). At odd primes \(\pi_{14}C\eta\) is zero. The unknown coefficient of the geometric action (5) is irrelevant.
+
+Fix a based nullhomotopy \(N_j\) of (6). All maps here may be taken in the actual Stiefel space: \(W\) is twenty-two-connected, the relevant dimensions are at most forty, its first omitted product cell is forty-eight, and Freudenthal is injective through degree forty-four.
+
+\subsection{Capping the mixed projected boundary}\hypertarget{capping-the-mixed-projected-boundary}{}\label{capping-the-mixed-projected-boundary}
+
+On the \(j|I_j\) puncture, use the cap supplied by \(Jx_j\), independent of the outside variable.
+
+For the other puncture, consider the relative extension problem \[
+\left(D^{33}\times S^5,\
+ (S^{32}\times S^5)\cup(D^{33}\times\{*\})\right).
+\tag{7}
+\] On \(S^{32}\times S^5\) the required map is \(A(x_j,g)\). On \(D^{33}\times\{*\}\) it is the same \(Jx_j\) cap used on the first puncture. The two prescriptions agree on the intersection. After removing the common inclusion part using \(J\), the sole obstruction to extending (7) is (6). The chosen \(N_j\) gives the extension.
+
+Now precompose the outside variable by its actual eta seed \(S^6_j\to S^5\). This produces the required cap over \(D^{33}\times S^6_j\). It is a cap in \(W\), not an asserted unitary filling in the subgroup required for a mixed C5 construction.
+
+The caps are made on disjoint supports. They agree with the existing partial boundary on their collars and agree with each other when the outside coordinate is based. Hence they give an actual mixed projected boundary on \(K_{\mathrm m}\times\partial P_6\).
+
+Its angular fat-wedge extension is equally explicit. On \(j=*\), use the capped punctured \(I_j\) family, pulled back by the parameter-deletion map \(d_{I_j}:P_6\to P_5\). The rigid-block interval chart makes this the same reference family at both contextual ends. If a second coordinate in \(I_j\) is based, the puncture support and its cap disappear, leaving the fixed mixed C4 deletion family. On \(0=*\), every mixed puncture disappears, leaving the existing pure C5 family. Thus all intersections of angular based faces agree literally.
+
+The mixed projected construction therefore determines a relative top class \[
+\alpha\in\pi_{39}W,
+\qquad 39=(5+5\cdot6)+4.
+\tag{8}
+\] No full mixed unitary P6 boundary or mixed C5 absorption has been used.
+
+\subsection{Eta pullback of a puncture: the geometric enlargement}\hypertarget{eta-pullback-of-a-puncture-the-geometric-enlargement}{}\label{eta-pullback-of-a-puncture-the-geometric-enlargement}
+
+The inverse image of (1) under eta in the \(0\)-coordinate is generally not a ball. This point must be addressed before comparing actual pure fillers with the projected caps.
+
+Here are the geometric choices made before the lower construction. Use the suspended Hopf representative \(\eta_5:S^6\to S^5\), and place each \(B_0\) around a regular value. Its inverse image is a framed tubular neighborhood \(S^1\times D^5\). The finitely many fiber circles bound pairwise disjoint embedded two-disks in \(S^6\): the ambient sphere is simply connected, and general position makes the disks embedded and disjoint because \(2+2<6\). Extend each disk slightly beyond its boundary circle. A sufficiently small closed regular neighborhood is a six-ball \(N_0\) containing the entire corresponding tubular inverse image in its interior.
+
+Only unframed spanning disks are required. The original normal framing of the fiber circle need not extend over a spanning disk. That framing is retained in the collapse map \[
+N_0/\partial N_0\longrightarrow B_0/\partial B_0,
+\tag{9}
+\] and (9) represents the nonzero eta class.
+
+At that initial stage choose the universal degree-one seed \(v_0\) constant on a neighborhood of the union of the \(B_0\)'s and the images under eta of these spanning disks. This is possible: those finitely many two-dimensional images and sufficiently small balls miss a point of \(S^5\), and a degree-one representative can have its essential support in a small ball about that point. Shrink the regular neighborhoods \(N_0\) so that \[
+v_0\eta_5=*
+\quad\text{throughout every }N_0.
+\tag{10}
+\] The resulting pure seed is still in the eta homotopy class.
+
+Replace the pulled-back puncture by the larger product ball \[
+N_0^{\,6}\times B_{I_j\setminus\{0\}}^{\,24}
+             \times B_P^{\,4},
+\tag{11}
+\] which is a thirty-four-ball. Outside (11), the mixed partial family can be pulled back literally. Excision, together with the retained Pontryagin--Thom collapse (9), says that its attaching sphere has class \[
+x_j\eta_{32}:S^{33}\longrightarrow Z_j.
+\tag{12}
+\] A based collar homotopy puts the attaching map into this representative. This is an induced top-cell statement, not an identification of an eta inverse image with a disk.
+
+There is also an unstable relative-excision justification, needed before using the actual unitary inclusion surjection. Let \(B_{\mathrm m}=K_{I_j}\times P_5\) and let \(A_{\mathrm m}\) be its prescribed boundary plus angular fat wedge. The pair has one relative thirty-three-cell and is thirty-two-connected. Since \(B_{\mathrm m}\simeq K_{I_j}\) is four-connected, \(A_{\mathrm m}\) is four-connected as well; hence \((CA_{\mathrm m},A_{\mathrm m})\) is five-connected. Homotopy excision identifies \[
+\pi_k(B_{\mathrm m},A_{\mathrm m})
+ \cong \pi_k(B_{\mathrm m}/A_{\mathrm m})
+\quad(k<37).
+\] In particular, the pure relative characteristic class in degree thirty-four is determined by its quotient eta. It is the relative composite of the mixed characteristic cell with eta, and the boundary homomorphism makes its actual attaching sphere the mixed attaching sphere precomposed by \(\eta_{32}\). Applying the boundary unitary family gives \(\widehat\kappa_5\eta_{32}\) in the actual \(\pi_{33}U(11)\); projection gives (12). This step does not assume stable injectivity for a unitary target.
+
+Enlarging the \(0\)-coordinate support does not destroy separation from the other correction supports. The label \(I_j\) meets every label of size at least three in at least two coordinates, so one can use a common coordinate other than \(0\) to preserve disjointness. The other angular balls are unchanged. The same observation separates different enlarged punctures if needed.
+
+\subsection{Actual pure C5 fillers and the invisible inactive corridor}\hypertarget{actual-pure-c5-fillers-and-the-invisible-inactive-corridor}{}\label{actual-pure-c5-fillers-and-the-invisible-inactive-corridor}
+
+Choose all pure families on at most four labels to be the literal eta pullbacks of the mixed families when their label set contains \(0\). Keep the original pure families for label sets not containing \(0\). The strict angular deletion of the mixed families makes this a coherent pure lower system. Pulled-back lower gauges may be retained; they need not first be erased.
+
+The surjection of \href{../../notes/unstable-bundle-topology/unitary_inclusion_thirty_three/main.pdf\#nameddest=thm:main}{the degree-thirty-three unitary-inclusion theorem} is \[
+\pi_{33}U(9)\longrightarrow\pi_{33}U(11)
+\tag{13}
+\] permits absorption of the pure C5 top class for each \(I_j\). Choose its distinguished absorption facet to be \[
+(I_j\setminus\{0\})\,|\,0.
+\] Choose the absorption gauge in a small angular ball inside (11), where (10) holds. Join that facet support to the interior puncture by a thin parameter corridor. If \(h\) is the normalized full-family matrix, carry the corridor as right multiplication \[
+h\longmapsto h\gamma,\qquad \gamma\in U(9).
+\tag{13a}
+\] Then its projection is unchanged pointwise: \(h\gamma(e_0)=h(e_0)\). An arbitrary left multiplier in \(U(9)\) would not have this property.
+
+At the outer facet, the distinguished seed is based and the first-block family acts only on \(I_j\setminus\{0\}\) and the buffer. Hence \(h\) itself lies in the inactive \(U(9)\). The right change (13a) is therefore the permitted fixed-target left gauge \(h\gamma h^{-1}\in U(9)\) there. Its ordinary inclusion class is the class of \(\gamma\): contract \(h\) on the small contractible support patch, retaining the boundary where \(\gamma=1\), and then contract the constant conjugation. In the interior of the corridor the left target multiplier may lie in the conjugated subgroup \(hU(9)h^{-1}\); that interior has no surviving-frame restriction. The right-fiber formula (13a) is what preserves the projection.
+
+The corridor is a cylinder carrying the gauge from one end to the other. It does not require the gauge to be nullhomotopic in \(U(9)\).
+
+At the interior end, the inserted inclusion image cancels the absolute \(U(11)\) attaching class by (13), so the enlarged puncture can be filled by an actual pure C5 full family. Off the corridor and puncture, retain the literal pulled-back partial family.
+
+By (13a), the local projection \(U(11)\to Z_j\) kills the corridor change pointwise. Consequently the projected filling is a genuine based nullhomotopy \[
+H_j:C S^{33}\longrightarrow Z_j,
+\qquad H_j|_{S^{33}}=x_j\eta_{32}.
+\tag{14}
+\] This is a projected relative filling. No absolute nullhomotopy of the uncorrected mixed class composed with eta is asserted.
+
+The actual placements also make the P6 contextual route invisible after projection. Write \(R=I_j\setminus\{0\}\). On the composition facet \(R|0j\), the two families are \(F_{0j}\delta F_R\) and \(F_{0j}F_R\), with \(\delta\) the outer inactive gauge. Both have exactly the same \(0\)-frame because \(F_R(e_0)=\delta(e_0)=e_0\). No constancy of the intrinsic pair path \(F_{0j}\) is required. On the transit facet \(Rj|0\), the entire first-block family and its subgroup-relative transport act on \(R,j,L\) and fix \(e_0\); the final \(0\)-operation is the identity on this support. The ordered reference fixes \(e_0\) there as well. Thus the global quotient kills these contextual changes pointwise by their actual placement, not merely because one multiplier belongs to an inactive group.
+
+For the puncture-interior right change (13a), its before/after outside placements have the same old frame and hence the same new frames by (3). Thus the actual pure P6 boundary and the pullback of the mixed projected boundary agree off the paired puncture regions after projection. This is precisely the off-hole agreement needed in the next comparison.
+
+\subsection{The direct two-disk comparison}\hypertarget{the-direct-two-disk-comparison}{}\label{the-direct-two-disk-comparison}
+
+Suppress \(j\) from the notation. The reduced action applied to the projected pure filling gives a map \[
+\Theta(H\wedge1_{S^5}):C S^{38}\longrightarrow W.
+\tag{15}
+\] The chosen nullhomotopy \(N\) of \(\Theta(x\wedge1_{S^5})\), pulled back by the cone of \(\eta_{32}\wedge1_{S^5}\), gives another map \[
+N\circ C(\eta_{32}\wedge1_{S^5}):
+ C S^{38}\longrightarrow W.
+\tag{16}
+\] Their boundary maps are the same: both restrict to \(\Theta(x\eta_{32}\wedge1_{S^5})\). Gluing (15) and (16) with opposite disk orientations therefore gives an actual class \[
+u\in\pi_{39}W.
+\tag{17}
+\]
+
+This glued pair is exactly the reduced local difference between the projected actual pure C5 filler and the pulled-back mixed cap. The terms from the unreduced inclusion \(i\) cancel through the same homotopy \(J\) applied to \(H\). In particular, the comparison also supplies the homotopy of the two angular-deletion extensions when the outside coordinate is based. It does not compare only the boundary maps while forgetting their fat-wedge fillings.
+
+For the actual outside seed, replace \(S^5\) in both disks by \(S^6\) using \(\eta_5\). The same map is precomposed on both disks. Gluing is therefore natural, and the actual local top difference is \[
+d=u\eta_{39}\in\pi_{40}W.
+\tag{18}
+\] This is a geometric identification of the two disks, not an inference from their dimensions.
+
+Equivalently, (14) and \(x\) define an extension \[
+e:\Sigma^{32}C\eta\longrightarrow\Sigma^{19}C\eta.
+\] The two-disk comparison extracts the top-cell class from \(\Theta e\), and the outside eta acts on that extracted class. This is the mapping-cone interpretation of (18). If one formulates the comparison only as a stable cone equation, the top-cell extraction is still unique: its kernel is \[
+\eta\,\pi_{39}W=0,
+\] as checked next. Thus collar or cellular-approximation choices cannot add an unrecorded top-cell term.
+
+\subsection{Relative excision, naturality, and addition of the local differences}\hypertarget{relative-excision-naturality-and-addition-of-the-local-differences}{}\label{relative-excision-naturality-and-addition-of-the-local-differences}
+
+These comparisons are made for the entire relative pair \[
+\left(K\times P_6,\
+K\times\partial P_6\ \cup\operatorname{FW}(K)\times P_6\right),
+\] which has one relative top cell. Its characteristic boundary gives the obstruction connecting map. The natural once-suspended splitting of a product of based spheres separates its full angular-smash component from every proper angular component. The induced map in the distinguished coordinate is precisely the suspended eta map; it does not mix proper angular components into the full component.
+
+All characteristic boundaries, their relative homotopies, and the excision diagrams have dimension at most forty-one. Since \(W\) is twenty-two-connected, stabilization is bijective on these mapping problems. We may therefore compute the obstruction connecting maps and the excision differences in the stable category and then return to the actual Stiefel space. In particular, the pullback of (8) has top class exactly \(\alpha\eta_{39}\). There is no additional unstable product term hidden in this naturality assertion.
+
+After projection, the invisible corridors give agreement off the enlarged paired punctures. The inclusion homotopy \(J\) applied to each \(H_j\) supplies the same comparison on the outside-based face, so that this is agreement of relative pairs, including their fat-wedge extensions. Excision now expresses the global change as the sum of the local glued-sphere classes (18), with the boundary orientation signs. Their supports are disjoint, and the stable mapping groups are abelian. This proves the asserted sum formula without assuming that an eta inverse image itself is a cell or that the fat-wedge fillings were identical before comparison.
+
+Concretely, write \(B=K_{\mathrm p}\times P_6\) and \(A=K_{\mathrm p}\times\partial P_6\cup\operatorname{FW}(K_{\mathrm p})\times P_6\). Then \(B/A=S^{41}\), and the obstruction is the stable connecting class in \(\pi_{40}W\). Over one rigid five-label support, the excision piece is \[
+C=D^{34}\times S^6_j\times I_{\mathrm{scale}},
+\] with relative boundary \[
+D=(\partial D^{34}\times S^6_j\times I_{\mathrm{scale}})
+\cup(D^{34}\times S^6_j\times\partial I_{\mathrm{scale}})
+\cup(D^{34}\times\{*\}\times I_{\mathrm{scale}}).
+\] The last term is the angular-deletion comparison, not an omitted boundary face. The quotient is \[
+C/D=S^{34}\wedge S^6\wedge S^1=S^{41}.
+\] The two end disks are the paired facet comparisons, the artificial side is fixed, and the outside-based side is the homotopy supplied by \(JH_j\). Its connecting class is exactly (18). Disjoint excision pieces therefore give the claimed additive global difference, including all fat-wedge terms.
+
+\subsection{The stable vanishing and the central conclusion}\hypertarget{the-stable-vanishing-and-the-central-conclusion}{}\label{the-stable-vanishing-and-the-central-conclusion}
+
+Omae's cofiber calculation gives \[
+\pi_{39}W\cong\pi_{16}C\eta
+ =\mathbb Z/4\{(\eta,\sigma^2)\},
+\] and the eta composition is zero: \[
+\eta_*:\pi_{39}W\longrightarrow\pi_{40}W,
+\qquad \eta_*=0.
+\tag{19}
+\] Equation (19) is the zero map; the target group is not being asserted zero. This is the eta-annihilation statement proved from Omae's Lemma3.1 and Proposition4.5 in Section~\ref{stable-algebra-statement}. There are no odd-primary components in this source.
+
+Every local difference (18) is consequently zero, for every choice of \(H\) and \(N\). The supports of the different \(I_j\) comparisons are disjoint, so their global change is the sum of these local classes. No interaction between distinct missing-face repairs is introduced.
+
+The eta pullback of the mixed projected class (8) is also zero by (19): \[
+\alpha\eta_{39}=0.
+\] The actual pure projected boundary differs from that pullback only by the local differences (18), including the corresponding fat-wedge comparison. Hence its full relative top obstruction is zero: \[
+\boxed{q_{0*}(\kappa_6)=0\in\pi_{40}(U(13)/U(11)).}
+\tag{20}
+\] By the homotopy exact sequence, \[
+\kappa_6\in
+\operatorname{im}[\pi_{40}U(11)\longrightarrow\pi_{40}U(13)].
+\tag{21}
+\]
+
+Equation (21) is the required central inactive-absorption statement. The earlier exact computation that the cokernel is \(\mathbb Z/20\) remains relevant: it shows why a general surjectivity assertion would have been false. The proof here places the particular geometric six-field class in the inclusion image by its paired-facet structure.
+
+After choosing an absorber from (21), the usual small angular support and inactive-facet insertion gives the final full P6 filling, retaining the prescribed surviving frame. The resulting module comparison requires this projected-boundary proof together with the support verification, including the concrete reverse construction below.
+
+\subsection{The mirrored construction and reverse surviving frames}\hypertarget{the-mirrored-construction-and-reverse-surviving-frames}{}\label{the-mirrored-construction-and-reverse-surviving-frames}
+
+The reverse construction is performed before inversion, with the same original elementary isomorphisms \(\sigma_i\) and the same fixed target blocks. Use the reflected ordered-scale coordinates \[
+z_i^{\mathrm{rev}}=5-z_i.
+\] Their blowdown retains the first ordered block. Regenerate the lower families with the reflected facet prescriptions; do not invert a completed forward family and assume its support condition changes automatically.
+
+A reverse C5 absorption for \(I_j\) is inserted on \[
+0\,|\,(I_j\setminus\{0\})
+\] as a fixed-target postcomposition in the later \(U(9)\). For this construction use the left homogeneous-space quotients, identified with the same two-frame models by \[
+q_0^{\mathrm L}(h)=h^{-1}(e_0),\qquad
+U(11)\backslash U(13)\cong W,
+\] and similarly \(U(9)\backslash U(11)\cong Z_j\). A left inactive multiplier is now invisible pointwise: \[
+q_0^{\mathrm L}(\gamma h)=h^{-1}\gamma^{-1}(e_0)
+                         =h^{-1}(e_0).
+\] Carry the reverse corridor by this actual fixed-target left multiplication. Its outer-facet placement is the prescribed reverse gauge, and its interior remains in the same quotient fiber. There is no false assertion that a left inactive multiplier preserves the forward right quotient.
+
+The one-outside contextual route is the reflection of the forward route: the transport is made after the distinguished \(0\)-block, in the later \(U(11)\), and is followed by the literal composition facet. Its changes are left inactive multipliers, corresponding to target postcomposition, and therefore remain invisible under \(q_0^{\mathrm L}\). Path reversal changes orientation or commutator signs but retains the same subgroup and endpoint conditions.
+
+Choose the reverse ordered reference with label \(0\) first. All own elementary seeds are based on every puncture support, so the old reference is the identity and the global reference is just the outside operation \(g\), with no residual reference factor. The paired C5 facets \(I_j|j\) and \(j|I_j\) exchange roles. Their normalized matrices are still \(h\) and \(g h g^{-1}\). Their left-quotient frames are \[
+h^{-1}(e_0),\qquad
+(g h g^{-1})^{-1}(e_0)=g h^{-1}(e_0).
+\] Thus their projected boundaries are exactly \(ix_j^-\) and \(A(x_j^-,g)\), with their order reversed. The same action (3) descends through the original right stabilizer of the outside operation. No descent assertion for a different formula involving \(g^{-1}\) is needed. The reverse puncture \(x_j^-\) is an arbitrary element of the same group \(\pi_{13}C\eta\), and the action-null calculation holds for every such element.
+
+Thus the reflected caps give a mixed projected class \(\alpha^-\in\pi_{39}W\). The comparison of the reverse pure fillings is the same pair of disks (15)--(16), possibly with opposite gluing orientation, and its actual outside-eta value is \(\pm u^-\eta_{39}=0\). On homotopy groups the left quotient map is the forward quotient composed with inversion, which induces multiplication by \(-1\). Its zero kernel is therefore the same inclusion image. The reverse central class satisfies the same conclusion as (21).
+
+Insert its central \(U(11)\) absorber as a fixed-target postcomposition inside the facet \[
+0\,|\,\{1,\ldots,5\}.
+\] It acts only on the later five target blocks and the buffer. After extending the full family, invert it. An input in the first surviving \(0\)-block has zero coordinates in every later target block and in the buffer, so this inactive inverse gauge fixes that input exactly.
+
+More generally, on a reflected facet \(A|B\), the first block \(A\) survives. Every contextual correction placed after its pure lower family acts in the later \(B\)-blocks and their buffer. Under inverse application, those later operations receive zero before the pure inverse family on \(A\) is applied. The surviving reverse columns are therefore exactly those of that fixed first-block inverse family. This checks the contextual \(1|5\) facets and the product facets \(2|4\), \(3|3\), and \(4|2\); the \(5|1\) facets retain the pure first C5 family. Shared lower faces have the same reflected prescriptions, and angular deletion remains literal.
+
+The norm-one blowdown argument then gives continuity of the reverse uncut module map: all discarded source components vanish in norm, while the retained first-block columns are independent of the collapsed angular variables and earlier scale data. The reverse one-buffer conclusion uses this separate support argument, in addition to the central group calculation.
+
+\subsection{What the proof uses and avoids}\hypertarget{what-the-proof-uses-and-avoids}{}\label{what-the-proof-uses-and-avoids}
+
+The missing mixed C5 class need not vanish and need not be proved two-torsion. Only its projected puncture \(x\), the action null \(\Theta x=0\), and the actual pure inactive absorption (13) are used. The mixed cap construction takes place in a Stiefel quotient, so it does not contradict the exact nonzero mixed C5 inactive quotient.
+
+The point-set constructions preserve all fixed lower faces. Punctures and gauge corridors lie in interiors of their assigned relative cells; collars implement each homotopy before gluing. The full angular fat-wedge prescription is supplied by the common inclusion cap \(Jx\), with literal agreement on its intersections. Framed eta inverse images are enlarged using unframed spanning disks, while the original framing remains in the collapse map and therefore retains the eta obstruction.
+
+The primary stable inputs are Omae's Theorem 1.1, Lemma 3.1, Lemma 2.2, and the eta-null coextension recorded in Proposition 4.5, \url{https://doi.org/10.18926/mjou/33601} . The distinction between the two-primary table and the integral conclusions is retained in the arguments above. The subgroup-relative transport inputs are Sections~\ref{result-the-c4-two-outsider-product-defect-vanishes-in-u-11} and \ref{result-eta-kills-every-stabilized-last-column-from-pi32-u9}, together with \href{../additional-results/torsion-coherence-and-local-gauges/main.pdf\#nameddest=result-vanishing-of-the-six-field-stabilized-last-column-image}{the pure C5 last-column theorem}. The geometric assembly and rigid-block deletion charts are \href{../../notes/unstable-bundle-topology/six_independent_torsion_fields/main.pdf\#nameddest=the-relative-boundary-assembly}{the relative boundary assembly}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

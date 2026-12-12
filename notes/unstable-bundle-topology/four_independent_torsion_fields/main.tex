@@ -1,0 +1,905 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CP}{\mathbb CP}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cu}{\operatorname{Cu}}
+\title{Four independent localized unitary torsion fields\\
+\large Relative permutohedral coherence and one free target coordinate}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\begin{center}
+{\Large Four independent localized unitary torsion fields\par}
+\vspace{0.5em}
+{\normalsize Relative permutohedral coherence and one free target coordinate\par}
+\vspace{1em}December 2026
+\end{center}
+\vspace{0.5em}
+
+\begin{abstract}
+Let $E=\eta_5^\perp$ be the nontrivial rank-two complex bundle on $S^6$
+with its specified one-line trivialization. We prove that four independently
+localized copies of $E$ and their trivial rank-two counterparts compare in
+both directions with exactly one extra free target coordinate. The upper
+bounds are actual embeddings of the uncut Hilbert modules. The proof
+assembles the previously established three-factor comparisons on the
+ordered-partition facets of a permutohedron. A specific correction gauge
+commutes homotopically with a fourth seed because its last-column smash
+factors through the zero stable four-stem. The remaining obstruction is
+well defined modulo $\im(\pi_{26}U(7)\to\pi_{26}U(9))$. We compute this
+quotient as $\Z/9$ from classical stable James numbers; relative
+commutator naturality makes the obstruction two-torsion, so it vanishes.
+The result improves the general independent-copy bound to
+$1\le q_C^\pm\le\lceil C/4\rceil$. The exact higher-copy costs and the
+full Cuntz-semigroup computations are not resolved by these arguments.
+\end{abstract}
+
+
+
+\section{The four-field comparison}
+
+Fix the based suspended Hopf map
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+v=\eta_5:S^6\longrightarrow S^5\subset\C^3,
+\qquad v(*)=(0,0,1),\qquad E=v^\perp.
+\end{equation}
+The bundle $E$ is nontrivial, while
+\begin{equation}\hypertarget{eq:sigma}{}\label{eq:sigma}
+\sigma:E\oplus\C\longrightarrow\C^3,
+\qquad \sigma(e,z)=e+zv
+\end{equation}
+is a specified unitary isomorphism. The nontriviality is the classical
+boundary calculation in Kervaire's Lemma~I.4 \cite[p.~164]{Kervaire}.
+
+On the compact cone $CS^6$, write $r\in[0,1]$ for the radial coordinate
+and set $a=rp_E$, $b=r1_2$. On a product of four cones, the subscript $i$
+denotes pullback from the $i$th factor. A standard round-tube model uses
+a round $S^6$ in a cube, a nonnegative radial function $h$ supported on
+its tube and equal to one at the core, and the fields $hp_E,h1_2$,
+extended by zero. For the reflection assertions below, choose $h$
+nondecreasing on the inward radial segment to the core. All free
+summands are global free modules on the entire product.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For four independent copies of \eqref{eq:seed}, localized on compact
+cones or standard round tubes, and every integer $L\ge0$, each of the
+comparisons
+\begin{align}
+\sum_{i=1}^4[a_i]+[\thb^L]
+&\le\sum_{i=1}^4[b_i]+[\thb^{L+q}],\hypertarget{eq:plus}{}\label{eq:plus}\\
+\sum_{i=1}^4[b_i]+[\thb^L]
+&\le\sum_{i=1}^4[a_i]+[\thb^{L+q}]
+\hypertarget{eq:minus}{}\label{eq:minus}
+\end{align}
+holds exactly when the integer $q\ge0$ satisfies $q\ge1$.
+At $q=1$ the upper bounds are induced by isometric embeddings of the
+uncut Hilbert modules.
+\end{theorem}
+
+For $C$ independent copies, let $q_C^+$ and $q_C^-$ denote the minimum
+extra free target ranks in the two directions. The one-, two-, and
+three-factor values are one \cite{Three}. The new theorem implies
+\begin{equation}\hypertarget{eq:bound}{}\label{eq:bound}
+1\le q_C^\pm\le\left\lceil\frac C4\right\rceil,
+\qquad q_1^\pm=q_2^\pm=q_3^\pm=q_4^\pm=1.
+\end{equation}
+The finite costs are independent of a common free source and target
+rank and of coordinatewise ordered radial cutoffs, by the radial
+reflection results of \cite{Three}. These are comparisons in a concrete
+family, not a computation of the ambient Cuntz semigroup.
+
+We use the Hilbert-module interpretation of Cuntz comparison
+\cite{CEI}. The work of Robert--Tikuisis makes clear that compatibility
+across rank strata is a substantive issue \cite[Section~6.1]{RT}.
+The central purpose here is to supply that compatibility for the
+four-factor construction.
+
+\section{The precise three-factor input}
+
+For an index set $T$, write $K_T=\prod_{i\in T}S^6$ and
+$F_T=\bigoplus_{i\in T}E_i\oplus\C$. The target blocks are denoted
+$B_i=\C^2$. Applying the maps $\sigma_i$ successively through one
+shared scalar coordinate gives a full trivialization $P_\pi$ of $F_T$
+for every order $\pi$ of $T$.
+
+We recall the exact lower-dimensional data proved in \cite{Three}.
+There is a full ordered-pair homotopy $H_{ij}$ from $P_{ij}$ to
+$P_{ji}$, constant whenever either angular variable is based.
+For a triple $T=\{i,j,k\}$ the six adjacent pair paths form a loop
+whose unique top class is
+\begin{equation}\hypertarget{eq:kappa3}{}\label{eq:kappa3}
+\kappa_T\in\pi_{19}U(7),\qquad 2\kappa_T=0.
+\end{equation}
+Its lower product components vanish by the compatible backtracking
+contractions on the angular fat wedge. Pair-path changes lift to
+buffer-fixing $U(4)$, since
+\begin{equation}\hypertarget{eq:stem4}{}\label{eq:stem4}
+\pi_{13}S^9=\pi_4^S=0,
+\end{equation}
+and therefore do not change $\kappa_T$. Degree-two precomposition of
+one seed proves \eqref{eq:kappa3}; the seed becomes null, and the
+remaining pair path backtracks. This argument is integral.
+
+\^Oguchi's original calculations give
+\begin{equation}\hypertarget{eq:oguchi3}{}\label{eq:oguchi3}
+\pi_{19}U(7)_{(2)}=\Z/8\{u\},\qquad
+\pi_{19}U(5)_{(2)}=\Z/2\{w\},\qquad w\longmapsto4u.
+\end{equation}
+The relevant statements are Theorem~6.6, Lemma~6.10(2),
+Lemma~7.1(2), and Theorem~7.2, on printed pages~96, 98, and~100
+\cite{Oguchi}. Thus choose an actual integral order-two representative
+$w_T$ mapping to $\kappa_T$, with $w_T=0$ if $\kappa_T=0$.
+It can be represented as a gauge loop supported in a small ball in
+the top angular product cell of $K_T$.
+
+For later use, the original Lemma~6.4(1), printed page~95, gives the
+more precise last-column formula
+\begin{equation}\hypertarget{eq:lastw}{}\label{eq:lastw}
+p_*w=4\sigma_9\nu_{16}\in\pi_{19}S^9,
+\qquad 2w=0.
+\end{equation}
+Here $\sigma_n$ and $\nu_n$ are Toda's usual suspended sphere classes.
+The same paragraph proves that $\pi_{19}U(4)\to\pi_{19}U(5)$ is zero.
+The correction gauge therefore cannot in general be made
+buffer-fixing. The new commutation argument in Section~\ref{sec:comm}
+is needed for precisely this reason.
+
+\begin{lemma}[Strict based-face normalization]\hypertarget{lem:strict}{}\label{lem:strict}
+The corrected three-factor full family may be chosen so that, when
+one angular seed is based, its full unitary map on the ordered-scale
+parameter ball is the identity on that block plus the fixed pair
+family pulled back by deletion of that label. These full-family
+restrictions agree on intersections of based angular faces. After
+ordinary radial blowdown the same statement holds for the actual
+surviving source columns. The analogous statement holds for the
+reverse family.
+\end{lemma}
+
+\begin{proof}
+Choose the pair paths relative to their angular wedges. On a based
+face the six-edge loop is one remaining pair path and its reverse;
+prescribe the corresponding lower pair family over the whole parameter
+disk. The prescriptions agree on intersections, where only one
+one-line operation remains. If $W_T$ is the angular fat wedge, the
+relative filling problem is prescribed on
+\[
+(K_T\times\partial D^2)\cup(W_T\times D^2).
+\]
+Its sole top obstruction is the same class in
+$[\,(K_T/W_T)\wedge S^1,U(7)\,]=\pi_{19}U(7)$.
+This follows from the natural suspension splitting of a product,
+compatible with the fat-wedge filtration \cite{Hatcher,Whitehead}.
+The gauge $w_T$ is supported off $W_T$, so it kills this obstruction
+without changing the prescribed lower family. Homotopy extension
+gives a filler relative to that family.
+
+Equivalently, use the ordered-scale parameter ball introduced below.
+Forgetting a based label is a continuous map to the lower parameter
+ball, and prescribe the lower construction by that map. Deletion maps
+commute on multiple deletions. In the ordinary radial simplex, unused
+full columns need not have limits at a support corner; the actual
+surviving source columns have the asserted exact restrictions.
+\end{proof}
+
+The ordered-pair existence used above comes from the two-fold join
+$\eta_5*\eta_5$ and Kervaire's Lemma~I.5, together with the vanishing
+of the endpoint even homotopy groups in the stable unitary range.
+The complete pair construction, secondary-class proof, and
+support-corner absorption are supplied in \cite{Three}; the present
+paper uses the precise data stated here.
+
+\section{Commutators through last columns}\hypertarget{sec:comm}{}\label{sec:comm}
+
+\begin{lemma}\hypertarget{lem:universal}{}\label{lem:universal}
+Let $A,B$ be complex Hermitian spaces of dimensions $a,b$. The
+commutator of the overlapping subgroups $U(A\oplus\C)$ and
+$U(B\oplus\C)$ in $U(A\oplus B\oplus\C)$ factors through a based map
+\begin{equation}\hypertarget{eq:universal}{}\label{eq:universal}
+c_{a,b}:S^{2a+1}\wedge S^{2b+1}\longrightarrow U(a+b+1).
+\end{equation}
+If $\alpha:S^p\to U(a+1)$ is based and
+$g:(D^q,\partial D^q)\to(U(b+1),U(b))$ is relative, their relative
+commutator is
+\[
+c_{a,b}\circ(p\alpha\wedge\bar g):S^{p+q}\to U(a+b+1),
+\]
+where $p\alpha$ and $\bar g$ are their last-column maps.
+\end{lemma}
+
+\begin{proof}
+Write $[\alpha,g]=\alpha g\alpha^{-1}g^{-1}$. For $h\in U(A)$ and
+$k\in U(B)$, the disjoint-block identities give
+\[
+[\alpha h,g]=[\alpha,g]=[\alpha,gk].
+\]
+Thus the commutator descends under the right stabilizer quotients,
+which are the two last-column spheres. If either last column is the
+standard one, choose its lift in its stabilizer; it commutes with the
+other group. The descended map is consequently the identity on the
+wedge and factors through the smash. Local unitary sections and the
+literal coset invariance give continuity. No global lift of a
+nontrivial hyperplane bundle is used. Pullback gives the last assertion.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:specialcomm}{}\label{lem:specialcomm}
+For the correction $w$ in \eqref{eq:lastw} and the relative fourth
+seed $\beta\in\pi_6(U(3),U(2))=\Z/2\{\eta_5\}$,
+\begin{equation}\hypertarget{eq:commzero}{}\label{eq:commzero}
+\langle w,\beta\rangle=0\quad\text{in }\pi_{25}U(7).
+\end{equation}
+The nullhomotopy may be taken relative to all angular based faces.
+\end{lemma}
+
+\begin{proof}
+Take $a=4,b=2$ in Lemma~\ref{lem:universal}. By
+\eqref{eq:lastw}, the last-column smash factors through
+\[
+\nu_{16}\wedge\eta_5:S^{25}\longrightarrow S^{21}.
+\]
+This group is the stable four-stem and is zero, well within the
+Freudenthal range. Composing a based nullhomotopy with
+$4\sigma_9\wedge1$ and then $c_{4,2}$ proves the assertion. The
+homotopy is defined on the full smash and therefore fixes the angular
+fat wedge after pullback. The stable-stem input is classical
+\cite{Toda}.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:genericcomm}{}\label{lem:genericcomm}
+For every $\alpha\in\pi_{20}U(7)$, the relative commutator with a
+fourth seed is annihilated by two in $\pi_{26}U(9)$.
+\end{lemma}
+
+\begin{proof}
+More generally, if subgroups $A,B\subset G$ have $B_0\subset B$
+centralizing $A$, then
+\[
+(\alpha,g)\longmapsto\alpha g\alpha^{-1}g^{-1}
+\]
+defines a pairing $\pi_p(A)\times\pi_q(B,B_0)\to\pi_{p+q}(G)$.
+The map is the identity on the collapsed boundary. Pinch
+representatives show additivity. For the relative variable one may
+also expand the commutator of a product: the conjugating disk map
+contracts, while the factor being conjugated is already the identity
+on its boundary, so the contraction gives a based homotopy of the
+descended sphere map. Thus this pairing is additive in the relative
+class. Take $A=U(7)$ on the three other blocks and buffer,
+$B=U(3)$ on the fourth block and buffer, and $B_0=U(2)$ on the
+fourth block alone. Since the relative seed has order two, so does
+its pairing with $\alpha$.
+\end{proof}
+
+Relative products and intrinsic joins have a classical theory
+\cite{James}. The elementary formulas above specify exactly the
+relative representatives and fixed blocks needed here.
+
+\section{The available rank-seven gauge quotient}
+
+\begin{proposition}\hypertarget{prop:quotient}{}\label{prop:quotient}
+The natural inclusion satisfies
+\begin{equation}\hypertarget{eq:quotient}{}\label{eq:quotient}
+\pi_{26}U(9)\cong\Z/103783680,
+\qquad
+Q:=\coker\bigl(\pi_{26}U(7)\to\pi_{26}U(9)\bigr)
+\cong\Z/9.
+\end{equation}
+In particular it is surjective on the two-primary components.
+\end{proposition}
+
+\begin{proof}
+Put $X_r=\CP^{13}/\CP^{r-1}$, for $r=7,9$. The natural reflection
+map
+\[
+(z,\ell)\longmapsto I+(z-1)p_\ell
+\]
+gives $\Sigma X_r\to U(14)/U(r)$, naturally under the quotient
+$X_7\to X_9$. It identifies the primitive odd integral cohomology
+generators in degrees $2r+1,2r+3,\ldots,27$ with the suspended
+monomials, with coefficients $\pm1$. One way to check the
+normalization is to clutch the reflection map: its K-class is the
+product of the suspension Bott class with the tautological line.
+Its Chern character is $\beta e^x$. Since $\beta^2=0$, the resulting
+$j$th Chern class is $(-1)^{j-1}\beta x^{j-1}$, with no factorial
+coefficient. Transgression gives the stated primitive normalization.
+
+The first product cell in the Stiefel space has dimension
+$(2r+1)+(2r+3)=4r+4\ge32$. The reflection map is therefore a
+homology isomorphism through degree~31. Both spaces are simply
+connected, so the relative Hurewicz theorem gives the needed
+isomorphism in degree~27. Moreover $\Sigma X_7$ is
+14-connected, and degree~27 is inside its Freudenthal isomorphism
+range, whose endpoint is~28. Consequently
+\begin{equation}\hypertarget{eq:stiefel}{}\label{eq:stiefel}
+\pi_{27}(U(14)/U(r))\cong\pi_{26}^s(X_r).
+\end{equation}
+This is the natural metastable model of Toda
+\cite{TodaBott}; a modern discussion is in \cite[Section~2.1]{CHO}.
+
+The stable groups of $U(14)$ in degrees~26 and~27 are respectively
+zero and $\Z$. The fibration sequence gives, naturally in $r$,
+\begin{equation}\hypertarget{eq:bottquot}{}\label{eq:bottquot}
+\pi_{26}U(r)\cong\pi_{26}^s(X_r)/\langle\zeta_r\rangle.
+\end{equation}
+The two $\zeta_r$ are images of the same stable generator. Their
+top-cell degree is $13!$, by the Bott factorial normalization for
+the last-column sphere. Thus the quotient map takes
+$\zeta_7$ to $\zeta_9$.
+
+Oshima's Lemma~2(iv), with $m=9$, gives
+\begin{equation}\hypertarget{eq:free}{}\label{eq:free}
+\pi_{26}^s(X_9)=\Z.
+\end{equation}
+The possible additional summand is zero for $m\equiv1\pmod4$
+\cite[p.~620]{OshimaStems}. Let $h_r$ be the positive generator of
+the image of the top-cell map $\pi_{26}^s(X_r)\to\Z$.
+Oshima's stable James-number duality
+\cite[Proposition~4.5, p.~503]{OshimaJames} gives
+\[
+h_9=C\{jM_5-14,5\},\qquad h_7=C\{j'M_7-14,7\}.
+\]
+Here $M_k$ is the relevant J-theory period and the positive integers
+$j,j'$ may be arbitrarily large. Choose their multiples divisible
+also by all denominators in the following formulas. The required
+denominator computations may then be performed at the congruent
+integer $n=-14$, without needing a numerical table of the periods.
+
+For even $n$, Oshima's Theorem~3.1 gives
+\begin{align*}
+C\{n,4\}&=24/(n,24),\\
+C\{n,5\}&=C\{n,4\}\den\bigl(C\{n,4\}\alpha_C(n,4)\bigr),\\
+C\{n,6\}&=C\{n,5\},\\
+C\{n,7\}&=C\{n,6\}\den\bigl(C\{n,6\}\alpha_C(n,6)\bigr).
+\end{align*}
+His Lemma~1.16 states
+\begin{align*}
+\alpha_C(n,4)
+&=\frac{n(15n^3+150n^2+485n+502)}{2^7 3^2 5},\\
+\alpha_C(n,6)
+&=\frac{n(63n^5+1575n^4+15435n^3+73801n^2+171150n+152696)}
+{2^{10}3^4 5\cdot7}.
+\end{align*}
+These are the original formulas on printed pages~490 and~493
+\cite{OshimaJames}. At $n=-14$ they give
+\[
+C\{n,4\}=12,\qquad
+\alpha_C(n,4)=658/15,\qquad
+\alpha_C(n,6)=457/27,
+\]
+and hence
+\begin{equation}\hypertarget{eq:indices}{}\label{eq:indices}
+h_9=60,\qquad h_7=540.
+\end{equation}
+Because the target in \eqref{eq:free} is free cyclic, naturality of
+the top-cell map forces the image from $X_7$ to be $9\Z$.
+Source torsion has zero image, so its calculation is unnecessary.
+Now \eqref{eq:bottquot} identifies the target unitary group with
+$\Z/(13!/60)=\Z/103783680$, and the inclusion image is generated by
+9. Its cokernel is $\Z/9$, as asserted.
+\end{proof}
+
+\section{The radial permutohedron}
+
+We give an elementary parameter model so that the support conditions
+can be checked on actual ordered-partition facets.
+
+\begin{lemma}\hypertarget{lem:parameter}{}\label{lem:parameter}
+For positive radii modulo common scaling, the map
+\begin{equation}\hypertarget{eq:gradient}{}\label{eq:gradient}
+z_i(r)=\sum_{j\ne i}\frac{r_i}{r_i+r_j}
+\end{equation}
+identifies their parameter space with the interior of the
+permutohedron $P_n=\operatorname{conv}\{\pi(0,1,\ldots,n-1)\}$.
+Its compactification has faces indexed by ordered partitions
+$I_1|\cdots|I_s$, with face $P_{|I_1|}\times\cdots\times P_{|I_s|}$.
+Earlier blocks have infinitesimal radii relative to later blocks.
+There is a continuous blowdown to the ordinary radial simplex,
+retaining the last block and its normalized radii. Forgetting labels
+gives commuting continuous maps to the smaller parameter balls.
+\end{lemma}
+
+\begin{proof}
+Write $r_i=e^{t_i}$ with $\sum t_i=0$. The function
+\[
+\Phi(t)=\sum_{i<j}\log(e^{t_i}+e^{t_j})
+\]
+has gradient \eqref{eq:gradient}; its Hessian is a sum of positive
+multiples of $(dt_i-dt_j)^2$, so it is strictly convex on this
+hyperplane. The function differs by a bounded amount from the support
+function of $P_n$. Subtracting the linear functional of any interior
+point of $P_n$ gives a proper strictly convex function, with a unique
+critical point. This proves the interior identification.
+
+In a boundary limit, divide labels into blocks by their successive
+relative scales. Cross-block ratios in \eqref{eq:gradient} tend to
+zero or one; within each block the same formula remains. This gives
+the stated product faces. Conversely, choosing successively separated
+scales realizes every such point. The ordinary normalized radii
+retain exactly the last block, recursively if that block has further
+scale separation. This proves continuous blowdown. The same ratio
+description proves continuity of label deletion and exact commutation
+of multiple deletions. Equivalently, one may use the face poset of
+ordered partitions, where deletion removes empty blocks.
+\end{proof}
+
+For four factors, $P_4$ is a three-ball. It has four facets $T|l$,
+four facets $l|T$, and six squares $ij|kl$. Vertices are the 24 orders;
+edges swap adjacent entries. A full unitary family on $P_4$ descends
+on actual source columns if the surviving columns are constant on
+each blowdown fiber. Vanishing source sections then supply the
+remaining continuity by the norm-one bound.
+
+For a triple, the gauge $w_T$ is placed on the edge $ij|k$ of $P_3$,
+before applying $\sigma_k$. This edge blows down to the vertex where
+only $k$ survives. The gauge acts on zero inputs for that surviving
+source column. Thus the sector/ribbon construction in the ordinary
+triangle is precisely a continuous full boundary family on $P_3$.
+Its corrected boundary has the full disk filler described in
+Section~2.
+
+\section{Assembling the forward boundary}
+
+Write $K=(S^6)^4$ and $F=\bigoplus_iE_i\oplus\C$. Begin with the
+ordered vertices and their adjacent pair paths. On a square $ij|kl$,
+apply $H_{ij}$ first and $H_{kl}$ second through the shared line.
+This is a literal composition square, requiring no commutativity
+between those two operations.
+
+\begin{lemma}[The two-facet correction route]\hypertarget{lem:route}{}\label{lem:route}
+For each triple $T=\{i,j,k\}$ with gauge vertex $k$ and outside label
+$l$, its two correction edges can be joined through one square and
+one before-outside hexagon. The square modification is a composition
+family; the hexagon modification is a null boundary variation.
+\end{lemma}
+
+\begin{proof}
+The three relevant edges are
+\begin{align}
+e_0&:\ ijkl\longleftrightarrow jikl,\nonumber\\
+e_1&:\ ijlk\longleftrightarrow jilk,\hypertarget{eq:route}{}\label{eq:route}\\
+e_2&:\ lijk\longleftrightarrow ljik.\nonumber
+\end{align}
+The passage $e_0\to e_1$ lies in the square $ij|kl$. Insert $w_T$
+in $B_i\oplus B_j\oplus\C$ after the first pair operation and before
+$H_{kl}$. This gives the required two-parameter family on the square,
+with the other two edges unchanged.
+
+The passage $e_1\to e_2$ lies in the hexagon $\{i,j,l\}|k$.
+The two inserted loops occur before and after $\sigma_l$ with opposite
+orientations. After transport to the same reference full trivialization,
+their difference is the relative commutator
+$\langle w_T,\eta_l\rangle$ in the $U(7)$ acting on $i,j,l$ and the
+buffer. This identification can be checked over the angular disk of
+$l$: choose its relative unitary frame $g$, whose boundary lies in
+$U(2)$, and compare $gw_Tg^{-1}$ with $w_T$. The boundary stabilizer
+commutes with $w_T$, so the difference descends to the full smash.
+Lemma~\ref{lem:specialcomm} makes it null. The remaining $\sigma_k$
+is applied last. The homotopy may depend on $x_k$, but acts entirely
+before that operation.
+\end{proof}
+
+Install each hexagon's \emph{own} $w_T$ correction first when assessing
+its filling obstruction: this changes $\kappa_T$ to zero and is not
+itself a null boundary homotopy. Each additional transit through
+that hexagon contributes the null variation of Lemma~\ref{lem:route}.
+Thus its final boundary remains null. If several routes use an edge,
+concatenate their loops in one fixed global order, on disjoint small
+parameter intervals. Define that edge path once for all incident
+facets. Multiple transit modifications of a face are applied
+sequentially. The fundamental group of the mapping group is abelian,
+so the final nullity is independent of their insertion order.
+Face interiors need agree only on their already fixed common edges;
+the remaining higher compatibility is the central three-cell problem.
+
+\begin{lemma}[Support on the boundary]\hypertarget{lem:support}{}\label{lem:support}
+The forward corrected facets preserve the required source columns
+under radial blowdown. Every after-outside facet is pure C3 data,
+independent of its outside angular coordinate.
+\end{lemma}
+
+\begin{proof}
+All transit hexagons in \eqref{eq:route} are before their outside
+factor. Hence a facet $l|T$ receives only its own pure C3 correction
+and filler. On this facet $l$ is inactive. Its initial operation
+receives zero input and zero buffer, leaving the pure triple map
+independent of $x_l$.
+
+On a facet $T|l$, all source blocks in $T$ vanish. Its arbitrary
+contextual $U(7)$ filler acts in those blocks and the buffer before
+$\sigma_l$. On the surviving $l$ input, those earlier slots are zero.
+The resulting image is exactly $\sigma_l(e_l,0)$, independent of all
+collapsed angles and internal $T$ ratios. Dependence of the contextual
+filler on $x_l$ is therefore harmless.
+
+On a square $ij|kl$, every correction acts in the first pair and
+buffer before $H_{kl}$. Those slots are zero on the surviving $k,l$
+inputs. Their map is the pure pair family, independent of the
+collapsed $i,j$ data. At corners the same identities give the
+single-factor map. Shared-edge values coincide by construction.
+\end{proof}
+
+\section{The prescribed angular fat wedge}
+
+Let $W\subset K$ be the angular fat wedge. On $x_l=*$ prescribe,
+over the \emph{whole} ball $P_4$, the identity on block $l$ plus the
+fixed C3 family on its complement, pulled back by label deletion
+$d_l:P_4\to P_3$. Lemma~\ref{lem:strict} makes these prescriptions
+agree on multiple based faces, since the deletion maps commute.
+
+\begin{lemma}\hypertarget{lem:relativeboundary}{}\label{lem:relativeboundary}
+The boundary assembly can be performed relative to these exact
+fat-wedge prescriptions. In particular it gives a family on
+\[
+(K\times\partial P_4)\cup(W\times P_4).
+\]
+\end{lemma}
+
+\begin{proof}
+If $x_l=*$, the only surviving correction is $w_T$ for the complementary
+triple $T$. The corrected C3 edge $ij|k$ has exactly three pair-swap
+edge preimages under deletion of $l$: the edges $e_0,e_1,e_2$ in
+\eqref{eq:route}. Its boundary preimage is joined by exactly the
+route square and route hexagon. Thus choose the correction there to
+be the exact pullback of the lower C3 gauge, including its nonconstant
+loop parameter. It is not replaced by a constant gauge.
+
+On the transit hexagon $G|k$, where $G=\{i,j,l\}$, its prescribed
+restriction at $x_l=*$ is the $w_T$ loop pulled back along
+$P_G\to P_2(ij)$. Dividing by this fixed lower family leaves the
+residual commutator, literally based on the full angular smash.
+Its nullhomotopy from Lemma~\ref{lem:specialcomm} fixes that lower
+prescription. On any other based coordinate, $w_T$ vanishes.
+
+The square composition has the same exact deletion property.
+If a deleted label is in the second pair, that pair operation reduces
+to its remaining single $\sigma$, and the corrected first-pair family
+is the prescribed C3 pair-before-single edge. If it is in the first
+pair, all corrections there vanish; the first pair reduces to one
+$\sigma$, and the second pair is the pure lower pair family. A second
+deletion gives the same fixed pair construction in either order.
+
+It remains to justify the facet fillings relative to these data.
+On a before-outside facet $G|k$, its three-variable obstruction
+$\kappa_G$ is already removed at $x_k=*$ by its own corrected C3
+family. The pair $(K,W)$ has one relative 24-cell. After the lower
+prescription is fixed, the sole residual obstruction to filling this
+two-dimensional facet lies in $\pi_{25}U(7)$. Every transit contributes
+exactly the full-smash commutator just shown to be null. The residual
+obstruction is therefore zero. The after-outside facets are the pure
+already fixed C3 fillings, and squares have the explicit composition
+families with their relative modifications.
+
+Formally, the natural suspension splitting makes the top quotient's
+map into $[\Sigma K,U(7)]$ injective. A prescribed fat-wedge extension
+cannot hide an additional top obstruction once the displayed
+components vanish. Homotopy extension supplies the relative fillers.
+This argument concerns chosen full-unitary lifts; it makes no assertion
+that arbitrary Stiefel loops are null.
+\end{proof}
+
+\section{A quotient-valued four-factor obstruction}
+
+Normalize the full boundary family at the ordered vertex $1234$. The
+fat-wedge prescription extends every proper angular product component.
+The natural double-suspension splitting therefore gives a unique
+remaining absolute top class
+\begin{equation}\hypertarget{eq:kappa4}{}\label{eq:kappa4}
+\kappa_4\in\pi_{26}U(9).
+\end{equation}
+Only its class $\bar\kappa_4$ in $Q$ of
+Proposition~\ref{prop:quotient} is needed.
+
+\begin{lemma}\hypertarget{lem:choices}{}\label{lem:choices}
+The quotient class $\bar\kappa_4$ is independent of the indicated
+lower-dimensional path, filler, and transport choices, with their
+strict based-face prescriptions.
+\end{lemma}
+
+\begin{proof}
+Two fillers of a before-outside facet with the same boundary and
+fat-wedge data differ by a top two-sphere in the $U(7)$ acting before
+the outside operation. Its class is in $\pi_{26}U(7)$ and changes
+$\kappa_4$ by its inclusion image. The varying complementary frame
+does not alter this top map: support the representative in a small
+ball of the top angular cell, trivialize the frame there, and keep
+the representative the identity outside. This also handles changes
+of the chosen correction-transport nullhomotopies.
+
+A pure triple filler change is made on its after-outside facet and on
+the corresponding prescribed degeneration of its before-outside
+facet. The two appearances differ by the relative commutator of
+their difference $\alpha\in\pi_{20}U(7)$ with the outside seed.
+Lemma~\ref{lem:genericcomm} makes this two-torsion, which is zero in
+$Q=\Z/9$. Further extensions of the changed prescribed data differ
+by the preceding $\pi_{26}U(7)$ image.
+
+A pair-path difference is in $\pi_{13}U(5)$ and lifts to buffer-fixing
+$U(4)$ by \eqref{eq:stem4}. Represent it as a loop acting only on the
+final target $B_i\oplus B_j$. It commutes with every outside
+$\sigma$. Pull it back along the continuous deletion map
+$P_4\to P_2(ij)$ to obtain a gauge on the whole parameter ball.
+It is the identity at the parameter endpoints, including on edges
+where the pair is separated by another label. This changes every
+contextual occurrence coherently and has zero central obstruction.
+Representatives with the same relative class are joined by a path
+homotopy; resulting facet choices are covered by the preceding cases.
+
+The absorption class itself is fixed: choose the unique nonzero
+two-primary element in $\pi_{19}U(5)$ or zero, according to
+$\kappa_T$. Changing its representative is a relative homotopy;
+choices in transporting it again alter only the facet fillers and
+commutators already handled. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:vanish}{}\label{prop:vanish}
+The class $\bar\kappa_4$ is zero.
+\end{proposition}
+
+\begin{proof}
+Based precomposition in one sphere variable by a degree-$a$ map
+multiplies the unique top class by $a$. The quotient class is also
+invariant under a based homotopy of a seed. To see this without a
+nonexistent global unitary lift, use the continuous ordered differences
+$P_{ji}(t)P_{ij}(t)^{-1}$ in the fixed target group to transport the
+pair paths. The absorption classes are constant under the homotopy,
+and the correction-commutation nullhomotopies transport by
+concatenation. Lemma~\ref{lem:choices} removes dependence on the
+extension choices.
+
+Precompose the first seed by degree two. The resulting seed $2\eta_5$
+is null. Every absorption loop containing that angular variable now
+represents $2w_T=0$ and may be replaced by zero; the choice-invariance
+argument covers this relative replacement and its facet extensions.
+Homotope the first seed to the constant seed.
+
+For a constant seed, the identity on that block plus the fixed C3
+family, pulled back by $P_4\to P_3$, extends over the whole parameter
+ball. Its obstruction is zero. Naturality therefore gives
+$2\bar\kappa_4=0$. Since $Q=\Z/9$, the class is zero.
+\end{proof}
+
+\section{Absorption, reverse comparison, and continuity}
+
+\begin{proof}[Forward upper bound in Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:vanish}, choose a preimage of $\kappa_4$ in
+$\pi_{26}U(7)$. Regard it as a two-sphere of gauges over the top
+angular product cell, supported in a small angular ball. Insert its
+negative in a small disk inside a before-outside facet $T|k$.
+The unused complement of the surviving frame has rank seven and is
+actually trivial. The gauge fixes that surviving frame, is the
+identity on the disk boundary and on the angular fat wedge, and
+changes the top class by $-\kappa_4$. Its supporting-ball description
+identifies the top map with the ordinary inclusion $U(7)\to U(9)$.
+
+The resulting boundary family has zero top obstruction and the same
+lower prescription, so it extends through full trivializations over
+$K\times P_4$. Apply it to $(e_1,e_2,e_3,e_4,0)$ on positive radii.
+Lemma~\ref{lem:support} makes all surviving columns independent of
+collapsed data in a blowdown fiber. Every other source section tends
+to zero in norm there. All full maps are isometries, so the actual
+module map is continuous and its inactive target blocks vanish.
+At the common cone vertex all nonglobal source sections vanish,
+giving the same estimate. This proves the forward uncut embedding.
+\end{proof}
+
+For completeness we give the separate reverse construction; simply
+inverting the preceding forward family would be invalid because its
+contextual before-outside facets can depend on the outside angle.
+Use the parameter
+\begin{equation}\hypertarget{eq:reverseparam}{}\label{eq:reverseparam}
+z_i^{\mathrm{rev}}(r)=\sum_{j\ne i}\frac{r_j}{r_i+r_j}
+=3-z_i(r).
+\end{equation}
+It is the compactification of inverse radii. Its blowdown retains
+the \emph{first} ordered block. Keep the original $\sigma_i$ and fixed
+target unitary groups while constructing the full family; invert it
+only at the end.
+
+For a triple $T=\{i,j,k\}$ choose its gauge vertex $k$ first.
+Insert $w_T$ as a postcomposition gauge in $B_i\oplus B_j\oplus\C$
+on the edge $kij\leftrightarrow kji$. On an inverse input in $B_k$,
+those target slots are zero. The gauge and inverse pair operation
+act on zero before $\sigma_k^{-1}$, so they fix the reverse surviving
+frame. The same top inclusion kills the triple class.
+
+The mirrored correction route is
+\begin{align}
+f_0&:\ kijl\longleftrightarrow kjil,\nonumber\\
+f_1&:\ klij\longleftrightarrow klji,\hypertarget{eq:reverseroute}{}\label{eq:reverseroute}\\
+f_2&:\ lkij\longleftrightarrow lkji.\nonumber
+\end{align}
+The first passage lies in the after-outside hexagon
+$k|\{i,j,l\}$ and moves the same fixed-target gauge from before
+$\sigma_l$ to after it. Its difference is the same relative
+commutator in $U(7)$, so Lemma~\ref{lem:specialcomm} applies.
+The second passage lies in $kl|ij$: perform the $kl$ pair family,
+then the $ij$ family, then the gauge in the final $ij$ slots and buffer.
+This is the required composition square.
+
+All transit hexagons are now after their outside factor. Every
+before-outside facet $T|l$ remains the pure reverse-normalized C3
+family, independent of $x_l$. Under inverse application, the inactive
+$l$ block and zero buffer are processed first, followed by that pure
+inverse family. On an after-outside facet $l|T$, the contextual
+$U(7)$ inverse first receives zero in all $T$ blocks and the buffer,
+then $\sigma_l^{-1}$ acts on the sole survivor. On $kl|ij$ the last
+pair is inactive, so its inverse gauge and pair operation receive
+zero before the surviving $kl$ family. These are exact support
+identities, not only limiting estimates.
+
+The three edges in \eqref{eq:reverseroute} are precisely the deletion
+preimages of the corrected C3 edge $k|ij$. The same relative
+fat-wedge proof therefore applies. Contextual after-outside filler
+changes lie in the $\pi_{26}U(7)$ image; paired pure-triple changes
+give the same two-torsion relative commutator; pair variations extend
+by their buffer-fixing target gauges. The quotient class is again
+natural, killed by two, and zero in $\Z/9$.
+
+Insert its final absorbing $U(7)$ bubble in a small disk of an
+after-outside facet $k|T$, in the final target $T$ blocks and buffer.
+Its inverse fixes the surviving $B_k$ frame. Fill the zero central
+obstruction, invert the full family, and use
+\eqref{eq:reverseparam}. The norm-one blowdown argument proves the
+reverse uncut embedding.
+
+Replacing cone radii by the independent tube scalars gives the same
+actual embeddings. Each source section vanishes when its scalar
+does, and the boundary identities remove the corresponding angular
+variable from every surviving image. Append any common free source
+and target rank by the identity.
+
+\section{Lower bounds and higher-copy consequences}
+
+We recall why common free ranks cannot erase the one-factor lower
+bound. On a compact cone, a compact source cutoff plus a global free
+rank $L$ embedded into the uncut target plus the same rank yields a
+continuous free-source frame. At the cone vertex that frame lies
+entirely in the fixed free target coordinates. Its orthogonal
+complement is therefore the original angular target module there.
+Homotopy of the complement projections along the radius reflects an
+angular embedding at the core. This is the scalar-vertex cone
+reflection theorem proved for arbitrary positive angular fields in
+\cite{Cone,Three}; it uses no cancellation of vector bundles.
+
+With zero extra rank, either direction would give an embedding
+between $E$ and $\thb^2$ of equal rank, hence an isomorphism,
+contradicting \eqref{eq:seed}. Freeze all other cone coordinates at
+their vertices to obtain this lower bound for every independent
+number of factors. For standard tubes, restrict to the product of
+inner balls. The resulting radial collapse is a uniform limit of
+homeomorphisms and reflects Cuntz order, as proved in \cite{Three}.
+Thus the same lower bound holds there. This completes
+Theorem~\ref{thm:main}.
+
+\begin{corollary}\hypertarget{cor:higher}{}\label{cor:higher}
+For every $C\ge1$, \eqref{eq:bound} holds in both directions.
+The costs are independent of a common free rank, the standard cone
+or tube realization, and coordinatewise ordered radial cutoffs
+$0\le t_i\le e_i<1$. Their asymptotic slopes exist and satisfy
+\begin{equation}\hypertarget{eq:slope}{}\label{eq:slope}
+\lambda_\pm=\lim_{C\to\infty}\frac{q_C^\pm}{C}
+=\inf_{C\ge1}\frac{q_C^\pm}{C}\in[0,1/4].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Partition the independent factors into groups of at most four and
+take the direct sum of their one-buffer embeddings. Restriction to
+one factor gives the lower bound. Common-free, radial-cutoff, and
+tube invariance are the general reflection statements of
+\cite{Three}; they apply to every $C$, not only to the newly computed
+four-factor block. Subadditivity of $q_C^\pm$ and Fekete's lemma give
+\eqref{eq:slope}.
+\end{proof}
+
+The slopes are bounded, not evaluated. No equality of the two slopes
+is asserted. Same-coordinate multiplicities at least two are already
+trivial in this seed family, because their ranks enter the stable
+classification range on $S^6$; only independent singleton coordinates
+carry the obstruction considered here \cite{Three}.
+
+\section{Attribution and remaining frontier}
+
+The homotopy groups, stable James numbers, Bott factorial,
+suspension splitting, and relative product mechanisms are classical.
+The quotient \eqref{eq:quotient} is an explicit deduction from
+Oshima's published formulas, not a new general homotopy-group theorem.
+The elementary gradient argument specifies the radial compactification
+and the support behavior needed in this application. The companion
+paper \cite{Three} supplies the pair and triple comparison data and
+the radial reflection results; those are stated precisely here rather
+than silently re-proved under a different name.
+
+The new comparison uses the actual last-column formula for the C3
+absorption gauge, the two-facet correction routes, and the resulting
+relative angular prescription. It then works with a quotient-valued
+four-factor class, rather than asserting that the integral class is
+canonical or two-torsion. A bounded primary-source review did not
+locate this localized four-field formula; no exhaustive priority claim
+is made.
+
+For five or more factors, new higher compatibility cells occur.
+The present proof neither fills them nor identifies their full
+indeterminacy. Triviality of a joined stable class alone does not
+give a support-compatible module embedding. Adding common free source
+columns to enter a stable unitary range is also insufficient unless
+their images extend to a single constant frame at the joint cone
+vertex. The full Gardella--Perera computations motivating these
+examples remain unresolved.
+
+\begin{thebibliography}{99}
+\bibitem{CEI} K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for C*-algebras,
+\emph{J. Reine Angew. Math.} \textbf{623} (2008), 161--193;
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{CHO} H.~Chatham, Y.~Hu, and M.~Opie,
+High-corank torsion in homotopy of unitary groups via topological
+modular forms and higher real K-theories,
+\href{https://arxiv.org/abs/2608.19411}{arXiv:2608.19411v1} (2026).
+\bibitem{Cone} \href{../../explicit-comparison-models/constant_shape_cone_comparison/main.pdf}{\emph{Constant-shape Cuntz comparison in unitized cones: free summands, compact containment, and unstable bundle order}}, December 2026.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002;
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{author's text}.
+\bibitem{James} I.~M.~James, Products between homotopy groups,
+\emph{Compositio Math.} \textbf{23} (1971), 329--345;
+\href{https://www.numdam.org/item/CM_1971__23_3_329_0.pdf}{original article}.
+\bibitem{Kervaire} M.~A.~Kervaire, Some nonstable homotopy groups
+of Lie groups, \emph{Illinois J. Math.} \textbf{4} (1960), 161--169;
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/kervnon.pdf}{institutional PDF}.
+\bibitem{Oguchi} K.~\^Oguchi, Generators of 2-primary components of
+homotopy groups of spheres, unitary groups and symplectic groups,
+\emph{J. Fac. Sci. Univ. Tokyo Sect. I} \textbf{11} (1964), 65--111;
+\href{https://doi.org/10.15083/00039896}{original article}.
+\bibitem{OshimaJames} H.~Oshima, On stable James numbers of stunted
+complex or quaternionic projective spaces,
+\emph{Osaka J. Math.} \textbf{16} (1979), 479--504;
+\href{https://doi.org/10.18910/3855}{original article}.
+\bibitem{OshimaStems} H.~Oshima, On C-projective 8 and 10 stems,
+\emph{Osaka J. Math.} \textbf{17} (1980), 619--623;
+\href{https://doi.org/10.18910/12326}{original article}.
+\bibitem{RT} L.~Robert and A.~Tikuisis, Hilbert C*-modules over a
+commutative C*-algebra, \emph{Proc. Lond. Math. Soc.}
+\textbf{102} (2011), 229--256;
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+\bibitem{Three} \href{../three_independent_torsion_fields/main.pdf}{\emph{Three independent localized unitary torsion fields: one free target coordinate, secondary coherence, and radial reflection}}, December 2026.
+\bibitem{Toda} H.~Toda, \emph{Composition Methods in Homotopy Groups
+of Spheres}, Annals of Mathematics Studies 49, Princeton University
+Press, 1962.
+\bibitem{TodaBott} H.~Toda, A topological proof of theorems of Bott
+and Borel--Hirzeburch for homotopy groups of unitary groups,
+\emph{Mem. Coll. Sci. Univ. Kyoto Ser. A Math.} \textbf{32}
+(1959), 103--119;
+\href{https://doi.org/10.1215/KJM/1250776701}{original article}.
+\bibitem{Whitehead} G.~W.~Whitehead, \emph{Elements of Homotopy
+Theory}, Graduate Texts in Mathematics 61, Springer, 1978.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

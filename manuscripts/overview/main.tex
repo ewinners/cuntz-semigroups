@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\newcommand{\notepaper}[2]{\href{../../notes/#1/main.pdf}{\emph{#2}}}
+\newcommand{\paper}[2]{\href{../#1/main.pdf}{\emph{#2}}}
+\title{Cuntz semigroups, comparison and geometry:\\a guide to the Gardella--Perera questions}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper explains mathematical results motivated by the eleven questions in Section 16 of Gardella and Perera's survey. The accompanying manuscripts compute nonregular comparison structures, construct failures of cancellation and uniqueness, delimit classification and algebraic $K_1$ recovery, and develop crossed-product and bivariant theories. Each answer is stated with its hypotheses and linked to its complete proof. The reduced-free-group computation in Question 16.4 is the published work of Amrutam, Gao, Kunnawalkam Elayavalli and Patchell. The original questions also led to independent results on geometric embedding costs, factorial positive cones, relative Kasparov measurements, Fredholm models and marked Hilbert modules. Those contributions have their own publication locations. Published inputs, deductions from those inputs, and contributions developed in this collection are distinguished throughout.
+\end{abstract}
+\tableofcontents
+
+\section{Purpose, mathematical conventions and evidence}
+
+The questions of Gardella and Perera \cite{GP} range from computations of particular Cuntz semigroups to proposals for developing a theory. Their scope therefore cannot be represented by eleven undifferentiated declarations of completion. A calculation for a specified algebra, a counterexample to a literal formulation, an enlargement of a classification class, and a new geometric connection are different kinds of answers. We explain them separately and give the reader a route through the accompanying proofs.
+
+The central mathematical theme is the amount of information retained by an ordered invariant. In a regular finite algebra, projection data and trace ranks often give a particularly transparent model of $\Cu$. In a nonregular diagonal limit, bundle embeddings on independently varying coordinates can distinguish fields with identical pointwise ranks. In a dynamical or bivariant problem, even the full ordinary Cuntz action can lose information carried by an actual action, representation, relative algebra or marked module. Several positive results in this collection identify exactly which additional datum restores a specified conclusion.
+
+For a $C^*$-algebra $A$, $\Cu(A)$ denotes the stabilized Cuntz semigroup, including increasing sequential suprema and the way-below relation $\ll$. An element is compact when $x\ll x$. For unital algebras, scaled data retain the class $[1_A]$. Where forced unitization or a strictly positive scale is used instead, the manuscript states that convention explicitly. Compact projection classes and soft elements of the same numerical rank are generally different elements. Zero is represented once.
+
+The abstract bivariant object $[[S,T]]$ is the internal hom of Antoine--Perera--Thiel \cite{APT,APTII}. Its elements are equivalence classes of paths of generalized Cuntz morphisms. It is distinct from the concrete order-zero equivalence construction of Bosa--Tornetta--Zacharias \cite{BTZ}. A theorem about an endpoint, a full abstract path, an actual order-zero map, or a Hilbert range module is read at the level it specifies. In particular, a realization theorem does not automatically identify the two bivariant equivalence relations.
+
+The repository result index connects the mathematical statements to their proofs and publication locations. The manuscripts are organized by subject and proof dependencies; supplementary notes provide further constructions, alternative arguments and rigorous partial results. Each theorem is stated with the hypotheses of the argument supplied for it.
+
+\section{Comparison in nonregular diagonal algebras: Questions 16.1 and 16.2}
+
+\subsection{The specified Toms algebra}
+
+The first computation concerns the non-$\Z$-stable diagonal AH algebra in Toms's counterexample \cite{Toms}. The publication gives an all-elements presentation of its Cuntz semigroup, rather than only the projection monoid or the lower semicontinuous rank functions. It also proves
+\[
+\dim\Cu(A)=1
+\]
+for this algebra, with dimension understood in the Cuntz-semigroup sense of Thiel--Vilalta \cite{TV}.
+
+The comparison formula starts from the actual finite-stage matrix fields and connecting maps. After moving two fields to a common birth stage, the later diagonal maps divide into coordinate paths and point-evaluation paths. The latter determine a measure contribution. The former require an embedding calculation over products of independently varying coordinates, with repeated coordinates carrying their actual multiplicities. An extra-rank cost measures the columns required for this geometric comparison. Positive cutoffs and slack are retained in the formula, since a varying-rank positive field cannot in general be treated as a single vector bundle.
+
+This distinction is substantive. A line bundle on a sphere and a trivial line have the same fibre rank. Repeating the nontrivial line on independent sphere coordinates can produce a nonzero top Chern class that forces additional columns for an embedding. The finite-field computation therefore detects an obstruction absent from trace ranks. The primary manuscript derives the comparison from the diagonal system, gives worked Hopf and tube examples, and completes the finite data to all Cuntz elements. The completed model specifies order, addition, increasing suprema, compact containment, the compact projection labels and the unit.
+
+The dimension proof has its own role. A two-colour construction gives the upper bound, while traces agreeing on projections and differing on a positive element give the lower bound in the specified nonregular example. Neither the dimension formula nor the scalar trace contribution is substituted for the full comparison model. The complete arguments are in \paper{diagonal-comparison}{Comparison in diagonal AH algebras} and \paper{cu-dimension}{Covering dimension of diagonal Cuntz semigroups}.
+
+\subsection{The first-type Villadsen setting and its limits}
+
+The same organization gives a presentation for the stated first-type diagonal systems. Their input includes the seed space, stage matrix sizes, coordinate maps with multiplicity, point evaluations and compact bundle classes. The dimension criterion applies to simple, unital, infinite-dimensional systems with ordinary whole-matrix building blocks. In that class the dimension is zero when the seed is zero-dimensional or the limiting total proportion of coordinate paths vanishes from every starting stage; it is one otherwise. The proportion counts total coordinate multiplicity, not merely the number of distinct coordinates.
+
+A nonsimple identity system $C(X)$ is outside that zero-or-one theorem. Likewise, a computation of the invariant of each system is different from a classification of all embeddings between systems with unrelated seeds. The companion \paper{weighted-embeddings}{Weighted embeddings and retractions of diagonal systems} gives stronger embedding and retraction criteria under its explicit common-seed, path-weight and cohomological hypotheses. It preserves torsion restrictions and the distinction between a necessary density condition and an implemented embedding.
+
+The effective limitation is also precise. On the specified norm-computable smooth matrix-field inputs, exact comparison with one fixed comparator is $\Pi^0_2$-hard. For an effectively presented limit with a computable point-evaluation schedule, the matching upper bound makes this problem $\Pi^0_2$-complete. This does not say that every finitely described semialgebraic comparison is undecidable. It describes the input representation and uniform decision problem in the theorem. Finite examples, rational polynomial witnesses for strict inequalities and many exact geometric costs remain useful computations. The later torsion-interface and chromatic notes retain additional termination results and stationary-cost distinctions at their stated scopes.
+
+A complementary reconstruction concerns finite real-algebraic input. On a compact semialgebraic set defined over the real algebraic numbers, the ordinary comparison and ambient compact-containment predicates for continuous semialgebraic positive matrix fields have terminating finite tests in the stated closed-flag model. Spectral regularization, compatible Hardt transport, coherent integral realization and finite residue calculations are all part of that argument. The ensuing rapid-name and countable-hull presentations cover the stated general first-type systems; this does not make comparison of arbitrary infinite names decidable. The full reconstruction and its dependencies are preserved in the \href{../finite-algebraic-comparison/main.pdf}{effective Cuntz-decision supplement}. Its finite algebraic input class is distinct from the norm-computable smooth input class of the hardness theorem.
+
+\section{Unit-preserving morphisms from the Jiang--Su algebra: Question 16.3}
+
+The answer is affirmative for the actual Toms target, with stronger multiplicity statements in the specified first-type class. There are distinct unit-preserving morphisms
+\[
+\alpha,\beta:\Cu(\Z)\longrightarrow\Cu(A)
+\]
+whose values on the soft element of rank $1/2$ differ. The compact unit of $\Cu(\Z)$ and its soft predecessor are kept separate throughout the construction.
+
+The first obstruction is geometric: the target has a noncanonical soft half of a common soft unit. A half alone does not define a Cuntz morphism. The proof obtains coherent exact rational roots, extends the rational system by increasing suprema, and checks every mixed compact/soft comparison and compact-containment condition. In particular, it verifies that the distinction at $1/2$ survives the final regularization. Exact divisibility is needed here; an approximate division statement would not by itself give a coherent system of roots.
+
+The manuscript \paper{jiang-su-morphisms}{Nonunique Jiang--Su Cuntz morphisms} preserves the full existing proof, incorporates the stable-rank correction for disconnected spectra, and states the scope of its continuum family and any lift to actual embeddings. Abstract Cuntz morphisms, stable approximate equivalence of representatives and genuinely unital embeddings remain separate assertions. Auxiliary root, multiplier and torsion constructions appear in the thematic supplements rather than being used as unexplained prerequisites to the requested pair of morphisms.
+
+\section{The published reduced-free-group computation: Question 16.4}
+
+Amrutam, Gao, Kunnawalkam Elayavalli and Patchell prove strict comparison for reduced free-group $C^*$-algebras and give the computation requested in Question 16.4 \cite{AGKP}. This result is their published work. The present program includes it to make the eleven-question account complete and makes no priority claim for it.
+
+For $n\ge2$, write $c_k$ for a nonzero compact class, where $k$ is a positive integer, and $s_t$ for a soft class, where $0<t\le\infty$. Along with a single zero, these give the model of $\Cu(C^*_r(\mathbb F_n))$. The compact classes have their usual integer order, the soft classes have their usual extended-real order, and the mixed comparisons are
+\[
+c_k\le s_t\quad\Longleftrightarrow\quad k<t,
+\qquad
+s_t\le c_k\quad\Longleftrightarrow\quad t\le k.
+\]
+The unit is $c_1$. Addition adds the ranks; a sum with a nonzero soft summand is soft. Thus $c_k$ and $s_k$ are distinct even though their trace ranks agree. These conventions also prevent the accidental duplication of zero that can arise from a shorthand disjoint-union notation.
+
+The source is \emph{Inventiones Mathematicae} \textbf{242} (2025), 639--657. Theorem D explicitly states the rank-two computation; for every finite $n\ge2$, the displayed model follows from their Theorem A together with the usual free-group projection monoid. A retained historical pedagogical exposition is labelled as exposition of this published theorem, not as a new solution manuscript.
+
+\section{Cancellation: Questions 16.5 and 16.6}
+
+\subsection{A simple stably finite counterexample}
+
+The manuscript \paper{noncancellative-projections}{Failure of weak cancellation in a simple stably finite algebra} constructs a simple unital nuclear stably finite AH algebra and projections $p,q,s$ for which
+\[
+[p]+[s]=[q]+[s]=[1],\qquad [p]\not\le[q].
+\]
+The common sum is compact and hence way below itself. These equalities therefore contradict weak cancellation in exactly the Cuntz-semigroup sense asked for in Question 16.5.
+
+The proof must preserve an unstable rank-two bundle distinction through an inductive system that is simple in the limit. Twisted point evaluations supply the required simplicity without erasing the obstruction. A hypothetical equivalence gives a bundle whose Euler number is odd by a one-zero section, while a Bott-periodicity calculation forces it to be even. The finite obstruction and its persistence are proved in the retained source.
+
+The manuscript acknowledges the close predecessor in the SauersML repository, which studies a stably trivial, non-null-homotopic unitary and $K_1$-injectivity \cite{Sauers}. Its finite-bundle obstruction is a genuine input to this construction. The repository pins an immutable reference revision and records the relationship; the newer cancellation conclusion is not presented as an independent discovery of that predecessor's lemma. 
+
+The factorial positive-cone results are independent extensions of this line of work. They are not required for the existential weak-cancellation witness. \paper{factorial-positive-cones}{Positive cones in factorial AH systems} preserves the cofinal Switzer obstruction, specified source cones, and many-factor refinements. \paper{projection-fibers}{Projection fibres and ranks of corners} retains quantitative thresholds and the integer real-rank endpoint. The finite Steenrod continuation is separately labelled as a rigorous partial result; it is not promoted to an infinite unpadded continuation.
+
+\subsection{A compact criterion for weak cancellation}
+
+For a simple almost unperforated Cuntz semigroup satisfying (O5), cancellation in the monoid of compact elements is equivalent to weak cancellation of the entire semigroup. Equivalently, the criterion can be stated using stable finiteness and compact separativity. These are ordinary algebraic conditions on the compact part. In this implication the additional assumptions (O6) and almost divisibility are unnecessary.
+
+The proof in \paper{compact-cancellation}{Compact cancellation and weak cancellation} separates the compact and soft cases and retains the attribution of the classical near-unperforation argument. The equivalent separativity formulation is integrated as an explicit addendum with its precise assumptions. The accompanying nonsimple notes give residual-soft criteria and counterexamples showing which hypotheses cannot simply be dropped. In particular, the record includes a split extension whose proper subquotients have weak cancellation although the extension fails it. This strengthens the understanding of the criterion without changing the domain of the simple theorem.
+
+\section{Classification and algebraic invariants: Questions 16.7--16.9}
+
+\subsection{An intrinsic enlargement of Robert's class}
+
+Let $\mathcal R$ be Robert's class of one-dimensional NCCW algebras with trivial building-block $K_1$, their sequential inductive limits and the stated stable-isomorphism enlargement, with the scale convention of his theorem \cite{Robert}. Use the diagram consisting of marked ordinary Cu, revised augmented Cu and their natural compatibility map. The object-classification result adjoins all separable commutative algebras to this class. Its invariant recognizes the branch intrinsically.
+
+Indeed, the primitive quotient and the image of a strictly positive scale have datum $(\Nbar,1)$ at every primitive point of a commutative algebra. Conversely this condition excludes two orthogonal nonzero positive elements in a primitive quotient. Kadison transitivity would provide such elements in an irreducible representation of dimension at least two. All irreducible representations are therefore one-dimensional, and the algebra is commutative. The induced primitive-space homeomorphism classifies that branch; Robert's theorem handles the other branch. The circle algebra, with $K_1\cong\mathbb Z$, witnesses strict enlargement.
+
+When the commutative addition is restricted to unital $C(X)$ for compact metrizable $X$ of dimension at most one, every permitted diagram isomorphism is implemented by an algebra isomorphism. This stronger arrow-level conclusion is not asserted for every abstract morphism in the arbitrary-dimensional commutative union. The manuscript \notepaper{classification-consequences}{Enlargements of nonsimple Cuntz classification} also retains the distinct established total-Cu enlargement due to An--Liu and labels it as prior work. A richer signed Dixmier--Douady classification using marked modules and coefficients appears in \paper{continuous-trace-classification}{Marked continuous-trace classification}; ordinary unmarked Cu is not silently identified with that enriched invariant.
+
+\subsection{How much algebraic $K_1$ is recovered}
+
+Question 16.8 requires a version of algebraic $K_1$ to be fixed before the assertion can be assessed. The ordinary unitary abelianization, its Hausdorff quotient, stable general-linear algebraic $K_1$ and topological $K_1$ are different objects. In the regular determinant description, exact periods and closed periods also give different quotients.
+
+Bare ordinary Cu does not determine the ordinary algebraic group. The record includes examples with the same scaled Cu and both abstract topological K-groups but different ordinary unitary abelianizations, detected by torsion. A second theorem concerns natural abelian-group observations through bare Cu: two universal probe algebras force a factorization through topological $K_1$. A third concerns the image of actual unitary classes in the abstract test group. That image can vary even when the relevant input diagram is fixed. None of these statements may be replaced by the others.
+
+There is also a positive recovery result with enriched input. In the specified simple regular class, retain the scaled forced-unitization diagram and supply topological $K_1$ separately. If $E$ is the affine trace space and $P$ the exact determinant period subgroup coming from $K_0$, the ordinary unitary group is recovered abstractly in the form
+\[
+E/P\ \oplus\ K_1.
+\]
+The Hausdorff version uses $\overline P$ in place of $P$. The splitting need not be natural. In the general-linear version the real modulus contribution is handled explicitly rather than omitted. The complete arguments, examples and natural-observation theorem are consolidated in \paper{algebraic-k1}{Cuntz data and algebraic $K_1$}.
+
+Realizing a prescribed ordinary map is a further problem. \paper{ordinary-map-realization}{Ordinary rotations and homomorphism realization} states the exact compatibility and realization conditions, including the later corrected original-$KK$ scope. An arbitrary nonbootstrap Kasparov component cannot simply be inserted into a nuclear target by invoking a bootstrap classification theorem. The unrestricted extension remains outside the established claims.
+
+\subsection{The literal obstruction and the finite marked enlargement}
+
+Question 16.9 explicitly asks for an enlargement of the class in Theorem 9.3 of \cite{GP}, which includes the unital UCT Kirchberg algebras. The pair $(\Cu(A),K_1(A))$ cannot classify a class containing that whole class. The algebras $\mathcal O_2$ and $\mathcal O_3$ already give a counterexample: both have $\Cu=\{0,\infty\}$ with the same unit and $K_1=0$, while their $K_0$ groups differ. Thus even retaining the unit does not repair this literal purely infinite obstruction.
+
+The surrounding stably finite question admits positive developments. With the unit class retained, the program constructs a single object-classification class extending the finite regular branch by the specified non-$\Z$-stable cube, circle and repeated-coordinate families and their stated corners. The branch-recognition argument is part of the proof. Without the scale, even a finite comparison such as $\Z$ versus a matrix amplification loses the unit information. The companion \paper{simple-classification}{Specified classification beyond $\Z$-stability} therefore keeps its markings, seeds, schedules and cross-family hypotheses visible. The classification theorems of Elliott--Li--Niu and Elliott--Niu used in this setting retain their prior-work attribution. The result is a defined enlargement, not a universal classification of all simple nonregular algebras.
+
+\section{Dynamics: Question 16.10}
+
+The program develops both an intrinsic tower/splitting condition for actions on abstract Cu-semigroups and an analytic reconstruction theorem. The completed dynamical quotient is used with its Cu universal property; a raw ordered-monoid quotient is not assumed already to have the necessary sequential structure. The published dynamical Cuntz construction of Bosa--Perera--Wu--Zacharias is prior work \cite{BPWZ}.
+
+For a countable discrete group acting on a separable unital coefficient algebra, impose strict Rokhlin towers on the restriction to every finite subgroup. At this stated scope, locally finite groups are exactly the groups for which the marked ordinary Cu action universally determines crossed-product Cu. In the positive case completed coinvariants compute the invariant. The obstruction direction treats full and reduced completions with their appropriate distinguishing arguments. Without the tower condition, even a nontrivial finite group has actions with identical marked Cu data and different crossed-product invariants.
+
+For a nontrivial finite group \(G\), the trivial action on a UHF algebra has crossed product \(A\otimes C^*(G)\), with multiple direct summands. The regular-product strict Rokhlin construction has the simple UHF crossed product used in the proof.
+
+The main reconstruction is in \paper{crossed-product-reconstruction}{Cuntz reconstruction for crossed products}. Other papers treat magnetic trace formulae, norm-inner abelian fields, integral compact Rokhlin range, exact AF action extensions, and stronger failures of proper or genuine equivariant data to determine a completion. These are independent mathematical contributions rather than additional interpretations of a single yes/no question. The authors' invitation to develop a general theory remains broader than this theorem family.
+
+\section{Bivariant geometry: Question 16.11}
+
+\subsection{A full calculation for irrational tori}
+
+Let $A_\theta,A_\eta$ be irrational rotation algebras and put
+\[
+G_\theta=\mathbb Z+\theta\mathbb Z,
+\qquad
+L_{\theta,\eta}=\{\lambda\ge0:\lambda G_\theta\subseteq G_\eta\}.
+\]
+The full internal hom $[[\Cu(A_\theta),\Cu(A_\eta)]]$ has a compact element $P_\lambda$ for every $\lambda\in L_{\theta,\eta}$ and a soft element $S_\lambda$ for every $0<\lambda\le\infty$. The element $P_0$ is zero. Distinct slopes are ordered numerically; at an admissible equal positive slope $S_\lambda<P_\lambda$. Addition adds slopes. Composition multiplies positive slopes, is zero when either factor is zero, and has a compact label exactly when both positive factors are compact. The identity is $P_1$.
+
+The proof classifies generalized maps on compact projection generators and then classifies the auxiliary paths. A path that reaches its finite limiting slope becomes stationary at the compact-valued map; paths strictly below their limiting slope are mutually cofinal. This step proves that the endpoint calculation has not hidden extra path multiplicities. The manuscript also establishes exact order-zero realization and describes its relationship with the concrete bivariant quotient.
+
+With a fixed orientation, the compact slope acts on $K_0$ and transports the even Dirac pairing. The identity and the automorphism reversing both generating unitaries have the same ordinary bivariant Cu arrow but opposite actions on $K_1$. Odd information and metric energy are therefore not recovered from that ordinary arrow alone. \paper{rotation-bivariant}{Bivariant Cuntz semigroups of irrational rotation algebras} gives the full calculation and the index comparison, with the arithmetic homomorphism results in the literature acknowledged.
+
+\subsection{Relative and marked enrichments}
+
+The later geometry is not limited to a torus calculation. If $\varphi,\psi:A\to D$ are unital homomorphisms of separable stably finite algebras and $A$ satisfies the UCT, their mapping torus $M_{\varphi,\psi}$ has quotient $q:M_{\varphi,\psi}\to A$. Compact elements followed by group completion of
+\[
+\Cu(\operatorname{id}_{C(\mathbb T)}\otimes q)
+\]
+give the map $K_0(q)\oplus K_1(q)$. It is a split epimorphism exactly when $[\varphi]=[\psi]$ in the original $KK(A,D)$. The boundary of the mapping-torus extension is the difference class, and the two split K-group extensions remove its UCT-kernel component. The section is an abelian-group section, not a required positive Cu section. These arguments are in \paper{relative-cuntz-excision}{Relative Cuntz tests and mapping-cone excision}.
+
+For order-zero maps between separable continuous-trace algebras, a universal diagonal positive test with one specified inclusion between threshold range modules recovers exact unitary equivalence on the essential carriers. Twists, spectral collisions, unbounded multiplicities and infinitely many heights tending to zero are allowed in the final theorem. The added inclusion is mathematical data. The bare Cu class, an unmarked Hilbert module and a marked module have different strengths. Equivalence on an essential module also need not extend to a unitary on an arbitrary ambient complement. The complete reconstruction appears in \paper{marked-range-modules}{Marked Hilbert range modules and exact essential equivalence}.
+
+The unrestricted category has a complementary limitation. A coordinate order-zero map into a cone gives a bivariant cylinder from zero to every full arrow. Consequently an unrestricted natural pointed comparison to a homotopy-invariant functor collapses. The theorem in \notepaper{homotopy-collapse}{Homotopy invariance and the full bivariant Cuntz category} explains why the successful index constructions retain compact, relative or marked input.
+
+\section{Independent contributions beyond the eleven questions}
+
+The result index is broader than the question index. Several constructions deserve independent attention even when they are not needed to justify an entry above. The following table indicates their mathematical purpose and principal publication route; the full index records the smaller results and exact source dependencies.
+
+\small
+\begin{longtable}{p{0.26\textwidth}p{0.64\textwidth}}
+\toprule
+Subject & Contribution and proof location\\\midrule\endhead
+Geometric comparison & Weighted embedding and retraction criteria, torsion-aware rank realization, nonlinear Moore interfaces and stationary chromatic costs; the weighted-embeddings manuscript and geometric comparison supplements.\\
+Prescribed comparison growth & A single simple AH algebra with the stated family of monotone sublinear unit-comparison rates; \paper{comparison-cost-profiles}{Comparison-cost profiles} and its complete geometric prerequisites.\\
+Factorial topology & Cofinal positive-cone obstructions, exact specified source cones, realification and quaternionic methods, and finite compatible Steenrod extensions; the factorial papers and verification package.\\
+Exterior tensor products & Positive K\"unneth failures, noncancellative compact tensors, loss of (O5), and groups of extensions of outgoing bivariant tests; \paper{positive-exterior-products}{Positive exterior products and bivariant tests}.\\
+Finite Kasparov models & Marked finite representatives, addition and exterior products, and the distinct quotients corresponding to full KK, KL and ordinary compact Cu; \paper{finite-kasparov-models}{Finite models for Cuntz and Kasparov comparisons}.\\
+Explicit Fredholm geometry & A fixed simple AF receiver with explicit three-vertex Bratteli data and a spectral triple summable for every positive exponent on its algebraic core; \paper{af-fredholm-receiver}{A universal AF Fredholm receiver}.\\
+Torus extensions & Prescribed countable additional K-groups while retaining the original bounded torus Dirac phase, with exact extension domains and separating quasihomomorphisms; \paper{torus-dirac-extensions}{The torus Dirac phase on Cuntz-equivalent extensions}.\\
+Nuclearity & A cardinal ideal-lattice separation proving weak Cu-nuclearity implies nuclearity when all coefficient algebras are quantified; \paper{weak-cu-nuclearity}{Weak Cuntz nuclearity and tensor ideal lattices}.\\
+Relative spectral indices & Complete relative Dirac and representable-KK indices for the specified finite-matrix order-zero maps, including open support and finite spectral collision sets; \paper{relative-spectral-indices}{Relative spectral indices and realization spaces}.\\
+Spatial endpoint fibres & Ordered families of distinct spatial arrows with the same generalized endpoint, extended from thin comparison groups through AF traces to the stated amenable trace probes; \paper{spatial-endpoint-fibres}{Spatial fibres of bivariant endpoints}.\\
+Dirac reconstruction & A sharp weighted-Dirac growth threshold, signed commutator criteria, quantum-metric estimates and vertical integral Dirac reconstruction under the stated Rokhlin hypotheses; \paper{dirac-reconstruction}{Dirac reconstruction and integral orbit data}.\\
+Geometric relation models & Ordinary bivariant relations for locally trivial stable Kirchberg fields, with additional Kasparov data in the spatial lift fibre and smooth Thom tests; \paper{purely-infinite-bivariant-relations}{Bivariant relations and spatial lifts}.\\
+Low-dimensional realization & Spatial realization of the specified bounded abstract paths, relative finite-representation lifting, and ideal-preserving internal endomorphisms; \paper{low-dimensional-bivariant-realization}{Low-dimensional bivariant realization}.\\
+Spectral and realization theory & Scalar and surface internal homs, finite-cover transfer, phantom bundles, realization-space topology and descriptive complexity; the scalar, surface and marked-module papers and thematic geometry notes.\\
+Compact-action trace range & Prescribed fixed AF coefficients, trace-simplex realization, relative integral range and component harmonic measures in the stated compact-group setting; \paper{rokhlin-trace-realization}{Trace realization for compact actions}.\\
+Dynamics and tensor reflection & Magnetic and abelian fields, proper-data obstructions, compact Rokhlin range, exact AF extensions and active tensor-reflection examples; the dynamics series.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+Additional supplements contain coherent-tail and graph-field constructions, bundle and projective-space calculations, and alternative obstruction methods. These results retain their individual hypotheses and scope; a partial result is not strengthened merely by its relation to a later theorem.
+
+The all-coefficient nuclearity theorem illustrates why a qualifier can be decisive. For separable input the general separating coefficient may have density $\aleph_1$. The theorem does not silently replace ``every coefficient algebra'' by ``every separable coefficient algebra.'' Likewise, summability on an AF algebraic core does not supply a common unbounded smooth domain for every embedded source. These distinctions are part of the mathematical results.
+
+\section{Organization and mathematical scope}
+
+The main manuscripts follow subject and proof dependencies. The supplementary notes give complete smaller arguments, alternative constructions with different hypotheses, counterexamples and rigorous partial results. The repository index identifies the manuscript or supplement containing each proof and records its mathematical dependencies.
+
+The statements distinguish compact from arbitrary infinite projections, exact determinant periods from their closures, and full \(KK\)-classes from weaker invariant data. In particular, equality of ordinary Cu classes for arbitrary infinite projections does not by itself imply Murray--von Neumann equivalence. The general conclusion is mutual isometric embedding; stable finiteness supplies the stronger finite conclusion where used.
+
+Finite computational checks verify the specified finite identities or examples. They must be read together with the complete arguments and their cited hypotheses; they do not establish an unrestricted theorem by themselves.
+
+The research and its exposition were developed with AI assistance under human direction. The mathematical arguments and citations are provided for independent assessment. The name Gardella--Perera identifies the survey questions motivating this collection and does not imply participation, authorship or endorsement by the survey's authors.
+
+\begin{thebibliography}{99}
+\bibitem{GP} E. Gardella and F. Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surveys in Mathematical Sciences \textbf{13} (2026), 133--214, \href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+\bibitem{AGKP} T. Amrutam, D. Gao, S. Kunnawalkam Elayavalli and G. Patchell, \emph{Strict comparison in reduced group $C^*$-algebras}, Inventiones Mathematicae \textbf{242} (2025), 639--657, \href{https://doi.org/10.1007/s00222-025-01366-5}{doi:10.1007/s00222-025-01366-5}.
+\bibitem{Toms} A. S. Toms, \emph{On the classification problem for nuclear $C^*$-algebras}, Annals of Mathematics \textbf{167} (2008), 1029--1044, \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v167-n3-p07.pdf}{original article}.
+\bibitem{TV} H. Thiel and E. Vilalta, \emph{Dimension theory of Cuntz semigroups}, \href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522}.
+\bibitem{Robert} L. Robert, \emph{Classification of inductive limits of 1-dimensional NCCW complexes}, \href{https://doi.org/10.1016/j.aim.2012.07.010}{doi:10.1016/j.aim.2012.07.010}; \href{https://arxiv.org/abs/1007.1964}{arXiv:1007.1964}.
+\bibitem{APT} R. Antoine, F. Perera and H. Thiel, \emph{Abstract bivariant Cuntz semigroups}, \href{https://arxiv.org/abs/1702.01588}{arXiv:1702.01588}.
+\bibitem{APTII} R. Antoine, F. Perera and H. Thiel, \emph{Abstract bivariant Cuntz semigroups II}, \href{https://arxiv.org/abs/1811.08689}{arXiv:1811.08689}.
+\bibitem{BTZ} J. Bosa, G. Tornetta and J. Zacharias, \emph{A bivariant theory for the Cuntz semigroup}, \href{https://arxiv.org/abs/1602.02043}{arXiv:1602.02043}.
+\bibitem{BPWZ} J. Bosa, F. Perera, J. Wu and J. Zacharias, \emph{The dynamical Cuntz semigroup}, \href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}; \href{https://arxiv.org/abs/2409.16274}{arXiv:2409.16274}.
+\bibitem{CGSTW} J. R. Carri\'on, J. Gabe, C. Schafhauser, A. Tikuisis and S. White, \emph{Classifying $*$-homomorphisms I: Unital simple nuclear $C^*$-algebras}, \href{https://arxiv.org/abs/2307.06480}{arXiv:2307.06480}.
+\bibitem{Sauers} SauersML repository, \emph{A twisted AH algebra with a stably trivial, non-null-homotopic unitary}, posted manuscript dated 5 September 2026, Lemmas 2--3. Immutable reference snapshot: \href{https://github.com/SauersML/group-approximation/blob/b4cbab68177c23556f0db49f8a45a431729f6e23/research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md}{commit b4cbab68177c23556f0db49f8a45a431729f6e23}. This identifies the consulted snapshot, not an externally refereed publication or the first authoring commit.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

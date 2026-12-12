@@ -1,0 +1,1489 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Aff}{Aff}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\Hu}{\overline K^{\mathrm{alg},u}_1}
+\newcommand{\Hgl}{\overline K^{\mathrm{alg}}_1}
+\newcommand{\Ku}{K^{\mathrm{alg},u}_1}
+\newcommand{\Kgl}{K^{\mathrm{alg}}_1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\scaleCu}{\Cu_{\mathrm{sc}}}
+\newcommand{\unitclass}{e}
+\newcommand{\huclass}[1]{[#1]_{\mathrm{hu}}}
+\newcommand{\kclass}[1]{[#1]_{K_1}}
+
+\title{What Cuntz data determine about algebraic \(K_1\)}
+\author{}
+\date{December 2026}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We distinguish recovery of ordinary and Hausdorffized algebraic $K_1$, recovery of induced homomorphisms, and natural observations through the Cuntz semigroup. Explicit simple nuclear examples have the same scaled Cu and different Hausdorffized groups; gauge automorphisms have the same Cu and topological $K_1$ maps but different algebraic maps. In the simple pure stable-rank-one class with tracial bounded quasitraces, a marked forced-unitization diagram recovers the exact determinant periods and, with topological $K_1$ supplied, all four stable unitary and general-linear group objects. Ordinary group counterexamples persist at fixed scaled Cu and fixed abstract topological $K$-groups. Two fixed test algebras give a universal natural observation through bare Cu, while essential extensions show that its actual image is additional information. The established determinant and classification inputs are attributed separately from the project deductions.
+\end{abstract}
+
+\section{The question and the conventions}
+
+Gardella and Perera ask in \cite[Question~16.8]{GP} to what extent
+algebraic \(K_1\) can be recovered from the Cuntz semigroup.  The
+motivation is the classification of homomorphisms, where agreement
+on the usual \(K\)-groups and traces need not imply agreement on
+unitary algebraic \(K_1\).  Three distinctions are essential:
+the unit must be retained when recovering normalized traces;
+the unitary and invertible definitions of algebraic \(K_1\)
+are different; and reconstruction of an abstract group is weaker
+than reconstruction of its functorial action on homomorphisms.
+This note addresses these distinctions in the standard unital,
+stably finite classification setting.
+
+For a unital \(C^*\)-algebra \(A\), set
+\[
+ U_\infty(A)=\varinjlim_n U(M_n(A)),\qquad
+ \GL_\infty(A)=\varinjlim_n\GL(M_n(A)),
+\]
+using the embeddings \(x\mapsto x\oplus1\).  Each limit carries
+the inductive limit topology.  For a group \(G\), let \(DG\)
+denote its commutator subgroup, and let \(CG\) denote the closure
+of \(DG\) in the specified topology.  Our principal invariant is
+\begin{equation}\hypertarget{eq:hu-definition}{}\label{eq:hu-definition}
+ \Hu(A)=U_\infty(A)/CU_\infty(A).
+\end{equation}
+It is the \emph{Hausdorffized unitary algebraic \(K_1\)-group}.
+The closure in \eqref{eq:hu-definition} is taken in the inductive
+limit topology; replacing it by closure in an ambient norm
+topology would change the definition.
+
+For comparison, the ordinary unitary version and the two
+invertible versions are
+\begin{equation}\hypertarget{eq:other-versions}{}\label{eq:other-versions}
+ \begin{aligned}
+ \Ku(A)&=U_\infty(A)/DU_\infty(A),\\
+ \Kgl(A)&=\GL_\infty(A)/D\GL_\infty(A),\\
+ \Hgl(A)&=\GL_\infty(A)/C\GL_\infty(A).
+ \end{aligned}
+\end{equation}
+These conventions follow \cite[Section~2.1]{ST}.
+All group operations on these abelian quotients will be written
+additively.
+
+Write \(T(A)\) for the tracial state space and \(\Aff T(A)\)
+for its real continuous affine functions, with the uniform norm.
+Traces on matrix algebras are extended using the
+\emph{unnormalized} matrix trace.  Thus the pairing is
+\begin{equation}\hypertarget{eq:pairing}{}\label{eq:pairing}
+ \rho_A:K_0(A)\longrightarrow\Aff T(A),\qquad
+ \rho_A([p]-[q])(\tau)
+       =(\tau\otimes\Tr)(p)-(\tau\otimes\Tr)(q).
+\end{equation}
+Define the topological abelian group
+\[
+ \HH(A)=\Aff T(A)\big/
+             \overline{\rho_A(K_0(A))},
+\]
+where the bar denotes closure in the uniform norm.
+
+The established determinant sequence is
+\begin{equation}\hypertarget{eq:NT}{}\label{eq:NT}
+ 0\longrightarrow \HH(A)
+ \xrightarrow{\ \mathrm{Th}_A\ }
+ \Hu(A)
+ \xrightarrow{\ \kappa_A\ }
+ K_1(A)\longrightarrow0 .
+\end{equation}
+It is natural for unital homomorphisms and splits as a sequence
+of abelian groups, but the splitting need not be natural.
+This is Thomsen's theorem; see
+\cite[Theorem~3.2 and Corollary~3.3]{Thomsen}
+and \cite[Theorem~2.7]{ST}.
+On the kernel of \(\kappa_A\), the inverse of
+\(\mathrm{Th}_A\) is the Hausdorffized de la Harpe--Skandalis
+determinant.
+
+Our positive result identifies the complete left-hand term of
+\eqref{eq:NT} directly from scaled \(\Cu\).  Our negative
+examples show separately that the right-hand term is not
+determined by \(\Cu\), and that the end terms of a naturally
+split-on-objects sequence do not determine its middle
+functor on morphisms.  The latter phenomenon already appears
+in Nielsen--Thomsen \cite[Section~5]{NT} and in Cantier's
+analysis of rotation maps \cite[Theorem~3.8]{Cantier}.
+The point here is an explicit realization inside the simple
+nuclear class and a precise reconstruction statement.
+
+\section{Reconstructing the determinant kernel}
+
+Let \(\mathscr C\) be the category of unital, separable, exact,
+stably finite \(C^*\)-algebras and unital homomorphisms.
+These algebras have tracial states, and their bounded
+\(2\)-quasitraces are traces, by \cite{Haagerup}.
+For \(A\in\mathscr C\), its scaled Cuntz semigroup is
+\[
+ \scaleCu(A)=(\Cu(A),e_A),\qquad e_A=[1_A].
+\]
+A morphism of scaled Cuntz semigroups is a \(\Cu\)-morphism
+preserving the distinguished element.
+
+For a \(\Cu\)-semigroup \(S\), put
+\[
+ S_{\mathrm c}=\{x\in S:x\ll x\}.
+\]
+Let \(F(S)\) consist of the additive, order-preserving maps
+\(\lambda:S\to[0,\infty]\) which vanish at zero and preserve
+suprema of increasing sequences.  The intrinsic topology is
+characterized by
+\begin{equation}\hypertarget{eq:functional-topology}{}\label{eq:functional-topology}
+ \lambda_i\longrightarrow\lambda
+ \quad\Longleftrightarrow\quad
+ \limsup_i\lambda_i(x')\leq\lambda(x)
+              \leq\liminf_i\lambda_i(x)
+ \quad\hbox{whenever }x'\ll x.
+\end{equation}
+For a compact full element \(e\in S\), write
+\[
+ F_e(S)=\{\lambda\in F(S):\lambda(e)=1\}.
+\]
+Here full means that every element of \(S\) is at most
+\(\sup_n ne\).  The functional cone and its functorial
+topology are established in \cite[Section~4]{ERS}.
+
+\begin{theorem}[Determinant reconstruction]\hypertarget{thm:reconstruction}{}\label{thm:reconstruction}
+Let \(A\in\mathscr C\), and set \((S,e)=\scaleCu(A)\).
+The scaled semigroup determines, naturally,
+\[
+ K_0(A)\cong\Gr(S_{\mathrm c}),\qquad
+ T(A)\cong F_e(S).
+\]
+Under these identifications, the pairing is
+\begin{equation}\hypertarget{eq:intrinsic-pairing}{}\label{eq:intrinsic-pairing}
+ \rho_{S,e}([p]-[q])(\lambda)=\lambda(p)-\lambda(q),
+ \qquad p,q\in S_{\mathrm c}.
+\end{equation}
+Consequently the construction
+\begin{equation}\hypertarget{eq:intrinsic-H}{}\label{eq:intrinsic-H}
+ \HH(S,e)=
+ \Aff F_e(S)\big/
+       \overline{\rho_{S,e}(\Gr(S_{\mathrm c}))}
+\end{equation}
+is naturally isomorphic to \(\HH(A)\).
+
+Moreover, \eqref{eq:intrinsic-H} is functorial for all
+unit-preserving \(\Cu\)-morphisms between scaled semigroups
+arising from \(\mathscr C\), whether or not those morphisms
+are induced by homomorphisms of \(C^*\)-algebras.
+\end{theorem}
+
+\begin{proof}
+Brown and Ciuperca's compactness theorem identifies
+\(S_{\mathrm c}\) with the Murray--von Neumann semigroup
+\(V(A)\); see \cite[Corollaries~3.3--3.4 and Theorem~3.5]{BC}.
+Since \(A\) is unital, the definition of \(K_0\) gives
+\(K_0(A)=\Gr(V(A))\).  No cancellation hypothesis on \(V(A)\)
+is needed for this group completion.
+
+The functional corresponding to a trace \(\tau\) is
+\[
+ d_\tau([a])
+   =\lim_{n\to\infty}(\tau\otimes\Tr)(a^{1/n}),
+ \qquad a\in(A\otimes\K)_+.
+\]
+The functional--quasitrace correspondence and its topology
+are given by \cite[Proposition~4.2 and Theorem~4.4]{ERS}.
+Exactness identifies the normalized quasitraces with
+tracial states.  Normalization is intrinsic:
+\(d_\tau(e)=\tau(1_A)=1\).
+Thus \(\tau\mapsto d_\tau\) is an affine bijection
+from \(T(A)\) onto \(F_e(S)\).
+
+This is a homeomorphism for the weak star topology on \(T(A)\).
+Indeed, the correspondence is compatible with the
+homeomorphism of trace cones under stabilization
+\cite[Remark~4.5]{ERS}.  Before stabilization, the
+topology is characterized, for \(a\in A_+\), by
+\[
+ \limsup_i\tau_i((a-\varepsilon)_+)
+       \leq\tau(a)\leq\liminf_i\tau_i(a).
+\]
+For normalized traces,
+\(0\leq a-(a-\varepsilon)_+\leq\varepsilon1_A\).
+The displayed inequalities therefore imply
+\(\limsup_i\tau_i(a)\leq\tau(a)+\varepsilon\) for every
+\(\varepsilon>0\), and hence pointwise convergence on
+positive elements.  Conversely, weak star convergence
+implies those inequalities by continuous functional
+calculus and positivity.  This proves the asserted
+topological identification on the normalized bases.
+
+For \(p\in S_{\mathrm c}\), compactness and fullness of \(e\)
+give \(p\leq ne\) for some \(n\); hence
+\(0\leq\lambda(p)\leq n\) on \(F_e(S)\).
+Using \(p\ll p\) in \eqref{eq:functional-topology} shows
+that \(\lambda\mapsto\lambda(p)\) is continuous.  It is
+also affine.  Evaluation on compact elements therefore
+extends, by the universal property of group completion,
+to \eqref{eq:intrinsic-pairing}.  For projection classes,
+\(d_\tau([p])=(\tau\otimes\Tr)(p)\), so this is exactly
+\(\rho_A\).  Its image and its norm closure are thus
+recovered, proving \eqref{eq:intrinsic-H}.
+
+For functoriality, let
+\(\theta:(S,e)\to(S',e')\) be a unit-preserving
+\(\Cu\)-morphism.  It sends compact elements to compact
+elements and induces
+\[
+ \theta_{\mathrm c,*}:\Gr(S_{\mathrm c})
+                   \longrightarrow\Gr(S'_{\mathrm c}).
+\]
+Precomposition gives a continuous affine map
+\[
+ \theta^*:F_{e'}(S')\longrightarrow F_e(S),
+ \qquad \lambda\longmapsto\lambda\circ\theta.
+\]
+Continuity follows directly from
+\eqref{eq:functional-topology}, because \(\theta\)
+preserves \(\ll\).  Hence
+\[
+ \Aff(\theta):\Aff F_e(S)\longrightarrow\Aff F_{e'}(S'),
+ \qquad f\longmapsto f\circ\theta^*
+\]
+is a norm-contractive linear map.  Direct evaluation gives
+\[
+ \Aff(\theta)\circ\rho_{S,e}
+       =\rho_{S',e'}\circ\theta_{\mathrm c,*}.
+\]
+Contractivity shows that the closed subgroup in the
+denominator of \eqref{eq:intrinsic-H} is sent into the
+corresponding closed subgroup for \(S'\).
+Thus \(\Aff(\theta)\) induces a continuous group
+homomorphism \(\HH(\theta)\).
+The construction preserves identities and composition.
+If \(\theta=\Cu(\varphi)\), the map on normalized
+functionals is \(\tau\mapsto\tau\circ\varphi\), so the
+resulting group homomorphism is precisely \(\HH(\varphi)\).
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:equal-maps}{}\label{cor:equal-maps}
+If \(\varphi,\psi:A\to C\) are morphisms in \(\mathscr C\)
+and \(\Cu(\varphi)=\Cu(\psi)\), then they induce the same
+maps on \(K_0\), on tracial states, and on \(\HH\).
+\end{corollary}
+
+The trace and determinant-kernel conclusion is also the
+content of \cite[Theorem~3.24]{Cantier}.
+The preceding theorem gives the intrinsic construction,
+including the topology and the pairing needed to take
+the correct closure.
+
+\section{What adding topological \texorpdfstring{$K_1$}{K1} does and does not recover}
+
+\begin{proposition}[Reconstruction on objects]\hypertarget{prop:objects}{}\label{prop:objects}
+For \(A\in\mathscr C\), the pair
+\((\scaleCu(A),K_1(A))\) determines the isomorphism
+class of the abstract abelian group \(\Hu(A)\).
+There is an isomorphism
+\begin{equation}\hypertarget{eq:abstract-split}{}\label{eq:abstract-split}
+ \Hu(A)\cong\HH(\scaleCu(A))\oplus K_1(A),
+\end{equation}
+but no splitting has been specified by this assertion.
+\end{proposition}
+
+\begin{proof}
+The additive group \(\HH(A)\) is divisible.  If \(n\geq1\)
+and \(f+\overline{\rho_A(K_0(A))}\in\HH(A)\), then the
+class of \(f/n\) is an \(n\)-th root.  Divisible abelian
+groups are injective, so \eqref{eq:NT} splits as a sequence
+of groups.  Apply Theorem~\ref{thm:reconstruction}.
+\end{proof}
+
+The remaining ambiguity on morphisms can be stated without
+choosing either splitting.
+
+\begin{proposition}[The relative rotation homomorphism]
+\hypertarget{prop:relative-rotation}{}\label{prop:relative-rotation}
+Suppose \(\varphi,\psi:A\to C\) are morphisms in
+\(\mathscr C\) with
+\[
+ \Cu(\varphi)=\Cu(\psi),\qquad
+ K_1(\varphi)=K_1(\psi).
+\]
+There is a unique group homomorphism
+\[
+ R_{\varphi,\psi}:K_1(A)\longrightarrow\HH(C)
+\]
+such that
+\begin{equation}\hypertarget{eq:relative-rotation}{}\label{eq:relative-rotation}
+ \Hu(\varphi)-\Hu(\psi)
+       =\mathrm{Th}_C\circ R_{\varphi,\psi}\circ\kappa_A.
+\end{equation}
+The algebraic \(K_1\)-maps agree exactly when
+\(R_{\varphi,\psi}=0\).
+\end{proposition}
+
+\begin{proof}
+Put \(L=\Hu(\varphi)-\Hu(\psi)\).  Naturality of
+\eqref{eq:NT}, together with equality of the topological
+\(K_1\)-maps, gives \(\kappa_C L=0\).  Thus \(L\)
+takes values in the image of the injective map
+\(\mathrm{Th}_C\).
+By Corollary~\ref{cor:equal-maps}, the two maps agree
+on the image of \(\mathrm{Th}_A\).  Therefore
+\(\mathrm{Th}_C^{-1}L\) vanishes on
+\(\ker\kappa_A=\mathrm{Th}_A(\HH(A))\).
+It descends uniquely to \(K_1(A)\), giving
+\eqref{eq:relative-rotation}.  Surjectivity of
+\(\kappa_A\) and injectivity of \(\mathrm{Th}_C\)
+give the final assertion.
+\end{proof}
+
+After choosing splittings, an induced map in the sequence
+\eqref{eq:NT} has the form
+\[
+ \begin{pmatrix}
+   \HH(\varphi) & R(\varphi)\\
+   0            & K_1(\varphi)
+ \end{pmatrix}.
+\]
+The off-diagonal term depends on the splittings.
+For two maps with equal end maps, their difference
+is the intrinsic homomorphism of
+Proposition~\ref{prop:relative-rotation}; this is the
+relative form of the rotation description in
+\cite[Theorem~3.8]{Cantier}.  The next construction
+realizes every homomorphism
+\(\Z\to\R/\Z\) in this manner while keeping the
+scaled Cuntz semigroup map equal to the identity.
+
+\section{A simple nuclear crossed product}
+
+Let
+\begin{equation}\hypertarget{eq:crossed-product}{}\label{eq:crossed-product}
+ D=\bigotimes_{j\in\Z}\J,\qquad
+ B=D\rtimes_\sigma\Z,
+\end{equation}
+where the tensor product is the spatial infinite tensor
+product with respect to the units and \(\sigma\) moves
+the \(j\)-th tensor factor to the \((j+1)\)-st.
+Write \(u\in B\) for the implementing unitary, with
+\[
+ udu^*=\sigma(d),\qquad d\in D.
+\]
+The Jiang--Su algebra satisfies
+\[
+ D\cong\J,\qquad
+ (K_0(D),K_0(D)^+,[1_D])\cong(\Z,\N_0,1),
+ \qquad K_1(D)=0,
+\]
+and has a unique tracial state.  These are the
+Jiang--Su properties \cite{JS}; the infinite tensor
+product identification is also recalled in
+\cite[Section~2]{MS}.  Denote the unique trace on
+\(\J\) by \(\tau_{\J}\), and its product trace
+on \(D\) by \(\tau_D\).
+
+\begin{lemma}\hypertarget{lem:strong-outerness}{}\label{lem:strong-outerness}
+Every nonzero power of \(\sigma\) is outer in the
+von Neumann algebra of the tracial GNS representation
+of \(D\).  Consequently the \(\Z\)-action generated
+by \(\sigma\) is strongly outer.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ M=\pi_{\tau_D}(D)''
+   =\overline{\bigotimes_{j\in\Z}}
+      \bigl(\pi_{\tau_{\J}}(\J)'',\tau_{\J}\bigr)
+\]
+and use its tracial \(2\)-norm.  Fix \(k\in\Z\setminus\{0\}\).
+Suppose the extension of \(\sigma^k\) is
+\(\Ad v\) for some unitary \(v\in M\).
+Choose \(a\in\J\) with
+\(\tau_{\J}(a)=0\) and \(\|a\|_2>0\).
+Such an element exists because the trace on the
+nontrivial simple algebra \(\J\) is faithful.
+For \(j\in\Z\), let \(a_j\) be its copy in the
+\(j\)-th factor.
+
+The finite tensor subalgebras are dense in
+\(L^2(M,\tau_D)\).  For any \(\varepsilon>0\), choose
+an element \(w\) of a finite tensor subalgebra with
+\(\|v-w\|_2<\varepsilon\), and choose \(j\) outside
+its finite set of tensor coordinates.
+Then \(w\) commutes with \(a_j\), and
+\begin{align*}
+ \|\sigma^k(a_j)-a_j\|_2
+   &=\|va_j-a_jv\|_2\\
+   &\leq\|(v-w)a_j\|_2+\|a_j(v-w)\|_2\\
+   &\leq2\|a\|\varepsilon.
+\end{align*}
+On the other hand \(\sigma^k(a_j)=a_{j+k}\).
+Since \(j+k\ne j\), the product trace and the
+mean-zero condition give
+\[
+ \|a_{j+k}-a_j\|_2^2
+   =2\|a\|_2^2.
+\]
+Taking
+\(\varepsilon<\|a\|_2/(\sqrt2\,\|a\|)\)
+is a contradiction.  This holds for every nonzero
+\(k\), and there is only one tracial state to consider.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:B-properties}{}\label{prop:B-properties}
+The algebra \(B\) is unital, simple, separable,
+nuclear, stably finite, \(\J\)-stable, and satisfies
+the UCT.  It has a unique tracial state \(\tau_B\), and
+\begin{equation}\hypertarget{eq:B-K-theory}{}\label{eq:B-K-theory}
+ (K_0(B),K_0(B)^+,[1_B])\cong(\Z,\N_0,1),
+ \qquad K_1(B)=\Z\,\kclass{u}.
+\end{equation}
+Furthermore,
+\begin{equation}\hypertarget{eq:B-H}{}\label{eq:B-H}
+ \rho_B(K_0(B))=\Z\subseteq\R=\Aff T(B),
+ \qquad \HH(B)=\R/\Z.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Matui--Sato's class \(\mathcal C_0\) consists of
+unital, simple, separable, nuclear, UCT algebras
+which are \(\J\)-stable and become tracial rank zero
+after tensoring with the universal UHF algebra
+\cite[Definition~2.5]{MS}.
+Their Remark~2.6(2) states that \(\J\in\mathcal C_0\),
+so \(D\in\mathcal C_0\).  The action is strongly
+outer by Lemma~\ref{lem:strong-outerness}.
+Its action on \(K_0(D)=\Z[1_D]\) is the identity,
+because it is unital; its action on \(K_1(D)=0\)
+is also the identity.
+Thus all hypotheses of \cite[Theorem~5.8]{MS}
+hold, with the integer in that theorem equal to one.
+It follows that \(B\in\mathcal C_0\) and restriction
+identifies \(T(B)\) with \(T(D)^\sigma\).
+In particular \(B\) has all the stated structural
+properties other than the stable finiteness and
+\(K\)-theory assertions, and it has a unique trace.
+
+For completeness, this trace is
+\(\tau_B=\tau_D\circ E\), where
+\(E:B\to D\) is the canonical expectation.
+The group \(\Z\) is amenable, so full and reduced
+crossed products agree and this expectation is
+faithful.  Since \(\tau_D\) is faithful,
+\(\tau_B\) is faithful.  Its extension using the
+unnormalized matrix trace is faithful on every
+\(M_n(B)\).  If \(v^*v=1\) in \(M_n(B)\), then
+\[
+ (\tau_B\otimes\Tr)(1-vv^*)=0,
+\]
+so \(vv^*=1\).  This proves stable finiteness.
+
+Apply the Pimsner--Voiculescu exact sequence
+\cite{PV}.  Both maps \(1-\sigma_*\) on \(K_*(D)\)
+are zero, and \(K_1(D)=0\).  Exactness gives
+\[
+ K_0(D)\xrightarrow[\cong]{\,i_*\,}K_0(B),
+ \qquad
+ K_1(B)\xrightarrow[\cong]{\,\partial\,}K_0(D).
+\]
+The first isomorphism takes the unit to the unit.
+To identify a generator for the second group,
+use the equivariant unital inclusion
+\(\C\to D\), with the trivial action on \(\C\).
+The induced crossed product map
+\(C(\T)\to B\) sends the coordinate unitary
+to \(u\).  Naturality of the exact sequence,
+and the Toeplitz boundary computation for \(C(\T)\),
+give
+\(\partial(\kclass{u})=\pm[1_D]\).
+Thus \(\kclass{u}\) generates \(K_1(B)\).
+
+The unique trace takes \([1_B]\) to one.
+Every positive \(K_0\)-class is represented by a
+projection and therefore has nonnegative trace.
+Conversely, each nonnegative multiple of the
+unit is a projection class.  Since the group is
+\(\Z[1_B]\), its positive cone is exactly
+\(\N_0[1_B]\).  This proves \eqref{eq:B-K-theory}
+and \eqref{eq:B-H}.
+\end{proof}
+
+\section{Identical scaled Cuntz semigroups, different groups}
+
+We spell out the common semigroup to fix the distinction
+between a compact integer and a soft element of the same
+numerical value.
+Let
+\[
+ S_{\J}=\{c_n:n\in\N_0\}
+          \ \sqcup\ \{s_r:r\in(0,\infty]\}.
+\]
+The two displayed subsets are disjoint, and \(c_0\)
+is zero.  Addition is
+\[
+ c_n+c_m=c_{n+m},\qquad
+ c_n+s_r=s_{n+r},\qquad
+ s_r+s_t=s_{r+t}.
+\]
+Within each subset use numerical order, and set
+\begin{equation}\hypertarget{eq:model-order}{}\label{eq:model-order}
+ c_n\leq s_r\ \Longleftrightarrow\ n<r,
+ \qquad
+ s_r\leq c_n\ \Longleftrightarrow\ r\leq n.
+\end{equation}
+The distinguished unit is \(c_1\).
+In particular, \(s_n\) and \(c_n\) are distinct
+for every positive integer \(n\).
+
+\begin{lemma}\hypertarget{lem:Cu-computation}{}\label{lem:Cu-computation}
+There are scaled \(\Cu\)-isomorphisms
+\[
+ \scaleCu(\J)\cong(S_{\J},c_1)
+          \cong\scaleCu(B).
+\]
+Under these isomorphisms, the compact elements
+are the \(c_n\), and a noncompact positive class
+\([a]\) corresponds to \(s_{d_\tau(a)}\).
+\end{lemma}
+
+\begin{proof}
+For a simple, separable, unital, stably finite,
+\(\J\)-stable algebra \(A\), the established
+structure theorem identifies
+\begin{equation}\hypertarget{eq:Cu-structure}{}\label{eq:Cu-structure}
+ \Cu(A)\cong
+ V(A)\sqcup\operatorname{LAff}(T(A))_{++}
+\end{equation}
+in the exact case.  On the noncompact part the
+identification is the dimension function
+\([a]\mapsto(\tau\mapsto d_\tau(a))\).
+The mixed order is strict in the direction
+from a compact element to a soft element and
+nonstrict in the reverse direction.
+This follows from \cite[Corollary~6.8]{ERS};
+the normalized formulation is
+\cite[Theorem~9.7]{GP}.
+
+Both \(\J\) and \(B\) have stable rank one
+by \cite[Theorem~6.7]{Rordam}.  Consequently
+\(V(A)\to K_0(A)\) is injective for either
+algebra.  Since their ordered \(K_0\)-groups
+are \((\Z,\N_0,1)\), this identifies
+\(V(A)\) with \(\N_0\), taking the unit to one.
+Each trace space consists of a single point,
+so \(\operatorname{LAff}(T(A))_{++}\) is
+\((0,\infty]\).  Substituting these data into
+\eqref{eq:Cu-structure} gives exactly the
+addition and order in \eqref{eq:model-order}.
+\end{proof}
+
+\begin{theorem}[Failure of recovery on objects]
+\hypertarget{thm:object-counterexample}{}\label{thm:object-counterexample}
+The algebras \(\J\) and \(B\) are simple,
+separable, unital, nuclear, stably finite,
+\(\J\)-stable UCT algebras with isomorphic
+scaled Cuntz semigroups, but
+\begin{equation}\hypertarget{eq:object-groups}{}\label{eq:object-groups}
+ \Hu(\J)\cong\R/\Z,\qquad
+ \Hu(B)\cong(\R/\Z)\oplus\Z.
+\end{equation}
+These two algebraic groups are not isomorphic.
+\end{theorem}
+
+\begin{proof}
+The algebraic and tracial data give
+\(\HH(\J)=\HH(B)=\R/\Z\).
+Since \(K_1(\J)=0\), the first identification
+in \eqref{eq:object-groups} follows directly
+from \eqref{eq:NT}.
+For \(B\), choose the splitting
+\[
+ s:\Z\longrightarrow\Hu(B),\qquad
+ s(n)=n\,\huclass{u},
+\]
+where \(K_1(B)\) is identified with \(\Z\)
+by \(\kclass{u}\).  Exactness then gives the
+second identification.
+The group \(\R/\Z\) is divisible, whereas
+\((\R/\Z)\oplus\Z\) is not: its element
+\((0,1)\) has no half.  Hence the groups
+cannot be isomorphic.  Lemma~\ref{lem:Cu-computation}
+supplies the scaled Cuntz semigroup isomorphism.
+\end{proof}
+
+\section{Gauge automorphisms and a functorial obstruction}
+
+For \(t\in\R\), let \(\alpha_t\in\operatorname{Aut}(B)\)
+be the dual gauge automorphism
+\begin{equation}\hypertarget{eq:gauge}{}\label{eq:gauge}
+ \alpha_t(d)=d\quad(d\in D),\qquad
+ \alpha_t(u)=e^{2\pi it}u.
+\end{equation}
+The formula respects the covariance relation.
+It defines an automorphism with inverse \(\alpha_{-t}\),
+depends only on \(t+\Z\), and is continuous in \(t\)
+for the point-norm topology.
+
+\begin{theorem}[An invisible gauge action with nonzero rotation]
+\hypertarget{thm:gauge}{}\label{thm:gauge}
+For every \(t\in\R\),
+\[
+ \Cu(\alpha_t)=\id_{\Cu(B)},\qquad
+ K_1(\alpha_t)=\id_{K_1(B)}.
+\]
+Under the splitting of
+Theorem~\ref{thm:object-counterexample}, the induced
+algebraic group map is
+\begin{equation}\hypertarget{eq:shear}{}\label{eq:shear}
+ \Hu(\alpha_t):
+  (\R/\Z)\oplus\Z\longrightarrow(\R/\Z)\oplus\Z,
+ \qquad
+ (h,n)\longmapsto(h+n(t+\Z),n).
+\end{equation}
+It is nonidentity exactly when \(t\notin\Z\).
+The relative rotation homomorphism for
+\((\alpha_t,\id_B)\) is
+\[
+ R_{\alpha_t,\id_B}(n)=n(t+\Z).
+\]
+Thus these automorphisms realize every element of
+\(\Hom(\Z,\R/\Z)\).
+\end{theorem}
+
+\begin{proof}
+The path \(s\mapsto\alpha_{st}\), \(0\leq s\leq1\),
+is a homotopy from the identity to \(\alpha_t\).
+To see point-norm continuity explicitly, it suffices
+first to check finite sums
+\(\sum_k d_ku^k\), on which the coefficients
+are multiplied by \(e^{2\pi ikst}\), and then
+use their norm density in \(B\).
+Homotopy invariance gives
+\(K_*(\alpha_t)=\id_{K_*(B)}\).
+
+We verify the Cuntz semigroup assertion separately;
+homotopy invariance is not being asserted for
+\(\Cu\).  On projection classes,
+\(K_0(\alpha_t)=\id\) and injectivity of
+\(V(B)\to K_0(B)\) imply
+\(V(\alpha_t)=\id\).
+The unique trace satisfies
+\(\tau_B\circ\alpha_t=\tau_B\).
+Thus for every positive element in the stabilization,
+\[
+ d_{\tau_B}\bigl((\alpha_t\otimes\id_{\K})(a)\bigr)
+       =d_{\tau_B}(a).
+\]
+An automorphism preserves compactness and
+noncompactness of Cuntz classes.  On noncompact
+classes, the dimension function is injective by
+Lemma~\ref{lem:Cu-computation}.  These facts prove
+\(\Cu(\alpha_t)=\id\).
+
+It remains to compute the determinant contribution.
+For a piecewise continuously differentiable unitary
+path \(v:[0,1]\to U(M_n(B))\), the determinant
+before taking its class modulo \(\rho_B(K_0(B))\)
+is the affine function
+\begin{equation}\hypertarget{eq:det-integral}{}\label{eq:det-integral}
+ \tau\longmapsto
+ \frac{1}{2\pi i}\int_0^1
+       (\tau\otimes\Tr)\bigl(v'(s)v(s)^*\bigr)\,ds.
+\end{equation}
+Take \(v(s)=e^{2\pi its}1_B\).
+Since \(\tau_B(1_B)=1\), the value of
+\eqref{eq:det-integral} is \(t\).
+Using \eqref{eq:B-H} and the normalization of
+\(\mathrm{Th}_B\), this gives
+\[
+ \huclass{e^{2\pi it}1_B}
+       =\mathrm{Th}_B(t+\Z).
+\]
+In the abelian quotient,
+\begin{align*}
+ \Hu(\alpha_t)(\huclass{u})
+   &=\huclass{e^{2\pi it}u}\\
+   &=\huclass{u}+\mathrm{Th}_B(t+\Z).
+\end{align*}
+The map on \(\HH(B)\) is the identity,
+because the trace and \(K_0\) maps are the identity.
+Together with the chosen splitting
+\(n\mapsto n\huclass{u}\), this proves
+\eqref{eq:shear}.  Injectivity of
+\(\mathrm{Th}_B\) shows the shear is nontrivial
+precisely when \(t+\Z\ne0\).
+The formula for the relative rotation follows
+from Proposition~\ref{prop:relative-rotation}.
+Finally, a homomorphism from \(\Z\) is
+determined by the image of one, and
+\(t+\Z\) runs through all of \(\R/\Z\).
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:no-functor}{}\label{cor:no-functor}
+On the category of simple, separable, unital,
+nuclear, stably finite, \(\J\)-stable UCT
+\(C^*\)-algebras and unital homomorphisms,
+the functor \(\Hu\) cannot be reconstructed
+from scaled \(\Cu\), or even from
+\((\scaleCu,K_1)\).
+More precisely, there is no functor \(F\) on
+the corresponding category of these invariants
+with a natural isomorphism
+\[
+ \Hu\cong F\circ(\scaleCu,K_1).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose \(t\notin\Z\).
+The invariant map of \(\alpha_t\) is the
+identity by Theorem~\ref{thm:gauge}.
+If a natural isomorphism \(\eta\) as above existed,
+naturality at this automorphism would give
+\[
+ \eta_B\circ\Hu(\alpha_t)
+      =F(\id)\circ\eta_B=\eta_B.
+\]
+Since \(\eta_B\) is invertible,
+\(\Hu(\alpha_t)\) would be the identity,
+contradicting \eqref{eq:shear}.
+\end{proof}
+
+The obstruction is therefore stronger than the familiar
+fact that \(\Cu(A)\) need not contain \(K_1(A)\).
+Even when topological \(K_1\) is provided, the action on
+the determinant extension contains additional data.
+For this particular algebra, every possible relative
+rotation \(\Z\to\R/\Z\) occurs with unchanged scaled
+\(\Cu\) and topological \(K_1\) maps.
+
+\section{Invertible algebraic \texorpdfstring{$K_1$}{K1} and the scope of the result}
+
+The invertible Hausdorffized variant adds a term that is
+already recovered from scaled \(\Cu\).  Sarkowicz and
+Tikuisis prove the natural topological group
+isomorphism \cite[Theorem~A]{ST}
+\begin{equation}\hypertarget{eq:polar}{}\label{eq:polar}
+ \Hgl(A)\cong\Hu(A)\oplus\Aff T(A)
+\end{equation}
+for every unital \(C^*\)-algebra \(A\).
+Theorem~\ref{thm:reconstruction} recovers the last
+summand on objects and on unital morphisms in
+\(\mathscr C\).
+Thus using invertibles in place of unitaries does
+not remove the obstruction.
+For the present pair,
+\[
+ \Hgl(\J)\cong(\R/\Z)\oplus\R,\qquad
+ \Hgl(B)\cong(\R/\Z)\oplus\Z\oplus\R.
+\]
+The first group is divisible and the second is not.
+The gauge map fixes the \(\R\)-summand and retains
+the shear \eqref{eq:shear}; consequently the analogue
+of Corollary~\ref{cor:no-functor} also holds for
+\(\Hgl\).
+
+\section{The same counterexamples for ordinary algebraic \texorpdfstring{$K_1$}{K1}}
+\hypertarget{sec:ordinary-extension}{}\label{sec:ordinary-extension}
+
+For the specific algebras used above, the negative conclusions also
+hold without Hausdorffization.  The extra input is an established
+determinant-kernel theorem, rather than an identification of ordinary
+and Hausdorffized quotients for arbitrary $C^*$-algebras.
+
+\begin{lemma}\hypertarget{lem:closed-pairing-ordinary}{}\label{lem:closed-pairing-ordinary}
+Let $A$ be unital, separable, simple, and pure, with stable rank one,
+and suppose that every $2$-quasitracial state on $A$ is a trace.
+If $\rho_A(K_0(A))$ is closed in $\Aff T(A)$, then the canonical maps
+\[
+ \Ku(A)\longrightarrow\Hu(A),\qquad
+ \Kgl(A)\longrightarrow\Hgl(A)
+\]
+are isomorphisms of groups.
+Here purity means that $\Cu(A)$ is almost unperforated and almost
+divisible.
+\end{lemma}
+
+\begin{proof}
+The hypotheses of Ng--Robert's determinant-kernel theorem hold for
+$A$ and for every $M_n(A)$.  Their Theorem~1.1 and Corollary~6.6
+identify the kernel of the ordinary de la Harpe--Skandalis determinant
+with the unitary commutator subgroup \cite{NR}.  Passing to the stable
+unitary group gives
+\[
+ DU_\infty(A)
+ =\ker\!\left(
+   \Delta_A:U_\infty^0(A)\longrightarrow
+     \Aff T(A)/\rho_A(K_0(A))
+          \right).
+\]
+Indeed, an element of the stable connected component is represented
+in a finite matrix algebra after a further stabilization, where
+the theorem applies.  The determinant here uses the same
+unnormalized matrix-trace convention as \eqref{eq:pairing}.
+
+The Hausdorffized determinant has kernel $CU_\infty(A)$ by
+Thomsen's theorem, in the form \cite[Lemma~2.6 and Theorem~2.7]{ST}.
+The closed-image hypothesis identifies its target with the target of
+$\Delta_A$, and identifies the two determinant maps.  Therefore
+\[
+ DU_\infty(A)=CU_\infty(A),
+\]
+which proves the assertion for the unitary quotients.
+
+Under these regularity hypotheses, the ordinary polar-decomposition
+isomorphism of \cite[Corollary~3.12]{ST} is natural and has the form
+\[
+ \Kgl(A)\cong\Ku(A)\oplus\Aff T(A).
+\]
+It is compatible with the corresponding Hausdorffized isomorphism
+\eqref{eq:polar}: both send an invertible $x=u_x|x|$ to its unitary
+class together with the affine function induced by $\log|x|$.
+Thus the canonical map on invertible quotients is the direct sum of
+the already proved unitary isomorphism and the identity on
+$\Aff T(A)$.  It is an isomorphism as well.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:ordinary-counterexamples}{}\label{cor:ordinary-counterexamples}
+For the Jiang--Su algebra $\J$ and the crossed product $B$ in
+\eqref{eq:crossed-product}, the ordinary algebraic groups are
+\[
+ \begin{aligned}
+ \Ku(\J)&\cong\R/\Z,
+ &\Ku(B)&\cong(\R/\Z)\oplus\Z,\\
+ \Kgl(\J)&\cong(\R/\Z)\oplus\R,
+ &\Kgl(B)&\cong(\R/\Z)\oplus\Z\oplus\R.
+ \end{aligned}
+\]
+In the splitting determined by the implementing unitary $u$, the
+gauge automorphism $\alpha_t$ acts by
+\[
+ \Ku(\alpha_t)(h,n)=(h+n(t+\Z),n),
+\]
+and its action on the ordinary invertible group is
+\[
+ \Kgl(\alpha_t)(h,n,r)=(h+n(t+\Z),n,r).
+\]
+Consequently scaled $\Cu$ does not determine either ordinary
+algebraic group on objects, and even $(\scaleCu,K_1)$ does not
+determine either ordinary algebraic-$K_1$ functor on morphisms.
+\end{corollary}
+
+\begin{proof}
+Both algebras are simple, separable, unital, exact, stably finite,
+and $\J$-stable.  Their $\J$-stability gives purity and stable rank
+one, and exactness makes their $2$-quasitracial states traces.
+For each algebra, the pairing image is $\Z\subset\R$, which is
+closed.  Lemma~\ref{lem:closed-pairing-ordinary} therefore identifies
+the ordinary groups with the already computed Hausdorffized groups.
+These canonical quotient maps commute with homomorphisms, so the
+gauge formulas follow from \eqref{eq:shear} and from the natural
+polar decomposition.  The affine-function summand is fixed because
+the unique trace is fixed.
+
+For both the unitary and invertible variants, the group associated
+to $\J$ is divisible and that associated to $B$ is not.  Hence the
+equal scaled Cuntz semigroups do not determine these groups.
+For $t\notin\Z$, the gauge map is nonidentity on either ordinary
+group while its scaled $\Cu$ and topological $K_1$ maps are the
+identity.  The naturality argument in
+Corollary~\ref{cor:no-functor} applies verbatim.
+\end{proof}
+
+The positive reconstruction theorem remains a statement about the
+Hausdorffized determinant kernel for the full category $\mathscr C$.
+The preceding extension uses both the additional regularity of the
+two examples and the closedness of their pairing images.  No
+ordinary determinant exact sequence for every member of
+$\mathscr C$ is inferred from it.
+
+\section{Relation to the enriched recovery theorems}
+The counterexamples above address both object recovery and recovery of induced homomorphisms. The determinant sequence used in the homomorphism-classification literature is generally Hausdorffized. The next sections keep exact periods, explain which additional forced-unitization data recover them, and distinguish a universal natural observation from the image of actual elements. The two questions remain separate even when the same topological $K$-groups are supplied.
+
+\section{Exact periods and natural observations: the full recovery question}\hypertarget{exact-periods-and-natural-observations-the-full-recovery-question}{}\label{exact-periods-and-natural-observations-the-full-recovery-question}
+
+The preceding counterexamples distinguish the loss of a topological component from the loss of an induced determinant rotation. We now retain exact periods and consider nonunital scales. The distinction between ordinary and Hausdorffized algebraic \(K_1\) is essential: the former quotients by the actual commutator subgroup, while the latter quotients by its closure in the final topology of finite matrix stages. The convention in the homomorphism-classification literature is often the Hausdorffized one. Every formula below specifies the convention explicitly.
+
+Three further results organize the broader answer. The forced-unitization diagram recovers the exact determinant period subgroup, with topological \(K_1\) supplied separately. Scaled ordinary Cu alone admits nonisomorphic ordinary groups even when both abstract topological \(K\)-groups are fixed. Finally, two fixed test algebras describe a universal natural observation through bare Cu. That universal group is different from the image of the actual unitary classes. Essential purely infinite extensions allow the image to vary while the entire permitted Cu diagram stays fixed.
+
+The ordinary map-realization results, including the distinction between fixing an original Kasparov class and fixing its quotient lift, are treated in the companion manuscript *Ordinary rotations and realization of homomorphisms*. The present paper first establishes the group and observation theorems. It does not infer functorial recovery from a noncanonical splitting of a group extension.
+
+\section{The forced-unitization diagram and exact determinant recovery}\hypertarget{the-forced-unitization-diagram-and-exact-determinant-recovery}{}\label{the-forced-unitization-diagram-and-exact-determinant-recovery}
+
+The following reconstruction uses Ng--Robert's determinant-kernel theorem. The new datum is the actual scalar quotient of the forced unitization; an unspecified augmented invariant is not substituted for this diagram.
+
+\subsection{The diagram and the exact reconstruction}\hypertarget{the-diagram-and-the-exact-reconstruction}{}\label{the-diagram-and-the-exact-reconstruction}
+
+Let A be a separable simple pure C*-algebra of stable rank one. Assume every bounded 2-quasitrace on A is a trace. Exactness is sufficient for this hypothesis but is not required. A may be nonunital and stably projectionless. Let \[
+0\longrightarrow A\longrightarrow\widetilde A
+\xrightarrow{q_A}\mathbb C\longrightarrow0
+\tag{1}
+\] be its forced unitization sequence, also when A already has a unit. In the unital case the forced unitization is isomorphic to \(A\oplus\mathbb C\). Put \[
+S_A=\operatorname{Cu}(\widetilde A),\qquad
+u_A=[1_{\widetilde A}],\qquad
+r_A=\operatorname{Cu}(q_A):S_A\longrightarrow\overline{\mathbb N}.
+\tag{2}
+\] An isomorphism of these diagrams is a Cu-isomorphism preserving \(u_A\) and commuting with \(r_A\). This is more data than the marked semigroup \((\operatorname{Cu}(A),[h_A])\).
+
+Let \(F(S_A)\) have its usual functional-cone topology. Define \[
+K_A=\{\lambda\in F(S_A):\lambda(u_A)=1\},\qquad
+\chi_A=r_A\in K_A,
+\tag{3}
+\] where the second expression regards the integer-valued rank map as a functional with values in \([0,\infty]\). The character functional is finite on the unit. Define \[
+E_A=\{f\in\operatorname{Aff}(K_A):f(\chi_A)=0\}.
+\tag{4}
+\] This is a real Banach space with the uniform norm.
+
+The scalar map takes compact elements to compact elements and hence induces \[
+(r_A)_{\mathrm{gr}}:
+\operatorname{Gr}((S_A)_{\mathrm c})\longrightarrow\mathbb Z.
+\] Put \[
+G_A=\ker (r_A)_{\mathrm{gr}}.
+\tag{5}
+\] For \(g=[x]-[y]\in G_A\), with \(x,y\) compact, set \[
+\rho_A(g)(\lambda)=\lambda(x)-\lambda(y),\qquad
+P_A=\rho_A(G_A)\subseteq E_A.
+\tag{6}
+\] The function in (6) is finite and continuous, and its definition is independent of the chosen difference. The entire additive subgroup \(P_A\), not merely its closure or real span, is part of this reconstruction.
+
+Use stable relative groups \[
+U_n(A)=\{v\in U_n(\widetilde A):q_A(v)=1_n\},
+\qquad
+G_n(A)=\{g\in\operatorname{GL}_n(\widetilde A):q_A(g)=1_n\}.
+\tag{7}
+\] The ordinary unitary and general-linear algebraic K1 groups are the stable groups modulo their derived subgroups. A bar denotes quotient by the closure of the derived subgroup in the final topology from the finite matrix groups.
+
+\textbf{Theorem.} The diagram (2), together with the abstract topological group \(K_1(A)\), determines the following abstract abelian groups: \[
+\boxed{
+\begin{aligned}
+K_1^{\mathrm{alg},u}(A)
+&\cong E_A/P_A\oplus K_1(A),\\
+K_1^{\mathrm{alg},g}(A)
+&\cong E_A/P_A\oplus K_1(A)\oplus E_A,\\
+\overline K_1^{\mathrm{alg},u}(A)
+&\cong E_A/\overline{P_A}\oplus K_1(A),\\
+\overline K_1^{\mathrm{alg},g}(A)
+&\cong E_A/\overline{P_A}\oplus K_1(A)\oplus E_A.
+\end{aligned}}
+\tag{8}
+\] The splittings over topological K1 are abstract, noncanonical splittings. The polar splitting that adds the final real space \(E_A\) is canonical and natural. The kernel of either Hausdorffization is canonically \[
+\overline{P_A}/P_A.
+\tag{9}
+\] In addition, the diagram itself recovers \(K_0(A)\), its full pairing with the bounded trace ball, the ideal \(\operatorname{Cu}(A)\), and its strictly positive scale.
+
+Here and below \(K_1(A)\) is an abstract abelian group, or equivalently the usual discrete topological K1 invariant; no extra topology on it is an input to the theorem.
+
+\subsection{The normalized unitization cone is the bounded trace ball}\hypertarget{the-normalized-unitization-cone-is-the-bounded-trace-ball}{}\label{the-normalized-unitization-cone-is-the-bounded-trace-ball}
+
+Write \(T_{\le1}(A)\) for the weak-* compact convex set of positive bounded traces of norm at most one, including zero. Restriction gives an affine homeomorphism \[
+T(\widetilde A)\longrightarrow T_{\le1}(A).
+\tag{10}
+\] Its inverse is \[
+\tau\longmapsto\widetilde\tau,\qquad
+\widetilde\tau(a+z1)=\tau(a)+z.
+\tag{11}
+\] To verify positivity when \(\|\tau\|<1\), first extend \(\tau\) positively to the unitization with value \(\|\tau\|\) at its identity, then add \((1-\|\tau\|)q_A\). The resulting state is exactly (11). It is tracial because both summands are traces. Conversely a tracial state restricts to a trace of norm at most one and its value at the unit determines (11). Both maps are weak-* continuous since evaluations at \(a+z1\) are the fixed expression \(\tau(a)+z\). The scalar character corresponds exactly to zero.
+
+The bounded-quasitrace hypothesis passes to the normalized quasitraces on the unitization. A normalized 2-quasitrace there is bounded; its restriction to A is therefore a bounded trace by assumption. For selfadjoint a in A, the elements a and 1 commute, and quasitrace linearity on their abelian C*-algebra gives \[
+\eta(a+t1)=\eta(a)+t\eta(1).
+\tag{12}
+\] Its restriction being linear, this formula makes the extension linear on all selfadjoint elements and hence a trace. The same argument at matrix level is consistent with the unnormalized matrix trace. Thus no quasitraces invisible to the ordinary bounded trace ball occur in (3).
+
+Elliott--Robert--Santiago's functional-cone theorem identifies \(F(\operatorname{Cu}(\widetilde A))\) with lower semicontinuous 2-quasitraces. Normalization at the compact unit gives bounded quasitracial states, which are traces by (12). On this normalized set the functional-cone topology is the weak-* topology. Consequently \[
+(K_A,\chi_A)\cong(T(\widetilde A),q_A)
+\cong(T_{\le1}(A),0)
+\tag{13}
+\] as pointed compact convex spaces. Therefore \[
+E_A\cong\operatorname{Aff}_0(T_{\le1}(A)).
+\tag{14}
+\] No compactness of the norm-one traces on A, finite continuous scale, boundedness of every lower semicontinuous trace, or algebraic simplicity is needed. The bounded trace ball is always compact.
+
+The cited primary theorem is Elliott--Robert--Santiago, The Cone of Lower Semicontinuous Traces on a C*-Algebra, https://arxiv.org/pdf/0805.3122, Proposition 4.2, Theorem 4.4 and Proposition 3.10. The normalized unital application avoids any change of topology at an unbounded trace.
+
+\subsection{The real universal trace and the missing pairing}\hypertarget{the-real-universal-trace-and-the-missing-pairing}{}\label{the-real-universal-trace-and-the-missing-pairing}
+
+For any C*-algebra D, bounded selfadjoint tracial functionals are the annihilator of the norm-closed selfadjoint commutator subspace. Their positive and negative Jordan parts are traces, since unitary invariance and uniqueness of the Jordan decomposition preserve both parts. Hahn--Banach therefore gives the isometric injection \[
+D_{\mathrm{sa}}/
+\bigl(D_{\mathrm{sa}}\cap\overline{[D,D]}\bigr)
+\longrightarrow\operatorname{Aff}_0(T_{\le1}(D)).
+\tag{15}
+\] Its image is closed. Adjoin constants; this is a closed subspace of the continuous affine functions containing constants and separating points. If it were proper, a separating signed measure would have positive and negative parts of equal mass and identical barycentres, since all evaluation functions have equal integrals. Every continuous affine function has integral equal to evaluation at its barycentre, giving a contradiction. Thus (15) is onto. This is the same direct universal-trace proof as in the universal-trace argument above.
+
+Taking D=A and using (14) identifies the real universal trace with \(E_A\), including its quotient norm. Every element of \(E_A\) has a selfadjoint lift in A, and lifts may be chosen with norm arbitrarily close to the quotient norm. A norm-attaining lift is not asserted.
+
+Since A has stable rank one, so does its forced unitization. Compact Cu classes of the latter are projection classes, and Cu-equivalence of these classes agrees with Murray--von Neumann equivalence. Hence \[
+\operatorname{Gr}((S_A)_{\mathrm c})
+\cong K_0(\widetilde A).
+\tag{16}
+\] The split scalar extension (1) gives \[
+K_0(A)\cong\ker\bigl(K_0(q_A):K_0(\widetilde A)\to\mathbb Z\bigr)
+=G_A.
+\tag{17}
+\] This is the point at which the unitization diagram supplies information absent from the compact submonoid of \(\operatorname{Cu}(A)\). For a stably projectionless A that smaller compact submonoid can be zero while (17) is nonzero.
+
+If \(x\in(S_A)_{\mathrm c}\), compactness and the unit imply \(x\le n u_A\) for some n.~Thus \(\lambda(x)\le n\) throughout \(K_A\). The functional-cone convergence inequalities at \(x\ll x\) give continuity of this evaluation. Evaluation is affine. If \(g=[x]-[y]\) lies in (5), then \[
+\rho_A(g)(\chi_A)=r_A(x)-r_A(y)=0.
+\] Therefore (6) really takes values in (4). All relations in the Grothendieck group are respected because every \(\lambda\) is additive, so the function is independent of the representation of g.
+
+Under (13) and (17), formula (6) is exactly the usual nonunital trace pairing. Indeed, represent g by projections p and q of equal scalar rank. Then \[
+\rho_A(g)(\widetilde\tau)
+=\widetilde\tau_n(p)-\widetilde\tau_n(q).
+\tag{18}
+\] The scalar contributions cancel, leaving the relative pairing with \(\tau\). The full group \(K_0(A)\), including classes not represented by a difference of projections in A, is retained. No passage to the positive cone, closure of the period subgroup, or a stable-unital Morita representative has been made.
+
+The compact projection-class input is Gardella--Perera, The Modern Theory of Cuntz Semigroups of C*-Algebras, Proposition 4.14, https://ems.press/content/serial-article-files/52386. The split exact sequence for K0 and its trace pairing are the ordinary unitization definition of nonunital topological K-theory.
+
+\subsection{Recovering the original marked Cu semigroup}\hypertarget{recovering-the-original-marked-cu-semigroup}{}\label{recovering-the-original-marked-cu-semigroup}
+
+Exactness of Cu for an ideal quotient identifies \[
+\operatorname{Cu}(A)=\ker r_A
+\tag{19}
+\] as an ideal in \(S_A\). If \(h\in A_+\) is strictly positive, its class s is characterized internally by \[
+s=\max\{x\in\ker r_A:x\le u_A\}.
+\tag{20}
+\] In particular the additional diagram recovers the scale that was previously supplied as a separate mark.
+
+Here is a direct verification of (20). Certainly \(s\le u_A\), since h is a positive element of \(\widetilde A\), and \(s\in\ker r_A\). If \(x=[b]\in\operatorname{Cu}(A)\) and \(x\le[1_{\widetilde A}]\), represent b in \(A\otimes\mathcal K\). For each \(\varepsilon>0\), comparison with the projection \(p=1_{\widetilde A}\otimes e_{11}\) gives a factorization \[
+(b-\varepsilon)_+=d^*d,\qquad dd^*\in p(\widetilde A\otimes\mathcal K)p.
+\tag{21}
+\] Since \(d^*d\in A\otimes\mathcal K\), applying the quotient shows that \(d\in A\otimes\mathcal K\). Thus \(dd^*\) lies in the corner \(p(A\otimes\mathcal K)p\cong A\). Its class is at most s because h is strictly positive in A. Consequently \([(b-\varepsilon)_+]\le s\) for every positive epsilon, and passage to the supremum gives \(x\le s\).
+
+The standard cutoff factorization in (21) is the positive-element form of Cuntz comparison to a projection: after a sufficiently close implementing approximation, the usual perturbation lemma factors the cutoff through that projection. Only membership in its corner is needed, not a norm bound or an inequality \(dd^*\le p\). The ideal conclusion follows from \(q(d)^*q(d)=0\), so it does not presume a lift lying in A.
+
+For a unital A with forced unitization \(A\oplus\mathbb C\), (20) gives \(([1_A],0)\) below \(([1_A],1)\), as required. For a nonunital full hereditary algebra it gives its actual strictly positive scale, not the largest element of its stabilized Cu-semigroup.
+
+\subsection{Determinant kernels, exact sequences and all four groups}\hypertarget{determinant-kernels-exact-sequences-and-all-four-groups}{}\label{determinant-kernels-exact-sequences-and-all-four-groups}
+
+Ng--Robert, The Kernel of the Determinant Map on Pure C*-Algebras, https://arxiv.org/pdf/1408.4359, Theorem 1.1, Corollary 6.6 and Theorem 6.7, applies directly to A and every matrix algebra over A. The relative nonunital convention is explicit in its Section 2. It identifies the unitary and general-linear determinant kernels with finite products of commutators. Its hypotheses are exactly simplicity, separability, purity, stable rank one and the bounded-quasitrace condition used here.
+
+We do not apply that theorem to \(\widetilde A\), which is usually nonsimple and need not be pure. Its Cu semigroup is used only to recover (13), (17) and (18). The determinant theorem is always used on A itself.
+
+The stable unitary determinant has target \(E_A/P_A\). Its full stable period subgroup is the image of \(K_0(A)\), which has now been recovered exactly. Surjectivity follows by exponentiating any selfadjoint lift of an element of \(E_A\). The stable component quotient is \(K_1(A)\). The resulting natural exact sequence is \[
+0\longrightarrow E_A/P_A
+\longrightarrow K_1^{\mathrm{alg},u}(A)
+\longrightarrow K_1(A)\longrightarrow0.
+\tag{22}
+\] The kernel is divisible, as a quotient of a real vector space, so this sequence splits abstractly.
+
+For completeness, using the derived subgroup of the entire stable group gives the same determinant kernel as using its identity component. In three matrix blocks, \[
+\operatorname{diag}([g,h],1,1)
+=
+[\operatorname{diag}(g,g^{-1},1),
+\operatorname{diag}(h,1,h^{-1})].
+\tag{23}
+\] Both factors on the right lie in the stable identity component by the usual rotation paths and remain relative. Thus arbitrary stable commutators have zero determinant; the converse is the Ng--Robert theorem. The same argument applies to unitary groups.
+
+For a relative invertible \(g=v|g|\), functional calculus gives \(v\in U_n(A)\) and \(\log|g|\in M_n(A)_{\mathrm{sa}}\). The logarithmic trace \[
+\ell(g)(\tau)=\tau_n(\log|g|)
+\tag{24}
+\] is additive on products and gives the real universal-trace summand. The map \[
+f\longmapsto[e^a],\qquad \widehat a=f,
+\tag{25}
+\] is independent of the selfadjoint lift because two such choices differ by zero universal determinant. The same calculation proves additivity. Its kernel complement is the unitary algebraic group. This proves the natural polar splitting and the ordinary general-linear formula in (8). The tracial logarithm identity can be applied in the unitization without a regularity hypothesis there; the relevant primary identity is Sarkowicz--Tikuisis, Polar Decomposition in Algebraic K-Theory, https://arxiv.org/pdf/2303.16248, Lemmas 3.3--3.4.
+
+The closure calculation uses the actual norm on \(E_A\). If a determinant representative f lies in \(\overline{P_A}\), choose \(p_j\in P_A\) tending to f and selfadjoint lifts \(a_j\in A\) of \(f-p_j\) with \(\|a_j\|\to0\). Multiplication by \(\exp(-2\pi ia_j)\) changes the determinant to zero and tends to the identity in a fixed additional matrix corner. This approximates the given unitary by the derived subgroup. The converse follows from local continuity of determinant lifts. Stable identity components are closed in the final topology, so no nonzero K1 component disappears. The general-linear calculation also requires the imaginary trace component to vanish and gives the same closure statement. Hence the closed determinant quotient is \(E_A/\overline{P_A}\), and (9) follows.
+
+The same polar construction survives closure. The four assertions in (8) follow, with the stated distinction between the natural polar decomposition and the noncanonical topological-K1 splitting. The relative conventions agree with the kernels of the scalar maps on the stable unitization algebraic groups: scalar conjugation acts trivially on the relative abelianization, as checked by a scalar path, the tracial logarithmic derivative and the relative determinant-kernel theorem. There is therefore no unintended scalar summand.
+
+\subsection{Functorial information and its boundary}\hypertarget{functorial-information-and-its-boundary}{}\label{functorial-information-and-its-boundary}
+
+A *-homomorphism \(\varphi:A\to B\), including a degenerate one, extends to a unital homomorphism of forced unitizations commuting with the scalar quotients. Its Cu map preserves the unitization diagrams. Pullback of normalized unitization traces gives the bounded-trace pullback \[
+T_{\le1}(B)\longrightarrow T_{\le1}(A),\qquad
+\tau\longmapsto\tau\circ\varphi.
+\] Consequently the diagram map recovers the induced map \(E_A\to E_B\), the map \(G_A\to G_B\), the actual period subgroup map and the maps on the determinant kernels. These recoveries require no chosen splitting of (22).
+
+An abstract isomorphism of diagrams gives an affine homeomorphism of their normalized functional spaces, taking the distinguished character to the distinguished character. It induces an isometric linear isomorphism of the E spaces and a group isomorphism of the G groups, intertwining their pairings. Therefore it transports actual periods and their closures, which proves the object-level assertion of the theorem after adjoining an abstract \(K_1\)-isomorphism.
+
+The theorem does not assert that a choice of the splittings in (8) is natural or that the invariant classifies homomorphisms. If two homomorphisms induce the same diagram map and the same topological-K1 map, their difference on the unitary algebraic group vanishes on the determinant kernel and has image in the target determinant kernel. It therefore factors as a homomorphism \[
+K_1(A)\longrightarrow E_B/P_B.
+\tag{26}
+\] This records the possible remaining rotation ambiguity. No new nonzero example satisfying equality of the entire unitization-diagram maps is being asserted here merely from an example with equal ununitized Cu maps.
+
+\subsection{Application to the marked-Cu counterexamples}\hypertarget{application-to-the-marked-cu-counterexamples}{}\label{application-to-the-marked-cu-counterexamples}
+
+The accepted stably projectionless pair with \[
+(\operatorname{Cu}(A),s)\cong
+(\{0\}\sqcup(0,\infty]^2,(1,1)),\qquad
+K_0(A)\cong\mathbb Z,\qquad K_1(A)=0
+\] has period subgroups zero and \(\mathbb Z(-1,1)\), respectively, in a common \(E\cong\mathbb R^2\). Its ordinary and Hausdorffized unitary algebraic groups are therefore \(\mathbb R^2\) and \(\mathbb R\oplus(\mathbb R/\mathbb Z)\). These groups have different torsion subgroups. Thus their unitization diagrams cannot be isomorphic, even though the smaller marked-Cu and abstract K-group data agree.
+
+Likewise, the localization construction with fixed K0 and nonempty subsets S of the primes has periods \(\mathbb Z[S^{-1}](-1,1)\), all with the same closure. The torsion of its ordinary determinant quotient is \[
+\mathbb Q/\mathbb Z[S^{-1}]
+\cong\bigoplus_{p\notin S}\mathbb Z(p^\infty).
+\] The continuum many distinct ordinary group types force continuum many distinct unitization diagrams, despite identical marked Cu, abstract K-groups and Hausdorffized groups. The new theorem repairs the positive recovery statement without erasing the previously proved obstruction.
+
+For stable A, the bounded trace ball can be \(\{0\}\). Then \(K_A\) is the scalar character alone, \(E_A=0\), and (8) reduces to the corresponding topological-K1 groups. For unital A, the forced-unitization trace space is the join of \(T(A)\) with the scalar character, and functions vanishing at the character identify with \(\operatorname{Aff}T(A)\). Both limiting cases agree with the earlier formulas.
+
+This theorem is a precise additional answer to 16.8 and a connection with the variation-of-Cu direction in 16.7. It does not assert that the unitization diagram by itself recovers topological K1, that arbitrary nonsimple determinant kernels are products of commutators, or that the whole unitization is pure. The positive conclusion uses exactly the stated simple pure class and the published determinant theorem.
+
+\section{Full range of ordinary algebraic K₁ group objects at every trace scale in the finite classifiable category}\hypertarget{result-full-range-of-ordinary-algebraic-k1-group-objects-at-every-trace-scale-in-the-finite-classifiable-ca}{}\label{result-full-range-of-ordinary-algebraic-k1-group-objects-at-every-trace-scale-in-the-finite-classifiable-ca}
+
+The abstract ordinary algebraic K₁ group can be determined from the appropriate forced-unitization diagram plus topological K₁ throughout the simple pure stable-rank-one class with tracial quasitraces. The weaker input given by the scaled Cuntz semigroup of A itself has a different range. Here is its exact range for all non-elementary finite simple separable nuclear Jiang--Su stable UCT algebras, allowing nonunital algebras and arbitrary trace scale. The result includes a fixed scaled Cu, fixed abstract ordered K₀, fixed topological K₁ example in which one ordinary unitary algebraic K₁ group is torsion-free and another has nonzero p-torsion for every prime. The full range of such p-primary multiplicities is given below. \href{main.pdf}{Forced-unitization recovery} · \href{../../supplements/ordinary-map-ranges.pdf\#nameddest=result-the-full-algebraic-k1-group-and-map-ranges-at-fixed-cu}{Unital object calculation}.
+
+\subsection{The trace scale and the ranges}\hypertarget{the-trace-scale-and-the-ranges}{}\label{the-trace-scale-and-the-ranges}
+
+Write S=Cu(A), s={[}a{]} for a strictly positive element, G=K₁(A), and let Eₛ be the Banach space of continuous real affine functions on the positive bounded trace unit ball which vanish at zero. Write Pₛ for the pairing image of K₀(A) in Eₛ. The bounded trace ball is the slice of the densely finite lower semicontinuous trace cone cut out by λ(s)\ensuremath{\text{\symbolfont\char"2264}}1. The scale normalization, including the zero trace, is necessary for a nonunital algebra. Its weak-star topology is the natural functional topology on this bounded slice: cutdown ranks integrate to τ(b), and uniformly bounded traces extend these evaluations from dense positive elements to all of A. Conversely weak-star convergence gives the defining upper/lower cutdown inequalities for the functional topology. In particular Eₛ and the existence of a nonzero bounded trace are determined by scaled Cu. Denote the cone of densely finite traces by T⁺ and choose a compact Choquet base T when specifying its ray structure, as supplied by the simple finite classification setting. The number of rays used below is independent of the chosen base.
+
+The ordinary unitary algebraic group is abstractly (Eₛ/Pₛ)\ensuremath{\text{\symbolfont\char"2295}}G. The ordinary general-linear version has the additional real Eₛ. The inclusions of the kernels and the projection to G are canonical; choosing a section is a different matter. This uses the exact nonunital ordinary determinant theorem from the 16.8 shelf. In particular if Eₛ=0 there is exactly G for both versions, at any scale or with any number of unbounded traces. If Eₛ\ensuremath{\text{\symbolfont\char"2260}}0 it contains a real line and is a quotient of the real selfadjoint part of the separable algebra by its tracial annihilator, hence has rational dimension continuum. The subgroup Pₛ is countable. The divisible group Eₛ/Pₛ has rational rank continuum and p-rank dim over \ensuremath{\text{\symbolfont\char"1D53D}}ₚ of Pₛ/pPₛ. The polar summand leaves its abstract isomorphism type unchanged, though it affects the natural maps.
+
+If S has a nonzero compact element, stable finiteness identifies its compact monoid with V(A). Fullness of any nonzero projection in the simple stabilization identifies the group completion of that monoid with K₀(A), even if A has no projection itself. Evaluation of differences of compact elements on bounded trace functionals therefore gives the actual subgroup Pₛ. This determines the whole determinant kernel, canonically as a quotient of Eₛ. At this fixed scaled Cu every countable G is permitted, by preserving the ordered K₀, scale and traces in the range theorem while changing K₁ alone. The regular Cu description stays the same because projection classes, lower semicontinuous ranks, comparisons, and the scale stay the same.
+
+Suppose S has no nonzero compact element. In this case A is stably projectionless and its nonzero Cuntz classes are precisely strictly positive lower semicontinuous affine rank functions on the trace cone, with scale s. There is no relative K₀ part in S. If T⁺ has just one nonzero ray then every K₀ pairing vanishes: any nonzero continuous affine period on the normalized singleton, after a change of sign if necessary, would be strictly positive and hence yield a nonzero positive K₀ class. Therefore Pₛ=0. For Eₛ\ensuremath{\text{\symbolfont\char"2260}}0, fixed G and exactly one ray, the unique ordinary group type is ℚ\textsuperscript{\ensuremath{\ensuremath{\text{\symbolfont\char"1D520}}}}\ensuremath{\text{\symbolfont\char"2295}}G.
+
+If T⁺ has at least two rays and some trace is bounded, then, at each fixed scaled S and each fixed countable G, the complete list of abstract ordinary algebraic groups is as follows. The countable cardinals rₚ may be chosen independently and include zero. This applies to the stable unitary and general-linear versions alike.
+
+\[
+G\ \oplus\ \mathbb Q^{(\mathfrak c)}\ \oplus\ \bigoplus_{p\ {\rm prime}}(\mathbb Z[p^{-1}]/\mathbb Z)^{(r_p)}.
+\]
+
+For a proof select a normalized ray τ₀ in T with a nonzero bounded multiple for the given scale. Pick another ray τ₁. A continuous affine function separates them. By subtracting a constant strictly between its values we obtain f with both signs and f(τ₀)\ensuremath{\text{\symbolfont\char"2260}}0. Multiplication by f defines a line of continuous affine functions on T. Restriction of the homogeneous extension of this line to the bounded trace ball is injective, since τ₀ has a bounded nonzero multiple. These restrictions are continuous for the bounded trace weak-star topology: they are extended pairings from a continuous-scale full hereditary subalgebra, and can equivalently be seen by restricting bounded traces to a strictly positive continuous-scale test corner and evaluating its affine function. More explicitly choose the compact base from a full continuous-scale hereditary subalgebra C of the simple algebra. Its bounded normalized trace states are T. Every f\ensuremath{\text{\symbolfont\char"2208}}Aff(T) is given by evaluation at a selfadjoint element of C, using the universal tracial quotient. Its homogeneous extension evaluated on a bounded trace of A is evaluation of that trace on the same element of C. The coordinate-free parameter s is retained when passing to a new range model.
+
+Choose inside ℝ a countable additive subgroup L with dim(L/pL)=rₚ simultaneously at all primes. For each needed copy take a different ℚ-linearly independent real scalar times ℤ₍ₚ₎=\{a/b:p does not divide b\}. The direct sum of all these subgroups embeds additively in ℝ. Reduction modulo p counts exactly the copies labeled by p.~Choose a surjection of \(ℤ^{(ℕ)}\) onto L and prescribe the K₀ trace image to be Lf. Every nonzero element of Lf takes both signs. Gong--Lin's stably projectionless range theorem therefore realizes these data with the specified trace simplex, arbitrary prescribed G and continuous scale. Their general scale range theorem realizes the original s by a hereditary cut in the stabilization. On this cut the bounded pairing is restriction of the homogeneous trace pairing, so Pₛ is abstractly L. The Cuntz semigroup and its scale agree with the given one because they consist entirely of the same rank functions and s. This proves all multiplicities are attainable; their countability is necessary since K₀ is countable. All realizations here may have the identical group K₀=\(ℤ^{(ℕ)}\) with zero positive cone. \href{https://arxiv.org/pdf/2010.01788}{Gong--Lin, Theorems 4.31 and 5.3, and Definition 4.33}.
+
+In particular set T={[}0,1{]}, take the continuous scale 1 and G=0, and choose f(t)=2t\ensuremath{\text{\symbolfont\char"2212}}1. Using the zero pairing gives a torsion-free determinant group. The pairing with image ℤf gives one Prüfer p summand for each prime. Both algebras have the same scaled Cu and the same topological K₀ and K₁ as abstract ordered groups. Their ordinary unitary or general-linear groups are nonisomorphic. The forced-unitization diagram resolves this particular failure by reconstructing the actual relative trace pairing.
+
+\subsection{Forgetting the scale}\hypertarget{forgetting-the-scale}{}\label{forgetting-the-scale}
+
+For raw unscaled S the exact object range in this same class is the union of the preceding ranges over all nonzero s\ensuremath{\text{\symbolfont\char"2208}}S. Each s occurs as the scale of the hereditary subalgebra generated by a positive representative in the simple stabilized algebra. It is full, and simplicity, the finite regularity properties, UCT, and the stable Cu persist. The various individually prescribed realizations at fixed s are furnished by the preceding argument and the range theorem. In particular stabilization always permits G with no determinant kernel, whereas a finite nonzero trace scale permits the uncountable divisible kernel described above. For fixed G this distinguishes the abstract object from its topological component even if all stable coefficient objects have been supplied. The separate \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-ordinary-k1-for-stable-targets-and-full-projection-corners}{stable functor theorem} controls natural transformations.
+
+\section{Exact stable unitary commutators and topological K₁ for stable multiplier algebras}\hypertarget{result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras}{}\label{result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras}
+
+For every stable C*-algebra A, its reduced ordinary stable unitary abelianization, its Hausdorff quotient and its stable general-linear algebraic K₁ are naturally isomorphic to topological K₁(A). No simplicity, nuclearity, stable rank or UCT is needed. The same conclusion holds whenever a finite matrix amplification of the multiplier unit of A is properly infinite. In particular, on this class every actual induced homomorphism on any of the three groups is the usual topological K₁ homomorphism. This does not say bare Cu supplies that topological group or arrow in general. The unitary argument below gives actual commutators in the based unitary groups.
+
+\subsection{A based finite matrix calculation}\hypertarget{a-based-finite-matrix-calculation}{}\label{a-based-finite-matrix-calculation}
+
+For the compact Lie group SU(3) a neighborhood of the identity admits a continuous decomposition into a fixed finite product of commutators, with every factor equal to the identity when its argument is the identity. The same holds for SL(3,ℂ) as a real Lie group. To see this choose finitely many Lie algebra elements \(X_{l}\) such that the linear map (\(Y_{l}\))\ensuremath{\text{\symbolfont\char"21A6}}\ensuremath{\text{\symbolfont\char"2211}}{[}\(X_{l}\),\(Y_{l}\){]} is onto, using perfection of the Lie algebra. In logarithm coordinates near the identity the function (t,Y)\ensuremath{\text{\symbolfont\char"21A6}}t⁻¹log\ensuremath{\text{\symbolfont\char"220F}}{[}exp(\(tX_{l}\)),exp(\(Y_{l}\)){]} extends smoothly across t=0. Its derivative with respect to Y at (0,0) is the onto map above (with a fixed choice of commutator convention). Restrict to a linear right-inverse subspace and apply the parameterized inverse function theorem. For small H choose t=\ensuremath{\text{\symbolfont\char"221A}}‖H‖ and solve for Y with the function equal to H/t. Both t and Y tend to zero with H. This gives the required section, defining all factors to be one at H=0. It also makes all factors uniformly close to one for matrix arguments sufficiently close to one. \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-bare-cuntz-recovery-of-algebraic-k1-and-all-maps-on-one-dimensional-nccw-blocks}{\emph{Bare Cuntz recovery of algebraic K1 and all maps on one dimensional NCCW blocks}}.
+
+\subsection{Cancellation down a binary tree}\hypertarget{cancellation-down-a-binary-tree}{}\label{cancellation-down-a-binary-tree}
+
+Let J=\(M_{n}\)(A) and h=h*\ensuremath{\text{\symbolfont\char"2208}}J with ‖h‖ sufficiently small. Work in M₂(J). The first multiplier corner holds one copy of J, the root. Stability allows the second multiplier corner to contain countably many mutually orthogonal copies \(s_{v}\) J \(s_{v}\)*, indexed by the remaining nodes v of the infinite rooted binary tree, where \(s_{v}\)*\(s_{v}\)=1. More generally if the multiplier unit is properly infinite, two orthogonal isometries generate such a countable family. Exhausting the second multiplier unit is unnecessary. If proper infiniteness holds only after a finite matrix amplification, first enlarge J by that fixed finite factor, placing h in the first corner. All amplifications are genuine finite matrix stabilizations of the input.
+
+For a node v at depth j use its copy and the copies at its two children to embed the three matrix blocks of M₃(J) in M₂(J), using the corresponding multiplier isometries for off-diagonal corners. In the based unitization put the following unitary on these three blocks and identity elsewhere: exp(ih/2ʲ), exp(\ensuremath{\text{\symbolfont\char"2212}}ih/2ʲ⁺¹), exp(\ensuremath{\text{\symbolfont\char"2212}}ih/2ʲ⁺¹), with the exponent denominators for the two child blocks equal to \(2^{j+1}\). It is functional calculus in h of the SU(3) diagonal with the same scalar phases at real parameter t. Its deviation from identity is O(2⁻ʲ‖h‖). Apply the preceding local section pointwise in t. Because each commutand equals one at t=0, its deviation from one has entries that are continuous functions of h vanishing at zero, and hence lies in M₃(J), even when J has no unit. This gives a fixed number of based unitary commutators on every triple, with all their norm deviations from one tending to zero as j\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"221E}}.
+
+Triples based at even-depth nodes are pairwise disjoint, and the same holds for odd-depth nodes. In either collection, combine all first factors of the first local commutator into one unitary, all second factors into another, and continue through the fixed finite list. Each infinite block sum of deviations converges in the norm of M₂(J): the norm of any tail of orthogonal blocks is the supremum of their norms, these norms tend to zero, and there are only finitely many nodes before any fixed depth. Thus the products for each parity are actual finite products of commutators in 1+M₂(J). On each nonroot copy the two diagonal contributions cancel exactly, one from its parent of depth j\ensuremath{\text{\symbolfont\char"2212}}1 and one of depth j. The root contributes exp(ih). The product of the two parity factors is precisely diag(exp(ih),1). No multiplier permutation or infinite-width commutator is used in this conclusion.
+
+\subsection{The three group identifications}\hypertarget{the-three-group-identifications}{}\label{the-three-group-identifications}
+
+A path from the based identity to a topologically trivial stabilized unitary can be taken based at every time. Indeed, after stabilization adjust the scalar part of any unitary homotopy by the inverse scalar path, keeping based endpoints fixed. Divide the path into intervals small enough for the principal logarithm. The resulting factors exp(ih) have h=h* in the matrix algebra over A and meet the size bound. The binary construction shows their product lies in the ordinary stable commutator group. For the reduced forced-unitization convention, any scalar-endpoint determinant-one class can be represented with scalar matrix the identity by factoring out a constant special-unitary matrix, itself a finite product of scalar commutators. Conversely the stable topological group is abelian and so annihilates every commutator. This proves the ordinary unitary isomorphism. The kernel is closed in the inductive-limit topology: each fixed matrix stage has its unitary components open, and stable topologically trivial elements form a union of such components. Consequently the Hausdorff group is identical.
+
+For GL, stable Karoubi comparison already supplies the stable-algebra assertion. De la Harpe and Skandalis give a direct finite-commutator theorem for stable algebras. For the stated more general multiplier condition one can also repeat the tree argument. Polar-decompose a based element in the stable general-linear identity component. Its unitary part lies in the unitary identity component, and its positive part is exp(h) with h a based selfadjoint. Divide h into sufficiently small multiples. On each node use the SL(3,ℂ) diagonal with real positive exponentials in place of the SU(3) phases. The same continuous based section and norm convergence give genuine invertible commutators. Topological K₁ again annihilates all commutators. The isomorphisms come from the canonical comparison maps, so they respect every genuine homomorphism between such algebras, and any map from an arbitrary source into such an algebra acts after the source's projection to topological K₁. \href{https://www.numdam.org/article/AIF_1984__34_4_169_0.pdf}{De la Harpe and Skandalis, Theorem 7.4}.
+
+In particular a stable continuous-trace algebra needs no extra ordinary determinant data beyond its topological K₁ for this group or its genuine induced maps. An approximately inner self-map that acts identically on topological K₁ acts identically on all three algebraic groups, regardless of any nonzero UCT Ext component of its original KK class. This applies directly to the project's projective gauges on solenoid complements. Conversely stable simple Jiang--Su-stable projectionless models with the same unscaled Cu can have different K₁; the theorem transfers that genuine object failure to ordinary unitary and GL algebraic K₁. On an unital algebra with traces, the identity-component determinant can instead be nonzero as in \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-stable-determinants-in-recursive-subhomogeneous-algebras-and-all-finitely-generated-fibre-defects}{\emph{Stable determinants in recursive subhomogeneous algebras and all finitely generated fibre defects}} and \href{../../supplements/ordinary-map-ranges.pdf\#nameddest=result-exact-ordinary-angular-range-at-arbitrary-projectionless-scale-and-nonzero-periods}{\emph{Exact ordinary angular range at arbitrary projectionless scale and nonzero periods}}. \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{The universal natural observation of algebraic K₁ through bare Cu on all C*-algebras} · \href{../../supplements/ordinary-map-ranges.pdf\#nameddest=result-exact-ordinary-angular-range-at-arbitrary-projectionless-scale-and-nonzero-periods}{\emph{Exact ordinary angular range at arbitrary projectionless scale and nonzero periods}}.
+
+We next study algebraic groups acting trivially on stable phantom KK examples. The argument requires finite matrix stabilization at the root and norm convergence of the parity products.
+
+\section{The universal natural observation of algebraic K₁ through bare Cu on all C*-algebras}\hypertarget{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}{}\label{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}
+
+Let Cu be the unscaled ordinary Cuntz semigroup. On the full category of C*-algebras and *-homomorphisms, the greatest amount of ordinary algebraic K₁ information accessible to abelian-group-valued natural observations through Cu has an explicit presentation using just two fixed test algebras. The construction is an abelian-group-valued functor of an abstract Cu semigroup. Its map from actual K₁ is part of the assertion. Surjectivity onto the group of abstract tests need not be assumed. By \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-ordinary-k1-for-stable-targets-and-full-projection-corners}{\emph{Ordinary K₁ for stable targets and full projection corners}}, every such observation first factors uniquely through the ordinary-to-topological comparison. It remains to treat topological K₁. The result supplies a universal property over all algebras, complementary to the concrete free-source calculation on \href{../../supplements/ordinary-map-ranges.pdf\#nameddest=result-exactly-which-functorial-quotients-of-ordinary-algebraic-k1-survive-classification-data}{the classifiable category}.
+
+\subsection{Two fixed test algebras}\hypertarget{two-fixed-test-algebras}{}\label{two-fixed-test-algebras}
+
+Let P=C₀(\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\}) and write z for the circle unitary in its unitization. Let V be the augmentation ideal in the full unital free product C(\ensuremath{\text{\symbolfont\char"1D54B}})*ℂ C({[}\ensuremath{\text{\symbolfont\char"2212}}1,1{]}), with augmentation evaluating z at 1 and the selfadjoint coordinate h at 0. Let i₀,i₁:P\ensuremath{\text{\symbolfont\char"2192}}V classify the unitaries z and exp(iπh)z in V⁺. They are joined by the norm-continuous path exp(iπsh)z for 0\ensuremath{\text{\symbolfont\char"2264}}s\ensuremath{\text{\symbolfont\char"2264}}1. There is no other test algebra depending on the source or target.
+
+For an abstract Cu semigroup T, let M(T) be the commutative monoid of all Cu morphisms Cu(P)\ensuremath{\text{\symbolfont\char"2192}}T with pointwise addition. Form its abelian group completion, then impose all differences of the two indicated composites as relations. Postcomposition makes the result functorial in all Cu morphisms.
+
+\[
+F(T)=\operatorname{Gr}M(T)\big/\left\langle\,[\psi\,\mathrm{Cu}(i_1)]-[\psi\,\mathrm{Cu}(i_0)]:\psi\in\operatorname{Hom}_{\mathrm{Cu}}(\mathrm{Cu}(V),T)\,\right\rangle.
+\]
+
+Given a reduced unitary u\ensuremath{\text{\symbolfont\char"2208}}1+Mₙ(A), continuous functional calculus is a *-homomorphism φᵤ:P\ensuremath{\text{\symbolfont\char"2192}}Mₙ(A). Put \(η_{A}\)({[}u{]})={[}Cu(φᵤ){]} using the canonical corner identification Cu(Mₙ(A))=Cu(A). Stabilization changes no class, the scalar identity gives the zero homomorphism from P, and block sum gives pointwise Cu addition. A norm-continuous based-unitary homotopy can be subdivided into finitely many segments with consecutive endpoints sufficiently close. For each adjacent pair u,v, the unitary vu* has a principal logarithm, so v=exp(iπk)u for a selfadjoint contraction k\ensuremath{\text{\symbolfont\char"2208}}Mₙ(A). The universal property gives a map V\ensuremath{\text{\symbolfont\char"2192}}Mₙ(A) sending the two designated unitaries to u,v. Its Cu morphism imposes exactly the required relation. The resulting homomorphism \(η_{A}\):K₁(A)\ensuremath{\text{\symbolfont\char"2192}}F(Cu(A)) is natural on genuine *-maps for arbitrary A.
+
+\subsection{Universality and the distinction from a pointwise range theorem}\hypertarget{universality-and-the-distinction-from-a-pointwise-range-theorem}{}\label{universality-and-the-distinction-from-a-pointwise-range-theorem}
+
+Let D be any functor from Cu to abelian groups, without assuming additivity on morphisms, and \(ν_{A}\):K₁(A)\ensuremath{\text{\symbolfont\char"2192}}D(Cu(A)) any natural transformation on the C*-algebra category. For α\ensuremath{\text{\symbolfont\char"2208}}M(T) define its value to be D(α)\(ν_{P}\)({[}z{]}). To see additivity factor α+β through the actual diagonal *-map P\ensuremath{\text{\symbolfont\char"2192}}P\ensuremath{\text{\symbolfont\char"2295}}P followed by the single Cu morphism (x,y)\ensuremath{\text{\symbolfont\char"21A6}}α(x)+β(y). The diagonal sends {[}z{]} to the sum of the two inclusion images. Naturality for the two actual inclusions and the additivity of ν\textsubscript{P\ensuremath{\text{\symbolfont\char"2295}}P} then give D(α+β)\(ν_{P}\)({[}z{]})=D(α)\(ν_{P}\)({[}z{]})+D(β)\(ν_{P}\)({[}z{]}). The zero morphism likewise contributes zero. The two relations have equal images because i₀,i₁ take the generator to the same K₁(V) class. This extends uniquely to F(T) and commutes with all Cu morphisms. Evaluating on the functional calculus of actual reduced matrix unitaries proves ν factors through η; matrix corners cause no ambiguity as they induce isomorphisms for both functors. Conversely every transformation F\ensuremath{\text{\symbolfont\char"2192}}D gives an observation via η. Uniqueness follows because {[}id\textsubscript{\ensuremath{\mathrm{Cu}}}(P){]} is \(η_{P}\)({[}z{]}) and each generator is its image under some α.
+
+For two actual elements at A, equality of their \(η_{A}\) images is therefore equivalent to equality under every possible natural abelian-group observation factoring through bare Cu. Algebraically one checks whether their functional-calculus tests differ by a finite integral sum of displayed universal relations in the group completion. The same criterion applies after any given actual induced map by naturality. This characterizes the observable part at every A. The subgroup \(η_{A}\)(K₁(A)) records the actually observable values; the definition of F(T) also permits abstract Cu morphisms and does not assert that every generator occurs as an actual map at every algebra realizing T. The formulas for the actual automorphism and embedding ranges in the classification setting are additional existence theorems. The universal presentation alone does not classify actual lifts of a specified Cu arrow between two arbitrary C*-algebras.
+
+\subsection{A nonzero global observation and its value on the circle}\hypertarget{a-nonzero-global-observation-and-its-value-on-the-circle}{}\label{a-nonzero-global-observation-and-its-value-on-the-circle}
+
+In fact \(η_{P}\) is an isomorphism onto F(Cu(P))\ensuremath{\text{\symbolfont\char"2245}}ℤ. This contrasts with the vanishing natural quotient on the regular finite simple category. Here Cu(P)=Lsc(ℝ,ℕ\ensuremath{\text{\symbolfont\char"222A}}\{\ensuremath{\text{\symbolfont\char"221E}}\}), identifying the pointed circle with the one-point compactification of the line. For α:Cu(P)\ensuremath{\text{\symbolfont\char"2192}}Cu(P), define μₜ(U)=(\(α1_{U}\))(t) on open subsets of the line. This is an increasing-continuous valuation by addition and the open-set inclusion-exclusion identity. For relatively compact U contained compactly in V, \(1_{U}\)\ensuremath{\text{\symbolfont\char"226A}}\(1_{V}\); therefore \(α1_{U}\) is bounded and supported in a compact subset of the target line. Each μₜ is the counting measure of a locally finite multiset with integer multiplicities. Indeed the infimum of the masses of neighborhoods at a support point is a positive integer; by compact-neighborhood continuity it is the mass of the point. In a compact set there are only finitely many such points, and regularity or a finite-subcover argument gives zero measure to the remaining open regions.
+
+The measures vary vaguely continuously. Lower bounds on open sets follow from lower semicontinuity of \(α1_{U}\). For U compactly inside V, \(α1_{U}\)\ensuremath{\text{\symbolfont\char"226A}}\(α1_{V}\) implies that the closure of each positive integer superlevel for \(α1_{U}\) lies in the corresponding superlevel for \(α1_{V}\). This follows by exhausting the open superlevels of \(α1_{V}\) by compactly contained ones. It supplies upper bounds on compact sets, also uniform escape of the counts at both target ends. For a *-homotopy \(σ_{s}\):P\ensuremath{\text{\symbolfont\char"2192}}V followed by any Cu morphism ξ:Cu(V)\ensuremath{\text{\symbolfont\char"2192}}Cu(P), the same measures vary jointly in s,t. For U compactly inside V′ take a cutoff b supported in V′ and equal to 1 on the closure of U. Norm continuity of \(σ_{s}\)(b) and cutdown comparison show Cu(\(σ_{s}\))(\(1_{U}\))\ensuremath{\text{\symbolfont\char"2264}}Cu(\(σ_{s_{0}}\))(\(1_{V}\)′) for s close to s₀, and the reverse with s,s₀ interchanged. Intermediate open sets and the preceding upper and lower bounds give joint vague continuity, with uniform compact support control for each test cutoff by compactness of the path parameter.
+
+Fix a continuous based degree-one γ:\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"1D54B}} equal to 1 near the basepoint. Multiply γ at all points of μₜ, including repetitions. This finite product is a continuous based circle map in t. To verify continuity, enclose the compact support of γ\ensuremath{\text{\symbolfont\char"2212}}1 in finitely many small intervals whose endpoints carry no atoms at the parameter being tested. Nearby counts on each interval agree, and uniform continuity bounds the change in the product. Its winding number adds under addition of Cu morphisms and is invariant under the two V relations by the joint-continuity argument. The identity Cu(P) morphism gives winding one. This yields a retraction of \(η_{P}\).
+
+For surjectivity, precompose any α with functional calculus for γ. The homotopy γ\ensuremath{\text{\symbolfont\char"2243}}id through based maps, subdivided into short steps as above and postcomposed with α, identifies its F class with the original. After this cutoff there is one finite uniform bound N on the number of nonbasepoint eigenvalues, with all of them equal to the basepoint off a compact target set. Pad each multiset by basepoints to N entries. The result is a continuous based loop into the symmetric product Symᴺ(\ensuremath{\text{\symbolfont\char"1D54B}}). Along an interval parametrizing this loop the eigenvalues admit continuous labels. One direct proof chooses a point of the circle outside the finite limiting multiset locally in the interval and orders the eigenangles on the complementary arc. At consecutive subdivisions permute the labels at their common endpoint; within a collision any equal labels give the same limiting value. Compactness of the interval gives a finite such subdivision. At both ends all N values are 1, so the diagonal matrices with these labels form a based unitary in 1+\(M_{N}\)(P). Its functional calculus yields exactly the cutoff Cu morphism, because Lsc(ℝ,ℕ\ensuremath{\text{\symbolfont\char"222A}}\{\ensuremath{\text{\symbolfont\char"221E}}\}) is determined pointwise by the ranks on open sets. Thus every generator is in \(η_{P}\)(K₁(P)), and winding proves F(Cu(P))=ℤ.
+
+More generally a Cu morphism from Cu(P) to Cu(C₀(Y)) for a locally compact second-countable Hausdorff space Y gives a pointwise multiset by applying the fibre ranks. The rank map to Lsc(Y,ℕ\ensuremath{\text{\symbolfont\char"222A}}\{\ensuremath{\text{\symbolfont\char"221E}}\}) respects the compact support/superlevel estimates on way-below pairs: positive cutdowns have uniformly bounded rank and compact support, and near a given point their spectral projections lie below the ranks of a slightly smaller cutdown of the dominating representative. The regularized product yields a compactly supported circle homotopy class. For an actual map into Mₙ(C₀(Y)) this recovers the usual determinant class of its reduction, since γ is based-homotopic to the identity. In particular the complete K₁ arrow into circle targets is detected. The general-Hausdorff target extension can alternatively be formulated by postcomposing only with those coefficient morphisms to Lsc known to preserve \ensuremath{\text{\symbolfont\char"226A}}; the circle proof above uses the equality with Lsc and no such extension.
+
+\subsection{Set-valued observations and simultaneous tests}\hypertarget{set-valued-observations-and-simultaneous-tests}{}\label{set-valued-observations-and-simultaneous-tests}
+
+The universal property extends to arbitrary set-valued natural observations of individual elements, without assuming additivity of the observation on any algebra. Indeed take the smallest equivalence relation on the set M(T) generated by the pairs ψCu(i₀),ψCu(i₁), before group completion. Evaluation of h at zero gives a retraction r:V\ensuremath{\text{\symbolfont\char"2192}}P with ri₀=ri₁=id. Translating a pair by α is another defining pair, using ψ+αCu(r). The equivalence relation is therefore a congruence for pointwise addition. Every element already has an additive inverse in this quotient. For α use α composed with the functional calculus automorphism z\ensuremath{\text{\symbolfont\char"21A6}}z*. The stabilized circle unitary diag(z,z*) is based null-homotopic. For example conjugating one factor by the usual 2×2 scalar rotation contracts diag(z,z*) to diag(zz*,1) while keeping its image at the basepoint equal to 1. Subdivide the path into short logarithmic steps, use the two defining maps in M₂(P), then the canonical Cu corner identification and α. This makes the sum of the two classes zero. The underlying set quotient is consequently the abelian group F(T) already constructed.
+
+For a set-valued functor D on Cu and any natural set map from the underlying ordinary K₁ groups to D(Cu(A)), the corner A\ensuremath{\text{\symbolfont\char"2192}}A\ensuremath{\text{\symbolfont\char"2297}}K makes the observation constant on the fibres of comparison to topological K₁, by naturality and the stable-target identification. On the topological side each morphism α from Cu(P) is sent to D(α) evaluated at the observed universal generator. The two equivalent tests have the same value by homotopy. The preceding set quotient proves this is well-defined and unique. Thus \(η_{A}\)(x)=\(η_{A}\)(y) is an exact test even for nonadditive natural observations of individual elements.
+
+There is an analogous presentation for natural observations of an ordered finite tuple of m elements. Use the augmentation ideal of the full group algebra of the free group on m generators, sending every generator to 1. In the second probe freely adjoin m independent selfadjoint contractions sent to zero. The two inclusions classify the tuple zⱼ and the tuple exp(iπhⱼ)zⱼ. Any genuine m-tuple is represented in one common matrix algebra, and its coordinate homotopies can be subdivided into one common finite subdivision. The foregoing retraction and inverse arguments apply generator by generator, with no commutation imposed. Naturality gives the same universal set-valued factorization for the tuple. These statements are about functorial observations; an unconstrained object-isomorphism predicate is a separate kind of recovery. \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-first-cohomology-from-the-global-algebraic-k1-observation-on-rank-functions}{Computation on the rank-function semigroups}.
+
+\section{Winding and torsion in the two Cuntz probes for one dimensional NCCW complexes}\hypertarget{result-winding-and-torsion-in-the-two-cuntz-probes-for-one-dimensional-nccw-complexes}{}\label{result-winding-and-torsion-in-the-two-cuntz-probes-for-one-dimensional-nccw-complexes}
+
+For every one-dimensional NCCW building block A with finite-dimensional vertex and edge algebras, the natural two-probe map ηₐ from K₁(A) to F(Cu(A)) is an isomorphism. This identifies the entire abstract group with the image of actual matrix unitaries. Arbitrary endpoint multiplicities, torsion and nonunital endpoint maps are allowed. The two fixed probes and their universal property are defined in \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{The universal natural observation of algebraic K₁ through bare Cu on all C*-algebras}.
+
+\subsection{Computation}\hypertarget{computation}{}\label{computation}
+
+Write A as the pullback of C({[}0,1{]},E) and V over E\ensuremath{\text{\symbolfont\char"2295}}E, using endpoint homomorphisms φ₀,φ₁ from V to E. Write V and E as sums of r and s full matrix algebras. The integer matrices L₀,L₁ give the multiplicities on minimal projections. With a fixed edge orientation the answer is
+
+\[
+F(\mathrm{Cu}(A))\ \cong\ \mathbb Z^s/(L_1-L_0)\mathbb Z^r .
+\]
+
+The boundary in the six-term sequence for the ideal C₀((0,1),E) is the difference of the endpoint maps, up to a global sign. The edge loops in matrix unitary groups therefore generate K₁(A) with exactly these relations. The Cu pullback theorem of Antoine--Perera--Santiago identifies Cu(A) with vertex and edge rank functions satisfying endpoint compatibility. In particular, equality can be checked on all vertex summands and edge evaluations, including endpoints. \href{https://arxiv.org/abs/1101.4776}{Antoine, Perera and Santiago, §4}.
+
+\subsection{Realization of every generator after a cutoff}\hypertarget{realization-of-every-generator-after-a-cutoff}{}\label{realization-of-every-generator-after-a-cutoff}
+
+Put P=C₀(\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\}). An abstract test α from Cu(P) to Cu(A) gives a locally finite configuration of spectral values at each vertex and along each edge. Indeed compose with each whole edge restriction A\ensuremath{\text{\symbolfont\char"2192}}C({[}0,1{]},Mₙ) and each vertex evaluation. The integral valuation of open subsets of \ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\} from \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{Section~\ref*{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}} then varies vaguely continuously, and the endpoint configurations are the sums of the vertex configurations with multiplicities L₀ or L₁. The proof uses way-below preservation for the whole edge restriction, followed by its point evaluations. \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-first-cohomology-from-the-global-algebraic-k1-observation-on-rank-functions}{Configuration and homotopy lemma}.
+
+Precompose with the functional calculus of a based degree-one map γ of the circle that equals 1 near the basepoint. This preserves the class in F by \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{Section~\ref*{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}}. All nonbasepoint eigenvalues of the modified test now come from a fixed relatively compact subset of the original interval. The way-below bound gives a uniform finite count on each compact edge and at each vertex. Choose a common matrix amplification N so N times each summand dimension bounds its count. Pad with copies of 1. Continuity of the padded multisets follows by testing continuous functions after subtracting their value at 1 and composing with γ.
+
+Choose a diagonal unitary at each vertex with its prescribed padded spectrum. On each edge continuously label the eigenvalues along the interval. Local labels are obtained by cutting the circle outside the finite multiset and sorting angles; at each join a permutation matches the labels. The diagonal edge path has each prescribed spectrum. Its endpoints are separately conjugate to the required vertex images. Choose a continuous path of conjugating unitaries joining those endpoint conjugators, using connectedness of the unitary group of a matrix algebra. For a nonunital endpoint map use 1+φᵢ⁽ᴺ⁾(u\ensuremath{\text{\symbolfont\char"2212}}1), so the unused endpoint complement contributes identity eigenvalues. The resulting matrix unitary belongs to 1+\(M_{N}\)(A). Its functional calculus has the same ranks on all open spectral sets as the modified α. Open superlevel indicators generate Cu(P) by sums and increasing suprema. The Cu pullback theorem now identifies the full tests. Thus ηₐ is surjective.
+
+\subsection{Winding detects every actual class}\hypertarget{winding-detects-every-actual-class}{}\label{winding-detects-every-actual-class}
+
+For a test after cutoff, take the product of the spectral values at each vertex and along each edge. At vertex j choose a real logarithm θⱼ in turns. Lift the continuous determinant along edge e to a real path beginning at (L₀θ)ₑ. Its endpoint differs from (L₁θ)ₑ by an integer wₑ. Changing θ by k\ensuremath{\text{\symbolfont\char"2208}}ℤʳ changes w by (L₀\ensuremath{\text{\symbolfont\char"2212}}L₁)k. Multiplication of determinants makes the resulting cokernel class additive.
+
+The class respects the defining relations of F. Along the actual exponential homotopy between the two universal inclusions into the second \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{Section~\ref*{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}} probe, followed by an arbitrary Cu morphism, the configuration lemma gives jointly continuous padded determinants on each parameter-edge rectangle. Lift all vertex determinants along the parameter interval, then lift the edge determinants on these rectangles. The integer endpoint errors are continuous and constant. This proves invariance without assuming that the arbitrary morphism lifts to an algebra homomorphism. The composite of winding with ηₐ on an edge-supported loop gives its ordinary determinant winding. These edge generators present K₁(A), so the composite is its identity with the specified orientation. This proves injectivity.
+
+\subsection{Torsion example and functoriality}\hypertarget{torsion-example-and-functoriality}{}\label{torsion-example-and-functoriality}
+
+For Iₚ,ᵩ with endpoint matrices Mₚ and Mᵩ inside Mₚᵩ, L₀=(q,0) and L₁=(0,p). The group of observable values is ℤ/gcd(p,q). Winding once in a single edge eigenvalue represents its generator. A change of branch of either endpoint logarithm explains each integer relation. For any actual homomorphism between two such building blocks, naturality computes the topological K₁ homomorphism as F of its ordinary Cu arrow. Thus both objects and induced topological maps are recovered in this class. General ordinary unitary determinants require the separate analysis of \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{Section~\ref*{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}} and \href{../ordinary-map-realization/main.pdf\#nameddest=result-the-fixed-original-kk-range-for-noninjective-maps}{\emph{The fixed original KK range for noninjective maps}}.
+
+\subsection{Verification}\hypertarget{verification}{}\label{verification}
+
+The joint C--E pass of December 1--2 independently reconstructed endpoint padding for degenerate maps, preservation of compact containment under restriction to a whole edge, the sign ambiguity of endpoint logarithms, and the generating edge-loop argument. These are project deductions. The geometric coefficient calculation for twisted suspensions and the behavior under passage to infinite simple limits are separate questions.
+
+\section{Ideal continuity of the two probes and local recovery of all topological K₁ maps}\hypertarget{result-ideal-continuity-of-the-two-probes-and-local-recovery-of-all-topological-k1-maps}{}\label{result-ideal-continuity-of-the-two-probes-and-local-recovery-of-all-topological-k1-maps}
+
+The universal group F of the two fixed probes commutes with increasing directed suprema of Cu ideals. Thus its relations have finite support in an ideal exhaustion even if the original probe arrows meet infinitely many ideals. For separable algebras exhausted by ideals Morita equivalent to low-dimensional subhomogeneous algebras, this gives a split injection of the entire topological K₁ group into F and computes its induced maps on all abstract Cu arrows. The local matrix bounds can tend to infinity. \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{The universal natural observation of algebraic K₁ through bare Cu on all C*-algebras} · \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-a-retraction-onto-the-whole-actual-two-probe-image-in-subhomogeneous-dimension-two}{The finite-character retraction} · \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-topological-k1-on-all-abstract-cu-arrows-between-dimension-two-subhomogeneous-semigroups}{Compact support and arbitrary Cu arrows}.
+
+\subsection{Compact containment in a directed supremum}\hypertarget{compact-containment-in-a-directed-supremum}{}\label{compact-containment-in-a-directed-supremum}
+
+Let T be the supremum of a directed family of Cu ideals \(T_{i}\). For any x′\ensuremath{\text{\symbolfont\char"226A}}x in T, x′ belongs to some \(T_{i}\). Indeed the elements x all of whose way-below subelements lie in the directed union form an ideal. It is hereditary, is closed under increasing suprema by interpolation, and is closed under addition by approximating each summand by a rapidly increasing sequence and bounding the resulting two subelements in one ideal. It contains every \(T_{i}\) and hence is all of T. Write I(v) for the Cu ideal generated by v. An inclusion of ideals is an order embedding which preserves and reflects Cu suprema and compact containment. Thus two Cu arrows with image in one fixed ideal agree there whenever they agree in T.
+
+The inclusion and reflection of compact containment can be checked directly. For the only nonformal direction, if v\ensuremath{\text{\symbolfont\char"226A}}\ensuremath{_{I}} w in an ideal, approximate w by a rapidly increasing sequence in the ambient semigroup. All its terms belong to I by heredity. Some term dominates v, hence v\ensuremath{\text{\symbolfont\char"226A}}\ensuremath{_{T}} w. This also proves that any ambient Cu morphism whose image lies in I corestricts to a Cu morphism to I.
+
+\subsection{Finite descent of every relation}\hypertarget{finite-descent-of-every-relation}{}\label{finite-descent-of-every-relation}
+
+Fix a based map γ of the circle of degree one equal to 1 on an open neighborhood of 1. Let c=Cu(γ*) on Cu(P), where P=C₀(\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\}). For every arrow a from Cu(P), a and ac have the same class in F, by the based homotopy in \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{Section~\ref*{result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras}}. The image of γ* lies in the ideal of functions supported in a fixed relatively compact open U\ensuremath{\text{\symbolfont\char"2282}}\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\}. Choose a relatively compact open V′ containing its closure. Since \(1_{U}\)\ensuremath{\text{\symbolfont\char"226A}}\(1_{V}\)′ in Cu(P), the image of ac lies in one \(T_{i}\). This proves surjectivity of colim F(\(T_{i}\))\ensuremath{\text{\symbolfont\char"2192}}F(T).
+
+For a relation represented by ψ:Cu(V)\ensuremath{\text{\symbolfont\char"2192}}T, take the universal path \(u_{s}\)=exp(iπsh)z in the unitization of the augmentation ideal V. It has \(u_{s}\)\ensuremath{\text{\symbolfont\char"2212}}1\ensuremath{\text{\symbolfont\char"2208}}V. Fix a strictly positive g\ensuremath{\text{\symbolfont\char"2208}}V and let \(J_{n}\) be the closed ideal generated by (g\ensuremath{\text{\symbolfont\char"2212}}1/n)₊. The increasing union of these ideals is dense in V. Quotient norms ‖\(u_{s}\)\ensuremath{\text{\symbolfont\char"2212}}1+\(J_{n}\)‖ tend to zero uniformly in s by the norm compactness of the path. For a single n the spectrum of the image of \(u_{s}\) in every quotient V⁺/\(J_{n}\) is therefore contained in the open arc on which γ is 1. In particular γ(\(u_{s}\))\ensuremath{\text{\symbolfont\char"2212}}1\ensuremath{\text{\symbolfont\char"2208}}\(J_{n}\) for all s. Subdivide this norm-continuous path into short steps. The principal logarithms of adjacent quotients are in \(J_{n}\), so these steps give actual homomorphisms V\ensuremath{\text{\symbolfont\char"2192}}\(J_{n}\) representing the defining relations between the clipped endpoints. Those endpoints are precisely Cu(i₀)c and Cu(i₁)c corestricted to Cu(\(J_{n}\)). Now \(J_{n}\) has Cu ideal generated by {[}(g\ensuremath{\text{\symbolfont\char"2212}}1/n)₊{]}\ensuremath{\text{\symbolfont\char"226A}}{[}g{]}. It follows that ψ(Cu(\(J_{n}\))) is contained in one \(T_{i}\), and the capped relation holds already in F(\(T_{i}\)).
+
+In the group presentation of F, equality is witnessed by finitely many additive relations between arrows, inverses in the group completion, and relations from V. Precomposition with c preserves every additive equation as a literal equation of arrows. Clip every arrow in such a witness, and use the preceding paragraph separately on its finitely many V relations. Directedness puts all the clipped arrows and all the descended relations in a common \(T_{j}\). Literal equalities in T then hold in \(T_{j}\) by the inclusion order embedding. If the original two expressions were defined in \(T_{i}\), their clipped forms represent the same original classes already in F(\(T_{i}\)). Thus equality in F(T) descends to some j\ensuremath{\text{\symbolfont\char"2265}}i. This proves the isomorphism, with no countability or spatiality assumption on T. In particular F(\ensuremath{\text{\symbolfont\char"2295}}ᶜᵘ \(T_{n}\)) is the direct sum of the F(\(T_{n}\)): on a finite product tests and relations separate using (ψ,0) and (0,ψ), and the finite sums form an increasing ideal exhaustion.
+
+\subsection{Topological K₁ and all abstract maps on locally subhomogeneous pieces}\hypertarget{topological-kux2081-and-all-abstract-maps-on-locally-subhomogeneous-pieces}{}\label{topological-kux2081-and-all-abstract-maps-on-locally-subhomogeneous-pieces}
+
+Let A be separable and suppose it has a directed increasing ideal exhaustion in which each ideal is strongly Morita equivalent to a separable subhomogeneous algebra B satisfying dim \(Prim_{k}\)(B)\ensuremath{\text{\symbolfont\char"2264}}2 for every k. Every ideal of such a piece again has this property. Put S=Cu(A). Write I\ensuremath{\text{\symbolfont\char"22D0}}S if every directed family of ideals with supremum S contains a member containing I. These ideals form a directed family with supremum S: if a is strictly positive, the ideals I({[}(a\ensuremath{\text{\symbolfont\char"2212}}1/n)₊{]}) have this property by compact containment, and exhaust S. Every I\ensuremath{\text{\symbolfont\char"22D0}}S is contained in one of these ideals, and in some given good physical piece. Hence its corresponding physical ideal \(A_{I}\) is again in the above Morita class.
+
+For each I\ensuremath{\text{\symbolfont\char"22D0}}S take the compactly supported circle-character group modulo exponential real characters, \(Q_{c}\)(I) of \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-topological-k1-on-all-abstract-cu-arrows-between-dimension-two-subhomogeneous-semigroups}{\emph{Topological K₁ on all abstract Cu arrows between dimension-two subhomogeneous semigroups}}. The group attached to S is the direct limit of \(Q_{c}\)(I) under all such inclusions. This definition only uses the bare semigroup S, and each \(Q_{c}\)(I) is intrinsically defined on the specified subcategory. For any abstract α:S\ensuremath{\text{\symbolfont\char"2192}}T between such objects, its ideal map sends I to the ideal generated by α(I), compactly contained in T. To check this choose n with I\ensuremath{\text{\symbolfont\char"2282}}I({[}(a\ensuremath{\text{\symbolfont\char"2212}}1/n)₊{]}). Its image is contained in I(α({[}(a\ensuremath{\text{\symbolfont\char"2212}}1/n)₊{]})), which has the claimed compact containment because α preserves \ensuremath{\text{\symbolfont\char"226A}}. Thus \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-topological-k1-on-all-abstract-cu-arrows-between-dimension-two-subhomogeneous-semigroups}{\emph{Topological K₁ on all abstract Cu arrows between dimension-two subhomogeneous semigroups}} on the restricted ideal maps defines an intrinsic functor Q\textsubscript{\ensuremath{\mathrm{loc}}} on all the abstract arrows; generated-ideal images are compatible with composition by heredity, monotone approximation and addition.
+
+The retraction Ω of \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-a-retraction-onto-the-whole-actual-two-probe-image-in-subhomogeneous-dimension-two}{\emph{A retraction onto the whole actual two-probe image in subhomogeneous dimension two}} takes values in \(Q_{c}\) on each local piece. Indeed the supports of its cutoff determinants lie under the image of \(1_{U}\) above. For every V-relation its log lift is supported on the image of {[}(g\ensuremath{\text{\symbolfont\char"2212}}1/n)₊{]} from the uniform clipping of the path, since the entire circle-valued path is constant 1 on finite rank fibres killing this class. Thus the real character constructed in \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-a-retraction-onto-the-whole-actual-two-probe-image-in-subhomogeneous-dimension-two}{\emph{A retraction onto the whole actual two-probe image in subhomogeneous dimension two}} has that same compact support. This also clarifies Ω's naturality on arbitrary abstract arrows. For any generator β from Cu(P) and finite target multiset ξ, the proper integral functional ξα decomposes into locally finite source irreducible ranks. Its circle counting measure after β is the sum of their measures. Only finitely many source atoms meet the cutoff support witness, so its cutoff product equals the product of their cutoff products, exactly the \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-topological-k1-on-all-abstract-cu-arrows-between-dimension-two-subhomogeneous-semigroups}{\emph{Topological K₁ on all abstract Cu arrows between dimension-two subhomogeneous semigroups}} definition. Therefore Ω commutes with every such arrow and with the ideal limit, and the just-proved continuity gives Ω\textsubscript{\ensuremath{\mathrm{loc}}}:F(S)\ensuremath{\text{\symbolfont\char"2192}}Q\textsubscript{\ensuremath{\mathrm{loc}}}(S).
+
+The canonical map K₁(\(A_{I}\))\ensuremath{\text{\symbolfont\char"2192}}\(Q_{c}\)(I) is \(Ω_{I}\)η on that physical ideal. This remains an isomorphism under the allowed Morita equivalence: pass to a stable isomorphism and the canonical matrix-corner inclusions, which are isomorphisms for both Cu and K₁ and commute with η. Ordinary K-theory continuity on increasing ideals now gives \(\Omega_{\mathrm{loc}}\eta_A\):K₁(A)\ensuremath{\text{\symbolfont\char"2245}}Q\textsubscript{\ensuremath{\mathrm{loc}}}(S). Consequently \(η_{A}\) is split injective, its entire actual image is distinguished by these characters, and every genuine stabilized map agrees with the intrinsic map on Q\textsubscript{\ensuremath{\mathrm{loc}}} by naturality. \hyperref[result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras]{Section~\ref*{result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras}} identifies all three stable algebraic groups with this functor for stable physical representatives. Unstable arbitrary scales lie outside that last conclusion. \href{https://arxiv.org/abs/0705.0341}{Coward, Elliott and Ivanescu} · \hyperref[result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras]{Exact stable unitary commutators and topological K₁ for stable multiplier algebras}.
+
+For an example take A=\ensuremath{\text{\symbolfont\char"2295}}ₙDₙ, n\ensuremath{\text{\symbolfont\char"2265}}2, with Dₙ=\{f\ensuremath{\text{\symbolfont\char"2208}}C({[}0,1{]},Mₙ): f(0), f(1) are scalar matrices, independently\}. Each six-term sequence has boundary (a,b)\ensuremath{\text{\symbolfont\char"21A6}}n(a\ensuremath{\text{\symbolfont\char"2212}}b), up to orientation. Thus Q\textsubscript{\ensuremath{\mathrm{loc}}}(Cu(A))\ensuremath{\text{\symbolfont\char"2245}}\ensuremath{\text{\symbolfont\char"2295}}ₙℤ/n.~The system has no globally subhomogeneous Morita model: a strictly positive element of such a model would have finite strictly positive rank at the left scalar point of each summand and uniformly bounded rank everywhere. In Dₙ\ensuremath{\text{\symbolfont\char"2297}}\ensuremath{\text{\symbolfont\char"1D4A6}}, continuity at 0 forces each nearby interior rank to be at least n times its nonzero scalar-point rank. This contradicts a common bound as n increases. These c₀ sums and their stable maps therefore fall outside the original bounded-matrix-size result.
+
+The ideal-limit theorem concerns the entire abstract group F. The split injection and physical identification have the local dimensional hypotheses above. The extent of abstract test realizability on each local piece remains a separate question.
+
+\section{Every countable genuine two-probe image at one fixed forced-unitization diagram}\hypertarget{result-every-countable-genuine-two-probe-image-at-one-fixed-forced-unitization-diagram}{}\label{result-every-countable-genuine-two-probe-image-at-one-fixed-forced-unitization-diagram}
+
+There is one fixed pair of separable nuclear UCT algebras I and Q, and a single fixed diagram of bare Cu, scaled Cu and forced-unitization Cu for their extensions, at which the spatial two-probe image ranges over every subgroup of a universal countable divisible group U. Its full abstract two-probe group is always U. Every countable abelian group occurs up to isomorphism as the genuine image. One can also fix the middle algebras to be stable by stabilizing the construction, in which case the ordinary reduced stable unitary abelianization, its Hausdorff quotient and the stable general-linear algebraic K₁ of the middle algebra are all the chosen abstract group. Unital examples on a single fixed circle quotient have exact spatial image mℤ inside the fixed abstract group ℤ for every m\ensuremath{\text{\symbolfont\char"2265}}0.
+
+\subsection{Essential extensions by a simple purely infinite ideal}\hypertarget{essential-extensions-by-a-simple-purely-infinite-ideal}{}\label{essential-extensions-by-a-simple-purely-infinite-ideal}
+
+Let 0\ensuremath{\text{\symbolfont\char"2192}}I\ensuremath{\text{\symbolfont\char"2192}}A\ensuremath{\text{\symbolfont\char"2192}}Q\ensuremath{\text{\symbolfont\char"2192}}0 be essential, with I nonzero separable stable purely infinite simple and A separable. Cu(A) consists of zero, one new compact element ω, and one element above each nonzero element of Cu(Q). The old nonzero elements have the same order and addition as in Cu(Q), with ω below and absorbed by all of them. Also ω+ω=ω. These identifications commute with the given quotient and ideal markings. Indeed Cu(I) has exactly 0 and ω. Stabilization preserves essentiality. For any nonzero a in the positive stabilization the algebra closure of a(I\ensuremath{\text{\symbolfont\char"2297}}\ensuremath{\text{\symbolfont\char"1D4A6}})a is nonzero and hereditary in I\ensuremath{\text{\symbolfont\char"2297}}\ensuremath{\text{\symbolfont\char"1D4A6}}, so contains a nonzero properly infinite projection p.~This projection belongs to the compact operators of the module \(H_{a}\). Its range splits as an orthogonal summand of \(H_{a}\). Since {[}p{]}=ω and {[}p{]}+ω=ω, it follows that {[}a{]}+ω={[}a{]}. Quotient order now says that two nonzero classes with nonzero quotient compare exactly when their quotient classes compare, because one can add the largest ideal element ω on the right. Surjectivity follows from positive lifting. Suprema are determined by the order, and compact containment by increasing sequences. \href{https://arxiv.org/abs/0710.5800}{Ciuperca, Robert and Santiago}.
+
+Write s for the map taking 0 to 0 and each nonzero quotient class to its unique lift. It is a Cu morphism. To test s(x′)\ensuremath{\text{\symbolfont\char"226A}}s(x) for x′\ensuremath{\text{\symbolfont\char"226A}}x and x′\ensuremath{\text{\symbolfont\char"2260}}0, project an increasing sequence with supremum at least s(x). Some quotient term dominates x′ and the unique-lift order gives the required comparison. Suprema and addition follow directly from the description. The scale of A is the interval below the unique lift of \(s_{Q}\) if Q\ensuremath{\text{\symbolfont\char"2260}}0. For nonunital Q, I is also essential in A⁺ by transitivity of essentiality. Thus the upper semigroup of the forced diagram is obtained by the same procedure from Cu(Q⁺). The inclusion of A and the scalar section are forced by the quotient and by the identity on the bottom ideal. For unital middle algebras the forced unitization is the direct sum with ℂ, and {[}\(1_{A}\){]} is the unique lift of {[}\(1_{Q}\){]}. In either case the entire marked diagram depends only on the specified endpoints and their scales.
+
+Let P=C₀(\ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{\text{\symbolfont\char"2216}}\{1\}). The map β:Cu(P)\ensuremath{\text{\symbolfont\char"2192}}Cu(A) sending 0 to 0 and each nonzero element to ω is a Cu morphism since ω is compact and idempotent. For every angular test α one has an equality of actual Cu arrows α+β=s Cu(q)α+β, including on inputs killed by the quotient. In the group completion defining F this gives {[}α{]}={[}s Cu(q)α{]}. Since Cu(q)s=id and F is functorial, F(Cu(q)):F(Cu(A))\ensuremath{\text{\symbolfont\char"2192}}F(Cu(Q)) is an isomorphism. Naturality of η and the six-term sequence give the exact genuine subgroup \(η_{Q}\)(ker \ensuremath{\text{\symbolfont\char"2202}}₁) in this identification, where \ensuremath{\text{\symbolfont\char"2202}}₁:K₁(Q)\ensuremath{\text{\symbolfont\char"2192}}K₀(I) is the index boundary. This formula holds for every such essential extension and requires no conditions on the quotient's stable rank, dimension or regularity. In particular it identifies the precise additional coefficient data needed for this branch. \hyperref[result-the-universal-natural-observation-of-algebraic-k1-through-bare-cu-on-all-c-algebras]{The universal natural observation of algebraic K₁ through bare Cu on all C*-algebras}.
+
+\subsection{Arbitrary kernels on a fixed quotient}\hypertarget{arbitrary-kernels-on-a-fixed-quotient}{}\label{arbitrary-kernels-on-a-fixed-quotient}
+
+Let U=ℚ⁽ℵ₀⁾\ensuremath{\text{\symbolfont\char"2295}}(ℚ/ℤ)⁽ℵ₀⁾. Every countable abelian group embeds in U: it has a countable divisible hull, and the classification of divisible groups bounds the rational and each Prüfer multiplicity by ℵ₀. Choose once a stable UCT Kirchberg algebra I with K₀(I)=U and K₁(I)=0. For any fixed nonzero separable nuclear UCT quotient Q and any subgroup H\ensuremath{\text{\symbolfont\char"2282}}K₁(Q), embed K₁(Q)/H into U. By the UCT the composite K₁(Q)\ensuremath{\text{\symbolfont\char"2192}}U is the index map of a class in KK¹(Q,I). Realize it by an extension using stable I and add an essential split extension in the Busby direct sum. For the latter take a faithful noncompact multiple of a faithful representation on a separable infinite-dimensional Hilbert space and tensor its multiplier representation by the identity of a nonzero Kirchberg coefficient in the stable model. The Busby map is faithful and the extra KK class zero. When Q is unital one may choose a unital extension: restriction of the KK¹ class along its scalar unit takes values in K₁(I)=0, and the unital Ext exact sequence then gives a unital representative. Add a unital faithful split representative to make it essential. Hence all specified kernels at the same quotient are realized. By exactness K₁(A) identifies via q with H because K₁(I)=0. \href{https://arxiv.org/abs/math/0501472}{Manuilov--Thomsen, unital Ext sequence}.
+
+For a unital finite bouquet of n circles X use Q=C(X), whose abstract and spatial two-probe groups are both H¹(X)=ℤⁿ. Every subgroup H\ensuremath{\text{\symbolfont\char"2282}}ℤⁿ occurs at the same marked source and target of Cu(q), including the unit and both scalar sections. On the circle we recover all mℤ and zero. Choosing different m distinguishes the marked image even when the underlying groups are abstractly isomorphic. Choosing zero and ℤ distinguishes even the isomorphism types.
+
+\subsection{A single quotient for all countable abelian groups}\hypertarget{a-single-quotient-for-all-countable-abelian-groups}{}\label{a-single-quotient-for-all-countable-abelian-groups}
+
+Build two nonunital matrix fields on an infinite chain of unit intervals, with norm vanishing at the infinite end. For edge n\ensuremath{\text{\symbolfont\char"2265}}1 choose \(M_{d_{n}}\) with \(d_{n}\)=n!, so the connecting multiplicity for edge n+1 is \(k_{n}\)=n+1. Vertex n at the right end of edge n has algebra \(M_{d_{n}}\). Its image in that edge is the identity inclusion and its image in the left end of edge n+1 is the unital k\textsubscript{\ensuremath{n}}-fold diagonal inclusion. At the beginning of the first edge require zero for the first field and allow any scalar for the second field. Both algebras are exhausted by their ideals obtained by stopping at vertex N, with zero value at that vertex and everywhere past it. Every such ideal is a one-dimensional NCCW complex with finite edge and vertex spaces and possibly degenerate endpoint maps.
+
+The topological six-term sequence at the vertex algebra presents K₁ of each field with generators \(ε_{n}\) (the edge loops) and relations \(ε_{n}\)=\(k_{n}\) \(ε_{n+1}\). In the second field the starting vertex imposes the additional relation ε₁=0. On finite truncations the generators map to the same edge loops on longer truncations and there is no final vertex relation at the cutoff. Equivalently \(ε_{n}\) has rational weight 1/d\_n.~Hence the groups for the two fields are ℚ and ℚ/ℤ. The one-dimensional NCCW computation identifies F with K₁ through η on each truncation. F commutes with directed increasing unions of Cu ideals, so η is an isomorphism for the full fields and for their countable c₀ direct sums. These are bootstrap algebras by their one-dimensional constructions. \hyperref[result-winding-and-torsion-in-the-two-cuntz-probes-for-one-dimensional-nccw-complexes]{Winding and torsion in the two Cuntz probes for one dimensional NCCW complexes} and \hyperref[result-ideal-continuity-of-the-two-probes-and-local-recovery-of-all-topological-k1-maps]{Ideal continuity of the two probes and local recovery of all topological K₁ maps}.
+
+Let Q be the c₀ direct sum of countably many copies of each field. Then \(η_{Q}\):K₁(Q)\ensuremath{\text{\symbolfont\char"2192}}F(Cu(Q)) is the fixed isomorphism U\ensuremath{\text{\symbolfont\char"2192}}U. With the same I, the preceding construction produces all H\ensuremath{\text{\symbolfont\char"2282}}U as the actual groups \(η_{A}\)(K₁(A))\ensuremath{\text{\symbolfont\char"2282}}U, with K₁(A)\ensuremath{\text{\symbolfont\char"2245}}H. This single fixed forced-unitization diagram gives the claimed negative object-recovery result for actual images, including any two distinct prescribed isomorphism types. It also supplies actual quotient maps with identical marked Cu arrow and different topological K₁ images in the common quotient. Stabilizing every extension leaves I and Q fixed up to the same stable identifications, gives all middle objects the full scale and retains the same essential-ideal formula on their unitizations. For the stabilized middle algebras all three reduced algebraic K₁ groups identify naturally with the respective topological K₁ by \hyperref[result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras]{Section~\ref*{result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras}} (and stable Karoubi comparison for general-linear K₁). Thus one fixed permitted input admits the full countable range even for these three group objects, quite apart from the distinction between the two-probe group and its actual image. \hyperref[result-exact-stable-unitary-commutators-and-topological-k1-for-stable-multiplier-algebras]{Exact stable unitary commutators and topological K₁ for stable multiplier algebras}.
+
+\section*{AI assistance and attribution}
+AI systems assisted with mathematical research, source checking and exposition.
+The arguments and their stated limitations are supplied here and in the referenced supplements.
+Established classification and determinant theorems retain their attributions.
+This manuscript makes no claim of external peer review or complete formal verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{BC}
+N.~P. Brown and A.~Ciuperca,
+\emph{Isomorphism of Hilbert modules over stably finite
+\(C^*\)-algebras},
+J. Funct. Anal. \textbf{257} (2009), 332--339.
+\href{https://arxiv.org/abs/0811.0958}{arXiv:0811.0958}.
+
+\bibitem{Cantier}
+L.~Cantier,
+\emph{On the Nielsen--Thomsen sequence},
+arXiv:2412.11975v4 (1 June 2026).
+\url{https://arxiv.org/html/2412.11975v4}.
+The cited theorem numbers refer to this version.
+
+\bibitem{ERS}
+G.~A. Elliott, L.~Robert, and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a
+\(C^*\)-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://arxiv.org/abs/0805.3122}{arXiv:0805.3122}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of
+\(C^*\)-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{Haagerup}
+U.~Haagerup,
+\emph{Quasitraces on exact \(C^*\)-algebras are traces},
+C. R. Math. Rep. Acad. Sci. Canada \textbf{36}
+(2014), 67--92.
+\href{https://arxiv.org/abs/1403.7653}{arXiv:1403.7653}.
+
+\bibitem{JS}
+X.~Jiang and H.~Su,
+\emph{On a simple unital projectionless \(C^*\)-algebra},
+Amer. J. Math. \textbf{121} (1999), 359--413.
+\href{https://doi.org/10.1353/ajm.1999.0012}{doi:10.1353/ajm.1999.0012}.
+
+\bibitem{MS}
+H.~Matui and Y.~Sato,
+\emph{\(\mathcal Z\)-stability of crossed products by
+strongly outer actions},
+Comm. Math. Phys. \textbf{314} (2012), 193--228.
+\href{https://arxiv.org/abs/0912.4804}{arXiv:0912.4804v2}.
+\href{https://doi.org/10.1007/s00220-011-1392-9}{doi:10.1007/s00220-011-1392-9}.
+
+\bibitem{NR}
+P.~W. Ng and L.~Robert,
+\emph{The kernel of the determinant map on pure $C^*$-algebras},
+Houston J. Math. \textbf{43} (2017), no.~1, 139--168.
+\href{https://arxiv.org/abs/1408.4359}{arXiv:1408.4359}.
+
+\bibitem{NT}
+K.~E. Nielsen and K.~Thomsen,
+\emph{Limits of circle algebras},
+Exposition. Math. \textbf{14} (1996), 17--56.
+
+\bibitem{PV}
+M.~Pimsner and D.~Voiculescu,
+\emph{Exact sequences for \(K\)-groups and
+\(\operatorname{Ext}\)-groups of certain cross-product
+\(C^*\)-algebras},
+J. Operator Theory \textbf{4} (1980), 93--118.
+\url{https://jot.theta.ro/jot/archive/1980-004-001/1980-004-001-005.html}.
+
+\bibitem{Rordam}
+M.~R{\o}rdam,
+\emph{The stable and the real rank of
+\(\mathcal Z\)-absorbing \(C^*\)-algebras},
+Internat. J. Math. \textbf{15} (2004), 1065--1084.
+\href{https://arxiv.org/abs/math/0408020}{arXiv:math/0408020}.
+
+\bibitem{ST}
+P.~Sarkowicz and A.~Tikuisis,
+\emph{Polar decomposition in algebraic \(K\)-theory},
+J. Operator Theory \textbf{93} (2025), no.~2, 413--434.
+\href{https://arxiv.org/html/2303.16248v2}{arXiv:2303.16248v2}.
+\href{https://doi.org/10.7900/jot.2023may29.2436}{doi:10.7900/jot.2023may29.2436}.
+The cited theorem numbers refer to the arXiv version.
+
+\bibitem{Thomsen}
+K.~Thomsen,
+\emph{Traces, unitary characters and crossed products by
+\(\mathbb Z\)},
+Publ. Res. Inst. Math. Sci. \textbf{31} (1995), 1011--1029.
+
+
+\bibitem{GLrange}
+G.~Gong and H.~Lin,
+\emph{On classification of non-unital amenable simple $C^*$-algebras III, the range and the reduction},
+\href{https://arxiv.org/abs/2010.01788v4}{arXiv:2010.01788v4} (2021).
+Theorems~4.31, 4.34 and~5.3 are used with the stated trace-pairing and scale conditions.
+
+\bibitem{dlHS}
+P.~de la Harpe and G.~Skandalis,
+\emph{Produits finis de commutateurs dans les $C^*$-algèbres},
+Ann. Inst. Fourier \textbf{34} (1984), no.~4, 169--202.
+\url{https://www.numdam.org/article/AIF_1984__34_4_169_0.pdf}.
+
+\bibitem{MT}
+V.~Manuilov and K.~Thomsen,
+\emph{The group of unital $C^*$-extensions},
+\href{https://arxiv.org/abs/math/0501472}{arXiv:math/0501472} (2005).
+The unital extension sequence is attributed there to an unpublished result of G.~Skandalis.
+
+\bibitem{CRS}
+A.~Ciuperca, L.~Robert, and L.~Santiago,
+\emph{The Cuntz semigroup of ideals and quotients and a generalized Kasparov stabilization theorem},
+\href{https://arxiv.org/abs/0710.5800}{arXiv:0710.5800}.
+
+\bibitem{APS}
+R.~Antoine, F.~Perera, and L.~Santiago,
+\emph{Pullbacks, $C(X)$-algebras, and their Cuntz semigroup},
+\href{https://arxiv.org/abs/1101.4776}{arXiv:1101.4776}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,988 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\title{Gauge crossed products and toral mapping tori\\Mathematical supplement}
+\author{}
+\date{December 2026}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Editorial introduction}\hypertarget{editorial-introduction}{}\label{editorial-introduction}
+
+The rational and irrational gauge crossed products have different presentations and classification parameters. The corrected rational source is retained in place of its earlier display version. The toral mapping-torus argument supplies Smith-group calculations and its exact classification scope. These complete historical proofs supplement the later dynamical reconstruction manuscripts rather than replace their broader boundary statements.
+
+The sources were developed in an AI-assisted research program and retain their stated mathematical assumptions. Internal acceptance is not external peer review. These supplementary proofs are assembled for an independent repository audit; no new mathematical audit was performed during editorial consolidation. The current overview governs the final Section 16 status.
+
+\section{Rational gauge crossed products: mapping tori, complete Cuntz semigroups, and parameter classification}\hypertarget{result-rational-gauge-crossed-products-mapping-tori-complete-cuntz-semigroups-and-parameter-classification}{}\label{result-rational-gauge-crossed-products-mapping-tori-complete-cuntz-semigroups-and-parameter-classification}
+
+This note completes the rational-parameter Cuntz-semigroup calculation for the Bernoulli-shift gauge family. Its principal analytic step is an explicit adaptation of the cut-interval comparison argument of Antoine--Dadarlat--Perera--Santiago to a mapping torus. The interval theorem, hereditary-unitary lifting theorem, small-spectrum K1 adjustment, pullback-surjectivity theorem, and full-projection comparison/cancellation theorem are credited inputs, stated with their actual hypotheses below. No assertion that the field is trivial, or that the resulting Cu classification is a classification of these nonsimple algebras, is used.
+
+The accepted project note \texttt{crossed cu and pv boundary recover all ordinary gauge rotations} supplies the all-real PV groups and trace pairing. The separate accepted irrational calculation is \texttt{classification /\allowbreak{} irrational gauge crossed products complete cu and classification}, SHA-256 \texttt{\seqsplit{52f95a6dd299cccd2a9dd5497adce89e01d730fa11fc7ee01863f37e54c8c9e7}}. Both files are unchanged.
+
+\subsection{The family and the complete statement}\hypertarget{the-family-and-the-complete-statement}{}\label{the-family-and-the-complete-statement}
+
+Put \[
+ D=\bigotimes_{j\in\mathbb Z}\mathcal Z,\qquad
+ B=D\rtimes_\sigma\mathbb Z,\qquad
+ Q_2=M_{2^\infty},\qquad L=\mathbb Z[1/2],\qquad C=B\otimes Q_2.
+ \tag{R1}
+\] The shift is implemented by \(u\), so \(udu^*=\sigma(d)\). For \(t\in\mathbb R\), define \[
+ \beta_t(d\otimes z)=d\otimes z,\qquad
+ \beta_t(u)=e^{2\pi it}u,\qquad
+ E_t=C\rtimes_{\beta_t}\mathbb Z.
+ \tag{R2}
+\] The implementer of the second crossed product is \(v\); hence \(vu=e^{2\pi it}uv\). The scalar relation is understood with the units of the other tensor factors suppressed. Full and reduced crossed products agree throughout, because the acting groups are amenable.
+
+Write \[
+ \mathcal D=L_{\ge0,\mathrm c}\sqcup(0,\infty]_{\mathrm s}.
+ \tag{R3}
+\] Here compact and soft elements with the same positive numerical value are different. Addition is numerical, with a soft summand making the result soft. Within either part the order is numerical, and \[
+ r_{\mathrm c}\le s_{\mathrm s}\iff r<s,
+ \qquad
+ s_{\mathrm s}\le r_{\mathrm c}\iff s\le r.
+ \tag{R4}
+\] The element \(0_{\mathrm c}\) is the zero. This is \(\operatorname{Cu}(C)\), with the compact coordinate normalized by \([1_C]=1\). It is algebraic: each soft value is the supremum of an increasing sequence of strictly smaller compact dyadics.
+
+Fix \(t=p/q\), where \(p\in\mathbb Z\), \(q\ge1\), and \(\gcd(p,q)=1\). Choose integers \(A_0,B_0\) with \[
+ A_0q+B_0p=1,
+ \qquad k=-B_0.
+ \tag{R5}
+\] For \(q=1\), one can take \(A_0=1,B_0=0\). Define \[
+ \mathcal N=\operatorname{Lsc}(\mathbb T,\mathcal D)
+ \setminus\{\text{constant }r_{\mathrm c}:r\in L_{\ge0}\},
+ \qquad
+ \mathcal S=\{0\}\sqcup(L_{>0}\times L)\sqcup\mathcal N.
+ \tag{R6}
+\] The second coordinate in \((r,c)\in L_{>0}\times L\) records a global projection class. Its fiber function is the constant \(r_{\mathrm c}\). A function in \(\mathcal N\) records a nonprojection class.
+
+\textbf{Theorem R.} There is an isomorphism of unit-marked Cu semigroups \[
+ \bigl(\operatorname{Cu}(E_{p/q}),[1]\bigr)
+ \cong\bigl(\mathcal S,(q,k)\bigr).
+ \tag{R7}
+\] The order between two nonzero projection symbols is \[
+ (r,c)\le(r',c')
+ \iff r<r'\ \text{or}\ (r,c)=(r',c').
+ \tag{R8}
+\] Every comparison with at least one nonprojection endpoint is the pointwise comparison of their \(\mathcal D\)-valued fiber functions. Zero is the least element. Addition of two projection symbols adds both coordinates. Any addition with a nonprojection summand is pointwise addition of fiber functions, with the result in \(\mathcal N\).
+
+An increasing sequence has a projection as its supremum exactly when it is eventually constant at that projection. In every other case its supremum is the nonprojection class whose fiber function is the pointwise supremum. The identically zero sequence belongs to the first case.
+
+If either endpoint is a projection symbol, including zero, then \[
+ x\ll y\iff x\le y.
+ \tag{R9}
+\] For \(f,g\in\mathcal N\), the relation \(f\ll g\) holds exactly when there are a finite open cover \(U_1,\ldots,U_m\) of \(\mathbb T\) and dyadics \(d_i\ge0\) such that \[
+ f(z)\le(d_i)_{\mathrm c}\le g(z)
+ \qquad(z\in U_i).
+ \tag{R10}
+\] Thus (R6)--(R10) specify all elements, order, addition, increasing suprema, and compact containment.
+
+The compact group in the original PV coordinates is \[
+ K_0(E_t)=L^2,\qquad [1]=(1,0),\qquad
+ K_0(E_t)^+=\{0\}\cup\{(a,b):a+tb>0\}.
+ \tag{R11}
+\] Also \(K_1(E_t)=L^2\). For every normalized trace, \[
+ \ell_t(a,b)=a+tb.
+ \tag{R12}
+\] The rank coordinate in (R7) is \(r=qa+pb\), and the basis \((A_0,B_0),(-p,q)\) changes (R11) to the projection coordinates of (R7). In particular \[
+ pk\equiv-1\pmod q.
+ \tag{R13}
+\] Different choices in (R5) give isomorphic marked presentations.
+
+For rational \(s,t\), their unit-marked Cuntz semigroups are isomorphic exactly when \[
+ t=a+bs,\qquad a\in L,\quad b\in L^\times=\{\pm2^j:j\in\mathbb Z\}.
+ \tag{R14}
+\] All rational parameters have isomorphic Cuntz semigroups after forgetting the unit. No algebra-isomorphism conclusion is asserted in (R14).
+
+\subsection{Exact finite-crossed-product and mapping-torus descriptions}\hypertarget{exact-finite-crossed-product-and-mapping-torus-descriptions}{}\label{exact-finite-crossed-product-and-mapping-torus-descriptions}
+
+Put \(\lambda=e^{2\pi ip/q}\), \(\omega=e^{2\pi i/q}\), and \[
+ F=C\rtimes_{\beta_t}\mathbb Z/q.
+ \tag{R15}
+\] Let \(V\) be its finite implementer, so \(V^q=1\), and define the finite dual automorphism \[
+ \delta(c)=c\quad(c\in C),\qquad \delta(V)=\omega V.
+ \tag{R16}
+\] Then \[
+ E_t\cong M_\delta(F)
+ :=\{f\in C([0,1],F):f(1)=\delta(f(0))\}.
+ \tag{R17}
+\] The homomorphism sends \(c\in C\) to the constant section and sends \(v\) to \(s\mapsto e^{2\pi is/q}V\). These sections satisfy every crossed-product relation and the required endpoint condition. They send the central element \(v^q\) to \(s\mapsto e^{2\pi is}1_F\).
+
+To prove surjectivity, use the exact finite Fourier decomposition in \(F\). A continuous section in the right side of (R17) has the form \[
+ f(s)=\sum_{j=0}^{q-1}f_j(s)V^j,\qquad f_j(s)\in C,\qquad
+ f_j(1)=\omega^j f_j(0).
+ \tag{R18}
+\] The coefficient maps are bounded, so each \(f_j\) is norm-continuous. The function \(e^{-2\pi isj/q}f_j(s)\) is periodic. Periodic \(C\)-valued functions are norm-limits of finite sums of scalar periodic functions times elements of \(C\). They belong to the algebra generated by the constant copy of \(C\) and the central section \(v^q\). Multiplication by the section representing \(v^j\) proves surjectivity.
+
+For injectivity, compose the finite-crossed-product expectation \(F\to C\) with integration over \([0,1]\). On the displayed image this composition agrees with the canonical expectation \(E_t\to C\): a term \(cv^n\) is killed by the finite expectation unless \(q\mid n\), and in the remaining case integration kills it unless \(n=0\). The canonical expectation on the crossed product by \(\mathbb Z\) is faithful. If an element is in the kernel of the proposed map, applying this calculation to its positive square gives zero expectation, hence the element is zero. This proves (R17).
+
+The fiber has a particularly concrete matrix description. Let \(e_j\) be the spectral projection of \(V\) for \(\lambda^j\), with indices modulo \(q\). The relation \(Vu=\lambda uV\) gives \[
+ ue_ju^*=e_{j+1}.
+ \tag{R19}
+\] Consequently \(u^ie_0u^{-j}\), for \(0\le i,j<q\), are matrix units summing to the unit. The full corner is \[
+ e_0Fe_0\cong C_q:=(D\rtimes_{\sigma^q}\mathbb Z)\otimes Q_2,
+ \tag{R20}
+\] where the implementing unitary is \(w=u^qe_0\). Indeed, compression of a Fourier monomial vanishes unless its \(u\)-exponent is divisible by \(q\), and the compressed \(V\)-powers equal the identity. This proves generation by the indicated coefficient algebra and \(w\). Faithfulness follows by applying the finite expectation: on \(xe_0\), for \(x\in C^*(D\otimes Q_2,u^q)\), it gives \(x/q\). The latter subalgebra is a faithful copy of \((D\rtimes_{\sigma^q}\mathbb Z)\otimes Q_2\), as is also seen from its coefficient expectation. Thus \[
+ F\cong M_q(C_q).
+ \tag{R21}
+\]
+
+There is a direct unital isomorphism \(C_q\cong C\). Group the tensor coordinates of \(D\) into the consecutive blocks \(\{qn,\ldots,qn+q-1\}\), \(n\in\mathbb Z\). The automorphism \(\sigma^q\) becomes the bilateral shift of these blocks. Apply the same fixed unital isomorphism \(\mathcal Z^{\otimes q}\cong\mathcal Z\) to every block. This is an equivariant isomorphism with the original shift system, and hence gives the claimed crossed-product isomorphism. In particular the fibers in (R17) are simple and have the same regularity and K-groups as matrix algebras over \(C\).
+
+For an explicit clutching formula, let \(U\in M_q(C_q)\) be the cyclic companion matrix with entries \(1\) immediately below the diagonal and upper-right entry \(w\). Let \(\theta\in\operatorname{Aut}(C_q)\) satisfy \[
+ \theta(d)=\sigma(d),\qquad \theta(w)=w,\qquad
+ \theta|_{Q_2}=\operatorname{id}.
+ \tag{R22}
+\] Under (R21), the coefficient \(d\) is the diagonal matrix with entries \(\sigma^{-i}(d)\), the unitary \(u\) is \(U\), and \(V\) is diagonal with entries \(\lambda^i\). If \(a_0p\equiv1\pmod q\), then \[
+ \delta=\operatorname{Ad}(U^{-a_0})\circ\theta^{a_0},
+ \tag{R23}
+\] where \(\theta\) acts entrywise. This identity follows on the three displayed generators: the two operations cancel on the coefficient diagonal, both fix \(U\), and their effect on \(V\) is multiplication by \(\lambda^{a_0}=\omega\). For \(q=1\), take \(a_0=0\). One also has \(\theta^q=\operatorname{Ad}(w)\), \(U^q=w1_q\), and \(\delta^q=\operatorname{id}\).
+
+The mapping-torus description gives a locally trivial continuous field over \(\mathbb T\). Its fiber trace is the unique normalized trace on \(M_q(C_q)\). In the remainder of the note, the fiber rank uses the unnormalized matrix trace \(\operatorname{Tr}_q\otimes\tau_{C_q}\); thus the fiber unit has rank \(q\). With this convention \[
+ \operatorname{Cu}(F)=\mathcal D,\qquad [1_F]=q_{\mathrm c},
+ \qquad\operatorname{Cu}(\delta)=\operatorname{id}.
+ \tag{R24}
+\] The last equality follows because \(K_0(F)=L\), its positive cone is \(L_{\ge0}\), and a group automorphism fixing the unit \(q\) is the identity; the unique trace fixes the soft part. It does not assert that \(\delta\) is path-connected to the identity as an automorphism. If the fiber trace is instead normalized at its unit, its compact numerical group is \((1/q)L=(1/q_{\mathrm{odd}})L\), where \(q_{\mathrm{odd}}\) is the odd part of \(q\). The global normalized pairing takes values in exactly this group. Throughout (R6)--(R10) we use the unnormalized fiber identification, whose compact group is \(L\) and whose unit is \(q_{\mathrm c}\).
+
+\subsection{Regularity, projections, and the exact ordered K-group}\hypertarget{regularity-projections-and-the-exact-ordered-k-group}{}\label{regularity-projections-and-the-exact-ordered-k-group}
+
+Carrión--Gabe--Schafhauser--Tikuisis--White, Example 9.11, treats the precise Bernoulli-shift algebra \(B\) in (R1). In particular it is unital, separable, simple, nuclear, \(\mathcal Z\)-stable, UCT, with one trace and \[
+ K_0(B)=\mathbb Z[1],\qquad K_1(B)=\mathbb Z[u].
+ \tag{R25}
+\] Dyadic localization gives the corresponding groups \(L\) for \(C\). The simple finite \(\mathcal Z\)-stable stable-rank-one theorem and the simple Cu compact/soft calculation give (R3). These inputs, with their primary sources, are also checked in the accepted irrational manuscript. Matrix algebras and stabilizations of the fiber have stable rank one.
+
+For all real \(t\), the universal crossed-product relations give \[
+ E_t\cong(B\rtimes_{\alpha_t}\mathbb Z)\otimes Q_2,
+ \qquad\alpha_t(u)=e^{2\pi it}u,\quad\alpha_t|_D=\operatorname{id}.
+ \tag{R26}
+\] Since \(Q_2\otimes\mathcal Z\cong Q_2\), this proves \(\mathcal Z\)-stability of \(E_t\) without any Rokhlin or outerness claim about \(\alpha_t\). These algebras are unital, separable, nuclear, and have a faithful canonical trace. The exact all-real groups, unit, and common trace pairing are (R11)--(R12), before positivity is asserted. They are the all-parameter PV calculation in the accepted source named at the beginning of this note. In particular no positivity of its second K0 generator is assumed.
+
+Every nonzero projection in a matrix algebra over the mapping torus (R17) is full. In a local trivialization a projection has norm either zero or one. Its nonzero set is therefore clopen, and the connected circle makes it the entire base. In a locally trivial field with simple fibers, a section which is full in every fiber is full globally: near each point, finitely many conjugates give an invertible positive section on a neighborhood; multiply by scalar cutoff functions and sum over a finite cover. The same argument applies in every matrix algebra.
+
+We now use Xinhui Jiang's primary preprint *Nonstable K-theory for Z-stable C*-algebras*, Theorem 1. Part (a) states that full projections in a unital \(\mathcal Z\)-stable algebra cancel at the level of K0. Part (b) gives comparison of full projections under strict inequality for all normalized quasitraces. This is a preprint input, not misidentified here as a verified journal publication. Its hypotheses hold for every matrix algebra over \(E_t\). Nuclearity identifies its bounded quasitraces with traces, and all those traces have pairing (R12).
+
+It follows first that the map \(V(E_t)\to K_0(E_t)\) is injective: two nonzero projections with the same K0 class are full and equivalent, and a nonzero projection cannot have zero K0 class because of the faithful trace. Next let \(g=[P]-[Q]\in K_0(E_t)\) have \(\ell_t(g)>0\). If \(Q=0\), it is positive already. Otherwise \(P,Q\) are nonzero full projections in a common matrix algebra and every trace satisfies \(\tau(Q)<\tau(P)\). Jiang's comparison makes \(Q\) equivalent to a subprojection of \(P\), so \(g\) is represented by the complementary projection. Conversely a nonzero projection has strictly positive faithful trace. This proves (R11) as an ordered-group statement and identifies its cone with \(V(E_t)\). Projection comparison in Cu is Murray--von Neumann subequivalence. If two projections are Cuntz equivalent here, such a subequivalence has a complementary projection of trace zero; faithfulness makes that complement zero. Thus their Cu equivalence is exactly Murray--von Neumann equivalence, as required for the compact-part identification.
+
+Evaluation at a fiber gives a K0 homomorphism to \(K_0(F)=L\). The unnormalized trace on \(F\) is injective on that group, and its normalized trace is a normalized trace of \(E_t\) after evaluation. Thus its K0 map is exactly \[
+ (a,b)\longmapsto qa+pb.
+ \tag{R27}
+\] The basis in (R5) has determinant one: \[
+ \det\begin{pmatrix}A_0&-p\\ B_0&q\end{pmatrix}=1.
+ \tag{R28}
+\] It changes the first coordinate to (R27), while \[
+ (1,0)=q(A_0,B_0)-B_0(-p,q).
+ \tag{R29}
+\] This proves the projection coordinate and unit assertions. In these coordinates the positive cone is \(0\sqcup(L_{>0}\times L)\). Algebraic order of projections is exactly (R8), since the difference is positive precisely when its rank is positive or the difference is zero.
+
+The trace simplex is naturally the probability measures on \(\mathbb T\), using the normalized unique fiber trace. One can see this directly in local trivializations. A trace restricted to the central \(C(\mathbb T)\) gives a measure \(\mu\). If a nonnegative scalar function \(h\) is supported in one trivializing arc, then the functional on the fiber defined by \(a\mapsto\rho(h\otimes a)\) is tracial, hence equals \(\mu(h)\) times the unique fiber trace. A partition of unity proves the formula for every continuous section. Conversely integration of the fiber traces against any probability measure is a trace. In particular these traces all have the same K0 pairing, in agreement with (R12).
+
+\subsection{A corrected uniform Gram-alignment estimate}\hypertarget{a-corrected-uniform-gram-alignment-estimate}{}\label{a-corrected-uniform-gram-alignment-estimate}
+
+The cut-interval proof needs a unitary alignment whose error tends to zero with the Gram error. For clarity we prove the estimate used here. This also avoids a numerical typo in APS arXiv:1101.4776, Lemma 1.4, where a linear error bound is printed although a square-root modulus is necessary.
+
+\textbf{Lemma R1.} Let \(A\) be a C*-algebra, let \(a\in A_+\), and suppose \(\|a-x^*x\|<\eta\). There is \(y\in A\) such that \[
+ y^*y=(a-\eta)_+,\qquad yy^*\le xx^*,\qquad
+ \|y-x\|<3\sqrt\eta.
+ \tag{R30}
+\] If \(H\subseteq A\) is hereditary with stable rank one, \(x_ix_i^*\in H\), and \(\|a-x_i^*x_i\|<\eta\) for \(i=0,1\), then there is \(w\in U(\widetilde H)\) such that \[
+ \|x_0-wx_1\|<9\sqrt\eta.
+ \tag{R31}
+\]
+
+\textbf{Proof.} Choose \(\eta_1\) strictly between \(\|a-x^*x\|\) and \(\eta\). Define a continuous contraction \(e=e(a)\) by \[
+ e(s)=0\quad(s\le\eta),\qquad
+ e(s)=\sqrt{\frac{s-\eta}{s-\eta_1}}\quad(s>\eta).
+ \tag{R32}
+\] Put \(z=xe\) and \(c=(a-\eta)_+\). Since \(x^*x\ge a-\eta_1\), \[
+ z^*z\ge e(a-\eta_1)e=c,\qquad
+ \|z^*z-c\|<2\eta.
+ \tag{R33}
+\] Let \(z=v|z|\) be its polar decomposition in the bidual and set \(y=vc^{1/2}\). The inequality \(c\le z^*z\) ensures that \(y\in A\). Explicitly, the elements \[
+ z(z^*z+\varepsilon)^{-1/2}c^{1/2}
+\] converge to \(vc^{1/2}\) in norm: with \(h=z^*z\), the square of the error is bounded by \(\|(1-\sqrt{h/(h+\varepsilon)})h(1-\sqrt{h/(h+\varepsilon)})\|\le\varepsilon\). Also \(y^*y=c\) and \(yy^*\le zz^*\le xx^*\).
+
+The square-root norm inequality and (R33) give \(\|y-z\|<\sqrt{2\eta}\). The scalar inequality \[
+ s(1-e(s))^2\le\eta
+ \tag{R34}
+\] holds for all \(s\ge0\). For \(s\le\eta\) it is immediate; for \(s>\eta\), use \(e(s)\ge\sqrt{1-\eta/s}\). Consequently \[
+ \|x-xe\|^2
+ =\|(1-e)x^*x(1-e)\|
+ \le\|(1-e)a(1-e)\|+\|x^*x-a\|<2\eta.
+ \tag{R35}
+\] This proves the first assertion.
+
+Apply it to both \(x_i\), obtaining \(y_i^*y_i=c\) and \(y_iy_i^*\in H\). The argument applies equally in matrix algebras and stabilizations. The unitary is taken in the unitization of the specified hereditary algebra, not in an unspecified multiplier algebra. The exact-Gram unitary alignment in a stable-rank-one hereditary algebra gives unitaries with \(y_0-wy_1\) arbitrarily small. This is Ciuperca--Elliott--Santiago, Lemma 2, applied with equal Gram elements; its hereditary-containment hypothesis is then automatic. Choose the error less than \(\sqrt\eta\). The triangle inequality gives a bound below \(7\sqrt\eta\), hence (R31). \(\square\)
+
+Only the vanishing modulus is needed below. The independent proof (R30)--(R35) is also consistent with the square-root estimate in Robert--Santiago, Proposition 1; no linear-in-\(\eta\) estimate is assumed.
+
+\subsection{Nonprojection comparison in a mapping torus}\hypertarget{nonprojection-comparison-in-a-mapping-torus}{}\label{nonprojection-comparison-in-a-mapping-torus}
+
+The following analytic lemma is stated more generally than the rational application, to identify exactly which property of the clutching is needed.
+
+\textbf{Lemma R2.} Let \(A\) be separable, simple, and of stable rank one, let \(\alpha\in\operatorname{Aut}(A)\), and let \(a,b\) be positive elements in the stabilization of \[
+ M_\alpha(A)=\{f\in C([0,1],A):f(1)=\alpha(f(0))\}.
+\] Suppose that \([a]\) is not a projection class. If \(a(z)\precsim b(z)\) in every fiber, then \(a\precsim b\) globally. No assumption on \(\alpha_*\) on K1 or on the path component of \(\alpha\) is required.
+
+\textbf{Proof.} Absorb the stabilization into \(A\), extending \(\alpha\) by the identity on \(\mathcal K\), and rescale \(a\) to have norm at most one. Cutting the circle at any chosen point trivializes the field over an interval; reversing the parameter if needed replaces \(\alpha\) by its inverse and causes no change to the argument.
+
+Suppose first that \(b\) vanishes in some fiber, and cut at that point. Then \(a(0)=a(1)=b(0)=b(1)=0\). The interval theorem of ADPS, Theorem 2.6, gives Cuntz comparison of \(a\) and \(b\) in \(C([0,1],A)\). Given \(\varepsilon>0\), choose \(c\) with \[
+ \|a-c^*bc\|<\varepsilon.
+ \tag{R36}
+\] Choose a scalar continuous \(0\le\chi\le1\) which vanishes near both endpoints, equals one away from small endpoint neighborhoods, and satisfies \(\|(1-\chi^2)a\|<\varepsilon\). The section \(z=\chi b^{1/2}c\) has zero endpoints, so belongs to the mapping torus, and \[
+ \|a-z^*z\|<2\varepsilon,\qquad zz^*\in\operatorname{Her}(b).
+ \tag{R37}
+\] This proves comparison in this case.
+
+Assume now that \(b(z)\ne0\) everywhere. Because \([a]\) is not a projection class, there cannot be a uniform spectral gap above zero. Otherwise continuous functional calculus would give its support projection in the section algebra. Thus there are points \(z_n\) and positive \(\lambda_n\in\sigma(a(z_n))\) with \(\lambda_n\to0\). Pass to a convergent subsequence \(z_n\to z_0\), and cut at \(z_0\). We can orient the interval so that arbitrarily small positive spectral values occur at interior points approaching 0. If the original sequence is eventually equal to \(z_0\), norm continuity and the norm continuity of spectra of selfadjoint elements provide such nearby interior points as well.
+
+Fix a small number \(0<\eta<1/10\). Fiber comparison at the cut point supplies \(d\in A\) such that \[
+ \|a(0)-d^*b(0)d\|<\eta^2/2.
+\] Choose a continuous section \(h\) on the interval which equals \(d\) near 0 and \(\alpha(d)\) near 1, with any continuous interpolation in between. Set \(y_2=b^{1/2}h\). It has the correct twisted endpoint relation. By continuity there are endpoint neighborhoods \[
+ U=[0,s_0)\cup(s'_0,1],\qquad s_0<s'_0,
+\] on which \[
+ \|a-y_2^*y_2\|<\eta^2.
+ \tag{R38}
+\] Choose \(s_1\in(0,s_0)\) and \(0<\lambda<\eta^2\) with \(\lambda\in\sigma(a(s_1))\). Choose \(s_2\in(s'_0,1)\), and choose \(0<\kappa<\min\{\lambda,\eta^2\}/2\).
+
+Again ADPS Theorem 2.6 gives interval comparison. Its standard cutdown form yields \(y_1\in C([0,1],A)\) with \[
+ y_1^*y_1=(a-\kappa)_+,\qquad
+ y_1y_1^*\in\operatorname{Her}_{C([0,1],A)}(b).
+ \tag{R39}
+\] For completeness, start with an interval comparator whose Gram element is sufficiently close to \(a\), and apply the cutdown factorization to obtain (R39). Equivalently, use the standard characterization of Cuntz comparison by Murray--von Neumann realization of each positive cutdown in the target hereditary algebra. In particular \(\|y_1\|\le1\).
+
+At \(s_1\) and \(s_2\), apply Lemma R1 with common approximate Gram element \(a(s_i)\) and error \(\eta^2\). It gives \[
+ u'_1\in U(\widetilde{\operatorname{Her}(b(s_1))}),\qquad
+ u_2\in U(\widetilde{\operatorname{Her}(b(s_2))})
+\] with \[
+ \|u'_1y_1(s_1)-y_2(s_1)\|<9\eta,\qquad
+ \|u_2y_1(s_2)-y_2(s_2)\|<9\eta.
+ \tag{R40}
+\] Both hereditary algebras are nonzero and full in the simple fiber. Their inclusion maps identify their K1 groups with \(K_1(A)\). Stable rank one makes every K1 class represented by a unitary in the unitization. Choose a unitary \(u''_1\) at \(s_1\) whose K1 class corresponds to that of \(u_2\).
+
+The number \(\lambda-\kappa\) is a positive spectral value of \(y_1(s_1)^*y_1(s_1)\), hence also of \(y_1(s_1)y_1(s_1)^*\), and is less than \(\eta^2\). ADPS Lemma 3.1 changes \(u'_1\) to a unitary \(u_1\) with the K1 class of \(u''_1\), while changing its action on \(y_1(s_1)\) by less than \(5\eta\). Thus \[
+ \|u_1y_1(s_1)-y_2(s_1)\|<14\eta.
+ \tag{R41}
+\] The two prescribed unitaries \(u_1,u_2\) now have the same K1 class under the full-hereditary identifications.
+
+Apply ADPS Proposition 2.2 to the hereditary algebra \(H=\operatorname{Her}_{C([0,1],A)}(b)\) over the finite graph \([0,1]\). Its fibers are all nonzero. That proposition gives \[
+ w\in U\bigl(H+C([0,1])1\bigr),\qquad w(s_1)=u_1,\quad w(s_2)=u_2.
+ \tag{R42}
+\] This is the decisive scope point: \(w\) is needed on the interval only. No endpoint condition is imposed on \(w\), and no claim that the clutching automorphism is homotopically trivial has been made.
+
+Put \(\widetilde y_1=wy_1\). By continuity, there are small neighborhoods \(W_1,W_2\) of \(s_1,s_2\), contained in \(U\) and disjoint from the endpoints, on which \[
+ \|\widetilde y_1-y_2\|<15\eta.
+ \tag{R43}
+\] Choose a scalar continuous \(0\le\chi\le1\) which is zero near 0 and 1, one on the central part of the interval, and makes its transitions only inside \(W_1\cup W_2\). Define \[
+ z=\chi\widetilde y_1+(1-\chi)y_2.
+ \tag{R44}
+\] Its endpoint values are those of \(y_2\), so \(z(1)=\alpha(z(0))\). Both summands lie in the closed right ideal generated by \(b\) in the interval algebra, and left multiplication by \(w\) preserves that right ideal. Hence \(zz^*\) belongs to the interval hereditary algebra of \(b\). Since \(z\) satisfies the twisted endpoint relation, so does \(zz^*\), and functional-calculus approximate units of \(b\) show \[
+ zz^*\in\operatorname{Her}_{M_\alpha(A)}(b).
+ \tag{R45}
+\] Where \(\chi=1\), the Gram error is at most \(\kappa\). Where \(\chi=0\), it is below \(\eta^2\) by (R38). In a transition region, \(\|z-\widetilde y_1\|<15\eta\), \(\|\widetilde y_1\|\le1\), and \(\|z\|\le1+15\eta\). Therefore \[
+ \|z^*z-\widetilde y_1^*\widetilde y_1\|
+ <15\eta(2+15\eta),\qquad
+ \|a-z^*z\|<\eta^2+30\eta+225\eta^2.
+ \tag{R46}
+\] The right side tends to zero with \(\eta\). Since \([z^*z]=[zz^*]\le[b]\), the cutdown perturbation lemma gives \(a\precsim b\). This proves the lemma. \(\square\)
+
+The proof deliberately distinguishes fiberwise noncompactness from global noncompactness. It only uses small spectral values somewhere near a limiting cut point; it does not assume that a single fiber is itself nonprojective.
+
+\subsection{Range of fiber functions and the projection/nonprojection boundary}\hypertarget{range-of-fiber-functions-and-the-projectionnonprojection-boundary}{}\label{range-of-fiber-functions-and-the-projectionnonprojection-boundary}
+
+Apply the preceding lemma to \(F\) and \(\delta\), after stabilization. Denote the fiber-function map by \[
+ \Phi:\operatorname{Cu}(M_\delta(F))\longrightarrow
+ \operatorname{Lsc}(\mathbb T,\mathcal D).
+ \tag{R47}
+\] It preserves order, addition and increasing suprema, as follows by evaluation in each fiber. Its range is all of the right side. Here is the exact source argument for surjectivity.
+
+The mapping torus is the pullback of the endpoint evaluation \[
+ C([0,1],F)\longrightarrow F\oplus F
+\] and the map \(F\to F\oplus F\), \(a\mapsto(a,\delta(a))\). ADPS Theorem 2.6 says that the Cu map from the interval algebra to its fiber classes is an order isomorphism onto \(\operatorname{Lsc}([0,1],\operatorname{Cu}(F))\). In particular it is an order embedding into the product of the fibers. Antoine--Perera--Santiago Theorem 3.3 therefore applies to this pullback and makes the induced map onto the Cu pullback surjective. This theorem assumes the fiberwise order embedding for the interval algebra; it does not impose a K1-vanishing hypothesis. Because \(\operatorname{Cu}(\delta)=\operatorname{id}\), that pullback is exactly the semigroup of lower-semicontinuous functions on the circle. This proves the assertion about (R47).
+
+We next prove that a class with a constant compact fiber function is a projection class. Suppose \(a\) is a positive section with \([a(z)]=r_{\mathrm c}\) for every \(z\), where \(r\in L_{\ge0}\). The case \(r=0\) gives \(a=0\). For \(r>0\), compactness of the fiber class gives at each \(z\) a positive \(\varepsilon_z\) with \[
+ [(a(z)-2\varepsilon_z)_+]=r_{\mathrm c}.
+ \tag{R48}
+\] In a small local trivialization, norm continuity and the cutdown perturbation lemma give \[
+ r_{\mathrm c}\le[(a(y)-\varepsilon_z)_+]\le[a(y)]=r_{\mathrm c}
+\] for every nearby \(y\). A finite cover gives one \(\varepsilon>0\) such that \[
+ [(a(y)-\varepsilon)_+]=[a(y)]=r_{\mathrm c}
+ \quad\text{for all }y.
+ \tag{R49}
+\] The faithful fiber trace has finite support dimension \(r\) on \(a(y)\). Equality of the two support dimensions in (R49) forces its spectral support in \((0,\varepsilon]\) to vanish. To spell this out, the normal extension of the trace to the bidual gives equal finite traces on the nested support projections of \((a(y)-\varepsilon)_+\) and \(a(y)\). Their difference has trace zero; every continuous nonnegative function supported in that spectral interval therefore has trace zero, hence is zero by faithfulness. Thus every fiber has a spectral gap of the same size above zero. Functional calculus produces a projection in the section algebra equivalent to \(a\).
+
+Conversely, a continuous projection section has locally constant fiber K0 class, since nearby projections are unitarily equivalent. Connectedness makes its compact rank constant. Thus (R47) takes the projection part precisely onto the constant compact functions, and takes the nonprojection part precisely onto \(\mathcal N\).
+
+This also proves directly that every compact Cu class of \(E_t\) is a projection class. If \([a]\ll[a]\), then \([a]\le[(a-\varepsilon)_+]\) for some \(\varepsilon>0\). Each fiber image is compact in \(\mathcal D\), hence has finite support trace. Equality with the corresponding cutdown in each fiber gives the same uniform spectral-gap argument, even before the rank function has been shown constant. Therefore \(a\) has a support projection globally. Projection classes are compact by the usual cutdown characterization. No global stable-rank-one assertion about the mapping-torus algebra is needed here.
+
+\subsection{Proof of the full order, addition, and limits}\hypertarget{proof-of-the-full-order-addition-and-limits}{}\label{proof-of-the-full-order-addition-and-limits}
+
+Lemma R2 shows that two nonprojection classes with the same fiber functions are equal, and that a comparison with a nonprojection source is equivalent to pointwise comparison. Together with surjectivity of (R47), this identifies the nonprojection part with \(\mathcal N\). The projection part was computed in (R8). It remains to check comparison from a projection to a nonprojection.
+
+Let \(P\) be a projection of compact fiber rank \(r\), and let \(f\in\mathcal N\) satisfy \(r_{\mathrm c}\le f(z)\) for every \(z\). Define the pointwise difference \(h\) by \[
+ h(z)=
+ \begin{cases}
+ (s-r)_{\mathrm c},&f(z)=s_{\mathrm c},\\
+ (s-r)_{\mathrm s},&f(z)=s_{\mathrm s}.
+ \end{cases}
+ \tag{R50}
+\] In the soft case the order assumption forces \(s>r\), so the difference is positive, with the convention \(\infty-r=\infty\). This is lower semicontinuous. Indeed, for each positive compact dyadic \(d_{\mathrm c}\), \[
+ \{z:d_{\mathrm c}\le h(z)\}
+ =\{z:(r+d)_{\mathrm c}\le f(z)\},
+ \tag{R51}
+\] which is open; compact dyadics form a basis for \(\mathcal D\). If \(h\) were constant compact, then \(f\) would be constant compact. Hence \(h\in\mathcal N\).
+
+Surjectivity supplies a nonprojection class \(z\) with fiber function \(h\). The class \([P]+z\) has fiber function \(f\), and is nonprojective because that function is not constant compact. Lemma R2 in both directions gives \([P]+z=f\). Therefore \([P]\le f\). Necessity follows by evaluation. This proves all the mixed orders asserted in Theorem R.
+
+Addition is now forced by evaluation whenever a nonprojection is present. Such a sum cannot be a projection. For example, if two lower-semicontinuous functions have constant compact sum \(r_{\mathrm c}\), each function is compact-valued. Near a point their values can only increase from their compact values at that point. Constancy of the sum forces both values to remain equal to those initial values. Each function is locally constant, hence constant on the connected circle. The same reasoning, or subtraction of a constant compact summand, handles a projection plus a nonprojection. Thus every indicated sum lies in the claimed component.
+
+Finally, the fiber function of a supremum is the pointwise supremum. If the supremum is a projection class, compactness puts it below one of the sequence terms, which already lies below it; the sequence is therefore eventually that projection. Conversely an eventually constant sequence plainly has that supremum. In every other case the supremum is nonprojective and is uniquely determined by its pointwise fiber supremum. The latter function cannot be constant compact, by the projection/nonprojection boundary just proved. This establishes the supremum formula without assigning a projection label from its rank function alone.
+
+\subsection{Explicit compact containment}\hypertarget{explicit-compact-containment}{}\label{explicit-compact-containment}
+
+The projection endpoint rule (R9) follows from compactness: \(p\le y\) implies \(p\ll p\le y\), and \(x\le p\) implies \(x\le p\ll p\). Conversely way-below implies order.
+
+Suppose now \(f,g\in\mathcal N\) and \(f\ll g\). Represent \(g\) by a positive section \(b\). For some \(\varepsilon>0\), \[
+ f\le[(b-\varepsilon)_+].
+ \tag{R52}
+\] For a point \(z\), algebraicity of \(\mathcal D\) gives a compact dyadic \((d_z)_{\mathrm c}\) between the nested cutdowns \[
+ [(b(z)-\varepsilon/2)_+]
+ \le(d_z)_{\mathrm c}
+ \le[(b(z)-\varepsilon/4)_+].
+ \tag{R53}
+\] The interpolation is justified by expressing the right side as a supremum of compact dyadics and using compact containment of the left cutdown. In a local trivialization, shrink to a neighborhood \(U_z\) on which \(\|b(y)-b(z)\|<\varepsilon/4\). The norm perturbation lemma gives \[
+ [(b(y)-\varepsilon)_+]
+ \le[(b(z)-\varepsilon/2)_+],\qquad
+ [(b(z)-\varepsilon/4)_+]\le[b(y)].
+ \tag{R54}
+\] For the first inequality, the distance between \(b(y)\) and \((b(z)-\varepsilon/2)_+\) is below \(3\varepsilon/4\). For the second, use the displayed neighborhood bound directly. Equations (R52)--(R54), followed by a finite subcover, prove (R10).
+
+Conversely assume (R10), and let \(z_n\) be increasing with \(g\le\sup_n z_n\). At a point \(z\in U_i\), compactness of \((d_i)_{\mathrm c}\) gives an index \(n_z\) with \[
+ (d_i)_{\mathrm c}\le\widehat z_{n_z}(z).
+\] Lower semicontinuity gives a neighborhood inside \(U_i\) on which this inequality persists. The finite cover condition then gives \(f\le\widehat z_{n_z}\) there. Compactness of the circle supplies finitely many such neighborhoods and a common index \(N\). Thus \(f\le\widehat z_N\) pointwise. Since the source \(f\) is nonprojective, Lemma R2 gives the full global comparison \(f\le z_N\). This is exactly \(f\ll g\). It proves sufficiency inside the full Cu semigroup, not just in the quotient that forgets projection labels.
+
+The same local condition works when exactly one endpoint is projective, by using its constant compact fiber function. For two projections it must be replaced by the actual order (R8): distinct projections of equal rank have identical fiber functions and remain incomparable.
+
+\subsection{Exact rational parameter classification}\hypertarget{exact-rational-parameter-classification}{}\label{exact-rational-parameter-classification}
+
+An additive group homomorphism \(L^2\to L^2\) is automatically \(L\)-linear, because division by two is unique. A unit-preserving group automorphism in the original coordinates must have the form \[
+ M(a,b)=(a+cb,db),\qquad c\in L,\quad d\in L^\times.
+ \tag{R55}
+\] The ordered group in (R11) has exactly one normalized positive real-valued homomorphism, namely \(\ell_t\). To prove uniqueness, a normalized positive homomorphism vanishes on \(\ker\ell_t\): if \(x\) lies in that kernel, then \([1]\pm nx\) is positive for every integer \(n\), forcing its value on \(x\) to be zero. It therefore factors through the ordered quotient \(\ell_t(L^2)=(1/q)L\). A positive homomorphism of this dense subgroup of \(\mathbb R\) which fixes 1 is the numerical identity, as is seen by comparing rational lower bounds. This proves the claim.
+
+A unit-marked Cu isomorphism preserves compact elements and their order, so induces an isomorphism of the ordered groups (R11). With the direction chosen from \(t\) to \(s\), (R55) and uniqueness of the normalized positive homomorphism give \[
+ \ell_s(M(a,b))=a+(c+ds)b=\ell_t(a,b),
+\] whence \(t=c+ds\). This proves necessity of (R14).
+
+Conversely suppose \(t=c+ds\) with \(c\in L\) and \(d\in L^\times\). The map (R55) identifies the compact parts, preserves the units, and preserves numerical normalized trace values. Also \[
+ L+tL=L+sL.
+ \tag{R56}
+\] Write \(t=p_t/q_t\), \(s=p_s/q_s\) in lowest terms. Then \((1/q_t)L=(1/q_s)L\), so \(q_s/q_t\) is a positive dyadic unit. In the unnormalized fiber coordinates used in (R6), extend (R55) to nonprojection functions by \[
+ f(z)\longmapsto \frac{q_s}{q_t}f(z),
+ \tag{R57}
+\] scaling compact and soft values by that positive dyadic unit. The projection rank transforms by the same factor, since \(q_s\ell_s(Mg)=(q_s/q_t)q_t\ell_t(g)\). Every order, addition and supremum formula (R8)--(R10) is therefore preserved. The inverse is obtained from the inverse group map and reciprocal scaling. This proves sufficiency in (R14).
+
+Without the unit, the model \(\mathcal S\) in (R6) is independent of \(p/q\), so all rational parameters give the same Cu object. The marking \((q,k)\), rather than the underlying object, carries the arithmetic distinction.
+
+There are genuinely different marked objects even with the same normalized trace-period group. For instance \(s=1/17\) and \(t=3/17\) both have period group \((1/17)L\), but they do not satisfy (R14). Modulo 17, the subgroup generated by 2 and \(-1\) is \[
+ \{1,2,4,8,16,15,13,9\},
+\] which does not contain 3. Translation by an element of \(L\) contributes a multiple of 17 to the numerators after localization, so the displayed residue test is exactly the obstruction. Hence their scaled Cu semigroups differ despite the identical trace-period group.
+
+The unit also gives a direct obstruction to an unjustified product-field identification. If \(q\) has an odd divisor \(m>1\), the unit of \(C(\mathbb T,M_q(C))\) is divisible by \(m\) in K0, as it is the sum of \(q\) equivalent diagonal projections. The unit \((1,0)\in L^2\) of \(E_{p/q}\) is not divisible by any odd \(m>1\). Thus these algebras cannot be unital-isomorphic. This argument establishes no assertion about stable triviality, and the proof of the Cu model never assumes such triviality.
+
+\subsection{Consequence for the entire real-parameter family}\hypertarget{consequence-for-the-entire-real-parameter-family}{}\label{consequence-for-the-entire-real-parameter-family}
+
+Combining Theorem R with the accepted irrational computation gives the full scaled Cu classification for all \(s,t\in\mathbb R\): \[
+ (\operatorname{Cu}(E_t),[1])\cong(\operatorname{Cu}(E_s),[1])
+ \iff t=a+bs,\qquad a\in L,\quad b\in\{\pm2^j:j\in\mathbb Z\}.
+ \tag{R58}
+\] A rational parameter cannot be Cu-isomorphic to an irrational one. The irrational algebra is simple, while (R17) has nontrivial ideals associated with proper nonempty open arcs. Equivalently, their Cu ideal lattices differ. The arithmetic relation in (R58) also preserves rationality.
+
+For unmarked Cu, all rational parameters form one class. Two irrational parameters give isomorphic unmarked Cu objects exactly when their ordered trace groups \(L+tL\) and \(L+sL\) are positive real homothetic, by the accepted irrational theorem. There are no identifications between these rational and irrational classes.
+
+The conclusion pertains to objects in Cu, with the specified unit when present. For irrational parameters the separate simple-algebra classification theorem upgrades the scaled criterion to algebra isomorphism. No such upgrade is made here for rational parameters.
+
+\subsection{Primary sources, attribution, and exact scope}\hypertarget{primary-sources-attribution-and-exact-scope}{}\label{primary-sources-attribution-and-exact-scope}
+
+The Bernoulli coefficient and gauge action are the established example of Carrión--Gabe--Schafhauser--Tikuisis--White, \href{https://faculty.tcu.edu/jcarrion/pdf/CGSTW23.pdf}{*Classifying *-homomorphisms I*, Example 9.11}. The all-real K-groups and common trace pairing used in (R11)--(R12) were proved earlier in this program from the Pimsner--Voiculescu sequence, Exel's rotation theorem, and the trace-pairing lemma recorded by Hua--Lin. Their precise sign and basis conventions remain those of the accepted PV manuscript.
+
+The fiber regularity and compact/soft Cu description use Rørdam's stable-rank and comparison theorems for simple finite \(\mathcal Z\)-stable algebras, together with Elliott--Robert--Santiago's Cu computation, exactly as in the accepted irrational manuscript. The global projection step uses \href{https://arxiv.org/pdf/math/9707228}{Jiang, *Nonstable K-theory for Z-stable C*-algebras*, arXiv:math/9707228}, Theorem 1(a)--(b). It is explicitly used only for full projections, whose fullness was checked above.
+
+The interval and gluing inputs are \href{https://www.math.purdue.edu/~mdd/Webpapers/cucircle.pdf}{Antoine--Dadarlat--Perera--Santiago, *Recovering the Elliott invariant from the Cuntz semigroup*}, Theorem 2.6, Proposition 2.2, and Lemma 3.1. Lemma R2 adapts the proof mechanism of their Propositions 3.2 and 3.4 to a twisted endpoint. The full comparison adaptation, including its endpoint correction and error estimates, is supplied above rather than inferred from a theorem stated only for the product circle algebra.
+
+The range input is \href{https://arxiv.org/pdf/1101.4776}{Antoine--Perera--Santiago, *Pullbacks, C(X)-algebras, and their Cuntz semigroup*, arXiv:1101.4776}, Theorem 3.3. The K1-vanishing hypotheses elsewhere in that paper are not attached to this theorem. The exact-Gram alignment used in Lemma R1 is \href{https://arxiv.org/pdf/1004.0262}{Ciuperca--Elliott--Santiago, *On inductive limits of type I C*-algebras with one-dimensional spectrum*, arXiv:1004.0262}, Lemma 2. The square-root repair is independently proved in this note; it avoids relying on the incorrect linear numerical estimate printed in APS Lemma 1.4. The corresponding square-root perturbation mechanism is also Robert--Santiago, *Classification of homomorphisms from C0(0,1{]} to a C*-algebra*, Proposition 1, \href{https://arxiv.org/abs/0905.0680}{arXiv:0905.0680}.
+
+The contribution of this note is the complete assembly for the rational twisted circle fields, including the concrete clutching, the exact compact marking, the verified mapping-torus comparison, all Cu operations, and the arithmetic classification. It does not claim novelty for the coefficient algebra, the cited analytic tools, or the earlier PV trace identities.
+
+\section{Irrational gauge crossed products: complete Cuntz semigroups and algebra classification}\hypertarget{result-irrational-gauge-crossed-products-complete-cuntz-semigroups-and-algebra-classification}{}\label{result-irrational-gauge-crossed-products-complete-cuntz-semigroups-and-algebra-classification}
+
+\textbf{Status.} Complete proof , 2026-11-10. This note develops the inherited Bernoulli-shift gauge example by taking a second crossed product. The Bernoulli-shift construction and its gauge automorphisms are already explicit in Carrión--Gabe--Schafhauser--Tikuisis--White, Example 9.11. The classification and regularity inputs below are credited theorems. The contribution of this note is the complete assembly, including direct simplicity and trace proofs, the natural rotation-algebra comparison, the exact parameter relation, and the resulting obstruction to computing a crossed-product Cuntz semigroup from the induced Cu action.
+
+Let \(\mathcal Z\) be the Jiang--Su algebra, and put \[
+ D=\bigotimes_{j\in\mathbb Z}\mathcal Z,\qquad
+ B=D\rtimes_\sigma\mathbb Z,\qquad Q_2=M_{2^\infty},\qquad
+ L=\mathbb Z[1/2],\qquad C=B\otimes Q_2.
+ \tag{I1}
+\] Here \(\sigma\) is the bilateral tensor shift and \(u\) is the canonical implementing unitary, so \(udu^*=\sigma(d)\). For \(t\in\mathbb R\), let \[
+ \alpha_t(d)=d,\quad \alpha_t(u)=e^{2\pi it}u,\qquad
+ \beta_t=\alpha_t\otimes\operatorname{id}_{Q_2},\qquad
+ E_t=C\rtimes_{\beta_t}\mathbb Z.
+ \tag{I2}
+\] Write \(v\) for the implementing unitary of this second crossed product. All crossed products in this note can be taken either full or reduced: every acting group is \(\mathbb Z\).
+
+We use the rotation-algebra convention \[
+ A_t=C^*(u_0,v_0\mid v_0u_0=e^{2\pi it}u_0v_0).
+ \tag{I3}
+\] Changing \(t\) by an integer does not change the defining relation. When we write a \(K_0\)-basis with trace \(a+tb\), however, we retain the specified real representative \(t\).
+
+\subsection{Main theorem}\hypertarget{main-theorem}{}\label{main-theorem}
+
+\textbf{Theorem I.} For every irrational \(t\), the algebra \(E_t\) is unital, simple, separable, nuclear, stably finite, \(\mathcal Z\)-stable, and UCT. It has a unique tracial state \(\tau_t\), stable rank one, and real rank zero. The natural inclusion \[
+ \iota_t:A_t\otimes Q_2\longrightarrow E_t,\qquad
+ u_0\mapsto u,\quad v_0\mapsto v,
+ \tag{I4}
+\] is a \(K\)-theory isomorphism. In the basis specified below, \[
+ K_0(E_t)=L^2,\quad [1_{E_t}]=(1,0),\quad
+ K_0(E_t)^+=\{0\}\cup\{(a,b):a+tb>0\},
+ \qquad K_1(E_t)=L^2,
+ \tag{I5}
+\] and \[
+ (\tau_t)_*(a,b)=a+tb.
+ \tag{I6}
+\] There is a unital isomorphism \[
+ E_t\cong A_t\otimes Q_2.
+ \tag{I7}
+\] This isomorphism is obtained from the unital classification theorem; (I7) does not assert that the particular embedding (I4) is surjective.
+
+Put \(H_t=L+tL\subset\mathbb R\). The full scaled Cuntz semigroup is \[
+ \bigl(\operatorname{Cu}(E_t),[1_{E_t}]\bigr)
+ \cong
+ \bigl((H_t\cap[0,\infty))_{\mathrm c}
+       \sqcup(0,\infty]_{\mathrm s},\,1_{\mathrm c}\bigr).
+ \tag{I8}
+\] The subscripts distinguish compact and soft elements, even when they have the same numerical value. Addition is numerical, with a soft summand making the result soft. Within each part the order is numerical, and the mixed comparisons are \[
+ h_{\mathrm c}\le r_{\mathrm s}\iff h<r,\qquad
+ r_{\mathrm s}\le h_{\mathrm c}\iff r\le h.
+ \tag{I9}
+\]
+
+For irrational \(s,t\), the following conditions are equivalent: \(E_s\cong E_t\); their unit-marked Cuntz semigroups are isomorphic; \(H_s=H_t\); and \[
+ s=a+vt\qquad\text{for some }a\in L,\quad
+ v\in L^\times=\{\pm2^k:k\in\mathbb Z\}.
+ \tag{I10}
+\] Without the unit marking, their Cuntz semigroups are isomorphic exactly when \[
+ H_s=cH_t\qquad\text{for some }c>0.
+ \tag{I11}
+\]
+
+The remaining sections prove every assertion and identify the precise source dependencies.
+
+\subsection{The inherited coefficient algebra and the two presentations}\hypertarget{the-inherited-coefficient-algebra-and-the-two-presentations}{}\label{the-inherited-coefficient-algebra-and-the-two-presentations}
+
+The project note *Ordinary determinant recovery and dense-pairing gauges* records \[
+ K_0(B)=\mathbb Z[1_B],\qquad K_1(B)=\mathbb Z[u],
+ \tag{I12}
+\] together with simplicity, a unique trace, nuclearity, \(\mathcal Z\)-stability, and the UCT. There is also a direct primary source for this exact example: Carrión--Gabe--Schafhauser--Tikuisis--White, Example 9.11, pp.~98--99 of the author-hosted version inspected on 2026-11-10. In particular, the choice of \([u]\) as the \(K_1\)-generator is part of the inherited input, not an arbitrary choice of an abstract group isomorphism.
+
+Let \(\lambda=e^{2\pi it}\) and \(F=D\otimes Q_2\). The defining relations of \(E_t\) are \[
+ ufu^*=(\sigma\otimes\operatorname{id})(f),\qquad
+ vf=fv\quad(f\in F),\qquad vu=\lambda uv.
+ \tag{I13}
+\] Consequently \[
+ E_t\cong \bigl(F\otimes C(\mathbb T)\bigr)
+              \rtimes_{\gamma_t}\mathbb Z,
+ \tag{I14}
+\] where the circle coordinate is \(v\), the implementing unitary is \(u\), and \[
+ \gamma_t(f)= (\sigma\otimes\operatorname{id})(f)\quad(f\in F),
+ \qquad \gamma_t(v)=\lambda^{-1}v.
+ \tag{I15}
+\] For a continuous \(F\)-valued function \(a\), this means \[
+ \gamma_t(a)(z)=(\sigma\otimes\operatorname{id})\bigl(a(\lambda^{-1}z)\bigr).
+ \tag{I16}
+\] Thus the circle rotation in this presentation has angle \(-t\).
+
+These identifications follow from mutually inverse maps of the two universal presentations. Starting with (I13), commuting representations of \(F\) and \(C(\mathbb T)\), together with the covariance relation for \(u\), give the map from the right side of (I14). Conversely the generators on the right satisfy every relation in (I13). The compositions fix every generator. In particular, no unproved faithfulness claim for a commuting tensor-product representation is being inserted here.
+
+There is also an isomorphism \[
+ E_t\cong (B\rtimes_{\alpha_t}\mathbb Z)\otimes Q_2.
+ \tag{I17}
+\] One can prove (I17) by the same universal argument, or first at each matrix stage \(M_{2^n}(B)\) and then pass to the inductive limit. Nuclearity of \(Q_2\) identifies the minimal and maximal tensor products relevant to the universal argument.
+
+\subsection{Direct simplicity and uniqueness of trace}\hypertarget{direct-simplicity-and-uniqueness-of-trace}{}\label{direct-simplicity-and-uniqueness-of-trace}
+
+We prove the elementary circle-crossing statement used for both \(E_t\) and \(A_t\otimes Q_2\).
+
+\textbf{Lemma I.1.} Let \(F\) be a nonzero simple unital \(C^*\)-algebra with a unique tracial state \(\tau_F\), let \(\theta\in\operatorname{Aut}(F)\), and let \(\lambda\in\mathbb T\) have infinite order. Define \[
+ \gamma(a)(z)=\theta\bigl(a(\lambda^{-1}z)\bigr)
+ \quad\text{on }A=C(\mathbb T,F).
+\] Then \(A\rtimes_\gamma\mathbb Z\) is simple and has exactly one tracial state. Its restriction to \(A\) is \(\tau_F\) integrated against Haar probability measure.
+
+\textbf{Proof of simplicity.} Let \(P:A\rtimes_\gamma\mathbb Z\to A\) be the canonical faithful conditional expectation, and write \(U\) for the implementing unitary. We first show that every nonzero ideal \(J\) meets \(A\) nontrivially.
+
+Suppose instead that \(J\cap A=0\), so the quotient map \(q\) by \(J\) is isometric on \(A\). Choose \(0\ne b\in J_+\). Faithfulness gives \(P(b)\ne0\). Choose \(z_0\) and \(c>0\) such that \(\|P(b)(z_0)\|>c\). Approximate \(b\), within \(\varepsilon<c/3\), by a finite Fourier polynomial \[
+ x=\sum_{n=-N}^N a_nU^n.
+\] Because \(\lambda\) has infinite order, there is a neighborhood \(W\) of \(z_0\) such that \(W\) and \(\lambda^nW\) are disjoint for \(0<|n|\le N\). Choose a scalar function \(0\le f\le1\), supported in \(W\), with \(f(z_0)=1\). It is central in \(A\), and \[
+ fxf=fP(x)f,\qquad
+ \|fbf-fP(b)f\|\le2\varepsilon.
+ \tag{I18}
+\] Since \(fbf\in J\), isometry of \(q\) on \(A\) gives \[
+ \|fP(b)f\|=\|q(fP(b)f)\|\le2\varepsilon,
+\] contrary to its value at \(z_0\). This proves \(J\cap A\ne0\).
+
+Now let \(I\subset A\) be a nonzero \(\gamma\)-invariant ideal. Choose \(h\in I_+\) and \(z_0\) with \(h(z_0)\ne0\). Simplicity of \(F\) makes \(h(z_0)\) full. Thus finitely many \(x_j\in F\) can be chosen so that \[
+ k(z)=\sum_j x_j^*h(z)x_j\in I,\qquad k(z_0)\ge1_F.
+\] The elementary fullness fact used here follows by approximating the identity from the ideal generated by a nonzero positive element; equivalently, a finite sum of positive conjugates can be made invertible and then rescaled. Continuity yields \(k(z)\ge\tfrac12 1_F\) on some neighborhood \(W\). Choose a nonzero positive scalar function \(g\) with compact support inside \(W\). The continuous function \(w(z)=g(z)^{1/2}k(z)^{-1/2}\) on \(W\), extended by zero, satisfies \(w^*kw=g1_F\). Hence \(I\) contains a nonzero scalar function.
+
+The irrational rotation is minimal. Translates of the set where \(g>0\) cover \(\mathbb T\), and a finite collection already covers it. The corresponding sum of translates of \(g1_F\) is invertible and lies in \(I\). Therefore \(I=A\). Taking \(I=J\cap A\) shows \(1\in J\), and the crossed product is simple.
+
+\textbf{Proof of the trace assertion.} Every trace \(\rho\) on \(A\) has the form \[
+ \rho(a)=\int_{\mathbb T}\tau_F(a(z))\,d\mu(z)
+ \tag{I19}
+\] for a probability measure \(\mu\). To see this without a disintegration theorem, first restrict \(\rho\) to the central \(C(\mathbb T)\), giving \(\mu\). For a positive scalar \(f\) with \(\mu(f)>0\), the functional \(a\mapsto\rho(f\otimes a)/\mu(f)\) is a tracial state on \(F\), hence equals \(\tau_F\). When \(\mu(f)=0\), the same positive functional is zero. Linear extension and density of finite sums of elementary tensors prove (I19).
+
+A trace on the crossed product restricts to a \(\gamma\)-invariant trace on \(A\). Equation (I19) then makes \(\mu\) invariant under the irrational rotation. Its nonconstant Fourier coefficients vanish, since \[
+ \widehat\mu(n)=\lambda^n\widehat\mu(n),\qquad n\ne0.
+\] Thus \(\mu\) is Haar measure.
+
+Finally fix \(n\ne0\). Choose a finite scalar partition of unity \(\sum_j f_j=1\) such that the support of each \(f_j\) is disjoint from its \(\lambda^n\)-translate. For any tracial state \(\rho\) on the crossed product and \(a\in A\), traciality gives \[
+ \rho(aU^n)
+ =\sum_j\rho(f_j^{1/2}aU^nf_j^{1/2})
+ =\sum_j\rho\bigl(a f_j^{1/2}\gamma^n(f_j^{1/2})U^n\bigr)=0.
+ \tag{I20}
+\] Therefore the trace is necessarily the Haar-integrated trace composed with \(P\). This composition is indeed a trace because the trace on \(A\) is \(\gamma\)-invariant. It is unique. \(\square\)
+
+Apply the lemma with \(F=D\otimes Q_2\) and \(\theta=\sigma\otimes\operatorname{id}\). The algebra \(D\) is isomorphic to \(\mathcal Z\), and \(F\) is simple with one trace. This proves simplicity and uniqueness of trace for \(E_t\). The unique trace is faithful, since the kernel of a tracial state on a simple unital algebra is a proper ideal. Its matrix amplifications are faithful too, so all projections in all matrix algebras are finite; \(E_t\) is stably finite.
+
+The same lemma, with \(F=Q_2\) and \(\theta=\operatorname{id}\), proves simplicity and uniqueness of trace for \(A_t\otimes Q_2\).
+
+\subsection{\texorpdfstring{Nuclearity, UCT, and \(\mathcal Z\)-stability with exact hypotheses}{Nuclearity, UCT, and \textbackslash mathcal Z-stability with exact hypotheses}}\hypertarget{nuclearity-uct-and-mathcal-z-stability-with-exact-hypotheses}{}\label{nuclearity-uct-and-mathcal-z-stability-with-exact-hypotheses}
+
+The algebras in (I1) are separable and unital. Nuclearity passes through the tensor products, inductive limits, and crossed products by \(\mathbb Z\) used here. The latter permanence statement is already explicit in Pimsner--Voiculescu, printed p.~106, in the setup for their Ext sequence.
+
+For completeness, the UCT can be checked inside the original bootstrap construction rather than inferred from nuclearity. A prime dimension-drop algebra fits into an extension with ideal \(C_0((0,1),M_r)\) and quotient a finite sum of matrix algebras. These lie in the bootstrap class, as does the dimension-drop algebra by extension closure. The Jiang--Su inductive limit therefore lies in that class. Since \(D\cong\mathcal Z\), so does \(D\). Closure under crossed products by \(\mathbb Z\), matrix amplification, and countable inductive limits successively gives \(B\), \(C\), and \(E_t\).
+
+This closure statement and its UCT consequence are verified in the primary Rosenberg--Schochet memoir: §2, printed pp.~9--10, defines the bootstrap operations including crossed products by \(\mathbb R\) and \(\mathbb Z\); Theorem 9.2 gives the UCT spectral sequence, whose trivial-group specialization is the ordinary UCT. Carrión--Gabe--Schafhauser--Tikuisis--White, Remark 8.2(i), independently records the stronger permanence result for countable torsion-free amenable groups. No UCT permanence statement for finite groups is being used.
+
+The \(\mathcal Z\)-stability argument does not require an outerness or Rokhlin theorem for the gauge action. Since \(Q_2\otimes\mathcal Z\cong Q_2\), (I17) directly implies \[
+ E_t\otimes\mathcal Z
+ \cong(B\rtimes_{\alpha_t}\mathbb Z)\otimes(Q_2\otimes\mathcal Z)
+ \cong E_t.
+ \tag{I21}
+\] The same calculation proves \(\mathcal Z\)-stability of \(A_t\otimes Q_2\). The absorption \(Q_2\otimes\mathcal Z\cong Q_2\) is the Jiang--Su theorem for simple infinite-dimensional AF algebras, recalled explicitly at the beginning of Rørdam's paper on stable and real rank of \(\mathcal Z\)-absorbing algebras.
+
+We have now independently checked all the regularity hypotheses needed later for both algebras in (I4).
+
+\subsection{\texorpdfstring{The natural \(K\)-theory comparison and the trace coordinate}{The natural K-theory comparison and the trace coordinate}}\hypertarget{the-natural-k-theory-comparison-and-the-trace-coordinate}{}\label{the-natural-k-theory-comparison-and-the-trace-coordinate}
+
+The spectrum of \(u\in B\) is all of \(\mathbb T\): the gauge automorphisms rotate its spectrum by every scalar in \(\mathbb T\), and its spectrum is nonempty. Thus functional calculus gives an embedding \[
+ j:C(\mathbb T_u)\longrightarrow B.
+\] Its maps on \(K_0\) and \(K_1\) are isomorphisms, by (I12). The first map sends the unit generator to the unit generator, and the second sends the coordinate class to \([u]\).
+
+Tensoring with the dyadic UHF algebra localizes both groups at 2. More explicitly, \(Q_2\) is the inductive limit of \(M_{2^n}\), and after the usual Morita identifications each connecting map on \(K_i\) is multiplication by two. Hence \[
+ K_i(C(\mathbb T)\otimes Q_2)\cong L
+ \cong K_i(C),\qquad i=0,1,
+ \tag{I22}
+\] and \(j\otimes\operatorname{id}\) induces these isomorphisms.
+
+The embedding is equivariant for the rotation \(u_0\mapsto\lambda u_0\) and \(\beta_t\). Therefore it induces (I4). Injectivity of the crossed map also follows directly from the faithful conditional expectations and the injective coefficient map. For example, if its value on \(x\) is zero, applying the expectations to \(x^*x\) gives zero after the coefficient embedding, hence zero before it, and faithfulness gives \(x=0\).
+
+Both automorphisms are point-norm homotopic to the identity. Pimsner--Voiculescu exactness gives short exact sequences \[
+ 0\longrightarrow K_i(C(\mathbb T)\otimes Q_2)
+ \longrightarrow K_i(A_t\otimes Q_2)
+ \longrightarrow K_{i-1}(C(\mathbb T)\otimes Q_2)
+ \longrightarrow0,
+ \tag{I23}
+\] and the analogous sequences with \(C,E_t,C\). Naturality gives a morphism from the first sequence to the second whose outer maps are the isomorphisms in (I22). The short five lemma proves that \((\iota_t)_*\) is an isomorphism in each degree. Naturality here is the naturality of the connecting maps for the Toeplitz extension used in the PV construction; it is not a choice of a splitting of an abstract extension.
+
+Pimsner--Voiculescu, Theorem 2.4 and Corollaries 2.5--2.6, compute \[
+ K_1(A_t)=\mathbb Z[u_0]\oplus\mathbb Z[v_0],\qquad
+ \tau_{A_t,*}:K_0(A_t)\xrightarrow{\cong}\mathbb Z+t\mathbb Z.
+ \tag{I24}
+\] The \(K_0\)-map in (I24) is an isomorphism of groups onto its displayed image; positivity will be addressed separately. For \(t\) outside \((0,1)\), use the same algebra at the fractional part of \(t\), and add \(\lfloor t\rfloor[1]\) to the second \(K_0\)-generator. Thus there is a unique class \(b_t\in K_0(A_t)\) with trace \(t\), and \([1],b_t\) form a basis.
+
+At UHF matrix stages the normalized trace divides these coordinates by \(2^n\). Therefore \[
+ K_0(A_t\otimes Q_2)=L[1]\oplus Lb_t,\qquad
+ \tau_*(a[1]+bb_t)=a+tb,\qquad K_1(A_t\otimes Q_2)=L^2.
+ \tag{I25}
+\] The restriction of \(\tau_t\) along the unital embedding (I4) is the unique trace of \(A_t\otimes Q_2\). Transfer of (I25) along \((\iota_t)_*\) proves (I5) as an unscaled-group statement and proves (I6).
+
+\paragraph{Boundary-sign convention}\hypertarget{boundary-sign-convention}{}\label{boundary-sign-convention}
+
+Let \(\partial\) denote the PV boundary with the convention of Exel's trace formula as stated by Hua--Lin, Theorem 3.3. For a class \(z\), that formula uses \[
+ \exp(2\pi i\,\widetilde\tau_*(z))
+ =\det_\tau\bigl(\alpha(w^{-1})w\bigr),
+ \qquad [w]=\partial z.
+ \tag{I26}
+\] For the coefficient rotation \(\alpha(u_0)=\lambda u_0\), the right side for \([w]=n[u_0]\) is \(\exp(-2\pi i nt)\). Since \(\partial b_t=\pm[u_0]\), (I26) and irrationality force \[
+ \partial b_t=-[u_0].
+\] Naturality and dyadic localization consequently give, in our coordinates, \[
+ \partial:K_0(E_t)\longrightarrow K_1(C),\qquad
+ \partial(a,b)=-b.
+ \tag{I27}
+\] The positive trace coordinate \(tb\) and this negative boundary coordinate are intentional. If one instead defines \(\partial_+=-\partial\), then \(\partial_+(a,b)=b\). The separate project note on recovery of ordinary rotation from the marked crossed-product PV sequence uses the same sign convention. Formula (I26) is applied before dyadic localization, where the coefficient trace is integral on \(K_0\), and (I27) then follows by matrix-stage naturality.
+
+\subsection{\texorpdfstring{Positive \(K_0\), projection cancellation, and the full Cu model}{Positive K\_0, projection cancellation, and the full Cu model}}\hypertarget{positive-k_0-projection-cancellation-and-the-full-cu-model}{}\label{positive-k_0-projection-cancellation-and-the-full-cu-model}
+
+By Rørdam's Theorem 6.7, a simple finite unital \(\mathcal Z\)-stable algebra has stable rank one. Thus \(E_t\) and \(A_t\otimes Q_2\) have cancellation of projections. Rørdam's Corollary 4.6 supplies strict comparison because these algebras are also exact; the result applies to their matrix algebras.
+
+Let \(x=[p]-[q]\in K_0(E_t)\). If \((\tau_t)_*(x)>0\), then, in a matrix algebra containing both projections, \[
+ \tau_t(q)<\tau_t(p).
+\] Strict comparison gives \(q\precsim p\). For projections this means Murray--von Neumann equivalence to a subprojection of \(p\), so \(x\) is represented by the complementary projection and is positive. Conversely a nonzero projection has strictly positive faithful trace. Irrationality makes (I6) injective. Hence \[
+ K_0(E_t)^+=\{0\}\cup\{x:(\tau_t)_*(x)>0\}.
+ \tag{I28}
+\] Cancellation identifies \(V(E_t)\) with this cone, and the trace identifies that cone with \(H_t\cap[0,\infty)\).
+
+Elliott--Robert--Santiago, Corollary 6.8, computes the Cu-semigroup of a simple \(\mathcal Z\)-stable algebra as its projection part and its purely noncompact trace-function part, with the lexicographic mixed comparisons stated immediately before that corollary. Here exactness identifies quasitraces with traces, and the unique normalized trace makes the nonzero soft part precisely \((0,\infty]\). One may therefore identify all of Cu with (I8), with operations (I9).
+
+For clarity, (I8) includes all suprema and all way-below relations. An increasing sequence has its eventual compact value as supremum if it is eventually constant at a compact element. In every other case its supremum is the soft element with value equal to the numerical supremum of its values. The identically zero sequence belongs to the first case. The way-below relation is given by \[
+ h_{\mathrm c}\ll y\iff h_{\mathrm c}\le y,\qquad
+ r_{\mathrm s}\ll h_{\mathrm c}\iff r\le h,\qquad
+ r_{\mathrm s}\ll q_{\mathrm s}\iff r<q.
+ \tag{I29}
+\] In the last condition \(r<q\) automatically makes \(r\) finite. These formulas follow either from the displayed suprema or from compactness of the projection part. They specify the full Cu object, rather than only its finite or projection subsemigroup.
+
+Since \(H_t\) contains the dense subgroup \(L\), every soft element is an increasing supremum of compact elements with strictly smaller numerical values. Thus this Cu-semigroup is algebraic. Also, the trace range \(H_t\) is dense in \(\mathbb R\), so Rørdam's Corollary 7.3 gives real rank zero directly. This conclusion does not imply that the algebra is AF: its \(K_1\)-group is \(L^2\ne0\).
+
+\subsection{Algebra classification and exact parameter equivalence}\hypertarget{algebra-classification-and-exact-parameter-equivalence}{}\label{algebra-classification-and-exact-parameter-equivalence}
+
+The algebras \(E_t\) and \(A_t\otimes Q_2\) satisfy every hypothesis of the unital classification theorem: they are unital, simple, separable, nuclear, \(\mathcal Z\)-stable, and UCT. The invariant isomorphism supplied by (I4) preserves the unit, ordered \(K_0\), \(K_1\), the singleton trace space, and its pairing. The theorem, in the precise form Carrión--Gabe--Schafhauser--Tikuisis--White, Theorem 9.9, therefore gives (I7).
+
+We now compare parameters. We first record the elementary order rigidity needed to prevent hidden changes of trace normalization.
+
+\textbf{Lemma I.2.} Let \(H,H'\subset\mathbb R\) be additive subgroups containing 1 and dense in \(\mathbb R\). Every order isomorphism \(\varphi:H\to H'\) is multiplication by the positive real number \(c=\varphi(1)\). In particular, if \(\varphi(1)=1\), it is the inclusion-preserving identity on numerical values.
+
+\textbf{Proof.} For \(h\in H\), integers \(p\), and positive integers \(q\), the inequality \(qh-p\ge0\) is equivalent to \(q\varphi(h)-pc\ge0\). Hence \(h\) and \(\varphi(h)/c\) have the same rational lower bounds, and are equal. Positivity of \(c\) follows from \(1>0\). \(\square\)
+
+A unit-preserving Cu isomorphism preserves compact elements, hence induces a unit-preserving ordered-group isomorphism \(H_t\to H_s\). Lemma I.2 forces \(H_t=H_s\). Conversely equality of these subgroups makes the complete formulas (I8)--(I29) identical, so it gives a unit-marked Cu isomorphism.
+
+Since \(t\) is irrational, \(H_t=L\oplus Lt\) as an \(L\)-module. If \(H_s=H_t\), write \[
+ s=a+vt,\qquad a,v\in L.
+\] Writing \(t=a'+v's\) in the reverse direction and using irrationality gives \(vv'=1\). Therefore \(v\in L^\times=\{\pm2^k:k\in\mathbb Z\}\). Conversely such an expression immediately gives equality of the subgroups. This proves the equivalence of the Cu and arithmetic conditions in (I10).
+
+The same equality yields an isomorphism of ordered \(K_0\)-groups preserving the unit and the trace pairing. Both \(K_1\)-groups are \(L^2\), so choose an isomorphism between them. This gives an Elliott invariant isomorphism, and the unital classification theorem supplies \(E_s\cong E_t\). The reverse implication follows by applying Cu. This completes the unit-marked parameter classification.
+
+For an unmarked Cu isomorphism, the compact group isomorphism need not preserve 1. Lemma I.2 instead says that it is multiplication by some \(c>0\), so \(H_s=cH_t\). Conversely if this homothety holds, multiplication by \(c\) on both numerical compact values and numerical soft values preserves (I8), (I9), all increasing suprema, and (I29). It is a Cu isomorphism. This proves (I11).
+
+The homothety condition also has a countability consequence. If \(H_s=cH_t\), then the \(L\)-basis \((c,ct)\) of \(H_s\) and the \(L\)-basis \((1,s)\) differ by a matrix in \(\operatorname{GL}_2(L)\). Solving the two linear equations expresses \(s\) as a fractional linear expression in \(t\) with coefficients in \(L\). There are only countably many such matrices. Thus each unmarked-Cu isomorphism class contains only countably many irrational parameters.
+
+\subsection{Consequence for crossed products from identical induced Cu actions}\hypertarget{consequence-for-crossed-products-from-identical-induced-cu-actions}{}\label{consequence-for-crossed-products-from-identical-induced-cu-actions}
+
+The coefficient algebra \(C\) and the entire family \(\beta_t\) are fixed by (I1)--(I2). The inherited calculation gives \[
+ \operatorname{Cu}(C)
+   =L_{+,\mathrm c}\sqcup(0,\infty]_{\mathrm s},\qquad
+ \operatorname{Cu}(\beta_t)=\operatorname{id}
+ \quad\text{for every }t.
+ \tag{I30}
+\] Indeed the gauge path gives identity maps on \(K_0(C)\) and \(K_1(C)\), while the unique normalized trace is fixed. Applying the compact/soft description of Cu proves the stated identity as an actual Cu map, not merely as a numerical trace identity. Every power of \(\beta_t\) also induces the identity. Thus all these \(\mathbb Z\)-actions have the same induced action on the same unit-marked Cu-semigroup.
+
+Nevertheless their crossed-product Cu-semigroups have uncountably many isomorphism types, even after forgetting the unit. This follows from (I11) and the countability observation after it.
+
+A concrete pair is \(t=\sqrt2\) and \(s=\sqrt3\). If \(H_s=cH_t\), then \[
+ c=a+bs,\qquad ct=d+es
+\] for \(a,b,d,e\in L\), with \(c\ne0\). It follows that \[
+ t=\frac{d+es}{a+bs}\in\mathbb Q(s).
+\] But \(\sqrt2\notin\mathbb Q(\sqrt3)\): writing \(\sqrt2=r+q\sqrt3\) with rational \(r,q\) and squaring forces \(rq=0\), and each remaining possibility is impossible. Therefore \[
+ \operatorname{Cu}(E_{\sqrt2})\not\cong
+ \operatorname{Cu}(E_{\sqrt3})
+\] even as unmarked Cu-semigroups.
+
+This is a counterexample to determining the crossed-product Cu object from the induced Cu action, already for \(\mathbb Z\), a fixed simple nuclear UCT coefficient algebra, and crossed products that themselves satisfy the strongest standard stably finite regularity hypotheses. It does not rule out computations using richer information about the original action. In this family the ordinary determinant rotation and the marked PV data retain information discarded by (I30).
+
+The preceding result also has a precise limitation for scalar bivariant Cu: every \(E_t\) is simple, unital, and infinite dimensional, so it has no finite-dimensional representation and no elementary quotient. The inherited scalar-representation theorem therefore gives \[
+ [[\operatorname{Cu}(E_t),\overline{\mathbb N}]]=0.
+\] Thus the scalar internal Hom does not distinguish these crossed products, although their full Cuntz semigroups do.
+
+\subsection{Primary sources and source audit}\hypertarget{primary-sources-and-source-audit}{}\label{primary-sources-and-source-audit}
+
+\textbf{Bernoulli-shift provenance and classification.} Carrión, Gabe, Schafhauser, Tikuisis, and White, *Classifying \(*\)-homomorphisms I: Unital simple nuclear \(C^*\)-algebras*, author-hosted PDF \url{https://faculty.tcu.edu/jcarrion/pdf/CGSTW23.pdf}. The version inspected has 128 PDF pages. Example 9.11 gives the coefficient construction and gauge action. Theorem 9.9, printed p.~97, is the object classification input; Remark 8.2(i) records the torsion-free amenable UCT permanence. The theorem is credited to the established unital classification program, not presented as a new theorem of this project.
+
+\textbf{PV computation.} Pimsner and Voiculescu, *Exact sequences for \(K\)-groups and Ext-groups of certain cross-product \(C^*\)-algebras*, J. Operator Theory 4 (1980), 93--118, \url{https://jot.theta.ro/jot/archive/1980-004-001/1980-004-001-005.pdf}. Theorem 2.4 is on printed p.~103; Corollaries 2.5--2.6 are on p.~104. The scanned original pages were rendered and inspected locally, not inferred only from search snippets. Nuclearity permanence is explicitly noted on p.~106. An archived copy is in the dynamics-resume source collection.
+
+\textbf{Bootstrap UCT.} Rosenberg and Schochet, *The Künneth theorem and the universal coefficient theorem for equivariant \(K\)-theory and \(KK\)-theory*, Memoirs AMS 62, no. 348 (1986), author-hosted PDF \url{https://www.math.umd.edu/~jmr/RSMemoir.pdf}. Section 2, printed pp.~9--10, supplies the bootstrap closure operations; Theorem 9.2 supplies the UCT spectral sequence. Its specialization to the trivial compact group is the ordinary UCT. This primary source was directly retrieved and inspected.
+
+\textbf{Regularity.} Rørdam, *The stable and the real rank of \(\mathcal Z\)-absorbing \(C^*\)-algebras*, \url{https://arxiv.org/pdf/math/0408020} inspected v2, 30 August 2004. The introduction records the Jiang--Su AF absorption theorem. Corollary 4.6 supplies strict comparison in the exact simple unital case, Theorem 6.7 supplies stable rank one in the finite simple unital case, and Corollary 7.3 supplies the real-rank-zero conclusion from the dense trace range.
+
+\textbf{Full Cuntz semigroup.} Elliott, Robert, and Santiago, *The cone of lower semicontinuous traces on a \(C^*\)-algebra*, \url{https://arxiv.org/pdf/0805.3122} inspected v2, 21 January 2009. Corollary 6.8 and the preceding paragraph give the projection/soft decomposition, its addition, and mixed order. Exactness and the unique normalized trace specialize the soft part to the single numerical interval used here.
+
+\textbf{PV sign.} Hua and Lin, *Rotation algebras and Exel trace formula*, \url{https://arxiv.org/pdf/1308.4775} inspected v3, 4 February 2014. Definition 2.6 fixes the Bott/PV convention; Theorem 3.3 states Exel's formula with \(\alpha(w^{-1})w\). This is the source of the minus sign in (I27), consistent with the parent's independently checked marked-PV rotation calculation.
+
+\textbf{Inherited project dependency.} The coefficient calculations and ordinary determinant gauge action are recorded in ../axioms\_k1 / ordinary determinant recovery and dense pairing gauge. The scalar-vanishing conclusion uses the independently reconstructed inherited scalar-representation theorem. No theorem here asserts that an arbitrary induced Cu action determines a crossed product, that the displayed natural embedding is onto, or that the parameter arithmetic classifies the original gauge actions up to conjugacy.
+
+\section{Toral mapping tori: Smith groups, arbitrary hyperbolic clutching, and exact Cu classification}\hypertarget{result-toral-mapping-tori-smith-groups-arbitrary-hyperbolic-clutching-and-exact-cu-classification}{}\label{result-toral-mapping-tori-smith-groups-arbitrary-hyperbolic-clutching-and-exact-cu-classification}
+
+\textbf{10 November 2026. Complete companion proof .} This note applies the full arbitrary-monodromy mapping-torus theorem to all canonical toral automorphisms of an irrational rotation algebra. Every such automorphism acts trivially on the fiber Cuntz semigroup. The global compact obstruction is nevertheless exactly its integral K1 coinvariant group. The result gives full marked and unmarked Cu classifications within this explicit family, including infinite-order hyperbolic monodromy.
+
+The precise input is \href{../scalar-boundaries-and-mapping-tori/main.pdf\#nameddest=result-the-full-cuntz-semigroup-of-mapping-tori-with-arbitrary-monodromy}{\emph{The full Cuntz semigroup of mapping tori with arbitrary monodromy}}. Its theorem is used with its stated simple, unital, nuclear, finite and \(\mathcal Z\)-stable fiber hypotheses. Its projection extension, positivity and mixed-order proofs are not replaced by an assertion that the algebra bundle is trivial.
+
+\subsection{The canonical automorphisms and their actions on the invariants}\hypertarget{the-canonical-automorphisms-and-their-actions-on-the-invariants}{}\label{the-canonical-automorphisms-and-their-actions-on-the-invariants}
+
+Let \(0<\theta<1\) be irrational. Write \[
+ A_\theta=C^*(U,V\mid VU=e^{2\pi i\theta}UV).
+ \tag{S1}
+\] For \[
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\operatorname{SL}_2(\mathbb Z),
+\] use the canonical phased monomial automorphism \[
+ \alpha_M(U)=e^{\pi iac\theta}U^aV^c,\qquad
+ \alpha_M(V)=e^{\pi ibd\theta}U^bV^d.
+ \tag{S2}
+\] These are the standard automorphisms recorded in Echterhoff--Lück--Phillips--Walters, equations (0.1)--(0.2). The determinant-one condition makes the images satisfy the same rotation relation, and the canonical formulas give inverse automorphisms corresponding to \(M^{-1}\). Only these actual automorphisms, not arbitrary prospective K-group maps, are used.
+
+Let \[
+ B_{\theta,M}=M_{\alpha_M}(A_\theta),\qquad
+ C_M=\operatorname{coker}(I-M:\mathbb Z^2\to\mathbb Z^2),
+ \qquad
+ \Gamma_\theta=\mathbb Z+\theta\mathbb Z\subset\mathbb R.
+ \tag{S3}
+\] The real order on \(\Gamma_\theta\) and distinguished element \(1\) are retained.
+
+The fiber facts and sources were checked in the input manuscript: \(A_\theta\) is simple, nuclear, uniquely traced, of real rank zero, and an AT algebra; the bounded-topological-dimension AH absorption theorem makes it \(\mathcal Z\)-stable. Its invariants are \[
+ (K_0(A_\theta),K_0(A_\theta)^+,[1])
+ \cong(\Gamma_\theta,\Gamma_{\theta,\ge0},1),
+ \qquad
+ K_1(A_\theta)\cong\mathbb Z[U]\oplus\mathbb Z[V].
+ \tag{S4}
+\] For the positive cone, the zero element is included and every strictly positive trace value is a positive class.
+
+In the displayed K1 basis, scalar phases are null-homotopic and classes of products of unitaries add. Thus \[
+ K_1(\alpha_M)=M.
+ \tag{S5}
+\] The unique normalized trace is preserved by every automorphism, and its K0 pairing is injective. It follows that \[
+ K_0(\alpha_M)=\mathrm{id}.
+ \tag{S6}
+\] Projection cancellation then fixes every projection class. Real rank zero makes every element of the fiber Cu semigroup an increasing supremum of projection classes. Consequently \[
+ \operatorname{Cu}(\alpha_M)=\mathrm{id}
+ \quad\text{for every }M\in\operatorname{SL}_2(\mathbb Z).
+ \tag{S7}
+\] This conclusion concerns the induced invariant map. It is not a statement that \(\alpha_M\) is homotopic to the identity, approximately inner, or conjugate to another toral automorphism.
+
+\subsection{The complete semigroup model}\hypertarget{the-complete-semigroup-model}{}\label{the-complete-semigroup-model}
+
+Put \(S_\theta=\operatorname{Cu}(A_\theta)\) and \[
+ \mathcal N_\theta
+ =\operatorname{Lsc}(\mathbb T,S_\theta)
+   \setminus\{\text{constant compact sections}\}.
+ \tag{S8}
+\] The zero section is excluded. For \(r\in\Gamma_{\theta,>0}\), let \(c_r\) be the corresponding compact fiber projection class, and let \(\kappa_r\) denote its constant section.
+
+\textbf{Theorem S.} For every \(M\in\operatorname{SL}_2(\mathbb Z)\), \[
+ \operatorname{Cu}(B_{\theta,M})
+ \cong
+ \{0\}\sqcup
+ \bigl(\Gamma_{\theta,>0}\times C_M\bigr)
+ \sqcup\mathcal N_\theta.
+ \tag{S9}
+\] One can choose this isomorphism so that the distinguished unit is \((1,0)\). Its choice is generally noncanonical; the existence and all operations below are exact.
+
+Projection addition is \[
+ (r,\xi)+(s,\eta)=(r+s,\xi+\eta),
+ \tag{S10}
+\] and projection comparison is \[
+ (r,\xi)\le(s,\eta)
+ \iff r<s\ \text{or}\ (r,\xi)=(s,\eta).
+ \tag{S11}
+\] Adding a nonprojection forgets the coinvariant coordinate: \[
+ (r,\xi)+f=\kappa_r+f.
+ \tag{S12}
+\] The sum of two nonprojections is their pointwise sum. All these sums remain nonprojective. Comparison involving a nonprojection endpoint is pointwise comparison with the relevant fiber section. Suprema and compact containment are exactly those of Theorem M in the input manuscript: a constant compact fiber supremum forces eventual equality of a global projection label; otherwise the supremum is pointwise. With a compact endpoint, \(\ll\) is order; for two nonprojections the finite local buffer criterion from that theorem applies.
+
+\textbf{Proof.} By (S6), the compact extension from Theorem M is \[
+ 0\longrightarrow C_M\longrightarrow K_0(B_{\theta,M})
+ \xrightarrow{r} \Gamma_\theta\longrightarrow0.
+ \tag{S13}
+\] The group \(\Gamma_\theta\) is free abelian with basis \(1,\theta\). Choose the lift of \(1\) to be the actual unit and choose any lift \(v_\theta\) of \(\theta\). Then \[
+ s(m+n\theta)=m[1]+nv_\theta
+ \tag{S14}
+\] is a group section of \(r\). This identifies \[
+ (K_0(B_{\theta,M}),[1])
+ \cong(\Gamma_\theta\oplus C_M,(1,0)).
+ \tag{S15}
+\] The exact cone proved in Theorem M is zero together with every pair whose \(\Gamma_\theta\) coordinate is strictly positive. In particular every choice of clutching coordinate over a positive rank is realized by a projection. Equation (S7) makes the nonprojection section object untwisted. Substituting these facts in the full model proves (S9)--(S12), including its Cu structure. \(\square\)
+
+There is no assertion that the splitting (S14) comes from a *-homomorphism, or that \(B_{\theta,M}\cong C(\mathbb T,A_\theta)\). A change in the chosen lift of \(\theta\) changes the coordinate splitting by a homomorphism \(\Gamma_\theta\to C_M\) vanishing at \(1\), and gives an equivalent marked semigroup model.
+
+\subsection{Exact classification at a fixed irrational parameter}\hypertarget{exact-classification-at-a-fixed-irrational-parameter}{}\label{exact-classification-at-a-fixed-irrational-parameter}
+
+\textbf{Theorem S1.} For a fixed irrational \(\theta\) and \(M,N\in\operatorname{SL}_2(\mathbb Z)\), the following conditions are equivalent: \[
+ \begin{gathered}
+ \operatorname{Cu}(B_{\theta,M})
+ \cong\operatorname{Cu}(B_{\theta,N}),\\
+ \bigl(\operatorname{Cu}(B_{\theta,M}),[1]\bigr)
+ \cong\bigl(\operatorname{Cu}(B_{\theta,N}),[1]\bigr),\\
+ C_M\cong C_N\quad\text{as abelian groups}.
+ \end{gathered}
+ \tag{S16}
+\] The first isomorphism is not required to respect the base circle or a prescribed evaluation.
+
+\textbf{Proof.} If \(\eta:C_M\to C_N\) is an isomorphism, use \[
+ (r,\xi)\longmapsto(r,\eta(\xi))
+ \tag{S17}
+\] on projections and the identity on \(\mathcal N_\theta\). The complete model proves that this is a unit-preserving Cu isomorphism.
+
+Conversely, any Cu isomorphism preserves compact elements and hence gives an isomorphism of their Grothendieck groups. Thus it gives \[
+ \mathbb Z^2\oplus C_M\cong\mathbb Z^2\oplus C_N.
+ \tag{S18}
+\] Each \(C_M\) is a finitely generated abelian group. Its torsion subgroup is the torsion subgroup of the corresponding K0 group, and its free rank is the free rank of that K0 group minus two. The structure theorem for finitely generated abelian groups therefore gives \(C_M\cong C_N\). This argument needs no base-preservation assumption and works for an unmarked Cu isomorphism. \(\square\)
+
+In particular, distinct monodromy matrices with the same Smith group can have identical full marked Cu invariants. This result classifies the invariant objects in this family. It does not classify the mapping-torus algebras, their bundle structures, or the monodromy automorphisms up to conjugacy.
+
+\subsection{Smith normal form and explicit infinite-order examples}\hypertarget{smith-normal-form-and-explicit-infinite-order-examples}{}\label{smith-normal-form-and-explicit-infinite-order-examples}
+
+If \(M=I\), then \(C_M=\mathbb Z^2\). If \(M\ne I\) and \(\operatorname{tr}(M)=2\), the matrix \(I-M\) has rank one. With \[
+ d_M=\gcd\{\text{the four entries of }I-M\}>0,
+\] its Smith group is \[
+ C_M\cong \mathbb Z\oplus\mathbb Z/d_M\mathbb Z.
+ \tag{S19}
+\] If \(\operatorname{tr}(M)\ne2\), then \[
+ \Delta_M=|\det(I-M)|=|2-\operatorname{tr}(M)|>0,
+\] and the Smith invariants give \[
+ C_M\cong
+ \mathbb Z/d_M\mathbb Z
+ \oplus
+ \mathbb Z/(\Delta_M/d_M)\mathbb Z,
+ \qquad d_M\mid \Delta_M/d_M.
+ \tag{S20}
+\] A factor \(\mathbb Z/1\mathbb Z\) means the trivial group.
+
+These exhaust the possible coinvariant groups. All listed possibilities occur, and every finite one can occur with hyperbolic, hence infinite-order, toral monodromy.
+
+Indeed, let \(d,e\ge1\) with \(d\mid e\), and put \[
+ M_{d,e}=
+ \begin{pmatrix}
+ 1+de&e\\
+ d&1
+ \end{pmatrix}.
+ \tag{S21}
+\] Its determinant is one, its trace is \(2+de>2\), and \[
+ I-M_{d,e}=
+ \begin{pmatrix}
+ -de&-e\\
+ -d&0
+ \end{pmatrix}.
+ \tag{S22}
+\] The gcd of its entries is \(d\), and the absolute determinant is \(de\). Therefore \[
+ C_{M_{d,e}}\cong\mathbb Z/d\mathbb Z\oplus\mathbb Z/e\mathbb Z.
+ \tag{S23}
+\] The eigenvalues are real reciprocal numbers, with one strictly larger than one; hence no positive power of \(M_{d,e}\) is the identity.
+
+For \(d\ge1\), the parabolic matrix \[
+ P_d=\begin{pmatrix}1&d\\0&1\end{pmatrix}
+ \tag{S24}
+\] has infinite order and \(C_{P_d}\cong\mathbb Z\oplus\mathbb Z/d\mathbb Z\). The identity gives the remaining rank-two free possibility.
+
+Thus the exact marked full-Cu types, at each fixed \(\theta\), are indexed by all finite abelian groups generated by at most two elements, all groups \(\mathbb Z\oplus\mathbb Z/d\mathbb Z\) with \(d\ge1\), and \(\mathbb Z^2\). For each finite group in (S23), every fixed nonzero fiber projection class has exactly \(de\) global projection lifts, pairwise incomparable. Two such lifts become equal after multiplication by \(n\) exactly when \(n\) kills their difference in that finite group. Adding any nonprojection identifies the entire fiber of lifts.
+
+For example \(M_{1,1}\) is hyperbolic but \(C_{M_{1,1}}=0\). Its full Cu is just \(\operatorname{Lsc}(\mathbb T,S_\theta)\), because there is no remaining projection clutching multiplicity. This differs from the identity mapping torus, whose clutching group is \(\mathbb Z^2\), even though both automorphisms induce the identity on \(S_\theta\).
+
+There is also an explicit loss of monodromy order after passing to full Cu: the finite-order flip matrix \(-I\) and the hyperbolic matrix \[
+ M_{2,2}=\begin{pmatrix}5&2\\2&1\end{pmatrix}
+\] have the same coinvariant group \((\mathbb Z/2)^2\). Their mapping tori therefore have isomorphic full unit-marked Cu semigroups at every fixed \(\theta\), although one monodromy has order two and the other has infinite order already on K1. This conclusion is an equality of invariant objects, with no claimed conjugacy or algebra isomorphism.
+
+\subsection{Varying the irrational fiber parameter}\hypertarget{varying-the-irrational-fiber-parameter}{}\label{varying-the-irrational-fiber-parameter}
+
+The following enhancement makes the scaled and unscaled parameter dependence precise. It still classifies only Cu objects.
+
+\textbf{Theorem S2.} For irrational \(0<\theta,\theta'<1\) and \(M,N\in\operatorname{SL}_2(\mathbb Z)\), there is a unit-preserving Cu isomorphism exactly when \[
+ C_M\cong C_N,
+ \qquad
+ \Gamma_\theta=\Gamma_{\theta'}.
+ \tag{S25}
+\] The group equality is equivalent to \(\theta'=\theta\) or \(\theta'=1-\theta\) in this parameter interval. Without restricting parameters to \((0,1)\), it is the condition \(\theta'=\pm\theta\pmod{\mathbb Z}\).
+
+There is an unmarked Cu isomorphism exactly when \[
+ C_M\cong C_N,
+ \qquad
+ \lambda\Gamma_\theta=\Gamma_{\theta'}
+ \quad\text{for some }\lambda>0.
+ \tag{S26}
+\] The second condition is equivalent to the usual integral fractional-linear condition \[
+ \theta'=\frac{a\theta+b}{c\theta+d}
+ \quad\text{for some }
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}\in\operatorname{GL}_2(\mathbb Z).
+ \tag{S27}
+\] The denominator is nonzero because \(\theta\) is irrational; simultaneous sign changes can be used when choosing a positive scaling factor.
+
+\textbf{Proof of necessity.} A locally trivial field over \(\mathbb T\) with simple fibers has ideals exactly given by open subsets of \(\mathbb T\). One direct verification is to associate to an ideal \(J\) the open set on which some element of \(J\) has a nonzero fiber. Simplicity gives the full fiber ideal there. Local finite sums of conjugates and a partition of unity show that every section supported on a compact subset of that open set belongs to \(J\), and cutoff approximation gives all sections vanishing off it. The maximal proper ideals are therefore the kernels of the point evaluations, with quotient \(A_\theta\).
+
+The C*-ideal/Cu-ideal correspondence and the Cu quotient theorem imply that an abstract Cu isomorphism between the two mapping tori induces an isomorphism between some maximal ideal quotients: \[
+ S_\theta\cong S_{\theta'}.
+ \tag{S28}
+\] If the global unit is preserved, so is the fiber unit. In either case, compact elements and group completion give an order isomorphism \[
+ \Gamma_\theta\cong\Gamma_{\theta'}.
+ \tag{S29}
+\] Every order isomorphism between these dense additive subgroups of \(\mathbb R\) is multiplication by a positive scalar. To prove this directly, write \(\lambda=\varphi(1)>0\). For \(x\in\Gamma_\theta\) and integers \(m,n\) with \(n>0\), the inequalities \(nx<m\) and \(nx>m\), together with order preservation, give \[
+ nx<m\Rightarrow n\varphi(x)<m\lambda,\qquad
+ nx>m\Rightarrow n\varphi(x)>m\lambda.
+ \tag{S30}
+\] Rational approximation from both sides forces \(\varphi(x)=\lambda x\). If the unit is fixed, then \(\lambda=1\). This proves the parameter conditions in (S25) and (S26).
+
+The condition \(C_M\cong C_N\) follows exactly as in (S18): the compact Grothendieck groups are \(\mathbb Z^2\oplus C_M\) and \(\mathbb Z^2\oplus C_N\), regardless of the irrational parameter.
+
+\textbf{Proof of sufficiency.} Suppose \(\lambda\Gamma_\theta=\Gamma_{\theta'}\). Multiplication by \(\lambda\) gives an isomorphism of the positive projection monoids. Because the rotation algebras have real rank zero, their Cu semigroups are algebraic: every element is the supremum of an increasing sequence of compact projection classes. Hence that compact-monoid isomorphism extends uniquely to a Cu isomorphism \[
+ \psi_\lambda:S_\theta\longrightarrow S_{\theta'}.
+ \tag{S31}
+\] For clarity, the extension is defined by sending a supremum of projections to the supremum of their images. It is well defined because every compact projection below the source supremum lies below one term of the approximating sequence; applying this in both directions proves independence, order preservation and order reflection. Addition and increasing suprema follow from cofinal finite approximations, and \(\ll\) is then preserved by the order isomorphism. If \(\lambda=1\), it preserves the unit.
+
+Choose an isomorphism \(\eta:C_M\to C_N\). On the full models in (S9), define \[
+ (r,\xi)\longmapsto(\lambda r,\eta(\xi)),
+ \qquad
+ f\longmapsto\psi_\lambda\circ f.
+ \tag{S32}
+\] The formulas preserve the exact projection cones, all mixed comparisons, addition, suprema and the local buffer criterion. They give the required full Cu isomorphism, with the global unit preserved when \(\lambda=1\).
+
+Finally, equality \(\Gamma_\theta=\Gamma_{\theta'}\) means that \(1,\theta'\) and \(1,\theta\) are two integral bases of the same rank-two group, so \(\theta'=n\pm\theta\). For the unscaled condition, the integral change of basis between \((\lambda,\lambda\theta)\) and \((1,\theta')\) is invertible over \(\mathbb Z\); solving the resulting two linear equations yields (S27). Conversely, an invertible integral fractional-linear relation makes \(\Gamma_{\theta'}\) equal to \((c\theta+d)^{-1}\Gamma_\theta\), up to a harmless overall sign. Taking its absolute scaling gives (S26). \(\square\)
+
+The ideal-quotient argument explicitly permits the Cu isomorphism to move points of the base circle. No pointwise or \(C(\mathbb T)\)-linear condition has been inserted into the classification statement.
+
+\subsection{K1 and the scope of the classification}\hypertarget{k1-and-the-scope-of-the-classification}{}\label{k1-and-the-scope-of-the-classification}
+
+The second mapping-torus exact sequence gives \[
+ 0\longrightarrow\mathbb Z^2
+ \longrightarrow K_1(B_{\theta,M})
+ \longrightarrow\ker(I-M:\mathbb Z^2\to\mathbb Z^2)
+ \longrightarrow0.
+ \tag{S33}
+\] The right-hand group is free, so \[
+ K_1(B_{\theta,M})
+ \cong\mathbb Z^{\,2+\operatorname{rank}C_M}.
+ \tag{S34}
+\] This is an abstract group splitting, not a canonical choice of unitaries or a trivialization of the field.
+
+The common fiber Cu action in (S7) therefore supports infinitely many, and explicitly all the listed, full-Cu clutching types. In particular, a dynamical invariant which keeps only the action on the fiber Cu semigroup loses the coinvariant group, while the full mapping-torus Cu retains it in the compact sector. The statement is about these mapping tori; a crossed product requires its own separately proved passage to a mapping-torus model.
+
+\subsection{Primary sources and provenance}\hypertarget{primary-sources-and-provenance}{}\label{primary-sources-and-provenance}
+
+The complete analytic and projection machinery is the fixed arbitrary-monodromy input stated at the beginning. It uses ADPS, *Recovering the Elliott invariant from the Cuntz semigroup*, \url{https://www.math.purdue.edu/~mdd/Webpapers/cucircle.pdf}; APS, *Pullbacks, C(X)-algebras, and their Cuntz semigroup*, \url{https://arxiv.org/pdf/1101.4776} Hirshberg--Rørdam--Winter, \url{https://arxiv.org/pdf/math/0610344} and Jiang's explicitly identified preprint, \url{https://arxiv.org/pdf/math/9707228}. No new proof of those source theorems is claimed here.
+
+The actual toral action is the formula in Echterhoff--Lück--Phillips--Walters, *The structure of crossed products of irrational rotation algebras by finite subgroups of SL2(Z)*, \url{https://arxiv.org/pdf/math/0609784} equation (0.1). That equation defines the canonical action of the full \(\operatorname{SL}_2(\mathbb Z)\); the finite subgroup restriction concerns the later crossed-product theorems of their paper, not the existence of (S2).
+
+The K-theory and trace input is Pimsner--Voiculescu, *Exact sequences for K-groups and Ext-groups of certain cross-product C*-algebras*, \url{https://www.theta.ro/jot/archive/1980-004-001/1980-004-001-005.pdf} with the irrational-rotation generator calculation and Appendix. The AT and real-rank-zero input is Elliott--Evans, \url{https://annals.math.princeton.edu/1993/138-3/p01}. The absorption input is Toms--Winter, *Z-Stable ASH Algebras*, \url{https://www.math.purdue.edu/~atoms/zash.pdf}, Corollary 3.1.
+
+The ideal quotient step uses the established C*-ideal/Cu-ideal correspondence and Ciuperca--Robert--Santiago, *The Cuntz semigroup of ideals and quotients and a generalized Kasparov Stabilization Theorem*, Journal of Operator Theory 64 (2010), 155--169, \url{https://jot.theta.ro/jot/archive/2010-064-001/2010-064-001-010.pdf} Theorem 1.1, Corollary 3.2 and Theorem 4.1. Its precise quotient interpretation was independently reconstructed earlier in this project.
+
+The Smith computations, marked splitting, exact invariant classifications, hyperbolic realization matrices and parameter arguments are proved in this note. No inference of an actual *-isomorphism of the nonsimple algebras from their Cu isomorphism is made.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,1192 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Finite abelian patterns in the asymmetric scalar cost of a Cuntz semigroup},pdfsubject={Simultaneous cyclic costs, annular Chern obstructions, and thin roots}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\triv}{\theta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.13em}
+\title{Finite abelian patterns in the asymmetric scalar cost\\
+of a Cuntz semigroup}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For a simple positive-tail Toms cube algebra, let $K$ be the
+trace kernel of the Grothendieck group of soft thin Cuntz classes,
+and let $\nu$ be its one-sided scalar cost.  We realize, to
+arbitrary accuracy, the entire oriented cyclic cost table
+$\nu(jk)=jR/p$, where $R$ is the radius of comparison and $k$
+has exact order $p$.  More generally, every weighted product of
+these finite cyclic cost tables whose total capacity is at most
+$R$ is approximated by an actual finite subgroup of $K$.
+The proof keeps all residue-vector Chern obstructions at one
+stage and through one simultaneous thin approximation, then
+divides positive complements exactly.  It uses the established
+interval-divisibility theorem of Ortus--Pardo through the
+zero-dimensional soft model of Thiel--Vilalta, together with
+the companion annular and thin-density results.
+We also construct other finite-CW first-type algebras in which
+weighted tables for finite abelian groups are attained exactly.
+Within each primary component the costs add; between distinct
+primary components the exact cost is their maximum.  Their
+radius of comparison can be prescribed, with rational weight
+proportions of total at most one in each primary component.
+This construction uses projective-unitary line bundles,
+tensor pairing across primes, and a calculation of scalar
+projection packing.  A same-prime wedge also gives an exact
+order-five table which cannot be an average of oriented
+circle-character costs.  Exact attainment in
+the original fixed cube algebra, extension while fixing a
+pre-existing subgroup, and universality for arbitrary asymmetric
+costs are not asserted.
+\end{abstract}
+
+
+
+\section{The algebra, the cost, and the results}
+
+Consider a simple unital diagonal inductive limit with stages
+\[
+ A_i=M_{r_i}(C(X_i)),\qquad
+ X_i=[0,1]^{6C_i},\qquad r_i=4Q_i,
+\]
+whose eigenvalue maps are independent whole-coordinate
+projections, each once, and point evaluations.  Assume
+\[
+ C_i/Q_i\longrightarrow\theta>0.
+\]
+The point evaluations are chosen so that the limit $A$ is simple.
+These are the positive-tail cube systems used by Toms
+\cite[Section~3]{Toms}.  Write $M_{i,l}$ and $c_{i,l}$ for the
+total and pure-coordinate multiplicities from stage $i$ to
+stage $l$.  Then
+\begin{equation}\hypertarget{eq:tail}{}\label{eq:tail}
+ r_l=r_iM_{i,l},\qquad
+ \eta_i:=\lim_l\frac{c_{i,l}}{M_{i,l}}
+       =\frac{\theta Q_i}{C_i}\longrightarrow1.
+\end{equation}
+The ratio inside the limit decreases with $l$.  The companion
+comparison calculation \cite{Strip} gives
+\begin{equation}\hypertarget{eq:radius}{}\label{eq:radius}
+ R:=\rc(A)=\frac{3\theta}{4}>0.
+\end{equation}
+
+Put $S=\Cu(A)$ and $u=[1_A]$.  Let $M$ be zero together with
+the soft classes with thin boundary, and let $H=G(M)$.
+Thin means $x\ll x+z$ for every nonzero $z\in S$.
+Thin cancellation makes $M$ a submonoid of its Grothendieck
+group.  Write $\beta_t$ for the canonical scalar soft class of
+rank $t>0$, and put $b(t)=[\beta_t]$ in $H$.
+The rank map
+\[
+ \rho:H\longrightarrow\Aff(T(A))
+\]
+is defined because thin classes have finite continuous affine
+rank \cite[Example~6.5]{TV}.  Set $K=\ker\rho$ and define
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ \nu(k)=\inf\{t>0:b(t)+k\in M\},\qquad k\in K.
+\end{equation}
+This is a subadditive one-sided group cost, not a vector-space
+norm.  Its symmetric scalar gauge is
+\[
+ \ell(k)=\max\{\nu(k),\nu(-k)\}.
+\]
+
+For a positive integer $p$, write $\overline j$ for the residue
+of $j$ in $\{0,\ldots,p-1\}$.  The first conclusion controls
+every nonzero residue of one cyclic subgroup.
+
+\begin{theorem}\hypertarget{thm:cyclic}{}\label{thm:cyclic}
+For every integer $p\geq2$ and every $\varepsilon>0$, there
+exists $k\in K$ of exact order $p$ such that
+\begin{equation}\hypertarget{eq:cyclic}{}\label{eq:cyclic}
+ \left|\nu(jk)-\frac{jR}{p}\right|<\varepsilon
+       \qquad(1\leq j<p).
+\end{equation}
+Consequently the directed distance
+$d(ak,bk)=\nu((b-a)k)$ is within $\varepsilon$ of
+$R\overline{b-a}/p$ for every pair of residues.
+For $1\leq j<p$, its symmetric gauge is within
+$\varepsilon$ of $R\max\{j,p-j\}/p$.
+\end{theorem}
+
+There is a simultaneous extension to products of cyclic groups.
+The allowed costs are explicit weighted residue costs; the
+statement does not include arbitrary costs on a finite group.
+
+\begin{theorem}\hypertarget{thm:abelian}{}\label{thm:abelian}
+Fix integers $p_1,\ldots,p_m\geq2$ and real numbers
+$d_1,\ldots,d_m>0$ with $\sum_h d_h\leq R$.
+For every $\varepsilon>0$ there is an injective homomorphism
+\[
+ \Phi:\prod_{h=1}^m\Z/p_h\Z\longrightarrow K
+\]
+such that, for all residues $0\leq a_h<p_h$,
+\begin{equation}\hypertarget{eq:abelian}{}\label{eq:abelian}
+ \left|\nu(\Phi(a_1,\ldots,a_m))-
+              \sum_{h=1}^m\frac{d_ha_h}{p_h}\right|
+       <\varepsilon.
+\end{equation}
+The same estimate therefore holds for every directed distance
+between two elements, using the coordinatewise residues of
+their difference.
+\end{theorem}
+
+Theorem~\ref{thm:cyclic} is the case $m=1,d_1=R$.
+We give its parameter and sign argument explicitly before
+proving the simultaneous extension.
+Section~\ref{sec:exactmodels} then gives exact tables in
+separately constructed first-type targets.  The distinction
+between a fixed target and a target chosen for the prescribed
+table is part of the conclusions.
+
+\section{The exact inputs from thin classes}
+
+The proof uses the following results with their scope fixed.
+The companion two-colour refinement theorem \cite{Dimension}
+gives $\dim S_{\mathrm{soft}}=0$.  Thiel--Vilalta's
+thin-basis theorem \cite[Theorem~7.8]{TV} then says that every
+soft class is a supremum of a rapidly increasing sequence of
+soft thin classes.  Their thin cancellation and complement
+results \cite[Lemmas~6.8--6.10, Proposition~6.13 and
+Theorem~6.16]{TV} imply that
+thinness passes to summands and that $x\ll y$ for soft thin
+classes gives a nonzero soft thin complement $z$ with $x+z=y$.
+
+Every soft class in this system has an exact positive integer
+root.  This follows from the algebraic soft model of
+\cite[Theorem~7.8]{TV} and the interval-divisibility theorem of
+Ortus--Pardo \cite[Proposition~3.8]{OP}; the full reduction and
+proof are recorded in \cite{Roots}.  In particular, if $nz$ is
+thin, then the positive root $z$ is thin as a summand of $nz$.
+This is an existence assertion, not cancellation of an integer
+multiple and not uniqueness of roots.
+
+The scalar-cost calculation in \cite{Completion} gives the
+following useful reformulation.  If $a$ is soft thin of constant
+rank $s$, and $k=[a]-b(s)$, then
+\begin{equation}\hypertarget{eq:ordercost}{}\label{eq:ordercost}
+ ja\leq\beta_{js+v}
+       \quad\Longleftrightarrow\quad \nu(-jk)\leq v,
+\end{equation}
+whenever the scalar target has positive rank.
+Also, positivity of the thin class $ja=b(js)+jk$ gives
+\begin{equation}\hypertarget{eq:positivecost}{}\label{eq:positivecost}
+ \nu(jk)<js.
+\end{equation}
+The strict inequality comes from openness of the positive cone
+along the scalar line: every nonzero thin positive class has a
+nonzero scalar soft summand.  The companion metric theorem
+\cite{Group} shows that $\ell$ is complete and
+$\sup_{k\in K}\ell(k)=R$.  Completeness will not be used to
+extract a convergent subsequence of the generators constructed
+below.
+
+\section{Annular fields and all their finite multiples}
+
+The geometric argument is the annular construction of
+\cite{Nonunique}, now keeping all the required multiples at
+once.  Its comparison proof is included to display the rank
+margin and the nonzero coefficient for every multiple.
+
+\begin{lemma}\hypertarget{lem:annular}{}\label{lem:annular}
+Fix a stage $i$, and integers $D,e\geq1$ with
+$2D+1\leq\dim X_i$.  There is a soft class $c\in S$ such that,
+for every integer $j\geq1$ and every positive real $q$,
+\begin{equation}\hypertarget{eq:annularlower}{}\label{eq:annularlower}
+ q<\eta_i\frac{je+D}{r_i}
+       \quad\Longrightarrow\quad jc\not\leq\beta_q.
+\end{equation}
+For every integer $p\geq1$ it also satisfies
+\begin{equation}\hypertarget{eq:annularupper}{}\label{eq:annularupper}
+ pc\leq\frac{pe+D}{r_i}u.
+\end{equation}
+The right side denotes a compact scalar class in a stabilization.
+\end{lemma}
+
+\begin{proof}
+Embed $Y=(S^2)^D$ in an interior ball of $X_i$.
+One may use an embedding in $\R^{2D+1}$.  Inductively, an
+embedding of $(S^2)^{D-1}$ in $\R^{2D-1}$ has a trivial
+oriented normal line; after adding two ambient coordinates its
+normal bundle has rank three and is trivial.  The boundary of
+a tubular neighborhood gives the required product with one
+more two-sphere.  A tubular neighborhood of $Y$ in $X_i$
+retracts onto it.
+
+Let $L$ be the tensor product of the Hopf lines on the factors,
+and let $E=\triv^{e-1}\oplus L$.  If $h_v$ are the degree-two
+generators, then $c_1(L)=h_1+\cdots+h_D$.  Choose a scalar
+$h$ equal to one on $Y$ and positive exactly on a smaller
+tubular neighborhood.  Represent the pullback of $E$ by a
+projection $P_E$ and extend $a=hP_E$ by zero.  Let $c$ be its
+limit Cuntz class.  Stabilization permits any required finite
+matrix size.  The surviving inside and outside traces give
+different ranks for $c$, whereas every compact class of the
+cube limit has constant trace rank.  Thus $c$ is soft.
+
+Suppose $jc\leq\beta_q$, and fix $0<\epsilon<1$.
+Apply compact containment first to the source cutoff at
+$\epsilon/2$, approximate $\beta_q$ by a scalar compact
+projection of rank $q'<q$, and then reflect the cutoff at
+$\epsilon$ to a later stage $l$.  Restrict this finite-stage
+comparison to $Y^{c_{i,l}}$ in the independent coordinate
+factors.  The source support is the bundle
+\[
+ \bigoplus_{v=1}^{c_{i,l}}jE_v\ \oplus\ \triv^B,
+\]
+where $B\geq0$ is the rank of the surviving point blocks.
+All source nonzero eigenvalues on this fixed core have a
+spectral gap.  An embedding into the scalar target would
+therefore have a bundle complement $Q$ of rank
+\[
+ q'r_l-je\,c_{i,l}-B.
+\]
+On one factor, the component of the inverse total Chern class
+in index $D$ is
+\begin{equation}\hypertarget{eq:cherncoefficient}{}\label{eq:cherncoefficient}
+ [c(jE)^{-1}]_D
+ =(-1)^D\binom{j+D-1}{D}D!\,h_1\cdots h_D\ne0.
+\end{equation}
+The product of these classes over the independent factors is
+nonzero in integral cohomology.  Hence
+$c_{Dc_{i,l}}(Q)\ne0$, so $\rank Q\geq Dc_{i,l}$ by the
+rank-vanishing property of Chern classes \cite{MS}.  It follows
+that
+\[
+ q'\geq\frac{(je+D)c_{i,l}+B}{r_l}
+       \geq\eta_i\frac{je+D}{r_i}.
+\]
+This proves \eqref{eq:annularlower}, including all point blocks.
+
+For \eqref{eq:annularupper}, the rank-$pe$ bundle $pE$ on the
+$2D$-dimensional complex $Y$ embeds in $\triv^{pe+D}$.
+For completeness, the bundle of isometric embeddings has
+fiber $V_{pe}(\C^{pe+D})$, which is $2D$-connected; obstruction
+theory therefore supplies a section over $Y$.
+Pull back the embedding and multiply by $\sqrt h$.  Its zero
+extension embeds the corresponding Hilbert module into the
+global trivial bundle, proving the upper comparison.
+\end{proof}
+
+\section{The cyclic parameter choice and exact order}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclic}]
+Choose
+\[
+ 0<\varepsilon_1<\min\{\varepsilon,R/(2p)\},\qquad
+ 0<\delta<\varepsilon_1,
+ \qquad T=R+\delta,\qquad s=T/p.
+\]
+At a sufficiently late stage put
+\begin{equation}\hypertarget{eq:parameters}{}\label{eq:parameters}
+ D_i=3C_i-1,\qquad
+ e_i=\left\lceil\frac{Tr_i-D_i}{p}\right\rceil-1.
+\end{equation}
+These integers are positive eventually, and
+\begin{equation}\hypertarget{eq:parameterlimits}{}\label{eq:parameterlimits}
+ pe_i+D_i<Tr_i,\qquad
+ D_i/r_i\longrightarrow R,\qquad
+ e_i/r_i\longrightarrow(T-R)/p.
+\end{equation}
+The strict inequality follows from $\lceil x\rceil-1<x$,
+including at integral $x$.  Also $2D_i+1<6C_i$.
+For $1\leq j<p$,
+\[
+ \eta_i\frac{je_i+D_i}{r_i}
+ \longrightarrow R+\frac{j(T-R)}p
+ =js+\frac{(p-j)R}{p}.
+\]
+There are only finitely many such $j$.  Choose one stage $i$
+at which, simultaneously,
+\begin{equation}\hypertarget{eq:qj}{}\label{eq:qj}
+ q_j:=js+\frac{(p-j)R}{p}-\varepsilon_1
+       <\eta_i\frac{je_i+D_i}{r_i}
+       \qquad(1\leq j<p).
+\end{equation}
+All $q_j$ are positive.
+
+Apply Lemma~\ref{lem:annular} with $D_i,e_i$.
+The resulting soft class $c$ satisfies
+\[
+ jc\not\leq\beta_{q_j}\quad(1\leq j<p),
+ \qquad pc\ll\beta_T.
+\]
+For the second assertion, the compact scalar bound in
+\eqref{eq:annularupper} has rank strictly below $T$ and is
+therefore compactly contained in $\beta_T$.
+
+Write $c=\sup_n x_n$, where the $x_n$ are soft thin and rapidly
+increasing.  For each $j$, the equality
+$jc=\sup_n jx_n$ shows that some term fails the comparison
+with $\beta_{q_j}$.  Monotonicity and the finite number of
+residues allow one common index.  Put $x=x_n$ at that index.
+Then
+\begin{equation}\hypertarget{eq:thinobstructions}{}\label{eq:thinobstructions}
+ jx\not\leq\beta_{q_j}\quad(1\leq j<p),\qquad
+ px\ll\beta_T.
+\end{equation}
+Take a nonzero soft thin complement $z$ with $px+z=\beta_T$,
+and take an exact positive $p$th root $w$ of $z$.  This root is
+thin.  Set $a=x+w$.  It follows that $pa=\beta_T$, so $a$
+has constant rank $s$.  Consequently
+\[
+ k=[a]-b(s)\in K,\qquad pk=0.
+\]
+Since $ja\geq jx$, equations \eqref{eq:ordercost} and
+\eqref{eq:thinobstructions} give
+\[
+ \nu(-jk)>q_j-js=\frac{(p-j)R}{p}-\varepsilon_1
+          \qquad(1\leq j<p).
+\]
+Replace $j$ by $p-l$ and use $pk=0$.  The lower bounds become
+\begin{equation}\hypertarget{eq:cycliclower}{}\label{eq:cycliclower}
+ \nu(lk)>\frac{lR}{p}-\varepsilon_1
+          \qquad(1\leq l<p).
+\end{equation}
+The positive thin class $la=b(ls)+lk$ gives the upper bounds
+\[
+ \nu(lk)<ls=\frac{lR}{p}+\frac{l\delta}{p}
+              <\frac{lR}{p}+\varepsilon_1.
+\]
+This proves \eqref{eq:cyclic}.  Every nonzero residue has
+positive cost by \eqref{eq:cycliclower}, because
+$\varepsilon_1<R/(2p)$.  Thus no smaller positive multiple
+of $k$ is zero, and its order is exactly $p$, even when $p$
+is composite.  The distance and symmetric-gauge assertions
+follow by taking residues and then the maximum of the bounds
+for $l$ and $p-l$.
+\end{proof}
+
+\section{Several independent cyclic coordinates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abelian}]
+Choose
+\[
+ 0<\varepsilon_1<
+ \min\left\{\varepsilon,\frac12\min_h\frac{d_h}{p_h}\right\},
+ \qquad \delta_h>0,\qquad \sum_h\delta_h<\varepsilon_1.
+\]
+Put $T_h=d_h+\delta_h$ and $s_h=T_h/p_h$.
+At late stages define
+\begin{equation}\hypertarget{eq:vectorparameters}{}\label{eq:vectorparameters}
+ D_{h,i}=\lfloor d_hr_i\rfloor-1,\qquad
+ e_{h,i}=\left\lceil\frac{T_hr_i-D_{h,i}}{p_h}\right\rceil-1.
+\end{equation}
+All these integers are positive eventually.  They satisfy
+\[
+ p_he_{h,i}+D_{h,i}<T_hr_i,\qquad
+ \frac{D_{h,i}}{r_i}\to d_h,\qquad
+ \frac{e_{h,i}}{r_i}\to\frac{T_h-d_h}{p_h}.
+\]
+The total sphere count $D_i=\sum_hD_{h,i}$ obeys
+\[
+ D_i\leq Rr_i-m\leq3C_i-1.
+\]
+Here $Rr_i=3\theta Q_i\leq3C_i$, so the dimension budget
+works also when $\sum_h d_h=R$.
+
+Embed one common core
+\[
+ Y_i=\prod_{h=1}^m(S^2)^{D_{h,i}}
+\]
+in an interior ball and use one common tubular cutoff.
+For each $h$ let $L_h$ be the tensor product of the Hopf lines
+on the $h$th group of factors, and put
+$E_h=\triv^{e_{h,i}-1}\oplus L_h$.
+Let $c_h$ be the corresponding annular soft class.
+The bundle $E_h$ is pulled back from its own factor, so the
+upper embedding bound uses $D_{h,i}$, not the total $D_i$:
+\begin{equation}\hypertarget{eq:vectorupper}{}\label{eq:vectorupper}
+ p_hc_h\leq\frac{p_he_{h,i}+D_{h,i}}{r_i}u
+                \ll\beta_{T_h}.
+\end{equation}
+
+For a nonzero residue vector $\mathbf j$ with
+$0\leq j_h<p_h$, write $I(\mathbf j)=\{h:j_h>0\}$.
+The inverse Chern class of $\bigoplus_hj_hE_h$ has a nonzero
+component in index $\sum_{h\in I(\mathbf j)}D_{h,i}$:
+it is the product of the nonzero coefficients
+\eqref{eq:cherncoefficient} on the active factor groups.
+The same finite-stage comparison proof, with the nonnegative
+point ranks included, therefore gives
+\begin{equation}\hypertarget{eq:vectorlower}{}\label{eq:vectorlower}
+ \sum_hj_hc_h\not\leq\beta_q
+ \quad\text{if}\quad
+ 0<q<\eta_i\frac{\sum_hj_he_{h,i}
+                +\sum_{h\in I(\mathbf j)}D_{h,i}}{r_i}.
+\end{equation}
+The bound on the right converges to
+\[
+ \sum_hj_hs_h+
+ \sum_{h\in I(\mathbf j)}\frac{(p_h-j_h)d_h}{p_h}.
+\]
+Choose one late stage at which, for every nonzero residue vector,
+\eqref{eq:vectorlower} holds with
+\begin{equation}\hypertarget{eq:vectorq}{}\label{eq:vectorq}
+ q_{\mathbf j}=
+ \sum_hj_hs_h+
+ \sum_{h\in I(\mathbf j)}\frac{(p_h-j_h)d_h}{p_h}
+                  -\varepsilon_1>0.
+\end{equation}
+Only finitely many vectors occur.
+
+For each $h$, choose a rapidly increasing thin basis for $c_h$.
+Sums of corresponding basis terms increase to every sum in
+\eqref{eq:vectorlower}.  A common index therefore preserves
+all the finite-vector noncomparisons.  Write $x_h$ for these
+chosen thin terms.  By \eqref{eq:vectorupper}, complement
+$p_hx_h$ inside $\beta_{T_h}$ and divide that complement
+exactly by $p_h$.  This gives thin classes $y_h\geq x_h$ with
+\[
+ p_hy_h=\beta_{T_h},\qquad
+ k_h=[y_h]-b(s_h)\in K,\qquad p_hk_h=0.
+\]
+They define a homomorphism
+\[
+ \Phi(\mathbf r)=\sum_hr_hk_h,
+       \qquad 0\leq r_h<p_h.
+\]
+
+For a nonzero $\mathbf r$, put $j_h=p_h-r_h$ when $r_h>0$
+and $j_h=0$ otherwise.  Then
+$-\sum_hj_hk_h=\Phi(\mathbf r)$.
+The retained failure at $q_{\mathbf j}$ and
+\eqref{eq:ordercost}, applied to the thin sum, yield
+\[
+ \nu(\Phi(\mathbf r))>
+               \sum_h\frac{d_hr_h}{p_h}-\varepsilon_1.
+\]
+The positive thin sum $\sum_hr_hy_h$ yields the upper bound
+\[
+ \nu(\Phi(\mathbf r))<
+ \sum_hr_hs_h
+ =\sum_h\frac{d_hr_h}{p_h}
+        +\sum_h\frac{\delta_hr_h}{p_h}
+ <\sum_h\frac{d_hr_h}{p_h}+\varepsilon_1.
+\]
+The lower bound is positive for every nonzero residue vector,
+by the choice of $\varepsilon_1$.  Thus $\Phi$ is injective.
+The zero vector has cost zero exactly, completing the proof.
+\end{proof}
+
+\section{Exact tables in finite-CW first-type models}\hypertarget{sec:exactmodels}{}\label{sec:exactmodels}
+
+The preceding approximation theorem permits different prime
+orders in a fixed cube algebra.  The next theorem instead
+constructs a target in which the cost is computed exactly.
+The common-prime assumption is needed for the product Chern
+class used in its proof.
+
+\begin{theorem}\hypertarget{thm:exactmodels}{}\label{thm:exactmodels}
+Let $p$ be a prime, let $n_l=p^{a_l}\geq2$ for $1\leq l\leq m$,
+and let $R_0>0$.  Suppose $d_l>0$,
+$d_l/R_0\in\mathbb Q$, and $\sum_l d_l\leq R_0$.
+There exists a simple unital infinite-dimensional first-type
+AH algebra $B$ with connected finite-CW seed and stable rank
+one such that $\rc(B)=R_0$.  Its thin trace kernel $K_B$
+contains an injective homomorphism
+\[
+ \Phi:\prod_{l=1}^m\Z/n_l\Z\longrightarrow K_B
+\]
+with the exact cost table
+\begin{equation}\hypertarget{eq:exacttable}{}\label{eq:exacttable}
+ \nu_B\bigl(\Phi(j_1,\ldots,j_m)\bigr)
+       =\sum_{l=1}^m\frac{d_lj_l}{n_l},
+       \qquad 0\leq j_l<n_l.
+\end{equation}
+Here $K_B$ and $\nu_B$ are defined as in
+\eqref{eq:cost}, with the unit of $B$ as the normalization.
+In particular, every prime-power cyclic oriented table is
+attained exactly in a suitable target of any prescribed
+positive radius.
+\end{theorem}
+
+We first record the topology and the order calculation that
+make exactness possible.
+
+\begin{lemma}\hypertarget{lem:pu}{}\label{lem:pu}
+For $n=p^a\geq2$ there is a connected finite CW complex $Y_n$
+of dimension $2n-2$ and a complex line bundle $L_n$ on $Y_n$
+such that
+\[
+ nL_n\cong\triv^n,\qquad
+ \bigl(c_1(L_n)\bmod p\bigr)^j\ne0
+        \quad(1\leq j<n).
+\]
+The first relation is an isomorphism of actual bundles.
+\end{lemma}
+
+\begin{proof}
+Take the $(2n-2)$-skeleton of a finite CW structure on
+$PU(n)=U(n)/S^1$, and restrict the canonical line bundle of
+the principal circle bundle $U(n)\to PU(n)$.  Its $n$-fold
+sum is trivial: in associated-bundle coordinates the map
+\[
+ [u,v]\longmapsto([u],uv),\qquad
+ (u,v)\sim(u\lambda,\lambda^{-1}v),
+\]
+is a bundle isomorphism to $PU(n)\times\C^n$.
+
+Duan's integral cohomology calculation
+\cite[Corollaries~5.4 and 5.5]{Duan} identifies the Euler
+subring as a direct additive summand of the full cohomology.
+Its degree-$2j$ generator is $c_1(L_n)^j$, with relation
+\[
+ b_{n,j}c_1(L_n)^j=0,\qquad
+ b_{n,j}=\gcd\left\{\binom n1,\ldots,\binom nj\right\}.
+\]
+For $n=p^a$ and $1\leq j<n$, this cyclic summand has
+nonzero $p$-power order.  Its generator is not divisible
+by $p$ in the full integral cohomology, because the summand
+is direct.  The coefficient exact sequence therefore shows
+that its reduction modulo $p$ is nonzero.  Restriction to
+the $(2n-2)$-skeleton is an isomorphism below that degree
+and injective in that degree, so it preserves the stated
+powers.  In particular the skeleton has dimension exactly
+$2n-2$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:packingcost}{}\label{lem:packingcost}
+Let $B$ be a simple infinite-dimensional coordinate-and-point
+first-type algebra with connected spectra and growing matrix
+sizes.  Let $x$ be a nonzero soft thin class of constant
+normalized rank $r<\infty$, and put $k=[x]-b(r)$.  If
+$G_B$ is the dense subgroup of scalar projection ranks, then
+\begin{equation}\hypertarget{eq:packingcost}{}\label{eq:packingcost}
+ \nu_B(k)=r-P_{\rm sc}(x),\qquad
+ P_{\rm sc}(x):=\sup\{q\in G_B\cap[0,\infty):qu\leq x\}.
+\end{equation}
+In this formula $qu$ denotes the canonical compact scalar
+projection class of rank $q$.
+\end{lemma}
+
+\begin{proof}
+If $qu\leq x$ and $q>0$, then $\beta_q\ll x$, since $qu$
+is compact.  The thin complement theorem gives a positive
+thin complement of $\beta_q$ in $x$.  Scalar openness of
+the positive thin cone therefore gives
+$\nu_B(k)<r-q$.  This bounds $P_{\rm sc}(x)$ above by
+$r-\nu_B(k)$.
+
+Conversely, suppose $q\in G_B$ and $q<r-\nu_B(k)$.
+Choose $q'>q$ with $q'<r-\nu_B(k)$.  By the definition
+of the infimum and upward closure under scalar addition,
+$b(r-q')+k$ is positive.  Thus $x$ has a positive thin
+complement to $\beta_{q'}$, and
+$qu\leq\beta_{q'}\leq x$.  Density of $G_B$ proves
+\eqref{eq:packingcost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exactmodels}]
+Choose an integer $N>R_0$ sufficiently divisible that
+\[
+ w_l:=\frac{Nd_l}{R_0n_l}\in\N_{>0}
+       \quad(1\leq l\leq m).
+\]
+Then $b=N-\sum_lw_ln_l$ is a nonnegative integer.  Set
+\begin{equation}\hypertarget{eq:exactseed}{}\label{eq:exactseed}
+ X=\prod_{l=1}^m(Y_{n_l}\times S^2)^{w_l}
+             \times(S^2)^b,
+ \qquad \theta=R_0/N\in(0,1).
+\end{equation}
+This is a connected finite CW complex of dimension $2N$,
+with an open top-dimensional cell.
+
+We construct stages
+\begin{equation}\hypertarget{eq:exactstages}{}\label{eq:exactstages}
+ B_i=M_{Q_i}(C(X^{C_i})),\qquad C_1=Q_1=1,
+ \qquad C_i/Q_i\downarrow\theta,
+\end{equation}
+using independent coordinate projections, each once, and
+point evaluations.  For completeness, choose rational
+$1=\theta_1>\theta_2>\cdots>\theta$ tending to $\theta$,
+and write $\theta_{i+1}/\theta_i=c_i/m_i$ with
+$0<c_i<m_i$.  Common multiplication of the numerator and
+denominator permits $c_i\geq2$ and arbitrarily many point
+slots $m_i-c_i$.  Put
+$C_{i+1}=c_iC_i$ and $Q_{i+1}=m_iQ_i$.
+Choose the point evaluations by a countable schedule which
+hits every basic nonempty open set of every earlier-stage
+spectrum along a pure-coordinate path.  Such a path is
+surjective, so each scheduled condition can be satisfied.
+Every nonzero stage positive element then acquires a
+nonzero constant block at a later stage and is full there.
+Consequently the inductive limit is simple.  Coordinate
+blocks make the maps injective, and the matrix sizes grow.
+The algebra is unital, separable and nuclear.  Compactness
+of the inverse system of stage trace spaces gives a trace;
+simplicity makes it faithful and proves stable finiteness.
+Stable rank one follows from
+\cite[Theorem~4.1]{EHT}.
+
+The constant matrices form a unital UHF subalgebra.  Its
+projection ranks form
+$G_B=\bigcup_iQ_i^{-1}\Z$, and its scalar soft classes
+are denoted $\beta_t$.  Scalar compact classes are
+coinitial among nonzero Cuntz classes: apply the preceding
+constant-block argument to a nonzero cutoff.  Write
+$\gamma$ for the largest-soft retraction of
+\cite[Proposition~3.16]{TV}.  For every nonzero projection
+class $P$ and $t>0$, additivity gives
+\begin{equation}\hypertarget{eq:projectorsoft}{}\label{eq:projectorsoft}
+ \gamma(P)+\beta_t=P+\beta_t.
+\end{equation}
+Indeed $P+\beta_t$ is soft and is therefore fixed by
+$\gamma$.  Scalar coinitiality and
+$\gamma(P)\ll P\leq\gamma(P)+\beta_t$ show that
+$\gamma(P)$ is thin.  It has the same rank function as
+$P$.  Thin cancellation in \eqref{eq:projectorsoft}
+also gives $\gamma(qu)=\beta_q$ for scalar compact
+classes: both sides become $qu+\beta_t$ after adding
+$\beta_t$.
+
+For each $l$, let $E_l$ be the direct sum of the $w_l$
+pullbacks of $L_{n_l}$ from its designated factors in
+\eqref{eq:exactseed}.  These are projection bundles in a
+matrix stabilization of $C(X)$; they need not fit inside
+the rank-one initial unit corner.  Lemma~\ref{lem:pu}
+gives $n_lE_l\cong\triv^{n_lw_l}$.  Define
+\begin{equation}\hypertarget{eq:exactgenerators}{}\label{eq:exactgenerators}
+ k_l=[\gamma(E_l)]-b(w_l)\in K_B.
+\end{equation}
+It follows that $n_lk_l=0$.
+
+Fix a nonzero residue vector $0\leq j_l<n_l$ and put
+\[
+ E_{\mathbf j}=\bigoplus_l j_lE_l,\qquad
+ J=\sum_lw_lj_l,\qquad x_{\mathbf j}=\gamma(E_{\mathbf j}).
+\]
+The stage-$i$ image of $E_{\mathbf j}$ consists of $C_i$
+independent coordinate copies and a trivial point block of
+rank $J(Q_i-C_i)$.  With coefficients in $\mathbb F_p$,
+the direct top Chern class on one copy is
+\[
+ c_J(E_{\mathbf j})=
+       \prod_{l=1}^m\prod_{s=1}^{w_l}h_{l,s}^{j_l}\ne0.
+\]
+Here $h_{l,s}$ is the pullback of $c_1(L_{n_l})\bmod p$;
+the nonvanishing follows from Lemma~\ref{lem:pu} and the
+field K\"unneth theorem.  Therefore the stage-$i$ image
+has nonzero Chern class in degree $2JC_i$.
+
+If a canonical scalar projection $qu$ lies below
+$x_{\mathbf j}$, it lies below $E_{\mathbf j}$.
+Comparison of projections in an injective inductive limit
+is witnessed at a sufficiently late finite stage: approximate
+the implementing partial isometry and take its polar
+compression.  At such a stage the complementary bundle
+has rank $JQ_i-qQ_i$, and its Chern class in degree
+$2JC_i$ is the nonzero one just computed.  Hence
+\[
+ JQ_i-qQ_i\geq JC_i,
+ \qquad q\leq J(1-C_i/Q_i)\leq J(1-\theta).
+\]
+This proves the upper scalar-packing bound.
+
+Conversely, the trivial point block has normalized rank
+$J(1-C_i/Q_i)$.  Its complementary coordinate bundle is
+nonzero and therefore contains a nonzero scalar soft
+class.  Adding this scalar soft class to the point-block
+projection gives a soft class below $E_{\mathbf j}$,
+so the point-block projection itself lies below
+$\gamma(E_{\mathbf j})$.  Letting $i$ increase proves
+\begin{equation}\hypertarget{eq:exactpacking}{}\label{eq:exactpacking}
+ P_{\rm sc}(x_{\mathbf j})=J(1-\theta).
+\end{equation}
+Lemma~\ref{lem:packingcost} now yields
+\[
+ \nu_B\left(\sum_lj_lk_l\right)
+       =J\theta
+       =\sum_l\frac{d_lj_l}{n_l}.
+\]
+Every nonzero residue has positive cost.  Thus the
+homomorphism generated by the $k_l$ is injective and
+has the exact table \eqref{eq:exacttable}.
+
+It remains to verify the radius rather than infer it from
+dimension alone.  The homogeneous comparison estimate
+\cite[Corollary~5.2]{Smooth} and inductive-limit permanence
+\cite[Propositions~3.2.3 and 3.2.4(iii)]{BRTTW} give
+\begin{equation}\hypertarget{eq:exactradiusupper}{}\label{eq:exactradiusupper}
+ \rc(B)\leq\lim_i\frac{2NC_i-1}{2Q_i}=N\theta=R_0.
+\end{equation}
+For the reverse inequality take a late stage $i$, put
+$D_i=NC_i-1$, and embed $(S^2)^{D_i}$ in an open top
+cell of $X^{C_i}$.  The needed embedding in
+$\R^{2D_i+1}$ follows inductively by taking the boundary
+of a trivial rank-three tubular neighborhood of
+$(S^2)^{D_i-1}$.  Let $L$ be the tensor product of the
+Hopf lines on this product, and let $a_i=hP_L$ be a
+tubular cutoff equal to $P_L$ on the core, extended by
+zero.  A matrix stabilization is allowed.  Every normalized
+trace has $d_\tau(a_i)\leq1/Q_i$.
+
+Write $c_{i,j}$ and $M_{i,j}$ for the coordinate and total
+multiplicities.  The tail is
+\[
+ \eta_i=\lim_jc_{i,j}/M_{i,j}
+        =\theta Q_i/C_i.
+\]
+If $[a_i]\leq\beta_q$, a fixed cutoff preserving the
+core is below a scalar compact class of rank $q'<q$,
+and this comparison holds at a finite later stage.
+Restriction to the $c_{i,j}$ independent cores gives
+a bundle complement whose rank is
+$q'Q_j-c_{i,j}-B_j$, where $B_j\geq0$ is the retained
+point-block rank of the cutoff.  The inverse top Chern
+class has degree $2D_ic_{i,j}$ and is nonzero: on each
+core its coefficient is
+$(-1)^{D_i}D_i!$ times the product of the sphere
+generators.  Thus
+\[
+ q'Q_j-c_{i,j}-B_j\geq D_ic_{i,j}.
+\]
+The comparison persists to all later stages, so
+\[
+ q'\geq\eta_i(D_i+1)/Q_i=N\theta=R_0.
+\]
+Consequently $[a_i]\not\leq\beta_q$ for every $q<R_0$.
+Given $r<R_0$, choose $i$ with $1/Q_i<R_0-r$ and then
+$r+1/Q_i<q<R_0$.  All trace gaps from $a_i$ to
+$\beta_q$ are greater than $r$, but comparison fails.
+This proves $\rc(B)\geq R_0$ and completes the proof.
+\end{proof}
+
+The exact extension to different primes has a different
+formula.  Mixed-prime products vanish in reduced $K$-theory,
+which permits bundles from different primary components to
+share the same rank budget.
+
+\begin{theorem}\hypertarget{thm:exactmixed}{}\label{thm:exactmixed}
+Let $F=\prod_{l=1}^m\Z/n_l\Z$, where
+$n_l=p_l^{a_l}\geq2$ and the primes $p_l$ may differ.
+Let $R_0>0$ and $d_l>0$ satisfy $d_l/R_0\in\mathbb Q$ and
+\[
+ \max_p\sum_{l:p_l=p}d_l\leq R_0.
+\]
+There is a simple unital infinite-dimensional first-type AH
+algebra $B$ with connected finite-CW seed, stable rank one,
+and $\rc(B)=R_0$, together with an injective homomorphism
+$\Phi:F\to K_B$ such that
+\begin{equation}\hypertarget{eq:mixedmax}{}\label{eq:mixedmax}
+ \nu_B(\Phi(j_1,\ldots,j_m))
+    =\max_p\sum_{l:p_l=p}\frac{d_lj_l}{n_l},
+       \qquad 0\leq j_l<n_l.
+\end{equation}
+The maximum ranges over the primes appearing in $F$.
+\end{theorem}
+
+\begin{proof}
+Choose a common integer $N>R_0$ so that
+$w_l=Nd_l/(R_0n_l)$ are positive integers.  For each prime
+$p$ put $N_p=\sum_{l:p_l=p}w_ln_l\leq N$ and define
+\[
+ X_p=\prod_{l:p_l=p}(Y_{n_l}\times S^2)^{w_l}
+                  \times(S^2)^{N-N_p},
+ \qquad X=\bigvee_pX_p.
+\]
+The wedge is taken at CW vertices.  It is connected and
+finite, has dimension $2N$, and has an open top-dimensional
+cell.  Pull each designated line bundle from $X_p$ back
+to $X$ by the wedge retraction.  It is then trivial on
+the other branches.  Its actual $n_l$-fold trivialization
+is preserved by pullback.
+
+Use the system \eqref{eq:exactstages} with this seed and
+$\theta=R_0/N$.  The simplicity, finiteness and stable-rank
+arguments in the preceding proof apply without change.
+The same top-cell annulus and the same homogeneous upper
+bound give $\rc(B)=N\theta=R_0$.
+
+Fix a residue vector.  Let $E_p$ be the direct sum of the
+designated lines with their multiplicities in its $p$-primary
+component, and set
+\[
+ J_p=\rank E_p=\sum_{l:p_l=p}w_lj_l,
+ \qquad J=\sum_pJ_p,\qquad M=\max_pJ_p.
+\]
+For a line $L$ of $p$-power order, the reduced class
+$x=[L]-1$ is annihilated by a power of $p$.
+Consequently $xy=0$ in $K^0(X)$ whenever $x$ and $y$
+come from distinct primary components: their product
+is annihilated by two coprime integers.
+
+Pad the list of lines in each $E_p$ with trivial lines
+until it has length $M$, and tensor the lines in the
+same position across the different primes.  Their direct
+sum is an actual rank-$M$ bundle $F_{\mathbf j}$.
+Expanding the product of the classes $1+x$ and using
+the mixed-product vanishing gives
+\begin{equation}\hypertarget{eq:pairedclass}{}\label{eq:pairedclass}
+ [F_{\mathbf j}]-M
+       =\sum_p([E_p]-J_p)
+       =[E]-J,\qquad E=\bigoplus_pE_p.
+\end{equation}
+
+Let $g_{\mathbf j}=[E]-Ju$ in $K_0(B)$.
+We claim that, on the subgroup generated by the scalar
+classes and these torsion classes, with $r\in G_B$, a nonzero class
+$ru+g_{\mathbf j}$ is positive precisely when
+\begin{equation}\hypertarget{eq:mixedcone}{}\label{eq:mixedcone}
+ r>\theta M.
+\end{equation}
+For the upper implication, the image of
+\eqref{eq:pairedclass} at stage $i$ is the reduced class
+of $C_i$ independent copies of $F_{\mathbf j}$.
+If $r>\theta M$, choose $i$ so late that $rQ_i$ is an
+integer and $rQ_i\geq MC_i$.  Then
+\[
+ \bigoplus_{v=1}^{C_i}\pi_v^*F_{\mathbf j}
+                \ \oplus\ \triv^{rQ_i-MC_i}
+\]
+is an actual projection bundle representing
+$ru+g_{\mathbf j}$.  Equality in $K_0$ is sufficient
+for this positivity assertion; no uniform stable
+trivialization or additional stabilization buffer is
+being assumed.
+
+For the converse, if $r\geq J$ the inequality follows
+from $\theta<1$.  If $r<J$ and $ru+g_{\mathbf j}$ is
+positive, projection cancellation gives
+$E\cong Q\oplus(J-r)u$ in the limit, where $Q$ has
+normalized rank $r$.  Reflect this equivalence to a
+finite stage $i$.  Fix a prime $p$ with $J_p>0$.
+Modulo $p$, all line classes from other primary
+components have first Chern class zero.  Restricting
+each coordinate of the stage spectrum to its $X_p$
+branch shows that the $p$-primary top Chern class in
+index $J_pC_i$ is nonzero, exactly as in
+Lemma~\ref{lem:pu}.  The same class must belong to
+the rank-$rQ_i$ complementary bundle.  Therefore
+\[
+ rQ_i\geq J_pC_i,
+ \qquad r>\theta J_p.
+\]
+Taking the largest $J_p$ proves \eqref{eq:mixedcone}.
+For the zero residue the assertion is the usual
+positive scalar cone, together with the zero class.
+The same Chern argument proves injectivity of the
+finite group of torsion labels: a nonzero label cannot
+be stably trivial at a later stage.
+
+Now put $x=\gamma(E)$, of constant rank $J$.
+The cone computation says that the scalar compact
+packing supremum of $x$ is
+\[
+ P_{\rm sc}(x)=J-\theta M.
+\]
+Indeed, a scalar projection $qu\leq x\leq E$ gives
+positivity of $(J-q)u+g_{\mathbf j}$ and hence
+$q<J-\theta M$.  Conversely, if
+$q<J-\theta M$, the positive difference is represented
+by a nonzero projection.  Cancellation splits it off
+from $E$; it contains a nonzero scalar soft class, so
+$qu$ lies below the largest soft predecessor
+$\gamma(E)$.  Density of the scalar ranks gives the
+stated supremum.
+By Lemma~\ref{lem:packingcost},
+\[
+ \nu_B([x]-b(J))=\theta M
+       =\max_p\sum_{l:p_l=p}\frac{d_lj_l}{n_l}.
+\]
+The individual generators are
+$[\gamma(E_l)]-b(w_l)$, and their orders divide $n_l$.
+Every nonzero residue has strictly positive displayed
+cost, which proves injectivity and \eqref{eq:mixedmax}.
+\end{proof}
+
+When the sum of all $d_l$ is at most $R_0$, one may
+instead use the product seed in \eqref{eq:exactseed}:
+the tensor-pairing proof is identical.  The wedge reduces
+the dimension budget to the largest primary budget.
+Neither exact-model theorem removes the exact-attainment
+gap in the fixed cube algebra.  Both use nontrivial
+global torsion bundles on a separately chosen seed.
+
+\begin{proposition}\hypertarget{prop:noncharacter}{}\label{prop:noncharacter}
+For every $0<\theta<1$, a simple unital first-type algebra
+of radius $5\theta$ has an order-five element $k$ in its
+thin trace kernel with
+\begin{equation}\hypertarget{eq:noncharacter}{}\label{eq:noncharacter}
+ \bigl(\nu(k),\nu(2k),\nu(3k),\nu(4k)\bigr)
+             =\theta(2,4,3,4).
+\end{equation}
+This cost on the cyclic subgroup cannot be represented
+as a positive-measure average of the functions
+$g\mapsto\langle\chi(g)\rangle$, where
+$\chi:\Z/5\Z\to\mathbb Q/\Z$ is a homomorphism and
+$\langle\cdot\rangle$ denotes the representative in
+$[0,1)$.
+\end{proposition}
+
+\begin{proof}
+Take
+\[
+ X=(Y_5\times S^2)\vee(Y_5\times S^2)
+\]
+and the coordinate-and-point system with initial matrix
+rank one and tail $\theta$.  Its radius is $5\theta$ by
+the top-cell calculation above.  On each branch write $L$
+for the line from Lemma~\ref{lem:pu}.  Glue a rank-two
+bundle $E$ whose restrictions are $L\oplus\triv$ and
+$L\oplus L$.  Fiber identifications at the wedge vertex
+define the gluing.  Since $5L\cong\triv^5$, trivializations
+of $5E$ on the two branches can be chosen to agree at
+that vertex; hence $5E\cong\triv^{10}$.
+
+Put $g=[E]-2u$ and $k=[\gamma(E)]-b(2)$.
+For $1\leq j\leq4$, write $r_1(j)=j$ and let
+$r_2(j)$ be the residue of $2j$ in $\{1,2,3,4\}$.
+On branch $a$, the reduced class $jg$ is represented
+by $r_a(j)$ copies of $L$ minus their rank.
+Pad these two branch bundles to the common rank
+\[
+ M_j=\max\{r_1(j),r_2(j)\}
+\]
+and glue them at the vertex.  This gives an actual
+rank-$M_j$ bundle $F_j$ with $[F_j]-M_ju=jg$.
+The reduction on each branch uses only the actual
+relation $5L\cong\triv^5$; the resulting stable
+identifications can be aligned at the common vertex.
+
+The compact cone on the subgroup generated by $g$ and
+the scalar classes is therefore
+\[
+ ru+jg>0\quad\Longleftrightarrow\quad r>\theta M_j.
+\]
+For the upper bound, propagate $F_j$ and add trivial
+rank as in \eqref{eq:pairedclass}--\eqref{eq:mixedcone}.
+For the lower bound, restrict every independent seed
+coordinate to a branch on which $r_a(j)=M_j$.
+The resulting bundle has nonzero mod-five Chern class
+in index $M_jC_i$, namely the product of the nonzero
+powers $c_1(L)^{M_j}$.  Finite-stage cancellation and
+$C_i/Q_i>\theta$ force $r>\theta M_j$.
+The scalar-packing argument of
+Lemma~\ref{lem:packingcost} now gives
+$\nu(jk)=\theta M_j$.
+The four maxima are $2,4,3,4$, proving
+\eqref{eq:noncharacter}.  Since $5k=0$ and $k\ne0$,
+its order is exactly five.
+
+For every nontrivial homomorphism
+$\chi:\Z/5\Z\to\mathbb Q/\Z$ and every nonzero
+residue $j$,
+\[
+ \langle\chi(j)\rangle+\langle\chi(-j)\rangle=1.
+\]
+For the trivial homomorphism this sum is zero.
+Consequently any positive-measure average of these
+character costs has the same forward-plus-reverse
+value at every nonzero residue.  The table above has
+\[
+ \nu(k)+\nu(-k)=6\theta,
+ \qquad \nu(2k)+\nu(-2k)=7\theta.
+\]
+This contradicts such a representation.
+\end{proof}
+
+The proposition excludes this particular integral model
+even on a finite subgroup.  It does not exclude general
+nonlinear cost models or supply an extension theorem
+for arbitrary prescribed finite tables.
+
+\section{Metric consequences and limits of the fixed-target argument}
+
+The cyclic tables exhibit the difference between the forward
+cost and its symmetric gauge.  If $pk=0$, subadditivity always
+gives
+\[
+ \nu(-k)=\nu((p-1)k)\leq(p-1)\nu(k).
+\]
+Theorem~\ref{thm:cyclic} approaches equality for every fixed $p$.
+Allowing $p$ to grow gives forward costs tending to zero while
+reverse costs tend to $R$.  The simultaneous residue statement
+contains more information than this pair of bounds.
+
+\begin{corollary}\hypertarget{cor:nonlocalcompact}{}\label{cor:nonlocalcompact}
+For every integer $p\ge2$, the subgroup
+$K[p]=\{k\in K:pk=0\}$ is closed and complete for $\ell$
+and is nowhere locally compact. Every neighborhood of zero
+contains arbitrarily large finite sets whose pairwise
+distances have one fixed positive lower bound.
+\end{corollary}
+
+\begin{proof}
+Closedness follows from continuity of multiplication by $p$,
+and completeness from the completeness of $K$ \cite{Group}.
+Fix any radius $\delta>0$. Choose
+$0<c<\min\{R,\delta\}$ and $0<\varepsilon<c/16$.
+For $m=2^q$, apply Theorem~\ref{thm:abelian} to
+$(\mathbb Z/p\mathbb Z)^m$ with all capacities equal to
+$c/m$, and let $\Phi_m$ be the resulting embedding.
+Its image lies in $K[p]$.
+
+Index the $m$ coordinates by $x\in(\mathbb Z/2\mathbb Z)^q$.
+For each $a$ in that binary group, form the vector $v_a$
+whose $x$th coordinate is $a\cdot x$, interpreted as zero
+or one in $\mathbb Z/p\mathbb Z$. The zero vector has no
+nonzero coordinates; every other $v_a$ has exactly $m/2$
+ones. Therefore
+\[
+ \ell(\Phi_m(v_a))
+ \le\frac{c(p-1)}{2p}+\varepsilon
+ <\delta.
+\]
+Two distinct vectors $v_a,v_b$ differ in exactly $m/2$
+coordinates. In each differing coordinate, a residue and
+its negative contribute a total of $c/m$ to the two
+oriented model costs. The two approximation errors give
+\[
+ \nu(\Phi_m(v_b-v_a))+
+ \nu(\Phi_m(v_a-v_b))\ge\frac c2-2\varepsilon,
+\]
+and hence
+\[
+ \ell(\Phi_m(v_b)-\Phi_m(v_a))
+ \ge\frac c4-\varepsilon>\frac{3c}{16}.
+\]
+Thus the fixed ball of radius $\delta$ contains such
+separated sets of cardinality $m$ for arbitrarily large
+$m$. It is not totally bounded. Since every neighborhood
+contains a ball of positive radius, no neighborhood of
+zero is precompact; translation gives the assertion at
+every point.
+\end{proof}
+
+This noncompactness does not itself decide exact attainment.
+The preceding construction supplies no Cauchy sequence
+of generators obtained as $\varepsilon\downarrow0$.
+The fixed-target theorem therefore does not prove
+the existence of one generator with
+$\nu(jk)=jR/p$ exactly.  Such a result would require a compatible
+perturbation or extension argument inside $K[p]$, or a separate
+compactness theorem.
+
+Multiplication by $p$ on the divisible Polish group $H$ is a
+continuous surjective homomorphism and is therefore open.
+This gives qualitative local lifting into a prescribed
+neighborhood of a selected root when its image is perturbed
+sufficiently little.  It supplies no uniform $1/p$ norm bound
+and no improvement of a cyclic cost profile while remaining
+in such a neighborhood.  No quantitative root-lifting
+assertion is used above.
+
+Similarly, Theorem~\ref{thm:abelian} concerns weighted oriented
+product costs.  It does not realize every asymmetric metric on
+a finite abelian group, and it does not extend an embedding
+while fixing a previously chosen subgroup.  The latter is the
+kind of extra property that would be needed for a universality
+or uniqueness theorem for the whole metric group.
+
+The symmetric distances in the cyclic pattern are at least
+approximately $R/2$ away from zero for every nonzero residue.
+Thus this construction should not be interpreted as convergence
+to a continuously embedded circle with its usual geodesic
+metric.  The orientation of the forward cost is essential.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem[BRTTW]{BRTTW}
+B. Blackadar, L. Robert, A. Tikuisis, A. S. Toms and W. Winter,
+\emph{An algebraic approach to the radius of comparison},
+Trans. Amer. Math. Soc. \textbf{364} (2012), 3657--3674.
+\href{https://arxiv.org/abs/1008.4024}{arXiv:1008.4024v1}.
+\bibitem[Duan]{Duan}
+H. Duan, \emph{The cohomology of projective unitary groups},
+\href{https://arxiv.org/abs/1710.09222}{arXiv:1710.09222v6},
+25 July 2024, Corollaries~5.4 and 5.5.
+\bibitem[EHT]{EHT}
+G. A. Elliott, T. M. Ho and A. S. Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322, Theorem~4.1.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\bibitem[MS]{MS}
+J. W. Milnor and J. D. Stasheff,
+\emph{Characteristic Classes}, Annals of Mathematics Studies~76,
+Princeton University Press, 1974, Chapter~14.
+\bibitem[OP]{OP}
+F. Ortus and E. Pardo,
+\emph{Monoids of intervals of simple refinement monoids and
+non-stable K-theory of multiplier algebras},
+Comm. Algebra \textbf{31} (2003), 5011--5037,
+Proposition~3.8.
+\href{https://doi.org/10.1081/AGB-120023145}{doi:10.1081/AGB-120023145}.
+\bibitem[Smooth]{Smooth}
+A. S. Toms, \emph{Comparison theory and smooth minimal
+C*-dynamics}, Comm. Math. Phys. \textbf{289} (2009), 401--433,
+Corollary~5.2.
+\href{https://arxiv.org/abs/0805.1688}{arXiv:0805.1688v1}.
+\bibitem[Toms]{Toms}
+A. S. Toms,
+\emph{On the classification problem for nuclear C*-algebras},
+Ann. of Math. (2) \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+\bibitem[TV]{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\bibitem[C]{Completion}
+\emph{A one-sided completion for constant-rank Cuntz classes:
+scalar localization and a trace-localized obstruction},
+companion proof paper, 5 November 2026,
+\href{../../explicit-comparison-models/constant_rank_cu_completion/main.pdf}{\emph{A one-sided completion for constant-rank Cuntz classes Scalar localization and a trace-localized obstruction}}.
+\bibitem[D]{Dimension}
+\emph{Covering dimension one for the Cuntz semigroups of Toms and
+Villadsen algebras: two-colour refinement and exact almost divisibility},
+companion proof paper, 5 November 2026,
+\href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+\bibitem[E]{Roots}
+\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups:
+an interval theorem and coherent rational roots},
+companion proof paper, 5 November 2026,
+\href{../../roots-and-thin-classes/exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}.
+\bibitem[G]{Group}
+\emph{The abstract multiplier $K_0$ group of a nonregular
+Villadsen algebra}, companion proof paper, 5 November 2026,
+\href{../canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier K\_0 group of a nonregular Villadsen algebra Thin Cuntz classes, completeness, and maximal divisible torsion}}.
+\bibitem[N]{Nonunique}
+\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for
+Villadsen algebras of the first type: exact soft roots and a
+solution of Problem 16.3},
+companion proof paper, 5 November 2026,
+\href{../../../manuscripts/jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}}.
+\bibitem[S]{Strip}
+\emph{An exact constant-rank strip in the Cuntz semigroup of a
+Toms cube system: supersoft elements and ambient compact containment},
+companion proof paper, 5 November 2026,
+\href{../../explicit-comparison-models/supersoft_strip_cube_systems/main.pdf}{\emph{An exact constant-rank strip in the Cuntz semigroup of a Toms cube system Supersoft elements and ambient compact containment}}.
+\end{thebibliography}\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

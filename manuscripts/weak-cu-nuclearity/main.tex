@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Weak Cuntz nuclearity and tensor ideal lattices}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A C*-algebra is nuclear if and only if its maximal and minimal tensor products have abstractly isomorphic Cuntz semigroups for every coefficient algebra. It suffices to test isomorphism of ideal lattices for simple coefficients. A free-product construction gives a separating ideal-lattice cardinal invariant for every nonnuclear algebra,\allowbreak{} including nonunital and nonseparable cases. The quantifier over all coefficient algebras is part of the theorem.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Equality of the canonical maximal and minimal tensor norms is the familiar nuclearity criterion. Weak Cuntz nuclearity permits an arbitrary isomorphism of the resulting semigroups,\allowbreak{} so a norm gap alone is insufficient. The proof amplifies one separable norm witness into many ideals of a simple free-product coefficient. The minimum size of an ideal π-base distinguishes the two tensor products without asking an isomorphism to respect the canonical quotient. For separable input the general construction can require a nonseparable coefficient; the separable-coefficients-only assertion is a separate question.
+
+\section{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}\hypertarget{result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{}\label{result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}
+
+For every C*-algebra A,\allowbreak{} the following are equivalent: A is nuclear,\allowbreak{} and for every C*-algebra B there is an abstract Cu-isomorphism Cu(A⊗\allowbreak{}max B)≅\allowbreak{}Cu(A⊗\allowbreak{}min B). In the latter assertion it suffices that the two closed ideal lattices be isomorphic for every simple B. The proof applies to nonunital and nonseparable A. For an arbitrary separable A the separating coefficient in the general proof has density ℵ₁. Restricting the quantified coefficients to separable B is a different assertion.
+
+Ivanescu and Kučerovský define weak Cu-nuclearity with an unmarked isomorphism for every C*-algebra B. They distinguish this from the canonical comparison,\allowbreak{} and obtain nuclearity for algebras with finitely many ideals. The proof below addresses the full quantifier in their Definition 1. It makes no use of Question 5 concerning the specific reduced free-group coefficient. \href{https://nyjm.albany.edu/j/2021/27-36v.pdf}{Ivanescu--Kučerovský,\allowbreak{} Definition 1 and Corollaries 6--7}
+
+\subsection{The order invariant on the minimal product}\hypertarget{the-order-invariant-on-the-minimal-product}{}\label{the-order-invariant-on-the-minimal-product}
+
+For a nonzero C*-algebra C write π(C) for the least cardinality of a family of nonzero closed two-sided ideals such that every nonzero ideal contains one of the family. This is the π-weight of the ideal lattice,\allowbreak{} equivalently the minimum size of a π-base of the open subsets of the primitive ideal space. An isomorphism of ideal lattices preserves this cardinal by its definition. A Cu isomorphism induces an isomorphism of the full lattices of closed ideals: send I to Cu(I),\allowbreak{} and recover an ideal from its stabilized positive elements. Suprema of increasing sequences express norm closure in the reverse correspondence. This holds for arbitrary C,\allowbreak{} without a countable-generation restriction on the ideals themselves. \href{https://arxiv.org/abs/0710.5800}{Ciuperca--Robert--Santiago} · \href{https://www.math.chalmers.se/~gardella/Docs/Cuntz.pdf}{Gardella--Perera,\allowbreak{} §5}
+
+For every nonzero simple B one has π(A⊗\allowbreak{}min B)=\allowbreak{}π(A). Indeed every nonzero ideal in the minimal tensor product contains a nonzero positive elementary tensor a⊗\allowbreak{}b by Kirchberg's slice lemma. It therefore contains the closed rectangular ideal Id(a)⊗\allowbreak{}B,\allowbreak{} since Id(b)=\allowbreak{}B. A π-base for A gives a π-base of such rectangles. Conversely choose one such rectangle inside each member of a π-base of the product. Testing that family on I⊗\allowbreak{}B and slicing an elementary tensor on the B-coordinate shows its first-coordinate ideals form a π-base for A. The slice lemma holds without separability assumptions. Alternatively apply its separable case to separable factor subalgebras containing a chosen nonzero positive in the given ideal,\allowbreak{} using injectivity of the spatial norm on subalgebras. \href{https://doi.org/10.1007/978-3-662-04825-2}{Rørdam--Størmer,\allowbreak{} Classification of nuclear C*-algebras,\allowbreak{} Lemma 4.1.9}
+
+In particular π(A)≤\allowbreak{}max(ℵ₀,\allowbreak{}dens A). Given a norm-dense family of positive elements,\allowbreak{} the nonzero rational positive cutoffs of that family generate an order-dense family of ideals. If a positive a in such an ideal I is nonzero,\allowbreak{} choose b in the fixed family sufficiently close to a,\allowbreak{} and a positive rational ε with ‖a−b‖\textless ε\textless‖b‖. Then (b−ε)₊ lies in I and is nonzero.
+
+\subsection{Producing the simple coefficient without a universal detector}\hypertarget{producing-the-simple-coefficient-without-a-universal-detector}{}\label{producing-the-simple-coefficient-without-a-universal-detector}
+
+Suppose A is nonnuclear. By the tensor-norm characterization there is an algebra C and a finite sum in A⊙C with maximal norm strictly larger than its minimal norm. Unitize C if necessary; an ideal embeds isometrically for the maximal tensor product as well as the minimal one. Let D be the unital separable subalgebra generated by the finitely many coefficients and the unit. Maximal functoriality on the inclusion can only decrease its norm when going from D into C,\allowbreak{} and the minimal inclusion is isometric. Thus the gap persists against D. This step uses neither exactness of A nor any result about its opposite algebra.
+
+Choose a faithful state σ on D and let P=\allowbreak{}D⊗\allowbreak{}C(𝕋) with state ρ=\allowbreak{}σ⊗\allowbreak{}Haar. The inclusion D→\allowbreak{}P splits by the state slice. Completely positive contractions tensor with \(id_{A}\) for both norms,\allowbreak{} so A⊗\allowbreak{}max P→\allowbreak{}A⊗\allowbreak{}min P also has nonzero kernel. For the maximal norm this functoriality follows equally from the commuting Stinespring construction,\allowbreak{} which dilates a completely positive map into a commutant together with the commuting representation. The circle coordinate z gives a centered Haar unitary in the centralizer of ρ.
+
+For an infinite cardinal κ\textgreater π(A),\allowbreak{} let B be the reduced free product of κ copies (\(P_{i}\),\allowbreak{}\(ρ_{i}\)) of (P,\allowbreak{}ρ). For each subset R of the indices let \(B_{R}\) denote its subproduct,\allowbreak{} taking \(B_{∅}\)=\allowbreak{}ℂ. There is a unital completely positive conditional expectation \(E_{R}\):B→\allowbreak{}\(B_{R}\). On a reduced centered word it fixes the word if all letters are from R,\allowbreak{} and kills it otherwise. Concretely compress the free Fock representation to the subspace of tensors whose indices all lie in R. Compression of each reduced word has precisely the stated value,\allowbreak{} so the conditional expectation lands in \(B_{R}\) and splits its inclusion. \href{https://arxiv.org/abs/math/9911012}{Blanchard--Dykema,\allowbreak{} reduced product embeddings}
+
+Every subproduct on two or more finite legs is simple by the centralizer form of the reduced free-product simplicity theorem,\allowbreak{} grouping the first leg against the other legs and using z in one and z,\allowbreak{}z² in another. Grouping preserves the states,\allowbreak{} and these unitaries centralize the grouped free-product state by reduced-word evaluation. Arbitrarily many legs give a directed union of these unital simple subproducts. Its closure is simple: a nonzero positive in a closed ideal yields a nonzero cutoff from a sufficiently close finite-stage positive,\allowbreak{} and that cutoff generates the unit. This proof permits a nontracial σ. \href{https://journals.msp.org/mscand/article/download/857/856}{Avitzour's simplicity theorem, discussed in Dykema,\allowbreak{} introduction} · \href{https://arxiv.org/abs/2510.24675}{Flores--Klisse--\'O~Cobhthaigh--Pagliero, Selfless reduced free products and graph products of C*-algebras, Theorem~A and Corollary~B}
+
+\subsection{The calculation on different free factors}\hypertarget{the-calculation-on-different-free-factors}{}\label{the-calculation-on-different-free-factors}
+
+Fix an index i∉R and fixed finite words r,\allowbreak{}s in the algebraic free-product letters. The bounded linear map T:\(P_{i}\)→\allowbreak{}\(B_{R}\) given by T(t)=\allowbreak{}\(E_{R}\)(rts) has finite rank. To verify this,\allowbreak{} expand the fixed letters into centered parts plus scalar multiples of the unit,\allowbreak{} and reduce products of consecutive letters with the same index by the same two-term expansion. In every resulting term exactly one possible letter still depends on t,\allowbreak{} or one scalar factor depends on it. Any surviving nonscalar variable letter belongs to \(P_{i}\),\allowbreak{} because reduction into a single letter only multiplies elements of the same copy. \(E_{R}\) kills the entire reduced word containing that letter. Every surviving contribution therefore consists of one bounded scalar linear functional of t (obtained from \(ρ_{i}\) and fixed left or right multiples and sums) times a fixed product of letters of R. The finite expansion works with arbitrary repeated appearances of i or R in r,\allowbreak{}s. It requires no uniform bound on the ranks as the lengths of the words change.
+
+Let \(N_{i}\) be the nonzero closed kernel of A⊗\allowbreak{}max \(P_{i}\)→\allowbreak{}A⊗\allowbreak{}min \(P_{i}\). The inclusion A⊗\allowbreak{}max \(P_{i}\)→\allowbreak{}A⊗\allowbreak{}max B is isometric by its completely positive retraction,\allowbreak{} even when A is nonunital. Write \(J_{i}\) for the ideal it generates in A⊗\allowbreak{}max B. If i∉R,\allowbreak{} then (\(id_{A}\)⊗\allowbreak{}\(E_{R}\))(\(J_{i}\))=\allowbreak{}0. Indeed,\allowbreak{} write T(t)=\allowbreak{}\(Σ_{l}\) \(ω_{l}\)(t)\(d_{l}\) as above. Each slice \(id_{A}\)⊗\allowbreak{}\(ω_{l}\) factors through A⊗\allowbreak{}min \(P_{i}\),\allowbreak{} and hence vanishes on \(N_{i}\). Multiplication a↦\allowbreak{}a⊗\allowbreak{}\(d_{l}\) is bounded into A⊗\allowbreak{}max \(B_{R}\). Therefore \(id_{A}\)⊗\allowbreak{}T annihilates \(N_{i}\). This proves the assertion on the sandwich (a⊗\allowbreak{}r)\(N_{i}\)(a′⊗\allowbreak{}s),\allowbreak{} including arbitrary coefficients from A on either side. Such sandwiches span the generated ideal densely,\allowbreak{} by approximating the outer elements in maximal norm and using an approximate unit when necessary. The fixed map \(id_{A}\)⊗\allowbreak{}\(E_{R}\) is contractive,\allowbreak{} so taking the closure preserves vanishing.
+
+The stronger finite-support statement is useful. Every nonzero z∈\allowbreak{}A⊗\allowbreak{}max B belongs to at most finitely many \(J_{i}\). Choose a finite-word approximant z₀ with ‖z−z₀‖\textless‖z‖/3. All its legs lie in a finite R and \(E_{R}\) fixes z₀. Thus ‖(\(id_{A}\)⊗\allowbreak{}\(E_{R}\))(z)‖\textgreater0. The previous paragraph gives z∉\(J_{i}\) for every i outside R. This argument only uses a finite approximation to z.
+
+\subsection{The cardinal separation}\hypertarget{the-cardinal-separation}{}\label{the-cardinal-separation}
+
+Let ℱ be an ideal π-base of A⊗\allowbreak{}max B. For each nonzero member L choose \(z_{L}\)∈\allowbreak{}L with \(z_{L}\)≠\allowbreak{}0. Since each \(J_{i}\) is nonzero,\allowbreak{} it contains a member L of ℱ. A given L can serve only finitely many i,\allowbreak{} by the finite-support statement for \(z_{L}\). Covering κ by these finite sets proves \textbar ℱ\textbar≥\allowbreak{}κ. Consequently π(A⊗\allowbreak{}max B)≥\allowbreak{}κ\textgreater π(A⊗\allowbreak{}min B)=\allowbreak{}π(A). In particular there is no ideal-lattice isomorphism and no Cu-isomorphism. The converse for nuclear A follows immediately from equality of the two C*-tensor norms. The zero algebra satisfies the conclusion directly.
+
+This proof does not require the \(J_{i}\) to be disjoint,\allowbreak{} nor does it use possible differences between prime and primitive ideals in nonseparable algebras. It uses only the order relation between nonzero closed ideals. The coefficient need not be separable in the definition under consideration. For nonnuclear A with finite ideal π-weight,\allowbreak{} the same proof works with κ=\allowbreak{}ℵ₀ and gives a separable simple witness,\allowbreak{} even if A itself has infinitely many ideals.
+
+The optional uniform-coefficient refinement is preserved in the supplementary nuclearity notes. It is not needed for the theorem proved here.
+
+\begin{thebibliography}{99}
+\bibitem{IK}
+C.~Ivanescu and D.~Ku\v{c}erovsk\'y,
+\emph{$\mathrm{Cu}$-nuclearity implies LLP and exactness},
+New York Journal of Mathematics 27 (2021), 918--922.
+\url{https://nyjm.albany.edu/j/2021/27-36.html}.
+See Definition 1 and Corollaries 6--7 for the prior nuclearity results.
+
+\bibitem{FKOP}
+F.~Flores, M.~Klisse, M.~\'O Cobhthaigh and M.~Pagliero,
+\emph{Selfless reduced free products and graph products of $C^*$-algebras}, preprint.
+\url{https://arxiv.org/abs/2510.24675}.
+The centralizer criterion used here is Theorem A and Corollary B.
+
+\bibitem{RSbook}
+M.~R{\o}rdam and E.~St{\o}rmer,
+\emph{Classification of Nuclear $C^*$-Algebras. Entropy in Operator Algebras},
+Encyclopaedia of Mathematical Sciences 126, Springer, 2002.
+The slice lemma is Lemma 4.1.9 in R{\o}rdam's contribution.
+\url{https://doi.org/10.1007/978-3-662-04825-2}.
+
+\bibitem{BD}
+E.~Blanchard and K.~Dykema, \emph{Embeddings of reduced free products of operator algebras},
+Pacific Journal of Mathematics 199 (2001), 1--19.
+\url{https://arxiv.org/abs/math/9911012}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

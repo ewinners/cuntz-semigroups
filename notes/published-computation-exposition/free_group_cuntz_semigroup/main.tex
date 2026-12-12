@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\LAff}{LAff}
+\DeclareMathOperator{\QT}{QT}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+
+\title{The Cuntz semigroup of a reduced free-group algebra\newline
+\large An exposition of the published solution to Gardella--Perera Problem 16.4}
+\author{}
+\date{December 2026}
+
+\bibcite{AGKEP}{AGKEP}
+\bibcite{APTV}{APTV}
+\bibcite{BT}{BT}
+\bibcite{DHR}{DHR}
+\bibcite{GP}{GP}
+\bibcite{Haagerup}{H}
+\bibcite{Powers}{P}
+\bibcite{PV}{PV}
+\bibcite{Rieffel}{R}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+For every integer $n\geq2$, the unit-scaled Cuntz semigroup of
+$A_n=C_r^*(\F_n)$ is the ordered semigroup consisting of compact classes
+$c_m$ for $m\in\N_0$ and soft classes $s_t$ for $t\in(0,\infty]$.
+There is one zero, namely $c_0$, and the unit is $c_1$.
+The mixed order is $c_m\leq s_t$ precisely when $m<t$, and
+$s_t\leq c_m$ precisely when $t\leq m$.
+We give all operations, increasing suprema, and the way-below relation,
+and derive the model from the strict-comparison theorem of Amrutam,
+Gao, Kunnawalkam Elayavalli, and Patchell, together with the classical
+$K$-theory and stable-rank calculations. Their work already resolves
+Gardella--Perera Problem~16.4. This article is an exposition of that
+published solution, with an explicit verification of rank realization
+and of the resulting semigroup formulas; it makes no claim of a new
+strict-comparison theorem.
+\end{abstract}
+
+
+
+\section{The problem and the complete model}
+
+Gardella--Perera ask for the Cuntz semigroup of $C_r^*(\F_n)$, $n\geq2$,
+and, as a weaker question, whether it is almost unperforated
+\cite[Problem~16.4]{GP}. Amrutam--Gao--Kunnawalkam Elayavalli--Patchell
+prove strict comparison for all these algebras
+\cite[Theorem~A]{AGKEP}; their Section~1.3 explains the resulting
+solution of that problem, and their Theorem~D states the model for
+$n=2$. The same calculation applies to every finite $n\geq2$.
+
+We use the following explicit notation to distinguish projection classes
+from real-valued classes. Put
+\[
+ S=\{c_m:m\in\N_0\}\;\sqcup\;
+   \{s_t:t\in(0,\infty]\}.
+\]
+The element $c_0$ is the zero, and there is no separate symbol $s_0$.
+Addition is defined by
+\begin{equation}\hypertarget{eq:addition}{}\label{eq:addition}
+ c_m+c_k=c_{m+k},\qquad
+ c_m+s_t=s_{m+t},\qquad
+ s_t+s_u=s_{t+u},
+\end{equation}
+with the usual convention $t+\infty=\infty$. The order is
+\begin{equation}\hypertarget{eq:order}{}\label{eq:order}
+ \begin{aligned}
+ c_m\leq c_k&\ \Longleftrightarrow\ m\leq k,&
+ s_t\leq s_u&\ \Longleftrightarrow\ t\leq u,\\
+ c_m\leq s_t&\ \Longleftrightarrow\ m<t,&
+ s_t\leq c_m&\ \Longleftrightarrow\ t\leq m.
+ \end{aligned}
+\end{equation}
+In particular, $s_m<c_m$ for every positive integer $m$.
+
+\begin{theorem}[Published computation, in explicit notation]\hypertarget{thm:main}{}\label{thm:main}
+For every integer $n\geq2$, there is a Cu-isomorphism
+\[
+ \Phi_n:\Cu\bigl(C_r^*(\F_n)\bigr)\longrightarrow S
+\]
+which sends $[1_{A_n}]$ to $c_1$.
+If $p$ is a projection in $A_n\otimes\K$, then
+$\Phi_n([p])=c_{(\tau_n\otimes\Tr)(p)}$.
+If a class $[a]$ is not represented by a projection, then
+\[
+ \Phi_n([a])=s_{d_{\tau_n}(a)},\qquad
+ d_{\tau_n}(a)=\lim_{j\to\infty}
+                  (\tau_n\otimes\Tr)(a^{1/j}),
+\]
+where $\tau_n$ is the canonical normalized trace and the positive
+representative may be taken to be a contraction.
+The addition and order on $S$ are \eqref{eq:addition} and
+\eqref{eq:order}. Its increasing suprema and way-below relation are
+described in Section~\ref{sec:cu}.
+\end{theorem}
+
+The two classes $s_m$ and $c_m$ have the same dimension-function value
+$m$, but only $c_m$ is compact. Thus the real parameter alone is not
+the full invariant of an individual positive element.
+
+\section{The published inputs and their application}
+
+For a $C^*$-algebra $A$, the semigroup $\Cu(A)$ consists of Cuntz
+equivalence classes of positive elements of $A\otimes\K$.
+The relation $a\precsim b$ means that a sequence $v_j$ satisfies
+$v_j^*bv_j\to a$ in norm. Addition comes from orthogonal sum, and
+$[a]=\sup_{\eps>0}[(a-\eps)_+]$.
+An element $x$ is compact when $x\ll x$, where $x\ll y$ means that
+every increasing sequence whose supremum dominates $y$ has a term
+dominating $x$. Projection classes are compact. In the stably finite
+stable-rank-one setting used below, the compact classes are precisely the projection
+classes; these form the Murray--von Neumann semigroup $V(A)$.
+
+\begin{theorem}[Amrutam--Gao--Kunnawalkam Elayavalli--Patchell]
+\hypertarget{thm:published}{}\label{thm:published}
+For each integer $n\geq2$, $A_n=C_r^*(\F_n)$ has strict comparison:
+for $a,b\in(A_n\otimes\K)_+$,
+\[
+ d_{\tau_n}(a)<d_{\tau_n}(b)\quad\Longrightarrow\quad a\precsim b.
+\]
+\end{theorem}
+
+This is \cite[Theorem~A]{AGKEP}, used here as a proved theorem.
+The substantial argument establishing it is in that paper.
+
+The remaining structural facts are classical.
+Powers' simplicity and unique-trace result gives a simple algebra $A_n$
+whose unique normalized trace is
+\[
+ \tau_n(\lambda_g)=
+ \begin{cases}1,&g=e,\\0,&g\ne e.\end{cases}
+\]
+See \cite{Powers} and the discussion in \cite[Section~1.2]{AGKEP}.
+The trace is faithful. Its matrix amplifications show that $A_n$ is
+stably finite: a nonzero projection cannot have trace zero, whereas a
+projection equivalent to a proper subprojection would force such a
+trace-zero difference. The algebra is separable, unital, infinite
+dimensional, and exact. The stable-rank theorem of
+Dykema--Haagerup--R\o rdam gives stable rank one \cite{DHR}.
+Pimsner--Voiculescu compute
+\begin{equation}\hypertarget{eq:k0}{}\label{eq:k0}
+ K_0(A_n)\cong\Z,\qquad [1_{A_n}]\longmapsto1
+ \cite{PV}.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:projections}{}\label{lem:projections}
+The trace identifies $V(A_n)$ with $\N_0$, and the projection of
+trace $m$ is Murray--von Neumann equivalent to $1_{M_m(A_n)}$.
+\end{lemma}
+
+\begin{proof}
+The map induced by the trace on the group in \eqref{eq:k0} is the
+inclusion $\Z\hookrightarrow\mathbb R$, since it takes the unit to
+one. Hence every projection has a nonnegative integral trace, and
+every such integer occurs on a matrix unit projection.
+Stable rank one gives cancellation of projections \cite{Rieffel},
+so $V(A_n)\to K_0(A_n)$ is injective. A projection of trace $m$
+has the same $K_0$-class as $1_{M_m(A_n)}$ and therefore is
+equivalent to it. Faithfulness treats $m=0$.
+The order is the usual order on $\N_0$, because the difference
+of two nonnegative integral ranks is represented by the corresponding
+trivial projection exactly when that difference is nonnegative.
+\end{proof}
+
+Exactness and Haagerup's theorem identify normalized quasitraces with
+tracial states \cite{Haagerup}, so $\QT(A_n)=\{\tau_n\}$.
+The strict-comparison theorem therefore also yields pureness by
+Antoine--Perera--Thiel--Vilalta
+\cite[Theorem~5.13 and Example~5.14]{APTV}.
+The rank description for a simple finite pure algebra is
+\begin{equation}\hypertarget{eq:rank-model}{}\label{eq:rank-model}
+ \Cu(A_n)\cong V(A_n)\sqcup
+                   \LAff(\QT(A_n))_{++}.
+\end{equation}
+Here the second term consists of strictly positive extended-valued
+lower semicontinuous affine functions. For a one-point trace simplex
+it is $(0,\infty]$.
+This is the description used in \cite[Section~1.3]{AGKEP}.
+Brown--Toms' rank-description theorem
+\cite[Theorem~2.6]{BT} supplies the ordered-semigroup identification
+once bounded strictly positive ranks are realized. We verify that
+condition directly for $A_n$ in the next section, and also verify
+the comparisons which give the mixed order.
+
+\section{Rank realization and comparison}
+
+Fix a free generator $g$ and put $u=\lambda_g\in A_n$.
+The copy $C^*(u)$ is canonically isomorphic to $C(\T)$, and
+$\tau_n$ restricts to normalized Haar measure $\mu$ on $\T$.
+Indeed, all nonconstant integer powers of $u$ have trace zero,
+which characterizes that measure.
+For $0<\alpha<1$, choose an open arc $U_\alpha\subset\T$ of
+measure $\alpha$; for $\alpha=1$, use $U_1=\T\setminus\{1\}$.
+Choose a nonnegative continuous function $f_\alpha$ which is
+positive exactly on $U_\alpha$. For example, the distance to the
+closed complement has this property. Functional calculus gives
+\begin{equation}\hypertarget{eq:haar-rank}{}\label{eq:haar-rank}
+ d_{\tau_n}(f_\alpha(u))=\mu(U_\alpha)=\alpha.
+\end{equation}
+For every $\eps>0$ its cutoff has strictly smaller rank than
+$\alpha$: the part of $U_\alpha$ on which
+$0<f_\alpha\leq\eps$ has positive Haar measure whenever the
+cutoff is nonzero, and the assertion is immediate for a zero cutoff.
+Consequently $[f_\alpha(u)]$ is not compact. Otherwise compactness
+and the cutoff-supremum formula would make the class equal to one
+of its cutoffs, contradicting the rank inequality.
+
+Given finite $t>0$, take an integer $k\geq t$ and set
+$\alpha=t/k\in(0,1]$. The direct sum of $k$ copies of
+$f_\alpha(u)$ has rank $t$, and the same strict cutoff inequality
+shows that its class is noncompact. The positive diagonal element
+\[
+ b=\bigoplus_{j=1}^{\infty}2^{-j}f_1(u)
+       \ \in A_n\otimes\K
+\]
+has rank $\infty$. Thus every soft parameter in $(0,\infty]$
+is realized, including the strictly positive bounded ranks required
+by \cite[Theorem~2.6]{BT}.
+
+For completeness, the comparison argument in this monotracial
+case can be given directly. Two elementary cutoff facts account
+for the strictness in \eqref{eq:order}.
+
+\begin{lemma}\hypertarget{lem:cutoff}{}\label{lem:cutoff}
+Let $a\in(A_n\otimes\K)_+$ have a class which is not a
+projection class. For every $\eps>0$,
+\[
+ d_{\tau_n}((a-\eps)_+)<d_{\tau_n}(a).
+\]
+The left side is finite even when the right side is infinite.
+\end{lemma}
+
+\begin{proof}
+Every positive element in the stabilization is a norm limit of
+positive elements in finite matrix corners. The usual perturbation
+comparison for cutoffs therefore puts $[(a-\eps)_+]$ below a
+finite matrix-unit class; its dimension-function value is finite.
+
+Suppose now that $d_{\tau_n}(a)<\infty$. If zero were absent
+from the spectrum of $a$, or isolated in it, functional calculus
+would make $a$ Cuntz equivalent to its support projection in
+$A_n\otimes\K$. Thus zero is a nonisolated spectral point.
+For each $\eps>0$, there is a nonzero nonnegative continuous
+function $h$ supported in $(0,\eps)$ with $h(a)\ne0$.
+The classes of $h(a)$ and $(a-\eps)_+$ are orthogonal and
+their sum is below $[a]$. Faithfulness of the trace gives
+$d_{\tau_n}(h(a))>0$, so
+\[
+ d_{\tau_n}((a-\eps)_+)+d_{\tau_n}(h(a))
+ \leq d_{\tau_n}(a)<\infty.
+\]
+This proves strictness. If $d_{\tau_n}(a)=\infty$, the
+previous finite-corner observation already proves it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:projections} identifies all projection classes with
+the $c_m$. Faithfulness implies that every nonzero positive class
+has positive rank. All positive extended ranks are realized by
+the noncompact elements constructed above.
+
+Let $a$ and $b$ represent nonprojection classes of ranks $t$ and
+$u$, respectively. If $t\leq u$, then
+Lemma~\ref{lem:cutoff} and strict comparison give
+$[(a-\eps)_+]\leq[b]$ for every $\eps>0$.
+Taking the supremum yields $[a]\leq[b]$. Conversely,
+comparison implies the inequality of dimension functions.
+In particular, two nonprojection classes with the same rank
+coincide, and the order on those classes is precisely the usual
+extended-real order.
+
+If $p$ is a projection of rank $m$, the same cutoff argument
+shows $[a]\leq[p]$ whenever $t\leq m$; the reverse necessity
+follows by evaluating the trace. Strict comparison gives
+$[p]\leq[a]$ when $m<t$. Conversely, if $[p]\leq[a]$,
+compactness of $[p]$ puts it below $[(a-\eps)_+]$ for some
+$\eps>0$. Lemma~\ref{lem:cutoff} then gives $m<t$.
+The zero projection satisfies the same formula because $t>0$.
+This proves every order relation in \eqref{eq:order} and shows
+that $\Phi_n$ is an order isomorphism.
+
+Orthogonal sums add dimension functions. A sum with a nonprojection
+class remains noncompact. To see this without a cancellation
+assumption on arbitrary positive classes, if a sum had compact
+class, the cutoff-supremum formula would make it equal to a cutoff.
+Its rank would be finite, since it would be a projection class by
+Lemma~\ref{lem:projections}. The nonprojection summand has a
+strict rank loss under every cutoff by
+Lemma~\ref{lem:cutoff}, whereas the other summand cannot gain
+rank. Equality with a cutoff is therefore impossible.
+For an infinite-rank sum, compactness is already impossible
+because all projection ranks are finite.
+It follows that orthogonal sum gives exactly
+\eqref{eq:addition}.
+
+Finally, an order isomorphism preserves all existing increasing
+suprema, and preserves the way-below relation defined from those
+suprema. Thus $\Phi_n$ is a Cu-isomorphism, and it sends the
+unit to $c_1$ by construction.
+\end{proof}
+
+\section{Suprema, compact containment, and almost unperforation}
+\hypertarget{sec:cu}{}\label{sec:cu}
+
+Define the numerical rank $r:S\to[0,\infty]$ by
+$r(c_m)=m$ and $r(s_t)=t$. Suppose that $(x_j)$ is increasing
+and let $R=\sup_j r(x_j)$. If $R=0$, its supremum is $c_0$.
+If $R$ is a positive integer and the sequence contains $c_R$,
+its supremum is $c_R$; in that case the sequence is eventually
+constant. In every other case with $R>0$, its supremum is
+$s_R$, with $s_\infty$ understood when $R=\infty$.
+
+To verify the only potentially delicate case, suppose no term
+is $c_R$. Every term is then below $s_R$ by
+\eqref{eq:order}. An upper bound must have rank at least $R$;
+any upper bound of rank exactly $R$ is either $s_R$ or
+$c_R$, and $s_R\leq c_R$. This proves minimality.
+For $R=\infty$, the only possible upper bound is
+$s_\infty$.
+
+The full way-below relation is
+\begin{equation}\hypertarget{eq:way-below}{}\label{eq:way-below}
+ \begin{aligned}
+ c_m\ll c_k&\ \Longleftrightarrow\ m\leq k,&
+ c_m\ll s_t&\ \Longleftrightarrow\ m<t,\\
+ s_t\ll c_m&\ \Longleftrightarrow\ t\leq m,&
+ s_t\ll s_u&\ \Longleftrightarrow\ t<u.
+ \end{aligned}
+\end{equation}
+For the last formula $t$ is necessarily finite whenever $t<u$;
+in particular $s_\infty\not\ll s_\infty$.
+Indeed, each $c_m$ is compact by the supremum description, so
+compactness gives the first three formulas directly from the
+order. For the fourth, a strict numerical gap forces any increasing
+sequence with supremum at least $s_u$ to have a term of rank
+strictly greater than $t$. Conversely, $s_t$ is not way below
+itself, since it is the supremum of $s_{t_j}$ with
+$t_j\uparrow t$ and $t_j<t$; for $t=\infty$, take $t_j=j$.
+The order excludes $t>u$.
+
+\begin{corollary}\hypertarget{cor:almost}{}\label{cor:almost}
+For every $n\geq2$, $\Cu(A_n)$ is almost unperforated:
+\[
+ (k+1)x\leq ky\quad\Longrightarrow\quad x\leq y
+ \qquad(k\in\N,\ k\geq1).
+\]
+\end{corollary}
+
+\begin{proof}
+Work in the model $S$. The assertions with $x=0$ or
+$y=s_\infty$ are immediate, and $y=0$ forces $x=0$.
+In the remaining case write $a=r(x)>0$ and
+$b=r(y)<\infty$. The displayed hypothesis implies
+$(k+1)a\leq kb$, hence $a<b$.
+Every pair of classes with strictly increasing finite numerical
+ranks is ordered in that direction by \eqref{eq:order}.
+Therefore $x\leq y$.
+\end{proof}
+
+The unit-scaled model is independent of $n\geq2$.
+It has the same compact/soft description as $\Cu(\mathcal Z)$
+\cite{GP}.
+This statement identifies a Cuntz-semigroup invariant; the proof
+uses the strict-comparison theorem and does not require
+$\mathcal Z$-stability of the reduced group algebra.
+Theorem~\ref{thm:main}, together with
+\eqref{eq:addition}, \eqref{eq:order}, and
+\eqref{eq:way-below}, supplies the full computation requested
+in Problem~16.4, and Corollary~\ref{cor:almost} answers its
+weaker comparison question as well.
+
+\section*{References}
+
+\noindent\hypertarget{cite.AGKEP}{\textbf{[AGKEP]}}
+T.~Amrutam, D.~Gao, S.~Kunnawalkam Elayavalli, and G.~Patchell,
+\emph{Strict comparison in reduced group $C^*$-algebras},
+Invent. Math. \textbf{242} (2025), 639--657.
+\href{https://doi.org/10.1007/s00222-025-01366-5}{doi:10.1007/s00222-025-01366-5}.
+\href{https://arxiv.org/abs/2412.06031}{arXiv:2412.06031}.
+
+\medskip
+\noindent\hypertarget{cite.APTV}{\textbf{[APTV]}}
+R.~Antoine, F.~Perera, H.~Thiel, and E.~Vilalta,
+\emph{Pure $C^*$-algebras}, preprint, version~3, December 2024.
+\href{https://arxiv.org/abs/2406.11052}{arXiv:2406.11052}.
+
+\medskip
+\noindent\hypertarget{cite.BT}{\textbf{[BT]}}
+N.~P.~Brown and A.~S.~Toms,
+\emph{Three applications of the Cuntz semigroup},
+Int. Math. Res. Not. IMRN (2007), Art.~ID rnm068, 14~pp.
+\href{https://doi.org/10.1093/imrn/rnm068}{doi:10.1093/imrn/rnm068}.
+
+\medskip
+\noindent\hypertarget{cite.DHR}{\textbf{[DHR]}}
+K.~J.~Dykema, U.~Haagerup, and M.~R\o rdam,
+\emph{The stable rank of some free product $C^*$-algebras},
+Duke Math. J. \textbf{90} (1997), 95--121.
+\href{https://arxiv.org/abs/funct-an/9608001}{arXiv:funct-an/9608001}.
+
+\medskip
+\noindent\hypertarget{cite.GP}{\textbf{[GP]}}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\medskip
+\noindent\hypertarget{cite.Haagerup}{\textbf{[H]}}
+U.~Haagerup, \emph{Quasitraces on exact $C^*$-algebras are traces},
+C.~R.~Math. Acad. Sci. Soc. R. Can. \textbf{36} (2014), 67--92.
+
+\medskip
+\noindent\hypertarget{cite.Powers}{\textbf{[P]}}
+R.~T.~Powers,
+\emph{Simplicity of the $C^*$-algebra associated with the free group
+on two generators}, Duke Math. J. \textbf{42} (1975), 151--156.
+\href{https://doi.org/10.1215/S0012-7094-75-04213-1}{doi:10.1215/S0012-7094-75-04213-1}.
+
+\medskip
+\noindent\hypertarget{cite.PV}{\textbf{[PV]}}
+M.~Pimsner and D.~Voiculescu,
+\emph{$K$-groups of reduced crossed products by free groups},
+J. Operator Theory \textbf{8} (1982), 131--156.
+\href{https://imar.ro/~increst/1981/62_1981.pdf}{Authors' preprint}.
+
+\medskip
+\noindent\hypertarget{cite.Rieffel}{\textbf{[R]}}
+M.~A.~Rieffel,
+\emph{Dimension and stable rank in the $K$-theory of $C^*$-algebras},
+Proc. London Math. Soc. (3) \textbf{46} (1983), 301--333.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

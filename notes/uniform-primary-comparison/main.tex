@@ -1,0 +1,960 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont{Noto Serif}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\newunicodechar{≪}{\ensuremath{\ll}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊗}{\ensuremath{\otimes}}
+\newunicodechar{⊕}{\ensuremath{\oplus}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{∞}{\ensuremath{\infty}}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb Z}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb R}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb C}}
+\newunicodechar{𝒵}{\ensuremath{\mathcal Z}}
+\newunicodechar{𝒦}{\ensuremath{\mathcal K}}
+\newunicodechar{𝒪}{\ensuremath{\mathcal O}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb Q}}
+\newunicodechar{𝒬}{\ensuremath{\mathcal Q}}
+\newunicodechar{≅}{\ensuremath{\cong}}
+\newunicodechar{ᑫ}{\ensuremath{^{q}}}
+\newunicodechar{≰}{\ensuremath{\nleq}}
+\newunicodechar{⋯}{\ensuremath{\cdots}}
+\newunicodechar{∖}{\ensuremath{\setminus}}
+\usepackage{xurl}
+\usepackage{seqsplit}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Uniform geometric primary comparison and literal factorial restrictions},
+  pdfauthor={Gardella--Perera research program},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Uniform geometric primary comparison and literal factorial
+restrictions}
+\author{}
+\date{December 2026}
+
+\setcounter{tocdepth}{1}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Organization}\hypertarget{editorial-orientation}{}\label{editorial-orientation}
+
+The geometric comparison used by the cofinal nonpositivity theorem is
+preserved here together with the literal system and bundle-preserving
+restrictions. The companion computational archive supplies the finite
+stage-five primary. The proof of the infinite tail appears in the
+positive-cones manuscript; the uniform geometric theorem alone does not
+assert uniform algebraic vanishing.
+
+
+
+\section{Uniform actual primary and even-rank surface characteristic
+comparisons}\hypertarget{uniform-actual-primary-and-even-rank-surface-characteristic-comparisons}{}\label{uniform-actual-primary-and-even-rank-surface-characteristic-comparisons}
+
+\subsection{General setting}\hypertarget{general-setting}{}\label{general-setting}
+
+Let \(\eta\) be a complex rank-\(r\) bundle on a closed oriented smooth
+manifold \(Y\),\allowbreak{} equipped with a finite CW structure with only
+even-dimensional cells and a specified stable Euler nullhomotopy
+\(p_0\). Assume \(r\ge3\). We use either of the dimensions \[
+\dim_{\mathbb R}Y=4r-2+2\delta,\qquad \delta\in\{0,1\},
+\qquad n=2r-1.
+\tag{1}
+\] Thus the two dimensions are \(2n\) and \(2n+2\). No Spin hypothesis
+is imposed for the primary comparison. For the surface characteristic
+comparison we assume \(r\) odd and \(c_1(\eta)=0\) modulo two; the base
+may still be non-Spin.
+
+Take \(r+\delta\) actual frames in the ambient bundle \[
+W=\eta+\mathbb C^{\,r+\delta},
+\qquad \operatorname{rank}_{\mathbb C}W=2r+\delta.
+\tag{2}
+\] Its rank is one greater than half the real base dimension.
+Cancellation at this ambient rank and its stable gauge comparison
+therefore include every actual rank-\(r\) representative of \([\eta]\),\allowbreak{}
+with every coherent stable identification. Since \(Y\) has only even
+cells,\allowbreak{} \(K^1(Y)=0\),\allowbreak{} so no extra ambient gauge component is omitted.
+Cancellation at rank \(r\) is not assumed.
+
+Let \(H_t=\mathcal O(1)\) on the auxiliary projective space
+\(\mathbb {CP}^{r+\delta}\),\allowbreak{} and define \[
+\xi=(\eta-1)H_t+1,\qquad
+B_\delta=(Y\times\mathbb {CP}^{r+\delta})^{
+ \xi_{\mathbb R}-TY+\mathbb R^{\,2r-2+2\delta}}.
+\tag{3}
+\] The virtual real rank is zero. Then the actual pair components form
+the torsor \[
+\boxed{\qquad
+G_\delta=\pi_{\,2r-1+2\delta}B_\delta.
+\qquad}
+\tag{4}
+\] An actual pair means an actual rank-\(r\) representative together
+with its stable Euler nullhomotopy,\allowbreak{} retaining the ordered-frame stable
+comparison.
+
+\subsection{Uniform finite ranges and the actual
+cofiber}\hypertarget{uniform-finite-ranges-and-the-actual-cofiber}{}\label{uniform-finite-ranges-and-the-actual-cofiber}
+
+For complement rank \(r\),\allowbreak{} the \(k\)-th Cayley/Miller stratum has normal
+real rank \[
+k^2+2rk.
+\tag{5}
+\] The first stage is \[
+T=\Sigma_Y\operatorname{Th}_Y
+(\eta H_t\text{ over }\mathbb {CP}^{r+\delta-1}).
+\tag{6}
+\] Its bottom degree is \(2r+1\). The second stratum starts in degree
+\(4r+4\),\allowbreak{} so \(T\to\operatorname{Fr}_{r+\delta}(W)\) is
+\(4r+3\)-connected. Since \(T\) is \(2r\)-connected,\allowbreak{} its stabilization
+is \(4r+1\)-connected. Both are strictly more connected than the largest
+base dimension \(4r\) in (1),\allowbreak{} and they retain the needed homotopies.
+There is no loss of range as \(r\) grows.
+
+The projective complement-of-point cofibration is \[
+S_Y^{\eta_{\mathbb R}}\longrightarrow C_\xi
+\longrightarrow
+\Sigma_Y^2\operatorname{Th}_Y(\eta H_t)
+\longrightarrow\Sigma_Y S_Y^{\eta_{\mathbb R}}.
+\tag{7}
+\] We give the actual normal calculation identifying the boundary of (7)
+with the Euler-difference map. Put \(k=r+\delta\), supply a unit vector
+\(w\) locally, and split \(\eta=\mathbb Cw\oplus\eta'\), where
+\(\eta'\) has complex rank \(r-1\). For an auxiliary line
+\(L\subset\mathbb C^k\), write a normal coordinate as
+\(v\in\operatorname{Hom}_{\mathbb C}(L,\eta)\) and let \(t_0\in\mathbb R\).
+The scalar Cayley coordinates are
+\[
+ a_C=it_0/2+v^*v/4,\qquad
+ g_L=(a_C+1)^{-1}(a_C-1),\qquad
+ h_L=v/(a_C+1).
+\]
+Here the endomorphism \(v^*v\) of the one-dimensional space \(L\) is
+identified with its nonnegative real scalar. The actual ordered
+complement frame evaluates by \(g_L\) on \(L\), by the identity on
+\(L^\perp\), and by \(h_L\) into \(\eta\).
+At evaluation value \(w\) the regular fibre has \(t_0=0\) and
+\(v=2u\), where \(u:L\to\mathbb Cw\) is unitary. It is the Hopf circle
+bundle \(S^{2k-1}\to\mathbb {CP}^{k-1}\).
+
+Set \(l=u^{-1}w\), write \(v=((2+\rho)u,b)\), with
+\(b:L\to\eta'\), and write the input near \(l\) as
+\((1+c)l+d\), where \(c\in\mathbb C\) and \(d\in L^\perp\).
+Differentiation at the regular fibre gives
+\[
+(\rho,t_0,b,c,d)\longmapsto
+\bigl((\rho/2+it_0/4)l+d,\ (c-it_0/4)w,\ b(l)/2\bigr).
+\]
+Positive real rescalings and the scalar shear \(c\mapsto c-it_0/4\)
+give precisely
+\[
+(\zeta,b,cl+d)\longmapsto(\zeta l+d,\ cw+b(l)).
+\tag{8}
+\]
+The complement of the distinguished point in
+\(\mathbb {CP}^{k}=P(\mathbb C\oplus\mathbb C^k)\) is the total
+space of \(L^*\) over \(\mathbb {CP}^{k-1}\). Passing to compact
+supports adds this normal complex line to the Thom twist, and
+\(\xi+H_t=\eta H_t+1\) on that complement. Its boundary transition
+therefore consists of evaluation of the dual line on \(l\), the radial
+complex coordinate, the unchanged \(L^\perp\), and the extra trivial
+line. This is exactly (8), including its normal framing.
+
+All these coordinate changes commute with \(U(r-1)\), so after
+pullback to \(S(\eta)\) the tautological vector makes the comparison
+global. The sphere--disk cofibration shows that the difference of the
+two maps downstairs factors through multiplication by the stable Euler
+map of \(\eta\). The specified stable Euler nullhomotopy kills that
+factorization and supplies the descending homotopy. Thus the comparison
+is made under the bottom sphere with its supplied stable path. Equality
+of Chern classes or of cohomological Thom modules alone is not used.
+
+The pair spectrum is \(\mathbb K=\Sigma_Y^{-1}C_\xi\). Atiyah duality
+over \(Y\),\allowbreak{} not over the auxiliary product,\allowbreak{} gives (3)--(4). Indeed the
+unnormalized pair spectrum after duality has rank \[
+-1+2r-(4r-2+2\delta)=-2r+1-2\delta.
+\] The normalization in (3) gives exactly the stem in (4). Its homotopy
+group is finite: the oriented Thom spectrum of this finite even-cell
+base has free even rational homology,\allowbreak{} hence zero rational homotopy in
+this odd stem.
+
+The fixed-representative Euler-path inclusion is the actual bottom
+inclusion \(Q_YS^{\eta_{\mathbb R}-1}\to\Omega_Y^\infty\mathbb K\). This
+under-bottom statement is used to normalize both comparisons below.
+
+\subsection{The uniform first
+obstruction}\hypertarget{the-uniform-first-obstruction}{}\label{the-uniform-first-obstruction}
+
+For \(S^n\to QS^n\),\allowbreak{} the first stabilization-fibre group is \[
+\pi_{2n-1}F_n=\mathbb F_2.
+\] The corresponding normalized actual first obstruction lies in
+\(H^{2n}(Y;\mathbb F_2)\). It is defined on every actual pair. The
+natural fibre-to-quadratic comparison is valid here: the Crabb--James
+bound is \(i\le3(n-1)\),\allowbreak{} while the largest degree needed in (1) is \[
+2n+2=4r\le6r-6=3(n-1)
+\quad(r\ge3).
+\tag{9}
+\] The second configuration-stage comparison is valid as well,\allowbreak{} since
+\(4r<3n-1=6r-4\). For the first obstruction alone the range has still
+more room.
+
+The desuspended Thom class \(u\) of \(\mathbb K\) has degree \(n=2r-1\).
+The splitting principle on the universal complex bundle gives \[
+c_z(\xi)=\sum_{i=0}^{r}c_i(\eta)z^i(1+tz)^{r-1-i},
+\] \[
+c_r(\xi)=c_r(\eta),\qquad
+c_{r+1}(\xi)=-t\,c_r(\eta).
+\tag{10}
+\] The Euler path supplies a coherent nullhomotopy of \(c_r(\eta)\).
+Thus \[
+Sq^{n+1}u=0,\qquad Sq^{n+3}u=0.
+\tag{11}
+\] The second identity is a virtual-bundle formula; it is not unstable
+rank-\(r\) vanishing for \(\xi\).
+
+For a stable section difference \(g\),\allowbreak{} let its actual coevaluation be \[
+F_g:Y_+\longrightarrow
+Z=\Sigma^{-1}(Y\times\mathbb {CP}^{r+\delta})^{\xi_{\mathbb R}}.
+\tag{12}
+\] The Thom class lifts to \(\widetilde u\in H^nC(F_g;\mathbb F_2)\),\allowbreak{}
+and define \[
+\delta\Phi_1(g)=Sq^{n+1}\widetilde u,\qquad
+\Phi_1(g)\in H^{2n}(Y;\mathbb F_2).
+\tag{13}
+\] This is single-valued:
+\(H^{2n}Z=H^n(Y\times\mathbb {CP}^{r+\delta})=0\),\allowbreak{} and changes of the
+lift give \(Sq^{n+1}H^{n-1}(Y)=0\) by instability.
+
+The actual normalized primary is exactly \(\Phi_1(g)\). At a point the
+pair spectrum is the suspension spectrum of \[
+X=\Sigma\operatorname{Th}((r-1)H_t),
+\] with bottom degree \(n\). Through degree \(2n\),\allowbreak{} the only even
+positive cohomology of \(QX\) is its one-dimensional bottom quadratic
+coefficient. The actual fixed-path inclusion \(QS^n\to QX\) identifies
+the first lifting obstruction with that coefficient. Crabb--Ranicki
+Remark~5.51(ii), printed p.~179 in the author draft of 30 December 2017, with \(i=n,j=2n\),\allowbreak{} identifies it with functional
+\(Sq^{n+1}\),\allowbreak{} with coefficient one.
+
+The relevant class is the bottom coefficient of the actual geometric
+Hopf construction. Crabb--James, Proposition~14.39 and the construction
+on printed pp.~305--308, identify this with the desuspension obstruction;
+Crabb--Ranicki, Remark~6.44(ii), printed p.~261, identifies the quadratic
+construction of stable evaluation with projection onto \(D_2X\).
+Consequently both classes just compared have coefficient one on the
+fixed-path bottom sphere.
+
+The two normalized relative classes agree globally over \(Y\). In total
+degree \(2n\),\allowbreak{} every other positive fibre degree below \(2n\) is odd,\allowbreak{} so
+its complementary base degree is odd and zero. Normalization removes the
+base-only row. Thus fibre restriction is injective on the relevant
+relative cohomology. This pays all bundle twisting without a Spin
+hypothesis or an assumption about ordinary transfer.
+
+Consequently \[
+\boxed{\quad
+o_{2n}(p_0+g)-o_{2n}(p_0)=\Phi_1(g)
+\quad\text{for every actual pair difference}.
+\quad}
+\tag{14}
+\] This extends the inherited fixed-representative functional-square
+theorem to the actual finite all-representative cofiber,\allowbreak{} with its exact
+ranks and range checked.
+
+\subsection{The uniform surface characteristic,\allowbreak{} including a non-Spin
+base}\hypertarget{the-uniform-surface-characteristic-including-a-non-spin-base}{}\label{the-uniform-surface-characteristic-including-a-non-spin-base}
+
+Now let \(\delta=1\),\allowbreak{} \(r\) odd,\allowbreak{} and \(c_1(\eta)=0\) modulo two. Put \[
+\nu=\eta_{\mathbb R}-1,\qquad
+\Theta=\nu+\lambda\nu-TY,\qquad a=w_1(\lambda).
+\tag{15}
+\] The complete actual quadratic obstruction is in \[
+\pi_0(Y\times\mathbb {RP}^{\infty})^\Theta.
+\tag{16}
+\] The twist has virtual rank minus two. Its mod-two Thom class defines
+the characteristic number \[
+\chi_a(p)=\langle a^2,[\Sigma_p]_2\rangle.
+\tag{17}
+\] The definition is valid whether or not \(Y\) is Spin. In the non-Spin
+case no identification of (16) with untwisted Pin-minus bordism is made.
+
+For a Spin \(Y\),\allowbreak{} the identification is available. Since
+\(n=2r-1\equiv1\pmod4\),\allowbreak{} \[
+w_1(\Theta)=a,\qquad w_2(\Theta)=0.
+\] The difference \(\Theta-(\lambda-3)\) is Spin. In fact \[
+\Theta-(\lambda-3)
+=r(\eta+\eta\lambda_{\mathbb C}-\lambda_{\mathbb C})+2-TY,
+\] whose complex virtual determinant is \[
+(\det\eta)^2\lambda_{\mathbb C}^{\,r-1}
+=\bigl(\det\eta\,\lambda_{\mathbb C}^{(r-1)/2}\bigr)^2.
+\] The sphere-to-\(MSpin\) unit cofiber starts in degree four,\allowbreak{} and after
+the rank-minus-two shift cannot affect \(\pi_0\). Hence (16) is
+\(\Omega_2^{Pin^-}(Y)\),\allowbreak{} and (17) is its point ABK invariant modulo two.
+At a point the complete three-degree band is \[
+\pi_{2n-1}F_n=\mathbb F_2,\quad
+\pi_{2n}F_n=\mathbb F_2,\quad
+\pi_{2n+1}F_n=\mathbb Z/8.
+\tag{18}
+\] For a non-Spin base,\allowbreak{} \(w_2\Theta=w_2TY\); the nontrivial tangent
+correction must be retained.
+
+The characteristic number has the uniform formula \[
+\boxed{\quad
+\chi_a(p_0+g)-\chi_a(p_0)
+=\langle\Phi_2(g),[Y]_2\rangle,\qquad
+\delta\Phi_2(g)=Sq^{n+3}\widetilde u.
+\quad}
+\tag{19}
+\] Here \(H^{2n+2}Z=H^{n+2}(Y\times\mathbb {CP}^{r+1})=0\),\allowbreak{} and
+\(Sq^{n+3}H^{n-1}(Y)=0\),\allowbreak{} so the operation is single-valued.
+
+The actual normalization is uniform in \(r\). Let
+\(\mathcal P_r\to BU(r)\) classify a stable Euler path. The map
+\(BU(r-1)\to\mathcal P_r\) is \(2n-1\)-connected. In particular
+\(H^2(\mathcal P_r)=\mathbb F_2c_1\),\allowbreak{} and all needed odd groups through
+degree \(n+2\) vanish: \(n+2\le2n-2\) for \(n\ge5\).
+
+Construct both classes before imposing Spin conditions. The actual class
+is \(a^2\) times the degree-\(2n\) norm Thom coefficient; its tangent
+twist in (16) is introduced only after duality,\allowbreak{} so there is no extra
+universal tangent parameter. The comparison class comes from the stable
+null of \(Sq^{n+3}u\) in (10)--(11) and the standard functional-square
+construction.
+
+At a point,\allowbreak{} \(X\) has odd cells beginning in degrees \(n,n+2\). Since
+\(r-1\) is even,\allowbreak{} the adjacent attaching map is zero and this low
+skeleton is \(S^n\vee S^{n+2}\). Terms \(D_kX\),\allowbreak{} \(k\ge3\),\allowbreak{} begin in
+degree \(3n>2n+2\). The only degree-\((2n+2)\) quadratic coefficients
+are the \(a^2\) term of \(D_2S^n\) and the mixed \(S^n\wedge S^{n+2}\)
+term. Restriction to the actual fixed-path \(QS^n\) fixes the first
+coefficient to one,\allowbreak{} by Crabb--James and Crabb--Ranicki with \[
+i=n,\quad j=2n+2,\quad j-i+1=n+3.
+\] The remaining mixed class is the product of the two global Thom
+evaluations \(u_nu_{n+2}\). Its section pullback vanishes because \(Y\)
+has only even cohomology.
+
+After subtracting that term,\allowbreak{} the relative Serre filtration in total
+degree \(2n+2\) has only one possible positive-base entry: \[
+H^2(\mathcal P_r)\otimes H^{2n}(QX)
+=\mathbb F_2\{c_1\otimes q_{2n}\}.
+\] Every other entry has an odd base degree at most \(n+2\),\allowbreak{} or a zero
+fibre group. The base-only row was removed by normalization. Thus the
+only correction is \(c_1(\eta)\) times the primary class; it is zero by
+hypothesis. This proves (19),\allowbreak{} including when \(Y\) is non-Spin.
+
+The degree-\(2n\) quadratic coefficient here is not the cup square
+\(u_n^2\). No global Snaith splitting of a virtual Thom family is
+assumed. The point coefficient and the global correction calculation are
+separate parts of the proof.
+
+\subsection{Exact first-extension
+formulas}\hypertarget{exact-first-extension-formulas}{}\label{exact-first-extension-formulas}
+
+Put \[
+N=2r+2\delta.
+\] The cone of a stable class in (4) has extra degree \(N\). Let \(U\)
+be the rank-zero Thom class of \(B_\delta\),\allowbreak{} let \(v(Y)\) be the total
+Wu class,\allowbreak{} and write \(\chi Sq\) for the antipode of the total Steenrod
+square.
+
+For \(\delta=0\),\allowbreak{} the normalized primary number is the first functional
+of \[
+R_{\rm prim}
+=\sum_j Sq^{N-j}(v_j(Y)U)=0.
+\tag{20}
+\] For \(\delta=1\) and \(z\in H^2(Y;\mathbb F_2)\),\allowbreak{} the primary
+coordinate paired with \(z\) is the first functional of \[
+R_z=\sum_j Sq^{N-j}\bigl((v(Y)\,\chi Sq(z))_jU\bigr)=0.
+\tag{21}
+\] For the surface characteristic under the hypotheses of (19),\allowbreak{} \[
+R_a=\sum_j Sq^{N-j}(v_j(Y)U)=0.
+\tag{22}
+\] These are actual zero relations. The target relations are
+respectively \(Sq^{n+1}u=0\) and \(Sq^{n+3}u=0\),\allowbreak{} and the duality is
+over the actual \(Y\).
+
+The general transpose follows directly from the total-square adjunction
+\[
+\int_Y z\,Sq(b)
+=\int_Y Sq\bigl(\chi Sq(z)\,b\bigr)
+=\int_Y v(Y)\,\chi Sq(z)\,b.
+\tag{23}
+\] Applied to the actual coevaluation and the cone extension,\allowbreak{} (23) gives
+(20)--(22) degree by degree. It uses no auxiliary tangent Wu class.
+
+Each invariant factors through the full first Adams quotient. The first
+invariant of a class is the cohomology-module extension of its cone. In
+Adams filtration at least two this extension splits,\allowbreak{} so every displayed
+first functional vanishes. Odd-order classes also have zero value. Thus
+an identity or vanishing in the exact first relation module is a
+necessary identity for every actual pair; it needs no permanence
+theorem. Conversely,\allowbreak{} a nonzero formal functional does not assert that a
+class realizing it is permanent.
+
+\subsection{Projective products and their actual
+origins}\hypertarget{projective-products-and-their-actual-origins}{}\label{projective-products-and-their-actual-origins}
+
+Take \[
+\begin{aligned}
+Y&=\mathbb {CP}^5_x\times\prod_{i=1}^{s}\mathbb {CP}^{d_i}_{y_i},\\
+V&=\bigoplus_i m_iH_i,\qquad m=\sum_i m_i,\\
+\eta&=E\boxplus V,\qquad r=m+3,
+\end{aligned}
+\tag{24}
+\] where the \(m_i\) are positive integers. At the first boundary set
+\(d_i=2m_i\). For the surface case increase exactly one \(d_j\) to
+\(2m_j+1\). These are exactly the dimensions in (1). The inherited
+Euler-product path supplies \(p_0\).
+
+The exact mod-two Thom module is \[
+H^*(B_\delta)=
+\frac{\mathbb F_2[x,y_1,\ldots,y_s,t]}
+{(x^6,\ y_i^{d_i+1},\ t^{r+\delta+1})}\,U,
+\] \[
+\boxed{\quad
+w(B_\delta)=
+(1+t^2+x^2t^2+x^4)
+\prod_i(1+y_i+t)^{m_i}(1+y_i)^{-(d_i+1)}.
+\quad}
+\tag{25}
+\] Indeed \(c(\xi)=(1+t^2+x^2)\prod_i(1+y_i+t)^{m_i}\) modulo two,\allowbreak{} and
+\((1+x)^{-6}=1+x^2\) in the truncated ring. The real normalization in
+(3) is trivial and adds no class.
+
+The total Wu class is \[
+v(Y)=(1+x^2)\prod_i V_{d_i}(y_i),\qquad
+V_d(y)=\sum_{j\ge0}\binom{d-j}{j}y^j\pmod2.
+\tag{26}
+\] Together with (20)--(22),\allowbreak{} this gives explicit uniform full-Steenrod
+relations. On a degree-two variable,\allowbreak{} \[
+\chi Sq(y)=y+y^2+y^4+y^8+\cdots
+\] in the truncated ring. For a single repeated line in the surface
+case,\allowbreak{} \[
+v(Y)\chi Sq(x)=(x+x^2+x^3)V_{2m+1}(y),
+\tag{27}
+\] because \(x^6=0\). These formulas are the specified input for the
+independent first-extension calculations.
+
+The actual origin is also uniform. The old class in \(\pi_9F_5\) is the
+unique nonzero lift of \(w_5\),\allowbreak{} because \(\pi_4^S=\pi_5^S=0\). Its
+quadratic representative is one ordered point with constant ordering
+line. The actual inclusion after adding \(V\) adds the norm bundle
+\(V_{\mathbb R}+\lambda V_{\mathbb R}\). On that point this is
+\(2V_{\mathbb R}\).
+
+At the first boundary,\allowbreak{} \(2m_i\) transverse hyperplane sections on each
+\(\mathbb {CP}^{2m_i}\) have one common zero point. Thus the complete
+first obstruction of \(p_0\) is \[
+\boxed{\quad o_{2n}(p_0)=x^5\prod_i y_i^{2m_i}\ne0.\quad}
+\tag{28}
+\] At the surface dimension,\allowbreak{} the common zero set is one
+\(\mathbb {CP}^1\) in the enlarged \(j\)-th factor and points in all
+other factors. Its ordering line remains trivial,\allowbreak{} so \[
+\boxed{\quad
+o_{2n}(p_0)=x^5\prod_i y_i^{2m_i},\qquad
+\chi_a(p_0)=0.
+\quad}
+\tag{29}
+\] The normal structure is the actual one: restriction of \(\Theta\)
+gives \(2V_{\mathbb R}-TP=-T\Sigma\). No Spin assumption on the ambient
+product is needed for the characteristic number in (29).
+
+The full naturality range for this origin is paid. On the parameter
+product \(P\),\allowbreak{} whose real dimension is \(4m+2\delta\),\allowbreak{} the relevant old
+ten-cell degree is \(i=10\). The target comparison satisfies \[
+10\le3(n-1)-\dim P
+=2m+12-2\delta,
+\] while the old \(S^5\) comparison has \(10\le12\). Thus the entire
+point or surface representative is retained,\allowbreak{} not only its leading
+primary coefficient. The old path is unique,\allowbreak{} and the actual
+Euler-product formula fixes its image.
+
+If every \(m_i\) is even,\allowbreak{} then \(c_1\eta=\sum_i m_i y_i\) is zero modulo
+two and \(r\) is odd. The surface characteristic theorem applies. Such a
+product need not be Spin: with one enlarged factor,\allowbreak{} \[
+w_2(TY)=\sum_{i\ne j}y_i.
+\] This is why (19) was stated before any Pin-minus identification.
+Dropping a factor dimension below \(2m_i\) would kill the doubled-Euler
+origin and would not establish the desired nonpositivity.
+
+\subsection{Necessary endpoint tests and unresolved
+algebra}\hypertarget{necessary-endpoint-tests-and-unresolved-algebra}{}\label{necessary-endpoint-tests-and-unresolved-algebra}
+
+At the first boundary,\allowbreak{} if the exact first functional (20) is identically
+zero in the full pair module,\allowbreak{} then every actual pair retains the nonzero
+origin (28). Hence \(y_*+[V]\) has no actual rank-\((m+2)\)
+representative on this product. This conclusion needs no higher Adams
+computation. For one repeated line,\allowbreak{} the already established
+prescribed-section existence through projective dimension \(2m-1\) then
+gives the exact threshold \(D(m)=2m\).
+
+For one repeated line at surface dimension,\allowbreak{} the origin primary has
+coordinates \((0,1)\),\allowbreak{} paired with \(x,y\). If both primary functionals
+vanish,\allowbreak{} the origin alone proves nonpositivity. Alternatively,\allowbreak{} an
+identity \(R_a=\alpha R_x+R_y\) on every actual first class would force
+the characteristic number to be one after primary healing. These are
+sufficient tests,\allowbreak{} not an asserted universal identity.
+
+The current independent finite first-extension probes show that the
+algebra genuinely depends on the multiplicities and their distribution.
+A nonzero formal primary exists for split weights \((2,4)\),\allowbreak{} even though
+the corresponding repeated-line \(m=6\) first functional vanishes. No
+theorem for all even split weights follows from a repeated-line
+calculation. Likewise the parity relation for \(m=2\) is not
+extrapolated to \(m=4\).
+
+For \(m=2k\) on the single-line surface product,\allowbreak{} the exact lower Thom
+classes satisfy \[
+w_2(B_1)=0,\qquad
+w_4(B_1)=(k+1)(y^2+t^2).
+\tag{30}
+\] If \(m\equiv2\pmod4\),\allowbreak{} the latter also vanishes,\allowbreak{} and the Adem
+relation is \[
+Sq^4Sq^{2m+4}
+=Sq^{2m+8}+Sq^{2m+7}Sq^1+Sq^{2m+6}Sq^2.
+\tag{31}
+\] This is a useful structural starting point,\allowbreak{} not a proof of primary
+vanishing. In the ordinary coevaluation cone,\allowbreak{} \(Sq^2\widetilde u\) can
+be a nonzero source connecting class. It must not be discarded merely
+because \(Sq^2u=0\) on the target. The root first-extension probes and
+the separate history audit are retained as evidence for selecting the
+next calculation,\allowbreak{} not as a uniform theorem.
+
+\subsection{Sources and logical scope}\hypertarget{exact-provenance}{}\label{exact-provenance}
+
+The local derivative calculation, the relative Serre comparison, the
+functional-square indeterminacy, and the base-duality transposition have
+been given above in the ranks used here. These are geometric inputs to
+the cofinal theorem. A finite first-extension calculation is used only
+after this actual-pair comparison has been established.
+
+M.~C. Crabb and I.~M. James, \emph{Fibrewise Homotopy Theory},
+Springer, 1998, Part~II, printed pp.~304--308, Proposition~14.39 and
+the following geometric Hopf construction, provide the quadratic
+comparison range and its normalization:
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}.
+
+M.~C. Crabb and A. Ranicki, \emph{The geometric Hopf invariant and
+surgery theory}, author draft dated 30 December 2017,
+Definition~5.50, Remark~5.51(ii), printed p.~179, and
+Remark~6.44(ii), printed p.~261, provide the coefficient-level
+functional-square formula and the evaluation-to-\(D_2\) comparison:
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/books/hopfsurgery.pdf}.
+Proposition~5.49(v), printed pp.~177--178, is the corresponding Cartan
+formula. The page references specify this draft rather than a
+differently paginated published edition.
+
+R. Kirby and L. Taylor, \emph{Pin structures on low-dimensional
+manifolds}, \S3, provide the Brown invariant and Pin-minus coefficient
+convention used only in the explicitly Spin specialization:
+\url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/kirbytaylorpin.pdf}.
+
+The old rank-two class on \(\mathbb {CP}^5\) and its nonrepresentability
+are those of R.~M. Switzer, \emph{Complex 2-plane bundles over complex
+projective space}, Math.\ Z.\ 168 (1979), 275--287, Theorem~3(c),
+p.~276, \url{https://doi.org/10.1007/BF01214517}. The uniform
+all-representative comparison and its propagation to independent
+twisting factors are the additional results developed here.
+
+\section{Literal factorial tails,\allowbreak{} distinct line bundles,\allowbreak{} and valid
+restrictions}\hypertarget{literal-factorial-tails-distinct-line-bundles-and-valid-restrictions}{}\label{literal-factorial-tails-distinct-line-bundles-and-valid-restrictions}
+
+\subsection{The exact source and the class which must be
+followed}\hypertarget{the-exact-source-and-the-class-which-must-be-followed}{}\label{the-exact-source-and-the-class-which-must-be-followed}
+
+The factorial schedule is reproduced and analyzed in
+\href{../../supplements/additional-results/projective-twists-and-healing/main.pdf\#nameddest=comparison-with-the-literal-factorial-system}{\emph{Comparison with the literal factorial system}},
+in the supplement on projective twists and relative sections. Write
+\[
+h_i=N_0i!,\qquad q_i=i+1,\qquad a=\alpha N_0,
+\qquad d_\ell=\lfloor a(\ell+1)!\rfloor-\lfloor a\ell!\rfloor.
+\tag{1}
+\] The old formal rank-two Switzer class \(y_*\) is used on an actual
+coordinate \(\mathbb {CP}^5\). That coordinate is present exactly when
+\[
+\frac92\le a<\frac{11}2,
+\tag{2}
+\] and then it is the first projective increment. A source stage
+containing it has \(i\ge2\). A restriction of a larger projective factor
+to \(\mathbb {CP}^5\) does not construct a class on the original larger
+factor: the inherited source explicitly records that \(y_*\) cannot
+extend as a formal rank-two class to \(\mathbb {CP}^6\).
+
+Choose the pullback of \(y_*\) as a rank-two source at a fixed stage
+\(i\). Its trace is \(\beta=2/h_i\). At a later stage \(j>i\),\allowbreak{} its
+dependent-factor class is exactly \[
+z_{i,j}=y_*+\sum_{\ell=i}^{j-1}m_\ell H_\ell,
+\qquad
+m_\ell=\beta(q_\ell-1)h_\ell
+=\frac{2\ell\ell!}{i!}.
+\tag{3}
+\] Here \(H_\ell\) is the Hopf line on the independent factor
+\(\mathbb {CP}^{d_\ell}\). The multiplicity is a number of direct-sum
+copies,\allowbreak{} not a tensor power. Thus \(m_\ell H_\ell\) must not be replaced
+by \(H_\ell^{\otimes m_\ell}\).
+
+The sums telescope: \[
+M_{i,j}=\sum_{\ell=i}^{j-1}m_\ell
+=2\left(\frac{j!}{i!}-1\right),\qquad
+D_{i,j}=\sum_{\ell=i}^{j-1}d_\ell
+=\lfloor aj!\rfloor-\lfloor ai!\rfloor.
+\tag{4}
+\] The actual class on the full stage is the pullback of \(z_{i,j}\)
+from \[
+\mathbb {CP}^{5}\times
+\prod_{\ell=i}^{j-1}\mathbb {CP}^{d_\ell}.
+\tag{5}
+\] All older irrelevant coordinates and spheres admit a common basepoint
+section of this projection. Positivity on the full stage is therefore
+equivalent to positivity on (5): a representative pulls back in one
+direction and restricts along that section in the other.
+
+Choosing a rank-two source at stage three is legitimate,\allowbreak{} but is a new
+source class. It is not the image of the rank-two source at stage two:
+that image already has the additional block \(4H_2\),\allowbreak{} and rank six. This
+distinction matters both for the trace and for which class is followed
+through the inductive limit.
+
+\subsection{Exact first examples and the congruence
+pattern}\hypertarget{exact-first-examples-and-the-congruence-pattern}{}\label{exact-first-examples-and-the-congruence-pattern}
+
+The initial literal multiplicities and smallest useful critical
+restrictions are as follows.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Source stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Initial blocks \(m_i,\allowbreak{}m_{i+1},\allowbreak{}m_{i+2},\allowbreak{}m_{i+3}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Initial totals
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+First two-factor critical restriction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(i=2\) & \(4,18,96,600\) & \(4,22,118,718\) &
+\(\mathbb {CP}^5\times\mathbb {CP}^{8}\times\mathbb {CP}^{36}\) \\
+\(i=3\) & \(6,32,200,1440\) & \(6,38,238,1678\) &
+\(\mathbb {CP}^5\times\mathbb {CP}^{12}\times\mathbb {CP}^{64}\) \\
+\end{longtable}
+
+The split weights \((2,8)\) would require the formal choice \(i=1\) in
+(3). That stage does not yet contain the old \(\mathbb {CP}^5\)
+coordinate. They are not a literal tail for this source construction.
+The smaller prototype \((2,4)\) is also not literal. In contrast,\allowbreak{} the
+new single-line \(M=6\) test on \(\mathbb {CP}^{12}\) is the first
+critical restriction of a legitimate source at stage three.
+
+There is exactly one block congruent to two modulo four in any full
+tail. If \(i\) is odd,\allowbreak{} it is \(m_i=2i\). The next factorial quotient
+contains the even factor \(i+1\),\allowbreak{} so all later blocks are divisible by
+four. If \(i\) is even,\allowbreak{} then \(m_i\) is divisible by four,\allowbreak{} while \[
+m_{i+1}=2(i+1)^2\equiv2\pmod4;
+\] the next factorial quotient contains the even factor \(i+2\),\allowbreak{} and all
+subsequent blocks are divisible by four. Consequently the total becomes,\allowbreak{}
+and remains,\allowbreak{} two modulo four once this unique block has appeared. This
+refines the inherited eventual congruence without changing it.
+
+For example,\allowbreak{} the source \(i=3\) has one initial \(6\)-block followed by
+\(32,200,1440,\ldots\),\allowbreak{} all divisible by four. A prototype \((6,6)\) has
+two blocks congruent to two modulo four,\allowbreak{} so although it avoids the known
+small healing exceptions,\allowbreak{} it does not reproduce this literal congruence
+pattern. The closest small even-weight prototype with the same
+congruence pattern is \((6,4)\); it is still not a literal tail and is
+not asserted to decide one.
+
+\subsection{The required critical restrictions always
+fit}\hypertarget{the-required-critical-restrictions-always-fit}{}\label{the-required-critical-restrictions-always-fit}
+
+The projective dimensions in (1) are much larger than the critical block
+dimensions. There is a useful exact bound,\allowbreak{} not merely an asymptotic one.
+Put \(u=a\ell!\). Since \[
+\lfloor(\ell+1)u\rfloor\ge(\ell+1)\lfloor u\rfloor,
+\] we get \[
+d_\ell\ge\ell\lfloor a\ell!\rfloor.
+\] For \(\ell\ge i\ge2\),\allowbreak{} the integer \(\ell!\) is even. Thus (2) gives
+\[
+\lfloor a\ell!\rfloor\ge\frac92\ell!,\qquad
+d_\ell\ge\frac92\ell\ell!
+=\frac{9i!}{4}\,m_\ell.
+\tag{6}
+\] In particular \(d_\ell\ge2m_\ell\),\allowbreak{} with considerable room to spare,\allowbreak{}
+for every actual block of every source under discussion. For source two
+the ratio in (6) is at least \(9/2\); for source three it is at least
+\(27/2\). For the first four future factors this gives \(d_2\ge18\),\allowbreak{}
+\(d_3\ge81\),\allowbreak{} \(d_4\ge432\),\allowbreak{} and \(d_5\ge2700\).
+
+Consequently every finite tail has a genuine coordinate restriction \[
+Y^{\rm crit}_{i,j}
+=\mathbb {CP}^5\times
+\prod_{\ell=i}^{j-1}\mathbb {CP}^{2m_\ell}
+\ \hookrightarrow\
+\mathbb {CP}^5\times
+\prod_{\ell=i}^{j-1}\mathbb {CP}^{d_\ell}.
+\tag{7}
+\] The pulled-back bundle remains precisely the sum of the same
+independent Hopf blocks. If its stable class were proved nonpositive on
+(7),\allowbreak{} nonpositivity on the full later stage would follow. The converse
+does not follow: positivity on a small restriction need not extend to
+the full product.
+
+The inherited limiting ratio is also exact in its intended meaning: \[
+\frac{D_{i,j}}{M_{i,j}}\longrightarrow\frac{ai!}{2}
+=\frac{\alpha h_i}{2}.
+\tag{8}
+\] It does not replace the individual factors by one projective space,\allowbreak{}
+or change the direct sum in (3).
+
+\subsection{A healing block makes the whole split problem
+positive}\hypertarget{a-healing-block-makes-the-whole-split-problem-positive}{}\label{a-healing-block-makes-the-whole-split-problem-positive}
+
+The following elementary implication prevents unnecessary calculations.
+Suppose for some index \(k\) there is an actual rank-\((m_k+2)\) bundle
+\(W_k\) over \(\mathbb {CP}^5\times\mathbb {CP}^{d_k}\) with stable
+class \[
+[W_k]=y_*+m_kH_k.
+\] Pull \(W_k\) back to the full product and add the actual bundles
+\(m_\ell H_\ell\) for \(\ell\ne k\). The result is an actual
+rank-\((M+2)\) representative of \[
+y_*+\sum_\ell m_\ell H_\ell.
+\tag{9}
+\] No cancellation,\allowbreak{} stable-range theorem,\allowbreak{} or comparison of old
+representatives is needed. This proves the healing-factor lemma for
+every finite split sum.
+
+In particular the inherited positive theorem for \(M=2\) on
+\(\mathbb {CP}^4\) already makes every critical split containing the
+block \((m_k,d_k)=(2,4)\) positive. The proof is
+\href{../../supplements/additional-results/projective-twists-and-healing/main.pdf\#nameddest=result-the-rank-two-first-boundary-is-positive-an-attaching-cell-hopf-class}{\emph{The rank-two first boundary is positive: an attaching-cell Hopf class}}.
+The theorem there is stronger than needed: it permits any actual
+rank-two added bundle over \(\mathbb {CP}^4\),\allowbreak{} and supplies an actual
+section with the specified old boundary. The same implication applies to
+the now-proved positive blocks \(M=1,d\le3\) and \(M=3,d\le6\),\allowbreak{} with
+their respective exact sources retained in the companion manifest.
+
+The critical products with split weights \((2,4)\) and \((2,8)\)
+are positive by the healing-factor lemma. This excludes an inference
+from a repeated-line primary at total multiplicity six or ten to
+nonpositivity for all even split weights. Positivity here is supplied
+by an actual bundle, so no formal first-extension computation is
+needed for this implication.
+
+None of the critical literal blocks beginning at \(i\ge2\) is one of
+these known healing exceptions. The stage-three initial multiplicity
+six,\allowbreak{} and the subsequent multiplicities at least thirty-two,\allowbreak{} are
+therefore mathematically different tests. The lemma also explains why a
+positive repeated-line result,\allowbreak{} if later proved for one of those exact
+critical blocks,\allowbreak{} would settle positivity of that entire restricted
+product,\allowbreak{} without any split resolution.
+
+\subsection{What a diagonal can and cannot
+preserve}\hypertarget{what-a-diagonal-can-and-cannot-preserve}{}\label{what-a-diagonal-can-and-cannot-preserve}
+
+Suppose a map \[
+f:\mathbb {CP}^{d}\longrightarrow
+\prod_\ell\mathbb {CP}^{d_\ell}
+\] pulls every \(H_\ell\) back to a line with nonzero first Chern class
+\(k_\ell v\),\allowbreak{} where \(v\) generates \(H^2(\mathbb {CP}^{d};\mathbb Z)\).
+If \(d>d_\ell\),\allowbreak{} the target relation \(c_1(H_\ell)^{d_\ell+1}=0\) would
+imply \[
+k_\ell^{d_\ell+1}v^{d_\ell+1}=0
+\] in a free cyclic nonzero cohomology group,\allowbreak{} a contradiction. Thus \[
+d\le\min_\ell d_\ell
+\tag{10}
+\] is necessary. The ordinary diagonal inclusions realize this condition
+with all \(k_\ell=1\). Their pullback is \(y_*+M H\),\allowbreak{} so a repeated-line
+nonpositivity theorem applies only if its required projective dimension
+does not exceed the smallest dependent factor.
+
+For a fixed source \(i\),\allowbreak{} that smallest early dimension stays fixed as
+the tail grows,\allowbreak{} whereas \(M_{i,j}\) tends to infinity. Hence even a
+uniform theorem \(D(M)\le2M+1\) does not by itself prove factorial
+persistence through these diagonals. Weighted nonzero diagonals have the
+same rational obstruction (10). The inherited odd-weight invariance
+theorem can identify a valid odd-weight pullback with its weight-one
+version,\allowbreak{} but does not remove this dimension obstruction.
+
+Setting an early dependent factor to a point pulls its block back to a
+positive number of trivial complex lines. This is a different and
+especially destructive operation here: \(y_*+1\) is already an actual
+bundle,\allowbreak{} so \(y_*+\mathbb C^{m_k}\) plus all the remaining actual blocks
+is positive whenever \(m_k\ge1\). Such a restriction cannot detect the
+desired nonpositivity at all. This is why older irrelevant coordinates
+may be fixed at points while the new twisting coordinates may not.
+
+These arguments rule out the proposed simple reductions. They do not
+prove that every possible non-product test space or every more
+sophisticated bundle-preserving map is impossible.
+
+\subsection{First-boundary points and the surface
+twist}\hypertarget{first-boundary-points-and-the-surface-twist}{}\label{first-boundary-points-and-the-surface-twist}
+
+At the critical product (7),\allowbreak{} the new bundle
+\(V=\bigoplus m_\ell H_\ell\) has rank \(M\). The doubled bundle \(2V\)
+has top mod-two Euler class \[
+e(2V)=\prod_\ell y_\ell^{2m_\ell},
+\qquad
+\left\langle e(2V),
+\prod_\ell\mathbb {CP}^{2m_\ell}\right\rangle=1.
+\tag{11}
+\] An ordered zero set of a generic split section is therefore a single
+point modulo two. Together with the old normalized Switzer quadratic
+origin,\allowbreak{} this is the expected first-boundary origin coefficient. The actual all-representative identification of this coefficient is
+proved in Section~\ref{projective-products-and-their-actual-origins},
+using the frame cofiber and functional-square comparison of
+Sections~\ref{uniform-finite-ranges-and-the-actual-cofiber}
+and~\ref{the-uniform-first-obstruction}. Thus (11) is used with the
+actual comparison, including the supplied stable Euler path.
+
+For a surface-sized coordinate product retaining this doubled-Euler
+origin,\allowbreak{} write its dimensions as \(d'_\ell\). Nonvanishing of (11)
+requires every \(d'_\ell\ge2m_\ell\). If their sum is \(2M+1\),\allowbreak{} exactly
+one factor has dimension \(2m_k+1\),\allowbreak{} and all the others have dimension
+\(2m_\ell\). Since \(w_2(T\mathbb {CP}^d)=(d+1)y\),\allowbreak{} and
+\(\mathbb {CP}^5\) is Spin,\allowbreak{} the complete base has \[
+w_2(TY)=\sum_{\ell\ne k}y_\ell.
+\tag{12}
+\] It is not Spin when there is more than one dependent factor. Making
+all factor dimensions odd by lowering some below \(2m_\ell\) eliminates
+the desired Euler origin instead. Indeed \(2m_\ell H_\ell\) over a
+projective space of dimension below \(2m_\ell\) has an actual
+nowhere-zero section: its real rank exceeds the base dimension,\allowbreak{} so its
+sphere bundle has no obstruction to a section. The doubled direct sum
+then has a nowhere-zero section,\allowbreak{} and the ordered Euler product vanishes.
+
+Thus a one-factor untwisted Pin-minus surface theorem cannot be
+transplanted to a split critical surface by silently declaring the base
+Spin. The intrinsic \(a^2\) characteristic may still be meaningful
+before any Spin simplification,\allowbreak{} with the true tangent twist retained.
+That is the uniform geometric theorem's stated scope,\allowbreak{} not a
+justification for suppressing (12).
+
+\subsection{Cofinal implications and the choice of test}\hypertarget{the-actual-cofinal-criterion-and-the-remaining-mathematical-task}{}\label{the-actual-cofinal-criterion-and-the-remaining-mathematical-task}
+
+For a fixed legitimate source stage \(i\), nonpositivity of the exact
+class (3) on valid restrictions at arbitrarily large stages \(j\)
+implies nonpositivity in the inductive-limit ordered \(K_0\) group.
+Indeed, an actual positive representative at any stage remains positive
+under every later connecting map and under pullback. It would
+contradict any one of the subsequent negative restrictions. This uses
+the induced positive cone and requires no cancellation at the low
+rank of the class.
+
+The exact critical products (7) give one possible family of tests.
+A repeated-line character at the same total rank does not control the
+independent-line vector in (3), and a theorem for a fixed finite vector
+does not alone cover vectors of increasing length. No uniform claim
+about every critical product is made here.
+
+The companion manuscript \emph{Factorial positive cones} proves the
+cofinal conclusion by a different valid family of tests. It retains
+the first tail dimensions \(9,36,192\) and their independent weights
+\(4,18,96\), then uses even dyadic padding on the later factors.
+Its original finite primary certificate, the triangular
+ordinary-bar-to-Singer conversion, and the uniform dyadic multiplier
+identity are separate parts of that proof. The dimension estimates
+above make the restrictions legitimate; the actual-pair theorem of
+Section~\ref{uniform-actual-primary-and-even-rank-surface-characteristic-comparisons}
+makes the primary identities applicable to every representative.
+This establishes the needed cofinal persistence without asserting
+nonpositivity on each of the smaller critical products (7).
+
+The distinction between these families matters: a positive bundle on
+a smaller restriction need not extend to the larger test. The
+healing-factor examples and the dimension obstruction for diagonal
+pullbacks remain useful constraints on other proposed reductions.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,605 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Projection information lost under softification: Moore-line systems}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2em}
+\title{Projection information lost under softification\\
+\large Exact Moore-line costs and a measurable Cuntz subsemigroup}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For every prime \(p\), let \(X=S^1\cup_{p^2}D^2\) and let
+\(h=[L]-1\) generate \(\widetilde K^0(X)\cong\Z/p^2\).
+The nonzero class \(ph\) has geometric dimension one after every
+independent external replication, and therefore has asymptotic
+geometric dimension zero. More generally, the asymptotic cost of
+a coordinate sum of multiples of \(h\) is exactly the number of
+coefficients nonzero modulo \(p\). In a simple independent-coordinate
+AH limit with positive coordinate tail, these calculations give an
+explicit nonzero kernel for softification of projection classes.
+We compute the entire increasing-supremum closure of the coordinate
+projection subgroup. Compact labels are locally constant
+\(\Z/p^2\)-valued functions; noncompact labels are measurable
+\(\F_p\)-valued functions, with the scaled probability of disagreement
+as their comparison cost. All operations, order, increasing suprema,
+and way-below relations are specified. The computed subsemigroup
+has infinite covering dimension. The ambient algebra has radius
+of comparison equal to its coordinate-tail parameter. These are
+full calculations of the specified subobject and its projection
+softification kernel, not of the remaining higher K\"unneth classes
+or arbitrary positive elements.
+\end{abstract}
+
+
+
+\section{The two-dimensional seed}
+
+Fix a prime \(p\) and set
+\[
+ X=S^1\cup_{p^2}D^2,
+\]
+where the attaching map has degree \(p^2\).
+This notation specifies the cell structure without depending on
+Moore-space indexing conventions. Cellular cohomology and the
+cofibration sequence give
+\[
+ \widetilde H^2(X;\Z)=\Z/p^2,\qquad
+ \widetilde K^0(X)=\Z/p^2,\qquad K^1(X)=0.
+\]
+Choose a line bundle \(L\) with first Chern class a generator
+\(u\in H^2(X;\Z)\), and put \(h=[L]-1\).
+Line bundles are classified by \(H^2\), and the rank-zero
+complex \(K\)-theory of a two-dimensional CW complex is
+identified with \(H^2\) by the first Chern class.
+Consequently \(h\) generates \(\widetilde K^0(X)\).
+The skeletal product filtration gives \(h^2=0\). Thus
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+ K^0(X)=\Z\oplus(\Z/p^2)h,\qquad
+ h^2=0,\qquad [L^j]-1=jh \quad(j\in\Z).
+\end{equation}
+These elementary complex \(K\)-theory facts can also be obtained
+from the exact sequence of the attaching cofibration; see
+\cite{Hatcher}, Chapters 1--2.
+
+For a connected finite CW complex \(Y\) and
+\(g\in\widetilde K^0(Y)\), write
+\[
+ \gd_Y(g)=\min\{r:g=[E]-r,\ E\text{ an actual complex rank-}r
+                       \text{ bundle on }Y\}.
+\]
+For \(n\geq1\), put
+\[
+ g^{\boxplus n}=\sum_{\nu=1}^n\operatorname{pr}_\nu^*g,
+ \qquad
+ d_\infty(g)=\lim_{n\to\infty}
+                    \frac{\gd(g^{\boxplus n})}{n}.
+\]
+The limit exists by subadditivity, as explained in \cite{Cones}.
+Products and sums of \(K\)-classes below take place over the
+displayed product of spaces.
+
+\begin{theorem}[The complete coordinate cost]\hypertarget{thm:cost}{}\label{thm:cost}
+On \(X^m\), let \(h_i\) be the pullback of \(h\) from the
+\(i\)th coordinate. For coefficients \(j_i\in\Z/p^2\), set
+\[
+ g=\sum_{i=1}^m j_i h_i,\qquad
+ o(g)=|\{i:j_i\not\equiv0\pmod p\}|.
+\]
+Then
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ d_\infty(g)=o(g).
+\end{equation}
+More precisely, for every \(n\geq1\),
+\begin{equation}\hypertarget{eq:bounds}{}\label{eq:bounds}
+ no(g)\leq\gd(g^{\boxplus n})\leq no(g)+1.
+\end{equation}
+If all coefficients divisible by \(p\) are zero, the upper
+bound improves to \(no(g)\). If \(g\ne0\) and all coefficients
+are divisible by \(p\), then
+\[
+ \gd(g^{\boxplus n})=1 \quad\text{for every }n\geq1,
+ \qquad d_\infty(g)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Each summand \(j_i h_i\) is the reduced class of the line
+bundle \(L_i^{j_i}\), by \eqref{eq:seed}.
+Call an index divisible if \(p\mid j_i\).
+For two divisible summands on distinct coordinates,
+\[
+ (j_i h_i)(j_k h_k)=0,
+\]
+because \(p^2\mid j_i j_k\) and \(p^2h_i=0\).
+The same assertion holds across all independent external copies.
+It follows that the sum of all divisible summands in
+\(g^{\boxplus n}\) is itself the reduced class of one line bundle:
+\begin{equation}\hypertarget{eq:gather}{}\label{eq:gather}
+ \sum_{\substack{i,\nu\\p\mid j_i}} j_i h_{i,\nu}
+ =
+ \left[\bigotimes_{\substack{i,\nu\\p\mid j_i}}
+                         L_{i,\nu}^{j_i}\right]-1.
+\end{equation}
+The other \(no(g)\) summands each require only one line.
+Taking their direct sum, and including the line in
+\eqref{eq:gather} if necessary, proves the upper bounds.
+
+Let \(\bar u\) denote the reduction of \(u\) in
+\(H^2(X;\F_p)\). It is nonzero: the coefficient exact sequence
+identifies this reduction with the quotient
+\(\Z/p^2\to\Z/p\). The total mod-\(p\) Chern class of
+\(g^{\boxplus n}\) is
+\[
+ \prod_{\substack{i,\nu\\p\nmid j_i}}
+                      (1+\bar j_i\bar u_{i,\nu}).
+\]
+Its component of Chern index \(no(g)\) is the product
+of the nonzero top classes from these distinct factors.
+It is nonzero by the field-coefficient K\"unneth theorem.
+Any actual representative has rank at least \(no(g)\).
+This proves the lower bound and hence \eqref{eq:cost}.
+
+If \(g\ne0\), some \(j_i\ne0\). Restricting to that coordinate,
+with all others at the basepoint, gives the nonzero class
+\(j_i h\). The same restriction proves
+\(g^{\boxplus n}\ne0\) for every \(n\).
+A rank-zero actual bundle represents zero only.
+Thus, in the purely divisible case, the upper bound one is
+also the lower bound.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:zero}{}\label{cor:zero}
+The class \(ph\) is a nonzero element of order \(p\) with
+\(d_\infty(ph)=0\), whereas \(d_\infty(h)=1\).
+In particular, asymptotic geometric dimension on torsion
+classes can have a nontrivial kernel.
+\end{corollary}
+
+The assertion concerns independent external sums.
+It is stronger than the identity \(p^2h=0\) on the original
+space: the external sums of \(ph\) never become zero in
+\(K\)-theory, even though their normalized geometric cost
+tends to zero.
+
+\section{The simple AH limit and its exact cone}
+
+Choose positive integers \(c_i,e_i\) with each \(c_i\) even,
+and define
+\[
+ C_1=Q_1=1,\qquad
+ C_{i+1}=c_iC_i,\qquad Q_{i+1}=(c_i+e_i)Q_i.
+\]
+Require
+\[
+ \frac{C_i}{Q_i}\longrightarrow\theta>0.
+\]
+For example, \(e_i=1\) and sufficiently rapidly growing even
+\(c_i\) have this property. In particular \(0<\theta<1\).
+Let
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ A=\varinjlim M_{Q_i}(C(X^{C_i}))
+\end{equation}
+with ordinary diagonal maps consisting of the \(c_i\)
+independent whole-block coordinate projections and the
+\(e_i\) point evaluations. Choose the points with the usual
+tail-density condition. Every nonzero stage element then has
+a later image nonzero in every fiber, so the limit is simple.
+The coordinate projections make all maps injective.
+The algebra is unital, separable, nuclear, stably finite and
+infinite dimensional. Compatible traces exist by compactness
+of the inverse system of tracial-state spaces, and simplicity
+makes each limit trace faithful. Stable rank one follows
+from Elliott--Ho--Toms \cite{EHT}.
+
+Write \(G=\bigcup_i Q_i^{-1}\Z\), with the normalization
+\([1_A]=(1,0)\). Coordinate reduced classes at stage \(i\)
+form an embedded copy of \((\Z/p^2)^{C_i}\): restriction to
+each single coordinate recovers its coefficient.
+The connecting maps replicate the coefficient vector on
+the \(c_i\) independent blocks; point evaluations kill
+the reduced class. A coordinate retraction shows that these
+maps are injective on the coordinate subgroup.
+
+Let
+\[
+ \Omega=\prod_{i\geq1}\{1,\ldots,c_i\}
+\]
+with its product of uniform probability measures \(\mu\).
+Stage \(i\) corresponds to the first \(i-1\) coordinates of \(\Omega\),
+so the coordinate direct-limit group is
+\[
+ D=\operatorname{Loc}(\Omega,\Z/p^2),
+\]
+the group of locally constant functions, or equivalently
+finite-cylinder functions. Denote reduction modulo \(p\)
+by \(f\mapsto\bar f\), and define
+\begin{equation}\hypertarget{eq:delta}{}\label{eq:delta}
+ \delta(f)=\theta\,\mu\{\bar f\ne0\}.
+\end{equation}
+
+\begin{theorem}[Projection cone and radius]\hypertarget{thm:cone}{}\label{thm:cone}
+The positive projection classes in the subgroup \(G\oplus D\)
+of \(K_0(A)\) are exactly
+\begin{equation}\hypertarget{eq:positive}{}\label{eq:positive}
+ P=\{0\}\ \cup\ \{(r,f):r\in G,\ f\in D,\ r>\delta(f)\}.
+\end{equation}
+Their addition is group addition and their order is the
+difference order of this cone. The nonzero boundary is strict.
+The zero-cost subgroup is precisely
+\[
+ N=\operatorname{Loc}(\Omega,p\Z/p^2).
+\]
+It is nonzero and is contained in the zero-cost subgroup
+of the entire reduced \(K_0(A)\)-group. Moreover,
+\[
+ \rc(A)=\theta.
+ \]
+\end{theorem}
+
+\begin{proof}
+For a stage-\(i\) coordinate class \(g\), the full projection-cone
+theorem of \cite{Cones} identifies its cost as
+\[
+ \kappa(g)=\frac{\theta}{C_i}d_\infty(g).
+\]
+Theorem~\ref{thm:cost} gives exactly \eqref{eq:delta}.
+To recall the strict endpoint argument, normalized minimum
+representative ranks decrease along the diagram. If \(r\)
+strictly exceeds the limit, some stage realizes the class
+by an actual rank-\(rQ_j\) bundle. Conversely, any actual
+representative gains a strict reduction of its reduced
+normalized cost at a later point-evaluation step. Thus a
+nonzero positive class has cost strictly smaller than its
+rank. Stable rank one identifies the projection monoid
+with the positive \(K_0\)-cone. This proves \eqref{eq:positive}.
+The description of its cost-zero subgroup is immediate.
+Coordinate restriction proves that nonzero members of \(N\)
+remain nonzero in the whole reduced group.
+
+Each homogeneous stage has base dimension \(2C_i\) and unit
+rank \(Q_i\). The standard homogeneous comparison bound and
+inductive-limit permanence of the algebraic radius give
+\(\rc(A)\leq\lim_i C_i/Q_i=\theta\); see
+\cite{Toms,BRTTW}.
+For the reverse inequality, the line class from the first
+stage has normalized rank one and reduced tag the constant
+function \(1\). For every \(q\in G\) with \(1<q<1+\theta\),
+it is not below the scalar projection of rank \(q\), since
+the difference has cost \(\delta(-1)=\theta>q-1\).
+Their trace gap is \(q-1\) at every normalized trace.
+Density of \(G\) supplies such gaps arbitrarily close to
+\(\theta\). Hence \(\rc(A)\geq\theta\).
+\end{proof}
+
+\section{The entire coordinate subsemigroup}
+
+Let \(S\subseteq\Cu(A)\) be the increasing-supremum closure
+of all projection classes in \(P\).
+This specifies every projection in the indicated ordered
+subgroup, not just a chosen list of bundle representatives.
+The interval-completion theorem in \cite{Cones} shows that
+it is a Cu-subsemigroup, with ambient order and way-below
+relation. It does not include all higher K\"unneth classes.
+
+Let \(E=L^0(\Omega,\F_p)\), where functions are identified
+almost everywhere. Extend the notation \(\delta\) to
+\[
+ \delta(a)=\theta\,\mu\{a\ne0\},\qquad a\in E.
+\]
+Then \(d(a,b)=\delta(a-b)\) is a complete translation-invariant
+metric, and finite-cylinder \(\F_p\)-valued functions are dense.
+For completeness, a metric-Cauchy sequence has a subsequence
+with summable disagreement probabilities. Almost every point
+then has an eventually constant sequence of values, yielding
+its measurable limit; the original sequence converges to
+the same limit. Density follows by approximating the finite
+measurable partition into values by cylinder sets.
+
+\begin{theorem}[Complete labels and structure]\hypertarget{thm:model}{}\label{thm:model}
+The elements of \(S\) are \(0,\infty\), compact labels
+\[
+ c(r,f),\qquad r\in G,\ f\in D,\ r>\delta(\bar f),
+\]
+and finite noncompact labels
+\[
+ s(t,a),\qquad t\in\R,\ a\in E,\ t>\delta(a).
+\]
+Compact addition uses \(\Z/p^2\)-valued tags.
+Any finite sum involving a noncompact summand is noncompact
+and adds the \(\F_p\)-valued tags, reducing compact tags
+modulo \(p\). Zero is neutral and infinity is absorbing.
+
+The finite order rules are
+\begin{align}
+ c(r,f)\leq c(q,g)
+ &\iff (r,f)=(q,g)\ \text{or}\
+                  q-r>\delta(\bar g-\bar f),\hypertarget{eq:cc}{}\label{eq:cc}\\
+ c(r,f)\leq s(t,a)
+ &\iff t-r>\delta(a-\bar f),\hypertarget{eq:cs}{}\label{eq:cs}\\
+ s(t,a)\leq c(r,f)
+ &\iff r-t\geq\delta(\bar f-a),\hypertarget{eq:sc}{}\label{eq:sc}\\
+ s(t,a)\leq s(v,b)
+ &\iff v-t\geq\delta(b-a).\hypertarget{eq:ss}{}\label{eq:ss}
+\end{align}
+Every element is above zero and below infinity.
+A compact source is way below its target exactly when it
+is below it. For finite noncompact sources,
+\begin{align}
+ s(t,a)\ll c(r,f)&\iff s(t,a)\leq c(r,f),\\
+ s(t,a)\ll s(v,b)&\iff v-t>\delta(b-a).
+\end{align}
+Every finite label is way below infinity, and infinity is
+not way below itself.
+
+For an increasing sequence with bounded ranks tending to
+\(t\), a compact term of rank \(t\), if present, is its
+eventual compact supremum. Otherwise its supremum is the
+soft label of rank \(t\) whose tag is the limit in measure
+of the reduced tags. An increasing sequence of unbounded
+ranks has supremum infinity.
+\end{theorem}
+
+\begin{proof}
+The countably generated interval completion of \(P\)
+is its increasing-supremum closure inside \(\Cu(A)\).
+Compactness of projections proves order reflection:
+if a projection lies below an increasing supremum of
+projections, it lies below one term. The same test
+identifies the way-below relations with their ambient ones.
+
+Here \(p^2D=0\), the cost is bounded by \(\theta\), and
+its zero-cost subgroup is \(N\).
+The quotient \(D/N\) is the cylinder-function subgroup
+of \(E\), with metric \(d\). Thus the complete
+bounded-torsion interval calculation of \cite{Cones}
+applies and gives the displayed model.
+We recall its crucial endpoint argument.
+For a nonprincipal interval choose a strictly increasing
+cofinal compact sequence \(c(r_n,f_n)\).
+If \(r_n\uparrow t<\infty\), the inequalities
+\[
+ \delta(\bar f_{n+1}-\bar f_n)<r_{n+1}-r_n
+\]
+make the tags Cauchy in \(E\).
+Retaining the positive slack in the first strict increment
+shows, for its limit \(a\), that
+\[
+ \delta(a-\bar f_n)<t-r_n.
+\]
+Consequently \(\delta(a)<t\).
+Conversely, approximate any \(a\in E\) by cylinder tags
+with summably small errors, and choose ranks increasing
+to \(t\) with larger increments than these errors.
+This produces every asserted noncompact label.
+
+The strict tail inequality gives the strict compact-to-soft
+comparison; passing to limits gives the non-strict reverse
+and soft-to-soft comparisons. The way-below relations
+follow by testing against one compact approximant of the
+target. Addition follows by adding cofinal sequences.
+Boundedness of the cost makes every interval with
+unbounded ranks contain every compact label, giving a
+single infinity. This proves all assertions.
+\end{proof}
+
+\section{The lost projection information}
+
+Write
+\[
+ \beta_t=s(t,0)=\sup_{\substack{q\in G\\0\leq q<t}}c(q,0).
+\]
+The soft-predecessor and thinness theorem of \cite{Cones}
+applies to this subobject as well: every finite noncompact
+label is thin in the ambient semigroup, and for every
+projection in the specified subgroup its largest ambient
+soft predecessor is
+\begin{equation}\hypertarget{eq:softification}{}\label{eq:softification}
+ \gamma(c(r,f))=s(r,\bar f).
+\end{equation}
+The reason the predecessor is largest even among ambient
+classes is that it satisfies
+\[
+ s(r,\bar f)+\beta_t=c(r,f)+\beta_t\qquad(t>0);
+\]
+cancellation of a common thin soft summand then compares
+every ambient soft predecessor with it. This cancellation
+is Thiel--Vilalta's Lemma 6.9 \cite{TV}.
+
+\begin{corollary}\hypertarget{cor:projection-loss}{}\label{cor:projection-loss}
+For every \(r\in G\) with \(0<r<1\), there are projections
+\(P,Q\in A\) with equal normalized trace \(r\) such that
+\[
+ [P]\ne[Q]\text{ in }K_0(A),\qquad
+ \gamma([P])=\gamma([Q])=\beta_r,
+\]
+and
+\[
+ [P]+\beta_t=[Q]+\beta_t\qquad(t>0).
+\]
+In particular the equal-rank softification map has a
+nonzero kernel even in this simple stable-rank-one
+positive-tail AH algebra.
+\end{corollary}
+
+\begin{proof}
+Take the constant cylinder tag \(f=p\ne0\in\Z/p^2\).
+Both \(c(r,f)\) and \(c(1-r,-f)\) are positive because
+their costs are zero, and their sum is the unit class.
+Consequently \(c(r,f)\) can be represented by a
+subprojection \(P\) of the unit. One may see this directly
+by taking representatives of the two positive classes:
+their direct sum is equivalent to the unit, since
+projection cancellation identifies \(V(A)\) with its
+positive \(K_0\)-cone.
+The scalar class \(c(r,0)\) is represented by a projection
+\(Q\in A\). The classes are distinct because the coordinate
+subgroup is injective and \(f\ne0\).
+Formula \eqref{eq:softification} and the mixed addition
+rule give the remaining conclusions.
+\end{proof}
+
+Compact labels differing by \(N\) must therefore remain
+distinct in Theorem~\ref{thm:model}. Quotienting those
+labels would erase actual projections. The soft labels,
+in contrast, necessarily use the quotient and its metric
+completion. This loss is compatible with weak cancellation
+of the ambient stable-rank-one semigroup: the common
+soft sum above is noncompact, so its equality does not
+provide the compact-containment hypothesis of weak
+cancellation.
+
+\section{Infinite dimension of the computed subobject}
+
+We use the covering dimension of Cu-semigroups from
+\cite{TV}. Its dimension at most \(L-1\) would give, for
+every finite cover \(x'\ll x\ll\sum_j y_j\),
+elements \(z_{j,l}\ll y_j\), \(1\leq l\leq L\),
+such that
+\[
+ x'\ll\sum_{j,l}z_{j,l},
+ \qquad \sum_jz_{j,l}\ll x\quad(1\leq l\leq L).
+\]
+We will contradict even the weaker inequalities obtained
+by replacing every \(\ll\) by \(\leq\).
+
+\begin{theorem}\hypertarget{thm:dimension}{}\label{thm:dimension}
+The subsemigroup \(S\) has infinite covering dimension.
+\end{theorem}
+
+\begin{proof}
+Fix \(L\geq1\).
+Since \(c_1\) is even, choose a cylinder set \(B\subseteq\Omega\)
+with \(\mu(B)=1/2\), and write \(f=1_B\) as a
+\(\Z/p^2\)-valued cylinder function.
+Choose \(t\in G\) so that
+\[
+ t=\theta/2+\varepsilon,\qquad
+ 0<\varepsilon<\frac{\theta}{4L(p+2)}.
+\]
+The density of \(G\) permits this choice.
+Put \(x=c(t,f)\) and \(y=c(t,1-f)\).
+Then \(x\leq py\): the rank difference is \((p-1)t\)
+and the reduced tag difference is \(-f\), of cost
+\(\theta/2<(p-1)t\).
+All terms are compact, so \(x'=x\ll x\ll py\).
+
+Suppose a dimension-\((L-1)\) refinement existed.
+For one color, denote its \(p\) entries by
+\(z_1,\ldots,z_p\), their ranks by \(r_1,\ldots,r_p\),
+and their reduced measurable tags by \(a_1,\ldots,a_p\).
+Zero entries are assigned rank and tag zero.
+The inequalities \(z_j\leq y\) imply, using the order
+rules and positivity,
+\[
+ \delta(a_j)+\delta(1-f-a_j)\leq t.
+\]
+At a point of \(B\), the two indicator costs in the
+left side contribute two if \(a_j\ne0\) and zero
+otherwise. At a point outside \(B\), they contribute
+at least one. Hence
+\[
+ \delta(a_j)+\delta(1-f-a_j)
+ \geq\theta/2+2\theta\,\mu(B\cap\{a_j\ne0\}),
+\]
+and therefore
+\[
+ \mu\left(B\cap\bigcup_{j=1}^p\{a_j\ne0\}\right)
+ \leq\frac{p\varepsilon}{2\theta}.
+\]
+On the remaining part of \(B\), the sum of the tags is
+zero whereas the tag of \(x\) is one.
+Thus
+\[
+ \delta\left(f-\sum_j a_j\right)
+       \geq\theta/2-p\varepsilon/2.
+\]
+The other refinement inequality \(\sum_jz_j\leq x\)
+now gives, for the rank \(R_l=\sum_jr_j\) of this color,
+\[
+ R_l\leq t-\delta\left(f-\sum_j a_j\right)
+       \leq(1+p/2)\varepsilon.
+\]
+These estimates also cover compact equalities, since the
+weaker non-strict cost inequalities remain valid there.
+Summing over all \(L\) colors yields total rank at most
+\[
+ L(1+p/2)\varepsilon<\theta/8<t.
+\]
+It cannot dominate \(x\), whose rank is \(t\).
+This contradiction holds for every \(L\), proving the theorem.
+\end{proof}
+
+The result concerns the explicitly computed subobject.
+Neither its dimension nor its compact label group may be
+substituted for those of the full Cuntz semigroup.
+Higher K\"unneth terms already occur in the full projection
+group of powers of \(X\), and arbitrary positive elements
+introduce additional support and comparison data.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{BRTTW}
+B. Blackadar, L. Robert, A. Tikuisis, A. S. Toms and W. Winter,
+\emph{An algebraic approach to the radius of comparison},
+Trans. Amer. Math. Soc. \textbf{364} (2012), 3657--3674.
+\href{https://arxiv.org/abs/1008.4024}{arXiv:1008.4024},
+Propositions 3.2.3--3.2.4.
+\bibitem{Cones}
+\emph{Asymptotic geometric dimension and projection cones:
+The entire algebraic Cuntz subsemigroup of diagonal AH limits},
+companion research paper, 5 November 2026.
+Source: \href{../../explicit-comparison-models/asymptotic_projection_cones/main.pdf}{\emph{Asymptotic geometric dimension and projection cones The entire algebraic Cuntz subsemigroup of diagonal AH limits}}.
+\bibitem{EHT}
+G. A. Elliott, T. M. Ho and A. S. Toms,
+\emph{A class of simple \(C^*\)-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}.
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and \(K\)-Theory},
+Version 2.2, November 2017.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author's text}.
+\bibitem{Toms}
+A. S. Toms, \emph{Comparison theory and smooth minimal \(C^*\)-dynamics},
+Comm. Math. Phys. \textbf{289} (2009), 401--433.
+\href{https://arxiv.org/abs/0805.1688}{arXiv:0805.1688},
+Corollary 5.2.
+\bibitem{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

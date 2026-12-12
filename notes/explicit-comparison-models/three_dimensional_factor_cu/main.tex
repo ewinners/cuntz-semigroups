@@ -1,0 +1,1253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thb}{\theta}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Exact comparison for three-dimensional factors in diagonal limits}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute exact comparison and ambient compact containment for
+finite sums of positive fields depending on independent
+three-dimensional factors in a diagonal AH limit.
+The finite-dimensional input is the rank-and-first-Chern-class
+description of Robert and Tikuisis.
+We show that its signed trivial-padding cost persists sharply
+under independent coordinate products: the rank deficit is
+multiplied by total coordinate multiplicity, while each
+first-Chern obstruction is multiplied by the number of distinct
+coordinates. Consequently two coordinate survival rates occur
+in the exact limit formula, and repeated eigenvalue maps are
+allowed. Positive cutoff loss gives the numerical endpoints.
+A countable semialgebraic presentation reduces all remaining
+topological tests to finite cohomology calculations and yields
+an explicit Cu subobject by rapid-sequence completion.
+We prove properness for natural factor maps and, with at least
+two factors, by a correlation obstruction. For coherent block
+systems the calculation extends across every stage, and the
+global computed subobject remains proper. Arbitrary
+high-dimensional fields remain outside the computation.
+\end{abstract}
+
+
+
+\section{The finite three-dimensional input}
+
+We use the usual continuity, spectral-cutoff, and
+Hilbert-module properties of the Cuntz semigroup
+\cite{CEI}.
+Let $Z$ be a closed three-cube, or a closed three-ball.
+All matrix fields in this paper have finite matrix size.
+The range projection of a positive field is continuous on
+each of its constant-rank strata and defines a vector bundle
+there.
+
+We use the following precise consequence of
+Robert--Tikuisis \cite[Proposition~5.7 and the following
+discussion]{RT}. If $V$ is a locally compact space of
+dimension at most three, comparison in $\Cu(C_0(V))$ is
+determined by pointwise rank and the bundle data on
+equal-rank strata. On those strata it is enough to test
+the first Chern classes on every compact subset.
+In particular, if the target rank is strictly larger
+than the source rank everywhere, comparison holds.
+This is a known finite-dimensional theorem; the new
+calculation below concerns its exact persistence in
+diagonal limits.
+
+For positive fields $a,b$ on $Z$, set
+\begin{equation}\hypertarget{eq:three-R}{}\label{eq:three-R}
+ R(a,b)=\max_{z\in Z}\bigl(\rk a(z)-\rk b(z)\bigr)\in\Z.
+\end{equation}
+This maximum exists because its set of possible values
+is finite and nonempty. For $i-j=R(a,b)$, write
+\[
+ E_{ij}(a,b)=\{z:\rk a(z)=i,\ \rk b(z)=j\}.
+\]
+Define $e(a,b)\in\{0,1\}$ to be one precisely when,
+for some such pair $i,j$, there is a compact
+$K\subset E_{ij}(a,b)$ with
+\begin{equation}\hypertarget{eq:three-obstruction}{}\label{eq:three-obstruction}
+ c_1(V_a|_K)\ne c_1(V_b|_K)
+       \quad\text{in }\check H^2(K;\Z).
+\end{equation}
+A rank-zero bundle has first Chern class zero.
+Put $\kappa(a,b)=R(a,b)+e(a,b)$.
+
+For an integer $k$, signed padding $k$ means the comparison
+\begin{equation}\hypertarget{eq:three-signed}{}\label{eq:three-signed}
+ [a]+\max(-k,0)[1]\le[b]+\max(k,0)[1]
+       \quad\text{in }\Cu(C(Z)).
+\end{equation}
+Here $[1]$ is one trivial line, not a normalized matrix unit
+of the eventual limit algebra.
+
+\begin{lemma}[Exact signed padding]\hypertarget{lem:three-finite}{}\label{lem:three-finite}
+The least integer satisfying \eqref{eq:three-signed} is
+$\kappa(a,b)=R(a,b)+e(a,b)$.
+For every positive integer $w$,
+\begin{equation}\hypertarget{eq:three-weight}{}\label{eq:three-weight}
+ \kappa(a^{\oplus w},b^{\oplus w})
+       =wR(a,b)+e(a,b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Rank forces $k\ge R(a,b)$.
+At $k=R(a,b)$, the equal-rank strata of the balanced
+fields in \eqref{eq:three-signed} are exactly
+$E_{ij}(a,b)$ with $i-j=R(a,b)$.
+Adding trivial lines does not change first Chern
+classes. The Robert--Tikuisis criterion therefore
+says that this padding works exactly when $e(a,b)=0$.
+At $k=R(a,b)+1$ the balanced target has rank strictly
+larger everywhere, so comparison holds.
+
+For repetition by $w$, the maximum rank difference
+is $wR(a,b)$, with the same maximizing strata.
+A nonzero first-Chern difference on a compact
+$K\subset\mathbb R^3$ remains nonzero after
+multiplication by $w$: Alexander duality identifies
+$\check H^2(K;\Z)$ with a reduced degree-zero
+homology group of $S^3\setminus K$, which is free
+abelian \cite{HatcherAT,Spanier}.
+Thus the obstruction bit is unchanged.
+\end{proof}
+
+\begin{lemma}[Separate cutoff stabilization]\hypertarget{lem:three-stabilize}{}\label{lem:three-stabilize}
+As $\eps\downarrow0$, the two quantities
+\[
+ R((a-\eps)_+,b),\qquad e((a-\eps)_+,b)
+\]
+eventually equal $R(a,b)$ and $e(a,b)$ separately.
+As $\delta\downarrow0$, the two target-cutoff quantities
+\[
+ R(a,(b-\delta)_+),\qquad e(a,(b-\delta)_+)
+\]
+are also eventually constant; denote their values by
+$R^+(a,b)$ and $e^+(a,b)$.
+If $a$ has constant rank on $Z$, then
+$R^+(a,b)=R(a,b)$ and $e^+(a,b)=e(a,b)$.
+\end{lemma}
+
+\begin{proof}
+For source cutoffs, a point attaining the maximum
+in \eqref{eq:three-R} retains its source rank
+after a sufficiently small cutoff. Hence the
+rank difference stabilizes to $R(a,b)$.
+
+The signed costs of the source cutoffs are increasing
+integers, bounded above by $\kappa(a,b)$.
+Let their eventual value be $k$. If $k<\kappa(a,b)$,
+the comparisons \eqref{eq:three-signed} with the
+source cutoffs and this fixed padding hold for every
+sufficiently small cutoff. Taking their increasing
+supremum, and using compatibility of addition with
+suprema, gives \eqref{eq:three-signed} for $a,b$
+at padding $k$, a contradiction.
+Thus the signed costs stabilize to $\kappa(a,b)$,
+and subtracting the stabilized ranks proves the
+assertion about $e$.
+
+For target cutoffs, both $R(a,(b-\delta)_+)$
+and $\kappa(a,(b-\delta)_+)$ are decreasing integers
+as $\delta\downarrow0$. They are bounded below by
+their uncut values and above, respectively, by
+$\max\rk a$ and $\max\rk a+1$.
+They are therefore separately eventually constant;
+their difference is the eventual obstruction bit.
+It is not enough merely to stabilize their sum.
+
+Finally suppose $\rk a=m$ everywhere, and put
+$n=\min\rk b$. If $n>0$, the $n$th largest eigenvalue
+of $b$ is continuous and positive on compact $Z$,
+so it has a positive minimum. Thus
+$\min\rk(b-\delta)_+=n$ for small $\delta$;
+the assertion is immediate as well for $n=0$.
+It follows that $R^+=m-n=R$.
+The class of $a$ is a compact scalar projection,
+because every vector bundle over $Z$ is trivial.
+Compactness applied to the balanced comparison
+at $\kappa(a,b)$ shows that the same padding works
+after a sufficiently small target cutoff.
+Hence $\kappa^+=\kappa$, and consequently $e^+=e$.
+\end{proof}
+
+\section{Independent factors and sharp product obstructions}
+
+Fix finitely many closed three-cubes $Z_1,\ldots,Z_s$.
+For tuples $\mathbf a=(a_1,\ldots,a_s)$ and
+$\mathbf b=(b_1,\ldots,b_s)$, define
+\[
+ A_{\mathbf a}
+   =\bigoplus_{\ell=1}^s\operatorname{pr}_\ell^*a_\ell,
+ \qquad
+ A_{\mathbf b}
+   =\bigoplus_{\ell=1}^s\operatorname{pr}_\ell^*b_\ell
+\]
+on $Z=\prod_\ell Z_\ell$. Write
+\begin{equation}\hypertarget{eq:three-RE}{}\label{eq:three-RE}
+ R=\sum_{\ell=1}^sR(a_\ell,b_\ell),
+ \qquad E=\sum_{\ell=1}^s e(a_\ell,b_\ell).
+\end{equation}
+The product $Z$ may have arbitrarily large dimension;
+the fields have the stated separated form.
+
+\begin{theorem}[Exact product cost]\hypertarget{thm:three-product}{}\label{thm:three-product}
+The least signed padding for $A_{\mathbf a}$ into
+$A_{\mathbf b}$ is $R+E$.
+More generally, on $Z^C$ suppose the $t$th independent
+copy occurs with positive multiplicity $w_t$.
+The least signed padding for the corresponding sums
+of coordinate fields is
+\begin{equation}\hypertarget{eq:three-weighted-cost}{}\label{eq:three-weighted-cost}
+ R\sum_{t=1}^Cw_t+EC.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first justify addition of signed upper bounds without
+using cancellation in a Cuntz semigroup.
+Separate the factor comparisons into those of positive
+and negative signed cost, and let their total positive
+and absolute negative costs be $P,N$.
+They give
+\[
+ [a_P]\le[b_P]+P[1],
+ \qquad
+ [a_N]+N[1]\le[b_N].
+\]
+Zero-cost blocks can be added directly.
+If $P\ge N$, then
+\[
+ [a_P]+[a_N]
+ \le[b_P]+P[1]+[a_N]
+ \le[b_P]+[b_N]+(P-N)[1].
+\]
+The second inequality groups $N$ of the free lines
+with $a_N$. If $P<N$, add $(N-P)[1]$ to the
+source before applying the first comparison;
+its right side then contains exactly
+$[a_N]+N[1]$, which is below $[b_N]$.
+This proves the signed upper bound $P-N$.
+Applying Lemma~\ref{lem:three-finite} factorwise
+gives $R+E$, and repetition gives the upper bound
+\eqref{eq:three-weighted-cost}.
+
+For the lower bound, in each factor with obstruction
+bit zero choose a point attaining its maximum rank
+difference. In each factor with obstruction bit one
+choose a compact witness $K_\ell$ as in
+\eqref{eq:three-obstruction}, and set
+\[
+ \alpha_\ell
+   =c_1(V_{b_\ell}|_{K_\ell})
+       -c_1(V_{a_\ell}|_{K_\ell})\ne0.
+\]
+Each $\alpha_\ell$ is nontorsion by Alexander duality.
+Restrict to the product of these compact witnesses
+and the chosen points. On this compact set all
+source and target ranks are constant, so a Cuntz
+comparison becomes a comparison of projection
+classes and yields an actual complement bundle.
+At signed padding $k$ its rank is $k-R$.
+
+Since $\dim K_\ell\le3$, the total Chern class of
+each virtual target-minus-source bundle is
+$1+\alpha_\ell$. If there are $E$ obstructed
+factors, the Chern class in index $E$ of the total
+virtual difference is
+\[
+ \prod_{\ell:\,e(a_\ell,b_\ell)=1}\alpha_\ell\ne0.
+\]
+The product is nonzero after rationalization by the
+cohomology cross product. Thus the complement rank
+is at least $E$, and $k\ge R+E$.
+When $E=0$, rank alone gives $k\ge R$.
+
+For repeated coordinates the complement rank is
+$k-R\sum_tw_t$.
+Its Chern class in index $EC$ is
+\[
+ \left(\prod_{t=1}^C w_t^{\,E}\right)
+ \prod_{\substack{1\le t\le C\\
+                  e(a_\ell,b_\ell)=1}}
+      \alpha_{t,\ell}\ne0.
+\]
+This forces the lower bound in
+\eqref{eq:three-weighted-cost}.
+
+For clarity, the cross-product assertion also holds
+for arbitrary compact witnesses. Compute their
+\v{C}ech cohomology using polyhedral neighborhoods.
+After rationalization each nonzero class persists
+on every sufficiently small neighborhood.
+The ordinary field-coefficient K\"unneth theorem
+makes its finite external product nonzero at every
+such neighborhood stage; passage to the direct
+limit proves nonvanishing on the compact product.
+No embedding criterion over the high-dimensional
+product is assumed.
+\end{proof}
+
+\section{The diagonal system and the limit formula}
+
+Fix a stage $i$ in an injective unital diagonal system
+\[
+ A=\varinjlim\bigl(M_{r_j}(C(X_j)),\phi_j\bigr),
+\]
+with cube spectra, simple limit, and $r_j\to\infty$.
+Put $r=r_i$. Let the composite $\phi_{i,j}$ have
+$M_j$ eigenvalue maps, so that $r_j=rM_j$.
+Suppose its nonconstant maps are $C_j$ distinct
+independent whole-$X_i$ coordinate projections
+with positive multiplicities
+$w_{j,1},\ldots,w_{j,C_j}$, and every other
+eigenvalue map is constant. Put
+\[
+ N_j=\sum_{t=1}^{C_j}w_{j,t}.
+\]
+Assume the two limits
+\begin{equation}\hypertarget{eq:three-rates}{}\label{eq:three-rates}
+ \eta=\lim_jN_j/M_j>0,\qquad
+ \zeta=\lim_jC_j/M_j
+\end{equation}
+exist. Thus $0\le\zeta\le\eta$.
+Existence of the second limit is an explicit
+hypothesis; it is not inferred from a more general
+description of diagonal maps.
+
+If $\Lambda_j$ is the multiset of constant values,
+let
+\[
+ \mu_j=M_j^{-1}\sum_{z\in\Lambda_j}\delta_z.
+\]
+Constant branches retain normalized weight under
+composition, so
+\begin{equation}\hypertarget{eq:three-mu}{}\label{eq:three-mu}
+ \mu_j\uparrow\mu,\qquad
+ \mu(X_i)=1-\eta,\qquad
+ \|\mu-\mu_j\|=N_j/M_j-\eta\longrightarrow0.
+\end{equation}
+The measure has full support. Indeed, simplicity
+makes every nonzero positive function supported
+in an open subset of $X_i$ full in the limit.
+Compactness of the unit and finite-stage reflection
+then make its image nonzero at every fiber of a
+sufficiently late stage. If no constant branch
+had met its support, independence would permit
+every distinct coordinate value to be placed
+outside that support, giving a zero fiber.
+Repetition does not change this contradiction.
+
+Fix a continuous map
+\[
+ \rho:X_i\longrightarrow Z=\prod_{\ell=1}^sZ_\ell
+\]
+with a continuous section.
+This is an explicit hypothesis ensuring that every
+compact product witness in the preceding section
+can be realized inside an old-stage coordinate.
+For $X_i=[0,1]^D$, $D\ge3s$, an elementary
+noninjective example is the coordinatewise clamp
+\[
+ \rho_\ell(x)_a
+   =\min\{1,\max\{0,2x_{3(\ell-1)+a}-\tfrac12\}\},
+ \qquad a=1,2,3.
+\]
+A section sets the displayed coordinates equal to
+$\frac14+\frac12z_{\ell,a}$ and fixes the others
+at $\frac12$. Thus no tubular multiplier or
+unproved lifting property is involved.
+
+For a tuple $\mathbf a$, put
+\begin{equation}\hypertarget{eq:three-limit-data}{}\label{eq:three-limit-data}
+ p_{\mathbf a}
+   =\int_{X_i}\sum_{\ell=1}^s
+           \rk a_\ell(\rho_\ell(x))\,d\mu(x),
+ \qquad
+ X(\mathbf a,q)
+   =[\rho^*A_{\mathbf a}\text{ in }A]+qu .
+\end{equation}
+Here $u=[1_A]$,
+$G=\bigcup_jr_j^{-1}\Z$, and $q\in G_+$ denotes
+an actual scalar projection.
+A single trivial line at stage $i$ has class
+$r^{-1}u$.
+
+Call $\mathbf a$ constant-rank if each factor field
+has constant rank on its three-cube.
+Then $X(\mathbf a,q)$ is the compact scalar projection
+of coefficient $q+r^{-1}\sum_\ell\rk a_\ell$.
+Because $\rho$ has a section, the total rank on
+$X_i$ is constant exactly when every factor rank
+is constant.
+
+For two tuples, use $R,E$ from
+\eqref{eq:three-RE}, and set
+\begin{align}
+ H(\mathbf a,\mathbf b)&=\eta R+\zeta E,
+                                                        \hypertarget{eq:three-H}{}\label{eq:three-H}\\
+ B(\mathbf a,q;\mathbf b,q')
+   &=(q'-q)r+p_{\mathbf b}-p_{\mathbf a}.                \hypertarget{eq:three-B}{}\label{eq:three-B}
+\end{align}
+Let $R^+,E^+$ be the sums of the separately
+stabilized target-cutoff invariants in
+Lemma~\ref{lem:three-stabilize}, and put
+\[
+ H^+(\mathbf a,\mathbf b)=\eta R^++\zeta E^+.
+\]
+
+\begin{lemma}[Cutoff mass loss]\hypertarget{lem:three-loss}{}\label{lem:three-loss}
+If $\mathbf a$ is not constant-rank, then for all
+sufficiently small $\eps>0$,
+\[
+ L_{\mathbf a}(\eps)
+   :=p_{\mathbf a}-p_{\mathbf a^\eps}>0,
+ \qquad
+ L_{\mathbf a}(\eps)\longrightarrow0,
+\]
+where $a_\ell^\eps=(a_\ell-\eps)_+$.
+\end{lemma}
+
+\begin{proof}
+In some factor the minimum and maximum ranks differ.
+Choose an eigenvalue number between those ranks.
+The corresponding ordered eigenvalue is a continuous
+nonnegative function, zero somewhere and positive
+somewhere. Connectedness of the cube gives a
+nonempty open set where this eigenvalue lies
+strictly between zero and $\eps$.
+There the cutoff strictly decreases rank.
+The pushforward of the full-support measure $\mu$
+under $\rho_\ell$ has full support, so the integral
+rank loss is positive.
+Pointwise ranks of the cutoffs increase to the
+uncut rank as $\eps\downarrow0$; bounded convergence
+gives the limit assertion.
+\end{proof}
+
+\begin{theorem}[Exact order and compact containment]
+\hypertarget{thm:three-limit}{}\label{thm:three-limit}
+If $\mathbf a$ is not constant-rank, then
+\begin{equation}\hypertarget{eq:three-order}{}\label{eq:three-order}
+ X(\mathbf a,q)\le X(\mathbf b,q')
+ \quad\Longleftrightarrow\quad
+ B(\mathbf a,q;\mathbf b,q')\ge H(\mathbf a,\mathbf b).
+\end{equation}
+If $\mathbf a$ is constant-rank and $\mathbf b$ is not,
+then the comparison is equivalent to
+\begin{equation}\hypertarget{eq:three-compact-source}{}\label{eq:three-compact-source}
+ B(\mathbf a,q;\mathbf b,q')>H(\mathbf a,\mathbf b).
+\end{equation}
+If both tuples are constant-rank, compare their
+total scalar projection coefficients.
+
+If $\mathbf b$ is not constant-rank, then
+\begin{equation}\hypertarget{eq:three-waybelow}{}\label{eq:three-waybelow}
+ X(\mathbf a,q)\ll X(\mathbf b,q')
+ \quad\Longleftrightarrow\quad
+ B(\mathbf a,q;\mathbf b,q')>H^+(\mathbf a,\mathbf b).
+\end{equation}
+If $\mathbf b$ is constant-rank, compact containment
+is the same as ordinary comparison.
+The relation $\ll$ is the ambient relation in $\Cu(A)$.
+\end{theorem}
+
+\begin{proof}
+We first establish a necessary weak budget inequality
+for every source, including a constant-rank source.
+Cut off the source at $\eps/2$ and use finite-stage
+reflection of comparison with a further cutoff
+$\eps$, retaining its scalar projection.
+Take a late stage at which $qr_j$ and $q'r_j$ are
+integers. Let $P_{\mathbf a^\eps,j}$ and
+$P_{\mathbf b,j}$ denote the ranks of the constant
+eigenvalue blocks. Then
+\[
+ M_j^{-1}P_{\mathbf a^\eps,j}\to p_{\mathbf a^\eps},
+ \qquad
+ M_j^{-1}P_{\mathbf b,j}\to p_{\mathbf b}.
+\]
+
+In each factor choose the maximizing point or compact
+Chern witness used in Theorem~\ref{thm:three-product}.
+A sufficiently small source cutoff retains its ranks
+and bundle data on these compact sets.
+Use the section of $\rho$ and the independence of
+the $C_j$ distinct whole-$X_i$ coordinates to
+restrict to their full product.
+All compared coordinate and constant blocks now
+represent vector bundles.
+The complement has rank
+\[
+ -RN_j+
+ P_{\mathbf b,j}-P_{\mathbf a^\eps,j}
+       +(q'-q)r_j.
+\]
+When $E>0$ its Chern class in index $EC_j$ is
+nonzero by the repeated-coordinate product proof.
+Thus its rank is at least $EC_j$.
+When $E=0$, the nonnegative rank requirement gives
+the same inequality without that term.
+Divide by $M_j$, use
+\eqref{eq:three-rates}--\eqref{eq:three-mu},
+and let $\eps\downarrow0$.
+Separate source-cutoff stabilization, or the compact
+witnesses directly, yields
+\begin{equation}\hypertarget{eq:three-weak-necessary}{}\label{eq:three-weak-necessary}
+ B(\mathbf a,q;\mathbf b,q')\ge H(\mathbf a,\mathbf b).
+\end{equation}
+
+Suppose now that $\mathbf a$ is not constant-rank
+and this inequality holds.
+A source cutoff has positive point mass loss, so
+\[
+ (q'-q)r+p_{\mathbf b}-p_{\mathbf a^\eps}
+     >\eta R+\zeta E.
+\]
+For all sufficiently late stages,
+\begin{equation}\hypertarget{eq:three-stage-budget}{}\label{eq:three-stage-budget}
+ P_{\mathbf b,j}+q'r_j
+   -P_{\mathbf a^\eps,j}-qr_j
+     \ge RN_j+EC_j.
+\end{equation}
+Theorem~\ref{thm:three-product} gives the corresponding
+signed comparison of the coordinate fields at cost
+$K_j=RN_j+EC_j$.
+The same comparison holds for the cutoff source.
+If $K_j\ge0$, the target constant and scalar blocks
+supply $K_j$ free lines for that comparison and
+then absorb the remaining constant source blocks.
+If $K_j<0$, the coordinate comparison includes
+$-K_j$ free lines on its source side; these free
+lines, together with the constant target blocks,
+absorb the constant source blocks by
+\eqref{eq:three-stage-budget}.
+These are direct order comparisons, without
+cancelling a projection.
+Taking the supremum over source cutoffs proves
+\eqref{eq:three-order}, including its endpoint.
+
+If the source is constant-rank and the target is not,
+compactness of the source gives comparison with a
+proper target cutoff.
+Apply \eqref{eq:three-weak-necessary} to that comparison.
+The target cutoff loses strictly positive point mass,
+and its weighted cost is at least the uncut cost.
+For one factor this monotonicity follows from
+\[
+ \eta R+\zeta e=(\eta-\zeta)R+\zeta\kappa
+\]
+and monotonicity of both $R$ and $\kappa$ under
+target cutoffs; then sum over factors.
+This proves the strict necessity in
+\eqref{eq:three-compact-source}.
+Conversely a strict budget already gives
+\eqref{eq:three-stage-budget} for the uncut source
+at a late stage, so the same allocation proves
+comparison. Two constant-rank tuples are scalar
+projections, giving the asserted final order case.
+Equivalently their weak budget reduces algebraically
+to comparison of the scalar coefficients.
+
+For compact containment, a decreasing sequence of
+positive target cutoffs, with the scalar projection
+fixed, is rapidly increasing to the target.
+Hence compact containment is equivalent to
+comparison with some proper target cutoff.
+For all sufficiently small cutoffs, the separate
+invariants have stabilized to $R^+,E^+$.
+Their point mass increases strictly to $p_{\mathbf b}$.
+The weak necessary budget therefore gives the
+strict inequality \eqref{eq:three-waybelow}.
+Conversely that strict inequality survives one
+sufficiently small target cutoff and yields its
+ordinary comparison, in either source case.
+For a constant-rank source,
+Lemma~\ref{lem:three-stabilize} also shows
+$H^+=H$, as required by compactness.
+Finally, every element below a compact target
+is way below it.
+\end{proof}
+
+\begin{corollary}[A line-bundle shell]\hypertarget{cor:three-hopf-shell}{}\label{cor:three-hopf-shell}
+In one three-dimensional factor choose an annular
+neighborhood of an embedded $S^2$, a common positive
+scalar profile vanishing at its boundary, and
+rank-$m$ bundles of first Chern index $k\in\Z$
+on the core, where $m\ge1$ is fixed.
+Let $a_k$ be the resulting positive fields.
+Then for $q,q'\in G_+$,
+\[
+ X(a_k,q)\le X(a_l,q')
+ \quad\Longleftrightarrow\quad
+ (q'-q)r\ge\zeta\,\mathbf1_{k\ne l}.
+\]
+In particular, these equal-rank shell classes are
+distinct for distinct indices when $\zeta>0$,
+and all their indices become equivalent in this
+family when $\zeta=0$.
+\end{corollary}
+
+\begin{proof}
+The common rank function gives $p_{a_k}=p_{a_l}$
+and $R(a_k,a_l)=0$.
+The obstruction bit is zero for equal indices
+and one otherwise, as witnessed by the core
+sphere. Apply Theorem~\ref{thm:three-limit}.
+\end{proof}
+
+The underlying Hopf-line-bundle shell is a familiar
+topological construction, including in the spectral
+examples of Cano--Toms \cite{CT}.
+The corollary records the exact role of the
+distinct-coordinate survival rate in the present
+comparison formula.
+
+\section{Finite cohomological data and Cu completion}
+
+The preceding theorem holds for arbitrary continuous
+finite-matrix factor fields.
+For a countable finite-description model, restrict
+each factor field to be continuous semialgebraic
+over the real algebraic numbers.
+This family is closed under direct sums and rational
+spectral cutoffs. Indeed, positive square roots
+and hence the positive-part formula are semialgebraic
+in finite matrices. Polynomial squares with rational
+real and imaginary coefficients are norm dense
+among positive matrix fields on the cubes.
+
+% Certified replacement/expansion for the finite-topology paragraphs.
+% Prepared 5 November 2026. This is an insertion source, not a standalone document.
+% It uses the manuscript's labels and the bibliography key BPR.
+
+\subsection{Finite cores and certified effectivity}
+
+All semialgebraic data in this subsection are specified over the
+field \(\mathbb R_{\mathrm{alg}}\) of real algebraic numbers.
+A finite algorithm here means a terminating procedure; no
+complexity estimate is asserted.
+
+We first justify the passage from compactwise bundle data to
+one compact test. Choose a finite semialgebraic triangulation
+\(t:|K|\to Z\) compatible with every joint rank stratum.
+If \(E\) is one such stratum, let \(\mathcal F_E\) be the
+collection of faces \(\sigma\) of \(K\) whose relative
+interiors lie in \(t^{-1}(E)\). In the barycentric subdivision
+of \(K\), take the subcomplex \(L_E\) consisting of chains
+of faces in \(\mathcal F_E\). Its realization lies in
+\(t^{-1}(E)\), and \(t(|L_E|)\) is compact.
+
+In fact this is a strong deformation retract. Let
+\(\lambda_\sigma(x)\) be the barycentric coordinate at the
+vertex corresponding to the face \(\sigma\), and set
+\[
+ s_E(x)=\sum_{\sigma\in\mathcal F_E}\lambda_\sigma(x).
+\]
+For \(x\in t^{-1}(E)\), the largest face in its positive
+barycentric chain is its original carrier face, which
+belongs to \(\mathcal F_E\). Thus \(s_E(x)>0\).
+Deleting the other coordinates and dividing the remaining
+ones by \(s_E(x)\) defines a continuous semialgebraic
+retraction \(r_E:t^{-1}(E)\to |L_E|\).
+The straight-line homotopy from \(x\) to \(r_E(x)\)
+stays in the same original carrier face, because that
+face's barycentric coordinate remains positive. It fixes
+\(|L_E|\). This proves the asserted deformation retraction.
+
+The rank-stratum bundles are continuous even when the
+stratum is not closed: locally within a fixed-rank stratum,
+the nonzero spectrum has a gap at zero. Their range
+projections are semialgebraic, for example by the
+first-order characterization as the unique orthogonal
+projection onto the given matrix range. Hence their
+Chern classes on \(E\) vanish or agree exactly when the
+corresponding classes on \(t(|L_E|)\) do. This is
+equivalent to the condition on every compact subset of
+\(E\). No triviality of either bundle on the rank stratum
+is being assumed.
+
+Here are explicit finite certificates for the required
+Chern calculation. On the core, take exterior powers of
+the range projections to obtain the determinant-line
+projections. After adding zero coordinates, regard the
+two determinant maps as maps to the same finite complex
+projective space \(\mathbb{CP}^M\), represented by rank-one
+Hermitian projections. These maps are continuous and
+semialgebraic. Triangulate the core and this projective
+space. Integer cochain linear algebra computes a primitive
+generator of \(H^2(\mathbb{CP}^M;\mathbb Z)\cong\mathbb Z\)
+when \(M\ge1\); its sign is irrelevant because the same
+generator is used for both maps. If \(M=0\), both classes
+are zero.
+
+To compute the pullbacks, enumerate barycentric subdivisions
+of the core and vertex maps to the fixed target triangulation.
+For each candidate, verify the simplicial condition and
+the star condition
+\[
+ f\bigl(\overline{\operatorname{st}}(v)\bigr)
+       \subseteq \operatorname{st}(g(v))
+\]
+for every domain vertex \(v\), using real-algebraic
+quantifier elimination. The closed and open stars and the
+graph of \(f\) are semialgebraic, so this is a finite
+first-order test. The simplicial approximation theorem
+and the Lebesgue-number lemma guarantee that a sufficiently
+fine subdivision admits such a map. The search therefore
+terminates. Simplicial approximation supplies a homotopy
+to \(f\), so ordinary pullback of integer cocycles computes
+the desired Chern class. Equality of the two pullbacks
+is decided by integer cochain linear algebra.
+
+For clarity, no unspecified effective-triviality theorem
+is needed for the stabilized cutoff data either. Consider
+the finitely many joint rank strata of
+\((a,(b-\delta)_+)\) in \(Z\times(0,1)\).
+Hardt triviality with compatibility for finitely many
+semialgebraic subsets gives some \(\delta_0>0\) and a
+semialgebraic, fiber-preserving homeomorphism
+\[
+ H:Z\times(0,\delta_0)\longrightarrow
+       Z\times(0,\delta_0)
+\]
+which carries
+\(E_{ij}(a,(b-\delta_*)_+)\times(0,\delta_0)\)
+onto the corresponding total stratum, for a fixed
+\(\delta_*\in(0,\delta_0)\). One may take
+\(\delta_*=\delta_0/2\), by rebasing a trivialization.
+
+Such a trivialization can be found by a terminating
+certificate search. Enumerate positive algebraic
+\(\delta_0<1\) and semialgebraic graph formulas over
+\(\mathbb R_{\mathrm{alg}}\). Check by quantifier
+elimination that a candidate is the graph of a
+fiber-preserving bijection of the displayed spaces,
+that it and its inverse are continuous, and that it
+has the stated compatibility with every joint rank
+stratum. Continuity is itself a first-order
+epsilon-delta condition on the graph. Each check
+therefore terminates.
+
+Hardt's theorem guarantees a successful candidate.
+One can either apply its real-closed-field formulation
+over \(\mathbb R_{\mathrm{alg}}\), or use the following
+coefficient argument. A real semialgebraic trivialization
+has some finite graph format. The validity of that format,
+including the preceding properties, is a first-order
+condition on its finitely many coefficients and on
+\(\delta_0\). Since this existential condition has a real
+solution and all input coefficients are algebraic, the
+elementary embedding
+\(\mathbb R_{\mathrm{alg}}\preccurlyeq\mathbb R\)
+gives an algebraic solution of the same format.
+Thus the exhaustive algebraic search must eventually
+find a certificate.
+
+Under the certified homeomorphism each total range bundle
+is a bundle on a product \(E_{ij}(\delta_*)\times(0,\delta_0)\).
+The inclusions at different parameter values are homotopic,
+so their first Chern classes identify. Nonemptiness of each
+rank stratum also remains fixed. Therefore \(R\) and \(e\)
+are constant on \((0,\delta_0)\), and the single algebraic
+sample \(\delta_0/2\) computes \(R^+\) and \(e^+\).
+The argument does not claim that the bundles themselves
+are trivial, or that they extend through \(\delta=0\).
+
+Compatible finite triangulations used above can likewise
+be obtained by a certificate search: enumerate finite
+complexes, assignments of their open faces to the
+specified strata, and semialgebraic graph formulas for
+a homeomorphism onto the compact base. Bijection,
+continuity in both directions, and compatibility are
+first-order properties. The semialgebraic triangulation
+theorem ensures existence, and the same coefficient
+argument ensures an algebraic certificate.
+Thus standard triangulation, Hardt triviality, and
+quantifier elimination suffice for all the stated
+finite topology procedures \cite[Chapters~2, 5, and~14]{BPR}.
+
+This effectivity statement concerns the integer-valued
+rank and Chern data. The limiting real numbers
+\(\eta,\zeta,p_{\mathbf a}\) remain separately specified
+inputs. No algorithm for equality or comparison of
+arbitrary such real inputs is asserted.
+
+
+\subsection{The explicit completion}
+
+Let $\mathcal D$ be the countable collection of
+semialgebraic tuples together with $q\in G_+$.
+Its addition is block sum within each fixed factor,
+together with addition of $q$.
+Give it the comparison relation prescribed by
+Theorem~\ref{thm:three-limit}, and first quotient
+by mutual comparison.
+This quotient is necessary.
+Constant projections can be moved between a field
+and its scalar parameter; when $\zeta=0$ the
+Chern obstruction bits are absent from the limit
+order. No injectivity assertion for raw data is
+made.
+
+Write $z\triangleleft w$ for the finite-data relation
+given by the ambient compact-containment formula.
+Form rapid sequences $z_1\triangleleft z_2
+\triangleleft\cdots$, and identify them under the
+symmetric version of
+\begin{equation}\hypertarget{eq:three-completed-order}{}\label{eq:three-completed-order}
+ (z_n)\preceq(w_n)
+ \quad\Longleftrightarrow\quad
+ \forall n\ \exists m:\ z_n\le w_m.
+\end{equation}
+Call the resulting ordered set $\widehat{\mathcal D}$.
+
+\begin{theorem}[An explicit Cu subobject]\hypertarget{thm:three-completion}{}\label{thm:three-completion}
+The map
+\[
+ \widehat{\mathcal D}\longrightarrow\Cu(A),
+ \qquad [(z_n)]\longmapsto\sup_n X(z_n),
+\]
+is an isomorphism onto the Cu subsemigroup generated
+by these finite classes.
+Order and equality are exactly
+\eqref{eq:three-completed-order} and its symmetric
+version. Addition is termwise addition.
+For rapid representatives,
+\begin{equation}\hypertarget{eq:three-completed-wb}{}\label{eq:three-completed-wb}
+ [(z_n)]\ll[(w_n)]
+ \quad\Longleftrightarrow\quad
+ \exists m\ \forall n:\ z_n\le w_m.
+\end{equation}
+Increasing suprema are computed by the diagonal
+procedure in the proof.
+The image contains the classes of all continuous
+finite-matrix tuples over the chosen factors,
+not only the semialgebraic tuples.
+\end{theorem}
+
+\begin{proof}
+Every finite datum is a supremum of rapid data
+within $\mathcal D$: take rational spectral
+cutoffs tending strictly downward to zero and
+retain its scalar projection. A constant-rank
+datum may instead use its constant compact
+sequence.
+
+If the ambient supremum of one rapid sequence
+is below that of another, each term of the first
+is way below that supremum and hence below one
+term of the second. The exact finite comparison
+formula gives \eqref{eq:three-completed-order}.
+The reverse implication is immediate, so the
+map is a well-defined order embedding.
+Termwise addition is rapid and realizes addition
+because the ambient Cu axioms preserve
+compact containment and increasing suprema
+under addition.
+
+For an increasing sequence of represented elements
+$Y^1\le Y^2\le\cdots$, choose rapid representatives
+$(z_n^k)_n$.
+Inductively choose one term $z_{n_k}^k$ that is
+above the previous chosen term in the relation
+$\triangleleft$, and above every $z_l^j$ with
+$j,l\le k$ in the same relation.
+These finitely many tests can be made simultaneously:
+each listed term is way below $Y^k$, so it is
+below one term of the $k$th rapid representative,
+and a further term gives compact containment.
+The diagonal sequence is rapid. Its supremum
+dominates every term of every original
+representative and is bounded by
+$\sup_kY^k$, so it is exactly that supremum.
+
+For $Y=\sup_mX(w_m)$, ambient compact containment
+$X\ll Y$ is equivalent to $X\le X(w_m)$ for some
+$m$. The forward implication is the definition
+of $\ll$ applied to this sequence; the converse
+uses $X(w_m)\ll X(w_{m+1})$.
+Writing $X=\sup_nX(z_n)$ gives
+\eqref{eq:three-completed-wb}.
+The intrinsic way-below relation agrees with
+the ambient one, since the image has the same
+increasing suprema and contains these rapid
+approximants. The Cu axioms and minimality
+therefore follow from the ambient ones.
+
+Finally, polynomial positive approximations and
+the usual norm-perturbation comparison for
+spectral cutoffs give rapid semialgebraic
+approximants to any continuous positive field.
+Concretely approximate at decreasing tolerances
+by polynomial squares, and cut each approximant
+at a larger rational tolerance; choose the next
+tolerance sufficiently small that each current
+cutoff is compactly contained in the next.
+The perturbation inequality
+$\|a-b\|<\eps\Rightarrow[(a-\eps)_+]\le[b]$
+shows both this nesting and recovery of the
+original class as a supremum.
+A common tolerance handles the finite tuple.
+Thus every continuous tuple class belongs to
+the image.
+\end{proof}
+
+\section{Properness and the boundary of the computation}
+
+The subobject is proper for the explicit clamped
+factor maps above. A different argument proves
+properness for two or more factors even if the
+factor map itself is injective.
+
+\begin{proposition}[Two explicit exclusions]\hypertarget{prop:three-proper}{}\label{prop:three-proper}
+Assume $\eta>0$.
+If $\rho$ has a fiber containing two distinct points,
+the subobject of Theorem~\ref{thm:three-completion}
+is proper.
+It is also proper whenever $s\ge2$, regardless
+of injectivity of $\rho$.
+\end{proposition}
+
+\begin{proof}
+For each $z\in X_i$, evaluate a late-stage normalized
+matrix trace at a point where all independent
+whole-$X_i$ coordinates equal $z$.
+Extend this trace to a state of $A$.
+The extension need not be tracial, but a weak-star
+cluster point as the stage tends to infinity is
+tracial, because the states are eventually
+tracial on every fixed stage.
+Call such a trace $\tau_z$.
+Its old-stage restriction is
+\[
+ \tau_z|_{A_i}
+   =(\mu+\eta\delta_z)\otimes\operatorname{tr}_r.
+\]
+Consequently
+\begin{equation}\hypertarget{eq:three-traces}{}\label{eq:three-traces}
+ d_{\tau_z}(X(\mathbf a,q))
+ =q+\frac{p_{\mathbf a}}r+
+       \frac{\eta}{r}
+          \sum_\ell\rk a_\ell(\rho_\ell(z)).
+\end{equation}
+
+If $\rho(z_0)=\rho(z_1)$ with $z_0\ne z_1$,
+the two traces agree on every finite datum and,
+by preservation of increasing suprema, on the
+whole computed subobject.
+A scalar rank-one positive field $g$ on $X_i$
+with $g(z_0)=0<g(z_1)$ has dimension-function
+difference $\eta/r$, so its class is outside.
+
+Suppose now $s\ge2$.
+Choose distinct $x_0,x_1\in Z_1$ and
+$y_0,y_1\in Z_2$, and fix all other factor
+coordinates. Lift the four tuples through
+the section of $\rho$ to $z_{ab}\in X_i$.
+The traces
+\[
+ \sigma_{\mathrm{diag}}
+    =\tfrac12(\tau_{z_{00}}+\tau_{z_{11}}),
+ \qquad
+ \sigma_{\mathrm{off}}
+    =\tfrac12(\tau_{z_{01}}+\tau_{z_{10}})
+\]
+have the same one-factor marginals.
+Equation~\eqref{eq:three-traces} makes them agree
+on every finite datum and hence on the completion.
+Choose nonnegative scalar functions $\phi,\psi$
+on the first two factors with
+$\phi(x_0)>0=\phi(x_1)$ and
+$\psi(y_0)>0=\psi(y_1)$.
+The rank-one field
+\[
+ g(z)=\phi(\rho_1(z))\psi(\rho_2(z))
+\]
+is nonzero at $z_{00}$ and zero at the other
+three chosen points. The difference of its
+two dimension functions is $\eta/(2r)>0$.
+Thus its class lies outside the subobject.
+\end{proof}
+
+The calculation includes multiple radial cutoffs,
+arbitrary angular rank changes within each
+three-dimensional factor, and repeated whole-coordinate
+eigenvalue maps.
+Its topological content is the evaluated persistent
+Chern cost, beyond scalar-rank data.
+The use of two rates is essential: rank deficit
+depends on total multiplicity, while the number
+of independent product obstructions depends on
+distinct-coordinate density.
+When $\zeta=0$, these first-Chern penalties vanish
+from ordinary limit order.
+
+The result remains a computation of a specified
+Cu subobject. Joint coordinate conditions, such
+as the last field in Proposition~\ref{prop:three-proper},
+already lie outside the separated-factor family.
+For unrestricted high-dimensional fields,
+higher and unstable bundle obstructions and torsion
+need not admit this rank-plus-first-Chern formula,
+and a finite padding cost need not equal its
+asymptotic product cost.
+Thus the full computations requested in
+Gardella--Perera Problems 16.1--16.2 are not
+established here. The recent rank-spine work of
+Cano--Toms \cite{CT} likewise distinguishes that
+invariant from the full Cuntz semigroup.
+We claim no novelty for the Robert--Tikuisis
+finite-dimensional classification, Alexander
+duality, or the standard rapid-sequence completion.
+
+% Root-authored extension, independently checked by dynamics_scope_literature.
+\section{A global subobject across a coherent block system}
+
+The finite calculus can be applied across all stages, rather
+than only at a fixed stage, under an explicit compatibility
+condition. Suppose every stage cube is written
+\[
+ X_j=\prod_{\ell=1}^{s_j}Z_{j,\ell},
+ \qquad 1\le\dim Z_{j,\ell}\le3,
+\]
+and each distinct nonconstant eigenvalue map at the next
+stage is an independent whole-$X_j$ coordinate copy.
+Repetitions are allowed. Partition each copied coordinate
+block by the copied partition of $X_j$; partition any
+unused coordinates into additional cubes of dimension
+at most three. We call such partitions coherent. They
+never merge distinct old factors.
+
+The preceding finite arguments apply also to one- and
+two-dimensional cube factors: the Robert--Tikuisis theorem
+still applies, compact Chern witnesses are still subsets
+of $\mathbb R^3$, and constant-rank bundles on a cube
+are trivial. Thus the same formulas apply to this
+possibly mixed collection of factor dimensions.
+
+Assume positive total-coordinate survival $\eta_i>0$
+from each fixed stage $i$. The distinct-coordinate
+survival $\zeta_i$ exists automatically in the present
+whole-stage tower. Indeed, if the next map has $m_j$
+eigenvalue maps, of which $c_j$ are distinct nonconstant
+copies with total multiplicity $n_j$, the normalized
+total and distinct counts from stage $i$ are multiplied
+by $n_j/m_j$ and $c_j/m_j$, respectively. Both sequences
+are decreasing. The limiting measures $\mu_i$ are those
+of \eqref{eq:three-mu} at the respective stages.
+
+Let $\mathcal D_i$ denote the semialgebraic finite data
+over the factor cubes of $X_i$, including a scalar
+coefficient in $G_+$. A connecting map sends such a
+datum to another such datum. On each copied factor,
+repeat its field according to the eigenvalue-map
+multiplicity, and use zero on unused factors.
+A point-evaluation block is a constant positive matrix.
+Replace it by its constant range projection and move
+its integer rank $P$ to the scalar coefficient as
+$P/r_{i+1}$. This replacement is equality of Cuntz
+classes. In particular, point evaluations with
+transcendental matrix entries do not destroy the
+countable semialgebraic presentation.
+
+\begin{theorem}[Global block computation]\hypertarget{thm:three-global}{}\label{thm:three-global}
+Under these coherent-partition hypotheses, there is an
+explicit Cu subsemigroup $S_{\mathrm{loc}}\subseteq\Cu(A)$
+containing every finite sum of continuous positive
+single-factor fields at every stage.
+Finite comparison and ambient compact containment are
+computed by pushing the data to any common stage and
+applying Theorem~\ref{thm:three-limit} there.
+The rapid completion has order
+\eqref{eq:three-completed-order}, compact containment
+\eqref{eq:three-completed-wb}, termwise addition at
+common stages, and the same diagonal formula for
+increasing suprema.
+
+If some stage has at least two nontrivial factors,
+then $S_{\mathrm{loc}}$ is proper. This assertion
+concerns the subobject using all stages, not merely
+one of the fixed-stage subobjects.
+\end{theorem}
+
+\begin{proof}
+Take the countable union of the $\mathcal D_i$ with
+the explicit transitions just described. Quotient
+by the mutual comparison relation computed at a
+common stage. The answer is independent of that
+stage because Theorem~\ref{thm:three-limit} computes
+the actual ambient order and compact containment.
+Addition is computed at a common stage as well.
+Every finite datum has rapid cutoff approximants
+within its own stage. The proof of
+Theorem~\ref{thm:three-completion} therefore applies
+verbatim to this countable union. It gives all the
+asserted Cu operations, identifies their ambient
+relations, and includes arbitrary continuous block
+fields by polynomial approximation.
+
+We prove global properness directly. Fix a stage $i$
+with two nontrivial factors. Choose distinct points
+$x_0,x_1$ and $y_0,y_1$ in them, and fix every other
+factor coordinate. Denote the resulting four points
+of $X_i$ by $z_{ab}$.
+
+Define $s_j:X_i\to X_j$ recursively for $j\ge i$.
+Let $s_i$ be the identity. To construct $s_{j+1}(z)$,
+put $s_j(z)$ in every distinct whole-$X_j$ copy
+and put fixed values in the unused factors.
+Every coordinate eigenvalue map $\pi$ then satisfies
+$\pi s_{j+1}=s_j$. Every individual factor of
+$s_j(z)$ depends on at most one original factor
+of $z$, or is constant.
+
+For fixed $z\in X_i$, evaluate the normalized matrix
+trace at $s_m(z)\in X_m$, extend it to a state on
+$A$, and pass to a weak-star cluster point as
+$m\to\infty$. Call the limit $\tau_z$.
+As in Proposition~\ref{prop:three-proper}, it is a
+trace. For every $j\ge i$, its restriction is
+\begin{equation}\hypertarget{eq:three-global-trace}{}\label{eq:three-global-trace}
+ \tau_z|_{A_j}
+   =(\mu_j+\eta_j\delta_{s_j(z)})
+          \otimes\operatorname{tr}_{r_j}.
+\end{equation}
+Indeed, at a later stage $m$ all nonconstant
+eigenvalue maps of $\phi_{j,m}$ take $s_m(z)$
+to $s_j(z)$, while the constant maps give
+$\mu_{j,m}$. Their normalized multiplicities
+and measures converge to those in
+\eqref{eq:three-global-trace}.
+
+Set
+\[
+ \tau_{\mathrm{diag}}
+    =\tfrac12(\tau_{z_{00}}+\tau_{z_{11}}),
+ \qquad
+ \tau_{\mathrm{off}}
+    =\tfrac12(\tau_{z_{01}}+\tau_{z_{10}}).
+\]
+The two atomic measures at stage $i$ have identical
+one-factor marginals. The single-factor dependence
+of every coordinate of $s_j$ preserves that
+property at every later stage. Formula
+\eqref{eq:three-global-trace} therefore shows that
+the two traces agree on the dimension functions
+of every separated finite datum at every stage.
+Equivalently, their bounded traces agree on each
+single-factor matrix subspace and hence on all
+powers of its positive fields, which gives equality
+of the dimension functions. Earlier-stage data
+can first be pushed to stage $i$.
+Preservation of increasing suprema makes the two
+functionals agree on all of $S_{\mathrm{loc}}$.
+
+Choose nonnegative continuous functions $\phi,\psi$
+on the two original factors satisfying
+$\phi(x_0)>0=\phi(x_1)$ and
+$\psi(y_0)>0=\psi(y_1)$.
+Place $g(z)=\phi(z_1)\psi(z_2)$ in one matrix
+corner of $A_i$. It is nonzero at $z_{00}$ and
+zero at the other three chosen points. Formula
+\eqref{eq:three-global-trace} at $i$ gives
+\[
+ d_{\tau_{\mathrm{diag}}}([g])
+  -d_{\tau_{\mathrm{off}}}([g])
+       =\frac{\eta_i}{2r_i}>0.
+\]
+Thus $[g]\notin S_{\mathrm{loc}}$, proving
+properness of the global computed subobject.
+\end{proof}
+
+The coherent-partition assumption specifies the scope
+of this extension. General eigenvalue maps that mix
+different old blocks are not covered. Even in the
+coherent case, the last proof exhibits a positive
+field with joint coordinate dependence lying outside
+the calculation. Passing through every stage therefore
+does not remove the remaining full-Cu problem.
+
+\begin{thebibliography}{99}
+\bibitem{BPR}
+S. Basu, R. Pollack, and M.-F. Roy,
+\emph{Algorithms in Real Algebraic Geometry},
+second edition, Springer, 2006, Chapter~5.
+\href{https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted2.pdf}
+{Author-hosted text}.
+
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{CT}
+A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint, 28 October 2026.
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+
+\bibitem{Hardt}
+R. M. Hardt,
+\emph{Semi-algebraic local-triviality in semi-algebraic mappings},
+Amer. J. Math. \textbf{102} (1980), 291--302.
+\href{https://doi.org/10.2307/2374240}{doi:10.2307/2374240}.
+
+\bibitem{HatcherAT}
+A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002, Section~3.3.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}
+{Author's text}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert $C^*$-modules over a commutative $C^*$-algebra},
+Proc. London Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+
+\bibitem{Spanier}
+E. H. Spanier, \emph{Algebraic Topology},
+McGraw--Hill, 1966, Chapter~6.
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

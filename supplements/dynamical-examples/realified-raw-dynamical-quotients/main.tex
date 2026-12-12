@@ -1,0 +1,749 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\W}{\mathcal W}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\pc}{\mathrel{\prec_{\!c}}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Raw dynamical quotients of realified Cuntz semigroups}}
+\title{Raw dynamical quotients\\of realified Cuntz semigroups}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(S_0\) be a Cu-semigroup with almost algebraic
+order in its original three-variable form, and let
+\(S=(S_0)_{\R}\) be its realification. For an arbitrary
+group acting on \(S\) by abstract Cu-automorphisms, we
+prove that the raw dynamical quotient of
+Bosa--Perera--Wu--Zacharias is already a Cu-semigroup.
+The proof retains fixed intermediate approximants
+through finite dynamical comparison chains, uses
+Robert's exact-complement lemma, and then telescopes
+the resulting algebraic remainders.
+The quotient has real multiplication and the same
+strong approximate-complement property as a
+realification. Consequently it is canonically
+\(L(F(S)^G)\), and its order is detected by invariant
+functionals. In particular, raw completeness holds
+for every abstract action on
+\(\Cu(A\otimes\W)\), for every C*-algebra \(A\).
+No simplicity, exactness, countability, cancellation,
+or weak Riesz decomposition hypothesis is needed.
+\end{abstract}
+
+\section{The result and conventions}
+
+A \(\Cu\)-semigroup is a positively ordered abelian
+monoid satisfying the usual axioms
+\(\mathrm{(O1)}\)--\(\mathrm{(O4)}\): increasing
+sequences have suprema, every element has a rapidly
+increasing approximation, addition preserves the
+way-below relation, and addition commutes with
+increasing sequential suprema. We write \(x\ll y\)
+for the sequential way-below relation.
+We use the following original form of almost
+algebraic order:
+\begin{equation}\tag{AO}\hypertarget{eq:ao}{}\label{eq:ao}
+x'\ll x\le y
+\quad\Longrightarrow\quad
+\exists c:\ x'+c\le y\le x+c.
+\end{equation}
+This is Robert's axiom \(\mathrm{(O5)}\)
+\cite[Section 2.1]{Robert}. The stronger formulation
+now often called \(\mathrm{(O5)}\) implies
+\eqref{eq:ao}. All uses of almost algebraic order
+in this paper refer precisely to \eqref{eq:ao}.
+
+For a \(\Cu\)-semigroup \(T\), \(F(T)\) denotes its
+cone of additive, order-preserving maps
+\(T\to[0,\infty]\) preserving zero and increasing
+sequential suprema. We use its usual compact
+Hausdorff topology: \(\lambda_i\to\lambda\) exactly
+when
+\[
+\limsup_i\lambda_i(x')\le\lambda(x)
+ \le\liminf_i\lambda_i(x)
+\qquad(x'\ll x).
+\]
+For a group action on \(T\), its invariant
+functional cone is
+\[
+F(T)^G=\{\lambda\in F(T):
+       \lambda(gx)=\lambda(x)
+       \text{ for all }g\in G,\ x\in T\}.
+\]
+It has the subspace topology. It is a closed
+subcone of \(F(T)\), since the action induces
+homeomorphisms of \(F(T)\).
+
+Write \(S/G\) for the raw dynamical
+\(\mathrm W\)-semigroup quotient of
+Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}, and write
+\(\gamma(S/G)\) for its \(\Cu\)-completion.
+The raw quotient is taken with its natural
+antisymmetric order and auxiliary relation; it is
+not the set of individual group orbits.
+We recall below exactly the finite-chain and
+completion properties needed from this construction.
+
+For a topological cone \(C\), let \(\Lsc(C)\)
+denote the additive, positively homogeneous,
+lower semicontinuous functions
+\(C\to[0,\infty]\) vanishing at zero. For
+\(f,g\in\Lsc(C)\), write
+\begin{equation}\hypertarget{eq:triangle}{}\label{eq:triangle}
+f\triangleleft g
+\quad\Longleftrightarrow\quad
+\begin{cases}
+f\le(1-\varepsilon)g
+   \text{ for some }0<\varepsilon<1,\\
+f\text{ is continuous at every }\lambda
+   \text{ for which }g(\lambda)<\infty.
+\end{cases}
+\end{equation}
+Continuity takes values in the extended
+nonnegative reals. Define \(L(C)\) to consist of
+the pointwise suprema of sequences
+\(f_1\triangleleft f_2\triangleleft\cdots\)
+in \(\Lsc(C)\). This is Robert's definition
+\cite[Section 3.2]{Robert}; one should not replace
+\(L(C)\) by all of \(\Lsc(C)\) without an additional
+argument.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let \(S_0\) be a \(\Cu\)-semigroup satisfying
+\eqref{eq:ao}, set \(S=(S_0)_{\R}\), and let
+an arbitrary group \(G\) act on \(S\) by arbitrary
+\(\Cu\)-automorphisms. Put \(C=F(S)^G\).
+There are canonical \(\Cu\)-isomorphisms
+\begin{equation}\hypertarget{eq:main}{}\label{eq:main}
+S/G\ \cong\ \gamma(S/G)\ \cong\ L(C).
+\end{equation}
+Under the second isomorphism, the canonical map
+\(q:S\to\gamma(S/G)\) is evaluation on invariant
+functionals:
+\begin{equation}\hypertarget{eq:restriction}{}\label{eq:restriction}
+q(s)(\lambda)=\lambda(s),\qquad \lambda\in C.
+\end{equation}
+In particular, every function in \(L(C)\) is
+represented by a single element of \(S\).
+
+The quotient has real multiplication. It also
+satisfies the following strengthening of
+\eqref{eq:ao}:
+\begin{equation}\hypertarget{eq:strong}{}\label{eq:strong}
+x'\ll x\le y
+\quad\Longrightarrow\quad
+\exists z,c:\ x'\ll z\ll x,\quad z+c=y.
+\end{equation}
+The same conclusions hold intrinsically whenever
+\(S\) satisfies \eqref{eq:ao} and admits real
+multiplication.
+\end{theorem}
+
+Thus the quotient order and its way-below relation
+have the exact descriptions
+\begin{align}
+q(a)\le q(b)
+&\ \Longleftrightarrow\
+ \lambda(a)\le\lambda(b)
+ \quad\text{for all }\lambda\in F(S)^G,
+\hypertarget{eq:order}{}\label{eq:order}\\
+q(a)\ll q(b)
+&\ \Longleftrightarrow\
+ \exists b'\ll b:\ 
+ \lambda(a)\le\lambda(b')
+ \quad\text{for all }\lambda\in F(S)^G.
+\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+\end{align}
+Addition and increasing suprema in the function
+model are pointwise.
+
+The proof addresses the completion issue singled
+out in \cite[Paragraph 9.9]{BPWZ} for this broad
+class of semigroups. Its main additional step is
+a coherent finite-remainder lemma
+(Lemma~\ref{lem:finite}), followed by an increasing
+sum construction. The inputs on realification,
+exact complements, and functional duality are
+Robert's results \cite{Robert}; the dynamical
+quotient and its invariant-functional cone are
+those of \cite{BPWZ}. Related cone duality with
+additional Riesz and compact-ideal hypotheses
+appears in \cite[Section 5]{MR}. We do not use
+those additional hypotheses.
+
+\section{Regular approximants and exact complements}
+
+We recall the needed realification results
+with their precise source. For a \(\Cu\)-semigroup
+\(S_0\) satisfying \eqref{eq:ao}, its realification
+\(S=(S_0)_{\R}\) consists of the increasing
+sequential suprema of rational multiples of
+evaluation functions on \(F(S_0)\). It is a
+\(\Cu\)-semigroup satisfying \eqref{eq:ao}, and
+evaluation gives a homeomorphism of cones
+\begin{equation}\hypertarget{eq:dual}{}\label{eq:dual}
+F(S_0)\ \cong\ F(S)
+\end{equation}
+\cite[Proposition 3.1.1]{Robert}.
+Theorem 3.2.1 of the same paper identifies
+\[
+S=L(F(S_0)).
+\]
+Order, addition, and increasing suprema are
+pointwise in this model.
+
+On \(S\), the relation \(\triangleleft\) of
+\eqref{eq:triangle} implies \(\ll\), is additive,
+and is right-hereditary:
+\[
+f\triangleleft g\le h\quad\Longrightarrow\quad
+f\triangleleft h.
+\]
+Every \(f\in S\) has an approximation
+\begin{equation}\hypertarget{eq:regular}{}\label{eq:regular}
+f=\sup_n f_n,\qquad
+f_n\triangleleft f_{n+1}
+\end{equation}
+\cite[Proposition 3.1.6 and the preceding
+paragraph]{Robert}. The essential exact-complement
+input is
+\begin{equation}\hypertarget{eq:exact}{}\label{eq:exact}
+f\triangleleft z\ll g
+\quad\Longrightarrow\quad
+\exists c\in S:\ f+c=g
+\end{equation}
+\cite[Lemma 3.3.2]{Robert}.
+
+For use in the proof define
+\begin{equation}\hypertarget{eq:pc}{}\label{eq:pc}
+f\pc g
+\quad\Longleftrightarrow\quad
+\exists z\in S:\ f\triangleleft z\ll g.
+\end{equation}
+This relation is additive, right-hereditary,
+and stronger than \(\ll\), and \eqref{eq:exact}
+gives an exact complement whenever \(f\pc g\).
+It is cofinal for approximation. Indeed, a
+subsequence of \eqref{eq:regular}, obtained by
+retaining every third term, is
+\(\pc\)-increasing and has the same supremum.
+In particular, if \(x'\ll x\), one can choose
+\(m,n\) with
+\begin{equation}\hypertarget{eq:cofinal}{}\label{eq:cofinal}
+x'\ll m\pc n\ll x.
+\end{equation}
+To see this directly, choose \(j\) with
+\(x'\le f_j\) in \eqref{eq:regular} for \(x\),
+and move sufficiently many terms forward.
+
+\begin{lemma}\hypertarget{lem:invariant}{}\label{lem:invariant}
+Every abstract \(\Cu\)-automorphism of \(S\)
+preserves \(\triangleleft\), \(\pc\), and positive
+real scalar multiplication.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:dual}, the functional cone used
+in the concrete model of \(S\) is intrinsically
+\(F(S)\). An automorphism \(\alpha\) induces
+the homeomorphism
+\(\alpha^*:F(S)\to F(S)\),
+\(\alpha^*(\lambda)=\lambda\circ\alpha\).
+In the concrete model,
+\[
+(\alpha f)(\lambda)=f(\alpha^*\lambda).
+\]
+Precomposition with this homeomorphism preserves
+the scalar inequality and the continuity
+condition in \eqref{eq:triangle}. It therefore
+preserves \(\triangleleft\). Preservation of
+\(\ll\) then gives preservation of \(\pc\).
+The same formula gives
+\(\alpha(rf)=r\alpha(f)\) for \(0<r<\infty\).
+No action on \(S_0\), or on a C*-algebra
+realizing \(S\), has been assumed.
+\end{proof}
+
+\section{Finite dynamical comparison with a remainder}
+
+Set \(Q=\gamma(S/G)\), and let \(q:S\to Q\)
+be the canonical invariant \(\Cu\)-morphism.
+We use the following consequences of
+\cite[Corollary 8.3 and Paragraph 10.2]{BPWZ}.
+If \(q(a)\le q(b)\) and \(a_0\ll a\), then
+either \(a_0\ll b\), or there is a finite
+array \(d_{ij}\in S\), \(g_{ij}\in G\) such that
+\begin{equation}\hypertarget{eq:chain}{}\label{eq:chain}
+a_0\ll\sum_jd_{1j},\qquad
+\sum_jg_{ij}d_{ij}\ll\sum_jd_{i+1,j}\ (i<r),
+\qquad
+\sum_jg_{rj}d_{rj}\ll b.
+\end{equation}
+The number of rows is arbitrary and finite.
+We do not assume almost refinement or replace
+the chain by a single row.
+
+For completeness, the application of
+Corollary 8.3 here uses reflection of the natural
+raw order by the completion map. Paragraph 10.2
+states that the completion reflects the auxiliary
+relation. If \(\gamma(u)\le\gamma(v)\), every
+\(u'\prec u\) therefore satisfies \(u'\prec v\),
+which is exactly \(u\le v\) in the natural order.
+The comparison \(q(a)\le q(b)\) consequently
+implies \(a\le_G b\), so that the cited corollary
+applies.
+
+Introduce an auxiliary additive monoid \(B\):
+it is the quotient of the underlying commutative
+monoid of \(S\) by the congruence generated by
+\(s\sim gs\). Write \(\pi:S\to B\). Only
+additive orbit identifications enter this
+definition; no ambient order relations are
+imposed. Use its algebraic preorder
+\[
+u\le_{\alg}v
+\quad\Longleftrightarrow\quad
+\exists w\in B:\ u+w=v.
+\]
+We neither cancel in \(B\) nor require this
+preorder to be antisymmetric. Since \(q\) is
+additive and invariant, it factors as an
+additive map through \(B\). In particular,
+\begin{equation}\hypertarget{eq:factor}{}\label{eq:factor}
+\pi(s)=\pi(t)\quad\Longrightarrow\quad q(s)=q(t).
+\end{equation}
+The monoid \(B\) is not being identified with
+the raw dynamical quotient.
+
+\begin{lemma}\hypertarget{lem:finite}{}\label{lem:finite}
+Suppose \(a'\pc a\) and \(q(a)\le q(b)\).
+There exists \(c\in S\) such that
+\begin{equation}\hypertarget{eq:remainder}{}\label{eq:remainder}
+\pi(a')+\pi(c)=\pi(b).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose \(a_0\) with
+\(a'\triangleleft a_0\ll a\).
+If the finite-comparison alternative gives
+\(a_0\ll b\), use \eqref{eq:exact} directly.
+Otherwise take a chain \eqref{eq:chain}.
+For each entry \(d_{ij}\), choose an approximation
+as in \eqref{eq:regular}. Select paired terms
+\begin{equation}\hypertarget{eq:pairs}{}\label{eq:pairs}
+e_{ij}\triangleleft z_{ij}\ll d_{ij}
+\end{equation}
+from these approximations, row by row.
+
+Choose the first row sufficiently far along that
+\[
+a_0\ll\sum_j e_{1j}.
+\]
+Such a choice is possible: first interpolate a
+compact-containment margin below \(\sum_jd_{1j}\),
+and then use preservation of increasing suprema
+by finite addition. The witnesses \(z_{1j}\)
+can be chosen further along their respective
+approximations. Equation \eqref{eq:exact}
+now gives a remainder \(c_0\) with
+\[
+a'+c_0=\sum_je_{1j}.
+\]
+
+Suppose a row and its witnesses have been fixed.
+By \eqref{eq:pairs}, invariance, and
+\eqref{eq:chain},
+\[
+\sum_jg_{ij}z_{ij}
+ \ll\sum_jg_{ij}d_{ij}
+ \ll\sum_jd_{i+1,j}.
+\]
+Select the next paired row sufficiently far
+along that
+\[
+\sum_jg_{ij}z_{ij}\ll\sum_je_{i+1,j}.
+\]
+The already selected row remains fixed.
+Additivity and invariance of
+\(\triangleleft\) give
+\[
+\sum_jg_{ij}e_{ij}
+ \triangleleft\sum_jg_{ij}z_{ij}
+ \ll\sum_je_{i+1,j}.
+\]
+Thus \eqref{eq:exact} gives \(c_i\in S\) with
+\[
+\sum_jg_{ij}e_{ij}+c_i=\sum_je_{i+1,j}.
+\]
+At the last row,
+\[
+\sum_jg_{rj}e_{rj}
+ \triangleleft\sum_jg_{rj}z_{rj}\ll b,
+\]
+so a last remainder \(c_r\) satisfies
+\(\sum_jg_{rj}e_{rj}+c_r=b\).
+
+In \(B\), the transformed and untransformed sums
+of each row have equal images. Substitution of
+the displayed equalities therefore gives
+\[
+\pi(a')+\pi(c_0+\cdots+c_r)=\pi(b).
+\]
+This is \eqref{eq:remainder}.
+\end{proof}
+
+\begin{remark}
+The paired witnesses in \eqref{eq:pairs} are
+essential to the proof. Knowing only that some
+smaller approximation has an exact complement
+does not retain the earlier term in a finite
+comparison chain. Here the next row is chosen
+above the transformed witness sum, so the
+previously fixed sum itself acquires the required
+exact complement. Neither cancellation nor
+refinement is used.
+\end{remark}
+
+\section{Representing every completion point}
+
+\begin{proposition}\hypertarget{prop:onto}{}\label{prop:onto}
+The canonical map \(q:S\to Q\) is surjective.
+Consequently \(S/G\) is already a
+\(\Cu\)-semigroup and its completion map is a
+\(\Cu\)-isomorphism.
+\end{proposition}
+
+\begin{proof}
+The completion construction
+\cite[Paragraph 10.2]{BPWZ} gives, for every
+\(t\in Q\), a sequence \(s_k\in S\) with
+\begin{equation}\hypertarget{eq:completionseq}{}\label{eq:completionseq}
+t=\sup_k q(s_k),\qquad
+q(s_k)\ll q(s_{k+1}).
+\end{equation}
+Choose \(m_k,a_k\in S\) recursively so that
+\begin{equation}\hypertarget{eq:recursive}{}\label{eq:recursive}
+\begin{gathered}
+m_k\pc a_k,\qquad q(s_k)\le q(m_k),\qquad
+q(a_k)\ll t,\\
+q(a_{k-1})\le q(m_k)\quad(k>1).
+\end{gathered}
+\end{equation}
+Here is the precise choice. The elements
+\(q(s_k)\) and, when present, \(q(a_{k-1})\)
+are way below \(t\). A sufficiently late
+\(q(s_\ell)\) dominates both with a way-below
+margin. Approximate \(s_\ell\) by a
+\(\triangleleft\)-increasing sequence \(u_j\).
+Since \(q\) preserves increasing suprema, choose
+\(j\) so that \(q(u_j)\) dominates both
+prescribed elements. Set \(m_k=u_j\) and
+\(a_k=u_{j+3}\). This gives
+\(m_k\pc a_k\ll s_\ell\) and verifies
+\eqref{eq:recursive}.
+
+Apply Lemma~\ref{lem:finite} to
+\[
+m_k\pc a_k,\qquad q(a_k)\le q(m_{k+1}).
+\]
+Obtain \(c_k\in S\) with
+\[
+\pi(m_k)+\pi(c_k)=\pi(m_{k+1}).
+\]
+Define
+\[
+z_1=m_1,\qquad z_{k+1}=z_k+c_k.
+\]
+Positivity makes \(z_k\) an increasing sequence
+in \(S\), and induction gives
+\(\pi(z_k)=\pi(m_k)\). By \eqref{eq:factor},
+\[
+q\!\left(\sup_k z_k\right)
+ =\sup_kq(z_k)
+ =\sup_kq(m_k)
+ =t.
+\]
+The last equality follows from
+\eqref{eq:completionseq} and
+\eqref{eq:recursive}. This proves surjectivity.
+
+The image of the raw quotient in its completion
+is \(q(S)\). Its completion map reflects the
+natural order and the auxiliary relation, as
+explained above. Surjectivity therefore
+identifies the raw quotient, with its order and
+auxiliary relation, with \(Q\).
+\end{proof}
+
+This proof includes compact \(t\). In that case
+the quotient approximation can eventually be
+constant while the approximating source terms
+continue to have the required margins.
+
+\begin{proposition}\hypertarget{prop:strong}{}\label{prop:strong}
+The quotient \(Q\) satisfies \eqref{eq:strong}.
+In particular, it satisfies \eqref{eq:ao}.
+\end{proposition}
+
+\begin{proof}
+Suppose \(x'\ll x\le y\). By
+Proposition~\ref{prop:onto}, choose \(a,b\in S\)
+with \(q(a)=x\) and \(q(b)=y\).
+Use a regular approximation of \(a\) to choose
+\(m,n\in S\) such that
+\[
+x'\ll q(m),\qquad m\pc n\ll a.
+\]
+For example, first choose a term whose image
+dominates \(x'\), and then move far enough along
+the same approximation to obtain these margins.
+Since \(q(n)\le q(a)\le q(b)\),
+Lemma~\ref{lem:finite} gives \(d\in S\) with
+\(\pi(m)+\pi(d)=\pi(b)\).
+Put \(z=q(m)\), \(c=q(d)\).
+Then \(z+c=y\), and
+\(x'\ll z\ll x\), as required.
+Finally \(x'+c\le z+c=y\le x+c\), which is
+\eqref{eq:ao}.
+\end{proof}
+
+\section{Real multiplication and the functional model}
+
+Real multiplication means a map
+\((0,\infty]\times T\to T\) that is additive,
+order-preserving, and increasing-sequential-supremum
+preserving in each variable, with \(1x=x\);
+see \cite[Definition 3.1.2]{Robert}.
+
+\begin{proposition}\hypertarget{prop:real}{}\label{prop:real}
+The semigroup \(Q\) has real multiplication.
+\end{proposition}
+
+\begin{proof}
+For \(0<r<\infty\), scalar multiplication
+\(\sigma_r:S\to S\) is a
+\(\Cu\)-automorphism with inverse
+\(\sigma_{1/r}\). By
+Lemma~\ref{lem:invariant}, it commutes with
+the action. The universal property of the
+completed dynamical quotient therefore gives
+a \(\Cu\)-automorphism \(\overline{\sigma}_r\)
+of \(Q\) satisfying
+\[
+\overline{\sigma}_r(q(s))=q(rs).
+\]
+Define \(rx=\overline{\sigma}_r(x)\).
+Surjectivity of \(q\) transfers the scalar
+identities, scalar monotonicity, and scalar
+additivity from \(S\) to \(Q\). Each fixed
+positive finite scalar preserves increasing
+suprema because its map is a
+\(\Cu\)-automorphism.
+
+If \(r_n\uparrow r<\infty\), choose \(s\) with
+\(q(s)=x\). Then
+\[
+\sup_n r_nx
+ =q\!\left(\sup_n r_ns\right)
+ =q(rs)=rx.
+\]
+Define \(\infty x=\sup_n nx\).
+The same supremum calculation verifies
+preservation of increasing scalar suprema with
+limit \(\infty\). Additivity and preservation of
+increasing suprema in \(x\) for this scalar
+follow by interchanging increasing sequential
+suprema and using \(\mathrm{(O4)}\).
+Thus all required real-multiplication identities
+hold.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:selfreal}{}\label{lem:selfreal}
+If a \(\Cu\)-semigroup \(T\) satisfies
+\eqref{eq:ao} and admits real multiplication,
+its evaluation map \(j:T\to T_{\R}\) is a
+\(\Cu\)-isomorphism.
+\end{lemma}
+
+\begin{proof}
+Robert's universal property
+\cite[Proposition 3.1.3]{Robert}, applied to
+the identity of \(T\), gives an additive,
+order-preserving, increasing-supremum-preserving
+map \(p:T_{\R}\to T\) with \(pj=\mathrm{id}\).
+Apply the uniqueness part of that same
+universal property to the map \(j:T\to T_{\R}\).
+The maps \(jp\) and \(\mathrm{id}_{T_{\R}}\)
+both extend \(j\), so \(jp=\mathrm{id}\).
+Thus \(j\) is an order isomorphism. An order
+isomorphism between these sequentially complete
+ordered sets preserves the sequential way-below
+relation, so it is a \(\Cu\)-isomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Raw completeness is
+Proposition~\ref{prop:onto}, and
+\eqref{eq:strong} is
+Proposition~\ref{prop:strong}.
+By that proposition and
+Proposition~\ref{prop:real},
+Lemma~\ref{lem:selfreal} applies to \(Q\).
+Robert's dual realization then gives
+\[
+Q\ \cong\ Q_{\R}\ =\ L(F(Q)).
+\]
+By \cite[Proposition 11.2]{BPWZ},
+precomposition with \(q\) gives a homeomorphism
+of functional cones
+\[
+F(Q)\ \cong\ F(S)^G=C.
+\]
+It is a cone isomorphism, not only an affine
+bijection, since precomposition preserves
+addition and positive scalar multiplication.
+The definition of \(L\) is invariant under
+such a homeomorphism. Hence \(Q\cong L(C)\).
+The evaluation of \(q(s)\) at a functional
+\(\mu\in F(Q)\) is \(\mu(q(s))\); under the
+preceding identification this is
+\(\lambda(s)\). This proves
+\eqref{eq:restriction} and \eqref{eq:main}.
+
+For the intrinsic formulation, apply
+Lemma~\ref{lem:selfreal} to \(S\) and transport
+the action across \(S\cong S_{\R}\).
+Theorem~\ref{thm:main} then applies with
+\(S_0=S\).
+\end{proof}
+
+Equation \eqref{eq:order} follows from pointwise
+order in \(L(C)\). To verify
+\eqref{eq:waybelow}, take a rapidly increasing
+approximation \(b_n\) to \(b\).
+If \(q(a)\ll q(b)=\sup_nq(b_n)\), then
+\(q(a)\le q(b_n)\) for some \(n\), and
+\eqref{eq:order} applies with \(b'=b_n\ll b\).
+Conversely, the right side of
+\eqref{eq:waybelow} gives
+\(q(a)\le q(b')\ll q(b)\).
+
+\section{C*-algebraic consequence and scope}
+
+\begin{corollary}\hypertarget{cor:W}{}\label{cor:W}
+Let \(A\) be any C*-algebra, let \(\W\)
+be the Razak--Jacelon algebra, and let an
+arbitrary group act by abstract
+\(\Cu\)-automorphisms on
+\(S=\Cu(A\otimes\W)\). Then
+\[
+S/G\ \cong\ \gamma(S/G)\ \cong\ L(F(S)^G),
+\]
+with quotient map, order, and way-below relation
+as in \eqref{eq:restriction}--\eqref{eq:waybelow}.
+\end{corollary}
+
+\begin{proof}
+The semigroup \(\Cu(A)\) satisfies
+\eqref{eq:ao}
+\cite[Proposition 5.1.1]{Robert}, and
+\cite[Theorem 5.1.2]{Robert} gives
+\[
+\Cu(A\otimes\W)\ \cong\ \Cu(A)_{\R}.
+\]
+Robert denotes the same Razak--Jacelon algebra
+by \(R\) in that theorem. Apply
+Theorem~\ref{thm:main}.
+\end{proof}
+
+The corollary assumes neither separability nor
+exactness nor a unit for \(A\). Its action need
+not be induced by an action on \(A\), or even
+by automorphisms of \(A\otimes\W\).
+If a C*-action is present, the functional
+description may be read through the usual cone
+of lower semicontinuous \(2\)-quasitraces; no
+replacement of quasitraces by traces is needed
+for the result.
+
+The conclusion is a computation of the raw
+quotient in terms of its invariant functional
+cone. A simpler numerical description of
+\(L(F(S)^G)\) may require additional information
+about that cone. The result does not identify
+this quotient with the Cuntz semigroup of a
+crossed product. Such an identification involves
+further issues, including trace extension and
+comparison in the crossed product.
+
+The proof establishes \eqref{eq:strong}, and
+therefore the original three-variable almost
+algebraic order axiom, for the quotient. No
+assertion about the full stronger modern
+\(\mathrm{(O5)}\) formulation is required here.
+Raw completeness for arbitrary almost
+algebraically ordered \(\Cu\)-semigroups without
+real multiplication is also a separate
+question. The exact fixed-term complements
+in \eqref{eq:exact} are the specific property
+that makes the present argument work.
+
+\begin{thebibliography}{9}
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and
+ideal-free quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{MR}
+M.~Moodie and L.~Robert,
+\emph{Cones of traces arising from AF C*-algebras},
+Doc. Math. \textbf{28} (2023), 1279--1321.
+\href{https://doi.org/10.4171/DM/927}
+{doi:10.4171/DM/927}.
+
+\bibitem{Robert}
+L.~Robert,
+\emph{The cone of functionals on the Cuntz semigroup},
+Math. Scand. \textbf{113} (2013), 161--186.
+\href{https://doi.org/10.7146/math.scand.a-15568}
+{doi:10.7146/math.scand.a-15568}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An exact Stiefel criterion for two-cone Cuntz comparison},pdfsubject={Compatible rank-ordered modules, scalar padding, and persistent clutching}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\thb}{\theta}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.12em}
+\title{An exact Stiefel criterion for two-cone Cuntz comparison\\
+\large Scalar padding and persistent rank-changing clutching}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Let a finite-rank Hilbert module on a suspension have rank $n$ on
+the closed lower cone and rank $m\geq n$ on the open upper cone.
+Its compatibility across the common boundary is a map to the
+complex Stiefel manifold $V_n(\C^m)$.  We give an exact comparison
+criterion for two such modules, allowing different lower and upper
+ranks: Cuntz comparison is equivalent to homotopy of two explicit
+maps into a finite Stiefel manifold, and in this family it is also
+equivalent to an actual module embedding.  A single compactly
+contained source submodule retains the boundary homotopy, so the
+argument does not assume stable rank one of the coefficient algebra.
+This describes the ordered monoid of these two-cone fields.
+For the rank-one/rank-two fields on $S^4$, the clutching invariant
+is an integer.  Distinct integers remain different after every
+common finite free stabilization, although one additional target
+line suffices for comparison.  The proof uses the clutching model
+of Dupr\'e and
+Robert--Tikuisis.  It concerns this specified family and does not
+claim a computation of the entire Cuntz semigroup of a suspension
+or of an AH limit.
+\end{abstract}
+
+
+
+\section{The two-cone model}
+
+Let $X$ be a nonempty compact finite CW complex.  Write
+\[
+ SX=C_-X\cup_X C_+X
+\]
+for its unreduced suspension, expressed as the union of two closed
+cones along their common base.  On the upper cone use the coordinate
+$t\in[0,1]$, with $t=0$ at the common base and $t=1$ at its apex.
+For $0\leq n\leq m$, let
+\[
+ V_n(\C^m)=\{u\in M_{m,n}(\C):u^*u=1_n\}.
+\]
+The space $V_0(\C^m)$ is a point.  For a continuous map
+$u:X\to V_n(\C^m)$ define
+\begin{equation}\hypertarget{eq:module}{}\label{eq:module}
+ M_u=
+ \left\{(\xi_-,\xi_+)\in
+ C(C_-X,\C^n)\oplus C(C_+X,\C^m):
+ \xi_+(x)=u(x)\xi_-(x)\ \text{for }x\in X\right\}.
+\end{equation}
+The inner product is obtained by gluing the ordinary inner products
+on the two cones.  They agree at the common base because $u^*u=1_n$.
+With this inner product, $M_u$ is a countably generated Hilbert
+$C(SX)$-module.  Its fibers have dimension $n$ on the closed lower
+cone and dimension $m$ on the open upper cone.
+
+The map $u$ records the compatibility of the two constant-rank
+pieces.  The individual pieces are trivial, since they are defined
+over contractible cones.  Their triviality does not imply that the
+compatibility is trivial.  This is the clutching model of
+Dupr\'e, as formulated by Robert--Tikuisis
+\cite[Proposition~6.1]{RT}.  That proposition identifies the
+isomorphism classes for fixed $n,m$ with
+$[X,V_n(\C^m)]$.  Their Proposition~6.3 shows that Cuntz equivalence
+also retains this homotopy class.  We prove the more general
+one-sided comparison criterion below directly from the model.
+
+Write $J_{a,b}:\C^a\to\C^b$ for the standard coordinate inclusion
+when $a\leq b$.  If $u:X\to V_n(\C^m)$ and
+$v:X\to V_{n'}(\C^{m'})$, the two maps
+\begin{equation}\hypertarget{eq:comparison-maps}{}\label{eq:comparison-maps}
+ J_{m,m'}u,\qquad vJ_{n,n'}
+       :X\longrightarrow V_n(\C^{m'})
+\end{equation}
+are defined whenever $n\leq n'$ and $m\leq m'$.
+
+\section{The exact comparison theorem}
+
+For Hilbert modules, $F\Subset M$ means that a positive compact
+endomorphism of $M$ is the identity on $F$.  The Cuntz relation
+$M\precsim_{\Cu}N$ means that every $F\Subset M$ is isomorphic to
+a compactly contained submodule of $N$ \cite{CEI}.  This definition
+does not in general identify Cuntz comparison with embedding.
+
+\begin{theorem}\hypertarget{thm:comparison}{}\label{thm:comparison}
+Let $u:X\to V_n(\C^m)$ and
+$v:X\to V_{n'}(\C^{m'})$, where
+$0\leq n\leq m$ and $0\leq n'\leq m'$.
+Then
+\begin{equation}\hypertarget{eq:criterion}{}\label{eq:criterion}
+ M_u\precsim_{\Cu}M_v
+ \quad\Longleftrightarrow\quad
+ \left\{
+ \begin{aligned}
+ &n\leq n',\qquad m\leq m',\\
+ &J_{m,m'}u\simeq vJ_{n,n'}
+       \quad\text{as maps }X\to V_n(\C^{m'}).
+ \end{aligned}
+ \right.
+\end{equation}
+These conditions are also equivalent to the existence of a
+$C(SX)$-linear isometric embedding $M_u\to M_v$.
+\end{theorem}
+
+The proof separates the homotopy construction from the passage
+from Cuntz comparison.  In particular, the latter passage uses one
+explicit compactly contained source module; it does not invoke a
+stable-rank-one theorem.
+
+\begin{lemma}\hypertarget{lem:compact}{}\label{lem:compact}
+For the module $M_u$, let $\mu(t)=\min(2t,1)$.
+The fields
+\begin{equation}\hypertarget{eq:endomorphism}{}\label{eq:endomorphism}
+ A_-=1_n,\qquad
+ A_+(x,t)=u(x)u(x)^*
+          +\mu(t)\bigl(1_m-u(x)u(x)^*\bigr)
+\end{equation}
+define a strictly positive element of $\K(M_u)$.
+For $0<\varepsilon<1/4$, the submodule
+\[
+ F_\varepsilon=
+ \overline{(A-\varepsilon)_+M_u}
+\]
+is compactly contained in $M_u$.  It retains the full lower
+$n$-frame through the upper collar, and has full upper rank $m$
+wherever $\mu(t)>\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+At the upper apex the matrix is $1_m$, and at the common base it
+is $u1_nu^*$.  Thus the two fields define a positive endomorphism
+of the module in \eqref{eq:module}.
+
+For compactness, choose $\eta:[0,1]\to[0,1]$ which equals one
+near zero and vanishes near one.  For $1\leq j\leq n$, let $s_j$
+be the global section which is the $j$th standard vector on the
+lower cone and is $\eta(t)u_j(x)$ on the upper cone.
+The finite-rank operator
+$\sum_j\theta_{s_j,s_j}$ agrees with $A$ on the common base.
+Their difference is a continuous upper-cone matrix field vanishing
+at that base.  Such fields belong to the compact operators of
+the ideal module
+$C_0(C_+X\setminus X,\C^m)\subset M_u$, and hence to $\K(M_u)$.
+For example, cut them off away from the base and use the ordinary
+matrix units there.  This proves compactness of $A$.
+
+The range of $A$ is the full fiber of $M_u$ at every point.
+Equivalently, continuous functional-calculus approximate units
+for $A$ converge on every section: pointwise convergence and
+Dini's theorem on the compact base give uniform convergence.
+Thus $A$ is strictly positive.
+A continuous function which is zero near zero and equals one
+on $[\varepsilon,1]$ gives a compact endomorphism equal to the
+identity on $F_\varepsilon$.  Finally, the eigenvalue of $A$
+on the retained $u$-frame is one, while its complementary
+eigenvalue is $\mu(t)$.  This proves all stated fiber assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+Fiber dimensions give the necessary inequalities
+$n\leq n'$ and $m\leq m'$, since evaluation at a point preserves
+Cuntz comparison.  Suppose these inequalities hold.
+
+Assume first that the homotopy in \eqref{eq:criterion} is given.
+The map
+\[
+ (x,W)\longmapsto
+       \bigl(x,WJ_{m,m'}u(x)\bigr),
+ \qquad
+ X\times U(m')\longrightarrow X\times V_n(\C^{m'}),
+\]
+is a locally trivial fiber bundle.  Locally one completes
+$J_{m,m'}u(x)$ to a unitary frame, reducing to the usual
+Stiefel bundle $U(m')\to V_n(\C^{m'})$.
+No global completion of $u$ is required.
+The covering-homotopy property lifts the given homotopy, starting
+with the identity matrix, to a map
+$W:X\times[0,1]\to U(m')$ such that
+\[
+ W(x,0)=1_{m'},\qquad
+ W(x,1)J_{m,m'}u(x)=v(x)J_{n,n'}.
+\]
+The map $W(\cdot,1)$ extends over the upper cone, because the
+displayed path is a null-homotopy.  On that cone use the
+isometric embedding $WJ_{m,m'}$; on the lower cone use the
+constant embedding $J_{n,n'}$.
+The displayed identity makes them compatible on the common
+base, so they define an isometric module embedding
+$M_u\to M_v$.
+
+Every isometric module embedding implies Cuntz comparison.
+Indeed, it transports a rank-one operator
+$\theta_{\xi,\zeta}$ to
+$\theta_{T\xi,T\zeta}$ in the target.  This extends to a
+$*$-homomorphism of compact-operator algebras, and an operator
+which is the identity on a source submodule becomes the
+identity on its image.  Thus compact containment is preserved.
+
+It remains to recover the homotopy from Cuntz comparison.
+Suppose $M_u\precsim_{\Cu}M_v$ and choose
+$F_\varepsilon$ as in Lemma~\ref{lem:compact}.
+By the definition of Cuntz comparison, there is an isometric
+embedding
+\[
+ T:F_\varepsilon\longrightarrow M_v.
+ \]
+The compact containment of its image is not needed in the
+following argument.
+Choose $t_0<1/2$ with $\mu(t_0)>\varepsilon$.
+On the closed lower cone the embedding gives a continuous
+field of $n$-frames
+\[
+ U_-:C_-X\longrightarrow V_n(\C^{n'}).
+\]
+On the truncated upper cone $t\geq t_0$, where the source and
+target have their full upper ranks, it gives a continuous field
+\[
+ U_+:\{t\geq t_0\}\longrightarrow V_m(\C^{m'}).
+\]
+Continuity of these matrix fields follows by applying $T$ to
+local frame sections.
+
+The crucial compatibility is retained on the entire intervening
+collar.  Choose $n$ global source sections which equal the
+standard frame on the lower cone, equal $u_j(x)$ for
+$0\leq t\leq t_0$, and vanish near the upper apex.  They belong
+to $F_\varepsilon$, since their $u$-component has eigenvalue one
+under $A$.  Their images under $T$, expressed in the target's
+upper trivialization, give a continuous homotopy of $n$-frames
+from
+\[
+ v(x)U_-(x,0)
+ \quad\text{to}\quad
+ U_+(x,t_0)u(x).
+\]
+At $t=0$ this is precisely the target boundary relation.
+This is why moving the high-rank jump by a spectral cutoff does
+not discard the clutching information.
+
+The map $U_-(\cdot,0)$ extends over the lower cone, so it is
+null-homotopic.  The map $U_+(\cdot,t_0)$ extends over the
+truncated upper cone to its apex, so it too is null-homotopic.
+Complex Stiefel manifolds are path connected; the constant
+endpoint frames may therefore be changed to $J_{n,n'}$ and
+$J_{m,m'}$.  The collar homotopy consequently yields
+\[
+ vJ_{n,n'}\simeq J_{m,m'}u.
+\]
+If $n=0$ this homotopy condition is vacuous and the same
+construction, with no lower-frame sections, applies.  The
+zero module is immediate.  This proves the theorem.
+\end{proof}
+
+\section{The ordered monoid of two-cone fields}
+
+Define
+\begin{equation}\hypertarget{eq:monoid}{}\label{eq:monoid}
+ \mathfrak F(X)=
+ \coprod_{0\leq n\leq m<\infty}[X,V_n(\C^m)].
+\end{equation}
+An element remembers both ranks; write it as $(n,m,[u])$.
+Define addition by block sum:
+\[
+ (n,m,[u])+(a,b,[w])
+       =(n+a,m+b,[u\oplus w]).
+\]
+Define order by
+\begin{equation}\hypertarget{eq:monoidorder}{}\label{eq:monoidorder}
+ (n,m,[u])\leq(n',m',[v])
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ n\leq n',\ m\leq m',\\
+ [J_{m,m'}u]=[vJ_{n,n'}]
+       \text{ in }[X,V_n(\C^{m'})].
+ \end{cases}
+\end{equation}
+The zero element is $(0,0,[0])$.
+
+\begin{corollary}\hypertarget{cor:monoid}{}\label{cor:monoid}
+The map
+\[
+ \mathfrak F(X)\longrightarrow\Cu(C(SX)),
+ \qquad (n,m,[u])\longmapsto[M_u],
+\]
+is an additive order embedding.  Its image is exactly the ordered
+submonoid represented by the two-cone fields \eqref{eq:module}.
+For fixed ranks, two such modules are Cuntz equivalent if and
+only if their clutching maps are homotopic, and then the modules
+are isomorphic.
+\end{corollary}
+
+\begin{proof}
+Homotopic clutching maps give isomorphic modules by the
+construction in the proof of Theorem~\ref{thm:comparison}, with
+equal source and target ranks: the upper and lower embeddings
+are then unitaries, and their inverses satisfy the boundary
+relation.  Direct sums of the defining section modules are
+the section module for the block-sum clutching map.
+The theorem gives exactly the order in
+\eqref{eq:monoidorder}.  Comparability in both directions forces
+equality of the two ranks, and then equality of the homotopy
+classes.  This proves injectivity and antisymmetry.
+Associativity and commutativity of block sum follow either from
+the module realization or from the connectedness of the
+unitary groups implementing block permutations.
+\end{proof}
+
+This is an ordered-monoid calculation.  No assertion is made that
+the image is closed under increasing suprema or that
+$\mathfrak F(X)$ is itself a Cu-semigroup.  The compatibility
+map is essential data in \eqref{eq:monoid}; the rank function
+alone does not recover it.
+
+\section{Scalar padding and the Hopf degree}
+
+For a common pair of ranks $n,m$, let
+$\iota_k:V_n(\C^m)\to V_n(\C^{m+k})$ be the standard inclusion.
+The free module $C(SX)^k$ has the same rank $k$ on both cones,
+and its clutching map is $1_k$.
+Theorem~\ref{thm:comparison} gives
+\begin{equation}\hypertarget{eq:padding}{}\label{eq:padding}
+ M_u\precsim_{\Cu}M_v\oplus C(SX)^k
+       \quad\Longleftrightarrow\quad
+       \iota_ku\simeq\iota_kv.
+\end{equation}
+Coordinate permutations in the block sum are implemented by
+constant unitaries and do not change the homotopy condition.
+
+\begin{corollary}\hypertarget{cor:padding}{}\label{cor:padding}
+The least integer scalar padding for the comparison in
+\eqref{eq:padding} is
+\[
+ \min\{k\geq0:[\iota_ku]=[\iota_kv]
+                  \text{ in }[X,V_n(\C^{m+k})]\}.
+\]
+It is finite.  In particular, any $k$ with
+$2(m+k-n)\geq\dim X$ suffices.
+\end{corollary}
+
+\begin{proof}
+The formula follows from \eqref{eq:padding}.
+The complex Stiefel manifold $V_n(\C^N)$ is
+$2(N-n)$-connected.  One proves this by forgetting the last
+frame vector and inducting using the sphere fiber
+$S^{2(N-n)+1}$.  Consequently every map from a CW complex of
+dimension at most $2(N-n)$ is null-homotopic.  Apply this with
+$N=m+k$.
+\end{proof}
+
+Now let $X=S^3$, $n=1$, and $m=2$.  Then
+$SX=S^4$ and
+$V_1(\C^2)=S^3$.  For $d\in\Z$, choose a map
+$u_d:S^3\to S^3$ of degree $d$, and put $M_d=M_{u_d}$.
+The classification by integer degree in this example is
+Robert--Tikuisis \cite[Example~6.2]{RT}.
+
+\begin{corollary}\hypertarget{cor:hopf}{}\label{cor:hopf}
+For integers $d,e$, one has
+\[
+ M_d\precsim_{\Cu}M_e
+       \quad\Longleftrightarrow\quad d=e.
+\]
+If $d\ne e$, the least integer $k\geq0$ for
+$M_d\precsim_{\Cu}M_e\oplus C(S^4)^k$ is exactly one.
+Nevertheless, for every $j\geq0$,
+\[
+ M_d\oplus C(S^4)^j
+ \quad\text{and}\quad
+ M_e\oplus C(S^4)^j
+\]
+remain nonisomorphic and non-Cuntz-equivalent.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from the degree classification and
+Theorem~\ref{thm:comparison}.  A single additional target line
+changes the relevant Stiefel manifold to
+$V_1(\C^3)=S^5$, whose third homotopy group is zero.
+Thus one line suffices, and zero lines do not.
+
+Common stabilization is different.  After adding $j$ free
+summands to both modules, the relevant clutching maps take
+values in $V_{j+1}(\C^{j+2})$.  The fibration
+\[
+ U(1)\longrightarrow U(j+2)
+       \longrightarrow V_{j+1}(\C^{j+2})
+\]
+gives
+\[
+ \pi_3(V_{j+1}(\C^{j+2}))
+       \cong\pi_3(U(j+2))\cong\Z,
+\]
+because $\pi_2(U(1))=\pi_3(U(1))=0$.
+The standard inclusions $U(2)\to U(j+2)$ induce isomorphisms
+on $\pi_3$: use the successive sphere quotients
+$U(q+1)/U(q)=S^{2q+1}$ for $q\geq2$.
+Naturality of these fibrations shows that common stabilization
+carries the original degree to the same integer, up to the
+fixed harmless orientation convention.  Distinct degrees
+therefore remain distinct.  Apply
+Corollary~\ref{cor:monoid}.
+\end{proof}
+
+Thus a fixed common free buffer does not remove this
+rank-changing clutching.  In the Stiefel description it keeps the
+complementary rank equal to one.  By contrast, adding a line
+only to the target increases the complementary rank and kills
+the third homotopy obstruction.  This distinguishes the present
+problem from stable comparison of global vector bundles.
+
+\section{Relation to geometric comparison in diagonal limits}
+
+Compatible rank-ordered families provide a geometric description
+of general Hilbert modules over a commutative algebra
+\cite[Proposition~2.3]{RT}.  The calculation here makes their
+comparison explicit for one finite compatibility diagram:
+the right side of \eqref{eq:criterion} is an ordinary homotopy
+test in a specified finite-dimensional manifold.
+It contains no positive-element Cuntz relation.
+
+Independent coordinate sums of two-cone fields produce many
+rank strata and several interacting compatibility maps.
+The single Stiefel test proved here does not by itself compute
+that larger system.  In particular, it cannot be replaced by
+the separate vector bundles on the constant-rank strata.
+The persistent quaternionic clutching construction in
+\cite{PC} shows that those separate bundles can all be trivial
+at every stage of a simple cube AH system while the limit
+Cuntz classes differ.  The companion calculation
+\cite[Section on the exact scalar-padding threshold]{CR}
+gives the exact limit padding cost for that pair, including
+the endpoint.
+
+The present theorem isolates a precise finite geometric
+ingredient for a broader model.  A complete calculation for
+arbitrary rank-ordered families would still require all their
+compatibility maps and a comparison theorem controlling them
+under independent coordinate replication.
+No such full calculation is claimed here.
+
+\begingroup\raggedright
+\begin{thebibliography}{99}
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert C*-modules over a commutative C*-algebra},
+Proc. Lond. Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://doi.org/10.1112/plms/pdq017}{doi:10.1112/plms/pdq017};
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+In particular, Proposition~2.3, Proposition~6.1,
+Example~6.2 and Proposition~6.3.
+
+\bibitem{PC}
+\emph{Persistent clutching beyond constant-rank bundle data:
+A comparison obstruction in Toms cube systems},
+companion research paper, 5 November 2026.
+Source: \href{../persistent_rank_stratum_clutching/main.pdf}{\emph{Persistent clutching beyond constant-rank bundle data A comparison obstruction in Toms cube systems}}.
+
+\bibitem{CR}
+\emph{A one-sided completion for constant-rank Cuntz classes:
+Scalar localization and a trace-localized obstruction},
+companion research paper, 5 November 2026.
+Source: \href{../constant_rank_cu_completion/main.pdf}{\emph{A one-sided completion for constant-rank Cuntz classes Scalar localization and a trace-localized obstruction}}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

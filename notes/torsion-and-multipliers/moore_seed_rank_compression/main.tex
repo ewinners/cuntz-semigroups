@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Divisible torsion and bounded-rank compression in inverse Moore spaces},pdfsubject={Actual bundle representatives, finite-stage obstruction theory, and AF-factorized Jiang--Su rays}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tor}{Tor}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\triv}{\theta}
+\newcommand{\cH}{\check H}
+\setlength{\emergencystretch}{2em}
+\title{Divisible torsion and bounded-rank compression\newline in inverse Moore spaces}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $X$ be the inverse limit of the Moore spaces
+$M(\Z/p^n,2d-1)$, where $d\ge2$, with bonding maps that are the
+identity on the bottom sphere and have degree $p$ on the top cell.
+Although $\widetilde K^0(X)=\Z[1/p]/\Z$ is divisible torsion,
+replicated bundle classes have uniformly bounded geometric rank.
+More precisely, if $\xi\in\widetilde K^0(X^s)$ is fixed, every finite
+sum of its coordinate pullbacks to $X^C$, and the negative of that
+sum, is represented by an actual rank-$ds$ bundle minus a trivial
+bundle of the same rank.  The bound is independent of $C$ and of the
+number of summands.
+We prove this using relative cellular cochains at finite stages,
+a finite-stage localization lifting lemma, and the arithmetic square
+for $BU(ds)$.  Thus the argument produces actual vector bundles on
+the compact inverse limit.
+For simple unital diagonal limits over powers of $X$, the result
+implies that ordered $K_0$ has the strict rank order.  Every
+unit-preserving map from $\Cu(\J)$ that factors through the Cuntz
+semigroup of an AF algebra is consequently the canonical scalar ray.
+This excludes a divisible-torsion construction of a second such ray;
+it leaves genuinely nonalgebraic maps outside the conclusion.
+\end{abstract}
+
+
+
+\section{The inverse Moore seed and the main result}
+
+Fix a prime $p$ and $d\ge2$, and set $r=2d-1$.
+Let
+\[
+ M_n=M(\Z/p^n,r)=S^r\cup_{p^n}e^{r+1}
+\]
+be the mapping cone of a degree-$p^n$ map of $S^r$.
+Denote the bottom sphere by $B=S^r\subset M_n$.
+There is a mapping-cone map
+\[
+ f_n:M_{n+1}\longrightarrow M_n
+\]
+induced by the commutative square with degree $p$ on the attaching
+sphere and the identity on the bottom sphere.
+Choose this map to preserve the cone coordinate.  It is surjective,
+restricts to the identity on $B$, and has $f_n^{-1}(B)=B$.
+On cellular chains it has degree one in dimension $r$ and degree $p$
+in dimension $r+1$.
+Throughout the paper,
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+ X=\varprojlim(M_n,f_n).
+\end{equation}
+This is a connected compact metrizable space of covering dimension
+at most $2d$.  The compatible bottom spheres give a closed copy of
+$B$ in $X$.
+
+A coordinate map $X^C\to X^s$ means a map whose $s$ components are
+coordinate projections.  Repeated coordinates and repeated maps
+are permitted in the following statement.
+
+\begin{theorem}\hypertarget{thm:compression}{}\label{thm:compression}
+Fix $s\ge1$ and finitely many classes
+$\xi_1,\ldots,\xi_a\in\widetilde K^0(X^s)$.
+Let $\zeta\in\widetilde K^0(X^C)$ be an integer linear combination
+of coordinate pullbacks of these fixed classes.
+There are actual complex vector bundles $F^+$ and $F^-$ on $X^C$,
+both of rank $ds$, such that
+\begin{equation}\hypertarget{eq:rankcompression}{}\label{eq:rankcompression}
+ [F^+]-ds[\triv^1]=\zeta,
+ \qquad
+ [F^-]-ds[\triv^1]=-\zeta.
+\end{equation}
+The rank bound is independent of $C$, the number of pullbacks,
+and their integer coefficients.
+\end{theorem}
+
+The fixed initial block $X^s$ is essential to the uniform bound.
+The theorem does not assert a common rank bound for all classes on
+all powers of $X$.
+It is especially transparent for $s=1$: every replicated sum of
+seed torsion classes has a rank-$d$ representative after subtraction
+of a trivial rank-$d$ bundle.
+
+The associated operator-algebraic consequence will be proved in
+Section~\ref{sec:diagonal}.  Consider a unital diagonal system
+\begin{equation}\hypertarget{eq:AH}{}\label{eq:AH}
+ A=\varinjlim(A_i,\phi_i),\qquad A_i=M_{r_i}(C(X^{c_i})),
+ \qquad r_i\longrightarrow\infty,
+\end{equation}
+whose eigenvalue maps are coordinate maps or point evaluations.
+For simple limits, Elliott--Ho--Toms' theorem supplies stable rank
+one, including for these compact metric spectra \cite{EHT}.
+The original first-type Villadsen convention permits compact
+Hausdorff seeds \cite[Section~3.1]{TW}; this paper concerns the
+specific non-CW seed \eqref{eq:seed}.
+
+\begin{theorem}\hypertarget{thm:AH}{}\label{thm:AH}
+For a simple unital limit \eqref{eq:AH}, normalized fiber rank
+defines a homomorphism $\rho:K_0(A)\to\R$ with
+\begin{equation}\hypertarget{eq:strictcone}{}\label{eq:strictcone}
+ K_0(A)_+=\{0\}\cup\{g\in K_0(A):\rho(g)>0\}.
+\end{equation}
+Any two projection classes with strictly ordered normalized ranks
+are ordered in $V(A)$.
+Every unit-preserving Cu-morphism $\Cu(\J)\to\Cu(A)$ that factors
+through $\Cu(D)$ for a unital AF algebra $D$ is the canonical scalar
+Cu-morphism determined by the constant matrix subsystem.
+\end{theorem}
+
+The result addresses a possible use of unbounded torsion to escape
+the finite-CW, bounded-torsion argument for AF factorizations.
+The obstruction found here is a geometric compression theorem.
+It does not supply a classification of arbitrary
+$\Cu(\J)\to\Cu(A)$ morphisms and does not settle
+Gardella--Perera's Problem~16.3 \cite{GP}.
+
+\section{Relative cochains at finite stages}
+
+For $C\ge1$, put
+\[
+ W_C=X^C,\qquad Y_C=B^C,\qquad K_C=W_C/Y_C,
+ \qquad K_{C,n}=M_n^C/B^C.
+\]
+Because the bonding maps are surjective and have preimage $B^C$
+equal to $B^C$, the compact quotient $K_C$ is the inverse limit
+of the finite CW complexes $K_{C,n}$.
+Their dimensions are at most $2dC$.
+Their positive-dimensional cells have dimension at least $r+1$,
+so each $K_{C,n}$ is simply connected.
+
+All cohomology of compact inverse limits below is \v Cech
+cohomology.  Cellular cochains are used only on the finite CW
+approximating pairs.  Continuity of \v Cech cohomology and the
+ANR description of maps out of compact inverse limits are standard
+parts of shape theory \cite{MS71,MS82}.
+
+\begin{lemma}\hypertarget{lem:cochains}{}\label{lem:cochains}
+For every $p$-primary torsion abelian group $G$,
+\begin{equation}\hypertarget{eq:torsionvanish}{}\label{eq:torsionvanish}
+ \widetilde{\cH}^{,*}(K_C;G)=0.
+\end{equation}
+More strongly, every positive-degree cohomology class with these coefficients at
+a finite stage $K_{C,n}$ becomes zero at a sufficiently late stage.
+The reduced integral cohomology groups are
+\begin{equation}\hypertarget{eq:integralcoho}{}\label{eq:integralcoho}
+ \widetilde{\cH}^{,kr+1}(K_C;\Z)
+ \cong\Z[1/p]^{\binom Ck}\quad(1\le k\le C),
+\end{equation}
+and zero in all other degrees.
+Moreover, all products of positive-degree rational cohomology
+classes on $K_C$ are zero.
+\end{lemma}
+
+\begin{proof}
+The relative cellular cochains of $(M_n^C,B^C)$ have one generator
+for each product cell with at least one top coordinate.
+Let $I$ be the set of active, nonzero-dimensional coordinates and
+let $\varnothing\ne J\subset I$ be the subset occupied by top
+cells.  The corresponding cell has dimension
+$|I|r+|J|$.  Its pullback under a bonding map is multiplication
+by $p^{|J|}$.
+
+If $G$ is $p$-primary torsion, every finite cochain is therefore
+killed by a sufficiently long composite bonding map.  This
+remains true when $G$ has unbounded exponent, since any one
+cochain has finitely many coefficients.  Thus the direct-limit
+relative cochain complex is zero.  Exactness of filtered direct
+limits and \v Cech continuity prove \eqref{eq:torsionvanish} and
+the stronger finite-stage assertion.
+
+For integral coefficients, normalize the coordinate on a cell
+with $k$ top coordinates by division by $p^{nk}$.
+Its direct-limit coefficient group is $\Z[1/p]$.
+The cellular differential, originally multiplication by $p^n$
+with the usual product signs, becomes the exterior differential
+that adds one top coordinate.
+For a fixed active set $I$, this is the Koszul complex on the
+unimodular vector with all coordinates equal to one, truncated
+to exterior degrees at least one.
+The full Koszul complex is acyclic; the truncated complex has
+one copy of $\Z[1/p]$ in exterior degree one.
+Its total cohomological degree is $|I|r+1$.
+Counting the active sets proves \eqref{eq:integralcoho}.
+
+Each $M_n^C$ is rationally acyclic, and hence so is $W_C$.
+The long exact sequence of $(W_C,Y_C)$ consequently expresses
+every positive-degree relative rational class as a connecting
+image.  Its image in absolute cohomology is zero.
+The relative cup product factors through the absolute image of
+either factor, so the product of two such classes is zero.
+This proves the final assertion.
+\end{proof}
+
+\begin{remark}
+The last assertion is about the quotient $K_C$ and its relative
+cohomology.  No square-zero assertion is made for the cohomology
+of an arbitrary open subset of $W_C$.
+\end{remark}
+
+\section{Localization and actual maps on the compact limit}
+
+We use localization of simply connected nilpotent spaces in the
+sense of Hilton--Mislin--Roitberg \cite[Chapter~II]{HMR}.
+The notation $T_{(p)}$ means localization at $p$,
+$T[1/p]$ means localization away from $p$, and $T_{\Q}$ means
+rationalization.
+The next lemma spells out the finite-stage argument needed for
+the compact domains in this paper.
+
+\begin{lemma}\hypertarget{lem:lifting}{}\label{lem:lifting}
+Let $K=\varprojlim K_n$ be an inverse limit of simply connected
+finite CW complexes of a common finite dimension bound $N$,
+with cellular bonding maps.
+Suppose that every positive-degree cohomology class at a finite
+stage, with coefficients in any $p$-primary torsion abelian
+group, becomes zero after pullback to a sufficiently late stage.
+Let $T$ be a simply connected CW space with finitely generated
+homotopy groups.  Then rationalization induces a bijection
+\begin{equation}\hypertarget{eq:liftbijection}{}\label{eq:liftbijection}
+ [K,T_{(p)}]\longrightarrow[K,T_{\Q}].
+\end{equation}
+The brackets denote unbased homotopy classes of actual continuous
+maps from the compact space.
+\end{lemma}
+
+\begin{proof}
+The homotopy fiber of $T_{(p)}\to T_{\Q}$ has only $p$-primary
+torsion homotopy groups.  Indeed, the long exact sequence gives
+finite $p$-groups as kernels and copies of
+$\Q/\Z_{(p)}$ as the free-part cokernels.  The latter group is
+the Pr\"ufer $p$-group, and extensions preserve the stated
+torsion property.
+
+Maps from the compact inverse limit to a CW target can be
+computed through the direct limit of homotopy classes at finite
+stages \cite{MS71,MS82}.
+For completeness, a countable CW target may be replaced by the
+mapping telescope of an exhaustion by finite subcomplexes.
+This is a locally finite CW model of the same homotopy type and
+is a metric ANR.  Maps and homotopies from a compact inverse
+limit to an ANR factor, up to homotopy, through a sufficiently
+late stage.  All targets used here have countable CW models;
+one may also apply this observation to just the finite
+Postnikov stages needed for a domain of dimension at most $N$.
+
+Represent a map to $T_{\Q}$ at a finite stage and replace the
+rationalization map by a fibration.  Lift successively over
+the skeleta of the finite domain.
+The Moore--Postnikov obstruction groups are cohomology groups
+with the homotopy groups of the fiber as coefficients.
+These are constant coefficient systems, because the domain
+complexes and the relevant bases are simply connected.
+At each step, the hypothesis permits passage to a later stage
+where the current obstruction vanishes.
+Cellularity allows the previously constructed partial lift to
+be pulled back to the required skeleton.
+Only finitely many steps, bounded by $N$, are needed.
+This proves surjectivity.
+
+For injectivity, represent two lifts and a homotopy of their
+rationalizations at a common finite stage.
+Apply the same argument over $K_n\times[0,1]$ relative to its
+two ends.  The obstruction groups are shifted positive-degree
+cohomology groups with the same torsion coefficients.
+They vanish after passage to later stages, and the dimension
+bound is $N+1$.
+The fiber is connected, so there is no degree-zero obstruction.
+This gives a homotopy between the two lifts and proves
+injectivity.
+\end{proof}
+
+No cofibration property of a point inclusion in the compact
+inverse limit is needed in this argument.
+All skeletal constructions take place on finite CW complexes.
+
+\begin{corollary}\hypertarget{cor:BUlift}{}\label{cor:BUlift}
+For every $D\ge1$, rationalization gives bijections
+\begin{equation}\hypertarget{eq:BUlift}{}\label{eq:BUlift}
+ [K_C,BU(D)_{(p)}]\cong[K_C,BU(D)_{\Q}],
+ \qquad
+ [K_C,BU_{(p)}]\cong[K_C,BU_{\Q}].
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:lifting}, using the finite-stage assertion
+of Lemma~\ref{lem:cochains}.
+The homotopy groups of $BU(D)$ and stable $BU$ are finitely
+generated.  The stable calculation follows from Bott
+periodicity, and finite generation for $BU(D)$ is the standard
+finite-type calculation for a compact Lie group
+\cite{Bott,HMR}.
+\end{proof}
+
+The arithmetic square
+\begin{equation}\hypertarget{eq:arithmetic}{}\label{eq:arithmetic}
+\begin{matrix}
+ BU(D)&\longrightarrow&BU(D)_{(p)}\\
+ \downarrow&&\downarrow\\
+ BU(D)[1/p]&\longrightarrow&BU(D)_{\Q}
+\end{matrix}
+\end{equation}
+is a homotopy pullback \cite[Chapter~II, Sections~5--7]{HMR}.
+In this particular finite-type, simply connected situation,
+one can also check the assertion directly on homotopy groups:
+the free part uses
+\[
+ \Z_{(p)}\cap\Z[1/p]=\Z,
+ \qquad \Z_{(p)}+\Z[1/p]=\Q,
+\]
+and the finite torsion part splits into its $p$-primary and
+prime-to-$p$ parts.
+
+\section{Bounded-rank representatives}
+
+We first record the stable $K$-theory information needed to
+obtain relative lifts.
+
+\begin{lemma}\hypertarget{lem:Ktorsion}{}\label{lem:Ktorsion}
+The reduced group $\widetilde K^0(X^s)$ is $p$-primary torsion
+for every $s\ge1$.
+Its restriction to $B^s$ is zero.
+Every class in this reduced group therefore has a relative
+lift in $\widetilde K^0(K_s)$.
+For $s=1$,
+\[
+ \widetilde K^0(X)=\Z[1/p]/\Z,
+ \qquad K^1(X)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+The cofiber sequence defining $M_n$ and Bott periodicity give
+$\widetilde K^0(M_n)=\Z/p^n$ and $K^1(M_n)=0$.
+If $q_n:M_n\to S^{2d}$ collapses the bottom sphere, the pullback
+of a Bott generator is a generator of this cyclic group.
+The bonding map sends it to $p$ times the generator at stage
+$n+1$, which proves the assertion for $s=1$.
+
+For each finite power, the K\"unneth exact sequence shows that
+the reduced groups at finite stages are finite $p$-groups:
+tensor products, $\Tor$ groups, and extensions preserve this
+property.  Continuity of $K$-theory then gives $p$-primary
+torsion on $X^s$ \cite{Atiyah}.
+The group $K^0(B^s)$ is torsion-free, since $B$ is an odd
+sphere and the K\"unneth sequence has only free groups here.
+The restriction is therefore zero.
+Exactness for the compact pair $(X^s,B^s)$ supplies the relative
+lift.  Equivalently, use the quotient $K_s=X^s/B^s$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:relativecompression}{}\label{lem:relativecompression}
+Let $\widetilde\zeta\in\widetilde K^0(K_C)$ have rational Chern
+character zero in degrees above $2D$.
+Its absolute image $\zeta\in\widetilde K^0(W_C)$ is represented
+by an actual rank-$D$ bundle minus $D[\triv^1]$.
+\end{lemma}
+
+\begin{proof}
+The rational space $BU(D)_{\Q}$ is
+\[
+ \prod_{j=1}^{D}K(\Q,2j),
+\]
+with coordinates the rational Chern classes.
+Positive-degree rational cup products on $K_C$ vanish by
+Lemma~\ref{lem:cochains}.
+Newton's identities consequently reduce to
+\begin{equation}\hypertarget{eq:newton}{}\label{eq:newton}
+ \ch_j=\frac{(-1)^{j-1}}{(j-1)!}\,c_j.
+\end{equation}
+The usual bundle and Chern-character facts used here are
+reviewed in \cite{Atiyah,Hatcher}.
+
+Set $c_j=(-1)^{j-1}(j-1)!\ch_j(\widetilde\zeta)$ for
+$1\le j\le D$.
+These coordinates define an actual map
+\[
+ g_{\Q}:K_C\longrightarrow BU(D)_{\Q}
+\]
+whose stabilization is the rationalized stable class
+$\widetilde\zeta$.
+Corollary~\ref{cor:BUlift} lifts it to
+$g_{(p)}:K_C\to BU(D)_{(p)}$.
+The stable bijection in \eqref{eq:BUlift} shows that its
+stabilization is exactly the $p$-localization of
+$\widetilde\zeta$, not merely a class with matching rational
+Chern character.
+
+Compose with $W_C\to K_C$.
+The resulting absolute map rationalizes to a nullhomotopic
+map, since $W_C$ is rationally acyclic and $BU(D)_{\Q}$ is
+the displayed product of Eilenberg--MacLane spaces.
+The arithmetic square \eqref{eq:arithmetic} glues this
+$p$-local map with the constant away-$p$ map, using a
+nullhomotopy of their rationalizations.
+It produces an actual map $W_C\to BU(D)$, hence an actual
+rank-$D$ bundle $F$.
+
+The desired absolute reduced class is $p$-primary torsion by
+Lemma~\ref{lem:Ktorsion}, so its away-$p$ localization is zero.
+Its $p$-localization agrees with that of $F-D$ by construction.
+The ambiguity in the stable arithmetic-square gluing is
+controlled by
+\[
+ [W_C,\Omega BU_{\Q}]
+ =\bigoplus_{j\ge1}\cH^{2j-1}(W_C;\Q)=0.
+\]
+Thus $[F]-D[\triv^1]=\zeta$ integrally.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compression}]
+By Lemma~\ref{lem:Ktorsion}, each fixed class $\xi_a$ has a
+relative lift in $\widetilde K^0(K_s)$.
+Its rational Chern character is zero above degree $2ds$,
+because $K_s$ has covering dimension at most $2ds$.
+Every coordinate map $X^C\to X^s$ carries $B^C$ into $B^s$,
+and hence induces a map of the compact quotients.
+Pull back the relative lifts and form the prescribed integer
+linear combination.
+Its rational Chern character is still zero above degree
+$2ds$, by naturality and additivity.
+Apply Lemma~\ref{lem:relativecompression} with $D=ds$ to this
+relative class and to its negative.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:bott}{}\label{cor:bott}
+Let $\alpha\in\widetilde K^0(X)$ and let
+$a_1,\ldots,a_C\in\Z$.
+The class $\sum_j a_j\pi_j^*(\alpha)$ and its negative have
+actual rank-$d$ representatives after subtraction of a
+trivial rank-$d$ bundle.
+\end{corollary}
+
+\begin{remark}
+The theorem is stronger than the vanishing of ordinary
+cross-products of divisible torsion classes.
+Those cross-products vanish because the relevant tensor
+products of divisible torsion groups vanish, but this alone
+does not resolve unstable bundle-lifting obstructions.
+The relative localization argument removes those obstructions
+and is the step that produces the fixed-rank bundles.
+\end{remark}
+
+\section{Projection order in diagonal limits}\hypertarget{sec:diagonal}{}\label{sec:diagonal}
+
+Consider the system \eqref{eq:AH}.
+The spaces $X^{c_i}$ are connected, so every projection has a
+constant fiber rank at a finite stage.
+Dividing that rank by $r_i$ is compatible with the unital
+connecting maps and defines $\rho$ on $K_0(A)$.
+Put
+\[
+ G=\bigcup_i r_i^{-1}\Z\subset\R.
+\]
+Since $r_i\to\infty$, this subgroup is dense.
+The constant matrix subalgebras form a unital UHF subsystem.
+For $q\in G_+$, let $c_q\in V(A)$ be its constant projection
+class of normalized rank $q$.
+
+\begin{proposition}\hypertarget{prop:rankcone}{}\label{prop:rankcone}
+For the unital system \eqref{eq:AH}, the positive cone of
+$K_0(A)$ is the strict rank cone \eqref{eq:strictcone}.
+If projections cancel in $A$, any two projection classes
+with strictly ordered normalized ranks are ordered in $V(A)$.
+For each projection $P$ represented at stage $i$, there is
+a constant $D=dc_i$ such that, at every sufficiently late
+stage $j$, its image $P_j$ satisfies in $V(A)$
+\begin{equation}\hypertarget{eq:projectionsandwich}{}\label{eq:projectionsandwich}
+ c_{\rho(P)-D/r_j}\le[P_j]\le c_{\rho(P)+D/r_j}.
+\end{equation}
+The sandwich conclusion assumes projection cancellation.
+\end{proposition}
+
+\begin{proof}
+First take $g\in K_0(A)$ with $\rho(g)>0$, represented by a
+virtual class at stage $i$.
+Write its ordinary fiber rank at stage $j$ as $R_j$.
+Then $R_j/r_j=\rho(g)>0$, so $R_j\to\infty$.
+The reduced class at stage $j$ is a sum of coordinate
+pullbacks of the fixed reduced class at stage $i$.
+Point-evaluation terms have zero reduced class.
+Theorem~\ref{thm:compression} gives an actual bundle $F_j^+$
+of fixed rank $D=dc_i$ representing this reduced class.
+Once $R_j\ge D$, the bundle
+\[
+ \triv^{R_j-D}\oplus F_j^+
+\]
+represents $g$ and proves positivity.
+Conversely, a nonzero projection has positive normalized
+rank: it lifts to a projection at a finite stage, and a
+rank-zero projection on that connected spectrum is zero.
+This proves \eqref{eq:strictcone}.
+
+If $\rho(P)<\rho(Q)$, the class $[Q]-[P]$ is positive in
+$K_0(A)$ and is represented by a projection $E$.
+Cancellation identifies $P\oplus E$ with $Q$ in $V(A)$,
+which gives the comparison.
+
+For the quantitative sandwich, apply
+Theorem~\ref{thm:compression} to the reduced class of $P_j$
+and its negative, obtaining rank-$D$ bundles $F_j^\pm$.
+The equality
+\[
+ [P_j]+[F_j^-]=[\triv^{R_j+D}]
+ \quad\text{in }K_0(A)
+\]
+becomes an equality in $V(A)$ under cancellation and gives
+the upper bound.
+Likewise $P_j$ has the same $K_0$ class as
+$\triv^{R_j-D}\oplus F_j^+$, which gives the lower bound.
+The normalized error $D/r_j$ tends to zero.
+\end{proof}
+
+For a simple limit, cancellation is supplied by
+\cite[Theorem~4.1]{EHT}.
+The setup on printed page 309 of that paper explicitly uses
+connected compact metric spectra, and Theorem~4.1 on page 319
+has no CW or dimension-growth restriction.
+Thus it applies directly to \eqref{eq:AH}.
+The theorem gives stable rank one, and hence injectivity of
+$V(A)\to K_0(A)$.
+The limit is also stably finite; for example, its tracial
+state space is nonempty, and simplicity makes every tracial
+state faithful.
+
+\section{AF factorizations of Jiang--Su rays}
+
+Write $u=[1_A]\in\Cu(A)$.
+The usual description of $\Cu(\J)$ is
+\[
+ \Cu(\J)=\N_0\sqcup(0,\infty],
+\]
+where the first summand consists of compact elements and the
+second of soft elements; see \cite{GP}.
+Denote the soft element of value $t$ by $s_t$.
+Its unique normalized functional has value $t$ at $s_t$.
+
+For $t>0$, define the canonical soft class
+\begin{equation}\hypertarget{eq:betaray}{}\label{eq:betaray}
+ \beta_t=\sup_{q\in G,\ 0\le q<t}c_q.
+\end{equation}
+The supremum can be taken along an increasing sequence.
+These classes, together with the map $n\mapsto nu$ on the
+compact summand, define a unit-preserving Cu-morphism.
+Additivity and preservation of increasing suprema follow
+from density of $G$ and $c_q+c_{q'}=c_{q+q'}$.
+For $s<t$, choose $q\in G$ with $s<q<t$; then
+$\beta_s\le c_q\ll\beta_t$, proving the required
+way-below relation.
+The mixed relations with compact integers follow from the
+same rank inequalities and compactness.
+Equivalently, this is the canonical map through the constant
+UHF subsystem.
+
+\begin{proposition}\hypertarget{prop:algebraicray}{}\label{prop:algebraicray}
+Let $A$ be unital and stably finite, with projection
+cancellation and a normalized rank function on projections.
+Assume that projections are ordered whenever their normalized
+ranks are strictly ordered, and that the canonical classes
+\eqref{eq:betaray} exist for a dense subgroup $G$.
+If a unit-preserving Cu-morphism
+$\alpha:\Cu(\J)\to\Cu(A)$ has each finite soft value equal
+to a supremum of an increasing sequence of compact elements,
+then $\alpha(s_t)=\beta_t$ for every $t>0$.
+Here the rank function is assumed to agree with a normalized
+functional on $\Cu(A)$.
+\end{proposition}
+
+\begin{proof}
+Let $x_t=\alpha(s_t)$ and write $x_t=\sup_n p_n$ with
+compact $p_n$.
+Composition with the normalized functional on $\Cu(A)$ is
+the unique normalized functional on $\Cu(\J)$, so
+\[
+ \sup_n\rho(p_n)=t.
+\]
+Fix $0<t<s$.
+Every compact approximant of $x_t$ has rank at most $t$.
+Choose $q\in G$ with $t<q<s$.
+Strict rank comparison gives $p_n\le c_q\le\beta_s$ for
+all $n$, and therefore $x_t\le\beta_s$.
+
+Conversely, choose a compact approximant $p_n\le x_s$ whose
+rank exceeds $t$.
+Every constant projection $c_q$ with $q<t$ then satisfies
+$c_q\le p_n$, giving $\beta_t\le x_s$.
+For a fixed $s$, let $t\uparrow s$ in these two inequalities.
+Preservation of increasing suprema gives
+$x_s\le\beta_s\le x_s$.
+No decreasing infimum is used.
+The infinite value follows by taking the supremum over
+finite values, and the compact values are fixed by the unit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:AH}]
+Proposition~\ref{prop:rankcone} and the
+Elliott--Ho--Toms theorem prove the ordered-$K_0$ and
+projection-comparison assertions.
+Every trace agrees with normalized fiber rank on projections,
+so its dimension function supplies the functional required
+in Proposition~\ref{prop:algebraicray}.
+
+Now suppose
+\[
+ \alpha=\Phi\circ\sigma,
+ \qquad
+ \Cu(\J)\xrightarrow{\ \sigma\ }\Cu(D)
+ \xrightarrow{\ \Phi\ }\Cu(A),
+\]
+where $D$ is a unital AF
+algebra.
+We use the usual sequential finite-dimensional inductive-limit
+convention for AF algebras.
+Its Cuntz semigroup is algebraic: every element is the supremum
+of an increasing sequence of projection classes
+\cite{CEI,GP}.
+Cu-morphisms preserve compactness and increasing suprema,
+so every $\alpha(s_t)$ has the form required in
+Proposition~\ref{prop:algebraicray}.
+That proposition proves $\alpha(s_t)=\beta_t$ for all $t$.
+\end{proof}
+
+The argument applies in particular to UHF factorizations,
+even though the torsion exponent in the target's $K_0$ need
+not be bounded.
+The fixed-block rank compression replaces the bounded-torsion
+estimate.  It says nothing about a unit-preserving Cu-morphism
+whose soft values have no cofinal compact approximants.
+Constructing or excluding such a genuinely nonalgebraic ray
+remains a separate problem.
+
+\begin{thebibliography}{MS82}
+\small
+\setlength{\itemsep}{4pt}
+
+\bibitem[At]{Atiyah}
+M.~F.~Atiyah, \emph{K-Theory}, W.~A.~Benjamin, New York, 1967.
+Reprinted in the Advanced Book Classics series, 1989.
+
+\bibitem[Bo]{Bott}
+R.~Bott, \emph{The stable homotopy of the classical groups},
+Ann. of Math. (2) \textbf{70} (1959), 313--337.
+\href{https://doi.org/10.2307/1970106}{doi:10.2307/1970106}.
+
+\bibitem[CEI]{CEI}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://doi.org/10.1515/CRELLE.2008.075}{doi:10.1515/CRELLE.2008.075}.
+
+\bibitem[EHT]{EHT}
+G.~A.~Elliott, T.~M.~Ho, and A.~S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+Author's copy: \url{https://www.math.purdue.edu/~atoms/classsr1.pdf}.
+
+\bibitem[GP]{GP}
+E.~Gardella and F.~Perera, \emph{The modern theory of Cuntz
+semigroups of $C^*$-algebras}, EMS Surv. Math. Sci.
+\textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem[Ha]{Hatcher}
+A.~Hatcher, \emph{Vector Bundles and K-Theory}, version 2.2,
+2017. Author's text:
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem[HMR]{HMR}
+P.~Hilton, G.~Mislin, and J.~Roitberg,
+\emph{Localization of Nilpotent Groups and Spaces},
+North-Holland Mathematics Studies \textbf{15},
+Notas de Matem\'atica \textbf{55}, North-Holland,
+Amsterdam--Oxford, 1975.
+ISBN 0-7204-2716-9.
+
+\bibitem[MS71]{MS71}
+S.~Marde\v si\'c and J.~Segal,
+\emph{Shapes of compacta and ANR-systems},
+Fund. Math. \textbf{72} (1971), 41--59.
+\href{https://doi.org/10.4064/fm-72-1-41-59}{doi:10.4064/fm-72-1-41-59}.
+
+\bibitem[MS82]{MS82}
+S.~Marde\v si\'c and J.~Segal,
+\emph{Shape Theory: The Inverse System Approach},
+North-Holland Mathematical Library \textbf{26},
+North-Holland, Amsterdam, 1982.
+ISBN 0-444-86286-2.
+
+\bibitem[TW]{TW}
+A.~S.~Toms and W.~Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J. Funct. Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

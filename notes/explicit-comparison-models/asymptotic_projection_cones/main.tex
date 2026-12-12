@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Asymptotic geometric dimension and the entire algebraic Cuntz subsemigroup}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\thb}{\theta}
+\setlength{\emergencystretch}{2em}
+\title{Asymptotic geometric dimension and projection cones\\
+\large The entire algebraic Cuntz subsemigroup of diagonal AH limits}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For connected homogeneous building blocks with ordinary diagonal
+connecting maps and point-evaluation slots arbitrarily far out, we
+compute the full positive cone of the limit $K_0$-group from a
+decreasing sequence of finite-dimensional topological costs.
+The cone has a strict boundary: a nonzero class of normalized rank
+$r$ is positive precisely when $r$ exceeds its asymptotic geometric
+dimension cost.  For independent whole-coordinate systems with a
+positive coordinate tail, the cost is a fixed normalization of the
+asymptotic geometric dimension of independent external sums.
+The interval completion of this cone is exactly the increasing-supremum
+closure of all projection classes in the ambient Cuntz semigroup.
+When the reduced $K_0$-group has bounded exponent and the cost is
+bounded, this completion has a complete label description: compact
+labels retain the original reduced group, while finite noncompact
+labels use its metric completion after quotienting the zero-cost
+subgroup.  All orders, additions and compact-containment relations
+are specified.  The bounded hypotheses hold for independent systems
+whose fixed connected finite-CW seed is rationally $K$-acyclic.
+This is a topological reduction and a computation of the entire
+algebraic subobject.  It does not evaluate the geometric cost for
+every bundle, and it does not compute the nonalgebraic part of the
+full Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{The diagram and its topological cost}
+
+Let
+\[
+ A=\varinjlim(A_i,\phi_i),\qquad A_i=M_{r_i}(C(X_i)),
+ \qquad r_{i+1}=m_i r_i,
+\]
+where every $X_i$ is a connected finite CW complex and every
+$\phi_i$ is a unital ordinary diagonal map.  Thus its eigenvalue
+maps are continuous maps $X_{i+1}\to X_i$ and no nontrivial
+multiplicity bundle is inserted.  Suppose that at arbitrarily
+late steps at least one eigenvalue map is constant.  We call such
+a slot a point-evaluation slot.  Suppose also that $A$ is simple
+and infinite dimensional and that $r_i\to\infty$.
+The general cone calculation below does not require simplicity;
+these assumptions ensure projection cancellation and the usual
+ambient Cuntz-semigroup consequences.  Elliott--Ho--Toms prove
+stable rank one for simple unital diagonal AH limits
+\cite{EHT}.  In particular, $V(A)\to K_0(A)$ is injective.
+
+The connectedness assumption gives canonical splittings
+\[
+ K^0(X_i)=\Z\oplus\widetilde K^0(X_i).
+\]
+The first summand is the rank and is split by trivial bundles.
+The map on the first summand is multiplication by $m_i$.
+Point evaluations vanish on the reduced summand.  Consequently,
+\begin{equation}\hypertarget{eq:group}{}\label{eq:group}
+ K_0(A)=G\oplus T,\qquad
+ G=\bigcup_i r_i^{-1}\Z,\qquad
+ T=\varinjlim\bigl(\widetilde K^0(X_i),\psi_i\bigr),
+\end{equation}
+where $\psi_i$ is the sum of the pullbacks along the nonconstant
+eigenvalue maps.  A stage class of rank $n$ has normalized rank
+$n/r_i$.  We write $u=[1_A]$, so that $u=(1,0)$.
+All normalized traces take a projection class $(r,g)$ to $r$.
+
+For a connected finite CW complex $Y$ and $g\in\widetilde K^0(Y)$,
+put
+\begin{equation}\hypertarget{eq:gd}{}\label{eq:gd}
+ \gd_Y(g)=\min\{d\geq0:g=[E]-[\thb^d]
+                  \text{ for an actual rank-$d$ bundle }E\}.
+\end{equation}
+This minimum exists: a complement to the negative bundle in a
+virtual representative makes that negative bundle trivial.
+This is a stable-class realization invariant.  It makes no assertion
+that two bundles of the same rank and stable class are isomorphic.
+Pullback cannot increase $\gd$, and direct sum gives subadditivity.
+
+Write $\psi_{i,j}$ for the reduced map from stage $i$ to stage $j$.
+For $g\in\widetilde K^0(X_i)$, define
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ \kappa_i(g)=\lim_{j\to\infty}
+       \frac{\gd_{X_j}(\psi_{i,j}(g))}{r_j}.
+\end{equation}
+The existence and the precise meaning of this limit are part of
+the next result.
+
+\begin{theorem}[The full projection cone]\hypertarget{thm:cone}{}\label{thm:cone}
+The sequence in \eqref{eq:kappa} is decreasing, so the limit exists
+and is finite.  The functions $\kappa_i$ induce a well-defined
+subadditive function $\kappa:T\to[0,\infty)$, with $\kappa(0)=0$.
+Under \eqref{eq:group}, the positive cone is exactly
+\begin{equation}\hypertarget{eq:cone}{}\label{eq:cone}
+ K_0(A)_+=P:=\{(0,0)\}\ \cup\
+       \{(r,g):r\in G,\ r>\kappa(g)\}.
+\end{equation}
+Thus the order on $V(A)$, identified with $P$, is the difference
+order of this cone.  The strict inequality at the boundary is
+part of the conclusion.
+\end{theorem}
+
+\begin{proof}
+If $e_j$ specified eigenvalue slots of $\phi_j$ are point
+evaluations, put $c_j=m_j-e_j$.  A rank-$d$ representative of a
+reduced class pulls back to a rank-$c_jd$ representative of its
+image: the point-evaluation terms have zero reduced class and are
+omitted.  Therefore
+\begin{equation}\hypertarget{eq:decrease}{}\label{eq:decrease}
+ \frac{\gd(\psi_j h)}{r_{j+1}}
+ \leq\frac{c_j}{m_j}\frac{\gd(h)}{r_j}
+ \leq\frac{\gd(h)}{r_j}.
+\end{equation}
+Taking tails shows compatibility with passage to later stages.
+If two representatives define the same direct-limit class, they
+agree at some later stage, so their costs agree.  Direct-sum
+representatives prove subadditivity.
+
+Consider $(r,g)$ with $r>\kappa(g)$, and choose a stage representing
+both components.  For some later $j$ the integer $r r_j$ exceeds
+$\gd(\psi_{i,j}g)$.  A minimum-rank representative, padded by a
+trivial bundle to rank $r r_j$, is an actual bundle representing
+the required class.  Thus it is positive in the limit.
+
+Conversely, suppose a nonzero class is positive.  It is represented
+by a projection at some finite stage $j$, or equivalently by a
+bundle $E$ of rank $r r_j$ in a matrix amplification.  Its rank is
+positive, since the spaces are connected and a nonzero projection
+in the simple limit has positive trace.  Its reduced class $g_j$
+satisfies $\gd(g_j)\leq r r_j$.  Choose a later step $l$ with a
+point-evaluation slot.  Propagating the bundle to that stage and
+then applying \eqref{eq:decrease} gives
+\[
+ \kappa(g)\leq\frac{c_l}{m_l}\,r<r.
+\]
+This also excludes equality at the threshold.  Projection
+cancellation identifies the ordered projection monoid with this
+positive cone.  No integer multiple in a perforated ordered group
+has been cancelled.
+\end{proof}
+
+The formula uses finite-dimensional vector-bundle realization and
+the given diagram.  It does not use Cuntz comparison as part of
+the definition of $\kappa$.  The theorem also handles repeated or
+overlapping eigenvalue maps; independence is only needed for the
+external-sum formula below.
+
+\section{Independent coordinates and an external-sum formula}
+
+Now let $X$ be a fixed connected finite CW complex of dimension
+$D$, and impose the more specific system
+\begin{equation}\hypertarget{eq:independent}{}\label{eq:independent}
+ X_i=X^{C_i},\quad r_i=r_0Q_i,\quad C_1=Q_1=1,
+ \quad C_{i+1}=c_iC_i,\quad Q_{i+1}=(c_i+e_i)Q_i.
+\end{equation}
+At step $i$ each of the $c_i$ independent whole-$X_i$ coordinate
+projections occurs once, together with $e_i$ point evaluations.
+Assume $c_i\geq1$, $Q_i\to\infty$, and
+\begin{equation}\hypertarget{eq:tail}{}\label{eq:tail}
+ \frac{C_i}{Q_i}\longrightarrow\theta>0,
+ \qquad
+ \eta_i:=\prod_{v=i}^{\infty}\frac{c_v}{c_v+e_v}
+       =\frac{\theta Q_i}{C_i}<1.
+\end{equation}
+The strict inequality follows from point slots arbitrarily far
+out.  Points can be chosen with the standard tail-density condition
+to make the limit simple.  Since $Q_i\to\infty$ and $\theta>0$,
+also $C_i\to\infty$.
+
+For $g\in\widetilde K^0(Y)$, write
+\[
+ g^{\boxplus n}=\sum_{v=1}^n\operatorname{pr}_v^*g
+          \in\widetilde K^0(Y^n),\qquad
+ d_\infty(g)=\lim_{n\to\infty}
+       \frac{\gd_{Y^n}(g^{\boxplus n})}{n}.
+\]
+Subadditivity gives existence and identifies the limit with the
+infimum of the displayed ratios.  If $g=[E]-[\theta^{\rank E}]$,
+the companion external-bundle calculation identifies $d_\infty(-g)$
+with the asymptotic rank of an actual trivial-bundle complement
+to the external sums of $E$ \cite{Costs}.  The projection-cone
+proof only needs the stable realization definition.
+
+\begin{theorem}[External geometric dimension]\hypertarget{thm:external}{}\label{thm:external}
+For the system \eqref{eq:independent}--\eqref{eq:tail} and a
+representative $g\in\widetilde K^0(X_i)$,
+\begin{equation}\hypertarget{eq:external}{}\label{eq:external}
+ \kappa(g)=\frac{\eta_i}{r_i}d_\infty(g)
+          =\frac{\theta}{r_0C_i}d_\infty(g).
+\end{equation}
+In particular,
+\begin{equation}\hypertarget{eq:bounded}{}\label{eq:bounded}
+ 0\leq\kappa(g)\leq \frac{\theta D}{2r_0}
+             \qquad(g\in T).
+\end{equation}
+The normalized expression is independent of the representing stage.
+\end{theorem}
+
+\begin{proof}
+Put $c_{i,j}=C_j/C_i$.  Point evaluations kill reduced classes, so
+$\psi_{i,j}(g)=g^{\boxplus c_{i,j}}$ over
+$X_j=(X_i)^{c_{i,j}}$.  Consequently,
+\[
+ \frac{\gd(\psi_{i,j}g)}{r_j}
+ =\frac{c_{i,j}}{r_j}\,
+   \frac{\gd(g^{\boxplus c_{i,j}})}{c_{i,j}}
+ \longrightarrow\frac{\eta_i}{r_i}d_\infty(g).
+\]
+For any fixed $c$, the $n$-fold external sum of
+$g^{\boxplus c}$ is $g^{\boxplus cn}$.  The subadditive limit
+along this subsequence is unchanged.  Hence
+\begin{equation}\hypertarget{eq:scaling}{}\label{eq:scaling}
+ d_\infty(g^{\boxplus c})=c\,d_\infty(g),
+\end{equation}
+which also proves the asserted compatibility directly.
+
+The standard stable realization range for complex bundles gives
+$\gd_Y(h)\leq\lfloor\dim(Y)/2\rfloor$.  One can obtain this
+from $U(n+1)/U(n)=S^{2n+1}$ and obstruction theory for
+$BU(n)\to BU$; see \cite{Hatcher}.  Applying the bound to
+$(X_i)^n$ and dividing by $n$ gives
+$d_\infty(g)\leq DC_i/2$.  Formula \eqref{eq:external} now gives
+\eqref{eq:bounded}.
+\end{proof}
+
+\begin{proposition}[Zero cost has only torsion]\hypertarget{prop:zero}{}\label{prop:zero}
+Under the independent positive-tail hypotheses, if
+$\kappa(g)=0$, then $g$ is torsion in $T$ and
+$\kappa(-g)=0$.  Thus
+\begin{equation}\hypertarget{eq:null}{}\label{eq:null}
+ T_0:=\{g\in T:\kappa(g)=0\}
+\end{equation}
+is a torsion subgroup, and the cost descends unchanged to $T/T_0$.
+\end{proposition}
+
+\begin{proof}
+Represent $g$ at a finite stage $X_i$.  If it is not torsion there,
+the rational Chern character detects it.  Hence its total rational
+Chern class has some nonzero positive-degree component.  Let $h$
+be the largest index with $c_h(g)\ne0$ in rational cohomology.
+The degree-$2hn$ component of the external total Chern class is
+\[
+ c_{hn}(g^{\boxplus n})
+       =\prod_{v=1}^n\operatorname{pr}_v^*c_h(g)\ne0.
+\]
+Nonvanishing follows from the rational K\"unneth theorem.
+Any actual bundle representing this reduced class therefore has
+rank at least $hn$.  Thus $d_\infty(g)\geq h>0$, contradicting
+\eqref{eq:external}.  The finite-stage group is finitely generated,
+so rational vanishing means torsion.  Its image in $T$ is torsion
+as well.
+
+If $mg=0$, subadditivity gives
+$\kappa(-g)=\kappa((m-1)g)\leq(m-1)\kappa(g)=0$.
+Closure under addition follows from subadditivity.  Finally, if
+$h\in T_0$, applying subadditivity to $g+h$ and to
+$g=(g+h)-h$ gives $\kappa(g+h)=\kappa(g)$.
+\end{proof}
+
+The positive coordinate tail is essential in this proposition.
+In a general diagonal system, point-evaluation dilution can give
+zero cost to a non-torsion reduced class.  No torsion conclusion is
+claimed for the general cost of Section~1.
+
+\section{The entire algebraic subobject}
+
+Let $\Cu(A)_{\alg}$ denote the set of increasing suprema of
+projection classes in $\Cu(A)$.  This is the closure of \emph{all}
+projections, rather than the subobject generated by a specified
+family of bundles.  It is a Cu-subsemigroup.
+
+For the monoid $P$ in \eqref{eq:cone}, let $\mathcal I_\sigma(P)$
+be the set of nonempty, hereditary, directed subsets of $P$ having
+a countable cofinal subset.  Such a subset has an increasing
+cofinal sequence.  Order intervals by inclusion; add them by
+taking the hereditary closure of their pointwise sum.
+
+\begin{theorem}[Complete algebraic reconstruction]\hypertarget{thm:interval}{}\label{thm:interval}
+There is a canonical Cu-isomorphism
+\begin{equation}\hypertarget{eq:interval}{}\label{eq:interval}
+ \mathcal I_\sigma(P)\ \cong\ \Cu(A)_{\alg},\qquad
+ I\longmapsto\sup_n[p_n],
+\end{equation}
+where $(p_n)$ is any increasing cofinal sequence in $I$.
+The map into the ambient $\Cu(A)$ preserves and reflects order,
+addition, increasing suprema, and the way-below relation.
+The compact elements are precisely the principal intervals.
+\end{theorem}
+
+\begin{proof}
+An increasing union of countably generated intervals is again a
+countably generated interval and is their supremum.  Every interval
+is the increasing union of the principal intervals of a cofinal
+sequence.  A principal interval is compact: if it is contained in
+an increasing union, its generator already lies in one member.
+Conversely, compactness against the principal-interval approximation
+forces an interval to be principal.  These facts give the first
+Cu axioms, and pointwise addition gives the compatibility axioms.
+
+Projection classes are compact in $\Cu(A)$, and Theorem~\ref{thm:cone}
+computes their order.  If the image of $I$ is at most the image of
+$J$, each generator $p\in I$ lies below one cofinal projection
+from $J$.  Thus $p\in J$, proving order reflection and injectivity.
+The same compact test proves independence of the cofinal sequence
+and preservation of increasing suprema.  Direct sums give addition.
+
+In the interval semigroup, $I\ll J$ precisely when $I$ is contained
+in a principal interval contained in $J$.  Its image is then below
+a compact class below the image of $J$, so ambient $\ll$ is
+preserved.  Conversely, apply ambient compact containment to the
+principal-interval approximation of $J$ and use order reflection.
+Finally, every increasing supremum of projections occurs in this
+way, proving the range assertion.  The standard continuity and
+compactness properties used here are those of \cite{CEI,APT}.
+\end{proof}
+
+In particular, the full algebraic subobject is determined by the
+topological costs \eqref{eq:kappa}.  The result is not an assertion
+that this subobject satisfies every additional axiom of Cuntz
+semigroups of $C^*$-algebras.  For example, in positive-tail
+$\mathbb RP^2$ systems it fails (O6), as proved in the companion
+projection calculation \cite{Finite}.
+
+\section{A complete label model under bounded torsion}
+
+Suppose from now on that
+\begin{equation}\hypertarget{eq:metric-hyp}{}\label{eq:metric-hyp}
+ mT=0\quad\text{for some }m\geq2,
+ \qquad R:=\sup_{g\in T}\kappa(g)<\infty.
+\end{equation}
+The trivial reduced group is included by taking $m=2$.
+These assumptions are automatic for the independent systems with
+rationally $K$-acyclic seed considered in Section~6.
+By subadditivity,
+\begin{equation}\hypertarget{eq:reverse}{}\label{eq:reverse}
+ \kappa(-g)\leq(m-1)\kappa(g).
+\end{equation}
+Thus $T_0=\{g:\kappa(g)=0\}$ is a subgroup even without the
+independent-coordinate hypothesis.  On $\overline T=T/T_0$ define
+\begin{equation}\hypertarget{eq:metric}{}\label{eq:metric}
+ d(\bar g,\bar h)=
+   \max\{\kappa(h-g),\kappa(g-h)\}.
+\end{equation}
+This is a translation-invariant metric.  Let $\widehat T$ be its
+completion.  Addition and inverse extend continuously, $m\widehat T=0$,
+and $\kappa$ extends uniquely to a function
+$\widehat\kappa:\widehat T\to[0,R]$.  Indeed,
+\[
+ |\kappa(g)-\kappa(h)|\leq d(\bar g,\bar h).
+\]
+The extended function is subadditive and satisfies
+\eqref{eq:reverse} and the metric formula \eqref{eq:metric}.
+
+The compact tags below belong to the original group $T$.
+They are not identified modulo $T_0$.
+
+\begin{theorem}[All labels and comparisons]\hypertarget{thm:model}{}\label{thm:model}
+Under \eqref{eq:metric-hyp}, the entire algebraic subobject consists
+of $0$, $\infty$, compact labels
+\[
+ c(r,g),\qquad r\in G,\quad g\in T,\quad r>\kappa(g),
+\]
+and noncompact labels
+\[
+ s(t,h),\qquad t\in\R,\quad h\in\widehat T,
+                   \quad t>\widehat\kappa(h).
+\]
+Addition adds ranks and group coordinates, with a noncompact result
+whenever a finite nonzero summand is noncompact; in a mixed sum
+the compact tag $g$ is replaced by its image $\bar g\in\widehat T$.
+The element $0$ is neutral and $\infty$ is absorbing.
+
+The four finite order rules are
+\begin{align}
+ c(r,g)\leq c(q,l)
+ &\iff (r,g)=(q,l)\ \text{or}\ q-r>\kappa(l-g),\hypertarget{eq:cc}{}\label{eq:cc}\\
+ c(r,g)\leq s(t,h)
+ &\iff t-r>\widehat\kappa(h-\bar g),\hypertarget{eq:cs}{}\label{eq:cs}\\
+ s(t,h)\leq c(r,g)
+ &\iff r-t\geq\widehat\kappa(\bar g-h),\hypertarget{eq:sc}{}\label{eq:sc}\\
+ s(t,h)\leq s(v,k)
+ &\iff v-t\geq\widehat\kappa(k-h).\hypertarget{eq:ss}{}\label{eq:ss}
+\end{align}
+Every element is above $0$ and below $\infty$.
+For a compact target, $x\ll c(r,g)$ means $x\leq c(r,g)$.
+For a noncompact finite target the rules are
+\begin{align}
+ c(r,g)\ll s(t,h)
+ &\iff t-r>\widehat\kappa(h-\bar g),\hypertarget{eq:cswb}{}\label{eq:cswb}\\
+ s(v,k)\ll s(t,h)
+ &\iff t-v>\widehat\kappa(h-k).\hypertarget{eq:sswb}{}\label{eq:sswb}
+\end{align}
+Every finite label is way below $\infty$, and
+$\infty\not\ll\infty$.
+
+The rank is the normalized functional.  An increasing sequence of
+unbounded ranks has supremum $\infty$.  For bounded ranks tending
+to $t$, a compact term of rank $t$, if one occurs, is the eventual
+compact supremum.  Otherwise the supremum is the noncompact label
+of rank $t$ and the metric limit of the tags.
+\end{theorem}
+
+\begin{proof}
+Take an increasing cofinal sequence $(r_n,g_n)$ of nonzero
+elements of an interval.  Distinct comparable elements have
+strictly different ranks.  If the interval is not principal,
+pass to a cofinal subsequence with $r_n$ strictly increasing.
+The cone formula gives
+\begin{equation}\hypertarget{eq:increment}{}\label{eq:increment}
+ \kappa(g_{n+1}-g_n)<r_{n+1}-r_n.
+\end{equation}
+If $r_n\to t<\infty$, subadditivity and
+\eqref{eq:reverse} show that $(\bar g_n)$ is metric Cauchy.
+Let its limit be $h$.  For each fixed $n$, retain the positive
+slack in the first strict inequality \eqref{eq:increment} and
+bound all remaining increments by their rank increments.  Passing
+to the limit gives the important strict estimate
+\begin{equation}\hypertarget{eq:strict-tail}{}\label{eq:strict-tail}
+ \widehat\kappa(h-\bar g_n)<t-r_n.
+\end{equation}
+Since $\kappa(g_n)<r_n$, it follows that
+$\widehat\kappa(h)<t$.  In particular, no extra labels on the
+closed boundary are needed.
+
+Conversely, let $t>\widehat\kappa(h)$.  Choose a small
+$\varepsilon>0$, put $\varepsilon_n=\varepsilon4^{-n}$, and
+choose $g_n\in T$ and $r_n\in G$ with
+\[
+ d(\bar g_n,h)<\varepsilon_n,
+ \qquad t-4\varepsilon_n<r_n<t-3\varepsilon_n.
+\]
+For sufficiently small $\varepsilon$, all $(r_n,g_n)$ are positive.
+Moreover,
+\[
+ r_{n+1}-r_n>2\varepsilon_n,
+ \qquad
+ \kappa(g_{n+1}-g_n)
+       \leq\varepsilon_n+\varepsilon_{n+1}
+       =\tfrac54\varepsilon_n.
+\]
+They form a strictly increasing compact sequence with the desired
+rank and tag limits.
+
+An interval of unbounded ranks is all of $P$.  For a fixed
+$(q,l)\in P$, choose $n$ with $r_n-q>R$.  Then
+$\kappa(g_n-l)\leq R<r_n-q$, so $(q,l)\leq(r_n,g_n)$.
+This is the only point where boundedness of the cost, beyond
+bounded torsion, is required for the list of labels.
+
+The compact-to-compact rule is the cone formula.  A compact
+generator belongs to a nonprincipal interval exactly when it lies
+below one cofinal generator.  Taking the limit, while retaining a
+strict increment as in \eqref{eq:strict-tail}, gives
+\eqref{eq:cs}; the reverse implication follows by continuity of
+the cost and convergence of the ranks.  For \eqref{eq:sc},
+necessity follows by taking limits.  For sufficiency, combine
+the asserted non-strict endpoint inequality with
+\eqref{eq:strict-tail} to obtain
+\[
+ \kappa(g-g_n)
+ \leq\widehat\kappa(\bar g-h)
+       +\widehat\kappa(h-\bar g_n)
+ < r-t+t-r_n=r-r_n.
+\]
+Thus every compact approximant lies below $c(r,g)$.
+The same argument proves \eqref{eq:ss}, by testing compact
+approximants against \eqref{eq:cs}.  These order tests show that
+two intervals have the same label exactly when they are equal.
+
+Addition follows by adding cofinal sequences.  An element is way
+below a nonprincipal interval exactly when it is below one
+principal approximant.  The four order rules then give
+\eqref{eq:cswb}--\eqref{eq:sswb}; a strictly positive limiting
+gap permits a sufficiently late principal approximant, and any
+such approximant preserves a strictly positive gap by
+\eqref{eq:strict-tail}.  Every finite label lies below a scalar
+compact of sufficiently large rank, giving the assertion about
+$\infty$.  The remaining supremum assertions follow either from
+interval unions or from the same Cauchy estimates.  Theorem
+\ref{thm:interval} transfers every statement to the ambient Cu
+subobject.
+\end{proof}
+
+In particular, compact classes with different original tags in
+$T_0$ stay distinct even though their corresponding noncompact
+predecessors have the same tag.  Quotienting compact labels would
+lose projection information.
+
+\section{Thinness, soft predecessors, and the zero-cost kernel}
+
+For $q\in G_+$ write $q u=c(q,0)$, and for $t>0$ put
+\[
+ \beta_t=\sup_{q\in G,\ 0\leq q<t}q u=s(t,0).
+\]
+We use the term \emph{thin} in the sense of Thiel--Vilalta:
+$x\ll x+y$ for every nonzero ambient class $y$.
+The term \emph{soft} means that for every $x'\ll x$ there is
+$n$ with $(n+1)x'\leq nx$.
+
+\begin{proposition}\hypertarget{prop:thin}{}\label{prop:thin}
+Every finite noncompact label in Theorem~\ref{thm:model} is soft
+and thin in the ambient $\Cu(A)$.  For a projection
+$p=c(r,g)$, its largest ambient soft predecessor is
+\begin{equation}\hypertarget{eq:predecessor}{}\label{eq:predecessor}
+ \gamma(p)=s(r,\bar g).
+\end{equation}
+Thus two equal-rank projections $c(r,g)$ and $c(r,l)$ have the
+same soft predecessor precisely when $g-l\in T_0$.
+Scalar compact packing is exactly
+\begin{equation}\hypertarget{eq:packing}{}\label{eq:packing}
+ \sup\{q\in G_+:q u\leq s(t,h)\}
+       =t-\widehat\kappa(h).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For softness, dominate a given $x'\ll s(t,h)$ by a compact
+approximant $c(r,g)$ with $r<t$.  The rank difference in
+$(n+1)c(r,g)\leq n s(t,h)$ is $n(t-r)-r$, which exceeds the
+bounded cost $R$ for large $n$.  The comparison formula proves
+softness.
+
+Every nonzero ambient class dominates some nonzero scalar compact.
+To see this, take a nonzero finite-stage positive cutoff whose
+limit is nonzero.  Simplicity makes a later image uniformly full.
+At a still later point-evaluation slot, its value is a nonzero
+constant matrix, hence supplies a nonzero scalar projection in
+its hereditary subalgebra.  The usual cutoff approximation gives
+the assertion for the original class.  This argument is unaffected
+by matrix amplification.
+
+For $q>0$, \eqref{eq:sswb} gives
+\[
+ s(t,h)\ll s(t+q,h)=s(t,h)+q u.
+\]
+Scalar coinitiality therefore proves ambient thinness.  The formula
+\eqref{eq:packing} is exactly the compact-to-soft order rule.
+
+Put $x=s(r,\bar g)$.  Then $x\leq p$ and, for every $s>0$,
+\[
+ x+\beta_s=p+\beta_s.
+\]
+If a soft ambient element $y$ satisfies $y\leq p$, then
+$y+\beta_s\leq x+\beta_s$.  Cancellation of a common thin
+soft summand gives $y\leq x$; this is
+\cite[Lemma~6.9]{TV}, whose hypotheses hold in the simple
+stable-rank-one ambient semigroup.  Hence $x=\gamma(p)$.
+Equality of the resulting labels is exactly equality in $T/T_0$.
+\end{proof}
+
+There is a corresponding group interpretation.  In the Grothendieck
+group of ambient soft thin classes, the element
+\[
+ k_h=[s(t,h)]-[\beta_t],\qquad t>\widehat\kappa(h),
+\]
+is independent of $t$ and additive in $h$.  Thin cancellation and
+the comparison formulas make the map $h\mapsto k_h$ injective.
+Here the one-sided scalar cost of a group element $k$ means
+the infimum of $s>0$ for which $[\beta_s]+k$ belongs to the
+positive thin monoid.  This cost of $k_h$ is
+$\widehat\kappa(h)$.  Indeed, $s>\widehat\kappa(h)$ is realized
+by the noncompact label of rank $s$ and tag $h$.
+Conversely, if $[\beta_s]+k_h=[w]$ is positive,
+choose $t>s$ with $t>\widehat\kappa(h)$.  Cancellation in the thin
+monoid applied to
+$s(t,h)+\beta_s=w+\beta_t$
+gives $s(t,h)=w+\beta_{t-s}$.  The scalar-to-soft order formula
+forces $s\geq\widehat\kappa(h)$.  The symmetric cost of a
+difference is therefore $d(h,k)$.
+In particular, the completion here retains exactly the
+soft projection information, while $T_0$ is the kernel of
+softification on equal-rank projection differences.
+
+\section{Rationally acyclic seeds and the limits of the model}
+
+\begin{corollary}\hypertarget{cor:acyclic}{}\label{cor:acyclic}
+Let $X$ be a connected finite CW complex for which
+$\widetilde K^0(X)$ and $K^1(X)$ are finite torsion groups.
+For a simple independent-coordinate positive-tail system
+\eqref{eq:independent}, the entire algebraic subobject has the
+label model of Theorem~\ref{thm:model}.  Its complete topological
+input is
+\[
+ T=\varinjlim\widetilde K^0(X^{C_i}),
+ \qquad
+ \kappa(g)=\frac{\theta}{r_0C_i}d_\infty(g).
+\]
+If a common integer $m\geq2$ annihilates the two reduced seed
+groups, then $mT=0$ and $m\widehat T=0$.
+\end{corollary}
+
+\begin{proof}
+The complex $K$-theory K\"unneth sequence for finite CW complexes
+splits as a sequence of abelian groups; the splitting is the
+essential input here \cite[Theorem~5.8]{Bod}.  Inducting over
+products, every reduced even or odd summand is obtained from the
+seed torsion groups by tensor products, $\operatorname{Tor}$, and
+direct sums.  All are annihilated by $m$.  The only free summand
+is the rank copy of $\Z$ in even degree.  The scalar splitting
+is preserved by all ordinary diagonal maps, so the direct-limit
+reduced group is still annihilated by $m$.  Theorem
+\ref{thm:external} supplies the uniform cost bound.
+\end{proof}
+
+For $X=\mathbb RP^2$, one may take $m=2$, so the metric is
+symmetric already at the one-sided level:
+$\kappa(-g)=\kappa(g)$.  This computes the entire algebraic
+subobject in terms of the full reduced $K$-group and its geometric
+dimension cost, not just the subgroup generated by coordinate line
+bundles.  The latter subgroup has the more explicit measurable
+label description in \cite{Measured}.  Higher K\"unneth terms
+remain part of the full group used here.
+
+The topological cost is not asserted to be an ordinary Chern-class
+formula.  The six-dimensional Moore example in \cite{Costs}
+has vanishing ordinary Chern classes but a strictly positive
+external geometric-dimension cost.  Other finite CW examples have
+unstable realization questions not decided by their gamma-operation
+bounds.  The present theorem isolates that finite-dimensional
+topological input rather than assuming it away.
+
+Finally, all classes in this algebraic subobject have constant
+normalized rank functions.  Arbitrary positive elements can have
+rank-changing support and relative clutching data, and they need
+not lie in the subobject.  Nonalgebraic classes
+are necessary in the nonregular examples: the whole algebraic
+subobject of the positive-tail $\mathbb RP^2$ system fails (O6)
+\cite{Finite}, whereas the full Cuntz semigroup satisfies it.
+The cone and completion above therefore give a complete algebraic
+part of the invariant and a precise remaining topological input;
+they are not a description of all of $\Cu(A)$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{APT}
+R. Antoine, F. Perera and H. Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no. 1199.
+\href{https://arxiv.org/abs/1410.0483}{arXiv:1410.0483}.
+
+\bibitem{Bod}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://doi.org/10.1007/BF01420413}{doi:10.1007/BF01420413}.
+
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{Costs}
+\emph{Asymptotic bundle embedding costs: A stable reduction and an
+exact obstruction invisible to ordinary Chern classes},
+companion research paper, 5 November 2026.
+Source: \href{../asymptotic_bundle_costs/main.pdf}{\emph{Asymptotic bundle embedding costs A stable reduction and an exact obstruction invisible to ordinary Chern classes}}.
+
+\bibitem{EHT}
+G. A. Elliott, T. M. Ho and A. S. Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}.
+
+\bibitem{Finite}
+\emph{An explicit finite-torsion Cuntz subsemigroup: Projection cones
+and exact comparison in first-type Villadsen algebras},
+companion research paper, 5 November 2026, Sections 7--8.
+Source: \href{../../torsion-and-multipliers/finite_torsion_cu_subsemigroups/main.pdf}{\emph{An explicit finite-torsion Cuntz subsemigroup Projection cones and exact comparison in first-type Villadsen algebras}}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and $K$-Theory}, Version 2.2,
+November 2017, Chapters 1 and 3.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html}{Author's text}.
+
+\bibitem{Measured}
+\emph{Measurable torsion functions inside a Cuntz semigroup:
+An explicit ordered and metric submodel},
+companion research paper, 5 November 2026.
+Source: \href{../../torsion-and-multipliers/measurable_torsion_cu_subsemigroups/main.pdf}{\emph{Measurable torsion functions inside a Cuntz semigroup An explicit ordered and metric submodel}}.
+
+\bibitem{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

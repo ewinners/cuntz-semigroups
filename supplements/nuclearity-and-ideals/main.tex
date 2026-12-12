@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Tensor ideal lattices, nuclearity and exactness — Supplementary mathematical notes}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This volume preserves complete supplementary mathematical arguments on one subject. The primary manuscripts supply the main exposition; the notes retain independent constructions,\allowbreak{} counterexamples,\allowbreak{} sharp hypotheses and rigorous partial results. Source identifiers serve only to make the proof mapping unambiguous. A theorem keeps its stated assumptions,\allowbreak{} and a recorded unresolved extension remains unresolved.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Scope and notation}\hypertarget{scope-and-notation}{}\label{scope-and-notation}
+
+This volume preserves complete supplementary mathematical arguments on one subject. The primary manuscripts supply the main exposition; the notes retain independent constructions,\allowbreak{} counterexamples,\allowbreak{} sharp hypotheses and rigorous partial results. Source identifiers serve only to make the proof mapping unambiguous. A theorem keeps its stated assumptions,\allowbreak{} and a recorded unresolved extension remains unresolved.
+
+\section{One finitely presented Cuntz-semigroup coefficient detects exactness and nuclearity}\hypertarget{result-one-finitely-presented-cuntz-semigroup-coefficient-detects-exactness-and-nuclearity}{}\label{result-one-finitely-presented-cuntz-semigroup-coefficient-detects-exactness-and-nuclearity}
+
+Let F=\allowbreak{}C*(𝔽₂) be the full C*-algebra of the free group on two generators and set D⋆=\allowbreak{}F⊗\allowbreak{}𝒪₂. For every C*-algebra A,\allowbreak{} the canonical spatial comparison μ\textsubscript{min}:Cu(A)⊗\allowbreak{}Cu(D⋆)→\allowbreak{}Cu(A⊗\allowbreak{}minD⋆) is surjective exactly when A is exact. The canonical maximal comparison μ\textsubscript{max} is surjective exactly when A is nuclear. For this single D⋆ both maps are always order-embeddings. In both equivalences,\allowbreak{} surjectivity can therefore be replaced by isomorphism. The coefficient is unital,\allowbreak{} separable and finitely presented. Its generators can be taken to be the two universal free unitaries and the two commuting-with-them Cuntz isometries. The same assertions hold if 𝔽₂ is replaced by 𝔽∞.
+
+Equivalently the abstract exterior maps on the singly generated ideal semigroups for the pair A,\allowbreak{}F detect exactness and nuclearity by surjectivity,\allowbreak{} respectively for the minimal and maximal product. Stabilizing F with 𝒪₂ makes every element of all three Cuntz semigroups in the comparison that concerns tensor products idempotent. A itself is unrestricted. Neither finite generation,\allowbreak{} unitality,\allowbreak{} a trace,\allowbreak{} exactness nor separability is assumed for A.
+
+\subsection{The image consists of rectangular ideals}\hypertarget{the-image-consists-of-rectangular-ideals}{}\label{the-image-consists-of-rectangular-ideals}
+
+Write γ for min or max. Since 𝒪₂ is nuclear,\allowbreak{} associativity gives A⊗\allowbreak{}γ(F⊗\allowbreak{}𝒪₂)≅\allowbreak{}(A⊗\allowbreak{}γF)⊗\allowbreak{}𝒪₂. Tensoring with 𝒪₂ gives a purely infinite algebra: for any separable subalgebra of the other factor,\allowbreak{} its tensor with 𝒪₂ absorbs 𝒪∞; an arbitrary positive element is contained in one such separable tensor. Thus its Cu consists of idempotents and is the semigroup of ideals with a full positive element by APT Proposition 7.2.8. The same applies to D⋆. Every element of Cu(A)⊗\allowbreak{}Cu(D⋆) is idempotent as well,\allowbreak{} by bilinearity on finite sums and increasing suprema.
+
+\href{../positive-exterior-products/main.pdf\#nameddest=result-the-apt-ideal-tensor-order-conjecture-rectangular-ideal-range-and-abstract-tensor-exactness}{\emph{The APT ideal-tensor order conjecture, rectangular ideal range and abstract tensor exactness}} proves that the exterior ideal map is an order-embedding for arbitrary pairs,\allowbreak{} and that its range is precisely the singly generated ideals generated by the rectangles they contain. Since each side here consists entirely of idempotents,\allowbreak{} the same description applies to the whole exterior map. At least one exact input guarantees rectangular ideal generation for the minimal product by Kirchberg's ideal theorem,\allowbreak{} as stated in Pasnicu--Rørdam Theorem 1.2 and in Simon Wassermann Proposition 3.2. Thus exact A implies μ\textsubscript{min} is an isomorphism. Nuclear A gives coincident C*-tensor norms and both comparison maps are isomorphisms.
+
+Adjoining 𝒪₂ is unnecessary for the equivalent formulation on ideal semigroups. An ideal in (A⊗\allowbreak{}γF)⊗\allowbreak{}𝒪₂ has the form H⊗\allowbreak{}𝒪₂ for an ideal H of A⊗\allowbreak{}γF,\allowbreak{} since 𝒪₂ is simple and exact. The same assertion applies to ideals J⊗\allowbreak{}𝒪₂ of F⊗\allowbreak{}𝒪₂. The equivalence between rectangle generation before and after this tensor follows by these identifications or by applying a state slice on 𝒪₂.
+
+\subsection{Exactness from one coefficient}\hypertarget{exactness-from-one-coefficient}{}\label{exactness-from-one-coefficient}
+
+Suppose μ\textsubscript{min}(A,\allowbreak{}D⋆) is onto. For each ideal J of F write \(q_{J}\):F→\allowbreak{}F/J. The ideal K=\allowbreak{}ker(\(id_{A}\)⊗\allowbreak{}\(q_{J}\)⊗\allowbreak{}\(id_{𝒪}\)₂) in A⊗\allowbreak{}minD⋆ contains A⊗\allowbreak{}minJ⊗\allowbreak{}𝒪₂. If 0≠\allowbreak{}a⊗\allowbreak{}b belongs to K with a in A and b in F⊗\allowbreak{}𝒪₂,\allowbreak{} then a⊗\allowbreak{}(\(q_{J}\)⊗\allowbreak{}id)(b)=\allowbreak{}0 in the minimal tensor product. Hence (\(q_{J}\)⊗\allowbreak{}id)(b)=\allowbreak{}0,\allowbreak{} and b∈\allowbreak{}J⊗\allowbreak{}𝒪₂ because 𝒪₂ is exact. Every rectangular ideal contained in K therefore lies in A⊗\allowbreak{}minJ⊗\allowbreak{}𝒪₂.
+
+If K were larger,\allowbreak{} choose a positive x in K outside A⊗\allowbreak{}minJ⊗\allowbreak{}𝒪₂. Its generated ideal is in \(Lat_{f}\) and is contained in K. Surjectivity forces that ideal to be generated by contained rectangles,\allowbreak{} all of which lie in A⊗\allowbreak{}minJ⊗\allowbreak{}𝒪₂,\allowbreak{} contradicting the choice of x. This argument avoids assuming K itself singly generated in the nonseparable case. Hence K=\allowbreak{}A⊗\allowbreak{}minJ⊗\allowbreak{}𝒪₂. Testing a putative kernel element for \(id_{A}\)⊗\allowbreak{}\(q_{J}\) after tensoring by the 𝒪₂ unit and slicing by a state proves ker(\(id_{A}\)⊗\allowbreak{}\(q_{J}\))=\allowbreak{}A⊗\allowbreak{}minJ for every J⊲F.
+
+The passage to arbitrary extensions uses the full free group. For F=\allowbreak{}C*(𝔽∞),\allowbreak{} every separable unital D is a quotient of F by choosing a countable generating family of unitaries. For F=\allowbreak{}C*(𝔽₂) fix an infinite-type UHF algebra U. Olsen--Zame's single-generation theorem says that D⊗\allowbreak{}U is singly generated for every separable unital D. The real and imaginary parts of a generator therefore generate it as a unital algebra. Exponentiating suitable scalar multiples whose spectra lie on arcs with a single-valued logarithm gives two generating unitaries. Choose a surjection p:F→\allowbreak{}D⊗\allowbreak{}U.
+
+For I⊲D,\allowbreak{} let π:D⊗\allowbreak{}U→\allowbreak{}(D/I)⊗\allowbreak{}U be the quotient,\allowbreak{} whose kernel is I⊗\allowbreak{}U. Given x∈\allowbreak{}ker(\(id_{A}\)⊗\allowbreak{}π),\allowbreak{} choose a preimage y of x under \(id_{A}\)⊗\allowbreak{}p; tensor products preserve surjectivity of *-homomorphisms. The composed map kills y. Identifying F/ker(πp) with the quotient (D/I)⊗\allowbreak{}U,\allowbreak{} the already proved kernel formula for F gives y∈\allowbreak{}A⊗\allowbreak{}min ker(πp). Thus x∈\allowbreak{}A⊗\allowbreak{}minI⊗\allowbreak{}U. For an element in ker(\(id_{A}\)⊗\allowbreak{}(D→\allowbreak{}D/I)),\allowbreak{} tensor by \(1_{U}\) and slice to obtain membership in A⊗\allowbreak{}minI. This proves exactness for all separable unital D. For 𝔽∞ the same proof omits U.
+
+A nonunital separable D is covered by using its unitization and the same ideal I. For arbitrary D,\allowbreak{} any single tensor kernel element involves countably many coefficients of D in a norm-approximating sequence. Let D₀ be the separable subalgebra they generate. Its quotient D₀/(I∩\allowbreak{}D₀) embeds in D/I,\allowbreak{} and minimal tensoring preserves that embedding. The separable result therefore places the given element in A⊗\allowbreak{}min(I∩\allowbreak{}D₀)⊂A⊗\allowbreak{}minI. This proves exactness of A with no separability assumption on it.
+
+\subsection{Nuclearity from the maximal comparison}\hypertarget{nuclearity-from-the-maximal-comparison}{}\label{nuclearity-from-the-maximal-comparison}
+
+Suppose μ\textsubscript{max}(A,\allowbreak{}D⋆) is onto. Since the natural norm quotient induces a surjective Cu map,\allowbreak{} μ\textsubscript{min}(A,\allowbreak{}D⋆) is onto as well. The preceding proof gives exactness of A. In addition a nonzero kernel of A⊗\allowbreak{}maxD⋆→\allowbreak{}A⊗\allowbreak{}minD⋆ would contain a nonzero positive element,\allowbreak{} but no nonzero elementary tensor. Its singly generated ideal therefore cannot be in the maximal comparison range. Equivalently the factorization of μ\textsubscript{min} through μ\textsubscript{max} and zero detection by μ\textsubscript{min} contradict surjectivity of μ\textsubscript{max} if such a positive element exists. Thus the two norms agree canonically on A⊙D⋆.
+
+The isometric unit inclusion into the 𝒪₂ tensor and its completely positive state-slice left inverse show that the two norms also agree on A⊙F. Maximal tensoring preserves ideal quotients for arbitrary A,\allowbreak{} while exactness of A gives the corresponding minimal-quotient statement for every J⊲F. Under the canonical equality A⊗\allowbreak{}maxF=\allowbreak{}A⊗\allowbreak{}minF,\allowbreak{} both closed tensor ideals have exactly the same underlying closure of A⊙J. Taking the common quotient gives equality of minimal and maximal norms on A⊙(F/J).
+
+In particular the two norms agree for A paired with D⊗\allowbreak{}U for every unital separable D. The canonical isometry D→\allowbreak{}D⊗\allowbreak{}U obtained by tensoring with the unit has completely positive slice left inverse in both tensor norms. Thus the norms agree on A⊙D,\allowbreak{} and the same conclusion for nonunital D follows by unitization. For arbitrary D and a finite algebraic sum,\allowbreak{} use the separable D₀ generated by its coefficients: the maximal norm after inclusion in D is bounded by the maximal norm for D₀,\allowbreak{} which equals the minimal norm for D₀ and therefore the minimal norm for D. Equality for all D is precisely nuclearity. This proof also handles A with no unit and uses no convention about its weak expectation property.
+
+\subsection{Relation to earlier formulations}\hypertarget{relation-to-earlier-formulations}{}\label{relation-to-earlier-formulations}
+
+APT Problem 6.4.11 concerns the canonical exterior maps from the abstract Cu tensor. Its §7.2 explains pure-infinite idempotentization,\allowbreak{} and its Problem 7.2.11 concerns the associated ideal map. The universal order-embedding and rectangular range established in \href{../positive-exterior-products/main.pdf\#nameddest=result-the-apt-ideal-tensor-order-conjecture-rectangular-ideal-range-and-abstract-tensor-exactness}{\emph{The APT ideal-tensor order conjecture, rectangular ideal range and abstract tensor exactness}} reduce the single-coefficient statements here to the C*-ideal and quotient arguments. Simon Wassermann's Proposition 3.2 states the elementary-ideal-span criterion for exactness using all other C*-algebras. Here both quantifiers over coefficient algebras are replaced by one fixed finitely presented coefficient and the positivity invariant records the spans.
+
+Ivanescu--Kučerovský define Cu-nuclearity using the canonical map Cu(A⊗\allowbreak{}maxB)→\allowbreak{}Cu(A⊗\allowbreak{}minB) for all B. Their weak variant asks for abstract isomorphisms between those two concrete semigroups. The tests here instead use the exterior maps from Cu(A)⊗\allowbreak{}Cu(D⋆) to the two concrete targets. The fact that the *same* D⋆ works for the minimal comparison and distinguishes exactness from nuclearity uses its quotient ideal information. Equality of two C*-tensor norms alone is a different testing property. For example Pop's norm detector uses the full free group algebra tensored with the nonseparable Calkin algebra.
+
+\textbf{Checks and sources.} Independent reconstructions verified the finite presentation,\allowbreak{} the lift into the kernel for the composed quotient,\allowbreak{} the contained rectangular ideals,\allowbreak{} exactness after removing 𝒪₂ and U,\allowbreak{} equality of both quotient norms on F/J,\allowbreak{} and separable reduction on the coefficient side only. \href{../positive-exterior-products/main.pdf\#nameddest=result-the-apt-ideal-tensor-order-conjecture-rectangular-ideal-range-and-abstract-tensor-exactness}{\emph{The APT ideal-tensor order conjecture, rectangular ideal range and abstract tensor exactness}}. \href{https://arxiv.org/abs/1410.0483}{Antoine--Perera--Thiel,\allowbreak{} §§6.4 and 7.2}. \href{https://doi.org/10.1090/S0002-9947-1976-0388114-7}{Olsen--Zame,\allowbreak{} Some C*-algebras with a single generator}. \href{https://web.math.ku.dk/~rordam/manus/pr.pdf}{Kirchberg's rectangular-ideal theorem,\allowbreak{} Pasnicu--Rørdam Theorem 1.2}. \href{https://www.uni-muenster.de/FB10/mjm/acc/mjm-Wassermann.pdf}{Simon Wassermann,\allowbreak{} Proposition 3.2}. \href{https://nyjm.albany.edu/j/2021/27-36.html}{Ivanescu--Kučerovský,\allowbreak{} Cu-nuclearity implies LLP and exactness}. \href{https://doi.org/10.1017/S0004972722000387}{Pop,\allowbreak{} On C*-algebras which detect nuclearity}.
+
+\section{A simple nuclearity detector with the scaled Cuntz semigroup of the Jiang--Su algebra}\hypertarget{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}{}\label{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}
+
+\textbf{Research result,\allowbreak{} 1 December 2026.} There is a fixed separable,\allowbreak{} simple,\allowbreak{} unital,\allowbreak{} stably finite,\allowbreak{} Jiang--Su-stable algebra B₀ such that,\allowbreak{} for every C*-algebra A,\allowbreak{} the canonical quotient A⊗\allowbreak{}max B₀ →\allowbreak{} A⊗\allowbreak{}min B₀ is injective exactly when A is nuclear. The unit inclusion ℂ→\allowbreak{}B₀ is a KK-equivalence,\allowbreak{} B₀ has a unique tracial state and a unique normalized 2-quasitrace,\allowbreak{} and (Cu(B₀),\allowbreak{}{[}1{]}) is isomorphic to (Cu(𝒵),\allowbreak{}{[}1{]}). B₀ is nonexact. There is also a fixed unital,\allowbreak{} simple,\allowbreak{} separable,\allowbreak{} purely infinite,\allowbreak{} 𝒪₂-stable detector B∞ with Cu(B∞)=\allowbreak{}\{0,\allowbreak{}∞\}.
+
+For any nonzero simple A and either test algebra B,\allowbreak{} nuclearity of A is equivalent to the existence of an abstract Cu-isomorphism Cu(A⊗\allowbreak{}max B)≅\allowbreak{}Cu(A⊗\allowbreak{}min B). This statement needs no prescribed isomorphism,\allowbreak{} unit,\allowbreak{} K-theoretic marking,\allowbreak{} separability or exactness of A. For B∞ it is equivalent to Cu(A⊗\allowbreak{}max B∞) having exactly two elements. For arbitrary A the conclusion applies to the canonical map on Cu. The proof of the unmarked test uses simplicity of A.
+
+\subsection{The published question}\hypertarget{the-published-question}{}\label{the-published-question}
+
+Ivanescu and Kučerovský,\allowbreak{} New York Journal of Mathematics 27 (2021),\allowbreak{} pp.~918--922,\allowbreak{} Definition 1,\allowbreak{} distinguish the canonical Cu map on the two C*-tensor norms from the existence of abstract Cu-isomorphisms. Their Question 4 asks whether equality of the two norms against every simple B forces a simple A to be nuclear. The theorem above answers Question 4 affirmatively using one fixed B. Their Question 5 specifically prescribes the reduced group algebra C*ᵣ(𝔽∞) and assumes that A is simple and exact. That prescribed test remains unresolved by this argument. \href{https://nyjm.albany.edu/j/2021/27-36v.pdf}{Primary statement,\allowbreak{} p.~920}
+
+\subsection{A separable expected detector}\hypertarget{a-separable-expected-detector}{}\label{a-separable-expected-detector}
+
+Let W=\allowbreak{}W₃,\allowbreak{}₂ be the four-dimensional operator system of triples of coordinate pairs in ℂ⁶ with the three pair sums equal. Let D=\allowbreak{}C*ᵤ(W) be its universal unital C*-algebra. Each unital completely positive map out of W extends to a unital *-homomorphism out of D. Kavruk's Corollary 2.3(3) proves that a unital A is nuclear exactly when the minimal and maximal C*-norms coincide on A⊙D. This is the source of the single-coefficient test. Pop's separate detector uses the full free group and the Calkin algebra. \href{https://arxiv.org/pdf/1412.7936}{Kavruk,\allowbreak{} Corollary 2.3} · \href{https://doi.org/10.1017/S0004972722000387}{Pop,\allowbreak{} Bulletin of the Australian Mathematical Society}
+
+For nonunital A use the minimal unitization A⁺. For both tensor norms the split extension A→\allowbreak{}A⁺→\allowbreak{}ℂ gives an exact tensored row with ideal A⊗\allowbreak{}D and quotient D. For min this follows directly from the bounded projection removing the scalar summand. For max use ideal exactness. If the canonical quotient is injective on A⊗\allowbreak{}max D,\allowbreak{} the two exact rows show it is injective on A⁺⊗\allowbreak{}max D. Nuclearity of A⁺ is equivalent to nuclearity of A.
+
+A unital inclusion D⊂P with a completely positive contractive retraction transfers the detector property to P. The inclusion and the retraction tensor with \(id_{A}\) for either norm. Their composite on A⊗\allowbreak{}D is the identity and the inclusion preserves both norms. Equality of norms against P therefore implies equality against D. In particular D can be placed in any further unital tensor product P⊗\allowbreak{}N with a nuclear N by tensoring with the unit and slicing by a state.
+
+\subsection{The tracial simple envelope}\hypertarget{the-tracial-simple-envelope}{}\label{the-tracial-simple-envelope}
+
+D is residually finite dimensional. In a faithful representation,\allowbreak{} fix a polynomial in the canonical generating copy of W,\allowbreak{} a unit vector and the finite-dimensional span of all suffix words occurring in the polynomial applied to the vector,\allowbreak{} including the empty word. Compression to this span is unital completely positive on W,\allowbreak{} so universal extension gives a matrix representation. It evaluates every chosen word on that vector exactly as the initial representation. Taking vectors arbitrarily close to norm attainment and approximating general elements by polynomials proves the assertion. Separability supplies a countable separating family of matrix representations. A weighted sum of their normalized traces gives a faithful tracial state φ.
+
+The unit inclusion ℂ→\allowbreak{}D is a homotopy equivalence. For any state s on W the maps w↦\allowbreak{}tw+(1−t)s(w)1 are unital completely positive. Their universal extensions give a point-norm homotopy from the identity to the scalar character associated to s. This use of a state on W at the end of the homotopy is valid even though the faithful trace φ itself is generally nonmultiplicative on D.
+
+With I=\allowbreak{}{[}0,\allowbreak{}1{]} and ordinary normalized Lebesgue measure m,\allowbreak{} take the reduced free product P=\allowbreak{}(D⊗\allowbreak{}C(I),\allowbreak{}φ⊗\allowbreak{}m)∗(C(I),\allowbreak{}m). The faithful tracial states are GNS-faithful. On the first side 1⊗\allowbreak{}e²πⁱᵗ has mean zero,\allowbreak{} and on the second e²πⁱᵗ and e⁴πⁱᵗ have mean zero and are orthogonal in L². These are the unitaries in Avitzour's criterion. P is simple,\allowbreak{} unital,\allowbreak{} separable and stably finite. Fock-space compression to the first factor gives a conditional expectation,\allowbreak{} which kills reduced centered alternating words using the other factor. Slicing its interval variable by m gives a completely positive unital retraction P→\allowbreak{}D. \href{https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-hannes-thiel-FINAL.pdf}{Avitzour's criterion as stated by Thiel,\allowbreak{} §7}
+
+The same unitaries meet Theorem A and Corollary B of Flores,\allowbreak{} Klisse,\allowbreak{} Ó Cobhtaigh and Pagliero. Their result gives strict comparison by the canonical trace and uniqueness of its normalized 2-quasitrace. The tracial Avitzour free product has stable rank one by Dykema--Haagerup--Rørdam. These conclusions apply with nonexact factors. \href{https://arxiv.org/pdf/2510.24675}{Selfless reduced free products and graph products,\allowbreak{} Theorem A and Corollary B}
+
+Both factors admit a unit-preserving contraction to the scalar algebra. Universal extension gives the same contraction for their full unital free product. Fima--Germain's KK-equivalence from the full to the vertex-reduced amalgamated free product is implemented by the canonical quotient. GNS-faithfulness identifies the latter reduced product with the ordinary reduced free product. Consequently ℂ→\allowbreak{}P is a KK-equivalence. The unital classes are preserved. \href{https://arxiv.org/pdf/1510.02418}{Fima--Germain,\allowbreak{} Proposition 2.15 and Theorem 3.1}
+
+\subsection{Cuntz comparison and Jiang--Su absorption}\hypertarget{cuntz-comparison-and-jiangsu-absorption}{}\label{cuntz-comparison-and-jiangsu-absorption}
+
+Already (Cu(P),\allowbreak{}{[}1{]})≅\allowbreak{}(Cu(𝒵),\allowbreak{}{[}1{]}). Stable rank one gives cancellation of projections,\allowbreak{} whose semigroup is ℕ with unit 1 by the K₀ computation,\allowbreak{} faithfulness of the trace and positivity of every integer multiple of the unit. For a positive element without spectral gap at zero,\allowbreak{} every nonzero cutoff in its stabilization has strictly smaller trace dimension whenever the total dimension is finite. Each positive-height cutoff has finite dimension since it is Cuntz bounded by a finite matrix corner. Strict comparison identifies two nonprojection classes of equal dimension through their cutoffs. The mixed comparisons are the usual ones: a soft value t is below compact n exactly when t≤\allowbreak{}n,\allowbreak{} and compact n is below soft t exactly when n\textless t. Finite soft values are realized by a positive function with support of prescribed measure in the diffuse interval factor,\allowbreak{} together with matrix summands for the integral portion. A stabilized diagonal realizes ∞. Addition follows by direct sum and faithfulness.
+
+Set B₀=\allowbreak{}P⊗\allowbreak{}𝒵,\allowbreak{} with its unique C*-tensor norm. Its unit is again a KK-equivalence,\allowbreak{} and Rørdam's stable rank one and almost unperforation for simple finite 𝒵-stable algebras apply. To see that the relevant quasitraces are exactly ordinary traces,\allowbreak{} take a dimension-drop stage H=\allowbreak{}P⊗\allowbreak{}Iₚ,\allowbreak{}ᵩ of P⊗\allowbreak{}𝒵. If q is an extreme normalized 2-quasitrace on H,\allowbreak{} weighting q by a central positive contraction f∈\allowbreak{}C(I) gives 2-quasitraces \(q_{f}\)(a)=\allowbreak{}q(fa) and q₁₋f with q=\allowbreak{}q\ensuremath{_f}+q₁₋f on positives. The two terms there commute. Extremality forces \(q_{f}\)=\allowbreak{}q(f)q,\allowbreak{} including the zero-weight case. Applying this identity to f proves that the central restriction is a character at a single t∈\allowbreak{}I.
+
+The quasitrace factors through the fiber at t,\allowbreak{} because it annihilates the ideal generated by the central functions vanishing at t. One can see this by a central approximate identity together with q(fa)=\allowbreak{}q(f)q(a). That fiber is the prescribed matrix algebra Mₖ(P). Indeed H embeds as a continuous field in C(I,\allowbreak{}Mₚᵩ(P)),\allowbreak{} point evaluations are onto their prescribed fibers,\allowbreak{} and elements vanishing at t are norm approximated by central cutoffs away from t. The normalized 2-quasitraces on Mₖ(P) correspond to those on P and are traces. By Krein--Milman all quasitraces on H are traces. Passing to the unital dimension-drop inductive limit proves the assertion on B₀. Finally a trace on P⊗\allowbreak{}𝒵 is the product of the unique traces,\allowbreak{} by fixing either positive variable in an elementary tensor and applying trace uniqueness to the other.
+
+Thus B₀ has strict comparison by one faithful trace and the same projection and numerical soft calculation as P. Its scaled Cu,\allowbreak{} ordered K-groups and trace pairing agree with those of 𝒵. Its tensor with 𝒵 is isomorphic to itself. These computations use the quasitrace argument above independently of any exactness hypothesis on B₀. \href{https://arxiv.org/abs/math/0408020}{Rørdam,\allowbreak{} The stable and the real rank of 𝒵-absorbing C*-algebras}
+
+\subsection{Nonexactness and the two tensor norms}\hypertarget{nonexactness-and-the-two-tensor-norms}{}\label{nonexactness-and-the-two-tensor-norms}
+
+Let u₁,\allowbreak{}u₂,\allowbreak{}u₃ be the canonical selfadjoint unitary generators of C*(ℤ/2∗ℤ/2∗ℤ/2). Map the six coordinate atoms of ℂ⁶ to (1±uᵢ)/6. These six positive operators sum to one,\allowbreak{} so this defines a unital completely positive map. On the three signed-pair vectors in W its values are uᵢ/3. The universal property therefore gives a surjective *-homomorphism D→\allowbreak{}C*(ℤ/2∗ℤ/2∗ℤ/2). The index-two parity subgroup is free of rank two and its full group algebra embeds isometrically,\allowbreak{} by induction of unitary representations. Wassermann's nonexactness of C*(𝔽₂),\allowbreak{} Kirchberg's permanence of exactness under quotients,\allowbreak{} and permanence under subalgebras imply that D,\allowbreak{} P and B₀ are nonexact. In particular B₀ and 𝒵 have different tensor-norm behavior. \href{https://doi.org/10.1007/BF01232444}{Kirchberg,\allowbreak{} On nonsemisplit extensions,\allowbreak{} tensor products and exactness of group C*-algebras}
+
+Set B∞=\allowbreak{}P⊗\allowbreak{}𝒪₂. Both B₀ and B∞ contain P with a state-slice retraction,\allowbreak{} so each tests the two C*-norms for every A. For either symbol γ=\allowbreak{}min or max,\allowbreak{} associativity and nuclearity of 𝒪₂ identify A⊗\allowbreak{}γ B∞ with (A⊗\allowbreak{}γ P)⊗\allowbreak{}𝒪₂. This equality of the two descriptions for each γ is compatible with the canonical quotient between them. A nonzero norm kernel survives stabilization: x↦\allowbreak{}x⊗\allowbreak{}1 is injective. B∞ is simple,\allowbreak{} purely infinite and 𝒪₂-stable,\allowbreak{} with KK-equivalence class zero. Its stable ideal class is its sole nonzero Cu element.
+
+For nonzero simple A,\allowbreak{} the minimal product of A with either simple coefficient is simple,\allowbreak{} by the elementary-tensor ideal lemma. A nonzero kernel of the canonical maximal quotient yields a nonzero proper ideal in the maximal product,\allowbreak{} detectable intrinsically as a Cu ideal. Thus even an arbitrary abstract Cu-isomorphism of the two targets forces the kernel to vanish. When the test is B∞ the minimal product is simple and purely infinite,\allowbreak{} so its entire Cu is \{0,\allowbreak{}∞\}. For arbitrary A one retains the canonical criterion: if the quotient's Cu map has zero kernel,\allowbreak{} every positive element of the algebraic kernel vanishes,\allowbreak{} hence the quotient is injective. This avoids any assertion about arbitrary unmarked isomorphisms for nonsimple A.
+
+\hyperref[result-one-finitely-presented-cuntz-semigroup-coefficient-detects-exactness-and-nuclearity]{Section~\ref*{result-one-finitely-presented-cuntz-semigroup-coefficient-detects-exactness-and-nuclearity}} gives a complementary fixed finitely presented coefficient for the *exterior comparison* from an abstract Cu tensor product,\allowbreak{} with minimal comparison detecting exactness and maximal comparison detecting nuclearity. \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}} tests the *canonical norm comparison* and can impose simplicity and the scaled invariants of 𝒵 on the coefficient itself. The arguments use different maps. \hyperref[result-one-finitely-presented-cuntz-semigroup-coefficient-detects-exactness-and-nuclearity]{One finitely presented Cuntz-semigroup coefficient detects exactness and nuclearity}
+
+\textbf{Verification.} Two independent checks reconstructed the completely positive retract,\allowbreak{} passage between the norms and the simple unmarked Cu argument. The finite free-product model uses the explicit tracial free-product theorem to handle the nonexact quasitrace issue. The exact formulation of the two published questions,\allowbreak{} Kavruk's universal-algebra test and the full-to-reduced KK equivalence were cross-checked against their primary sources. No priority assertion is needed for the expected-envelope construction.
+
+\section{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}\hypertarget{result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{}\label{result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}
+
+For every C*-algebra A,\allowbreak{} the following are equivalent: A is nuclear,\allowbreak{} and for every C*-algebra B there is an abstract Cu-isomorphism Cu(A⊗\allowbreak{}max B)≅\allowbreak{}Cu(A⊗\allowbreak{}min B). In the latter assertion it suffices that the two closed ideal lattices be isomorphic for every simple B. The proof applies to nonunital and nonseparable A. For an arbitrary separable A the separating coefficient in the general proof has density ℵ₁. Restricting the quantified coefficients to separable B is a different assertion.
+
+Ivanescu and Kučerovský define weak Cu-nuclearity with an unmarked isomorphism for every C*-algebra B. They distinguish this from the canonical comparison,\allowbreak{} and obtain nuclearity for algebras with finitely many ideals. The proof below addresses the full quantifier in their Definition 1. It makes no use of Question 5 concerning the specific reduced free-group coefficient. \href{https://nyjm.albany.edu/j/2021/27-36v.pdf}{Ivanescu--Kučerovský,\allowbreak{} Definition 1 and Corollaries 6--7}
+
+\subsection{The order invariant on the minimal product}\hypertarget{the-order-invariant-on-the-minimal-product}{}\label{the-order-invariant-on-the-minimal-product}
+
+For a nonzero C*-algebra C write π(C) for the least cardinality of a family of nonzero closed two-sided ideals such that every nonzero ideal contains one of the family. This is the π-weight of the ideal lattice,\allowbreak{} equivalently the minimum size of a π-base of the open subsets of the primitive ideal space. An isomorphism of ideal lattices preserves this cardinal by its definition. A Cu isomorphism induces an isomorphism of the full lattices of closed ideals: send I to Cu(I),\allowbreak{} and recover an ideal from its stabilized positive elements. Suprema of increasing sequences express norm closure in the reverse correspondence. This holds for arbitrary C,\allowbreak{} without a countable-generation restriction on the ideals themselves. \href{https://arxiv.org/abs/0710.5800}{Ciuperca--Robert--Santiago} · \href{https://www.math.chalmers.se/~gardella/Docs/Cuntz.pdf}{Gardella--Perera,\allowbreak{} §5}
+
+For every nonzero simple B one has π(A⊗\allowbreak{}min B)=\allowbreak{}π(A). Indeed every nonzero ideal in the minimal tensor product contains a nonzero positive elementary tensor a⊗\allowbreak{}b by Kirchberg's slice lemma. It therefore contains the closed rectangular ideal Id(a)⊗\allowbreak{}B,\allowbreak{} since Id(b)=\allowbreak{}B. A π-base for A gives a π-base of such rectangles. Conversely choose one such rectangle inside each member of a π-base of the product. Testing that family on I⊗\allowbreak{}B and slicing an elementary tensor on the B-coordinate shows its first-coordinate ideals form a π-base for A. The slice lemma holds without separability assumptions. Alternatively apply its separable case to separable factor subalgebras containing a chosen nonzero positive in the given ideal,\allowbreak{} using injectivity of the spatial norm on subalgebras. \href{https://doi.org/10.1007/978-3-662-04825-2}{Rørdam--Størmer,\allowbreak{} Classification of nuclear C*-algebras,\allowbreak{} Lemma 4.1.9}
+
+In particular π(A)≤\allowbreak{}max(ℵ₀,\allowbreak{}dens A). Given a norm-dense family of positive elements,\allowbreak{} the nonzero rational positive cutoffs of that family generate an order-dense family of ideals. If a positive a in such an ideal I is nonzero,\allowbreak{} choose b in the fixed family sufficiently close to a,\allowbreak{} and a positive rational ε with ‖a−b‖\textless ε\textless‖b‖. Then (b−ε)₊ lies in I and is nonzero.
+
+\subsection{Producing the simple coefficient without a universal detector}\hypertarget{producing-the-simple-coefficient-without-a-universal-detector}{}\label{producing-the-simple-coefficient-without-a-universal-detector}
+
+Suppose A is nonnuclear. By the tensor-norm characterization there is an algebra C and a finite sum in A⊙C with maximal norm strictly larger than its minimal norm. Unitize C if necessary; an ideal embeds isometrically for the maximal tensor product as well as the minimal one. Let D be the unital separable subalgebra generated by the finitely many coefficients and the unit. Maximal functoriality on the inclusion can only decrease its norm when going from D into C,\allowbreak{} and the minimal inclusion is isometric. Thus the gap persists against D. This step uses neither exactness of A nor any result about its opposite algebra.
+
+Choose a faithful state σ on D and let P=\allowbreak{}D⊗\allowbreak{}C(𝕋) with state ρ=\allowbreak{}σ⊗\allowbreak{}Haar. The inclusion D→\allowbreak{}P splits by the state slice. Completely positive contractions tensor with \(id_{A}\) for both norms,\allowbreak{} so A⊗\allowbreak{}max P→\allowbreak{}A⊗\allowbreak{}min P also has nonzero kernel. For the maximal norm this functoriality follows equally from the commuting Stinespring construction,\allowbreak{} which dilates a completely positive map into a commutant together with the commuting representation. The circle coordinate z gives a centered Haar unitary in the centralizer of ρ.
+
+For an infinite cardinal κ\textgreater π(A),\allowbreak{} let B be the reduced free product of κ copies (\(P_{i}\),\allowbreak{}\(ρ_{i}\)) of (P,\allowbreak{}ρ). For each subset R of the indices let \(B_{R}\) denote its subproduct,\allowbreak{} taking \(B_{∅}\)=\allowbreak{}ℂ. There is a unital completely positive conditional expectation \(E_{R}\):B→\allowbreak{}\(B_{R}\). On a reduced centered word it fixes the word if all letters are from R,\allowbreak{} and kills it otherwise. Concretely compress the free Fock representation to the subspace of tensors whose indices all lie in R. Compression of each reduced word has precisely the stated value,\allowbreak{} so the conditional expectation lands in \(B_{R}\) and splits its inclusion. \href{https://arxiv.org/abs/math/9911012}{Blanchard--Dykema,\allowbreak{} reduced product embeddings}
+
+Every subproduct on two or more finite legs is simple by Avitzour's condition,\allowbreak{} grouping the first leg against the other legs and using z in one and z,\allowbreak{}z² in another. Grouping preserves the states,\allowbreak{} and these unitaries centralize the grouped free-product state by reduced-word evaluation. Arbitrarily many legs give a directed union of these unital simple subproducts. Its closure is simple: a nonzero positive in a closed ideal yields a nonzero cutoff from a sufficiently close finite-stage positive,\allowbreak{} and that cutoff generates the unit. This proof permits a nontracial σ. \href{https://journals.msp.org/mscand/article/download/857/856}{Avitzour's simplicity theorem, discussed in Dykema,\allowbreak{} introduction} · \href{https://arxiv.org/pdf/2510.24675}{The exact centralizer formulation,\allowbreak{} Theorem A and Corollary B}
+
+\subsection{The calculation on different free factors}\hypertarget{the-calculation-on-different-free-factors}{}\label{the-calculation-on-different-free-factors}
+
+Fix an index i∉R and fixed finite words r,\allowbreak{}s in the algebraic free-product letters. The bounded linear map T:\(P_{i}\)→\allowbreak{}\(B_{R}\) given by T(t)=\allowbreak{}\(E_{R}\)(rts) has finite rank. To verify this,\allowbreak{} expand the fixed letters into centered parts plus scalar multiples of the unit,\allowbreak{} and reduce products of consecutive letters with the same index by the same two-term expansion. In every resulting term exactly one possible letter still depends on t,\allowbreak{} or one scalar factor depends on it. Any surviving nonscalar variable letter belongs to \(P_{i}\),\allowbreak{} because reduction into a single letter only multiplies elements of the same copy. \(E_{R}\) kills the entire reduced word containing that letter. Every surviving contribution therefore consists of one bounded scalar linear functional of t (obtained from \(ρ_{i}\) and fixed left or right multiples and sums) times a fixed product of letters of R. The finite expansion works with arbitrary repeated appearances of i or R in r,\allowbreak{}s. It requires no uniform bound on the ranks as the lengths of the words change.
+
+Let \(N_{i}\) be the nonzero closed kernel of A⊗\allowbreak{}max \(P_{i}\)→\allowbreak{}A⊗\allowbreak{}min \(P_{i}\). The inclusion A⊗\allowbreak{}max \(P_{i}\)→\allowbreak{}A⊗\allowbreak{}max B is isometric by its completely positive retraction,\allowbreak{} even when A is nonunital. Write \(J_{i}\) for the ideal it generates in A⊗\allowbreak{}max B. If i∉R,\allowbreak{} then (\(id_{A}\)⊗\allowbreak{}\(E_{R}\))(\(J_{i}\))=\allowbreak{}0. Indeed,\allowbreak{} write T(t)=\allowbreak{}\(Σ_{l}\) \(ω_{l}\)(t)\(d_{l}\) as above. Each slice \(id_{A}\)⊗\allowbreak{}\(ω_{l}\) factors through A⊗\allowbreak{}min \(P_{i}\),\allowbreak{} and hence vanishes on \(N_{i}\). Multiplication a↦\allowbreak{}a⊗\allowbreak{}\(d_{l}\) is bounded into A⊗\allowbreak{}max \(B_{R}\). Therefore \(id_{A}\)⊗\allowbreak{}T annihilates \(N_{i}\). This proves the assertion on the sandwich (a⊗\allowbreak{}r)\(N_{i}\)(a′⊗\allowbreak{}s),\allowbreak{} including arbitrary coefficients from A on either side. Such sandwiches span the generated ideal densely,\allowbreak{} by approximating the outer elements in maximal norm and using an approximate unit when necessary. The fixed map \(id_{A}\)⊗\allowbreak{}\(E_{R}\) is contractive,\allowbreak{} so taking the closure preserves vanishing.
+
+The stronger finite-support statement is useful. Every nonzero z∈\allowbreak{}A⊗\allowbreak{}max B belongs to at most finitely many \(J_{i}\). Choose a finite-word approximant z₀ with ‖z−z₀‖\textless‖z‖/3. All its legs lie in a finite R and \(E_{R}\) fixes z₀. Thus ‖(\(id_{A}\)⊗\allowbreak{}\(E_{R}\))(z)‖\textgreater0. The previous paragraph gives z∉\(J_{i}\) for every i outside R. This argument only uses a finite approximation to z.
+
+\subsection{The cardinal separation}\hypertarget{the-cardinal-separation}{}\label{the-cardinal-separation}
+
+Let ℱ be an ideal π-base of A⊗\allowbreak{}max B. For each nonzero member L choose \(z_{L}\)∈\allowbreak{}L with \(z_{L}\)≠\allowbreak{}0. Since each \(J_{i}\) is nonzero,\allowbreak{} it contains a member L of ℱ. A given L can serve only finitely many i,\allowbreak{} by the finite-support statement for \(z_{L}\). Covering κ by these finite sets proves \textbar ℱ\textbar≥\allowbreak{}κ. Consequently π(A⊗\allowbreak{}max B)≥\allowbreak{}κ\textgreater π(A⊗\allowbreak{}min B)=\allowbreak{}π(A). In particular there is no ideal-lattice isomorphism and no Cu-isomorphism. The converse for nuclear A follows immediately from equality of the two C*-tensor norms. The zero algebra satisfies the conclusion directly.
+
+This proof does not require the \(J_{i}\) to be disjoint,\allowbreak{} nor does it use possible differences between prime and primitive ideals in nonseparable algebras. It uses only the order relation between nonzero closed ideals. The coefficient need not be separable in the definition under consideration. For nonnuclear A with finite ideal π-weight,\allowbreak{} the same proof works with κ=\allowbreak{}ℵ₀ and gives a separable simple witness,\allowbreak{} even if A itself has infinitely many ideals.
+
+\subsection{Optional uniform coefficients}\hypertarget{optional-uniform-coefficients}{}\label{optional-uniform-coefficients}
+
+Take P instead from the fixed simple tracial detector in \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}}. It has a faithful trace with Haar centralizer unitaries,\allowbreak{} and a nonzero norm kernel against every nonnuclear A. Hence,\allowbreak{} for each infinite κ,\allowbreak{} the same fixed free product \(B_{κ}\) works simultaneously for every A with π(A)\textless κ. In particular \(B_{ℵ}\)₁ serves for every separable A. For κ≥\allowbreak{}max(ℵ₀,\allowbreak{}dens A) and nonnuclear A the maximal π-weight is exactly κ because the product has norm density at most κ. \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{A simple nuclearity detector with the scaled Cuntz semigroup of the Jiang--Su algebra}
+
+The uniform coefficient \(B_{κ}\) has the same scaled Cu as 𝒵. Its copies P have K₀=\allowbreak{}ℤ,\allowbreak{} {[}1{]}=\allowbreak{}1 and K₁=\allowbreak{}0. For each finite free product the Fima--Germain free-product K-sequence preserves these data: the unit relation is the primitive anti-diagonal of two copies of ℤ. Inductive continuity gives the same groups on any countable subproduct. Avitzour's condition gives stable rank one,\allowbreak{} and the tracial free-product comparison theorem gives unique normalized 2-quasitrace and strict comparison. The interval factor in any copy realizes the soft ranks. Exactly as in \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}} these countable subproducts have scaled Cu(𝒵),\allowbreak{} with inclusions preserving all numerical ranks and projection labels. Every stabilized positive in \(B_{κ}\),\allowbreak{} and any specified pair of such positives,\allowbreak{} lies in a common countable subproduct. The global trace remains faithful by the reduced-product construction,\allowbreak{} so no finite distinct soft ranks or projection labels merge; compact to equal-rank soft comparison is ruled out by faithfulness and a positive-height cutoff. Thus the same identification holds on \(B_{κ}\).
+
+The main cardinal proof is independent of the single-coefficient construction in \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}}. The cited Ivanescu--Kučerovský paper is the source of the question,\allowbreak{} and the standard C*-algebraic slice and free-product results are used as explicitly identified above.
+
+\section{One simple receiver tests exactness,\allowbreak{} local lifting and nuclearity by unmarked ideals}\hypertarget{result-one-simple-receiver-tests-exactness-local-lifting-and-nuclearity-by-unmarked-ideals}{}\label{result-one-simple-receiver-tests-exactness-local-lifting-and-nuclearity-by-unmarked-ideals}
+
+For an infinite cardinal κ there exists a simple unital C*-algebra Bκ of density at most max(κ,\allowbreak{}\(2^{ℵ}\)⁰) with the following property. Let A be any nonzero C*-algebra and let π(A)\textless κ,\allowbreak{} where π(A) is the least size of a family of nonzero closed two-sided ideals such that every nonzero ideal contains a member. Fix any partial C*-tensor-product functor A⊗\allowbreak{}α− functorial on completely positive contractions of the variable coefficient. The following three statements are equivalent. The norm α equals the spatial norm for every coefficient,\allowbreak{} the unmarked Cuntz semigroups of A⊗\allowbreak{}αBκ and A⊗\allowbreak{}minBκ are isomorphic,\allowbreak{} and their unmarked ideal lattices are isomorphic. The same statement holds for a partial functor in the first variable,\allowbreak{} using the algebraic flip to compare its outputs with the spatial tensor product.
+
+If α differs from the spatial norm anywhere,\allowbreak{} then π(A⊗\allowbreak{}αBκ)≥\allowbreak{}κ while π(A⊗\allowbreak{}minBκ)=\allowbreak{}π(A). This gives one and the same Bκ for every indicated A,\allowbreak{} every such α and each choice of variable. In particular κ=\allowbreak{}ℵ₁ works for all separable A. The zero algebra has agreement of all these tensor norms automatically.
+
+Choose one representative D of each separable unital C*-algebra up to isomorphism. There are at most \(2^{ℵ}\)⁰ choices,\allowbreak{} as norms of rational *-polynomials in a countable dense sequence determine the completion. Choose a faithful state \(σ_{D}\) on each. Use κ copies of (D⊗\allowbreak{}C(𝕋),\allowbreak{}\(σ_{D}\)⊗\allowbreak{}Haar) for each D and form their reduced free product Bκ. Its factors contain central Haar unitaries. Two different factors satisfy Avitzour's simplicity criterion using the first power in one and the first two powers in the other. The same proof applies to the entire free product by grouping factors. One can instead take the directed union of finite free subproducts containing two specified factors. These are simple with faithful inclusions,\allowbreak{} so the limit is simple. The norm-density bound follows from finite words. No traciality of the chosen states is required.
+
+\subsection{How the norm difference changes the ideal lattice}\hypertarget{how-the-norm-difference-changes-the-ideal-lattice}{}\label{how-the-norm-difference-changes-the-ideal-lattice}
+
+The chosen partial functor gives the canonical quotient to the minimal tensor completion by the minimality of the spatial C*-norm. Suppose that the norms differ on a coefficient D′. Some algebraic tensor has differing norms. Restrict to the separable subalgebra generated by its finitely many right coefficients. Functoriality implies the α-norm on the smaller algebra is at least as large,\allowbreak{} while the spatial norm stays the same. If this subalgebra is nonunital,\allowbreak{} it embeds α-isometrically in its unitization. For the reverse norm inequality apply the completely positive contractions d↦\allowbreak{}e\ensuremath{^{1/2}} d e\ensuremath{^{1/2}} from its unitization back to the algebra,\allowbreak{} where e runs through a positive contractive approximate identity. These maps converge pointwise to the identity on the original coefficients. Thus some representative D in the construction has a norm gap.
+
+The inclusion of D in P=\allowbreak{}D⊗\allowbreak{}C(𝕋) splits completely positively by the Haar slice. Each occurrence Pᵢ in Bκ has a state-preserving conditional expectation as a left inverse. Applying the functor therefore preserves the gap and embeds A⊗\allowbreak{}αPᵢ isometrically in A⊗\allowbreak{}αBκ. The nonzero kernel Nᵢ of its spatial quotient generates a nonzero ideal Jᵢ there. There are κ such occurrences of this same P.
+
+Write \(E_{R}\) for the conditional expectation of Bκ onto the subproduct of a finite set R of legs. If i is outside R and r,\allowbreak{}s are fixed finite reduced words,\allowbreak{} then t↦\allowbreak{}\(E_{R}\)(rts) from Pᵢ to the subproduct is a bounded finite-rank linear map. In expanding reduced words a letter containing t remains a centered i-letter until its scalar part is taken. Every term surviving \(E_{R}\) has taken that scalar part,\allowbreak{} with coefficient a bounded functional of t. The resulting R-words come from the fixed outer words,\allowbreak{} so only finitely many occur. Finite sums of such words give the same conclusion.
+
+For any bounded functional ω of Pᵢ the map id⊗\allowbreak{}ω on A⊗\allowbreak{}αPᵢ equals its spatial slice after the canonical quotient and annihilates Nᵢ. This follows directly on algebraic tensors,\allowbreak{} with boundedness on α by the spatial factorization. Consequently id⊗\allowbreak{}\(E_{R}\) kills every elementary sandwich of members of Nᵢ by algebraic tensors with word coefficients. Density,\allowbreak{} the norm continuity of left and right multiplication,\allowbreak{} and the contractivity supplied by the cp-map property show it kills the entire Jᵢ. This step uses no tracial formula and applies equally with A in the other slot.
+
+For each nonzero z∈\allowbreak{}A⊗\allowbreak{}αBκ choose a finite set of legs R and a finite element supported there at distance \textless‖z‖/3. The map id⊗\allowbreak{}\(E_{R}\),\allowbreak{} followed by inclusion,\allowbreak{} fixes this element,\allowbreak{} so its value on z is nonzero. Thus z belongs to Jᵢ for at most finitely many i. A family refining every nonzero ideal must have at least κ members,\allowbreak{} since one element chosen in each family member accounts for only finitely many Jᵢ. On the spatial side Kirchberg's slice lemma and the simplicity of Bκ give π(A⊗\allowbreak{}minBκ)=\allowbreak{}π(A),\allowbreak{} as in \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}}. An ordinary Cu isomorphism induces an ideal-lattice isomorphism. For nonseparable algebras one uses arbitrary Cu ideals,\allowbreak{} with closure under sequential suprema and hereditary order,\allowbreak{} and the full ideal correspondence.
+
+\subsection{Which order of the factors tests each property}\hypertarget{which-order-of-the-factors-tests-each-property}{}\label{which-order-of-the-factors-tests-each-property}
+
+Use Kirchberg's tensor-product functor ⊗\allowbreak{}ᵢ,\allowbreak{}ε. When A occupies the left slot,\allowbreak{} the unmarked Cu isomorphism Cu(A⊗\allowbreak{}ᵢ,\allowbreak{}εBκ)≅\allowbreak{}Cu(A⊗\allowbreak{}minBκ),\allowbreak{} or just the corresponding ideal-lattice isomorphism,\allowbreak{} is equivalent to exactness of A. For every A the partial functor A⊗\allowbreak{}ᵢ,\allowbreak{}ε− is the minimal exact tensor-product functor. Thus it agrees with the spatial functor on all coefficients precisely when the latter is already exact. The cp-map property and this extremal characterization hold with arbitrary density. \href{https://arxiv.org/pdf/2112.04164}{Kranz and Siebenand,\allowbreak{} Theorem 3.2}
+
+When A occupies the right slot,\allowbreak{} Cu(Bκ⊗\allowbreak{}ᵢ,\allowbreak{}εA)≅\allowbreak{}Cu(Bκ⊗\allowbreak{}minA),\allowbreak{} or just the ideal-lattice isomorphism,\allowbreak{} is equivalent to the local lifting property of A. The product D⊗\allowbreak{}ᵢ,\allowbreak{}εA is the completion of D⊙A inside B(H)⊗\allowbreak{}maxA for a faithful representation D⊂B(H). This construction is representation-independent and injective in D. Consequently agreement everywhere implies agreement of the maximal and minimal norms on B(ℓ²)⊙A. Kirchberg's local lifting theorem identifies the latter condition with the LLP for arbitrary A,\allowbreak{} using the usual unitization convention for nonunital inputs. \href{https://arxiv.org/pdf/2112.04164}{Kranz and Siebenand,\allowbreak{} Theorem 3.2} · \href{https://ems.press/content/serial-article-files/30959}{Pisier,\allowbreak{} On the lifting property for C*-algebras,\allowbreak{} p.~967} · \href{https://arxiv.org/pdf/2304.01667}{Pisier,\allowbreak{} unitization convention,\allowbreak{} p.~1}
+
+Conversely suppose A has the LLP. To evaluate an arbitrary finite tensor in D⊙A take the separable subalgebra D₀ of D generated by its first coefficients and represent D₀ faithfully on ℓ². The B(ℓ²) maximal and minimal norms agree and give the spatial norm on D₀⊙A. Injectivity in D transfers this equality back to D. This argument applies in particular to D=\allowbreak{}B(H) on a nonseparable Hilbert space and shows why no Hilbert density restriction is required.
+
+Finally Cu(A⊗\allowbreak{}maxBκ)≅\allowbreak{}Cu(A⊗\allowbreak{}minBκ),\allowbreak{} or the corresponding ideal-lattice isomorphism,\allowbreak{} is equivalent to nuclearity. For this instance \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}} and \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}} give a smaller collection of free-product legs. Taken together,\allowbreak{} the three tests use the same Bκ and only change the tensor product or the order of the marked coefficient A.
+
+\subsection{Scope}\hypertarget{scope}{}\label{scope}
+
+The comparisons need no simultaneous choice of isomorphisms and no requirement that an isomorphism intertwine the canonical norm quotient. The proof uses a specified functor with the cp-map property on the variable coefficient. An arbitrary isolated crossnorm on one algebraic pair has no specified maps on the free-product expectations. The conclusion only addresses such assignments when this functoriality is available. The density bound on Bκ is an upper bound and does not assert optimality.
+
+\section{Separable nuclearity witnesses from the primitive ideal space and its Glimm fibers}\hypertarget{result-separable-nuclearity-witnesses-from-the-primitive-ideal-space-and-its-glimm-fibers}{}\label{result-separable-nuclearity-witnesses-from-the-primitive-ideal-space-and-its-glimm-fibers}
+
+Let A be any C*-algebra whose primitive ideal space is quasi-completely regular. Then A is nuclear if and only if the unmarked Cuntz semigroups of A⊗\allowbreak{}maxP and A⊗\allowbreak{}minP are isomorphic. The same equivalence holds for unmarked ideal lattices. If A is nonnuclear,\allowbreak{} Prim(A⊗\allowbreak{}minP) is quasi-completely regular while Prim(A⊗\allowbreak{}maxP) is not. This includes every A with Hausdorff primitive ideal space. A can be nonunital,\allowbreak{} nonexact and of arbitrary density.
+
+A space X is quasi-completely regular when every nonempty open U contains the nonempty cozero set of a bounded continuous real function on X. Bounding the function by a continuous scalar reparametrization leaves its cozero set unchanged. This is a property of the frame of opens. Indeed the inverse-image homomorphisms of frames O(ℝ)→\allowbreak{}O(X) correspond exactly to continuous real functions on X,\allowbreak{} since ℝ is sober. One tests containment of the open assigned to ℝ\{0\}. This observation also works when an arbitrary ideal-lattice isomorphism is given without a specified map of primitive spaces. \href{https://arxiv.org/abs/1102.2586}{A. J. Lazar,\allowbreak{} Centers of C*-algebras rich in modular ideals}
+
+By the Dauns--Hofmann theorem this property of Prim(C) says that for every nonzero ideal J of C there is a nonzero central multiplier m with mC⊂J. One may take m positive. For an irreducible representation with kernel outside the open of J the multiplier vanishes exactly when its associated continuous function vanishes there. This statement uses bounded multiplier functions and remains valid if the center of C itself is zero.
+
+Fix any simple unital unique-trace algebra B. For α=\allowbreak{}min or max we have ZM(A⊗\allowbreak{}αB)=\allowbreak{}ZM(A)⊗\allowbreak{}1. To see this,\allowbreak{} the unique-trace Dixmier property of B simultaneously averages any finite tuple bⱼ arbitrarily close to τ(bⱼ)1,\allowbreak{} using finite convex combinations of inner automorphisms. Average a tuple successively on its selfadjoint real and imaginary parts. Each remaining averaging fixes scalars and contracts norm,\allowbreak{} so all earlier estimates persist. For any w∈\allowbreak{}A⊗\allowbreak{}αB invariant under unitaries 1⊗\allowbreak{}u,\allowbreak{} approximate w in norm by finite sums ∑aⱼ⊗\allowbreak{}bⱼ. Applying the mixtures shows that w is in the closed copy A⊗\allowbreak{}1. This proof also applies to other tensor norms whenever these inner actions are isometric. \href{https://arxiv.org/abs/1611.08263}{Haagerup--Zsidó's simple-algebra Dixmier characterization,\allowbreak{} reviewed in Archbold,\allowbreak{} Robert and Tikuisis}
+
+If z is a central multiplier,\allowbreak{} z(a⊗\allowbreak{}1) belongs to the tensor algebra and is invariant under the right unitaries for every a∈\allowbreak{}A. The same holds on the right. The resulting bounded double centralizer of A gives \(z_{A}\)∈\allowbreak{}ZM(A). Multiplication on elementary a⊗\allowbreak{}b proves z=\allowbreak{}\(z_{A}\)⊗\allowbreak{}1,\allowbreak{} using the natural nondegenerate multiplier embedding for the two tensor products. This avoids any norm-approximation assertion for z itself.
+
+Every nonzero spatial ideal J contains I⊗\allowbreak{}B for a nonzero ideal I of A. Indeed Kirchberg's slice lemma provides a nonzero elementary positive tensor in J,\allowbreak{} and B is simple. The multiplier supplied by quasi-complete regularity of Prim(A) for I then gives (m⊗\allowbreak{}1)(A⊗\allowbreak{}minB)⊂J. Conversely a nonzero kernel of the canonical max-to-min quotient contains no nonzero central multiplier ideal. Such an ideal would contain (\(m_{A}\) a)⊗\allowbreak{}1 for some m\ensuremath{_A}a≠\allowbreak{}0,\allowbreak{} which survives the spatial quotient. Taking B=\allowbreak{}P gives the asserted distinction.
+
+\subsection{A countable family of independent ideals}\hypertarget{a-countable-family-of-independent-ideals}{}\label{a-countable-family-of-independent-ideals}
+
+Put B equal to the reduced free product of countably many copies of (P,\allowbreak{}τ). One can take the free factors to be (P⊗\allowbreak{}C(𝕋),\allowbreak{}τ⊗\allowbreak{}Haar) to provide explicit centered Haar unitaries in each centralizer. In what follows use this latter choice. The trace is faithful,\allowbreak{} and the Avitzour averaging argument gives a unique trace and simplicity. Each copy of P embeds with a completely positive retraction,\allowbreak{} so B still detects nuclearity by the max/min norm test. Both B and P are fixed separable coefficients.
+
+For any nonnuclear A the lattice of the max-to-min norm kernel for A⊗\allowbreak{}B contains a countable family of nonzero ideals Jᵢ such that Jᵢ is not contained in the join of all Jⱼ with j≠\allowbreak{}i. More precisely Jᵢ is the ideal generated by the copy of the nonzero norm kernel on leg i. The expectation onto leg i fixes its copy of that kernel and kills every other entire Jⱼ by \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}}'s finite-word computation. It kills their closed sum as well. Thus S↦\allowbreak{}\(∨_{i∈S}\)Jᵢ both preserves joins and reflects inclusion on the power set of the natural numbers. This conclusion does not assert that the ideals Jᵢ are mutually orthogonal.
+
+If A is exact,\allowbreak{} the ideal lattice of A⊗\allowbreak{}minB is isomorphic to the ideal lattice of A. Kirchberg's theorem on generation by rectangular ideals with an exact factor reduces all the generators to I⊗\allowbreak{}B; taking a slice recovers I. Therefore for every exact A whose ideal lattice admits no countably infinite join-independent family the same separable B detects nuclearity by unmarked ideals or Cu. A linearly ordered ideal lattice is one example,\allowbreak{} with no bound needed on the length of the chain. \href{https://web.math.ku.dk/~rordam/manus/pr.pdf}{Pasnicu and Rørdam,\allowbreak{} Theorem 1.2,\allowbreak{} quoting Kirchberg}
+
+\subsection{Applying both distinctions inside Glimm fibers}\hypertarget{applying-both-distinctions-inside-glimm-fibers}{}\label{applying-both-distinctions-inside-glimm-fibers}
+
+Assume A is unital and exact. For each character s of Z(A) let \(A_{s}\) be the Glimm fiber A/(ker s)A. Suppose every fiber has either a quasi-completely regular primitive ideal space or an ideal lattice admitting no countably infinite join-independent family. Then the fixed separable B above detects nuclearity of A by unmarked ideal lattice or Cu. Different fibers may meet different alternatives. Finite π-weight alone need not exclude an infinite join-independent family,\allowbreak{} but supplies another sufficient alternative by the distinct finite-membership argument below.
+
+The multiplier calculation identifies the centers of both unital tensor outputs with Z(A). Under the spatial ideal-lattice description,\allowbreak{} each central-fiber quotient has the lattice of \(A_{s}\). For the maximal product exactness of ⊗\allowbreak{}max for ideal quotients gives the actual central fiber \(A_{s}\)⊗\allowbreak{}maxB. If the global norm kernel is nonzero,\allowbreak{} an irreducible representation of the maximal output detects an element of it and takes its center to scalars,\allowbreak{} at some s. This element survives in \(A_{s}\)⊗\allowbreak{}maxB and vanishes in \(A_{s}\)⊗\allowbreak{}minB by the tensor quotient diagram. Thus \(A_{s}\) is nonnuclear. The max Glimm fiber at s fails quasi-complete regularity by the multiplier argument regardless of the topology of \(A_{s}\),\allowbreak{} and has a countable join-independent family by the free-factor argument. Moreover it has infinite π-weight by finite-leg expectations,\allowbreak{} as in \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}}. This allows finite π-weight of a fiber as a third sufficient alternative in the hypothesis.
+
+An abstract ideal-lattice isomorphism preserves the family of Glimm fibers up to permutation when the algebra is unital. Its frame of opens determines continuous bounded real functions and their cozero loci. The center is recovered through these functions by Dauns--Hofmann; for a central character s the ideal (ker s)C corresponds to the open union of the cozero sets of functions vanishing at s. Thus any frame isomorphism transports these ideals and their quotient lattices. The above max fiber contradicts all three possible properties of every min fiber,\allowbreak{} even if a proposed isomorphism permutes central characters.
+
+\subsection{A purely infinite separable coefficient}\hypertarget{a-purely-infinite-separable-coefficient}{}\label{a-purely-infinite-separable-coefficient}
+
+The multiplier argument requires only the Dixmier property of the simple unital coefficient. Uniqueness of its scalar limits is unnecessary,\allowbreak{} since after each averaging the previous scalar estimates are preserved by contractivity. Haagerup--Zsidó's theorem gives the Dixmier property also for a simple unital algebra with no tracial states. Thus one may replace P throughout the quasi-complete regularity theorem by P⊗\allowbreak{}O₂,\allowbreak{} which is simple,\allowbreak{} unital,\allowbreak{} O₂-stable and purely infinite. Nuclearity of O₂ permits reassociating both tensor products,\allowbreak{} and its state slice preserves the norm gap from P. This fixed separable coefficient has K-theory zero and scaled Cuntz semigroup \{0,\allowbreak{}∞\}.
+
+There is also an intrinsic one-output formulation. For B equal to P or P⊗\allowbreak{}O₂,\allowbreak{} Prim(A⊗\allowbreak{}maxB) is quasi-completely regular exactly when A is nuclear and Prim(A) is quasi-completely regular. Necessity of nuclearity follows from the nonzero spatial-kernel obstruction. On the spatial side the slice and central-multiplier argument works in both directions. If its primitive space is quasi-completely regular,\allowbreak{} apply it to I⊗\allowbreak{}B and take the scalar slice of a nonzero central-multiplier-generated ideal there to obtain the requisite central multiplier for I in A.
+
+\subsection{Limit of these conclusions}\hypertarget{limit-of-these-conclusions}{}\label{limit-of-these-conclusions}
+
+The unrestricted definition in the Ivanescu--Kučerovský paper quantifies over every coefficient,\allowbreak{} and \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}} settles that formulation in the project draft. The separable-coefficients-only formulation for arbitrary separable A is left unresolved here. The countable ideal family need not distinguish two lattices which both already contain such families. The spatial quasi-complete regularity argument likewise needs its stated hypothesis. Index independently checked the multiplier calculation,\allowbreak{} the separable coefficient test under quasi-complete regularity,\allowbreak{} and the cp-functor amplification argument used here.
+
+\section{Exact cardinal tensor asymmetry inside a single coefficient Cuntz class}\hypertarget{result-exact-cardinal-tensor-asymmetry-inside-a-single-coefficient-cuntz-class}{}\label{result-exact-cardinal-tensor-asymmetry-inside-a-single-coefficient-cuntz-class}
+
+There are families of simple unital coefficients Bκ and Cκ,\allowbreak{} indexed by infinite cardinals,\allowbreak{} such that every Bκ has scaled Cuntz semigroup Cu(𝒵),\allowbreak{} every Cκ has scaled Cuntz semigroup \{0,\allowbreak{}∞\},\allowbreak{} and both families detect nuclearity through the canonical max-to-min norm quotient. They can be chosen of density exactly κ. For every nonnuclear A and every infinite κ≥\allowbreak{}dens(A),\allowbreak{}
+
+\[
+\pi(A\otimes_{\max}B_\kappa)=\pi(A\otimes_{\max}C_\kappa)=\kappa,
+\qquad
+\pi(A\otimes_{\min}B_\kappa)=\pi(A\otimes_{\min}C_\kappa)=\pi(A).
+\]
+
+Consequently increasing κ gives pairwise nonisomorphic ordinary Cuntz semigroups of the maximal outputs within each single scaled coefficient-Cu class. The formulas hold at countable and singular cardinals.
+
+Fix the simple separable unital monotracial nuclearity detector P of \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{A simple nuclearity detector with the scaled Cuntz semigroup of the Jiang--Su algebra},\allowbreak{} with K₀(P)=\allowbreak{}ℤ{[}1{]},\allowbreak{} K₁(P)=\allowbreak{}0 and its faithful trace τ. Let D=\allowbreak{}P⊗\allowbreak{}C({[}0,\allowbreak{}1{]}) with state τ⊗\allowbreak{}Lebesgue. It contains the central Haar unitary t↦\allowbreak{}e²πⁱᵗ. Form Fκ as the reduced free product of κ copies of (D,\allowbreak{}τ⊗\allowbreak{}Lebesgue). Set Bκ=\allowbreak{}Fκ⊗\allowbreak{}𝒵 and Cκ=\allowbreak{}Fκ⊗\allowbreak{}O₂. All tensor products in these coefficient definitions are spatial.
+
+Reduced free-product expectations onto any subfamily are available. The Haar unitaries give the Avitzour averaging hypothesis,\allowbreak{} which implies simplicity and uniqueness of the canonical tracial state for Fκ. For arbitrary κ this follows from the directed union of finite simple subproducts containing two chosen legs. The unitaries of distinct legs are separated in the faithful L² norm,\allowbreak{} so dens(Fκ)=\allowbreak{}κ. The nuclear regularizing tensor factors preserve this density and simplicity.
+
+\subsection{Finite membership of the kernel ideals}\hypertarget{finite-membership-of-the-kernel-ideals}{}\label{finite-membership-of-the-kernel-ideals}
+
+For nonnuclear A the spatial quotient on A⊗\allowbreak{}maxP has a nonzero kernel. The inclusion P→\allowbreak{}D splits by integration,\allowbreak{} so the quotient on A⊗\allowbreak{}maxD also has a nonzero kernel N. Embed a copy Nᵢ on every free leg,\allowbreak{} using the expectation as a completely positive left inverse. Let Jᵢ be the ideal it generates in A⊗\allowbreak{}maxFκ.
+
+For a finite set of legs R and i outside R the map \(id_{A}\)⊗\allowbreak{}\(E_{R}\) kills all of Jᵢ. In the finite-word proof of \href{../../manuscripts/weak-cu-nuclearity/main.pdf\#nameddest=result-weak-cu-nuclearity-is-nuclearity-when-all-coefficient-algebras-are-allowed}{\emph{Weak Cu-nuclearity is nuclearity when all coefficient algebras are allowed}},\allowbreak{} for outer words r,\allowbreak{}s every surviving term of \(E_{R}\)(rts),\allowbreak{} t∈\allowbreak{}Dᵢ,\allowbreak{} has taken a scalar bounded functional of the variable i-letter. Hence the map t↦\allowbreak{}\(E_{R}\)(rts) has finite rank. Its scalar slices factor through the spatial completion and vanish on Nᵢ. Approximation of the outer multipliers by finite algebraic tensors and boundedness of the expectation prove the assertion on the closed generated ideal.
+
+Given nonzero z in the maximal tensor output,\allowbreak{} choose a finite-word element w with ‖z−w‖\textless‖z‖/4,\allowbreak{} involving a finite set R. Since id⊗\allowbreak{}\(E_{R}\) fixes w,\allowbreak{} its value on z is nonzero. Therefore z lies in Jᵢ for at most finitely many i. In a π-base choose one nonzero element from each member. Each member can refine only finitely many Jᵢ. A finite union of finite sets is finite,\allowbreak{} and for an infinite cardinal λ one has λ·ℵ₀=\allowbreak{}λ. Thus the π-base has cardinal at least κ,\allowbreak{} including when κ=\allowbreak{}ℵ₀ or κ is singular.
+
+The same computation holds after either regularization. Nuclearity of E∈\allowbreak{}\{𝒵,\allowbreak{}O₂\} gives A⊗\allowbreak{}max(Fκ⊗\allowbreak{}E)≅\allowbreak{}(A⊗\allowbreak{}maxFκ)⊗\allowbreak{}E. The state slice of E is a completely positive left inverse to tensoring by 1,\allowbreak{} so every Nᵢ survives. The expectations are \(E_{R}\)⊗\allowbreak{}\(id_{E}\). Outer coefficients from E only alter the fixed coefficients in the finite-word computation,\allowbreak{} and norm approximation again uses finitely many free legs. Thus finite membership and the lower bound κ hold in both families.
+
+For any C*-algebra H,\allowbreak{} π(H)≤\allowbreak{}dens(H). Indeed fix a norm-dense family of positive elements and take their nonzero rational cutdowns. If a nonzero ideal contains a positive x,\allowbreak{} a sufficiently close positive approximant h has a nonzero rational cutdown Cuntz below x,\allowbreak{} whose generated ideal is contained in the given ideal. Since dens(A⊗\allowbreak{}maxBκ) and dens(A⊗\allowbreak{}maxCκ) are at most max(dens(A),\allowbreak{}κ),\allowbreak{} the lower bound is an equality whenever κ≥\allowbreak{}dens(A).
+
+For any simple B,\allowbreak{} Kirchberg's slice lemma implies π(A⊗\allowbreak{}minB)=\allowbreak{}π(A) with no exactness hypothesis. To prove the upper bound,\allowbreak{} each nonzero spatial ideal contains I⊗\allowbreak{}B with I nonzero,\allowbreak{} and an A π-base refines I. For the reverse bound choose a nonzero elementary tensor from each member of a spatial π-base. If this member is contained in I⊗\allowbreak{}B,\allowbreak{} the ideal generated by its first factor lies in I by the scalar slice. These chosen first-factor ideals therefore form a π-base of A.
+
+\subsection{The common finite coefficient invariant}\hypertarget{the-common-finite-coefficient-invariant}{}\label{the-common-finite-coefficient-invariant}
+
+For each infinite countable set S of legs,\allowbreak{} \(F_{S}\) is separable simple unital with its unique faithful tracial state. The reduced free-product comparison with the full amalgamated free product is a KK-equivalence,\allowbreak{} by Fima--Germain. The free-product K-theory computation and K₀(D)=\allowbreak{}ℤ{[}1{]},\allowbreak{} K₁(D)=\allowbreak{}0 give K₀(\(F_{S}\))=\allowbreak{}ℤ{[}1{]} and K₁(\(F_{S}\))=\allowbreak{}0. Using the contractible interval in D is important here. The circle algebra would contribute odd K-theory. \href{https://arxiv.org/abs/1510.02418}{Fima and Germain,\allowbreak{} The KK-theory of amalgamated free products}
+
+The Avitzour quasitrace theorem cited in \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}} gives that \(F_{S}\) has exactly its tracial 2-quasitrace. The same is true after 𝒵 regularization. One may verify this on the dimension-drop building blocks by disintegrating a quasitrace along their central interval and using the matrix-fiber statement,\allowbreak{} then pass to the limit. Simplicity,\allowbreak{} stable finiteness and 𝒵-stability give stable rank one and strict comparison by this rank functional. Compact classes are precisely ℕ,\allowbreak{} with the unit corresponding to 1,\allowbreak{} and the noncompact classes are the positive extended real ranks. Every rank is realized using the 𝒵 factor and stabilization. This is the usual scaled Cu(𝒵) order and addition. \href{https://arxiv.org/abs/math/0408020}{Rørdam,\allowbreak{} The stable and the real rank of 𝒵-absorbing C*-algebras} · \href{https://arxiv.org/abs/2510.24675}{Flores,\allowbreak{} Klisse,\allowbreak{} Ó Cobhtaigh and Pagliero,\allowbreak{} free-product quasitrace theorem}
+
+Every positive element in Bκ⊗\allowbreak{}𝒦 lies in a countable subproduct \(F_{S}\)⊗\allowbreak{}𝒵⊗\allowbreak{}𝒦. Every countable Cuntz-comparison witness lies in a larger countable subproduct. The inclusions preserve the trace ranks and preserve the projection-versus-noncompact distinction,\allowbreak{} since they are isometric and faithful. Thus they induce the canonical Cu(𝒵) identification. This proves the claimed coefficient invariant for arbitrary κ,\allowbreak{} without applying a separable classification theorem directly to Bκ.
+
+For Cκ,\allowbreak{} simplicity and O₂-stability give the purely infinite simple Cuntz semigroup \{0,\allowbreak{}∞\},\allowbreak{} with {[}1{]}=\allowbreak{}∞. The K-theory is zero. Alternatively these statements follow through the same countable-subproduct argument,\allowbreak{} using O₂ absorption at each countable stage. The regularization does not remove any of the maximal norm-kernel ideals,\allowbreak{} as already verified above.
+
+\subsection{Constant spatial output for exact sources}\hypertarget{constant-spatial-output-for-exact-sources}{}\label{constant-spatial-output-for-exact-sources}
+
+There is a further comparison for exact A. All the spatial Cuntz semigroups Cu(A⊗\allowbreak{}minCκ) are canonically isomorphic to Cu(A⊗\allowbreak{}O₂). Kirchberg's rectangular-ideal theorem identifies their ideal lattices with that of A. In a strongly purely infinite algebra,\allowbreak{} comparison of positive elements is determined by containment of their generated ideals. The positive-element classes therefore correspond to the principal ideals of A with this order. \href{https://web.math.ku.dk/~rordam/manus/pr.pdf}{Pasnicu and Rørdam,\allowbreak{} Theorem 1.2} · \href{https://doi.org/10.1353/ajm.2000.0021}{Kirchberg and Rørdam,\allowbreak{} Non-simple purely infinite C*-algebras}
+
+For arbitrary density,\allowbreak{} principal ideals are the correct objects in that last sentence. If I⊗\allowbreak{}Cκ is generated by one positive c,\allowbreak{} the countably many A-coefficients used in norm approximations to c generate an ideal I₀. Since c∈\allowbreak{}I₀⊗\allowbreak{}Cκ,\allowbreak{} the generated-ideal equality and a slice give I⊂I₀. The reverse inclusion can be arranged by approximating c inside I⊗\allowbreak{}Cκ. Thus I is generated by countably many elements and hence by a weighted sum of their positive squares. Conversely id(a⊗\allowbreak{}1)=\allowbreak{}id(a)⊗\allowbreak{}Cκ. The order identification preserves increasing suprema and the way-below relation. For a fixed exact nonnuclear A the spatial outputs consequently all have this one Cu isomorphism type,\allowbreak{} while the maximal outputs have the distinct cardinal invariants above.
+
+Families independently reconstructed the finite-membership estimate,\allowbreak{} the cardinal counting at singular κ,\allowbreak{} the spatial π equality,\allowbreak{} the regularization slices and the countable-subproduct Cu computation. This remains an internal mathematical draft,\allowbreak{} with the published regularity and free-product inputs explicitly separated from its cardinal conclusion.
+
+\section{A fixed separable tensor witness beyond the ideal π-base obstruction}\hypertarget{result-a-fixed-separable-tensor-witness-beyond-the-ideal-base-obstruction}{}\label{result-a-fixed-separable-tensor-witness-beyond-the-ideal-base-obstruction}
+
+The distinction is intrinsic to the Cu semigroup. For a nonnuclear source,\allowbreak{} the maximal output has a nonzero Cu ideal every element of which is additively idempotent. The spatial output has no such ideal. Thus this conclusion requires no chosen tensor comparison map or marked coefficient inclusion.
+
+\subsection{The coefficient}\hypertarget{the-coefficient}{}\label{the-coefficient}
+
+Let P be the simple separable unital nuclearity detector constructed in \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{A simple nuclearity detector with the scaled Cuntz semigroup of the Jiang--Su algebra},\allowbreak{} and put P∞=\allowbreak{}P⊗\allowbreak{}O₂. Nuclearity of O₂ and a state slice show that A⊗\allowbreak{}maxP∞→\allowbreak{}A⊗\allowbreak{}minP∞ is injective exactly when A is nuclear. Choose a faithful unital representation π of P∞ on a separable infinite-dimensional Hilbert space H with π(P∞)∩\allowbreak{}K(H)=\allowbreak{}0. An infinite amplification of any faithful separable representation has this property.
+
+Set E=\allowbreak{}π(P∞)+K(H),\allowbreak{} a separable unital C*-algebra. It fits into a split exact sequence 0→\allowbreak{}K(H)→\allowbreak{}E→\allowbreak{}P∞→\allowbreak{}0. The splitting is π,\allowbreak{} and the quotient map will be denoted q. The compact ideal is essential,\allowbreak{} because any operator in B(H) annihilating K(H) is zero. These features hold for this single coefficient independently of A.
+
+\subsection{The maximal output contains a purely infinite kernel ideal}\hypertarget{the-maximal-output-contains-a-purely-infinite-kernel-ideal}{}\label{the-maximal-output-contains-a-purely-infinite-kernel-ideal}
+
+Write N=\allowbreak{}ker(A⊗\allowbreak{}maxE→\allowbreak{}A⊗\allowbreak{}minE). The splitting of q induces a split isometric inclusion A⊗\allowbreak{}maxP∞→\allowbreak{}A⊗\allowbreak{}maxE. A nonzero element of the max-to-min kernel for P∞ remains nonzero in this inclusion and maps to zero spatially. Therefore N is nonzero whenever A is nonnuclear.
+
+The restriction of the spatial norm quotient to A⊗\allowbreak{}K(H) is injective,\allowbreak{} since K(H) is nuclear. Hence N∩\allowbreak{}(A⊗\allowbreak{}K(H))=\allowbreak{}0. Maximal tensor products preserve ideal exact sequences,\allowbreak{} so ker(\(id_{A}\)⊗\allowbreak{}maxq)=\allowbreak{}A⊗\allowbreak{}K(H). It follows that \(id_{A}\)⊗\allowbreak{}maxq restricts to an injective homomorphism on N. Its image is a closed ideal of A⊗\allowbreak{}maxP∞.
+
+Associativity and nuclearity of O₂ identify A⊗\allowbreak{}maxP∞ with (A⊗\allowbreak{}maxP)⊗\allowbreak{}O₂. This algebra is purely infinite,\allowbreak{} and pure infiniteness passes to its ideals. Consequently N is purely infinite. These assertions use the ordinary Kirchberg--Rørdam notion,\allowbreak{} which is preserved by hereditary subalgebras,\allowbreak{} Morita equivalence and O∞ tensor absorption. The O₂ form follows from O₂⊗\allowbreak{}O∞≅\allowbreak{}O₂. They hold at arbitrary density,\allowbreak{} or can be checked for each positive element in a separable tensor subalgebra. \href{https://doi.org/10.1353/ajm.2000.0021}{Kirchberg--Rørdam,\allowbreak{} Non-simple purely infinite C*-algebras}
+
+\subsection{The spatial output has no purely infinite ideal}\hypertarget{the-spatial-output-has-no-purely-infinite-ideal}{}\label{the-spatial-output-has-no-purely-infinite-ideal}
+
+The ideal A⊗\allowbreak{}K(H) is essential in A⊗\allowbreak{}minE. For a direct proof,\allowbreak{} represent A faithfully and nondegenerately on a Hilbert space \(H_{A}\),\allowbreak{} and use the given faithful representation of E on H. A product approximate unit of A and finite-rank projections on H converges strongly to the identity on \(H_{A}\)⊗\allowbreak{}H. An element of A⊗\allowbreak{}minE annihilating A⊗\allowbreak{}K(H) therefore vanishes. This proof uses no exactness assumption.
+
+If J were a nonzero purely infinite ideal of A⊗\allowbreak{}minE,\allowbreak{} essentiality would give a nonzero intersection J∩\allowbreak{}(A⊗\allowbreak{}K(H)). This intersection is purely infinite as an ideal of J. The ideal correspondence under stabilization writes it as I⊗\allowbreak{}K(H) for a nonzero ideal I of A. Morita invariance then makes I purely infinite,\allowbreak{} contradicting the hypothesis on A.
+
+Thus the spatial output has no nonzero purely infinite ideal,\allowbreak{} while its maximal counterpart has the nonzero ideal N exhibited above. This proves the unmarked obstruction. When A is nuclear the tensor products themselves agree,\allowbreak{} which proves the converse.
+
+\subsection{Reading the obstruction from Cu}\hypertarget{reading-the-obstruction-from-cu}{}\label{reading-the-obstruction-from-cu}
+
+For any C*-algebra D,\allowbreak{} pure infiniteness is equivalent to additively idempotent Cu(D). Indeed idempotence states that a⊕\allowbreak{}a is Cuntz below a for every positive a in the stabilization. If b belongs to the ideal generated by a,\allowbreak{} every positive cutdown of b is Cuntz below a finite direct sum of a,\allowbreak{} and idempotence reduces that sum to a. Taking suprema gives b≼a. Characters are excluded because a nonzero scalar positive element is not properly infinite. Conversely pure infiniteness gives a⊕\allowbreak{}a≼a by applying its ideal comparison property in the stabilization.
+
+The correspondence between C*-ideals of D and Cu ideals of Cu(D) therefore identifies nonzero purely infinite ideals with nonzero Cu ideals on which x+x=\allowbreak{}x holds for every x. This property is preserved by every unmarked Cu isomorphism. The argument uses individual norm approximation sequences and applies equally to nonseparable algebras.
+
+\subsection{Scope and an explicit primitive example}\hypertarget{scope-and-an-explicit-primitive-example}{}\label{scope-and-an-explicit-primitive-example}
+
+A separating family of bounded traces rules out a nonzero purely infinite ideal. If τ(a)\textgreater0 for a positive a,\allowbreak{} a suitable cutdown has positive finite τ-rank. Its class cannot be additively idempotent. Residually finite-dimensional algebras have such a separating family by composing finite-dimensional representations with matrix traces.
+
+In particular the theorem applies to C*(F₂). Choi proved that this algebra is primitive and residually finite-dimensional. It is nonnuclear,\allowbreak{} since its reduced quotient is nonnuclear. Its primitive space has a dense point and more than one point,\allowbreak{} so every continuous real function is constant and the space is not quasi-completely regular. It also has no finite ideal π-base. A finite π-base in a prime algebra would yield a minimal nonzero essential ideal. In a residually finite-dimensional algebra a simple ideal embeds in a matrix algebra,\allowbreak{} so that ideal would be finite-dimensional. Essentiality would then embed the whole algebra into its finite-dimensional multiplier algebra,\allowbreak{} which is impossible here. Thus this example lies beyond the finite-π and quasi-complete-regular hypotheses of \hyperref[result-separable-nuclearity-witnesses-from-the-primitive-ideal-space-and-its-glimm-fibers]{Separable nuclearity witnesses from the primitive ideal space and its Glimm fibers}. \href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}{Choi,\allowbreak{} The full C*-algebra of the free group on two generators}
+
+The hypothesis concerns ideals with purely infinite positive-element comparison. Stable finiteness alone permits such ideals. For example the unitization of C₀((0,\allowbreak{}1))⊗\allowbreak{}O₂ is stably finite,\allowbreak{} because a continuous matrix-valued isometry that is unitary at the endpoints has identically zero defect projection,\allowbreak{} while its displayed ideal is purely infinite.
+
+\subsection{A proof without a universal detector}\hypertarget{a-proof-without-a-universal-detector}{}\label{a-proof-without-a-universal-detector}
+
+For a given nonnuclear A one can choose a separable unital D for which A⊗\allowbreak{}maxD→\allowbreak{}A⊗\allowbreak{}minD has a nonzero kernel. A finite tensor norm witness restricts to the separable coefficient subalgebra generated by its coefficients,\allowbreak{} followed by unitization. Set Q=\allowbreak{}D⊗\allowbreak{}O₂,\allowbreak{} take a faithful essential separable representation of Q,\allowbreak{} and form \(E_{D}\)=\allowbreak{}π(Q)+K(H). Tensoring the witness with 1 preserves it by a state slice of O₂. The same split-extension argument produces the required purely infinite norm kernel. Thus existence of a separable witness on this class of sources is independent of \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}}. \hyperref[result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra]{Section~\ref*{result-a-simple-nuclearity-detector-with-the-scaled-cuntz-semigroup-of-the-jiangsu-algebra}} supplies the stronger choice of one E for all sources.
+
+Families independently reconstructed the split-inclusion argument,\allowbreak{} injectivity of q on the norm kernel,\allowbreak{} pure infiniteness of that kernel,\allowbreak{} spatial essentiality,\allowbreak{} and the Cu characterization at arbitrary density. The result is an internal proof draft. The unrestricted separable-coefficient question for sources with nonzero purely infinite ideals remains under investigation.
+
+\subsection{The coefficient has the Cu semigroup of a nuclear Toeplitz--Cuntz algebra}\hypertarget{the-coefficient-has-the-cu-semigroup-of-a-nuclear-toeplitzcuntz-algebra}{}\label{the-coefficient-has-the-cu-semigroup-of-a-nuclear-toeplitzcuntz-algebra}
+
+The fixed E has real rank zero. Its compact ideal and simple purely infinite quotient have real rank zero,\allowbreak{} and the splitting lifts every quotient projection at every matrix level. The projection-lifting criterion for real-rank-zero extensions therefore applies.
+
+A matrix projection p in E is either finite rank or is full and properly infinite. For the latter assertion,\allowbreak{} its nonzero quotient is a full projection in P∞,\allowbreak{} while its ideal meets the essential compact ideal and hence contains that ideal. It is therefore full in the matrix algebra over E. In its quotient corner choose three isometries with mutually orthogonal ranges. Lift the first two as a row W from pH⊕\allowbreak{}pH to pH. Then W*W is the identity modulo compact operators. Its zero spectral projection is finite rank and isolated,\allowbreak{} so polar correction inside the matrix algebra gives a partial isometry V with finite-dimensional initial defect.
+
+The third quotient isometry forces the final defect of V to have infinite-dimensional range. A finite-rank partial isometry S can map the initial defect into this final defect. Both V and S belong to the required matrix corner over E,\allowbreak{} and V+S is an isometry from pH⊕\allowbreak{}pH to pH. Thus p is properly infinite. Any two full properly infinite projections are mutually Cuntz subequivalent,\allowbreak{} so all these projections give the same Cu class Ω.
+
+Finite-rank projection classes retain the usual integer order,\allowbreak{} since their comparisons occur in the compact ideal. Algebraicity from real rank zero now gives Cu(E)=\allowbreak{}ℕ̄⊔\{Ω\}. Here Ω is a new compact absorbing top,\allowbreak{} ω=\allowbreak{}supₙn is the usual noncompact infinite class of K(H),\allowbreak{} and ω\textless Ω. The same argument computes the Cuntz semigroup of the nuclear Toeplitz--Cuntz algebra E₂. Thus the fixed separable detector E has the same ordinary scaled Cu semigroup as E₂,\allowbreak{} with the unit marked by Ω. Their infinite projections can carry different K₀ classes despite this Cu equality.
+
+\subsection{Why quotienting by the purely infinite radical stops in one step}\hypertarget{why-quotienting-by-the-purely-infinite-radical-stops-in-one-step}{}\label{why-quotienting-by-the-purely-infinite-radical-stops-in-one-step}
+
+Let R(A) denote the largest purely infinite ideal of A. It exists because pure infiniteness is closed under extensions and directed unions of ideals. The quotient A/R(A) has no nonzero purely infinite ideals,\allowbreak{} since the preimage of such an ideal would again be purely infinite and strictly contain R(A).
+
+For α equal to max or min,\allowbreak{} let Xα=\allowbreak{}A⊗\allowbreak{}αE and let Qα be the canonical surjection Xα→\allowbreak{}(A/R(A))⊗\allowbreak{}minE. Its kernel meets A⊗\allowbreak{}K(H) precisely in R(A)⊗\allowbreak{}K(H). The split extension defining E remains exact under minimal tensoring with arbitrary A,\allowbreak{} and maximal tensoring is exact. Hence Xα/(A⊗\allowbreak{}K(H)) is A⊗\allowbreak{}αP∞,\allowbreak{} a purely infinite algebra. The quotient of ker Qα by R(A)⊗\allowbreak{}K(H) is an ideal in that purely infinite quotient. Extension permanence makes ker Qα purely infinite.
+
+The target of Qα has no nonzero purely infinite ideals by the spatial-essentiality argument above,\allowbreak{} applied to A/R(A). Every purely infinite ideal of Xα must therefore lie in ker Qα. Consequently R(Xα)=\allowbreak{}ker Qα,\allowbreak{} and both radical quotients are canonically (A/R(A))⊗\allowbreak{}minE. This exact formula explains why repeated removal of purely infinite radicals does not extend the present distinction to all sources. The remaining information lies inside the radicals themselves.
+
+Families independently checked both the coefficient calculation and the radical formula,\allowbreak{} including the finite-rank correction of quotient isometries,\allowbreak{} the split minimal exact sequence,\allowbreak{} and arbitrary-density permanence.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

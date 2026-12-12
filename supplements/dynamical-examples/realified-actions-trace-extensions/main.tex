@@ -1,0 +1,1155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\LAff}{\operatorname{LAff}}
+\newcommand{\Prob}{\operatorname{Prob}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Ad}{\operatorname{Ad}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Realified dynamical Cuntz quotients and trace-extension fibers}}
+\title{Realified dynamical Cuntz quotients\\and trace-extension fibers}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a group act minimally on the ideals of a separable
+unital exact C*-algebra \(A\), and let \(\W\) be the
+Razak--Jacelon algebra. We compute the raw dynamical
+quotient of \(\Cu(A\otimes\W)\): it is the cone of strictly
+positive lower semicontinuous affine functions on the
+invariant trace simplex, with zero adjoined, or a
+two-element semigroup if there is no invariant trace.
+The raw quotient is already complete.
+If the reduced crossed product is simple and exact,
+the canonical map into its \(\W\)-stabilized Cuntz
+semigroup is pullback along trace restriction. It is
+onto exactly when every invariant trace has a unique
+trace extension. As an application, two approximately
+inner automorphisms of the CAR algebra induce identical
+Cuntz-semigroup actions but have nonisomorphic
+crossed-product Cuntz semigroups. Their realifications
+are computed explicitly using a classical weakly inner
+trace-extension mechanism and the bilateral shift.
+\end{abstract}
+
+\section{Statements and relation to earlier work}
+
+For a nonempty metrizable Choquet simplex \(K\), write
+\[
+D(K)=\{0\}\sqcup\LAff(K)_{++}.
+\]
+Its nonzero elements are the lower semicontinuous affine
+functions \(K\to(0,\infty]\), with pointwise order,
+addition, and increasing suprema.
+This is a \(\Cu\)-semigroup
+\cite[Lemmas 5.3--5.4]{ABP}.
+The notation \(S/G\) will mean the \emph{raw}
+\(\mathrm W\)-category dynamical quotient of
+Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}; its \(\Cu\)-completion is
+\(\gamma(S/G)\).
+This quotient incorporates addition, order, and
+approximation. It is not the set of individual orbits.
+
+An action \(\alpha:G\to\operatorname{Aut}(A)\) is
+\emph{minimal} here if the only invariant closed
+two-sided ideals of \(A\) are \(0\) and \(A\).
+The group is allowed to be arbitrary in the first
+theorem. Its action on \(A\otimes\W\) is
+\(\alpha\otimes\mathrm{id}_{\W}\).
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let \(A\ne0\) be a separable unital exact C*-algebra,
+and let \(G\) act minimally on \(A\).
+Put \(K=T(A)^G\).
+If \(K\ne\varnothing\), then \(K\) is a metrizable
+Choquet simplex and
+\begin{equation}\hypertarget{eq:main}{}\label{eq:main}
+\Cu(A\otimes\W)/G
+ \ \cong\ \gamma\big(\Cu(A\otimes\W)/G\big)
+ \ \cong\ D(K).
+\end{equation}
+The quotient map sends a Cuntz class to its rank
+function on the invariant tracial states, with the
+unique trace of \(\W\) normalized to have norm one.
+Every function in \(D(K)\) has a representative in
+\(\Cu(A\otimes\W)\).
+
+If \(K=\varnothing\), the raw and completed quotients
+are both \(\{0,\infty\}\), with
+\(\infty+\infty=\infty\).
+No amenability or countability hypothesis on \(G\)
+is needed.
+\end{theorem}
+
+The following theorem identifies exactly when this
+quotient gives the crossed-product Cuntz semigroup
+after tensoring with \(\W\).
+
+\begin{theorem}\hypertarget{thm:crossed}{}\label{thm:crossed}
+Retain the hypotheses of Theorem~\ref{thm:main}.
+Suppose additionally that \(G\) is countable discrete
+and that \(B=A\rtimes_{\alpha,r}G\) is simple and exact.
+The canonical map
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+\kappa:\Cu(A\otimes\W)/G
+       \longrightarrow\Cu(B\otimes\W)
+\end{equation}
+is an order embedding.
+When \(K\ne\varnothing\), restriction of traces gives
+a continuous affine surjection
+\(\rho:T(B)\to K\), and the identifications of
+Theorem~\ref{thm:main} give
+\[
+\kappa:D(K)\longrightarrow D(T(B)),\qquad
+\kappa(h)=h\circ\rho.
+\]
+Thus \(\kappa\) is onto if and only if \(\rho\)
+is injective.
+If \(K=\varnothing\), then \(\kappa\) is the
+isomorphism between two-element semigroups.
+\end{theorem}
+
+The same target is
+\(\Cu((A\otimes\W)\rtimes_rG)\), because the
+action on \(\W\) is trivial.
+Exactness of \(A\) and of \(G\) is one sufficient
+condition for exactness of \(B\).
+In particular, Theorem~\ref{thm:crossed} applies to
+free minimal actions of countable exact groups on
+compact metrizable spaces; this case is stated
+explicitly in Section~\ref{sec:crossed}.
+
+The proofs combine established structural results
+with a positive representative construction.
+Robert's realification theorem identifies
+\(\Cu(A\otimes\W)\) with \(\Cu(A)_{\R}\)
+\cite[Theorem 5.1.2]{Robert}.
+Functionals are identified by
+\cite[Theorem 4.4]{ERS} and
+\cite[Proposition 11.2]{BPWZ}.
+Comparison of soft elements is supplied by
+\cite[Theorem 5.3.12 and Remark 5.3.13]{APT}.
+The positive-affine lifting argument is a variant
+of the classical Cuntz--Pedersen framework
+\cite{CP}; a convenient modern statement for the
+ordinary trace simplex is
+\cite[Proposition 2.1]{Evington}.
+We give the invariant version in full because
+it supplies actual lifts and hence raw completeness.
+
+The weakly inner phenomenon used in Section~\ref{sec:examples}
+is also established.
+Longo \cite{Longo} constructed simple crossed products
+with several traces from uniquely tracial simple
+algebras.
+Christensen--Thomsen
+\cite[Corollary 6.5 and Example 6.8]{CT}
+describe trace-extension fibers and construct
+C*-outer product actions that become inner in the
+trace representation.
+Our application makes their consequence for the
+Cuntz-semigroup action and its canonical quotient
+map explicit. No novelty is claimed for those
+operator-algebraic mechanisms.
+
+\section{Invariant traces and positive affine representatives}
+
+The following lemma does not require minimality
+or exactness.
+
+\begin{lemma}\hypertarget{lem:lifts}{}\label{lem:lifts}
+Let \(A\) be a separable unital C*-algebra with an
+arbitrary group action, and suppose
+\(K=T(A)^G\ne\varnothing\).
+Then \(K\) is a metrizable Choquet simplex.
+The evaluation map
+\[
+A_{\mathrm{sa}}\longrightarrow\Aff(K),\qquad
+a\longmapsto\big(\tau\longmapsto\tau(a)\big)
+\]
+is onto.
+Every strictly positive member of \(\Aff(K)\)
+is represented by a positive invertible element
+of \(A\).
+\end{lemma}
+
+\begin{proof}
+Put \(E=A_{\mathrm{sa}}\), and let \(N\) be the
+closed real linear span in \(E\) of
+\[
+x^*x-xx^*\quad(x\in A),
+\qquad
+a-\alpha_g(a)\quad(a\in E,\ g\in G).
+\]
+The annihilator \(V=N^\perp\subset E^*\)
+consists of the bounded invariant Hermitian
+tracial functionals.
+
+The positive and negative Jordan parts of
+\(\varphi\in V\) are tracial and invariant.
+Indeed, composing its norm-additive Jordan
+decomposition with any inner automorphism, or
+with any \(\alpha_g\), gives another such
+decomposition of the same functional.
+Uniqueness fixes both parts separately.
+Consequently
+\[
+\varphi=t_+\tau_+-t_-\tau_-,
+\qquad
+t_++t_-=\|\varphi\|,
+\]
+where \(\tau_\pm\in K\) when the corresponding
+coefficient is nonzero.
+Duality for the quotient norm therefore gives
+\begin{equation}\hypertarget{eq:quotientnorm}{}\label{eq:quotientnorm}
+\|a+N\|
+ =\sup_{\substack{\varphi\in V\\\|\varphi\|\le1}}
+      |\varphi(a)|
+ =\sup_{\tau\in K}|\tau(a)|.
+\end{equation}
+The evaluation map consequently induces an
+isometry \(E/N\to\Aff(K)\) with closed range.
+
+The range is dense.
+If a continuous linear functional on \(\Aff(K)\)
+annihilates it, extend that functional to \(C(K)\)
+and represent the extension by a finite signed
+measure \(\nu=\nu_+-\nu_-\).
+The constant functions lie in the range, so
+the masses of \(\nu_+\) and \(\nu_-\) agree.
+If their common mass is zero, the functional
+is zero.
+Otherwise their normalized barycenters
+\(\tau_+,\tau_-\in K\) agree on every
+\(a\in A_{\mathrm{sa}}\), because \(\nu\)
+annihilates the evaluation range.
+They are the same tracial state, and hence
+agree on every continuous affine function.
+The original functional is again zero.
+Hahn--Banach proves density; closedness proves
+surjectivity.
+
+We recall why \(K\) is Choquet.
+The bounded Hermitian tracial functionals form
+a vector lattice.
+One way to see this is to apply the preceding
+quotient identification with the trivial action,
+and use the classical fact that \(T(A)\) is
+Choquet and the dual-lattice criterion
+\cite[Theorems 1.1 and 2.2]{BR}.
+The action of \(G\) on this tracial lattice is
+by order automorphisms, hence lattice
+automorphisms.
+Its fixed subspace \(V\) is therefore a lattice.
+The isometric identification
+\(E/N\cong\Aff(K)\) identifies its dual with
+\(V\), including their positive cones.
+For this last assertion, a positive functional
+on \(\Aff(K)\) is evaluation at a scalar
+multiple of a point of \(K\), and the converse
+follows by composition with evaluation.
+The dual-lattice criterion now proves that
+\(K\) is Choquet.
+It is metrizable because \(A\) is separable.
+This argument uses the lattice of tracial
+functionals; it does not assert that
+\(A^*_{\mathrm{sa}}\) is a lattice.
+
+Finally, let \(h\in\Aff(K)\) be strictly
+positive, and choose \(a=a^*\) with
+\(\tau(a)=h(\tau)\).
+Suppose \(a+N\) does not meet the open convex
+cone \(P\) of positive invertible elements.
+Separation supplies a nonzero real continuous
+functional \(\varphi\), vanishing on \(N\),
+with
+\[
+\varphi(a)\le \varphi(p)\qquad(p\in P).
+\]
+Scaling \(p\) by arbitrarily large positive
+numbers shows that \(\varphi(p)\ge0\).
+Scaling toward zero gives \(\varphi(a)\le0\).
+Since the closure of \(P\) is \(A_+\),
+\(\varphi\) is positive.
+After division by \(\varphi(1)>0\), it is an
+invariant tracial state, contradicting
+\(h(\varphi/\varphi(1))>0\).
+Thus \(a+N\) contains a positive invertible
+representative.
+\end{proof}
+
+\section{The raw quotient of the realification}
+
+We use the natural identification
+\begin{equation}\hypertarget{eq:realification}{}\label{eq:realification}
+S=\Cu(A)_{\R}\cong\Cu(A\otimes\W)
+\end{equation}
+from \cite[Theorem 5.1.2]{Robert}.
+Robert denotes \(\W\) by \(\mathcal R\), and
+identifies it with the Razak--Jacelon algebra
+in the paragraph before that theorem.
+Write \(S_0=\Cu(A)\), \(e=[1_A]\), and
+\(\widehat{x}(\lambda)=\lambda(x)\) for \(x\in S_0\).
+The realification is the increasing-supremum
+closure of positive rational multiples of
+evaluation functions.
+Moreover, \(F(S)\cong F(S_0)\)
+\cite[Proposition 3.1.1]{Robert}.
+
+The map \(x\mapsto\widehat{x}\) preserves
+addition, order, and increasing suprema.
+It need not preserve compact containment:
+the compact class \(e\) maps to a soft
+realified element.
+We will use compactness only in \(S_0\).
+Naturality of \eqref{eq:realification} for
+actual *-homomorphisms does give the
+\(\Cu\)-morphisms used for actions and
+inclusions.
+
+\begin{lemma}\hypertarget{lem:functionals}{}\label{lem:functionals}
+Under the hypotheses of Theorem~\ref{thm:main},
+the invariant functionals on \(S\) are exactly
+zero, the positive scalar multiples of
+dimension functions of traces in \(K\), and
+the functional \(\lambda_\infty\) that is
+infinity at every nonzero element.
+Every trace in \(K\) is faithful.
+\end{lemma}
+
+\begin{proof}
+For every nonzero \(x\in S_0\), the ideal
+generated by its orbit is all of \(S_0\).
+Indeed, the corresponding C*-ideal is
+nonzero and invariant.
+Compactness of \(e\) in \(S_0\) then gives
+finitely many \(g_i\in G\) and \(m\in\N\)
+such that
+\begin{equation}\hypertarget{eq:orbitfull}{}\label{eq:orbitfull}
+e\le m\sum_i\alpha_{g_i}(x).
+\end{equation}
+Equivalently, one can obtain this finite
+inequality by approximating the unit in the
+algebraic ideal generated by orbit translates
+of a positive representative of \(x\).
+
+Let \(\lambda\in F(S_0)\) be invariant.
+If \(\lambda(e)=0\), then \(\lambda=0\),
+since \(\infty e\) is the largest element.
+If \(0<\lambda(e)<\infty\), normalization
+and \cite[Theorem 4.4]{ERS} give a normalized
+2-quasitrace on \(A\).
+It is a trace by exactness and
+\cite[Theorem 5.11]{Haagerup}.
+The correspondence is natural, so this
+trace is invariant.
+
+If \(\lambda(e)=\infty\),
+\eqref{eq:orbitfull} forces
+\(\lambda(x)=\infty\) for every nonzero \(x\).
+Every nonzero \(s\in S\) dominates a nonzero
+positive rational evaluation function.
+The extended functional therefore also has
+value infinity at every nonzero \(s\).
+This is the functional \(\lambda_\infty\).
+It exists directly: infinity off zero
+preserves order, addition, and increasing
+suprema.
+
+The null ideal of any invariant tracial
+state is invariant.
+Minimality and normalization imply that
+it is zero, proving faithfulness.
+In particular, the rank value of every
+nonzero \(s\in S\) is strictly positive at
+every \(\tau\in K\).
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:tracevalue}{}\label{lem:tracevalue}
+For every \(a\in A_+\), there is \(I(a)\in S\)
+such that
+\[
+I(a)(d_\tau)=\tau(a)\qquad(\tau\in T(A)).
+\]
+Here \(d_\tau\) is the dimension functional
+on \(S_0\), extended to \(S\).
+\end{lemma}
+
+\begin{proof}
+Choose an integer \(M\ge\|a\|\), and put
+\begin{equation}\hypertarget{eq:layer}{}\label{eq:layer}
+I_n(a)=2^{-n}\sum_{k=1}^{M2^n}
+       \widehat{[(a-k2^{-n})_+]}.
+\end{equation}
+This sequence is increasing at every
+functional on \(S_0\).
+To check it, pair the thresholds
+\((2k-1)2^{-n-1}\) and \(2k2^{-n-1}\)
+at the next level.
+The first cutoff dominates the cutoff at
+\(k2^{-n}\), and the second is that cutoff.
+After multiplying by \(2^{-n-1}\), their
+sum dominates the corresponding old term.
+This argument also applies to infinite
+functional values.
+Thus \(I(a)=\sup_n I_n(a)\) belongs to \(S\).
+
+At a tracial state, the dimension of
+\((a-t)_+\) is the trace of the spectral
+projection \(1_{(t,\infty)}(a)\).
+The scalar functions
+\[
+r\longmapsto
+2^{-n}\sum_{k=1}^{M2^n}1_{\{r>k2^{-n}\}}
+\]
+increase to \(r\) on \([0,M]\).
+Spectral integration and monotone convergence
+give \(I(a)(d_\tau)=\tau(a)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put \(Q=\gamma(S/G)\), and let \(q:S\to Q\)
+be the canonical map.
+Every positive real scalar multiplication
+on \(S\) is a \(\Cu\)-automorphism and
+commutes with the action.
+It descends to the raw quotient and its
+completion, with reciprocal scalar as its
+inverse.
+In particular \(Q\) is unperforated:
+an inequality \(nx\le ny\) can be divided
+by \(n\).
+
+Every element \(q(s)\) is soft.
+Indeed,
+\[
+q(s)=\sup_{n\ge2}(1-1/n)q(s).
+\]
+If \(x'\ll q(s)\), then
+\(x'\le(1-1/n)q(s)\) for some \(n\),
+and hence
+\(nx'\le(n-1)q(s)\).
+Every element of \(Q\) is a supremum of a
+rapidly increasing sequence from \(q(S)\).
+For \(x'\ll x\in Q\), interpolation and
+this approximation put \(x'\) compactly
+below some such image element below \(x\).
+Its softness gives the soft inequality
+for \(x'\) and \(x\).
+Thus every element of \(Q\) is soft.
+
+By \cite[Theorem 5.3.12 and Remark 5.3.13]{APT},
+the order on an almost unperforated
+\(\Cu\)-semigroup, when restricted to soft
+elements, is determined by its functionals.
+This result does not require (O5).
+By \cite[Proposition 11.2]{BPWZ},
+\[
+F(Q)\cong F(S)^G.
+\]
+Lemma~\ref{lem:functionals} therefore
+classifies all the functionals that
+determine the order of \(Q\).
+
+Suppose first that \(K\ne\varnothing\).
+For \(x\in Q\), define
+\[
+\Phi(x)(\tau)=\lambda_\tau^Q(x),
+\]
+where \(\lambda_\tau^Q\circ q\) is the
+functional associated to \(\tau\).
+For image elements these are lower
+semicontinuous affine functions on \(K\):
+rational rank functions have that property,
+and it is preserved under increasing
+suprema.
+The cofinal image approximation gives
+the same assertion for every element of
+\(Q\).
+
+A nonzero element of \(Q\) dominates a
+nonzero image element.
+The functional \(\lambda_\infty\) prevents
+any nonzero element of \(S\) from mapping
+to zero.
+Faithfulness in Lemma~\ref{lem:functionals}
+then shows that \(\Phi(x)\) is strictly
+positive whenever \(x\ne0\).
+Consequently \(\Phi\) maps \(Q\) into
+\(D(K)\).
+It preserves addition and increasing
+suprema.
+It reflects order because the remaining
+functionals are zero and
+\(\lambda_\infty^Q\), the latter being
+infinite on every nonzero element of \(Q\).
+The trace comparisons therefore give
+all functional comparisons, and the
+soft-element theorem gives the order
+comparison.
+
+We prove surjectivity using actual
+representatives in \(S\).
+For \(h\in D(K)\setminus\{0\}\), choose
+\[
+h_1<h_2<\cdots,\qquad
+h_n\in\Aff(K)_{++},\qquad
+h=\sup_n h_n,
+\]
+using \cite[Lemma 5.3]{ABP}.
+Put \(h_0=0\).
+Lemma~\ref{lem:lifts} gives positive
+invertible \(a_n\in A\) representing
+\(h_n-h_{n-1}\).
+By Lemma~\ref{lem:tracevalue}, the element
+\[
+s=\sup_N\sum_{n=1}^N I(a_n)\in S
+\]
+satisfies \(\Phi(q(s))=h\).
+Zero is also represented.
+Hence \(\Phi(q(S))=D(K)\).
+Since \(\Phi\) reflects order, it is
+injective and \(q(S)=Q\).
+
+The raw quotient embeds in its completion,
+with image \(q(S)\); this is the
+order-faithful completion of
+\cite[Theorem 9.3 and Paragraph 10.2]{BPWZ}.
+It is therefore already complete.
+The bijective order and supremum
+identification with \(D(K)\) is a
+\(\Cu\)-isomorphism, proving
+\eqref{eq:main}.
+
+If \(K=\varnothing\), the only
+functionals on \(Q\) are zero and
+\(\lambda_\infty^Q\).
+Soft comparison makes all nonzero
+elements equal.
+The nonzero image \(q(\widehat e)\)
+exists, so \(Q=\{0,\infty\}\).
+It is represented by \(q(S)\), which
+again proves raw completeness.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:waybelow}{}\label{rem:waybelow}
+The computation includes the compact-containment
+relation. For nonzero \(h,k\in D(K)\),
+\[
+h\ll k
+\quad\Longleftrightarrow\quad
+h\le a<k
+\text{ for some }a\in\Aff(K)_{++}.
+\]
+The forward implication follows from a
+strict continuous-affine approximation of
+\(k\). For the converse, if
+\(k\le\sup_j k_j\), the increasing open
+sets \(\{a<k_j\}\) cover compact \(K\);
+one is all of \(K\).
+Also \(0\ll k\) for every \(k\).
+There are no nonzero compact elements
+when \(K\ne\varnothing\).
+In the binary case the nonzero element
+is compact.
+\end{remark}
+
+\section{The canonical crossed-product map}\hypertarget{sec:crossed}{}\label{sec:crossed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossed}]
+A trace on \(B\) restricts to a point of \(K\).
+Conversely, if \(\tau\in K\), then
+\(\tau\circ E\) is a trace on \(B\),
+where \(E:B\to A\) is the canonical
+conditional expectation.
+The trace identity follows on finite
+Fourier sums from invariance of \(\tau\).
+Thus restriction
+\(\rho:T(B)\to K\) is onto, without an
+amenability assumption.
+
+Applying Theorem~\ref{thm:main} to the
+simple algebra \(B\) with the trivial
+group gives
+\[
+\Cu(B\otimes\W)\cong D(T(B))
+\]
+when \(T(B)\ne\varnothing\), and the
+binary semigroup otherwise.
+The action becomes inner in the
+crossed product, so the inclusion
+\(A\otimes\W\to B\otimes\W\) induces
+\(\kappa\).
+Naturality of Robert's realification
+identification gives, on rank functions,
+\[
+\kappa(h)(\omega)=h(\omega|_A).
+\]
+Rational combinations and increasing
+suprema give the same formula on all
+elements.
+This proves \(\kappa(h)=h\circ\rho\).
+
+Because \(\rho\) is onto, pullback
+reflects pointwise order.
+If \(\rho\) is injective, compactness
+makes it an affine homeomorphism, and
+pullback is onto.
+If it is not injective, a continuous
+affine function on \(T(B)\) separates
+two points of one fiber.
+Adding a sufficiently large constant
+makes the function strictly positive.
+It is then in \(D(T(B))\) and cannot
+be a pullback, proving failure of
+surjectivity.
+
+Finally \(K=\varnothing\) if and only
+if \(T(B)=\varnothing\), by surjectivity
+of trace restriction.
+Both semigroups are then binary.
+The inclusion sends a nonzero positive
+element to a nonzero positive element,
+so \(\kappa\) is the binary
+isomorphism.
+\end{proof}
+
+For completeness, tensoring by a trivially
+acted-on C*-algebra \(D\) gives
+\[
+(A\otimes D)\rtimes_rG
+ \cong(A\rtimes_rG)\otimes D.
+\]
+This is seen directly in the regular
+representations.
+If \(A\) and \(G\) are exact, apply
+the exact reduced crossed-product
+functor to
+\[
+0\longrightarrow A\otimes J
+ \longrightarrow A\otimes D
+ \longrightarrow A\otimes(D/J)
+ \longrightarrow0.
+\]
+The preceding identification gives
+the sequence testing exactness of
+\(A\rtimes_rG\).
+Here exactness of a discrete group is
+used in the reduced-functor sense of
+\cite{KW}.
+
+\begin{corollary}\hypertarget{cor:free}{}\label{cor:free}
+Let a countable discrete exact group
+\(G\) act freely and minimally on a
+nonempty compact metrizable space \(X\).
+Let \(K=M_G(X)\).
+The canonical map
+\[
+\Cu(C(X)\otimes\W)/G
+ \longrightarrow
+\Cu((C(X)\otimes\W)\rtimes_rG)
+\]
+is an isomorphism.
+Its value is \(D(K)\) when
+\(K\ne\varnothing\), and
+\(\{0,\infty\}\) otherwise.
+\end{corollary}
+
+\begin{proof}
+The reduced crossed product is simple
+by \cite[Corollary, p.~122]{AS},
+and exact by the preceding argument.
+Its trace restriction is injective.
+Indeed, for \(g\ne e\), freeness
+gives a finite open cover by
+\(U_i\) with \(U_i\cap gU_i=\varnothing\).
+Choose nonnegative continuous \(h_i\)
+supported in \(U_i\) with
+\(\sum_i h_i^2=1\).
+For a trace \(\omega\) and \(f\in C(X)\),
+\[
+\omega(fu_g)
+ =\sum_i\omega(h_i f u_g h_i)
+ =\sum_i\omega(h_i f\alpha_g(h_i)u_g)
+ =0.
+\]
+Thus every trace is determined by its
+restriction to \(C(X)\).
+Apply Theorem~\ref{thm:crossed}.
+\end{proof}
+
+This conclusion requires no dimension bound,
+small-boundary property, or amenability.
+It computes the crossed product after
+tensoring with \(\W\).
+The unstabilized crossed-product Cuntz
+semigroup can retain additional compact
+and nonsoft information.
+
+\section{Identical Cuntz actions and different crossed products}
+\hypertarget{sec:examples}{}\label{sec:examples}
+
+Let \(A\) be the CAR algebra, with its unique
+tracial state \(\tau\).
+We first use the presentation
+\(A=\bigotimes_{n\ge1}M_2\), and define
+\begin{equation}\hypertarget{eq:alpha}{}\label{eq:alpha}
+v_n=\operatorname{diag}(e^{i/n},e^{-i/n}),
+\qquad
+\alpha=\bigotimes_{n\ge1}\Ad(v_n).
+\end{equation}
+For the second action, use an isomorphism
+\(A\cong\bigotimes_{j\in\Z}M_2\), and let
+\(\beta\) be the bilateral shift.
+Put \(B_\alpha=A\rtimes_\alpha\Z\) and
+\(B_\beta=A\rtimes_\beta\Z\).
+
+\begin{theorem}\hypertarget{thm:examples}{}\label{thm:examples}
+The automorphisms \(\alpha,\beta\) are
+approximately inner, and every nonzero
+power of either is C*-outer.
+Their crossed products are simple and
+nuclear, with
+\[
+T(B_\alpha)\cong\Prob(\T),
+\qquad T(B_\beta)=\{\text{one point}\}.
+\]
+Both actions on
+\(\Cu(A\otimes\W)\cong[0,\infty]\)
+are the identity, but
+\begin{equation}\hypertarget{eq:exampleCu}{}\label{eq:exampleCu}
+\Cu(B_\alpha\otimes\W)\cong D(\Prob(\T)),
+\qquad
+\Cu(B_\beta\otimes\W)\cong[0,\infty].
+\end{equation}
+The first canonical quotient map is
+the inclusion of constant functions;
+the second is an isomorphism.
+Moreover, the actions already agree
+on \(\Cu(A)\), while
+\(\Cu(B_\alpha)\) and \(\Cu(B_\beta)\)
+are not isomorphic.
+\end{theorem}
+
+\subsection*{The product action}
+
+Write \(V_N=v_1\otimes\cdots\otimes v_N\).
+Then \(\Ad(V_N)\to\alpha\) pointwise
+in norm, proving approximate innerness.
+Fix \(k\ne0\) and a tail beginning
+after the \(m\)-th tensor factor.
+On the norm-one tensor matrix unit
+\[
+x_{m,N}=\bigotimes_{n=m+1}^N e_{12}
+\]
+with identities in the other factors,
+\(\alpha^k\) acts by the scalar
+\[
+\exp\left(2ik\sum_{n=m+1}^N1/n\right).
+\]
+The real exponents are unbounded and
+their increments tend to zero.
+They therefore approach odd multiples
+of \(\pi\) arbitrarily closely.
+It follows that
+\begin{equation}\hypertarget{eq:tailnorm}{}\label{eq:tailnorm}
+\sup_{\substack{x\text{ in the tail}\\\|x\|\le1}}
+ \|\alpha^k(x)-x\|=2.
+\end{equation}
+If \(\alpha^k=\Ad(w)\) for a unitary
+\(w\in A\), approximate \(w\) in norm
+by a unitary in a finite prefix.
+That unitary commutes with the
+remaining tail, contradicting
+\eqref{eq:tailnorm}.
+Hence every nonzero power is outer.
+
+Let \(R=\pi_\tau(A)''\), with its
+normal tracial state \(\tau_R\).
+For \(N>m\),
+\begin{equation}\hypertarget{eq:L2}{}\label{eq:L2}
+\|V_N-V_m\|_2^2
+ =2-2\prod_{n=m+1}^N\cos(1/n).
+\end{equation}
+Since \(\sum_n(1-\cos(1/n))<\infty\),
+the products tend uniformly to one
+as \(m\to\infty\).
+Thus \(V_N\) and \(V_N^*\) are
+\(L^2\)-Cauchy.
+On bounded sets in a finite von
+Neumann algebra, this gives a
+strong-* limit \(V\in R\), which
+is unitary.
+The extension of \(\alpha\) to \(R\)
+is \(\Ad(V)\).
+Thus \(\alpha\) is inner in the
+trace representation despite
+\eqref{eq:tailnorm}.
+
+Kishimoto's theorem
+\cite[Theorem 3.1]{Kishimoto}
+makes \(B_\alpha\) simple.
+Its precise form is also recalled
+in \cite[Section 2]{ER}.
+It is nuclear because \(A\) is
+nuclear and \(\Z\) is amenable.
+
+For \(z\in\T\), the covariant
+representation
+\[
+a\longmapsto\pi_\tau(a),\qquad
+u\longmapsto zV
+\]
+gives a tracial state \(\tau_z\)
+on \(B_\alpha\).
+Here full and reduced crossed
+products agree.
+For \(\mu\in\Prob(\T)\), its mixture
+satisfies
+\begin{equation}\hypertarget{eq:tracemu}{}\label{eq:tracemu}
+\tau_\mu(au^k)
+ =\tau_R(aV^k)\int_{\T} z^k\,d\mu(z).
+\end{equation}
+
+We show that these are all the traces,
+including uniqueness of the parameter.
+Let \(\omega\in T(B_\alpha)\), and
+pass to its finite von Neumann GNS
+algebra \(M\).
+The closure of the copy of \(A\)
+is canonically \(R\), because the
+restriction of \(\omega\) is \(\tau\);
+see also \cite[Lemma 3.3]{CT}.
+Let \(U\in M\) be the implementing
+unitary.
+The unitary \(W=V^*U\) commutes with
+\(R\).
+It commutes with \(U=VW\) as well,
+and hence is central in \(M\),
+which is generated by \(R\) and \(U\).
+
+If \(p(W)\ge0\) is continuous
+functional calculus, the functional
+\(r\mapsto\omega(rp(W))\) is a
+normal trace on the factor \(R\).
+It equals
+\(\omega(p(W))\tau_R(r)\).
+By linearity, this proves
+\eqref{eq:tracemu}, with \(\mu\)
+the spectral distribution of \(W\).
+Conversely every \(\mu\) was already
+constructed.
+For a fixed \(k\), choose
+\(a_N=V_N^{-k}\).
+Then \(\tau_R(a_NV^k)\to1\), so
+\eqref{eq:tracemu} determines every
+Fourier coefficient of \(\mu\).
+Thus \(\mu\) is unique.
+The map \(\mu\mapsto\tau_\mu\) is
+continuous by the formula and density
+of finite Fourier sums.
+Compactness gives an affine
+homeomorphism
+\begin{equation}\hypertarget{eq:tracecircle}{}\label{eq:tracecircle}
+T(B_\alpha)\cong\Prob(\T).
+\end{equation}
+
+\subsection*{The bilateral shift}
+
+Every finite set of tensor sites
+is shifted by a finite permutation
+of a sufficiently large set of sites.
+Such a permutation is implemented
+by a unitary in a finite tensor
+product.
+This proves that \(\beta\) is
+approximately inner on \(A\).
+
+Nevertheless, every \(\beta^k\),
+\(k\ne0\), is outer in \(R\).
+Suppose \(V\in R\) were a unitary
+implementing \(\beta^k\).
+Approximate \(V\) in \(L^2\) by a
+local tensor element \(a\).
+Choose a trace-zero selfadjoint
+unitary \(x\) at a site outside
+the support of \(a\).
+Then \(a\) commutes with \(x\),
+while \(x\) and \(\beta^k(x)\)
+belong to different tensor factors.
+Consequently
+\[
+\|\beta^k(x)-x\|_2=\sqrt2,
+\qquad
+\|Vx-xV\|_2\le2\|V-a\|_2,
+\]
+which is impossible for a sufficiently
+good approximation.
+In particular every power is
+C*-outer.
+Kishimoto's theorem again gives
+simplicity of \(B_\beta\), and it
+is nuclear.
+
+Let \(\omega\) be any trace on
+\(B_\beta\).
+In its von Neumann GNS algebra,
+the copy of \(A\) generates \(R\).
+There is a trace-preserving normal
+conditional expectation onto \(R\);
+see \cite[Lemma 3.5]{CT}.
+For the implementing unitary \(U\)
+and \(k\ne0\), put \(v=E_R(U^k)\).
+Bimodularity gives
+\[
+vr=\beta^k(r)v\qquad(r\in R).
+\]
+If \(v\ne0\), then \(v^*v\) and
+\(vv^*\) are central in the factor
+\(R\), and their scalar values
+agree by the trace.
+A scalar multiple of \(v\) is
+therefore a unitary implementing
+\(\beta^k\), a contradiction.
+Thus \(E_R(U^k)=0\) for \(k\ne0\).
+Every nontrivial Fourier coefficient
+has trace zero, so
+\(\omega=\tau\circ E\).
+This proves uniqueness of the trace.
+
+\begin{proof}[Completion of the proof of
+Theorem~\ref{thm:examples}]
+The preceding arguments establish
+the algebraic and trace assertions.
+The trivial-action case of
+Theorem~\ref{thm:main} gives
+\(\Cu(A\otimes\W)\cong[0,\infty]\).
+Every automorphism of \(A\)
+preserves its unique trace, so
+both induced actions are the
+identity.
+The same theorem applied to
+\(B_\alpha\) and \(B_\beta\)
+gives \eqref{eq:exampleCu}.
+Theorem~\ref{thm:crossed} identifies
+the canonical maps as claimed.
+
+The two target semigroups are not
+order-isomorphic.
+The second is totally ordered,
+whereas the first contains the
+incomparable strictly positive
+continuous affine functions
+\[
+\mu\longmapsto
+ 2+\operatorname{Re}\int_{\T} z\,d\mu(z),
+\qquad
+\mu\longmapsto
+ 2-\operatorname{Re}\int_{\T} z\,d\mu(z).
+\]
+Approximate innerness makes each
+automorphism induce the identity
+on \(\Cu(A)\) as well: norm
+approximation by unitary conjugacy
+preserves Cuntz classes after
+stabilization.
+If \(\Cu(B_\alpha)\) and
+\(\Cu(B_\beta)\) were isomorphic,
+their functorial realifications
+would be isomorphic.
+Robert's theorem would then
+contradict the preceding
+nonisomorphism of the semigroups
+in \eqref{eq:exampleCu}.
+\end{proof}
+
+\begin{remark}
+The exact trace-fiber criterion in
+Theorem~\ref{thm:crossed} avoids a
+known pitfall in the older literature.
+Christensen--Thomsen
+\cite[Remark 6.7]{CT} correct
+\cite[Theorem 4.3]{Thomsen}:
+the proper-outerness condition there
+is sufficient for unique trace
+extension but is not equivalent
+to the other listed conditions.
+We do not use that uncorrected
+equivalence.
+The direct proofs above are
+consistent with the corrected
+trace-fiber description.
+\end{remark}
+
+The formulas in this paper concern a
+broad realified class and its canonical
+crossed-product maps.
+They do not imply completeness of
+raw dynamical quotients for every
+nonalgebraic \(\Cu\)-semigroup
+satisfying (O5), or a general formula
+for unstabilized crossed-product
+Cuntz semigroups.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ABP}
+R.~Antoine, J.~Bosa and F.~Perera,
+\emph{Completions of monoids with applications to the
+Cuntz semigroup}, Internat. J. Math. \textbf{22} (2011),
+837--861.
+\href{https://doi.org/10.1142/S0129167X11007057}
+{doi:10.1142/S0129167X11007057}.
+
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Tensor products and regularity properties of Cuntz
+semigroups}, Mem. Amer. Math. Soc. \textbf{251} (2018),
+no.~1199.
+\href{https://doi.org/10.1090/memo/1199}
+{doi:10.1090/memo/1199}.
+
+\bibitem{AS}
+R.~J.~Archbold and J.~S.~Spielberg,
+\emph{Topologically free actions and ideals in discrete
+C*-dynamical systems}, Proc. Edinburgh Math. Soc. (2)
+\textbf{37} (1994), 119--124.
+\href{https://doi.org/10.1017/S0013091500018733}
+{doi:10.1017/S0013091500018733}.
+
+\bibitem{BR}
+B.~Blackadar and M.~R{\o}rdam,
+\emph{The space of tracial states on a C*-algebra},
+Expo. Math. \textbf{44} (2026), no.~1, article 125618.
+\href{https://doi.org/10.1016/j.exmath.2024.125618}
+{doi:10.1016/j.exmath.2024.125618}.
+The theorem numbering agrees with
+\href{https://arxiv.org/abs/2409.09644v2}
+{arXiv:2409.09644v2}.
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free
+quotients of Cuntz semigroups}, Linear Algebra Appl.
+\textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{CT}
+J.~Christensen and K.~Thomsen,
+\emph{KMS states on crossed products by abelian groups},
+Math. Scand. \textbf{127} (2021), no.~3.
+\href{https://doi.org/10.7146/math.scand.a-128965}
+{doi:10.7146/math.scand.a-128965}.
+The cited numbering agrees with
+\href{https://arxiv.org/abs/2006.14443}{arXiv:2006.14443}.
+
+\bibitem{CP}
+J.~Cuntz and G.~K.~Pedersen,
+\emph{Equivalence and traces on C*-algebras},
+J. Funct. Anal. \textbf{33} (1979), 135--164.
+
+\bibitem{ER}
+S.~Echterhoff and M.~R{\o}rdam,
+\emph{Inclusions of C*-algebras arising from
+fixed-point algebras}, Groups Geom. Dyn.
+\textbf{18} (2024), 127--145.
+\href{https://doi.org/10.4171/GGD/743}
+{doi:10.4171/GGD/743}.
+
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a
+C*-algebra}, Amer. J. Math. \textbf{133} (2011),
+969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}
+{doi:10.1353/ajm.2011.0027}.
+
+\bibitem{Evington}
+S.~Evington,
+\emph{Traces on the uniform tracial completion of
+Z-stable C*-algebras}, J. London Math. Soc.
+\textbf{111} (2025), no.~6, article e70207.
+\href{https://doi.org/10.1112/jlms.70207}
+{doi:10.1112/jlms.70207}.
+
+\bibitem{Haagerup}
+U.~Haagerup,
+\emph{Quasitraces on exact C*-algebras are traces},
+C. R. Math. Rep. Acad. Sci. Canada \textbf{36}
+(2014), 67--92.
+\href{https://arxiv.org/abs/1403.7653}{arXiv:1403.7653}.
+
+\bibitem{KW}
+E.~Kirchberg and S.~Wassermann,
+\emph{Permanence properties of C*-exact groups},
+Doc. Math. \textbf{4} (1999), 513--558.
+\href{https://doi.org/10.4171/DM/67}
+{doi:10.4171/DM/67}.
+
+\bibitem{Kishimoto}
+A.~Kishimoto,
+\emph{Outer automorphisms and reduced crossed products
+of simple C*-algebras}, Comm. Math. Phys.
+\textbf{81} (1981), 429--435.
+\href{https://doi.org/10.1007/BF01209077}
+{doi:10.1007/BF01209077}.
+
+\bibitem{Longo}
+R.~Longo,
+\emph{A remark on crossed product of C*-algebras},
+J. London Math. Soc. (2) \textbf{23} (1981),
+531--533.
+\href{https://doi.org/10.1112/jlms/s2-23.3.531}
+{doi:10.1112/jlms/s2-23.3.531}.
+
+\bibitem{Robert}
+L.~Robert,
+\emph{The cone of functionals on the Cuntz semigroup},
+Math. Scand. \textbf{113} (2013), 161--186.
+\href{https://doi.org/10.7146/math.scand.a-15568}
+{doi:10.7146/math.scand.a-15568}.
+
+\bibitem{Thomsen}
+K.~Thomsen,
+\emph{Traces, unitary characters and crossed products
+by \(\Z\)}, Publ. Res. Inst. Math. Sci.
+\textbf{31} (1995), 1011--1029.
+\href{https://doi.org/10.2977/PRIMS/1195163594}
+{doi:10.2977/PRIMS/1195163594}.
+The correction in \cite[Remark 6.7]{CT}
+must be taken into account.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

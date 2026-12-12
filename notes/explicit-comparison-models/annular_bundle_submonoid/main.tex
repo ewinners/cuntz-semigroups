@@ -1,0 +1,1064 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An ordered sphere-bundle submonoid in the Cuntz semigroup of a diagonal AH algebra},pdfsubject={Partial Cuntz-semigroup calculations and a virtual-bundle rank bound}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\triv}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{An ordered sphere-bundle submonoid\newline
+in the Cuntz semigroup of a diagonal AH algebra\newline
+\large A bounded calculation for the Toms cube system}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+For an explicit diagonal approximately homogeneous system with cube
+spectra, assume that the limiting proportion of pure coordinate
+eigenvalue maps is positive. We compute the ordered submonoid generated
+by positive elements with one fixed annular scalar profile and sphere
+bundles of arbitrary positive rank and arbitrary integral first Chern
+class. Its elements are $0$ and pairs $(r,k)\in\N_{>0}\times\Z$;
+addition is componentwise, and its order on nonzero elements is
+$(r,k)\leq(s,l)$ exactly when $r<s$ or $(r,k)=(s,l)$.
+The proof uses a monotone measure recording constant eigenvalue maps.
+For each rank it supplies a single cutoff that preserves all distinct
+Chern indices at every stage, despite point-evaluation summands.
+Every nonzero class in this submonoid is noncompact, and each fixed-rank
+family has identical tracial spectral data. A second calculation bounds
+the ranks of bundles representing sums of independent pullbacks of a
+fixed non-torsion reduced $K$-class. A characteristic-free Boolean
+polynomial argument gives a positive normalized-rank lower bound,
+including after arbitrary multiples of a suitable prime have been
+subtracted. Consequently every compact image of a unital AF source
+without finite-dimensional quotients is scalar modulo torsion.
+These are partial computations for systems appearing in
+Gardella--Perera Problems~16.1--16.3. They give neither a full
+Cuntz-semigroup computation, an exact covering dimension, nor two
+different unit-preserving maps from $\Cu(\mathcal Z)$.
+\end{abstract}
+
+
+
+\section{The system and the result}
+
+The diagonal systems considered here have the form of the cube systems
+in Toms's construction \cite[Section~3]{Toms}. Their multiplicities
+and evaluation points are specified below; the calculation applies to
+all choices satisfying the stated hypotheses. The annular Hopf-bundle
+method is also used in Cano--Toms \cite[Section~4]{CT} to produce
+positive elements with identical spectral profiles and different
+approximate unitary orbits. We record an exact ordered-monoid calculation
+for a fixed annular family, giving the comparison argument in full.
+The present note makes no priority claim for the underlying bundle
+obstruction.
+
+Choose integers $n_i\geq1$ for $i\geq2$, and put
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{j=2}^{i}n_j,\qquad
+ Q_i=\prod_{j=2}^{i}(n_j+j),\qquad k_i=4Q_i.
+\]
+Let
+\[
+ X_1=[0,1]^6,\qquad
+ X_i=X_{i-1}^{\,n_i}=X_1^{\,C_i},\qquad
+ A_i=M_{k_i}(C(X_i)).
+\]
+For $i\geq2$, write $\pi^i_1,\ldots,\pi^i_{n_i}:X_i\to X_{i-1}$
+for the coordinate projections, choose points
+$t^i_1,\ldots,t^i_i\in X_{i-1}$, and define the unital map
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ \phi_{i-1}(a)=\operatorname{diag}
+ \bigl(a\circ\pi^i_1,\ldots,a\circ\pi^i_{n_i},
+       a(t^i_1),\ldots,a(t^i_i)\bigr).
+\end{equation}
+The matrix size is therefore $k_i=k_{i-1}(n_i+i)$.
+Write $\phi_{h,i}:A_h\to A_i$ for the composite, with
+$\phi_{i,i}=\operatorname{id}$, and let
+$A=\varinjlim(A_i,\phi_i)$.
+Every connecting map is injective, since it contains a surjective
+coordinate eigenvalue map.
+The standing assumption is
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ \theta:=\lim_{i\to\infty}\theta_i>0,
+ \qquad
+ \theta_i:=\frac{C_i}{Q_i}
+          =\prod_{j=2}^{i}\frac{n_j}{n_j+j}.
+\end{equation}
+
+We use the usual Cuntz relation on positive elements of $A\otimes\K$.
+Thus $a\precsim b$ means that $v_m^*bv_m\to a$ in norm for some
+sequence $v_m$, and $[a]\leq[b]$ denotes the resulting order in
+$\Cu(A)$. All connecting maps below are also tensored with
+$\operatorname{id}_{\K}$; this is suppressed in the notation.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every system \eqref{eq:system} satisfying \eqref{eq:theta},
+there are classes $x_{r,k}\in\Cu(A)$ for $r\geq1$ and $k\in\Z$
+such that the assignment
+\[
+ \mathcal M:=\{(0,0)\}\cup(\N_{>0}\times\Z)\longrightarrow\Cu(A),
+ \qquad (0,0)\longmapsto0,\quad (r,k)\longmapsto x_{r,k},
+\]
+is an isomorphism of ordered monoids onto its image. Addition on
+$\mathcal M$ is componentwise, zero is its least element, and
+\begin{equation}\hypertarget{eq:order}{}\label{eq:order}
+ (r,k)\leq(s,l)
+ \quad\Longleftrightarrow\quad
+ r<s\ \text{ or }\ (r,k)=(s,l)
+ \qquad(r,s\geq1).
+\end{equation}
+Every $x_{r,k}$ is noncompact. For fixed $r$, the elements
+representing the classes $x_{r,k}$ have the same tracial spectral data
+in a common finite matrix corner, independently of $k$.
+The evaluation points can be chosen so that $A$ is simple, unital,
+separable, nuclear and stably finite. They can be combined with the
+explicit choice $n_i=i!2^{i^2}-i$, which also gives
+\[
+ (K_0(A),K_0(A)^+,[1_A])\cong(\Q,\Q_+,1),\qquad K_1(A)=0.
+\]
+\end{theorem}
+
+The theorem concerns an ordered submonoid. In particular, it does not
+identify this image as a subobject closed under the operations of the
+category $\mathbf{Cu}$. Its classes will be represented by one fixed
+scalar function multiplied by bundles; their cutoffs generally leave
+the specified family.
+
+\section{Constant eigenvalue maps and traces}
+
+There are $Q_i$ eigenvalue maps in $\phi_{1,i}$, counted with
+multiplicity. Exactly $C_i$ are the distinct coordinate maps
+$X_1^{C_i}\to X_1$, each occurring once. Every remaining eigenvalue
+map is constant. A path is constant precisely when it encounters a
+point evaluation at some stage. Denote the multiset of its constant
+values in $X_1$ by $\Lambda_i$, and set
+\begin{equation}\hypertarget{eq:measure}{}\label{eq:measure}
+ \nu_i=\frac{1}{Q_i}\sum_{z\in\Lambda_i}\delta_z.
+\end{equation}
+Repeated values occur repeatedly in this sum. In particular
+$\Lambda_1$ is empty and $\nu_1=0$.
+
+\begin{lemma}\hypertarget{lem:measure}{}\label{lem:measure}
+The measures $\nu_i$ are increasing. There is a finite positive Borel
+measure $\nu$ on $X_1$ such that
+\[
+ \nu_i\leq\nu,\qquad
+ \nu(X_1)=1-\theta,\qquad
+ \|\nu-\nu_i\|=\theta_i-\theta\longrightarrow0.
+\]
+For every continuous nonnegative function $f$ on $X_1$,
+\begin{equation}\hypertarget{eq:smallband}{}\label{eq:smallband}
+ \lim_{\eps\downarrow0}\nu(\{0<f\leq\eps\})=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the next map, an old constant eigenvalue map is repeated
+$n_{i+1}$ times in the coordinate blocks and $i+1$ times in the
+point-evaluation blocks. Its total multiplicity is multiplied by
+$n_{i+1}+i+1$, which is also $Q_{i+1}/Q_i$. Its normalized mass
+in \eqref{eq:measure} is unchanged. New constant paths contribute a
+positive measure. More explicitly, if $\operatorname{pr}_{i,j}:X_i\to X_1$
+are the $C_i$ coordinate maps, then
+\[
+ \nu_{i+1}=\nu_i+\frac1{Q_{i+1}}
+    \sum_{h=1}^{i+1}\sum_{j=1}^{C_i}
+       \delta_{\operatorname{pr}_{i,j}(t^{i+1}_h)}.
+\]
+Hence $\nu_{i+1}\geq\nu_i$.
+
+The mass of $\nu_i$ is $(Q_i-C_i)/Q_i=1-\theta_i$.
+The increasing limit measure has mass $1-\theta$, and the norm of
+its positive difference from $\nu_i$ is the difference of these
+masses. Finally the sets $\{0<f\leq\eps\}$ decrease to the empty
+set as $\eps\downarrow0$. Continuity from above for the finite
+measure $\nu$ gives \eqref{eq:smallband}. An atom of $\nu$ on
+$\{f=0\}$ causes no difficulty, because that set is excluded.
+\end{proof}
+
+We fix the following trace normalization. Under an identification
+$M_4\otimes\K\cong\K$, the extension of the normalized matrix trace
+of $M_4$ is one quarter of the ordinary rank trace. Consequently a
+rank-$r$ projection at a point of $X_1$ has trace $r/4$.
+Each trace on $A_1$ has the form
+\[
+ a\longmapsto\int_{X_1}\frac14\Tr(a(y))\,d\mu(y)
+\]
+for a probability measure $\mu$.
+
+\begin{lemma}\hypertarget{lem:traces}{}\label{lem:traces}
+For every $y\in X_1$ there is a tracial state $\tau_y$ of $A$
+whose restriction to $A_1$ is represented by the probability measure
+\begin{equation}\hypertarget{eq:trace-measure}{}\label{eq:trace-measure}
+ \mu_y=\theta\delta_y+\nu.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At stage $i$, take the normalized point trace at
+$\Delta_i(y)=(y,\ldots,y)\in X_i=X_1^{C_i}$.
+Its restriction to $A_1$ has measure
+$\theta_i\delta_y+\nu_i$. Restrict that stage-$i$ trace to every
+$A_h$ with $h\leq i$. For $h>i$, choose arbitrary states in
+$T(A_h)$, solely to obtain a point of the compact product
+$\prod_{h=1}^{\infty}T(A_h)$.
+Along a subnet with $i\to\infty$, these points have a cluster point
+$(\sigma_h)_{h\geq1}$. For each fixed $h$, the compatibility relation
+$\sigma_h=\sigma_{h+1}\circ\phi_h$ holds, since it held before
+passing to the limit whenever $i\geq h+1$.
+The compatible family defines a tracial state of $A$.
+Lemma~\ref{lem:measure} and $\theta_i\to\theta$ give exactly
+\eqref{eq:trace-measure} on $A_1$.
+\end{proof}
+
+No surjectivity of the restriction maps $T(A_{h+1})\to T(A_h)$ is
+assumed in this argument. Nor is an arbitrary finite-stage trace
+assumed to extend to the limit.
+
+\section{The annular elements and their algebra}
+
+Write $X_1=[0,1]^3\times[0,1]^3$, with coordinates $(s,t)$, and put
+$c=(1/2,1/2,1/2)$. Fix
+\[
+ U=\{s:1/16<\|s-c\|<7/16\},\qquad
+ \rho(s)=\frac{s-c}{\|s-c\|},\qquad
+ f(s)=\max\{0,1-8|\|s-c\|-1/4|\}.
+\]
+Thus $\supp(f)\subset\{1/8\leq\|s-c\|\leq3/8\}$ is compactly
+contained in $U$, $f=1$ on the sphere of radius $1/4$, and $f$ takes
+every value in $[0,1]$. We regard $f$ as a function on $X_1$,
+independent of $t$.
+
+Let $L$ be a complex line bundle over $S^2$ with
+$c_1(L)=h$, where $h$ is a chosen generator of $H^2(S^2;\Z)$.
+For $k\in\Z$, the notation $L^k$ includes negative tensor powers
+of the dual bundle and $L^0=\triv$.
+The bundle $L^k$ can be represented by a rank-one projection
+$p_k\in M_2(C(S^2))$: take a Hopf projection and pull it back along
+a degree-$k$ map $S^2\to S^2$.
+For $r\geq1$, put
+\begin{equation}\hypertarget{eq:bundle}{}\label{eq:bundle}
+ E_{r,k}=\triv^{\,r-1}\oplus L^k,
+ \qquad
+ p_{r,k}=1_{r-1}\oplus p_k\in M_{r+1}(C(S^2)).
+\end{equation}
+Use a fixed identification $M_4\otimes\K\cong\K$ to view these
+matrices in the stabilized fiber of $A_1$. Define
+\begin{equation}\hypertarget{eq:element}{}\label{eq:element}
+ a_{r,k}(s,t)=
+ \begin{cases}
+ f(s)p_{r,k}(\rho(s)),&s\in U,\\
+ 0,&s\notin U.
+ \end{cases}
+ \qquad
+ x_{r,k}=[\phi_{1,\infty}(a_{r,k})].
+\end{equation}
+Continuity across the boundary follows from the support condition
+on $f$. For fixed $r$, all integers $k$ use the same matrix size.
+
+Complex bundles over $S^2$ are classified by rank and first Chern
+class. Indeed, the clutching classification uses
+$\pi_1(U(r))\cong\Z$, with the integer detected by determinant.
+The corresponding bundle and Chern-class facts are reviewed in
+\cite[Sections~1.2 and~3.1]{Hatcher}.
+It follows, for all positive $r,s$ and all integers $k,l$, that
+\begin{equation}\hypertarget{eq:bundle-addition}{}\label{eq:bundle-addition}
+ E_{r,k}\oplus E_{s,l}\cong E_{r+s,k+l}.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:scalar-bundles}{}\label{lem:scalar-bundles}
+If $E$ embeds into $F$ over $S^2$, then their projection
+representatives multiplied by the common scalar $f$ as in
+\eqref{eq:element} satisfy $fp_E\precsim fp_F$.
+Bundle isomorphism gives Cuntz equivalence.
+\end{lemma}
+
+\begin{proof}
+After embedding the bundles in a common finite trivial bundle,
+choose a continuous partial isometry $v$ with
+$v^*v=p_E$ and $vv^*\leq p_F$. Pull it back along $\rho$ on $U$.
+Let $\chi_m(t)=\min\{1,mt\}$. The field
+$v_m=\chi_m(f)v$ extends continuously by zero outside $U$, and
+\[
+ v_m^*(fp_F)v_m=\chi_m(f)^2fp_E\longrightarrow fp_E
+\]
+uniformly. This proves the comparison. For an isomorphism the
+reverse comparison follows from the adjoint partial isometry.
+\end{proof}
+
+Equations \eqref{eq:bundle-addition} and
+Lemma~\ref{lem:scalar-bundles} give
+\begin{equation}\hypertarget{eq:addition}{}\label{eq:addition}
+ x_{r,k}+x_{s,l}=x_{r+s,k+l}.
+\end{equation}
+When $r<s$, the identity
+$E_{r,k}\oplus E_{s-r,l-k}\cong E_{s,l}$ also gives
+$x_{r,k}\leq x_{s,l}$ already at the first stage.
+
+For any trace $\tau\in T(A)$, let $\mu_\tau$ represent its restriction
+to $A_1$. For every continuous $g:[0,1]\to\mathbb C$ with $g(0)=0$,
+functional calculus and the fixed rank of $p_{r,k}$ give
+\begin{equation}\hypertarget{eq:profile}{}\label{eq:profile}
+ (\tau\otimes\Tr)(g(a_{r,k}))
+   =\frac r4\int_{X_1}g(f)\,d\mu_\tau.
+\end{equation}
+The notation on the left includes the map to the limit. In a common
+finite matrix corner the same conclusion holds for arbitrary
+continuous $g$, after adding the common term from $g(0)$.
+In particular
+\begin{equation}\hypertarget{eq:rank}{}\label{eq:rank}
+ d_\tau(x_{r,k})=\frac r4\mu_\tau(\{f>0\})
+                =r\,d_\tau(x_{1,0}).
+\end{equation}
+Choose $y$ with $f(y)=1$ and use $\tau_y$ from
+Lemma~\ref{lem:traces}. Then
+$d_{\tau_y}(x_{1,0})\geq\theta/4>0$.
+Order preservation of $d_{\tau_y}$ rules out $x_{r,k}\leq x_{s,l}$
+when $r>s$. It also shows that no $x_{r,k}$ is zero.
+
+\section{A uniform cutoff obstruction}
+
+The following statement supplies the essential comparison calculation.
+Its cutoff depends on $r$, but on neither the stage nor the Chern indices.
+
+\begin{proposition}\hypertarget{prop:uniform}{}\label{prop:uniform}
+For every integer $r\geq1$ there exists $\eps_r\in(0,1)$ such that
+for every $i\geq1$, every distinct $k,l\in\Z$, and every
+$\eps\in(0,\eps_r]$,
+\begin{equation}\hypertarget{eq:stage-obstruction}{}\label{eq:stage-obstruction}
+ \phi_{1,i}((a_{r,k}-\eps)_+)
+ \not\precsim \phi_{1,i}(a_{r,l}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:measure}, choose $\eps_r\in(0,1)$ with
+\begin{equation}\hypertarget{eq:uniform-choice}{}\label{eq:uniform-choice}
+ r\nu(\{0<f\leq\eps_r\})<\theta.
+\end{equation}
+Fix $i$, $k\ne l$, and $0<\eps\leq\eps_r$. Set
+\[
+ S=\{s\in[0,1]^3:\|s-c\|=1/4\},\qquad t_0=c,
+ \qquad Y_i=(S\times\{t_0\})^{C_i}\subset X_i.
+\]
+Under radial projection, $Y_i$ is $(S^2)^{C_i}$.
+All coordinate blocks of $f$ equal one on this subspace.
+Write $P_i(\eta)$ for the number of constant paths $z\in\Lambda_i$
+with $f(z)>\eta$, counted with multiplicity. The restrictions to
+$Y_i$ of the two positive elements in \eqref{eq:stage-obstruction}
+have support bundles
+\begin{align}
+ \mathcal E_k&=
+   \bigoplus_{j=1}^{C_i}\pi_j^*E_{r,k}
+        \oplus\triv^{\,rP_i(\eps)},\hypertarget{eq:sourcebundle}{}\label{eq:sourcebundle}\\
+ \mathcal E_l&=
+   \bigoplus_{j=1}^{C_i}\pi_j^*E_{r,l}
+        \oplus\triv^{\,rP_i(0)}.\hypertarget{eq:targetbundle}{}\label{eq:targetbundle}
+\end{align}
+Here $\pi_j:Y_i\to S^2$ is the $j$th radial coordinate.
+The coordinate eigenvalues are the fixed positive scalars
+$1-\eps$ and $1$, respectively. The remaining nonzero eigenvalues
+form finite sets of positive constants at this fixed stage. Thus zero
+is isolated from the nonzero spectrum of each restricted element.
+Both restricted elements are Cuntz equivalent to their continuous
+support projections.
+
+If the comparison in \eqref{eq:stage-obstruction} held, restriction
+to $Y_i$ would imply that the support projection for
+$\mathcal E_k$ is Cuntz subequivalent to the one for
+$\mathcal E_l$. For projections, Cuntz subequivalence agrees with
+Murray--von Neumann subequivalence. Hence $\mathcal E_k$ would embed
+as a subbundle of $\mathcal E_l$, with an orthogonal complementary
+bundle $G$ of rank
+\begin{align}
+ \rank(G)
+ &=r\bigl(P_i(0)-P_i(\eps)\bigr)\notag\\
+ &=rQ_i\nu_i(\{0<f\leq\eps\})
+  \leq rQ_i\nu(\{0<f\leq\eps_r\})
+  <Q_i\theta\leq C_i.\hypertarget{eq:rankbound}{}\label{eq:rankbound}
+\end{align}
+The last inequality uses $\theta\leq\theta_i=C_i/Q_i$.
+
+Put $h_j=\pi_j^*h$. The integral cohomology ring is
+\[
+ H^*(Y_i;\Z)=
+ \Z[h_1,\ldots,h_{C_i}]/(h_1^2,\ldots,h_{C_i}^2).
+\]
+The Whitney product formula and \eqref{eq:sourcebundle}--
+\eqref{eq:targetbundle} would force
+\begin{equation}\hypertarget{eq:chernratio}{}\label{eq:chernratio}
+ c(G)=\frac{c(\mathcal E_l)}{c(\mathcal E_k)}
+     =\prod_{j=1}^{C_i}\frac{1+l h_j}{1+k h_j}
+     =\prod_{j=1}^{C_i}(1+(l-k)h_j).
+\end{equation}
+This identity is valid for every integer $k,l$, including negative
+values, since $(1+kh_j)^{-1}=1-kh_j$ in this ring. In particular
+\begin{equation}\hypertarget{eq:topchern}{}\label{eq:topchern}
+ c_{C_i}(G)=(l-k)^{C_i}h_1\cdots h_{C_i}\ne0.
+\end{equation}
+The product $h_1\cdots h_{C_i}$ generates the top integral cohomology
+group, and $l-k\ne0$.
+But a complex bundle of rank strictly less than $C_i$ has vanishing
+$C_i$th Chern class, contradicting \eqref{eq:rankbound}.
+This argument also covers $i=1$, when the constant multiset is empty.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:finite-lift}{}\label{lem:finite-lift}
+If $a,b\in(A_1\otimes\K)_+$ and
+$\phi_{1,\infty}(a)\precsim\phi_{1,\infty}(b)$, then for each
+$\eps>0$ there is $i\geq1$ such that
+$\phi_{1,i}((a-\eps)_+)\precsim\phi_{1,i}(b)$.
+\end{lemma}
+
+\begin{proof}
+Choose a Cuntz comparison witness in $A\otimes\K$ with error
+strictly less than $\eps/2$, and approximate that witness in norm
+by an element of some $A_i\otimes\K$. Increasing $i$ if necessary,
+the resulting error is strictly less than $\eps$.
+The maps to the limit are injective, so this is the same norm estimate
+at stage $i$.
+The standard perturbation implication
+$\|u-v\|<\eps\Rightarrow(u-\eps)_+\precsim v$ for positive
+elements, followed by $w^*bw\precsim b$, gives the assertion.
+These basic comparison facts are recalled in \cite[Section~2]{GP}.
+\end{proof}
+
+\begin{proof}[Proof of the order and injectivity in Theorem~\ref{thm:main}]
+If $r=s$ and $k\ne l$, a putative inequality
+$x_{r,k}\leq x_{r,l}$ would, by Lemma~\ref{lem:finite-lift} with
+$\eps=\eps_r$, contradict Proposition~\ref{prop:uniform}.
+The same argument applies in the reverse direction.
+Section~3 already proves addition, comparison for $r<s$, absence
+of comparison for $r>s$, and nonvanishing.
+For equal pairs the classes coincide by definition.
+These facts prove precisely \eqref{eq:order}, including injectivity.
+The adjoined pair $(0,0)$ is the sole rank-zero symbol and maps to
+the zero class, which is below every class. Addition with it is the
+identity operation. Thus the zero boundary introduces no extra
+identifications or comparisons.
+\end{proof}
+
+\section{Noncompactness and simple examples}
+
+\begin{proposition}\hypertarget{prop:noncompact}{}\label{prop:noncompact}
+Each $x_{r,k}$ in Theorem~\ref{thm:main} is noncompact.
+\end{proposition}
+
+\begin{proof}
+Fix $r\geq1$, $k\in\Z$, and $0<\eps<1$.
+Choose $y\in X_1$ with $0<f(y)\leq\eps$, and use the trace
+$\tau_y$ of Lemma~\ref{lem:traces}. Its measure is
+$\mu_y=\theta\delta_y+\nu$, so
+\begin{align*}
+ d_{\tau_y}(x_{r,k})
+ -d_{\tau_y}([\phi_{1,\infty}((a_{r,k}-\eps)_+)])
+ &=\frac r4\mu_y(\{0<f\leq\eps\})\\
+ &\geq\frac{r\theta}{4}>0.
+\end{align*}
+Thus the class is not equal to any of these cutoffs.
+On the other hand,
+\[
+ x_{r,k}=\sup_{m\geq1}
+       [\phi_{1,\infty}((a_{r,k}-1/m)_+)].
+\]
+A compact class, meaning $x_{r,k}\ll x_{r,k}$, would equal one
+term in this increasing supremum. The strict trace inequality
+excludes that possibility.
+\end{proof}
+
+Here is an explicit way to ensure the existence of the simple examples
+in the theorem without affecting any of the estimates.
+For each $h\geq1$, choose a countable dense set
+$\{d_{h,m}:m\geq1\}\subset X_h$. Enumerate the pairs $(h,m)$
+as $(h_q,m_q)$, $q\geq1$, in increasing order of $h+m$, breaking
+ties in increasing order of $h$. Then $h_q\leq q$.
+At stage $i=q+1$, choose the first evaluation point
+$t^i_1\in X_q$ so that its first $X_{h_q}$ coordinate is
+$d_{h_q,m_q}$. This is possible because $X_q$ is an iterated
+product of copies of $X_{h_q}$. Choose the other evaluation points
+arbitrarily. The composite from $A_{h_q}$ to $A_{q+1}$ then has
+a constant eigenvalue map at $d_{h_q,m_q}$.
+
+For each stage $h$ and each nonzero positive $a\in A_h$, one of
+these constant paths has $a(d_{h,m})\ne0$. At that later stage the
+image of $a$ is nonzero at every point, because it contains that
+fixed nonzero block. It is therefore a full positive element of
+the homogeneous algebra at that stage. This proves simplicity of
+the inductive limit: if $J$ is a nonzero ideal of $A$, choose
+$b\in J_+$ of norm one and a positive finite-stage approximation
+$a$ with $\|a-b\|<1/8$. Then $(a-1/4)_+$ is nonzero, is Cuntz
+subequivalent to $b$, belongs to $J$, and becomes full at a later
+stage. Hence $J=A$.
+
+The building blocks and maps are unital, separable and nuclear,
+so the limit has these properties. Lemma~\ref{lem:traces} supplies
+tracial states. Simplicity makes each of them faithful; the induced
+traces on matrix algebras exclude infinite projections. Thus the
+simple limit is stably finite.
+
+For a concrete multiplicity choice, set
+\[
+ n_i=i!2^{i^2}-i\qquad(i\geq2).
+\]
+All these integers are positive, and
+\[
+ \sum_{i=2}^{\infty}\frac{i}{n_i+i}
+ =\sum_{i=2}^{\infty}\frac{i}{i!2^{i^2}}
+ \leq\sum_{i=2}^{\infty}2^{-2i}=\frac1{12}.
+\]
+The finite-product inequality
+$\prod(1-a_i)\geq1-\sum a_i$ gives $\theta\geq11/12>0$.
+Since $n_i+i=i!2^{i^2}$, the matrix sizes are divisible by every
+positive integer eventually. Contractibility of the cubes gives
+$K_0(A_i)=\Z$ with order unit $k_i$, and the normalized scaled
+limit is $\bigcup_i k_i^{-1}\Z=\Q$ with its usual positive cone
+and unit. Also $K_1(A_i)=0$ at every stage, hence $K_1(A)=0$.
+This completes the remaining assertions of
+Theorem~\ref{thm:main}.
+
+\begin{corollary}\hypertarget{cor:not-z-stable}{}\label{cor:not-z-stable}
+Every simple algebra obtained from \eqref{eq:system} under
+\eqref{eq:theta} is not $\mathcal Z$-stable.
+\end{corollary}
+
+\begin{proof}
+The classes $x_{1,0}$ and $x_{1,1}$ are distinct and noncompact by
+Theorem~\ref{thm:main}, and their rank functions on $T(A)$ agree by
+\eqref{eq:rank}. If $A$ were $\mathcal Z$-stable, the standard
+description
+\[
+ \Cu(A)\cong V(A)\sqcup\operatorname{LAff}(QT(A))_{++}
+\]
+for simple, separable, unital, stably finite $\mathcal Z$-stable
+algebras would identify noncompact classes by their rank functions
+\cite[Theorem~9.7]{GP}. The algebra is nuclear, hence exact, so its
+quasitraces are traces. The two classes would therefore coincide,
+a contradiction.
+\end{proof}
+
+\section{A rank bound for a fixed virtual bundle}
+
+This section concerns product-coordinate systems with arbitrary
+connected finite CW seed spaces, which can have nontrivial reduced
+$K$-theory. The annular positive elements of the preceding sections
+do not themselves define nonzero global reduced $K$-classes on the
+contractible cubes. The following result is a separate topological
+constraint on systems of the same diagonal form.
+
+For a virtual complex bundle $g=[E]-[F]$, write
+$c(g)=c(E)c(F)^{-1}$ for its total rational Chern class.
+If $X$ is a connected finite CW complex and
+$g\in\widetilde K^0(X)$ is non-torsion, then some $c_d(g)$ is
+nonzero: the rational Chern character is an isomorphism for finite
+CW complexes \cite[Proposition~4.5]{Hatcher}, and its components
+and the Chern classes determine one another by the Newton identities.
+For an integral non-torsion class, let $d\geq1$ denote the first such
+index. We first work rationally and then pass to a suitable finite field.
+
+\begin{lemma}[A Boolean polynomial bound]\hypertarget{lem:boolean}{}\label{lem:boolean}
+Let $k$ be a nonzero commutative ring with identity and let
+$B_C=k[h_1,\ldots,h_C]/(h_1^2,\ldots,h_C^2)$.
+Suppose $P,Q\in B_C$ have constant coefficient one and
+$Q=P\prod_{j=1}^C(1+h_j)$. If $\deg P\leq a$ and $\deg Q\leq b$,
+then $C\leq a+b$.
+\end{lemma}
+
+\begin{proof}
+Write $P=\sum_J P_Jh_J$, with $h_J=\prod_{j\in J}h_j$, and set
+$F(t)=\sum_J P_J\prod_{j\in J}t_j$ as an ordinary multilinear
+polynomial. The coefficient of $h_I$ in $Q$ is
+$\sum_{J\subseteq I}P_J=F(\mathbf1_I)$.
+If $C>a+b$, the polynomial $G(t)=F(1-t_1,\ldots,1-t_C)$ has
+degree at most $a$ and vanishes at every Boolean point
+$\mathbf1_I$ with $|I|\leq a$: the complementary set has size
+at least $C-a>b$. The coefficients of a multilinear polynomial
+are recovered from its Boolean values by subset M\"obius inversion,
+which uses only addition and subtraction. Thus every coefficient
+of $G$ is zero. But $G(1,\ldots,1)=F(0,\ldots,0)=1$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Virtual-bundle rank bound]\hypertarget{thm:pade}{}\label{thm:pade}
+Let $X$ be a connected finite CW complex and
+$g\in\widetilde K^0(X)$ satisfy
+\[
+ c_1(g)=\cdots=c_{d-1}(g)=0,\qquad c_d(g)\ne0.
+\]
+For $C\geq1$, put
+$g_C=\sum_{j=1}^{C}\pi_j^*g\in\widetilde K^0(X^C)$,
+where the $\pi_j$ are the independent coordinate projections.
+If complex vector bundles $P,Q$ over $X^C$ satisfy
+$g_C=[Q]-[P]$, then
+\begin{equation}\hypertarget{eq:pade-bound}{}\label{eq:pade-bound}
+ C\leq
+ \left\lfloor\frac{\rank P}{d}\right\rfloor
+ +\left\lfloor\frac{\rank Q}{d}\right\rfloor.
+\end{equation}
+In particular $\rank P+\rank Q\geq dC$.
+Since $g_C$ has rank zero, their common rank is at least
+$d\lceil C/2\rceil$.
+\end{theorem}
+
+\begin{proof}
+Choose a linear functional
+$\ell:H^{2d}(X;\Q)\to\Q$ with $\ell(c_d(g))=1$.
+Define the graded linear map
+\[
+ T:H^*(X;\Q)\longrightarrow\Q[h]/(h^2),
+ \qquad T(u)=u_0+\ell(u_{2d})h,
+\]
+where $u_j$ denotes the component of cohomological degree $j$
+and $h$ has cohomological degree $2d$.
+This is not generally a ring homomorphism. Nevertheless,
+\begin{equation}\hypertarget{eq:intertwine}{}\label{eq:intertwine}
+ T(u\,c(g))=T(u)(1+h)\qquad(u\in H^*(X;\Q)).
+\end{equation}
+Indeed, the retained components of $u\,c(g)$ are $u_0$ and
+$u_{2d}+u_0c_d(g)$; every positive component of $c(g)$ below
+degree $2d$ vanishes. Odd cohomology creates no additional terms
+in these retained degrees.
+
+Use the rational K\"unneth isomorphism to apply $T$ separately to
+all $C$ factors, obtaining a linear map
+\[
+ T_C:H^*(X^C;\Q)\longrightarrow
+ R_C:=\Q[h_1,\ldots,h_C]/(h_1^2,\ldots,h_C^2).
+\]
+Because each component of $c(g)$ is even,
+\eqref{eq:intertwine} applies factor by factor without graded signs.
+The identity $c(Q)=c(P)\prod_{j=1}^{C}\pi_j^*c(g)$ therefore gives
+\begin{equation}\hypertarget{eq:squarezero}{}\label{eq:squarezero}
+ T_C(c(Q))=T_C(c(P))\prod_{j=1}^{C}(1+h_j).
+\end{equation}
+Let $a=\lfloor\rank P/d\rfloor$ and
+$b=\lfloor\rank Q/d\rfloor$. If $h_I=\prod_{j\in I}h_j$ occurs
+in $T_C(c(P))$, it comes from $c_{d|I|}(P)$, so $|I|\leq a$.
+Similarly, $T_C(c(Q))$ has polynomial degree at most $b$.
+Both constant terms are one.
+
+Lemma~\ref{lem:boolean} applied to \eqref{eq:squarezero} proves
+\eqref{eq:pade-bound}.
+The remaining assertions follow from the floor inequalities and
+$\rank P=\rank Q$.
+\end{proof}
+
+We now formulate its consequence for diagonal limits precisely.
+Let $Z_1$ be a connected finite CW complex, let
+$Z_j=Z_{j-1}^{n_j}$, and let $B_j=M_{r_j}(C(Z_j))$.
+The map $B_{j-1}\to B_j$ has one copy of each of the $n_j$
+coordinate projections and $e_j\geq0$ point evaluations, so
+$r_j=r_{j-1}(n_j+e_j)$. Set $B=\varinjlim B_j$, write
+$\phi_{i,j}$ and $\phi_{i,\infty}$ for its structural maps, and,
+for $i\leq j$, put
+\[
+ C_{i,j}=\prod_{v=i+1}^{j}n_v,\qquad
+ R_{i,j}=\prod_{v=i+1}^{j}(n_v+e_v),\qquad
+ \vartheta_i=\lim_{j\to\infty}\frac{C_{i,j}}{R_{i,j}}>0,
+\]
+with empty products equal to one. Each distinct coordinate occurs
+exactly once. In particular $Z_j=Z_i^{C_{i,j}}$ and
+$r_j=r_iR_{i,j}$.
+Connectedness means that every finite-stage projection has constant
+fiber rank. The rule
+\[
+ \varrho([g])=\frac{\rank(g)}{r_i},\qquad [g]\in K_0(B_i),
+\]
+therefore induces a well-defined homomorphism
+$\varrho:K_0(B)\to\Q$, equal to the pairing with every tracial
+state of $B$.
+
+\begin{corollary}[Fixed-class rank cost]\hypertarget{cor:rank-cost}{}\label{cor:rank-cost}
+Suppose $\beta\in K_0(B)$ is represented at stage $i$ by
+$g\in\widetilde K^0(Z_i)$, with first nonzero rational Chern
+class $c_d(g)$. For any projections $p,q\in B\otimes\K$ with
+$[q]-[p]=\beta$ and any $\tau\in T(B)$,
+\begin{equation}\hypertarget{eq:rank-cost}{}\label{eq:rank-cost}
+ (\tau\otimes\Tr)(p)+(\tau\otimes\Tr)(q)
+     \geq\frac{d\vartheta_i}{r_i}>0.
+\end{equation}
+In particular every fixed non-torsion class in $\ker\varrho$
+has a positive lower bound of this form on its projection
+representatives.
+\end{corollary}
+
+\begin{proof}
+Lift $p,q$, up to Murray--von Neumann equivalence in the limit,
+to projections over some stage $j\geq i$.
+Continuity of $K_0$ allows a further stage $k\geq j$ at which their
+$K_0$ difference equals the image of $g$ exactly.
+Since $g$ has rank zero, its image under a constant eigenvalue map
+vanishes. Its image at stage $k$ is therefore
+\[
+ \sum_{v=1}^{C_{i,k}}\pi_v^*g\in K^0(Z_i^{C_{i,k}}).
+\]
+Let $P,Q$ denote the vector bundles of the lifted projections at
+that stage. Theorem~\ref{thm:pade} gives
+$\rank P+\rank Q\geq dC_{i,k}$. Thus
+\[
+ (\tau\otimes\Tr)(p)+(\tau\otimes\Tr)(q)
+ =\frac{\rank P+\rank Q}{r_k}
+ \geq\frac d{r_i}\frac{C_{i,k}}{R_{i,k}}
+ \geq\frac{d\vartheta_i}{r_i}.
+\]
+The normalized ranks are independent of $\tau$ and unaffected by
+passing to a later stage.
+
+If $\beta\in\ker\varrho$ is non-torsion, any finite-stage
+representative has rank zero and is non-torsion. The rational
+Chern-character isomorphism provides a first nonzero $c_d$, so
+the preceding argument applies.
+\end{proof}
+
+The independent-coordinate hypothesis is essential to this
+consequence. Repeating a coordinate map many times increases its
+matrix multiplicity without adding independent cohomology factors.
+A positive proportion of coordinate paths counted with repetitions
+does not by itself give the bound \eqref{eq:rank-cost}.
+
+\begin{theorem}[Rank cost modulo a fixed prime]\hypertarget{thm:modular-rank}{}\label{thm:modular-rank}
+For each non-torsion $\beta\in\ker\varrho$ there are an odd prime
+$p$ and a constant $c_\beta>0$ such that, for all $h\in K_0(B)$
+and all projections $P,Q\in B\otimes\K$,
+\[
+ [Q]-[P]=\beta-ph
+ \quad\Longrightarrow\quad
+ \varrho([P])+\varrho([Q])\geq c_\beta.
+\]
+If $\beta$ is represented at stage $i$ by $g$ with first nonzero
+rational Chern class $c_d(g)$, one may take
+$c_\beta=d\vartheta_i/r_i$.
+\end{theorem}
+
+\begin{proof}
+Choose an odd prime $p>\dim Z_i$ which divides neither any torsion
+order in the integral cohomology of $Z_i$ nor all free coordinates
+of $c_d(g)$. There are only finitely many excluded primes.
+The mod-$p$ Chern classes then satisfy
+$c_j(g)=0$ for $0<j<d$ and $c_d(g)\ne0$.
+
+Every positive-degree even cohomology class of $Z_i^C$ over
+$\mathbb F_p$ has zero $p$th power, for every $C$. To see this,
+use the field K\"unneth formula. A homogeneous tensor monomial
+with an odd-degree factor has square zero, because $p$ is odd.
+One with only even-degree factors has a positive-degree factor,
+whose $p$th power vanishes by $p>\dim Z_i$.
+All the even tensor monomials commute, so Frobenius gives the
+claim for their sum. Thus for every virtual bundle $v$,
+\[
+ c(pv)=c(v)^p=1\quad\text{in }H^*(Z_i^C;\mathbb F_p).
+\]
+No rank assumption on $v$ is needed.
+
+Lift $h,P,Q$ and their $K_0$ equality to a common stage $j\geq i$.
+Put $C=C_{i,j}$ and write $P_j,Q_j,h_j$ for the lifted classes.
+The image of $g$ is $g_C=\sum_{v=1}^C\pi_v^*g$ because point
+evaluations annihilate reduced classes. Consequently
+\[
+ c(Q_j)=c(P_j)c(g_C)\quad\text{modulo }p.
+\]
+Choose a linear functional on $H^{2d}(Z_i;\mathbb F_p)$ taking
+$c_d(g)$ to one. Project each factor onto degrees zero and $2d$
+and apply that functional in degree $2d$, exactly as in the proof
+of Theorem~\ref{thm:pade}. Multiplication by $c(g)$ is still
+intertwined with multiplication by $1+h$, because its lower
+positive Chern classes vanish. Hence the resulting square-zero
+polynomials satisfy the identity in Lemma~\ref{lem:boolean}.
+That lemma works over $\mathbb F_p$ and gives
+\[
+ \rank P_j+\rank Q_j\geq dC_{i,j}.
+\]
+After division by $r_j$, the lower bound is at least
+$d\vartheta_i/r_i$, as required.
+\end{proof}
+
+\begin{corollary}[AF infinitesimals]\hypertarget{cor:af-infinitesimals}{}\label{cor:af-infinitesimals}
+Let $D$ be a unital AF algebra, and let $\psi:D\to B$ be a unital
+$*$-homomorphism. Write
+\[
+ \operatorname{Inf}K_0(D)
+   =\{h\in K_0(D):\sigma_*(h)=0\text{ for every }\sigma\in T(D)\}.
+\]
+Then $\psi_*(\operatorname{Inf}K_0(D))$ consists of torsion classes
+in $K_0(B)$. If $K_0(B)$ is torsion-free, this image is zero.
+\end{corollary}
+
+\begin{proof}
+Write $D=\varinjlim D_j$ using unital finite-dimensional subalgebras,
+and fix $h\in\operatorname{Inf}K_0(D)$ represented at a finite stage.
+At a later stage write
+\[
+ D_j=\bigoplus_{v}M_{s_j(v)},\qquad
+ h_j=(h_j(v))_v\in\bigoplus_v\Z,
+ \qquad
+ \delta_j=\max_v\frac{|h_j(v)|}{s_j(v)}.
+\]
+We first show $\delta_j\to0$. Otherwise choose arbitrarily late
+stages and normalized block traces with absolute pairing with
+$h_j$ bounded below by a fixed positive number. Pass to a subnet
+with a fixed sign, restrict those traces to every preceding stage,
+and take a compatible cluster point as in
+Lemma~\ref{lem:traces}. The resulting trace on $D$ pairs nontrivially
+with $h$, contrary to the definition of infinitesimal.
+
+For sufficiently large $j$, $\delta_j<1$.
+Choose projections $q_j,p_j\in D_j$ of respective block ranks
+$\max\{h_j(v),0\}$ and $\max\{-h_j(v),0\}$. Their difference
+represents $h$. In each block only one of these ranks is nonzero,
+and therefore every tracial state $\sigma$ of $D$ satisfies
+\[
+ \sigma(p_j)+\sigma(q_j)\leq\delta_j.
+\]
+For each $\tau\in T(B)$, the composition $\tau\circ\psi$ is a
+tracial state of $D$. Consequently $\psi(p_j),\psi(q_j)$ represent
+the one fixed class $\beta=\psi_*(h)$ and have summed trace at most
+$\delta_j\to0$.
+Moreover $\varrho(\beta)=0$, since $h$ vanishes on all traces of
+$D$, including those pulled back from $B$.
+If $\beta$ were non-torsion, Corollary~\ref{cor:rank-cost} would
+give a positive lower bound for these same summed traces.
+Thus $\beta$ is torsion, proving the result.
+The identical compactness argument with nets applies if AF is
+understood as a directed limit of finite-dimensional algebras.
+\end{proof}
+
+The preceding corollary concerns classes annihilated by every trace
+of the AF source. The modular estimate gives a stronger statement
+which does not require that restriction.
+
+\begin{theorem}[All compact AF images modulo torsion]\hypertarget{thm:af-all}{}\label{thm:af-all}
+Assume $r_j\to\infty$, and let $D$ be a unital sequential AF
+algebra with no nonzero finite-dimensional quotient. Let
+$\Phi:\Cu(D)\to\Cu(B)$ be a unit-preserving Cu-morphism.
+For every compact $z\in\Cu(D)$, the difference between
+$\Phi(z)$ and the canonical constant projection of the same
+normalized rank is torsion in $K_0(B)$.
+\end{theorem}
+
+\begin{proof}
+Write $D=\overline{\bigcup_jD_j}$ with unital finite-dimensional
+subalgebras $D_j=\bigoplus_vM_{s_j(v)}$, and put
+$L_j=\min_vs_j(v)$. Then $L_j\to\infty$. Otherwise a fixed
+matrix size $k$ occurs at arbitrarily late stages. The corresponding
+representations restrict to unital maps $D_i\to M_k$ at all
+earlier stages. For fixed $i$ their space is a finite union of
+compact unitary orbits, so a diagonal compactness argument produces
+a compatible family and hence a unital map $D\to M_k$. Its image
+would be a nonzero finite-dimensional quotient.
+
+The class $x=\Phi(z)$ is compact and is represented by a projection:
+the limit $B$ is stably finite, since an equivalence witnessing an
+infinite projection would lift and contradict stable finiteness
+at a finite stage. Compact classes in a stably finite Cuntz
+semigroup are projection classes \cite[Section~3]{GP}.
+Lifting $x$ to a stage shows that its rank belongs to
+$G_+=\bigcup_jr_j^{-1}\N_0$. Thus the constant matrix system
+has a projection class $q$ of the same rank.
+Suppose $\beta=x-q$ is non-torsion, and choose $p,c_\beta$ from
+Theorem~\ref{thm:modular-rank}.
+
+At a sufficiently late AF stage express
+$z=\sum_vk_vp_v$, where $p_v$ is a minimal projection class
+in the $v$th block, allowing matrix amplifications.
+Divide $k_v=p\ell_v+t_v$ with $0\leq t_v<p$ and set
+$x_v=\Phi(p_v)$. This gives compact classes
+\[
+ x=py_j+z_j,\qquad y_j=\sum_v\ell_vx_v,
+ \qquad z_j=\sum_vt_vx_v.
+\]
+Since $\sum_vs_j(v)x_v=[1_B]$, we have
+$L_jz_j\leq(p-1)[1_B]$, whence
+$\varrho(z_j)\leq(p-1)/L_j\to0$.
+In the constant matrix system likewise divide the rank of $q$
+by $p$ at successively later stages. This gives compact
+$u_j,w_j$ with $q=pu_j+w_j$ and $\varrho(w_j)\to0$.
+Therefore
+\[
+ \beta-p(y_j-u_j)=z_j-w_j.
+\]
+Theorem~\ref{thm:modular-rank} forces
+$\varrho(z_j)+\varrho(w_j)\geq c_\beta$, contradicting both
+limits. The difference $x-q$ is consequently torsion.
+\end{proof}
+
+For fixed finite CW seed spaces the torsion exponent of the
+$K$-groups of all finite powers is uniformly bounded, by the
+split $K$-theory K\"unneth formula. Combined with stable rank one,
+Theorem~\ref{thm:af-all} yields uniqueness of every AF-factorized
+unit-preserving Jiang--Su Cu-map; the full argument appears in the
+companion paper \emph{Uniqueness of Jiang--Su Cuntz-semigroup maps
+through UHF and AF algebras}, Section~7. These results still leave
+unrestricted dimension-drop factorizations and arbitrary rays open.
+
+\begin{proposition}[Constant rank at a finite stage]\hypertarget{prop:finite-stage-rank}{}\label{prop:finite-stage-rank}
+Let $B$ be the product-coordinate limit specified in this section,
+with $\vartheta_i>0$. If $a\in(B_i\otimes\K)_+$ and the class
+$x=[\phi_{i,\infty}(a)]$ has one finite constant value under all
+normalized tracial rank functions on $B$, then $x$ is compact.
+Consequently no finite soft value of a unit-preserving
+$\mathbf{Cu}$-morphism $\Cu(\mathcal Z)\to\Cu(B)$ is represented
+by a positive element from a single finite stage.
+\end{proposition}
+
+\begin{proof}
+Fix the stage $i$. For the maps $B_i\to B_j$, count the constant
+eigenvalue paths with weight $R_{i,j}^{-1}$. As in
+Lemma~\ref{lem:measure}, these measures increase to a finite measure
+$\nu^{(i)}$ of mass $1-\vartheta_i$. The compatible-trace argument
+of Lemma~\ref{lem:traces}, applied with initial stage $i$, gives
+for every $y\in Z_i$ a trace $\tau_{i,y}$ whose restriction to
+$B_i$ has measure $\vartheta_i\delta_y+\nu^{(i)}$.
+If the common finite rank value of $x$ is $t$, then
+\[
+ t=\frac1{r_i}\left(
+       \vartheta_i\rank(a(y))+
+       \int_{Z_i}\rank(a(z))\,d\nu^{(i)}(z)\right)
+       \qquad(y\in Z_i).
+\]
+Since $\vartheta_i>0$ and $t<\infty$, all fiber ranks are finite,
+the integral is finite, and subtraction shows that every fiber rank
+is one fixed integer $m$.
+If $m=0$ then $a=0$. If $m>0$, the $m$th eigenvalue of the continuous
+compact-operator field $a(y)$ is a positive continuous function
+on compact $Z_i$. It has a positive minimum. Thus zero is separated
+uniformly from the nonzero spectrum of $a$, its support is a
+continuous projection in $B_i\otimes\K$, and $a$ is Cuntz
+equivalent to that projection. In either case $x$ is compact.
+
+For a unit-preserving morphism $\alpha$ and a finite soft number
+$s_t\in\Cu(\mathcal Z)$, every $d_\tau\circ\alpha$ is a
+normalized functional on $\Cu(\mathcal Z)$ and takes value $t$
+at $s_t$ \cite[Theorem~7.3]{GP}. If $\alpha(s_t)$ were represented
+at a finite stage, the preceding argument would make it compact.
+Choose $t_n<t$ increasing to $t$. Preservation of suprema gives
+$\alpha(s_t)=\sup_n\alpha(s_{t_n})$, so compactness would force
+$\alpha(s_t)=\alpha(s_{t_n})$ for some $n$. Evaluation at any
+normalized trace would then give $t=t_n$, a contradiction.
+\end{proof}
+
+The proposition concerns representation at one finite stage. It
+does not exclude genuine limit elements with constant finite rank,
+which are the remaining candidates for such soft values.
+
+\section{Scope of the calculation}
+
+The model gives a countably infinite antichain
+$\{x_{r,k}:k\in\Z\}$ for every fixed positive rank $r$.
+Equation~\eqref{eq:profile} shows that all its members have identical
+tracial spectral data, while \eqref{eq:topchern} detects the
+comparison obstruction. Unlike an estimate based on the total
+number of point-evaluation summands, the measure argument needs
+only $\theta>0$: the cutoff loss can be made small for each fixed
+rank even when the total point-evaluation proportion is large.
+
+\begin{proposition}\hypertarget{prop:no-jiang-su-ray}{}\label{prop:no-jiang-su-ray}
+No nonzero class $x_{r,k}$ is in the image of a unit-preserving
+$\mathbf{Cu}$-morphism $\Cu(\mathcal Z)\to\Cu(A)$.
+\end{proposition}
+
+\begin{proof}
+In the standard description
+$\Cu(\mathcal Z)=\N_0\sqcup(0,\infty]$, write $c_m$ for a compact
+integer and $s_t$ for a soft real number
+\cite[Theorem~7.3]{GP}. A normalized functional $\lambda$ has
+$\lambda(c_m)=m$. For $t<\infty$ and $n\geq1$, the mixed order gives
+\[
+ c_{\lceil nt\rceil-1}\leq ns_t\leq c_{\lceil nt\rceil}.
+\]
+Dividing the resulting inequalities by $n$ and letting $n\to\infty$
+shows that $\lambda(s_t)=t$. Preservation of increasing suprema
+gives $\lambda(s_\infty)=\infty$. Thus the rank function on
+$T(A)$ of every class in the image of a unit-preserving morphism
+is constant.
+
+Choose $y_+$ with $f(y_+)>0$ and $y_-$ with $f(y_-)=0$.
+Equations \eqref{eq:trace-measure} and \eqref{eq:rank} give
+\[
+ d_{\tau_{y_+}}(x_{r,k})-d_{\tau_{y_-}}(x_{r,k})
+       =\frac{r\theta}{4}>0.
+\]
+The common rank profile of the fixed-rank annular family is therefore
+nonconstant, which proves the assertion.
+\end{proof}
+
+This calculation does not give the order on arbitrary positive
+elements, their rank strata and associated bundle data, or their
+increasing suprema. It therefore does not solve the full
+computation requested by Gardella--Perera
+\cite[Problems~16.1--16.2]{GP}.
+It also supplies no exact value of the covering dimension of
+$\Cu(A)$. A lower bound for that dimension would require an
+obstruction to the colored-refinement condition defining it;
+an ordered submonoid, especially one whose nonzero classes are
+noncompact, does not by itself furnish such an obstruction.
+The virtual-bundle and AF restrictions likewise do not settle
+Problem~16.3; the annular classes themselves are excluded from
+any unit-preserving Jiang--Su ray by
+Proposition~\ref{prop:no-jiang-su-ray}.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{CT}
+A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+arXiv:2610.38142v1 (28 October 2026), especially Section~4.
+\url{https://arxiv.org/pdf/2610.38142}.
+
+\bibitem{GP}
+E. Gardella and F. Perera,
+\emph{The modern theory of Cuntz semigroups of C*-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+\url{https://ems.press/content/serial-article-files/52386}.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Vector Bundles and K-Theory}, version~2.2 (2017),
+Sections~1.2, 3.1 and~4.1.
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{Toms}
+A. S. Toms,
+\emph{On the classification problem for nuclear C*-algebras},
+Ann. of Math. (2) \textbf{167} (2008), 1029--1044,
+Section~3.
+\url{https://www.math.purdue.edu/~atoms/onclass.pdf}.
+
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

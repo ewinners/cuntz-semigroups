@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Bivariant Cuntz semigroups of irrational rotation algebras}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the full Antoine--Perera--Thiel internal hom between irrational rotation algebras. Compact arrows have the arithmetically admissible slopes,\allowbreak{} while noncompact arrows have every positive extended real slope. We determine order,\allowbreak{} addition,\allowbreak{} composition and the exact image of order-zero realization. The compact data transport the oriented even Dirac index; equal ordinary arrows can have different odd actions and different concrete equivalence classes.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+The Cuntz semigroup of an irrational rotation algebra is determined by its ordered projection group and soft trace ranks. The bivariant object also records how these two kinds of elements interact along paths. This manuscript identifies that entire object and then asks which of its classes come from actual completely positive order-zero maps. The calculation gives a concrete answer to the geometric program in Section 16.11 of the Gardella--Perera survey. The source and target rotation parameters are irrational numbers in \((0,1)\) throughout. The abstract internal hom is the Antoine--Perera--Thiel construction; concrete order-zero equivalence is specified separately. Prior computations for UHF and Jiang--Su algebras and the arithmetic existence theorem for rotation-algebra homomorphisms are credited below.
+
+\section{The full bivariant Cu of irrational rotation algebras}\hypertarget{result-the-full-bivariant-cu-of-irrational-rotation-algebras}{}\label{result-the-full-bivariant-cu-of-irrational-rotation-algebras}
+
+Let θ,\allowbreak{}η be irrational in (0,\allowbreak{}1). Write Aθ for the irrational rotation algebra,\allowbreak{} Gθ=\allowbreak{}ℤ+θℤ with its real order,\allowbreak{} and Lθη=\allowbreak{}\{λ≥\allowbreak{}0 : λGθ⊂Gη\}. The full Antoine--Perera--Thiel internal hom from Cu(Aθ) to Cu(Aη) has one compact element Pλ for each λ∈\allowbreak{}Lθη and one noncompact element Sλ for every 0\textless λ≤\allowbreak{}∞. P0 is zero. Different slopes are ordered numerically,\allowbreak{} and at the same positive finite slope Sλ\textless Pλ when both exist. Addition adds slopes and produces a compact label exactly when both summands are compact. Composition multiplies slopes,\allowbreak{} is zero if either factor is zero,\allowbreak{} and for positive factors is compact exactly when both are compact. Identities are P1. Evaluation of the endpoint at the compact unit is an order embedding into Cu(Aη).
+
+\subsection{Proof from compact generators}\hypertarget{proof-from-compact-generators}{}\label{proof-from-compact-generators}
+
+By the real-rank-zero structure of irrational rotation algebras every class is an increasing supremum of projections,\allowbreak{} and their ordered monoid is Gθ∩\allowbreak{}{[}0,\allowbreak{}∞) via the unique trace. The algebraic Cu completion has compact symbols for this monoid and a distinct soft symbol for every positive extended real number. Indeed an increasing sequence of compact slopes either stabilizes or is strictly cofinal below its supremum. Density of Gθ supplies all cuts. A compact input lies below a soft one at strictly smaller slope,\allowbreak{} and a soft input lies below a compact one at smaller or equal slope. Addition of a positive soft cut to any symbol gives a soft cut. At different slopes with finite smaller slope the smaller symbol is way below the larger,\allowbreak{} by interpolation with a compact projection. At equal positive slope the upper symbol must be compact for the way-below relation. These facts also apply to the target.
+
+Let F be an additive order-preserving generalized morphism preserving increasing suprema. It is determined on the positive compact cone. Every positive member of that cone is an order unit there. If one value is zero all are zero,\allowbreak{} and if one has infinite dimension all positive values have infinite dimension. Otherwise dimension is finite positive and additive. Write λ for its value at 1. For g∈\allowbreak{}Gθ positive,\allowbreak{} floor(kg)≤\allowbreak{}kg≤\allowbreak{}floor(kg)+1 bounds k times its dimension between λfloor(kg) and λ(floor(kg)+1). Division and passage to the limit give λg. If some positive compact h has compact image,\allowbreak{} use g+(Nh−g)=\allowbreak{}Nh with Nh\textgreater g. Since a sum with a soft nonzero summand is soft,\allowbreak{} F(g) must be compact for every compact g. This option exists precisely when λGθ⊂Gη. Otherwise (or by choosing the other possibility even for an admissible λ) all positive compact images are soft. On a soft input of slope r both maps must take the soft value λr by approximation from below. Conversely these formulas preserve addition,\allowbreak{} order,\allowbreak{} and increasing suprema: a nonstationary supremum of distinct slopes is the corresponding soft cut,\allowbreak{} stationary labels keep their value,\allowbreak{} and an equal-slope upgrade can occur only once at that slope. The zero and everywhere-positive-infinite maps also satisfy these axioms.
+
+\subsection{Why the paths have no hidden multiplicities}\hypertarget{why-the-paths-have-no-hidden-multiplicities}{}\label{why-the-paths-have-no-hidden-multiplicities}
+
+Algebraicity gives F≺H exactly when F(k)≪H(k) on all compact generators k. Necessity tests k≪k. For sufficiency interpolate x′≪x by x′≤\allowbreak{}k≤\allowbreak{}x using an increasing compact approximation of x. Thus any strictly smaller finite slope is auxiliary-below any larger one. At an equal finite positive slope the upper map must have the compact label and either lower label is allowed. Zero is auxiliary-below itself. The all-infinite map is never auxiliary-below itself and cannot occur at a path stage. If a positive finite supremum of path slopes is attained,\allowbreak{} every later map has that slope and must be the unique compact-valued map there. Otherwise each stage is strictly below the limiting slope,\allowbreak{} and any two such paths with the same limit dominate each other by taking a later strictly larger slope on the other path. All soft labels are represented by strictly increasing finite soft slopes tending to their label (also at infinity). This proves the claimed order,\allowbreak{} including the strict inequality of the two equal-slope labels. Endpoints on 1 recover the label. Endpoint addition and composition agree with addition and composition of generalized maps by APT's path formulas. Applying these formulas to 1 and then to a soft input proves both arithmetic laws including the zero and infinity cases.
+
+\subsection{Arithmetic and comparison with known computations}\hypertarget{arithmetic-and-comparison-with-known-computations}{}\label{arithmetic-and-comparison-with-known-computations}
+
+A nonzero compact arrow satisfies λ=\allowbreak{}a+bη and λθ=\allowbreak{}c+dη for integers a,\allowbreak{}b,\allowbreak{}c,\allowbreak{}d.~The coefficient matrix has nonzero determinant since θ is irrational. Conversely clearing denominators and choosing the positive sign in a rational fractional-linear relation gives an admissible multiplier. Thus a compact positive arrow exists precisely in a common PGL₂(ℚ) orbit. A compositional inverse exists exactly for λGθ=\allowbreak{}Gη,\allowbreak{} equivalently determinant ±1,\allowbreak{} recovering the integral Morita orbit. If θ is neither rational nor quadratic,\allowbreak{} λGθ⊂Gθ forces b=\allowbreak{}0,\allowbreak{} since bθ²+(a−d)θ−c=\allowbreak{}0. The compact endomorphisms then have exactly the nonnegative integral slopes. For primitive Aθ²+Bθ+C=\allowbreak{}0,\allowbreak{} A\textgreater0,\allowbreak{} this polynomial must be an integral multiple of the primitive relation,\allowbreak{} so the full multiplier ring is ℤ+Aθℤ. This calculation extends the dense trace-group method to any countable dense additive G,\allowbreak{}H⊂ℝ containing 1 and their algebraic Cu completions.
+
+\subsection{Sources and mathematical scope}\hypertarget{sources-and-mathematical-scope}{}\label{sources-and-mathematical-scope}
+
+The previously published APT computation for infinite-type UHF and Jiang--Su objects provides comparison cases. Mathai--Rosenberg already established the arithmetic existence criterion for homomorphisms. The contribution here includes the full noncompact object and its products. Sources: \href{https://arxiv.org/pdf/1702.01588}{APT I,\allowbreak{} §§5--6},\allowbreak{} \href{https://arxiv.org/abs/1811.08689}{APT II,\allowbreak{} composition},\allowbreak{} \href{https://doi.org/10.4171/JNCG/75}{Mathai--Rosenberg},\allowbreak{} \href{https://doi.org/10.2307/2946553}{Elliott--Evans}.
+
+\section{Order-zero realization and Dirac index transport}\hypertarget{result-order-zero-realization-and-dirac-index-transport}{}\label{result-order-zero-realization-and-dirac-index-transport}
+
+The following realization theorem extends \hyperref[result-the-full-bivariant-cu-of-irrational-rotation-algebras]{The full bivariant Cu of irrational rotation algebras}. The classification inputs below are published.
+
+\subsection{Exact image and fibers of the concrete comparison}\hypertarget{exact-image-and-fibers-of-the-concrete-comparison}{}\label{exact-image-and-fibers-of-the-concrete-comparison}
+
+For irrational θ,\allowbreak{}η∈\allowbreak{}(0,\allowbreak{}1),\allowbreak{} the Bosa--Tornetta--Zacharias ordered monoid WW(Aθ,\allowbreak{}Aη) maps onto the full APT object computed in \hyperref[result-the-full-bivariant-cu-of-irrational-rotation-algebras]{Section~\ref*{result-the-full-bivariant-cu-of-irrational-rotation-algebras}},\allowbreak{} compatibly with addition and composition. Two stabilized c.p.c. order-zero representatives φ,\allowbreak{}ψ have the same abstract image exactly when {[}φ(1⊗\allowbreak{}e₁₁){]}=\allowbreak{}{[}ψ(1⊗\allowbreak{}e₁₁){]} in Cu(Aη). Here the dimension uses the normalized torus trace times the unnormalized matrix trace. In the scale of maps Aθ→\allowbreak{}Mₙ(Aη),\allowbreak{} the exact image consists of all labels of slope at most n,\allowbreak{} retaining both labels whenever they exist.
+
+An order-zero map gives an APT path with its pointwise Cu map as endpoint (APT I,\allowbreak{} Theorem 6.3). After the canonical stabilization identifications,\allowbreak{} its value at the compact generator is the displayed corner class. Concrete subequivalence furnishes a sequence of sandwiches converging on every input,\allowbreak{} hence Cuntz subequivalence at that corner. \hyperref[result-the-full-bivariant-cu-of-irrational-rotation-algebras]{Section~\ref*{result-the-full-bivariant-cu-of-irrational-rotation-algebras}} proves evaluation there reflects the full abstract order. This establishes descent and the exact equality criterion. Direct sums add corner classes. Composition of generalized maps is the endpoint of APT composition,\allowbreak{} and applying consecutive order-zero maps to positive elements gives precisely their composite generalized map. Endpoint injectivity now proves product compatibility. For maps initially defined with unstabilized domain,\allowbreak{} tensor with id on the compact operators and identify the two target compact factors.
+
+\subsection{Construction of every slope}\hypertarget{construction-of-every-slope}{}\label{construction-of-every-slope}
+
+For a positive compact label choose a projection p of trace λ in Mₙ(Aη) as soon as n≥\allowbreak{}λ. The ordered projection group and cancellation ensure p≤\allowbreak{}1ₙ up to equivalence. The positive K₀ map g↦\allowbreak{}λg sends the source unit to {[}p{]}. The full corner B=\allowbreak{}pMₙ(Aη)p is simple unital tracial-rank-zero with unique trace τB=\allowbreak{}(Tr⊗\allowbreak{}τη)/λ there. The source is a unital AT algebra. The UCT has zero Ext term since its graded K-groups are free. Choose any integral two-by-two matrix H on K₁. The graded homomorphism (×λ,\allowbreak{}H) determines a KL class,\allowbreak{} is strictly positive on K₀ and is compatible with the unique tracial states. Lin's AH embedding theorem produces a unital monomorphism into B,\allowbreak{} and the corner inclusion gives the desired representative. At slope zero use the zero map. Mathai--Rosenberg also prove the allowed traces directly. At fixed positive compact label the possible KK classes of homomorphism representatives are exactly (×λ,\allowbreak{}H) for all integral H. No smoothness requirement is imposed.
+
+For 0\textless λ≤\allowbreak{}n let D be the unitization of C₀((0,\allowbreak{}1{]})⊗\allowbreak{}Aθ,\allowbreak{} viewed as continuous Aθ-valued functions on {[}0,\allowbreak{}1{]} which are scalar at zero. It is separable,\allowbreak{} unital,\allowbreak{} nuclear,\allowbreak{} UCT,\allowbreak{} and contracts onto the scalars. Give it the faithful trace ρ=\allowbreak{}(1−λ/n)ev₀+(λ/n)∫₀¹τθ(−(t))dt. Normalization and compatibility with K₀ follow from K₀(D)=\allowbreak{}ℤ{[}1{]},\allowbreak{} K₁(D)=\allowbreak{}0. The target Mₙ(Aη) is simple,\allowbreak{} separable,\allowbreak{} unital,\allowbreak{} nuclear and Jiang--Su stable. Corollary C of Carrión--Gabe--Schafhauser--Tikuisis--White realizes this Elliott-invariant morphism by a unital injective trace-preserving homomorphism ι. Set φ(a)=\allowbreak{}ι(t↦\allowbreak{}ta). It is c.p.c. order zero. For h=\allowbreak{}φ(1),\allowbreak{} the unnormalized support dimensions of h and (h−ε)₊ are λ and λ(1−ε) for 0\textless ε\textless1. If {[}h{]} were compact it would be dominated by one of these cutdowns,\allowbreak{} contradicting the dimension inequality. Thus its label is Sλ,\allowbreak{} including λ=\allowbreak{}n.~Every actual map into Mₙ has slope ≤\allowbreak{}n.~For S∞ use the orthogonal diagonal sum of the maps 2⁻ʲφ₁,\allowbreak{} j≥\allowbreak{}1,\allowbreak{} with φ₁ as above for n=\allowbreak{}λ=\allowbreak{}1. It converges in the stabilized algebra because the tail norms tend uniformly to zero. It preserves orthogonality and its support trace is infinite. This proves the claimed ranges.
+
+\subsection{Integral even index and odd information}\hypertarget{integral-even-index-and-odd-information}{}\label{integral-even-index-and-odd-information}
+
+Use the orientation in the \href{main.pdf}{scalar obstruction}. In trace coordinates m+nθ the given Dirac index is n.~For λ=\allowbreak{}a+bη,\allowbreak{} λθ=\allowbreak{}c+dη,\allowbreak{} a compact arrow sends m+nθ to (am+cn)+(bm+dn)η. The target Dirac index on that transferred class is exactly bm+dn. Every supplied even index functional pulls back by this same K₀ matrix,\allowbreak{} and consecutive compact arrows multiply their matrices in the usual order. Freeness also identifies even K-homology here with Hom(K₀,\allowbreak{}ℤ). This uses the external Dirac orientation. The scalar-target APT group is zero. A concrete example takes θ=\allowbreak{}kη∈\allowbreak{}(0,\allowbreak{}1),\allowbreak{} k≥\allowbreak{}2,\allowbreak{} U↦\allowbreak{}uᵏ,\allowbreak{} V↦\allowbreak{}v. The homomorphism exists by the defining commutation relation,\allowbreak{} has λ=\allowbreak{}1 and transfers the oriented Rieffel projection to Dirac index k.
+
+The identity and the flip U↦\allowbreak{}U*,\allowbreak{} V↦\allowbreak{}V* have abstract label P1 and K₁ matrices I and −I. They give different WW classes. In fact,\allowbreak{} concrete subequivalence of their stabilizations on the common unit corner would give elements xⱼ in that corner with xⱼ*xⱼ→\allowbreak{}1 and xⱼ*ψ(a)xⱼ→\allowbreak{}φ(a). Take the compressions of the concrete witnesses to the unit corner to obtain these expressions. Their polar parts are isometries and hence unitaries in the finite corner,\allowbreak{} and differ from xⱼ by norm tending to zero. Approximate unitary equivalence would give identical K₁ actions,\allowbreak{} a contradiction. For the smooth shears U↦\allowbreak{}U,\allowbreak{} V↦\allowbreak{}UʲV,\allowbreak{} the same P1 therefore also allows different metric energy. With the two canonical derivations normalized by 2πi,\allowbreak{} summing the squared trace norms of the four derivatives of the images of U,\allowbreak{}V gives 4π²(j²+2).
+
+On all finite-slope arrows the group completion is (ℝ,\allowbreak{}+). Indeed addition of S1 identifies equal-slope labels in any group,\allowbreak{} and slopes provide the inverse identification with the group completion of ℝ₊. Since ℝ is divisible,\allowbreak{} every additive integer-valued functional on this monoid vanishes. Adding S∞ makes the group completion zero. Therefore a nonzero numerical pairing on compact arrows,\allowbreak{} for example evaluation of their action on a fixed Rieffel projection followed by a Dirac index,\allowbreak{} cannot extend additively over the soft arrows when that compact pairing is nonzero.
+
+\subsection{Dependencies and sources}\hypertarget{independent-checks-and-sources}{}\label{independent-checks-and-sources}
+
+The corner order embedding gives descent in the concrete order-zero theory; the unitary obstruction is computed directly. A second realization argument embeds the unitized cone trace-preservingly in the universal UHF algebra by Schafhauser's Theorem D and uses the interior of an infinite dimension-drop embedding into the Jiang--Su algebra. The proof above instead gives a single trace-preserving cone embedding with explicit scalar distribution. Essential hypotheses were checked against Corollary C,\allowbreak{} including its allowance for nonsimple sources and the strictly positive mass of the Lebesgue part. \href{https://arxiv.org/pdf/1702.01588}{APT I,\allowbreak{} §6} · \href{https://arxiv.org/abs/1602.02043}{BTZ,\allowbreak{} §2} · \href{https://arxiv.org/pdf/2307.06480}{Corollary C} · \href{https://arxiv.org/abs/0801.3858}{Lin} · \href{https://arxiv.org/abs/math/0112235}{Hadfield on Dirac indices} · \href{https://doi.org/10.4171/JNCG/75}{Mathai--Rosenberg on maps and energy}.
+
+\section{Countability of finite rotation receivers and the exact rational projective orbit}\hypertarget{result-countability-of-finite-rotation-receivers-and-the-exact-rational-projective-orbit}{}\label{result-countability-of-finite-rotation-receivers-and-the-exact-rational-projective-orbit}
+
+For any separable stably finite C*-algebra C,\allowbreak{} at most countably many irrational parameters α∈\allowbreak{}(0,\allowbreak{}1) have a nonzero compact element in the ordinary bivariant semigroup {[}{[}Cu(\(A_{α}\)),\allowbreak{}Cu(C){]}{]}. This holds without a faithful global trace,\allowbreak{} simplicity,\allowbreak{} exactness,\allowbreak{} or nuclearity of C. Conversely any countable collection of irrational rotation parameters has a common simple unital separable AF receiver admitting a fixed even Fredholm generator whose pullbacks realize all the prescribed even index classes of all those rotation algebras. Thus exactly continuum many separable stably finite receivers are needed if the family must supply nonzero compact arrows for every irrational parameter. A single receiver in this class cannot do so.
+
+For the simple AF algebra \(B_{θ}\) with K₀=\allowbreak{}(ℚ+ℚθ)⊕\allowbreak{}ℤ,\allowbreak{} strict rank order and unit (1,\allowbreak{}0),\allowbreak{} there is a precise formula. A nonzero compact arrow from \(A_{α}\) exists exactly when α and θ belong to the same PGL₂(ℚ) orbit under fractional-linear transformations. Whenever it exists,\allowbreak{} every integer-valued homomorphism on K₀(\(A_{α}\)),\allowbreak{} hence every even K-homology class,\allowbreak{} is realized by a compact arrow represented by an embedding into a finite corner and pullback of the fixed AF Fredholm generator. Neither the integer class nor the scale of a corner is prescribed by that projective orbit alone; the possible scales are given below.
+
+\subsection{Countability without global tracial assumptions}\hypertarget{countability-without-global-tracial-assumptions}{}\label{countability-without-global-tracial-assumptions}
+
+A compact bivariant arrow is a Cu morphism f.~Its value on {[}\(1_{A_{α}}\){]} is a nonzero compact element if f is nonzero: every source element is bounded by ∞{[}1{]},\allowbreak{} and taking increasing suprema would otherwise kill them all. By Brown--Ciuperca every compact element of a stably finite Cuntz semigroup is represented by a projection. Choose a projection p∈\allowbreak{}C⊗\allowbreak{}𝒦 representing f({[}1{]}). Every projection class in the source is bounded by a multiple of {[}1{]}. Its image is compact and lies under n{[}p{]},\allowbreak{} so it is equivalent to a subprojection of n copies of p.~The assignment therefore gives a unital positive group map K₀(\(A_{α}\))→\allowbreak{}K₀(p(C⊗\allowbreak{}𝒦)p). Equivalently restrict f to the ideal generated by its unit image,\allowbreak{} and use the full corner's Morita equivalence. \href{https://arxiv.org/abs/0811.0958}{Brown--Ciuperca} · \href{https://doi.org/10.1093/IMRN/RNY143}{APT}
+
+For each equivalence class of a nonzero projection in C⊗\allowbreak{}𝒦 select one corner and one normalized state on its ordered K₀. Such a state exists since the unital corner is stably finite,\allowbreak{} by the Blackadar--Handelman theorem (a normalized quasitrace suffices). K₀(\(A_{α}\)) with its unit and order is the ordered subgroup ℤ+αℤ⊂ℝ. The only normalized positive group functional on this group is inclusion,\allowbreak{} by squeezing a real number between rationals through integer multiples. Composing f₀ with the selected corner functional therefore places α in its K₀ range. The latter is countable,\allowbreak{} since the corner is separable. There are only countably many projection classes in the stabilization of a separable algebra: norm balls of radius less than one separate inequivalent projections,\allowbreak{} so one can assign countable dense approximants to representatives. The union of the chosen ranges is countable. This proves the first assertion even for abstract arrows which are initially given without embeddings. \href{https://ivv5hpp.uni-muenster.de/u/cuntz/Blackadar_and_Handelman-1.pdf}{Blackadar--Handelman} · \href{https://doi.org/10.4153/CJM-2004-042-x}{Pimsner--Voiculescu and rotation-algebra Fredholm pairings,\allowbreak{} as used in Hadfield}
+
+For a countable set E use D=\allowbreak{}\(span_{ℚ}\)(\{1\}∪\allowbreak{}E)⊂ℝ and the simple AF algebra \(B_{D}\) with ordered K₀=\allowbreak{}D⊕\allowbreak{}ℤ,\allowbreak{} unit (1,\allowbreak{}0),\allowbreak{} strict-rank order. Its integral even K-homology is ℤ by UCT,\allowbreak{} since Hom(D,\allowbreak{}ℤ)=\allowbreak{}0 and K₁=\allowbreak{}0; mark its generator given by the second coordinate. For a fixed α∈\allowbreak{}E and any h:K₀(\(A_{α}\))→\allowbreak{}ℤ,\allowbreak{} prescribe group map g↦\allowbreak{}(g,\allowbreak{}h(g)),\allowbreak{} with the trace equal to the rotation trace. It is strictly positive. The unit projection can be represented in \(B_{D}\)⊗\allowbreak{}𝒦 even when it has nonzero integral coordinate. In the resulting corner the positive trace-compatible invariant is realized by a unital embedding by the classification of embeddings. Pullback of the marked even class has index h and therefore is the desired full even class,\allowbreak{} since K₁(\(A_{α}\))=\allowbreak{}ℤ² is free. This embeds each rotation algebra with all its index pairings into a common marked \(B_{D}\) for any chosen countable E.
+
+\subsection{Exact projective criterion for a two-dimensional rank group}\hypertarget{exact-projective-criterion-for-a-two-dimensional-rank-group}{}\label{exact-projective-criterion-for-a-two-dimensional-rank-group}
+
+In general a nonzero compact arrow into \(B_{D}\) has scale r\textgreater0 in D. Positivity and uniqueness of the normalized source state force its rank coordinate to be g↦\allowbreak{}rg. Hence it is necessary that rα∈\allowbreak{}D as well. Conversely if r,\allowbreak{}rα∈\allowbreak{}D,\allowbreak{} each choice of h:K₀(\(A_{α}\))→\allowbreak{}ℤ gives a strictly positive map g↦\allowbreak{}(rg,\allowbreak{}h(g)),\allowbreak{} and the normalized trace on its unit corner pulls back to the rotation trace. As in the preceding construction one obtains an embedding with this action. For D=\allowbreak{}ℚ+ℚθ this means r=\allowbreak{}c+dθ and rα=\allowbreak{}a+bθ for rationals a,\allowbreak{}b,\allowbreak{}c,\allowbreak{}d.~Nonzero r and irrational α force a nonzero fractional-linear determinant. Conversely for a rational projective expression for α,\allowbreak{} take the denominator as r,\allowbreak{} changing signs together when needed to make it positive. This proves the equivalence. Arbitrarily small allowable scales follow by a positive rational rescaling.
+
+The distinction is visible even in the noncompact part. For each irrational α there are nonzero soft bivariant arrows into 𝒬,\allowbreak{} which has no nonzero compact arrow from that \(A_{α}\). For example let d be the unique normalized trace dimension on Cu(\(A_{α}\)). At strictly increasing positive real scales t set \(f_{t}\)(x) to be the soft element of Cu(𝒬) of rank t d(x) for x≠\allowbreak{}0 and set \(f_{t}\)(0)=\allowbreak{}0. These are generalized Cu maps. If x′≪x with x′ nonzero,\allowbreak{} d(x′) is finite: x is the supremum of its stable finite-corner approximants,\allowbreak{} bounded in rank one at a time. Since d(x)\textgreater0,\allowbreak{} at unequal scales s\textless t the images have strict rank comparison or finite-to-infinite comparison,\allowbreak{} giving \(f_{s}\)≺\(f_{t}\). A rapidly increasing parametrization realizes any finite positive limiting scale as a noncompact arrow with this soft endpoint. Thus the countability theorem is about compact bivariant arrows,\allowbreak{} and does not assert that ordinary bivariant Cu vanishes for all the other rotations.
+
+\begin{thebibliography}{99}
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel, \emph{Abstract bivariant Cuntz semigroups},
+International Mathematics Research Notices 2020, no.~17, 5342--5386.
+\url{https://doi.org/10.1093/imrn/rny143}.
+The theorem numbers used here are those of \url{https://arxiv.org/abs/1702.01588v2}.
+
+\bibitem{APTII}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups II}, preprint, version of 4 December 2024.
+\url{https://arxiv.org/abs/1811.08689v2}.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+Journal of Functional Analysis 277 (2019), 1061--1111.
+\url{https://doi.org/10.1016/j.jfa.2019.05.002}.
+
+\bibitem{MR}
+V.~Mathai and J.~Rosenberg, \emph{A noncommutative sigma-model},
+Journal of Noncommutative Geometry 5 (2011), 265--285.
+\url{https://doi.org/10.4171/JNCG/75}.
+The arithmetic existence criterion for homomorphisms is prior work.
+
+\bibitem{BC}
+N.~P.~Brown and A.~Ciuperca, \emph{Isomorphism of Hilbert modules over stably finite $C^*$-algebras},
+Journal of Functional Analysis 257 (2009), 332--339.
+\url{https://arxiv.org/abs/0811.0958}.
+See Theorem 3.5 and Corollary 3.6.
+
+\bibitem{Lin}
+H.~Lin, \emph{The range of approximate unitary equivalence classes of homomorphisms from AH-algebras},
+\url{https://arxiv.org/abs/0801.3858}.
+See Theorems 5.2 and 5.7 for the AH-source, tracial-rank-zero existence input.
+
+\bibitem{CGSTW}
+J.~R.~Carri\'on, J.~Gabe, C.~Schafhauser, A.~Tikuisis and S.~White,
+\emph{Classifying $*$-homomorphisms I: Unital simple nuclear $C^*$-algebras},
+\url{https://arxiv.org/abs/2307.06480v4}, 13 August 2026.
+See Theorem B, Corollary C, Remark 3.10 and Theorem 9.3.
+
+\bibitem{Hadfield}
+T.~Hadfield, \emph{K-homology of the rotation algebras},
+\url{https://arxiv.org/abs/math/0112235}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

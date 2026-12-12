@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\setlength{\parskip}{0.12em}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={Actual comparison-cost limits for finite families of angular bundles}}
+\title{Actual comparison-cost limits\\for finite families of angular bundles\\
+\large Radial support masks and exact diagonal endpoints}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Consider finitely many arbitrary complex vector bundles on connected
+finite CW complexes, localized in independent cone coordinates.
+In an injective unital diagonal tower with independent coordinate
+projections and point evaluations, we prove that every normalized
+actual free-padding cost has a finite limit. Neither simplicity nor
+convergence of coordinate-multiplicity frequencies is needed for
+this convergence. A large fixed free source rank turns the full-stage
+minimum into a decreasing normalized sequence; convergent point ranks
+then recover the coordinate-only cost. In a simple limit, these finitely
+many limits give exact ordinary order and ambient compact containment
+for the chosen finite bundle sums plus scalar classes. The ordinary
+inequality is attained for a noncompact source, whereas compact
+containment uses a strict inequality and a different support mask at
+equal cutoffs. We include the cone-frame and radial-reflection arguments
+needed to retain actual unstable bundle information. The limiting
+numbers are not evaluated in general, and the marked family is not
+claimed to exhaust the Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{Setup and the finite costs}
+
+Let \(Y_1,\ldots,Y_d\) be nonempty connected finite CW complexes and
+put \(X=\prod_{l=1}^d CY_l\).
+The cone radius in the \(l\)-th factor is \(r_l\in[0,1]\).
+Let \(E_l,F_l\) be actual complex vector bundles on \(Y_l\), of ranks
+\(e_l,f_l\), respectively. Zero bundles are permitted. Choose
+projection representatives in finite trivial bundles and define
+\begin{equation}\hypertarget{eq:fields}{}\label{eq:fields}
+ a_s=\bigoplus_{l=1}^d(r_l-s_l)_+E_l,\qquad
+ b_t=\bigoplus_{l=1}^d(r_l-t_l)_+F_l,\qquad
+ 0\le s_l,t_l<1.
+\end{equation}
+This notation denotes positive matrix fields. Multiplication by the
+radial coefficient and extension by zero make them continuous at the
+cone vertices.
+
+Fix a stage \(A_i=M_r(C(X))\) in an injective unital diagonal
+AH system, with limit \(A\). Write the later matrix sizes as
+\(r_j=rM_j\), where \(M_j\to\infty\). We assume that every composite
+from stage \(i\) is, up to unitary conjugacy, a diagonal sum of
+independent whole-\(X\) coordinate projections, with positive integer
+multiplicities \(n_{j,1},\ldots,n_{j,C_j}\), and constant evaluations
+at points of \(X\). Precisely, the relevant later base has a product
+factor \(X^{C_j}\), and these eigenmaps are its coordinate projections;
+any remaining nonempty compact factor is unused by the fields.
+Consequently restriction to a fixed point in that unused factor
+reflects their comparisons. Surjectivity of an arbitrary joint map
+onto \(X^{C_j}\) is not substituted for this product assumption.
+
+Let \(\sigma_j\) be the point-evaluation measure, normalized by \(M_j\):
+a constant eigenmap of multiplicity \(m\) at \(x\) contributes
+\((m/M_j)\delta_x\). An old constant remains constant after every
+later map, retaining its normalized mass. Thus
+\begin{equation}\hypertarget{eq:TV}{}\label{eq:TV}
+ \sigma_j\le\sigma_k\quad(j\le k),\qquad
+ \sigma_j(X)\le1,\qquad
+ \|\sigma-\sigma_j\|\longrightarrow0
+\end{equation}
+for a finite positive measure \(\sigma\). Indeed the increasing
+measures have a measure supremum of mass at most one, and the norm
+of their positive difference is the difference of their masses.
+No multiplicity-frequency limit is used here.
+
+For \(J\subseteq\{1,\ldots,d\}\), set \(F_l^J=0\) if \(l\in J\)
+and \(F_l^J=F_l\) otherwise. On the independent coordinate product put
+\begin{equation}\hypertarget{eq:coordinate}{}\label{eq:coordinate}
+ A_j=\bigoplus_{h,l}n_{j,h}(r_{h,l}E_l),\qquad
+ B_j^J=\bigoplus_{h,l}n_{j,h}(r_{h,l}F_l^J),
+\end{equation}
+where multiplication by \(n\) means direct sum, not tensor power.
+Define
+\begin{equation}\hypertarget{eq:q}{}\label{eq:q}
+ q_j(J)=\min\{q\in\Z_{\ge0}:[A_j]\le[B_j^J]+q[1]\}.
+\end{equation}
+All classes are in the stabilized Cuntz semigroup. The minimum is
+finite: each \(E_l\) embeds in a fixed finite trivial bundle, and its
+radial pullback embeds in the corresponding global free module.
+The adjective \emph{actual} distinguishes this cost from stable geometric
+dimension: no passage to virtual bundles has been made. It does not
+identify arbitrary Cuntz comparison with an embedding of the entire
+uncut Hilbert module.
+
+Our analytic inputs are the Hilbert-module description of Cuntz
+comparison, spectral-cutoff approximation, and continuity of \(\Cu\)
+from Coward--Elliott--Ivanescu \cite[Sections 1--2 and Appendix 6]{CEI}.
+We prove the geometric reductions used below.
+
+\section{Free frames and radial cutoffs}
+
+For a positive field \(c\), write \(H_c\) for its Hilbert module.
+A Cuntz comparison supplies isometric embeddings of compactly
+contained source cutoffs into the target; an embedding of the
+entire source is not required.
+
+\begin{lemma}[Common free frame]\hypertarget{lem:frame}{}\label{lem:frame}
+Let \(Z\) be compact and let \(\alpha,\beta\) be stabilized positive
+fields on \(Z\). On \(CZ\), with cone radius \(r\), one has
+\begin{equation}\hypertarget{eq:frame}{}\label{eq:frame}
+ [r\alpha]+L[1]\le[r\beta]+D[1]
+ \quad\Longleftrightarrow\quad
+ D\ge L\ \hbox{ and }\
+ [\alpha]\le[\beta]+(D-L)[1]
+\end{equation}
+for nonnegative integers \(L,D\).
+\end{lemma}
+\begin{proof}
+Evaluation at the vertex gives \(D\ge L\).
+Choose a compactly contained source cutoff, retaining its full free
+\(L\)-summand and a prescribed sufficiently small cutoff of \(\alpha\)
+at radius one. Its isometric image contains an orthonormal \(L\)-frame.
+On the radial cylinder, regard this frame in the fixed Hilbert
+\(C(Z)\)-module \(H_\beta\oplus C(Z)^D\).
+Its finite-rank range projections form a norm-continuous path.
+At radius zero the frame is a constant frame in the free \(D\)-part.
+Nearby projections are unitarily conjugate; a finite subdivision of
+the parameter interval therefore identifies their orthogonal
+complements. At radius zero this complement is
+\(H_\beta\oplus C(Z)^{D-L}\). At radius one it contains the chosen
+source cutoff of \(\alpha\). Taking all such cutoffs proves the
+right-hand comparison.
+
+Conversely, embed each base source cutoff in
+\(H_\beta\oplus C(Z)^{D-L}\), pull it radially over the positive cone,
+and extend the images of vanishing source sections by zero at the
+vertex. The maps have norm one, so this extension is continuous.
+Adjoin the identity on the common free frame and take source
+suprema. This proves the converse.
+\end{proof}
+
+A finite product of compact cones is itself a cone, with radius
+\(\rho=\max r_l\) and compact link \(\max r_l=1\). Homogeneous
+external fields are \(\rho\alpha,\rho\beta\) on this link.
+Lemma \ref{lem:frame} consequently implies that the least excess
+global free target rank is independent of every common global free
+source rank. This is a statement about nonvanishing global free
+columns, not ordinary angular stabilization.
+
+\begin{lemma}[Limits of radial pullbacks]\hypertarget{lem:reflection}{}\label{lem:reflection}
+A point-norm limit of homomorphisms that reflect Cuntz comparison
+also reflects Cuntz comparison. In particular, an endpoint-preserving
+radial collapse of a cone, or a product of such collapses, has an
+order-reflecting pullback.
+\end{lemma}
+\begin{proof}
+Suppose \(\varphi_n\to\varphi\) in point norm and
+\(\varphi(a)\precsim\varphi(b)\).
+For any small \(\delta>0\), fix a finite comparison witness \(v\)
+with \(\|\varphi(a)-v\varphi(b)v^*\|<\delta\).
+For large \(n\), the same witness has error less than \(2\delta\)
+for \(\varphi_n(a),\varphi_n(b)\); the target error is bounded by
+\(\|v\|^2\|\varphi_n(b)-\varphi(b)\|\).
+The usual cutoff comparison and order reflection give
+\((a-2\delta)_+\precsim b\), with an arbitrarily small harmless
+increase of \(2\delta\) if needed. Let \(\delta\downarrow0\).
+
+For \(h_t(r)=(r-t)_+/(1-t)\), the maps
+\[
+ h_{t,n}(r)=(1-n^{-1})h_t(r)+n^{-1}r
+\]
+are increasing homeomorphisms of \([0,1]\), preserving both
+endpoints and converging uniformly to \(h_t\).
+Their cone pullbacks are isomorphisms. The same holds for finite
+products, proving the last assertion.
+\end{proof}
+
+\begin{lemma}[Exact support mask]\hypertarget{lem:mask}{}\label{lem:mask}
+For the independent coordinate fields at stage \(j\), the least
+excess global free target rank in the comparison of \(a_s\) with
+\(b_t\) is
+\begin{equation}\hypertarget{eq:mask}{}\label{eq:mask}
+ q_j(J(s,t)),\qquad J(s,t)=\{l:s_l<t_l\}.
+\end{equation}
+This holds with every common global free summand.
+A factor with \(E_l=0\) may be removed from the mask.
+\end{lemma}
+\begin{proof}
+First suppose all target cutoffs are zero. A positive source cutoff
+\(s<1\) can be removed without changing the cost. For
+\(\varepsilon_n\downarrow0\), choose an increasing radial
+homeomorphism \(g_n\) that maps \(\varepsilon_n\) to \(s\) and is
+affine on \([\varepsilon_n,1]\). Then
+\[
+ (g_n(r)-s)_+
+   =(1-s)\frac{(r-\varepsilon_n)_+}{1-\varepsilon_n}
+   \longrightarrow (1-s)r
+\]
+uniformly. A positive radial coefficient \(g_n(r)\) in the target
+has the same nonzero support as \(r\), hence gives the same target
+Cuntz class. Pull back a proposed comparison and pass to source
+cutoffs in the limit. This proves necessity for the uncut source;
+sufficiency follows from the source inclusion. Do this independently
+in every coordinate, leaving all free columns fixed.
+
+For \(s_l\ge t_l\), the pair in that coordinate is, up to positive
+scalar multiples, the pullback under \(h_{t_l}\) of a pair with
+target cutoff zero and source cutoff
+\((s_l-t_l)/(1-t_l)\). Lemma \ref{lem:reflection} and the preceding
+argument prove the ordered-cut assertion.
+
+For \(s_l<t_l\), choose \(s_l<c_l<t_l\) and restrict the entire
+cone radius to \([0,c_l]\). Its target vanishes everywhere.
+After rescaling, the source is a positive multiple of
+\((u-s_l/c_l)_+E_l\). Ordered-cut reflection, with target zero,
+then gives necessity of replacing \(F_l\) by zero. Conversely,
+use the ordered-cut construction for the pair with that target
+omitted, and add the omitted target afterwards. The restrictions
+are independent over all coordinates, giving \eqref{eq:mask}.
+
+If \(E_l=0\), restrict the corresponding target-only cone to its
+vertex to discard that target without changing any other field.
+The reverse implication adds it back. Its mask status is therefore
+irrelevant.
+\end{proof}
+
+These arguments also explain why the finite-stage Cuntz costs retain
+unstable bundle information. No cancellation theorem for bundles on
+the growing product was used. The cone-frame and ordered-cut
+principles were developed for specific torsion fields in
+\cite{Three,RankTwo}; they are reproduced here to make the present
+application independent of those particular bundles.
+
+\section{Convergence without frequency assumptions}
+
+\begin{theorem}\hypertarget{thm:limit}{}\label{thm:limit}
+For every mask \(J\), the finite limit
+\begin{equation}\hypertarget{eq:L}{}\label{eq:L}
+ L_J=\lim_{j\to\infty}\frac{q_j(J)}{M_j}
+\end{equation}
+exists. Its existence requires neither simplicity of \(A\) nor
+convergence of coordinate-multiplicity frequencies.
+If \(e_l\ge f_l^J\) for every \(l\), the sequence \(q_j(J)/M_j\)
+itself is nonincreasing.
+\end{theorem}
+\begin{proof}
+Use zero cutoffs and the masked target \(b_0^J\) at stage \(i\).
+Let \(c_j,d_j^J\) be the ranks of the constant blocks of the source
+and this masked target at stage \(j\). They satisfy
+\begin{equation}\hypertarget{eq:point-ranks}{}\label{eq:point-ranks}
+ \frac{c_j}{M_j}=
+ \int_X\sum_l e_l\one_{\{r_l>0\}}\,d\sigma_j,\qquad
+ \frac{d_j^J}{M_j}=
+ \int_X\sum_{l\notin J}f_l\one_{\{r_l>0\}}\,d\sigma_j.
+\end{equation}
+Choose an integer \(P>\sum_l f_l\). Let \(m_j\) be the least
+nonnegative integer for
+\[
+ [\phi_{i,j}(a_0)]+PM_j[1]
+ \le [\phi_{i,j}(b_0^J)]+m_j[1].
+\]
+The constant positive blocks are Cuntz equivalent to free
+projections of their ranks. Evaluation at the simultaneous
+coordinate vertex forces
+\(d_j^J+m_j\ge c_j+PM_j\). Lemma \ref{lem:frame}
+then gives the exact identity
+\begin{equation}\hypertarget{eq:m}{}\label{eq:m}
+ m_j=q_j(J)+c_j+PM_j-d_j^J.
+\end{equation}
+There is no omitted positive part:
+\(d_j^J\le M_j\sum_l f_l<PM_j\).
+
+For \(k\ge j\), a unital connecting map sends a constant rank-one
+projection to a constant projection of rank \(N=M_k/M_j\).
+A minimizing comparison therefore propagates to \(m_k\le Nm_j\).
+Thus \(m_j/M_j\) decreases to a finite nonnegative limit.
+By \eqref{eq:TV}, both integrals in \eqref{eq:point-ranks}
+converge, including at atoms. Subtraction in \eqref{eq:m}
+proves \eqref{eq:L}; explicitly,
+\[
+ L_J=\lim_j\frac{m_j}{M_j}-P
+ -\int_X\sum_l(e_l-f_l^J)\one_{\{r_l>0\}}\,d\sigma.
+\]
+This expression is independent of the auxiliary choice of \(P\).
+If every \(e_l-f_l^J\ge0\), the normalized point-rank difference
+in \eqref{eq:m} increases. Subtracting it from the decreasing
+sequence \(m_j/M_j\) proves the additional monotonicity.
+\end{proof}
+
+There are only finitely many masks. They need not have distinct
+costs. Removing more target factors cannot improve comparison, so
+\begin{equation}\hypertarget{eq:monotone-mask}{}\label{eq:monotone-mask}
+ J\subseteq K\quad\Longrightarrow\quad
+ q_j(J)\le q_j(K),\qquad L_J\le L_K.
+\end{equation}
+Zero source or zero target factors can be omitted from the effective
+mask set. The theorem is a convergence statement for actual
+comparison minima; it is not a method for evaluating them.
+
+\section{The point measure and scalar classes}
+
+For the rest of the paper assume that \(A\) is simple.
+\begin{lemma}\hypertarget{lem:support}{}\label{lem:support}
+The measure \(\sigma\) has full support on \(X\). Consequently,
+with \(\mu_l(u)=\sigma(\{r_l>u\})\), one has
+\begin{equation}\hypertarget{eq:bands}{}\label{eq:bands}
+ \mu_l(u)-\mu_l(u+\varepsilon)>0,\qquad
+ \mu_l(u+\varepsilon)\longrightarrow\mu_l(u)
+\end{equation}
+for \(0\le u<1\), sufficiently small \(\varepsilon>0\), and
+\(\varepsilon\downarrow0\), respectively.
+\end{lemma}
+\begin{proof}
+If a nonempty open subset had zero \(\sigma\)-mass, choose a
+nonzero positive scalar function supported there and vanishing at
+some other point of \(X\). Every constant branch annihilates it.
+Independence allows every coordinate branch simultaneously to take
+a zero value, so the function's image has a zero fiber at every
+later stage. Its nonzero image in the simple injective limit is
+full. Finitely many conjugates therefore dominate a positive
+multiple of the unit. Approximate these conjugates at a late stage,
+retaining a positive lower bound; this contradicts the zero fiber.
+Thus \(\sigma\) has full support.
+
+Each open band \(u<r_l<u+\varepsilon<1\) is nonempty, which gives
+the strict loss. Continuity from below for the sets
+\(\{r_l>u+\varepsilon\}\) gives the second assertion. The strict
+inequality at the cutoff is retained, so atoms cause no difficulty.
+\end{proof}
+
+Let \(\Lambda=\bigcup_{j\ge i}(rM_j)^{-1}\Z\).
+For \(a\in\Lambda_+\), let \(p_a\) be the scalar projection class
+with normalized trace \(a\). For a finite real \(a>0\), set
+\[
+ \beta_a=\sup\{p_c:c\in\Lambda,\ 0\le c<a\},\qquad
+ \beta_0=p_0=0.
+\]
+The group \(\Lambda\) is dense because \(M_j\to\infty\).
+The type of a scalar is retained: \(p_a\) is compact, whereas
+\(\beta_a\) is not compact for \(a>0\).
+
+Fix scalar classes \(\lambda,\nu\) of finite values \(a,b\), and put
+\begin{equation}\hypertarget{eq:UV}{}\label{eq:UV}
+ U=[\phi_{i,\infty}(a_s)]+\lambda,\qquad
+ V=[\phi_{i,\infty}(b_t)]+\nu.
+\end{equation}
+Their numerical comparison budget is
+\begin{equation}\hypertarget{eq:budget}{}\label{eq:budget}
+ \mathcal B(U,V)=
+ r(b-a)+\sum_l f_l\mu_l(t_l)-\sum_l e_l\mu_l(s_l).
+\end{equation}
+Every original target point term remains in this formula, including
+those with a reversed coordinate support. Only the coordinate
+fields are omitted by the mask. The masked point ranks in
+\eqref{eq:point-ranks} belonged to the separate convergence proof
+for a different fixed-stage target.
+
+\begin{lemma}\hypertarget{lem:compact}{}\label{lem:compact}
+The element \(U\) is compact if and only if every \(E_l=0\)
+and \(\lambda\) is a projection class. The analogous statement
+holds for \(V\).
+\end{lemma}
+\begin{proof}
+An AH limit has traces; at stage \(i\), the probability measure
+of any normalized trace dominates every \(\sigma_j\), and hence
+\(\sigma\). If some \(e_l>0\), increasing its cutoff loses at
+least
+\[
+ \frac{e_l}{r}\bigl(\mu_l(s_l)-\mu_l(s_l+\varepsilon)\bigr)>0
+\]
+in dimension value for every trace. A positive soft scalar similarly
+has strictly smaller projection approximants. The usual increasing
+spectral and scalar approximations therefore never attain \(U\)
+when either noncompact contribution is present. Compactness would
+force such attainment. Conversely a scalar projection is compact.
+\end{proof}
+
+\section{Exact ordinary order and ambient compact containment}
+
+\begin{theorem}\hypertarget{thm:order}{}\label{thm:order}
+For the elements in \eqref{eq:UV}, if \(U\) is compact and
+\(V\) is noncompact, then
+\begin{equation}\hypertarget{eq:compact-source}{}\label{eq:compact-source}
+ U\le V\quad\Longleftrightarrow\quad \mathcal B(U,V)>0.
+\end{equation}
+In every other case,
+\begin{equation}\hypertarget{eq:order}{}\label{eq:order}
+ U\le V\quad\Longleftrightarrow\quad
+ \mathcal B(U,V)\ge L_{J(s,t)},\qquad
+ J(s,t)=\{l:s_l<t_l\}.
+\end{equation}
+If \(V\) is compact, then \(U\ll V\) exactly when \(U\le V\).
+If \(V\) is noncompact, then
+\begin{equation}\hypertarget{eq:wb}{}\label{eq:wb}
+ U\ll V\quad\Longleftrightarrow\quad
+ \mathcal B(U,V)>L_{J^+(s,t)},\qquad
+ J^+(s,t)=\{l:s_l\le t_l\}.
+\end{equation}
+The relation \(\ll\) is the ambient relation in \(\Cu(A)\).
+\end{theorem}
+\begin{proof}
+We first prove ordinary necessity for a noncompact source.
+Approximate \(U\) by raising each nonzero source cutoff a small
+\(\varepsilon\) and replacing a positive soft source scalar by a
+projection \(p_{a'}\) with \(a'<a\); retain a compact scalar exactly.
+Reserve the intermediate cutoff \(\varepsilon/2\) as a compact-
+containment margin. If only the scalar changes, use two strictly
+intermediate scalar projection values instead.
+Choose \(\varepsilon\) below all positive differences \(t_l-s_l\).
+The comparison mask is then \(J(s,t)\); equality coordinates
+remain ordered.
+
+The continuity theorem for \(\Cu\) \cite[Theorem 2]{CEI} reflects
+the smaller source comparison to a finite stage. A soft target
+scalar can first be approximated by a projection of value \(b'\le b\);
+a compact target scalar is retained. Passing to a sufficiently
+late stage makes all scalar projection ranks integral. At every
+subsequent stage the excess free budget, divided by \(M_j\), is
+\begin{equation}\hypertarget{eq:finite-budget}{}\label{eq:finite-budget}
+ r(b'-a')+
+ \int_X\left(\sum_lf_l\one_{\{r_l>t_l\}}
+ -\sum_le_l\one_{\{r_l>s_l+\varepsilon\}}\right)d\sigma_j.
+\end{equation}
+The simultaneous-vertex rank condition, Lemma \ref{lem:frame}
+and Lemma \ref{lem:mask} bound this below by
+\(q_j(J(s,t))/M_j\).
+Let \(j\to\infty\), use \(b'\le b\), and then let
+\(\varepsilon\downarrow0\) and \(a'\uparrow a\).
+Equations \eqref{eq:TV}, \eqref{eq:L} and \eqref{eq:bands}
+give the necessary inequality in \eqref{eq:order}.
+
+Conversely, suppose that inequality holds and \(U\) is noncompact.
+Every one of the preceding cofinal source approximants supplies
+strictly positive limiting slack. If a field is nonzero, this is
+the radial-band loss in \eqref{eq:bands}; otherwise a positive
+soft scalar supplies \(r(a-a')>0\). Choose a sufficiently close
+projection approximation of a soft target scalar to retain some
+of this slack. At all sufficiently late stages it exceeds the
+errors in both \(q_j(J)/M_j\to L_J\) and the point-measure
+budget. Thus the exact finite minimum \(q_j(J)\), with the
+common-free and mask lemmas, gives comparison of this source
+approximant. Taking its supremum proves \(U\le V\).
+This includes equality at the threshold in \eqref{eq:order}.
+
+A compact source is a scalar projection. If the target is
+noncompact, compactness puts it below a smaller target
+approximant. Such an approximant loses strictly positive
+budget: either a radial cutoff is increased or a positive
+soft scalar is decreased. Its comparison has zero coordinate
+cost because the nonfree source is zero. Finite-stage reflection
+therefore gives \(\mathcal B(U,V)>0\).
+Conversely this strict inequality gives a sufficiently late
+positive free budget and the comparison, again with coordinate
+cost zero. This proves \eqref{eq:compact-source}.
+Two compact elements are scalar projections and compare by
+their values; this agrees with \eqref{eq:order}.
+
+If \(V\) is compact, \(U\le V\ll V\) is equivalent to \(U\ll V\).
+Suppose now that \(V\) is noncompact. Take cofinal target
+approximants by raising each nonzero target cutoff a small
+\(\delta\) and replacing a positive soft scalar by a smaller
+projection. They are compactly contained in \(V\). Once
+\(\delta\) is smaller than every positive \(s_l-t_l\),
+the comparison mask against these approximants is \(J^+(s,t)\).
+A mask on a zero target does nothing. If \(E_l=0\), its
+target-only coordinate does not affect the cost, by
+Lemma \ref{lem:mask}.
+
+Every target approximant loses a strictly positive total
+budget, by noncompactness and \eqref{eq:bands}.
+If \(U\ll V\), one of them dominates \(U\); ordinary
+necessity then gives the strict inequality in \eqref{eq:wb}.
+Conversely a strict gap in \eqref{eq:wb} survives at a
+sufficiently close target approximant. Equations
+\eqref{eq:compact-source}--\eqref{eq:order} put \(U\)
+below it, so \(U\ll V\) in the full Cuntz semigroup.
+The argument includes the zero scalar and zero-bundle cases.
+\end{proof}
+
+\section{Scope and attribution}
+
+The convergence proof isolates a general elementary mechanism:
+a full-stage comparison minimum decreases after normalization
+under unital maps, while the constant branches have convergent
+normalized ranks. The common-free cone lemma makes the
+subtraction exact. This extends the single-family actual-cost
+argument in \cite[Section 10]{RankTwo} to finitely many arbitrary
+angular bundles and all support masks.
+The earlier inherited papers \cite{OldCone,OldCost} already
+establish normalized stable geometric-dimension costs, global
+bundle subadditivity and constant-branch total-variation limits;
+those antecedents are not claimed anew.
+
+The radial localization is rooted in the construction of Toms
+\cite[pp.\ 1035--1036 and Lemma 5.1]{Toms}. The coordinate-plus-point
+diagonal setting is developed further by Elliott--Li--Niu
+\cite{ELN}. For general commutative Hilbert modules,
+Robert--Tikuisis \cite{RT} shows why rank-stratum data alone
+need not settle higher-dimensional gluing. No such classification
+is assumed here.
+
+The theorem leaves a finite collection of actual numbers \(L_J\)
+for each chosen bundle family. Known geometric or Chern
+calculations may evaluate them in particular sectors.
+The remaining torsion and embedding costs are not numerically
+resolved by their existence. Arbitrary positive fields with
+additional rank-stratum gluing, arbitrary sums with differing
+cutoffs on one angular factor, and the full Cuntz semigroups
+in Problems 16.1--16.2 are outside the asserted computation.
+The selected families are marked data; no claim is made that
+an unmarked algebra isomorphism preserves them.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0.2em}
+\bibitem{CEI}
+K.~T. Coward, G.~A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for \(C^*\)-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{ELN}
+G.~A. Elliott, C. Li, and Z. Niu,
+\emph{Remarks on Villadsen algebras},
+J. Funct. Anal. \textbf{287} (2024), 110547.
+\href{https://doi.org/10.1016/j.jfa.2024.110547}{doi:10.1016/j.jfa.2024.110547}.
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert \(C^*\)-modules over a commutative \(C^*\)-algebra},
+Proc. London Math. Soc. \textbf{102} (2011), 229--256.
+\href{https://doi.org/10.1112/plms/pdq017}{doi:10.1112/plms/pdq017}.
+\bibitem{Toms}
+A.~S. Toms,
+\emph{On the classification problem for nuclear \(C^*\)-algebras},
+Ann. of Math. \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+\bibitem{Three}
+Gardella--Perera Section 16 research program,
+\emph{Three independent localized unitary torsion fields:
+One free target coordinate, secondary coherence, and radial reflection},
+companion preprint, 6 November 2026, Sections 2--4.
+Complete source and proof are preserved in the cumulative research archive.
+\bibitem{RankTwo}
+Gardella--Perera Section 16 research program,
+\emph{Rank-two bundles and localized comparison on three two-spheres:
+Local clutching, four-field buffers and actual cost limits},
+seventeen-page companion revision, 6 November 2026, Sections 5 and 10.
+Complete source and proof are preserved in the cumulative research archive.
+\bibitem{OldCone}
+Gardella--Perera Section 16 research program,
+\emph{Asymptotic geometric dimension and projection cones:
+The entire algebraic Cuntz subsemigroup of diagonal AH limits},
+prior research manuscript, 5 November 2026, Section 1.
+\bibitem{OldCost}
+Gardella--Perera Section 16 research program,
+\emph{Asymptotic bundle embedding costs:
+A stable reduction and an exact obstruction invisible to ordinary
+Chern classes}, prior research manuscript, 5 November 2026,
+Sections 1 and 4.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

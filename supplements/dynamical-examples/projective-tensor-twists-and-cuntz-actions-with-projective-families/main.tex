@@ -1,0 +1,865 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{needspace}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{KK}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\JZ}{\mathcal Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Projective matrix twists of tensor-permutation actions\\
+\large Strongly outer families with identical Cuntz actions}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute a pair of strongly outer actions of the Klein four group
+on the same simple, separable, nuclear, stably finite, Jiang--Su stable
+C*-algebra. Their induced actions on the Cuntz semigroup coincide
+for every group element. Both crossed products have seven extreme
+traces, but their compact \(K_0\)-groups have ranks \(16\) and \(10\).
+We give their complete trace-paired Cuntz semigroups, the order units,
+and the maps induced by coefficient inclusion. More generally, regular
+elementary-abelian permutation actions with different projective matrix
+heads give arbitrarily large finite families on one common source:
+all induced Cuntz actions agree, whereas an explicit closed formula
+gives pairwise distinct crossed-product \(K_0\)-ranks.
+Strong outerness is proved directly in every invariant-trace
+GNS von Neumann algebra. The calculation combines
+a specified tensor-power equivariant \(KK\)-equivalence with a
+projective matrix head; the resulting finite model has projective
+stabilizer representation blocks. The projective-inner mechanism and
+the use of Pauli matrices are classical and already occur in the
+inherited research archive. The contribution here is their explicit
+tensor-permutation calculation in a common strongly outer system,
+including all trace normalizations.
+\end{abstract}
+
+\section{The common source and the two actions}
+
+Choose a unital simple separable nuclear Jiang--Su stable algebra
+\(A_{00}\) with invariant
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+\bigl(K_0(A_{00}),K_0(A_{00})^+,[1]\bigr)
+=\bigl(\Z^2,\{0\}\cup\Z_{>0}^2,(1,1)\bigr),
+\qquad K_1(A_{00})=0,
+\end{equation}
+and two extreme traces \(\tau_0,\tau_1\) paired by coordinate evaluation.
+The range theorem \cite[Theorem 2.8]{EGLN} supplies such an algebra as
+an inductive limit of subhomogeneous algebras. In particular it belongs
+to the bootstrap class. Put
+\[
+D=\bigotimes_{j\in\N}\JZ,\qquad A_0=A_{00}\otimes D.
+\]
+This preserves the displayed invariant, while retaining explicitly
+located remote uniquely tracial tensor factors.
+
+Let \(G=(\Z/2)^2\) act on its four elements by translation. Label the
+four tensor positions by \(G\), and define
+\[
+B=A_0^{\otimes G}\otimes\JZ,\qquad A=B\otimes M_2.
+\]
+The action \(\alpha\) permutes the four \(A_0\) factors and fixes the
+last \(\JZ\). Let
+\[
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\qquad \pi(a,b)=X^aZ^b.
+\]
+Then
+\begin{equation}\hypertarget{eq:cocycle}{}\label{eq:cocycle}
+\pi(g)\pi(h)=\omega(g,h)\pi(g+h),\qquad
+\omega((a,b),(c,d))=(-1)^{bc}.
+\end{equation}
+We consider the genuine actions on the same algebra \(A\)
+\begin{equation}\hypertarget{eq:actions}{}\label{eq:actions}
+\gamma_g=\alpha_g\otimes\id_{M_2},\qquad
+\beta_g=\alpha_g\otimes\Ad\pi(g).
+\end{equation}
+The scalar multiplier in \eqref{eq:cocycle} disappears under conjugation.
+Write \(E_\gamma=A\rtimes_\gamma G\) and \(E_\beta=A\rtimes_\beta G\).
+For this finite group full and reduced crossed products agree.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The actions \(\gamma\) and \(\beta\) are strongly outer and satisfy
+\[
+\Cu(\gamma_g)=\Cu(\beta_g)\quad(g\in G).
+\]
+Their crossed products are simple, separable, nuclear, stably finite,
+and Jiang--Su stable. Each has precisely seven extreme traces, but
+\[
+K_0(E_\gamma)\cong\Z^{16},\qquad
+K_0(E_\beta)\cong\Z^{10},\qquad
+K_1(E_\gamma)=K_1(E_\beta)=0.
+\]
+In particular \(\Cu(E_\gamma)\) and \(\Cu(E_\beta)\) are not isomorphic.
+Their full ordered Cuntz semigroups and coefficient-inclusion maps
+are given in Theorems~\ref{thm:cu} and~\ref{thm:inclusion}.
+\end{theorem}
+
+We establish the assertions together with their exact normalizations.
+Put \(\Omega=\{0,1\}^{G}\), identifying a word with the subset of
+positions at which its value is one. Natural torsion-free K\"unneth
+\cite[Theorem 2.14]{Schochet} gives
+\[
+K_0(A)=\Z^\Omega,\qquad K_1(A)=0,\qquad
+[1_A]=(2,\ldots,2).
+\]
+The normalized trace pairing in these coordinates is evaluation
+divided by two. Its order is strict coordinate positivity, as follows
+from strict comparison. The group acts by word permutations.
+Every nonidentity translation moves a singleton word, so its
+automorphism has nontrivial \(K_0\)-action and is outer.
+The same holds after the projective head, whose automorphisms are
+inner. Inner automorphisms act trivially on \(\Cu\), proving the
+asserted literal equality of the induced actions.
+
+Kishimoto's theorem \cite[Theorem 3.1]{Kishimoto} gives simplicity
+of both crossed products. Nuclearity is preserved by a finite-group
+crossed product. Writing \(E_{\id}=E_\gamma\) and
+\(E_{\Ad\pi}=E_\beta\), the fixed final factor gives
+\[
+E_\delta\cong
+\bigl((A_0^{\otimes G}\otimes M_2)
+\rtimes_{\mathrm{perm}\otimes\delta}G\bigr)\otimes\JZ,
+\qquad \delta=\id,\Ad\pi,
+\]
+so Jiang--Su stability is immediate. Invariant traces extend faithfully
+through the canonical expectation; therefore these algebras are stably
+finite. The results of R{\o}rdam \cite{Rordam} provide stable rank one
+and strict comparison. We do not infer these regularity properties
+from the equality of the induced Cuntz actions.
+
+\section{The common trace simplex}
+
+The sixteen extreme traces on \(A\) are the product traces
+\(\tau_\eta\), \(\eta\in\Omega\), with normalized trace on \(M_2\).
+Here is an elementary justification of the tensor assertion. A trace
+on \(A_{00}\otimes C\), evaluated at a positive element of \(C\), gives
+a positive tracial functional on \(A_{00}\). Its unique decomposition
+along \(\tau_0,\tau_1\) gives two positive tracial functionals on \(C\).
+Iteration gives precisely the product trace cone. The uniquely tracial
+factors do not change it.
+
+Let \(\mathcal V=G\backslash\Omega\). The invariant trace simplex has
+vertices
+\begin{equation}\hypertarget{eq:orbittrace}{}\label{eq:orbittrace}
+\tau_v=\frac1{d_v}\sum_{\eta\in v}\tau_\eta,\qquad d_v=|v|.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:traces}{}\label{lem:traces}
+Every invariant trace on \(A\) has exactly one extension to either
+crossed product. The extension is its composition with the canonical
+expectation.
+\end{lemma}
+\begin{proof}
+Fix \(g\ne e\) and a position \(i\) moved by \(g\). Choose a nonscalar
+unitary \(v\in\JZ\), and put
+\(\theta=|\tau_{\JZ}(v)|^2<1\). Faithfulness of the trace gives the
+strict inequality. Let \(v_{i,j}\) be its copy at remote site \(j\)
+of \(D\) in position \(i\), and set
+\[
+x_j=v_{i,j}^*v_{g(i),j}.
+\]
+Let \(\mu\) be a crossed-product trace and \(\tau=\mu|_A\).
+For a coefficient \(a\) with finite tensor support and sufficiently
+remote \(j\), traciality gives
+\[
+\mu(aU_g)=\mu(v_{i,j}^*aU_gv_{i,j})=\mu(a x_jU_g).
+\]
+This identity is valid for both actions: the remote unitaries commute
+with the whole matrix head.
+Every product trace has
+\(\tau_\eta(x_j)=\theta\) and
+\(\tau_\eta(x_j^*x_k)=\theta^2\) for \(j\ne k\).
+Hence every trace has the same identities. For the average \(z_N\)
+of \(N\) remote \(x_j\),
+\[
+\|z_N-\theta1\|_{2,\tau}^2=\frac{1-\theta^2}{N}.
+\]
+Cauchy--Schwarz therefore gives
+\(\mu(aU_g)=\theta\mu(aU_g)\), and this coefficient is zero.
+Density handles arbitrary \(a\). Thus all nonidentity Fourier
+coefficients vanish, proving uniqueness.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:strong}{}\label{prop:strong}
+Both actions are strongly outer: for every nonidentity \(g\) and
+every \(g\)-invariant tracial state, the normal extension of the
+automorphism to the trace GNS von Neumann algebra is outer.
+The same assertion holds for any finite projective matrix head
+and any faithful tensor permutation with the remote factors above.
+\end{proposition}
+\begin{proof}
+Fix such a trace \(\tau\), and write
+\(M=\pi_\tau(A)''\). Invariance extends the automorphism normally
+to this finite von Neumann algebra. Choose the moved position \(i\),
+the unitary \(v\), and \(\theta<1\) as in Lemma~\ref{lem:traces}.
+For every trace, the product-trace decomposition gives
+\[
+\|\beta_g(v_{i,j})-v_{i,j}\|_{2,\tau}^2
+=\|v_{g(i),j}-v_{i,j}\|_{2,\tau}^2=2-2\theta>0.
+\]
+The identical formula holds for any inner matrix head.
+
+Suppose that a unitary \(W\in M\) implements the extension.
+Kaplansky density, followed by norm approximation in \(A\), gives
+a finite-tensor-support coefficient \(a\) with
+\(\|W-a\|_{2,\tau}<\eps\). For all sufficiently remote \(j\),
+\(a\) commutes exactly with \(v_{i,j}\). Hence
+\[
+\|[W,v_{i,j}]\|_{2,\tau}\le2\|W-a\|_{2,\tau}<2\eps.
+\]
+Implementation identifies its square with \(2-2\theta\).
+Letting \(\eps\downarrow0\) is a contradiction. The argument
+uses no factoriality or extremality assumption on \(\tau\).
+\end{proof}
+
+There are seven word orbits. The empty and full subsets are fixed.
+The singletons and triples each form one orbit of size four. Every
+two-element subset is a coset of exactly one order-two subgroup of
+\(G\); these give three orbits of size two. We use the order
+\begin{equation}\hypertarget{eq:orbitorder}{}\label{eq:orbitorder}
+\varnothing,\quad\{0\},\quad
+\{0,1\},\quad\{0,2\},\quad\{0,3\},\quad
+G\setminus\{0\},\quad G,
+\end{equation}
+where \(1,2,3\) are the three nonzero group elements. Thus
+\[
+(d_v)=(1,4,2,2,2,4,1).
+\]
+Lemma~\ref{lem:traces} proves the common seven-vertex trace assertion.
+
+\section{Equivariant \texorpdfstring{\(KK\)}{KK} and the projective head}
+
+The two positive classes
+\[
+a=(1,1),\qquad b=(1,2)
+\]
+form an integral basis of \(K_0(A_0)\).
+Choose orthogonal projections \(p_a,p_b\in A_0\otimes\K\) representing
+them, with \(p_a=1_{A_0}\otimes e_{11}\), and define the actual
+nonunital homomorphism
+\[
+\varphi:\C^2\longrightarrow A_0\otimes\K,\qquad
+\varphi(\lambda,\mu)=\lambda p_a+\mu p_b.
+\]
+Its \(K\)-map is an isomorphism. By the UCT \cite{RS}, the specified
+class \([\varphi]\) is a \(KK\)-equivalence: the Ext terms vanish for
+the free \(K\)-groups, so an inverse \(K\)-map lifts to a two-sided
+\(KK\)-inverse.
+
+\begin{lemma}\hypertarget{lem:kk}{}\label{lem:kk}
+For either matrix \(G\)-algebra
+\[
+C_\delta=(M_2,\delta),\qquad \delta=\id,\Ad\pi,
+\]
+the actual map \(\varphi^{\otimes G}\otimes\id_{M_2}\) is an
+equivariant \(KK\)-equivalence. After descent and genuine
+permutation stabilization it identifies the crossed-product
+\(K\)-theory with that of
+\begin{equation}\hypertarget{eq:finitemodel}{}\label{eq:finitemodel}
+\mathcal F_\delta
+=(C(\Omega)\otimes M_2)\rtimes_{\mathrm{perm}\otimes\delta}G.
+\end{equation}
+\end{lemma}
+\begin{proof}
+CEKN \cite[Lemma 2.4]{CEKN} sends the specified class of
+\(\varphi\) to the specified class of \(\varphi^{\otimes G}\),
+preserves Kasparov products, and therefore gives an equivariant
+\(KK\)-equivalence \(x\). This theorem explicitly permits nonunital
+homomorphisms.
+
+Exterior tensoring with any separable \(G\)-algebra \(C\) defines
+\[
+\sigma_C:KK^G(P,Q)\longrightarrow
+KK^G(P\otimes C,Q\otimes C)
+\]
+and preserves products and identity classes
+\cite[Definition 2.5 and Theorem 2.14(7)]{Kasparov}.
+If \(y=x^{-1}\), then
+\[
+\sigma_C(x)\otimes\sigma_C(y)=1,\qquad
+\sigma_C(y)\otimes\sigma_C(x)=1.
+\]
+For a homomorphism class this is the actual tensor homomorphism.
+Apply this with \(C=C_\delta\). No equivariant Morita equivalence
+between the projective matrix head and scalars is asserted or needed.
+Product-preserving descent \cite[Theorem 3.11]{Kasparov} then
+gives the corresponding ordinary \(KK\)-equivalence.
+
+Rearranging the compact-operator factors leaves the action
+implemented by the genuine permutation representation \(F_g\)
+on their tensor product Hilbert space. It is removed by the explicit
+crossed-product stabilization map
+\[
+U_g^{\,(\alpha\otimes\delta)\otimes\Ad F}
+\longmapsto U_g^{\,\alpha\otimes\delta}\otimes F_g.
+\]
+Only this genuine stabilization is removed; the matrix action
+\(\delta\) is retained. The fixed final \(\JZ\) is added through
+its unital \(KK\)-equivalence. This proves the lemma, including
+the compatibility with actual projection classes.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:unit}{}\label{rem:unit}
+The total unit of the finite-dimensional model need not map to the
+unit of the actual crossed product. The map \(\varphi\) is nonunital.
+The all-\(a\) word projection does map to the unit after stabilization:
+it is \(1\) tensored with the rank-one tensor vector fixed by every
+\(F_g\). The order unit below is computed from this corner.
+\end{remark}
+
+\section{The finite stabilizer blocks}
+
+For an orbit \(o\in\mathcal V\), choose its representative \(w_o\),
+and put \(H_o=\{g:g w_o=w_o\}\), \(h_o=|H_o|=4/d_o\).
+The orbit projections and implementing unitaries give matrix units,
+so the corresponding summand of \(\mathcal F_\delta\) is
+\begin{equation}\hypertarget{eq:corner}{}\label{eq:corner}
+M_{d_o}(M_2\rtimes_{\delta|H_o}H_o).
+\end{equation}
+For the projective action set \(v_h=\pi(h)^*U_h\) in the stabilizer
+crossed product. These unitaries commute with \(M_2\), and direct
+multiplication gives
+\[
+v_gv_h=\overline{\omega(g,h)}\,v_{gh}.
+\]
+Consequently
+\begin{equation}\hypertarget{eq:twistedcorner}{}\label{eq:twistedcorner}
+M_2\rtimes_{\Ad\pi|H_o}H_o
+\cong M_2\otimes C^*_{\bar\omega|H_o}(H_o).
+\end{equation}
+This explicit calculation retains the multiplier. It does not
+untwist it as if \(\pi\) were a genuine representation.
+
+For the full group the twisted algebra is \(M_2\): the Pauli
+matrices give a representation, and the identity, \(X,Z,XZ\)
+are linearly independent and span \(M_2\). Thus there is one
+projective irreducible of dimension two. On each order-two
+subgroup the multiplier is a coboundary, since the generator
+can be rescaled by a square root of its squared scalar. Such a
+stabilizer has two one-dimensional projective irreducibles.
+For the trivial stabilizer there is one one-dimensional irreducible.
+The ordinary group \(G\) has four one-dimensional irreducibles.
+The last column below lists ordinary and projective irreducible
+dimensions, respectively:
+\[
+\begin{array}{c|c|c|c|c}
+\text{word type}&\text{orbits}&d_o&H_o&
+\text{dimensions}\\ \hline
+\text{empty or full}&2&1&G&(1,1,1,1)\ /\ (2)\\
+\text{pair}&3&2&\Z/2&(1,1)\ /\ (1,1)\\
+\text{singleton or triple}&2&4&1&(1)\ /\ (1).
+\end{array}
+\]
+Equations \eqref{eq:corner}--\eqref{eq:twistedcorner} give
+\begin{equation}\hypertarget{eq:matrixmodels}{}\label{eq:matrixmodels}
+\begin{split}
+\mathcal F_{\id}
+&\cong M_2^{\oplus8}\oplus M_4^{\oplus6}\oplus M_8^{\oplus2},\\
+\mathcal F_{\Ad\pi}
+&\cong M_4^{\oplus8}\oplus M_8^{\oplus2}.
+\end{split}
+\end{equation}
+Both have complex dimension \(256\), as required by
+\(|\Omega|\dim(M_2)|G|=16\cdot4\cdot4\).
+Lemma~\ref{lem:kk} now proves the \(K\)-group assertions of
+Theorem~\ref{thm:main}.
+
+\section{Trace matrices and full Cuntz semigroups}
+
+Use the same orbit order \eqref{eq:orbitorder} for trace words \(v\)
+and positive-basis words \(o\). In the latter words, zero means \(a\)
+and one means \(b\). Define
+\[
+P_{vo}=\sum_{\eta\in v}2^{|\eta\cap w_o|}.
+\]
+The matrix is
+\begin{equation}\hypertarget{eq:P}{}\label{eq:P}
+P=
+\begin{pmatrix}
+1&1&1&1&1&1&1\\
+4&5&6&6&6&7&8\\
+2&3&5&4&4&6&8\\
+2&3&4&5&4&6&8\\
+2&3&4&4&5&6&8\\
+4&7&12&12&12&20&32\\
+1&2&4&4&4&8&16
+\end{pmatrix}.
+\end{equation}
+It is integrally invertible. Indeed the tensor power of the basis
+change with columns \(a,b\) is an equivariant integral automorphism;
+its map on coinvariants is \(P\). Direct elimination also gives
+\(\det P=1\).
+
+For \(\delta=\id,\Ad\pi\), let \(\mathcal J_\delta\) consist of
+pairs \((o,\chi)\), where \(\chi\) is respectively an ordinary or
+\(\bar\omega|H_o\)-projective irreducible of \(H_o\). Put
+\[
+e_\chi=\dim\chi,\qquad
+N_{\id}=16,\quad N_{\Ad\pi}=10,\qquad
+M^\delta_{v,(o,\chi)}
+=\frac{e_\chi P_{vo}}{2d_vh_o}.
+\]
+This gives fully explicit rational \(7\)-by-\(16\) and
+\(7\)-by-\(10\) matrices, since all the dimensions are in the
+preceding table.
+
+\begin{lemma}\hypertarget{lem:pairing}{}\label{lem:pairing}
+In the integral basis formed by one minimal projection in each
+matrix block of \eqref{eq:matrixmodels}, the crossed-product trace
+pairing is \(M^\delta\). Its unit is
+\begin{equation}\hypertarget{eq:unit}{}\label{eq:unit}
+u^\delta_{o,\chi}=
+\begin{cases}
+2e_\chi,&o=\varnothing,\\
+0,&o\ne\varnothing.
+\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A minimal matrix projection in a projective irreducible block
+of \(C^*_{\bar\omega}(H_o)\) has identity Fourier coefficient
+\(e_\chi/h_o\), by matrix-coefficient orthogonality.
+This is a minimal projection, not the central isotypic projection,
+whose coefficient would be \(e_\chi^2/h_o\).
+Pair it with a rank-one projection in the \(M_2\) head and the
+chosen orbit matrix corner.
+
+The specified map of Lemma~\ref{lem:kk} sends this to an actual
+positive projection. Its identity coefficient has trace
+\[
+\frac{e_\chi}{2h_o}\,\tau_v(p_{w_o})
+=\frac{e_\chi}{2d_vh_o}
+\sum_{\eta\in v}2^{|\eta\cap w_o|}.
+\]
+All other Fourier coefficients have zero trace by
+Lemma~\ref{lem:traces}. This proves the matrix formula.
+In the all-\(a\) corner the identity of
+\(M_2\otimes M_{e_\chi}\) has \(2e_\chi\) copies of a minimal
+projection. Remark~\ref{rem:unit} proves \eqref{eq:unit}.
+The normalization is checked by
+\[
+(M^\delta u^\delta)_v
+=\sum_{\chi:(\varnothing,\chi)\in\mathcal J_\delta}
+\frac{e_\chi}{8}\,2e_\chi=1,
+\]
+using \(\sum_\chi e_\chi^2=4\).
+\end{proof}
+
+Define the monoid
+\[
+V_\delta=\{0\}\cup
+\{z\in\Z^{\mathcal J_\delta}:M^\delta z>0\},
+\]
+where strict positivity is in all seven coordinates.
+
+\begin{theorem}\hypertarget{thm:cu}{}\label{thm:cu}
+With common zero, the full Cuntz semigroup is
+\begin{equation}\hypertarget{eq:fullcu}{}\label{eq:fullcu}
+\Cu(E_\delta)\cong
+(V_\delta)_{\mathrm c}\sqcup
+\bigl(\{0\}\cup(0,\infty]^7\bigr)_{\mathrm s}.
+\end{equation}
+Compact addition is group addition, soft addition and soft order
+are coordinatewise, and mixed addition is
+\(z+f=M^\delta z+f\) in the soft part.
+Compact order is
+\[
+z\le z'
+\quad\Longleftrightarrow\quad
+z=z'\ \text{or}\ M^\delta(z'-z)>0.
+\]
+For a positive soft vector \(f\) and nonzero compact \(z\),
+\[
+f\le z\Longleftrightarrow f\le M^\delta z,\qquad
+z\le f\Longleftrightarrow M^\delta z<f.
+\]
+All inequalities on vectors are coordinatewise.
+
+For a compact target, way-below is order. A compact \(z\) is
+way below a positive soft \(f\) exactly when \(M^\delta z<f\).
+For positive soft \(f,g\), \(f\ll g\) exactly when every coordinate
+of \(f\) is finite and strictly smaller than the corresponding
+coordinate of \(g\). Zero has its usual way-below convention.
+An increasing supremum is reached at a finite stage if it is compact;
+otherwise it is the soft coordinatewise supremum of the trace vectors.
+\end{theorem}
+\begin{proof}
+Every nonzero projection has strictly positive value at all seven
+faithful traces. Conversely write a \(K_0\)-class with strictly
+positive trace vector as \([p]-[q]\). Strict comparison gives
+\(q\precsim p\), so the class is represented by a projection
+complement. Stable rank one gives projection cancellation.
+Thus \(V_\delta\) is precisely the compact projection monoid,
+with the displayed order.
+
+Elliott--Robert--Santiago
+\cite[Corollary 6.8]{ERS}, applied to the simple stably finite
+Jiang--Su stable algebra \(E_\delta\), identifies the remaining
+part with the strictly positive lower semicontinuous affine
+functions on its trace simplex. On a finite simplex these are
+exactly the seven-tuples in \((0,\infty]^7\).
+Their mixed order and addition give the displayed formulas.
+The way-below and supremum assertions follow either from this
+model or directly by increasing finite vectors strictly below
+the given soft vector. A compact supremum must be reached by
+the defining compactness property.
+\end{proof}
+
+The compact part of \eqref{eq:fullcu} generates
+\(\Z^{\mathcal J_\delta}\): its concrete basis elements are all
+nonzero projections. Any Cu-isomorphism preserves compactness,
+and hence induces an isomorphism of these Grothendieck groups.
+Their ranks \(16\) and \(10\) differ. This completes
+Theorem~\ref{thm:main}.
+
+\begin{theorem}\hypertarget{thm:inclusion}{}\label{thm:inclusion}
+Identify the source compact group with \(\Z^\Omega\), with unit
+\((2,\ldots,2)\). For \(x\in\Z^\Omega\), put
+\(r_v=\sum_{\eta\in v}x_\eta\). Its coefficient-inclusion map is
+\begin{equation}\hypertarget{eq:J}{}\label{eq:J}
+J^\delta(r)_{o,\chi}=e_\chi(P^{-1}r)_o,\qquad
+M^\delta J^\delta(r)_v=\frac{r_v}{2d_v}.
+\end{equation}
+For a positive source element \(c\), its rank coordinates are
+\(f_\eta=2d_{\tau_\eta}(c)\), where the traces on \(A\) are normalized.
+Thus a compact class \(x\) has rank coordinates \(x_\eta\).
+On the source soft part the image, measured by normalized
+crossed-product traces, is the soft vector
+\[
+f\longmapsto
+\left(\frac1{2d_v}\sum_{\eta\in v}f_\eta\right)_{v\in\mathcal V}.
+\]
+\end{theorem}
+\begin{proof}
+The inverse basis change on the orbit coinvariants is \(P^{-1}\).
+In a stabilizer corner, the inclusion of a rank-one head projection
+into \(M_2\otimes C^*_{\bar\omega}(H_o)\) has \(e_\chi\) copies
+of a minimal \(\chi\)-projection. This proves the integral formula.
+Then
+\[
+(M^\delta J^\delta r)_v
+=\sum_o\frac{P_{vo}(P^{-1}r)_o}{2d_vh_o}
+\sum_\chi e_\chi^2
+=\frac{r_v}{2d_v}.
+\]
+The soft formula is trace restriction. Softness is preserved by
+a Cu-morphism, and a nonzero compact element in a stably finite
+algebra cannot be soft. Hence the image lies in the asserted
+soft component.
+\end{proof}
+
+\section{Arbitrarily many projective heads}
+
+The preceding calculation has an exact elementary-abelian form.
+Let \(p\) be prime, \(n\ge2\), and put
+\[
+G=(\mathbb F_p)^n,\qquad q=p^n,\qquad
+r=\lfloor n/2\rfloor,\qquad m=p^r.
+\]
+Use the regular permutation action on the \(q\) tensor positions of
+the common algebra
+\begin{equation}\hypertarget{eq:commonsource}{}\label{eq:commonsource}
+A^{(p,n)}=A_0^{\otimes G}\otimes\JZ\otimes M_m.
+\end{equation}
+For \(0\le s\le r\), choose the standard alternating form \(B_s\)
+on \(G\) of rank \(2s\). A tensor product of \(s\)
+\(p\)-dimensional Weyl pairs gives a projective representation of
+dimension \(p^s\) whose commutator bicharacter is
+\(\zeta^{B_s(g,h)}\), where \(\zeta=e^{2\pi i/p}\).
+Tensor it with the identity on \(\C^{p^{r-s}}\), obtaining
+a projective representation \(\pi_s\) on the same \(\C^m\).
+Let \(\beta^{(s)}\) be the regular permutation action with this
+adjoint matrix head, and let
+\[
+E_s=A^{(p,n)}\rtimes_{\beta^{(s)}}G.
+\]
+
+\begin{theorem}\hypertarget{thm:many}{}\label{thm:many}
+The \(r+1\) actions \(\beta^{(s)}\) are strongly outer and induce
+the same action on \(\Cu(A^{(p,n)})\). The algebras \(E_s\) are
+simple, separable, nuclear, stably finite and Jiang--Su stable.
+They have a common number
+\begin{equation}\hypertarget{eq:k}{}\label{eq:k}
+k=\frac{2^q+(q-1)2^{q/p}}q
+\end{equation}
+of extreme traces. Their \(K_1\)-groups vanish, and
+\(K_0(E_s)\cong\Z^{N_s}\), where
+\begin{equation}\hypertarget{eq:Ns}{}\label{eq:Ns}
+N_s=
+\frac{
+2^q+(q-1)(p+1)2^{q/p}
++\bigl(qp^{n-2s}-1-(q-1)(p+1)\bigr)2^{q/p^2}
+}{q}.
+\end{equation}
+For \(s<t\),
+\begin{equation}\hypertarget{eq:difference}{}\label{eq:difference}
+N_s-N_t=
+\bigl(p^{n-2s}-p^{n-2t}\bigr)2^{q/p^2}>0.
+\end{equation}
+Thus their crossed-product Cuntz semigroups are pairwise
+nonisomorphic. Increasing \(n\) gives arbitrarily large finite
+families with these properties.
+\end{theorem}
+\begin{proof}
+Each matrix head acts by inner automorphisms, so the induced
+Cu action is independent of \(s\). A nonidentity translation
+moves a singleton-word \(K_0\)-class. The simplicity and regularity
+arguments in Section~1 apply unchanged.
+Proposition~\ref{prop:strong} gives strong outerness, and
+Lemma~\ref{lem:traces} gives unique trace extension.
+For \(\Omega=\{0,1\}^G\), the identity fixes \(2^q\) words.
+Every nonzero translation has order \(p\), with \(q/p\) orbits
+on the positions, and hence fixes \(2^{q/p}\) words.
+Counting the word orbits gives \eqref{eq:k}.
+
+Lemma~\ref{lem:kk} applies to this finite \(G\)-set and the
+actual head \((M_m,\Ad\pi_s)\).
+The orbit corner associated to a word with stabilizer \(H\)
+is
+\[
+M_{|G/H|}\otimes M_m\otimes
+C^*_{\bar\omega_s|H}(H).
+\]
+Since \(H\) is abelian, its twisted group algebra has center
+spanned precisely by the canonical unitaries \(u_g\) with
+\(B_s(g,h)=0\) for every \(h\in H\). This follows by comparing
+coefficients in the basis \((u_g)_{g\in H}\).
+Its number of simple matrix summands is therefore
+\(\lvert\operatorname{rad}(B_s|H)\rvert\).
+It follows that \(K_1(E_s)=0\) and
+\begin{equation}\hypertarget{eq:radicalsum}{}\label{eq:radicalsum}
+N_s=\sum_{o\in G\backslash\Omega}
+\lvert\operatorname{rad}(B_s|H_o)\rvert.
+\end{equation}
+
+Character orthogonality gives
+\[
+\sum_{g,h\in H}\zeta^{B_s(g,h)}
+=|H|\lvert\operatorname{rad}(B_s|H)\rvert.
+\]
+Using either sign of \(B_s\) gives the same identity.
+Each word orbit has \(q/|H_o|\) elements; double counting
+\eqref{eq:radicalsum} consequently gives
+\begin{equation}\hypertarget{eq:doublecount}{}\label{eq:doublecount}
+N_s=\frac1q\sum_{g,h\in G}
+\zeta^{B_s(g,h)}
+\,\lvert\Omega^{\langle g,h\rangle}\rvert.
+\end{equation}
+
+An ordered pair spans a subspace of dimension zero, one, or two.
+The zero pair contributes \(2^q\).
+There are
+\[
+A_1=\frac{q-1}{p-1}(p^2-1)=(q-1)(p+1)
+\]
+pairs spanning a line. Alternation makes their phase one,
+and they fix \(2^{q/p}\) words.
+The phase sum on all ordered pairs is
+\(q|\operatorname{rad} B_s|=qp^{n-2s}\).
+Thus the phase sum on independent pairs is
+\(qp^{n-2s}-1-A_1\). Each such pair fixes \(2^{q/p^2}\)
+words. Substitution into \eqref{eq:doublecount} proves
+\eqref{eq:Ns}, and subtraction proves \eqref{eq:difference}.
+Compact Grothendieck groups then distinguish the Cuntz
+semigroups, as in Theorem~\ref{thm:main}.
+\end{proof}
+
+The complete trace-paired computation also persists. Let
+\(\mathcal V=G\backslash\{0,1\}^G\), with orbit sizes \(d_v\),
+and let \(h_o=q/d_o\). Define
+\[
+P_{vo}=\sum_{\eta\in v}2^{|\eta\cap w_o|}.
+\]
+As before, this is an integral automorphism of the orbit
+coinvariant lattice.
+The projective dimensions are also explicit finite linear algebra.
+If \(H\leq G\) has dimension \(d\) and \(B_s|H\) has rank \(2t\),
+then there are \(p^{d-2t}\) projective irreducibles, all of
+dimension \(p^t\). Indeed, choose a symplectic basis and a basis
+of the radical. Rescale the corresponding twisted generator
+unitaries to have order \(p\). Each symplectic pair generates
+\(M_p\), the radical generators commute, and dimension comparison
+gives
+\[
+C^*_{\bar\omega_s|H}(H)
+\cong \C^{\,p^{d-2t}}\otimes M_{p^t}.
+\]
+Thus every column multiplicity and entry below is determined by
+the ranks of restrictions of \(B_s\).
+For each
+\(\bar\omega_s|H_o\)-projective irreducible \(\chi\), write
+\(e_\chi=\dim\chi\). Then
+\begin{equation}\hypertarget{eq:generalM}{}\label{eq:generalM}
+M^s_{v,(o,\chi)}
+=\frac{e_\chi P_{vo}}{m d_vh_o},\qquad
+u^s_{o,\chi}=
+\begin{cases}
+me_\chi,&o=\varnothing,\\
+0,&o\ne\varnothing.
+\end{cases}
+\end{equation}
+The proof of Lemma~\ref{lem:pairing} uses only the identity
+coefficient of a minimal projective-irreducible projection,
+Fourier vanishing, and the normalized matrix-head trace.
+It therefore proves \eqref{eq:generalM} verbatim.
+In particular \(M^su^s=\mathbf1\).
+
+\begin{corollary}\hypertarget{cor:generalcu}{}\label{cor:generalcu}
+Put
+\[
+V_s=\{0\}\cup\{z\in\Z^{N_s}:M^sz>0\}.
+\]
+Then
+\[
+\Cu(E_s)\cong(V_s)_{\mathrm c}
+\sqcup\bigl(\{0\}\cup(0,\infty]^k\bigr)_{\mathrm s},
+\]
+with all operations, order, suprema and way-below as in
+Theorem~\ref{thm:cu}, using \(M^s\).
+For a source compact orbit-sum vector \(r\), the inclusion is
+\[
+J^s(r)_{o,\chi}=e_\chi(P^{-1}r)_o,\qquad
+(M^sJ^s(r))_v=\frac{r_v}{m d_v}.
+\]
+Source soft rank coordinates are \(m\) times normalized
+source dimension functions, and their image is the orbit
+average divided by \(m\).
+\end{corollary}
+\begin{proof}
+The proofs of Theorems~\ref{thm:cu} and~\ref{thm:inclusion}
+apply with the matrix scale \(m\).
+For the normalization use
+\(\sum_\chi e_\chi^2=h_o\) in each twisted stabilizer algebra.
+\end{proof}
+
+For \(p=2,n=2\), formula \eqref{eq:Ns} gives \(N_0=16\)
+and \(N_1=10\), recovering the completely displayed example.
+
+\section{Scope and historical attribution}
+
+The original archive already contains projective UHF product actions,
+their twisted representation modules, the finite projective-head
+reduction, and the inner Klein-four Pauli example
+\cite{Inherited}. It also already contains other examples showing
+that the induced Cu action does not determine the crossed-product
+Cu-semigroup. We do not claim these mechanisms anew.
+
+The untwisted tensor-permutation calculation
+\cite{Tensor} uses ordinary stabilizer irreducibles and a genuine
+permutation stabilization. The present argument retains an additional
+projective matrix head by exterior tensoring the specified
+equivariant \(KK\)-class. Its stabilizer corners are therefore
+projective representation algebras. The explicit strongly outer
+pair on the same source, the ranks \(16\) and \(10\), the common
+seven-vertex trace simplex, and the fully normalized matrices
+are the computed refinement here. The elementary-abelian formula
+\eqref{eq:Ns} records the corresponding many-head calculation.
+The principal tensor-power theorem,
+the equivariant products and descent, and the regularity-based
+Cuntz reconstruction are established results.
+
+Since the two induced actions agree on the same \(\Cu(A)\),
+any raw orbit quotient and its Cu-completion formed solely from
+that action agree for the two systems. The difference in the
+crossed-product compact groups persists despite that agreement.
+This is a concrete limit on reconstruction from the ordinary
+induced action, not a limitation on equivariant Cuntz invariants
+that retain additional action data. Bounded history and
+primary-literature checks do not constitute an exhaustive
+priority claim.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{CEKN}
+S.~Chakraborty, S.~Echterhoff, J.~Kranz and S.~Nishikawa,
+\emph{K-theory of noncommutative Bernoulli shifts},
+Math. Ann. \textbf{388} (2024), 2671--2703.
+\href{https://doi.org/10.1007/s00208-023-02587-w}{doi:10.1007/s00208-023-02587-w}.
+\bibitem{EGLN}
+G.~A.~Elliott, G.~Gong, H.~Lin and Z.~Niu,
+\emph{On the classification of simple amenable C*-algebras
+with finite decomposition rank, II},
+J. Noncommut. Geom. \textbf{19} (2025), 73--104.
+\href{https://doi.org/10.4171/JNCG/560}{doi:10.4171/JNCG/560}.
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a C*-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}{doi:10.1353/ajm.2011.0027}.
+\bibitem{Inherited}
+Gardella--Perera Section 16 research program,
+\emph{Information lost by induced Cuntz-semigroup actions:
+strongly outer examples and an explicit crossed-product calculation},
+inherited research manuscript, 5 November 2026,
+projective-products corollary and the subsequent Pauli example.
+See \href{../../../manuscripts/product-actions/main.pdf}{\emph{Information lost by induced Cuntz-semigroup actions: strongly outer examples and an explicit crossed-product calculation}}.
+\bibitem{Tensor}
+Gardella--Perera Section 16 research program,
+\emph{Finite tensor permutations: full Cuntz semigroups
+and comparison fibers},
+companion manuscript, 6 November 2026.
+Complete source and proof preserved in the cumulative archive.
+\bibitem{Kasparov}
+G.~G.~Kasparov,
+\emph{Equivariant KK-theory and the Novikov conjecture},
+Invent. Math. \textbf{91} (1988), 147--201.
+\href{https://doi.org/10.1007/BF01404917}{doi:10.1007/BF01404917}.
+\bibitem{Kishimoto}
+A.~Kishimoto,
+\emph{Outer automorphisms and reduced crossed products of simple
+C*-algebras},
+Comm. Math. Phys. \textbf{81} (1981), 429--435.
+\href{https://doi.org/10.1007/BF01209077}{doi:10.1007/BF01209077}.
+\bibitem{Rordam}
+M.~R{\o}rdam,
+\emph{The stable and the real rank of \(\mathcal Z\)-absorbing C*-algebras},
+Internat. J. Math. \textbf{15} (2004), 1065--1084.
+\href{https://doi.org/10.1142/S0129167X04002661}{doi:10.1142/S0129167X04002661}.
+\bibitem{RS}
+J.~Rosenberg and C.~Schochet,
+\emph{The K\"unneth theorem and the universal coefficient theorem
+for Kasparov's generalized K-functor},
+Duke Math. J. \textbf{55} (1987), 431--474.
+\href{https://doi.org/10.1215/S0012-7094-87-05524-4}{doi:10.1215/S0012-7094-87-05524-4}.
+\bibitem{Schochet}
+C.~Schochet,
+\emph{Topological methods for C*-algebras II: Geometric resolutions
+and the K\"unneth formula},
+Pacific J. Math. \textbf{98} (1982), 443--458.
+\href{https://msp.org/pjm/1982/98-2/pjm-v98-n2-p15-s.pdf}{Publisher PDF}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

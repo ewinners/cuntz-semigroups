@@ -1,0 +1,1442 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\F}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Dy}{\Z[1/2]}
+\setlength{\emergencystretch}{2em}
+\title{Information lost by induced Cuntz-semigroup actions:\\strongly outer examples and an explicit crossed-product calculation}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two strongly outer involutions on the CAR algebra can induce the same unit-scaled Cuntz-semigroup action and have different crossed-product Cuntz semigroups. We give explicit product-type examples, calculate their complete ordered semigroups and dual actions, and identify the extra representation-multiplicity data that recover the crossed product in this class. For finite-group representation products, ordinary Rokhlin dimension is zero, one, or infinite according to exact regular tails and normalized-character decay; commuting Rokhlin dimension is zero or infinite. The involution examples and criteria are due to Phillips; the finite-group character criteria are due to Wang. The collapse of finite commuting Rokhlin dimension to the strict property is a theorem of Gardella. The full calculations exhibit a concrete obstruction to recovery from the induced Cu action and complement the general strict-tower reconstruction theorem.
+\end{abstract}
+
+\section{The pair and the precise conclusion}
+
+For a unital action $\gamma:G\to\Aut(A)$, write
+\begin{equation}\hypertarget{eq:invariant}{}\label{eq:invariant}
+ \F(A,\gamma)=
+ \bigl(\Cu(A),[1_A],(\Cu(\gamma_g))_{g\in G}\bigr).
+\end{equation}
+An isomorphism preserves the marked unit and intertwines the actions.
+The example also preserves any canonical additional scale on $\Cu(A)$,
+since the underlying algebra is literally the same.
+
+Set $G=\Z/2\Z=\{e,s\}$ and
+\[
+ D=\bigotimes_{j=1}^{\infty}M_4\cong M_{2^\infty},\qquad
+ u=\diag(1,1,1,-1),\qquad v=\diag(1,1,-1,-1).
+\]
+On $D_n=\bigotimes_{j=1}^nM_4=M_{4^n}$ define
+\[
+ U_n=u^{\otimes n},\quad V_n=v^{\otimes n},\qquad
+ \alpha_s|_{D_n}=\Ad(U_n),\quad
+ \beta_s|_{D_n}=\Ad(V_n).
+\]
+The formulas respect $a\mapsto a\otimes1_4$, so they define
+order-two automorphisms of $D$.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The actions $\alpha,\beta$ are strongly outer and have the tracial
+Rokhlin property. Their induced Cu-actions are both trivial:
+\[
+ \F(D,\alpha)=\F(D,\beta).
+\]
+The action $\beta$ has the strict Rokhlin property, whereas $\alpha$
+does not. Put $B_\alpha=D\rtimes_\alpha G$ and
+$B_\beta=D\rtimes_\beta G$. Both are simple unital AF algebras,
+and their scaled ordered $K_0$-groups are
+\begin{align}
+ (K_0(B_\beta),K_0(B_\beta)_+,[1])
+   &\cong(\Dy,\Dy_+,1),\hypertarget{eq:kbeta}{}\label{eq:kbeta}\\
+ (K_0(B_\alpha),K_0(B_\alpha)_+,[1])
+   &\cong\bigl(\Dy\oplus\Dy,
+       \{(0,0)\}\cup\{(r,d):r>0\},(1,0)\bigr).
+       \hypertarget{eq:kalpha}{}\label{eq:kalpha}
+\end{align}
+In particular $\Cu(B_\alpha)\not\cong\Cu(B_\beta)$, even with
+no marked unit. The algebra $B_\beta$ is the CAR algebra.
+\end{theorem}
+
+Product-type finite-group actions and their multiplicity diagrams are
+classical. Phillips gives the general $\Z/2\Z$ calculation and the exact
+strict and tracial Rokhlin criteria in \cite[Lemma~2.1 and
+Propositions~2.4--2.6]{Phillips}. The balanced action is a regrouping of
+his Example~2.7; the unbalanced stationary action is covered by the same
+theorems and is closely related to Example~2.8. We give full proofs for
+this pair and do not claim a new source of product-type actions.
+The explicit Cu formulas and the reconstruction obstruction are the
+point of combining these examples here. For general finite groups,
+Wang established the strict and tracial character criteria
+\cite{Wang}; the precise statement is also available as
+\cite[Theorem~3.3]{WangPreprint}. Gardella proved that a locally
+representable action on a unital AF algebra has finite commuting
+Rokhlin dimension exactly when it has the strict Rokhlin property
+\cite[Corollary~4.20 in the cited preprint]{GardellaDimension}.
+These are existing results, included below with direct proofs so
+that the ordered Cu calculation and the quantitative two-color
+construction can be read together.
+
+\section{Trivial Cu-actions and strong outerness}
+
+\begin{lemma}\hypertarget{lem:approximately-inner}{}\label{lem:approximately-inner}
+An approximately inner automorphism of a unital $C^*$-algebra induces
+the identity on its Cuntz semigroup.
+\end{lemma}
+\begin{proof}
+If $\theta=\lim_i\Ad(w_i)$ pointwise in norm, the multiplier unitaries
+$w_i\otimes1$ implement the same convergence on $A\otimes\K$.
+For a positive $a$ and $b=(\theta\otimes\id)(a)$, every cutoff
+$(b-\eps)_+$ is Cuntz subequivalent to $a$, by choosing a conjugate
+within norm $\eps$. Taking suprema of cutoffs gives $b\precsim a$.
+Conjugating back gives the reverse comparison. Multiplier-unitary
+conjugation preserves the Cuntz class: if $W$ is such a unitary,
+$Wa^{1/2}$ belongs to $A\otimes\K$ and has products $a$ and $WaW^*$.
+Thus $[b]=[a]$.
+\end{proof}
+
+The unitaries $U_n$ implement $\alpha_s$ exactly on every earlier
+$D_m$, and the same is true of $V_n$ for $\beta_s$. Density proves
+approximate innerness, and Lemma~\ref{lem:approximately-inner} proves
+the assertion about both Cu-actions. Equivalently, every automorphism
+of $D$ fixes its compact rank monoid $\Dy_+$, and $\Cu(D)$ is algebraic,
+so it fixes all increasing suprema of compact elements as well.
+
+Here strong outerness means outerness after extension to the finite
+factor generated by the unique trace of $D$.
+
+\begin{proposition}\hypertarget{prop:strong}{}\label{prop:strong}
+Both actions are strongly outer.
+\end{proposition}
+\begin{proof}
+Let $R=\pi_\tau(D)''$ and let $E_n:R\to D_n$ be the trace-preserving
+conditional expectation. Suppose a unitary $W\in R$ implemented
+$\alpha_s$. Then
+\[
+ E_n(W)a=\alpha_s(a)E_n(W)=U_naU_nE_n(W)
+ \quad(a\in D_n).
+\]
+Thus $U_nE_n(W)$ commutes with the full matrix algebra $D_n$ and
+belongs to it, so $E_n(W)=c_nU_n$ for a scalar $c_n$, with
+$|c_n|\leq1$. For $m>n$, compatibility of conditional expectations
+and the product trace give
+\[
+ c_n=c_m\tr_4(u)^{m-n}=c_m2^{-(m-n)}.
+\]
+Letting $m\to\infty$ gives $c_n=0$ for every $n$. But the matrix
+algebras are dense in $L^2(R,\tau)$, so $E_n(W)\to W$ in $L^2$,
+a contradiction. For $\beta$, the same argument has $\tr_4(v)=0$,
+so $c_n=0$ follows already from $m=n+1$. Hence both extensions are
+outer.
+\end{proof}
+
+\section{Strict and tracial Rokhlin behavior}
+
+The strict Rokhlin property for $G=\{e,s\}$ requires, for each finite
+$F\subset A$ and $\eps>0$, orthogonal projections $e_0,e_1$ with
+sum one, approximately commuting with $F$, and satisfying
+$\|\gamma_s(e_j)-e_{1-j}\|<\eps$. We use the standard projection
+formulation of \cite[Definition~1.1]{Phillips}.
+
+\begin{proposition}\hypertarget{prop:strict}{}\label{prop:strict}
+The action $\beta$ has the strict Rokhlin property. For $\alpha$,
+one has the stronger obstruction
+\[
+ \|\alpha_s(p)-(1-p)\|=1
+ \qquad\text{for every projection }p\in D.
+\]
+\end{proposition}
+\begin{proof}
+In the decomposition $\C^4=\C^2\oplus\C^2$ into the two eigenspaces
+of $v$, use the projections
+\[
+ f_0=\frac12\begin{pmatrix}I_2&I_2\\I_2&I_2\end{pmatrix},\qquad
+ f_1=\frac12\begin{pmatrix}I_2&-I_2\\-I_2&I_2\end{pmatrix}.
+\]
+They are orthogonal, sum to one, and $vf_0v=f_1$.
+Place them in a tensor factor after a finite stage approximating $F$.
+They commute exactly with that stage and are exactly exchanged by
+$\beta_s$, which proves the required estimates by approximation.
+
+For the other action, the $+1$ and $-1$ eigenspaces of $U_n$ have
+dimensions
+\[
+ \frac{4^n+2^n}{2}\quad\text{and}\quad
+ \frac{4^n-2^n}{2},
+\]
+since their sum is $4^n$ and their difference is
+$\operatorname{Tr}(U_n)=2^n$. Suppose a projection $p\in D_n$
+satisfied $\|U_npU_n-(1-p)\|<1$. Projections at distance less than
+one have equal rank, so $\rank(p)=4^n/2$.
+The range of $p$ then intersects the $+1$ eigenspace of $U_n$
+nontrivially. On a unit vector $\xi$ in that intersection,
+\[
+ (U_npU_n-(1-p))\xi=\xi,
+\]
+contradicting the norm bound. The norm of a difference of projections
+is at most one, so it is exactly one at every finite stage.
+Every projection of an AF algebra is approximated in norm by a
+finite-stage projection, using functional calculus on a sufficiently
+close self-adjoint approximation. The same equality follows for
+all $p\in D$ by continuity. This excludes strict Rokhlin towers,
+even without imposing their centrality requirement.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:tracial}{}\label{prop:tracial}
+Both actions have the tracial Rokhlin property.
+\end{proposition}
+\begin{proof}
+For $\beta$ the preceding towers already sum to one. For $\alpha$,
+use $m$ consecutive tail factors, where the implementing unitary has
+positive and negative eigenspace dimensions
+$(4^m+2^m)/2$ and $(4^m-2^m)/2$.
+Pair every negative basis vector with a distinct positive one.
+In each two-dimensional pair use the rank-one projections onto
+$(1,1)$ and $(1,-1)$, and take their direct sums. This gives
+orthogonal projections $f_0,f_1$ exchanged by the tail action and
+\[
+ \tr_{4^m}(1-f_0-f_1)=\frac{2^m}{4^m}=2^{-m}.
+\]
+Placing them after an arbitrarily late initial stage makes the
+towers approximately central for any prescribed finite subset.
+
+To check the small-complement condition, let $x\in D_+$ be nonzero.
+The hereditary algebra generated by $x$ contains a nonzero
+projection $q$, since $D$ has real rank zero. For $m$ large, the
+complementary projection has trace less than $\tau(q)$ and is
+therefore Murray--von Neumann subequivalent to $q$, by comparison
+of projections in a UHF algebra. This is exactly the criterion in
+\cite[Lemma~1.2]{Phillips}. If the formulation also includes
+$\|exe\|>1-\eps$ for a positive norm-one test element $x$, approximate
+$x$ in the initial tensor factor. The nonzero tail projection
+$e=f_0+f_1$ preserves the norm of this tensor-factor approximation,
+which gives that estimate too.
+\end{proof}
+
+\section{Finite-stage crossed products}
+
+We record the calculation for general product-type involutions.
+Let $A_n=M_{a_n}$, where $a_n=\prod_{j=1}^n k_j$, and let the
+$j$th tensor-factor implementing involution have $p_j$ positive
+and $q_j$ negative eigenvalues, with $p_j+q_j=k_j$.
+Write $W_n$ for their tensor product and $\gamma$ for the resulting
+action on $D'=\bigotimes_jM_{k_j}$.
+
+\begin{lemma}\hypertarget{lem:finite-stage}{}\label{lem:finite-stage}
+There is an inductive-limit presentation
+\[
+ D'\rtimes_\gamma G\cong
+ \varinjlim\bigl(M_{a_n}\oplus M_{a_n},\psi_n\bigr)
+\]
+whose multiplicity matrix is
+\begin{equation}\hypertarget{eq:matrix}{}\label{eq:matrix}
+ M_{n+1}=\begin{pmatrix}p_{n+1}&q_{n+1}\\q_{n+1}&p_{n+1}\end{pmatrix}.
+\end{equation}
+The dual involution exchanges the two summands at every stage.
+\end{lemma}
+\begin{proof}
+Let $\lambda$ be the canonical crossed-product unitary. At stage $n$,
+$W_n\lambda$ is a central self-adjoint unitary. Its two spectral
+projections identify the finite-stage crossed product with
+$M_{a_n}\oplus M_{a_n}$, by
+\[
+ a\longmapsto(a,a),\qquad
+ \lambda\longmapsto(W_n,-W_n).
+\]
+At the next stage, decompose the last tensor factor into its positive
+and negative eigenspaces. The first target summand receives $p_{n+1}$
+copies of the first source summand and $q_{n+1}$ of the second; the
+other target summand receives the reversed multiplicities. This
+proves \eqref{eq:matrix}. The dual automorphism sends $\lambda$ to
+$-\lambda$, so it exchanges the central spectral projections.
+
+The connecting crossed-product maps are injective: their faithful
+conditional expectations onto $A_n$ intertwine the injective stage
+maps. Their increasing union contains all $A_n$ and the implementing
+unitary, and is therefore dense in the crossed product. Full and
+reduced crossed products agree for the finite group $G$.
+\end{proof}
+
+For $\alpha$ and $\beta$, the respective matrices are
+\[
+ M_\alpha=\begin{pmatrix}3&1\\1&3\end{pmatrix},\qquad
+ M_\beta=\begin{pmatrix}2&2\\2&2\end{pmatrix}.
+\]
+Every entry is positive. Any nonzero finite-stage projection thus
+has a nonzero component in every summand at the next stage, so is
+full there. The usual finite-stage approximation argument proves
+that each limit is simple. They are unital AF algebras and hence
+stably finite and nuclear.
+
+\section{The ordered groups and full Cu calculations}
+
+For $\alpha$, define compatible coordinates on the stage groups
+$K_0(M_{4^n}\oplus M_{4^n})=\Z^2$ by
+\begin{equation}\hypertarget{eq:coords}{}\label{eq:coords}
+ (a,b)\longmapsto
+ \left(\frac{a+b}{2\cdot4^n},\frac{a-b}{2\cdot2^n}\right)=(r,d).
+\end{equation}
+The matrix $M_\alpha$ multiplies the sum coordinate by four and
+the difference coordinate by two, so the coordinates are preserved
+by the connecting map. Their union is all $\Dy^2$. Indeed, for
+any dyadic $r,d$, choose $n$ sufficiently large that
+\[
+ a=4^nr+2^nd,\qquad b=4^nr-2^nd
+\]
+are integers. A nonzero element becomes positive at some stage
+exactly when $r>0$: if $r>0$, the $4^nr$ terms eventually dominate
+$|2^nd|$; if $r=0$, nonnegativity of both coordinates forces $d=0$;
+and if $r<0$, their sum is negative. The unit $(4^n,4^n)$ maps to
+$(1,0)$. This proves \eqref{eq:kalpha} directly.
+
+For $\beta$, one application of $M_\beta$ kills the difference
+coordinate. The same sum coordinate
+$(a+b)/(2\cdot4^n)$ identifies the ordered limit with
+$(\Dy,\Dy_+,1)$, proving \eqref{eq:kbeta}.
+The crossed product is CAR also without invoking AF classification:
+at each stage the image of the preceding two summands lies inside
+one full matrix algebra embedded as
+\[
+ \{(c,JcJ^*):c\in M_{4^n}\}\subseteq M_{4^n}\oplus M_{4^n},
+\]
+where $J$ exchanges the equally sized positive and negative last-factor
+blocks. These full matrix subalgebras form an increasing dense union;
+their unital inclusions have multiplicity four. Their limit is CAR.
+
+For clarity, the ordered groups above yield the whole Cuntz semigroups,
+not only a distinguishing invariant. Put
+\[
+ H=\Dy\oplus\Dy,\qquad
+ H_+=\{(0,0)\}\cup\{(r,d):r>0\},\qquad \rho(r,d)=r.
+\]
+Then
+\begin{equation}\hypertarget{eq:full-cu}{}\label{eq:full-cu}
+ \Cu(B_\alpha)\cong H_+\sqcup(0,\infty],\qquad
+ \Cu(B_\beta)\cong\Dy_+\sqcup(0,\infty].
+\end{equation}
+Zero occurs only in the compact summand. Compact addition and order
+are the ones in $H_+$ or $\Dy_+$. Soft addition is ordinary addition;
+a sum with a soft summand is soft, with the compact summand replaced
+by its first coordinate. For a nonzero compact $h$ and soft $t$,
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+ h\leq t\ \Longleftrightarrow\ \rho(h)<t,
+ \qquad
+ t\leq h\ \Longleftrightarrow\ t\leq\rho(h).
+\end{equation}
+For the second semigroup, $\rho$ is the inclusion of the dyadics.
+Compact elements are way below every element they are below.
+For soft elements, $s\ll t$ precisely when $s<t$, and
+$s\ll h$ precisely when $s\leq\rho(h)$ for compact $h$.
+
+\begin{proof}[Proof of \eqref{eq:full-cu}]
+The Cuntz semigroup of an AF algebra is the algebraic Cu-completion
+of its projection monoid: its elements are countably generated
+upward-directed lower subsets of that monoid, with inclusion order.
+A projection $h$ gives the principal interval $\mathord\downarrow h$.
+This follows equally from real rank zero, since every positive class
+is an increasing supremum of projection classes and projections
+are compact; see \cite[Section~4]{GP}.
+
+Consider such an interval $I$ in $H_+$ and put
+$t=\sup\rho(I)$. If $I$ contains an element $h$ of rank $t$,
+directedness implies that every element of $I$ is below $h$.
+Indeed, an upper bound for $h$ and any other element within $I$
+has rank at most $t$, and the strict first-coordinate order forces
+that upper bound to equal $h$. Thus $I=\mathord\downarrow h$ is
+principal. If no rank maximum is attained, $I$ consists exactly
+of all $h\in H_+$ with $\rho(h)<t$: every such $h$ is below an
+element of $I$ of larger rank. Conversely, all elements of $I$
+have rank less than $t$. Each such interval is countably generated,
+since $H$ is countable, and directed by the density of the dyadics.
+This proves the set description, including $t=\infty$.
+
+Inclusion and interval addition give \eqref{eq:mixed} and the
+stated addition rules. In an algebraic completion, $I\ll J$
+exactly when $I\subseteq\mathord\downarrow h\subseteq J$
+for some compact $h$. Applying that criterion gives all the
+way-below formulas. The identical argument works for $\Dy_+$.
+\end{proof}
+
+The two semigroups in \eqref{eq:full-cu} cannot be isomorphic,
+since an isomorphism preserves compact elements and hence their
+Grothendieck groups. Tensoring those groups with $\mathbb Q$ gives
+vector spaces of dimensions two and one, respectively.
+Together with Sections~2--4 this completes Theorem~\ref{thm:main}.
+
+\section{Continuum many crossed products with the same input}
+\hypertarget{sec:continuum}{}\label{sec:continuum}
+
+The loss of information is not limited to a pair of examples.
+For a subset $P$ of the odd primes, set
+\[
+ G_P=\Z[1/2,1/p:p\in P].
+\]
+This is the additive subgroup of the rationals whose denominators
+use only $2$ and primes in $P$.
+
+\begin{theorem}\hypertarget{thm:continuum}{}\label{thm:continuum}
+For every subset $P$ of the odd primes, there is a strongly outer
+product-type action $\alpha^P$ of $\Z/2\Z$ on CAR with the tracial
+Rokhlin property and without the strict Rokhlin property, such that
+\[
+ \Cu(\alpha^P_s)=\id
+\]
+and the simple AF crossed product $B_P$ has scaled ordered group
+\begin{equation}\hypertarget{eq:continuumgroup}{}\label{eq:continuumgroup}
+ (K_0(B_P),K_0(B_P)_+,[1])
+ =\bigl(\Dy\oplus G_P,
+       \{(0,0)\}\cup\{(r,d):r>0\},(1,0)\bigr).
+\end{equation}
+Its entire Cuntz semigroup is
+\[
+ \Cu(B_P)=(\Dy\oplus G_P)_+\sqcup(0,\infty],
+\]
+with the operations, mixed order, and compact containment in
+\eqref{eq:full-cu}--\eqref{eq:mixed}. The dual action sends
+$(r,d)$ to $(r,-d)$ and fixes the soft part.
+Distinct subsets $P$ give nonisomorphic Cuntz semigroups,
+even if the unit is omitted. In particular, one fixed
+unit-scaled Cu-action has continuum many such crossed-product
+Cu-semigroups lying above it.
+\end{theorem}
+
+\begin{proof}
+Choose a sequence $s_i\in P\cup\{1\}$ in which every prime
+in $P$ occurs infinitely often and no other prime occurs.
+For $P=\varnothing$, use $s_i=1$ throughout.
+Choose powers of two $d_i=2^{k_i}>4s_i$ and put
+\[
+ c_i=2s_i,\qquad
+ a_i=(d_i+c_i)/2,\qquad b_i=(d_i-c_i)/2.
+\]
+Both $a_i$ and $b_i$ are positive integers.
+On $\bigotimes_iM_{d_i}\cong\mathrm{CAR}$ use the
+implementing involutions $\diag(1_{a_i},-1_{b_i})$.
+Their normalized trace magnitudes are $c_i/d_i<1/2$.
+Every tail product therefore tends to zero, giving the
+tracial Rokhlin property by the criterion in the next
+section. The same tensor expectation argument as in
+Section~2 proves strong outerness. Each stage action is
+inner, so Lemma~\ref{lem:approximately-inner} gives the
+trivial induced Cu-action. No factor is balanced, so
+the strict Rokhlin criterion excludes that property.
+
+By Lemma~\ref{lem:finite-stage}, the crossed-product
+multiplicity matrices are
+\[
+ \begin{pmatrix}a_i&b_i\\b_i&a_i\end{pmatrix}.
+\]
+Their entries are positive, so the limit is simple.
+Put $D_i=\prod_{j\le i}d_j$ and
+$C_i=\prod_{j\le i}c_j$. Compatible coordinates on
+the stage group are
+\[
+ (a,b)\longmapsto
+ \left(\frac{a+b}{2D_i},\frac{a-b}{2C_i}\right).
+\]
+Every such pair belongs to $\Dy\oplus G_P$.
+Conversely, given $(r,d)$ in that group, choose $i$
+so large that $D_i r$ and $C_i d$ are integers.
+Then
+\[
+ a=D_i r+C_i d,\qquad b=D_i r-C_i d
+\]
+are integers realizing the pair. Thus the union is
+exactly $\Dy\oplus G_P$. Since $C_i/D_i\to0$,
+a nonzero pair becomes positive exactly when $r>0$.
+The unit maps to $(1,0)$, proving
+\eqref{eq:continuumgroup}. The interval proof of
+\eqref{eq:full-cu} applies verbatim, and the coordinate
+flip gives the stated dual action.
+
+The unique normalized positive group functional is
+$(r,d)\mapsto r$. To see uniqueness directly, an
+infinitesimal $(0,d)$ is bounded in absolute order by
+every positive scalar $(\varepsilon,0)$, so every
+normalized positive functional vanishes on it.
+It has the prescribed value on the dyadics.
+The infinitesimal subgroup is therefore intrinsically
+$\{0\}\oplus G_P$, also without fixing a normalization
+of the unique ray of positive functionals.
+Multiplication by an odd prime $p$ is surjective on
+$G_P$ exactly when $p\in P$. This is an invariant of
+the abstract group. Hence different $P$ give
+nonisomorphic ordered groups, and therefore
+nonisomorphic Cuntz semigroups. There are continuum
+many subsets of the odd primes.
+\end{proof}
+
+The construction is an explicit use of the classical
+product-type matrix model, rather than a new source
+of finite-group actions. It makes the size of the
+reconstruction failure precise.
+
+\section{The missing equivariant data}
+
+The dual action on $K_0(B_\alpha)$ is particularly transparent:
+\[
+ (r,d)\longmapsto(r,-d).
+\]
+It fixes every soft class in \eqref{eq:full-cu}, since their
+corresponding intervals are determined by rank. On $B_\beta$ the
+dual action induces the identity on $K_0$ and on $\Cu$, because
+the difference coordinate has disappeared. Thus the crossed-product
+Cu data with its dual action records information absent from the
+original bare Cu-action.
+
+There is a complete arithmetic procedure in the whole product-type
+$\Z/2\Z$ class. Retain the two representation multiplicities
+$(p_j,q_j)$ at each tensor stage and form the matrices
+\eqref{eq:matrix}. Define an ordered group $H$ by pairs $(n,z)$
+with $z\in\Z^2$, identifying two pairs if their vectors agree after
+multiplication by the intervening matrices at a common later stage.
+A class is positive if its vector becomes coordinatewise nonnegative
+at some later stage. Its order unit is represented by $(a_n,a_n)$.
+These are explicit integer-matrix conditions; singular connecting
+matrices cause no ambiguity because the equality test uses a later
+stage.
+
+The crossed-product Cu-semigroup is the set of countably generated
+directed lower intervals in this positive cone. Addition is downward
+closure of pointwise interval sums, order is inclusion, increasing
+suprema are unions, and
+\begin{equation}\hypertarget{eq:interval-waybelow}{}\label{eq:interval-waybelow}
+ I\ll J\quad\Longleftrightarrow\quad
+ I\subseteq\mathord\downarrow h\subseteq J
+ \text{ for some }h\in H_+.
+\end{equation}
+The group and interval construction therefore specify every part of
+the Cu structure using only integer arithmetic and countable
+intervals. It is not a restatement in terms of unknown Cuntz
+semigroups of the building algebras. Lemma~\ref{lem:finite-stage}
+and algebraicity of AF Cuntz semigroups prove the formula.
+The dual involution exchanges the two coordinates before passage
+to intervals.
+
+The strict Rokhlin criterion in the same data is
+\begin{equation}\hypertarget{eq:strict-criterion}{}\label{eq:strict-criterion}
+ \gamma\text{ has the strict Rokhlin property}
+ \quad\Longleftrightarrow\quad
+ p_j=q_j\text{ for infinitely many }j.
+\end{equation}
+This is \cite[Proposition~2.4]{Phillips}. Balanced tail factors
+supply the towers exactly as above. For the converse, once all
+later differences $p_j-q_j$ are nonzero, their products never
+vanish; the resulting nonzero difference class survives in the
+ordered group and is negated by the dual action. Phillips proves
+that this excludes the strict Rokhlin property. The tracial
+Rokhlin criterion is
+\[
+ \lim_{m\to\infty}\prod_{j=n+1}^m
+ \frac{|p_j-q_j|}{p_j+q_j}=0\quad\text{for every }n,
+\]
+by \cite[Proposition~2.5]{Phillips}; the product is exactly the
+relative dimension left over after pairing positive and negative
+tail eigenspaces. Thus representation multiplicities give both
+crossed-product Cu computations and Rokhlin criteria in this class.
+They are additional equivariant data, not recoverable from
+\eqref{eq:invariant}.
+
+The criteria can also be read intrinsically from the output of the
+arithmetic construction, without retaining its particular presentation.
+For a unital algebra $B$, let $F_1(\Cu(B))$ denote the additive,
+order-preserving, increasing-supremum-preserving maps
+$\lambda:\Cu(B)\to[0,\infty]$ with $\lambda([1_B])=1$.
+
+\Needspace{14\baselineskip}
+\begin{corollary}[Phillips' criteria in Cu form]\hypertarget{cor:cu-rokhlin}{}\label{cor:cu-rokhlin}
+Let $\gamma$ be a product-type $\Z/2\Z$ action on an
+infinite-dimensional UHF algebra, and put $B=D'\rtimes_\gamma\Z/2\Z$.
+Then
+\begin{align*}
+ \gamma\text{ has the strict Rokhlin property}
+ &\quad\Longleftrightarrow\quad
+ \Cu(\widehat\gamma)=\id_{\Cu(B)}\\
+ &\quad\Longleftrightarrow\quad
+ \Cu(B)\text{ is totally ordered},
+\end{align*}
+and
+\[
+ \gamma\text{ has the tracial Rokhlin property}
+ \quad\Longleftrightarrow\quad
+ F_1(\Cu(B))\text{ is a singleton}.
+\]
+When the second condition fails, the normalized-functional simplex
+is a nondegenerate closed interval and the dual action exchanges its
+two extreme points.
+\end{corollary}
+\begin{proof}
+The compact elements of $\Cu(B)$ form $K_0(B)_+$ and generate
+$\Cu(B)$ by increasing suprema. Consequently the dual Cu-map is
+the identity exactly when the dual map on $K_0(B)$ is the identity.
+One can see the relevant criterion directly in the matrix model.
+The image of $(1,-1)$ from stage $n$ is multiplied at each later
+stage by $p_j-q_j$. If there are infinitely many balanced factors,
+every such difference is eventually killed, so the coordinate flip
+acts trivially on the limit group. If the factors are eventually
+unbalanced, a nonzero difference class survives and is negated by
+the flip. The ordered group is torsion-free, so the flip cannot
+be the identity. The strict criterion \eqref{eq:strict-criterion}
+now proves the first equivalence, as in
+\cite[Proposition~2.4]{Phillips}.
+The same difference class and its negative are both nonpositive in
+the unbalanced case, so $K_0(B)$ is not totally ordered. In the
+balanced case the group has only the scalar coordinate and is
+totally ordered. A directed ordered group is totally ordered
+exactly when its positive cone is; all lower intervals in a total
+order are nested. This proves the equivalent condition on $\Cu(B)$.
+
+A normalized functional on an algebraic Cu-semigroup is determined
+by its restriction to the compact cone. Conversely a normalized
+positive group homomorphism $K_0(B)\to\mathbb R$ extends uniquely
+by taking suprema on intervals. For an AF algebra these states
+are exactly the tracial states: at each matrix summand their values
+specify the coefficient of the normalized matrix trace, and
+compatibility gives a trace on the dense inductive union.
+Thus $F_1(\Cu(B))$ is affinely identified with $T(B)$.
+The second equivalence and the last assertion are precisely
+\cite[Proposition~2.5]{Phillips}. In the present coordinates the
+trace-weight difference is multiplied on restriction by
+$(p_j-q_j)/(p_j+q_j)$, which also recovers the tail-product
+criterion displayed above.
+\end{proof}
+
+The scaled crossed-product Cu-semigroup therefore detects both
+Rokhlin conditions in this class; its dual action gives an additional
+equivalent test for the strict condition. The statement is confined
+to the product-type class stipulated in the corollary.
+
+\section{Exact Rokhlin dimensions in the product-type class}
+\hypertarget{sec:rokhlindimension}{}\label{sec:rokhlindimension}
+
+Ordinary Rokhlin dimension at most $d$ asks for $d+1$
+colors of approximately central, approximately equivariant
+positive contractions indexed by the group, orthogonal
+within each color, whose total sum approximates the unit.
+The commuting-tower version additionally requires the
+different colors to approximately commute. Write these
+dimensions as $\dim_{\mathrm{Rok}}$ and
+$\dim_{\mathrm{Rok}}^c$, respectively. Dimension zero
+is the strict Rokhlin property. These are the conventions
+of \cite[Definition~1.1 and the discussion following it]{HP}.
+
+The two-color construction below is the $\Z/2\Z$ version of
+the shifted-block construction used by Gardella, Hirshberg,
+and Vaccaro in \cite[Proposition~6.1 and Claim~6.1.1]{GHV}
+for regular representations with one extra trivial summand.
+We record its matrix form and the error bound for arbitrary
+positive and negative multiplicities. Their general theory
+also relates strong outerness to finite Rokhlin dimension
+under substantially broader hypotheses. Here the multiplicity
+calculation gives the exact value and connects it to the
+crossed-product Cu data.
+
+\begin{lemma}\hypertarget{lem:two-colors}{}\label{lem:two-colors}
+Let $U=\diag(1_a,-1_b)$ with $a>b\ge1$, and set
+$r=a-b$. There are two colors $F_e^j,F_s^j$, $j=0,1$,
+of positive contractions such that
+\[
+ UF_e^jU=F_s^j,\qquad F_e^jF_s^j=0,
+\]
+and
+\begin{equation}\hypertarget{eq:two-color-error}{}\label{eq:two-color-error}
+ \left\|1-\sum_{j=0}^1(F_e^j+F_s^j)\right\|
+ \le\frac{1}{\lfloor b/r\rfloor+1}.
+\end{equation}
+The same assertion holds after exchanging $a$ and $b$.
+\end{lemma}
+
+\begin{proof}
+First take signature $(m+1,m)$, with positive basis
+$e_0,\ldots,e_m$ and negative basis $f_1,\ldots,f_m$.
+For $m\ge1$, put
+\[
+ P_0=\frac{\diag(0,1,\ldots,m)}{m+1},\quad
+ P_1=\frac{m}{m+1}1_{m+1}-P_0,
+ \qquad
+ Q_0=\frac{\diag(1,\ldots,m)}{m+1},\quad Q_1=1_m-Q_0.
+\]
+Let $V_0f_i=e_i$ and $V_1f_i=e_{i-1}$. These are
+isometries with $P_j=V_jQ_jV_j^*$.
+Set $X_j=V_jQ_j$ and
+\[
+ F_e^j=\frac12
+ \begin{pmatrix}P_j&X_j\\X_j^*&Q_j\end{pmatrix},
+ \qquad F_s^j=UF_e^jU.
+\]
+The first matrix is positive because it is
+$\frac12\binom{V_j}{1}Q_j(V_j^*,1)$, and its norm
+is at most one. Moreover,
+\[
+ X_jX_j^*=P_j^2,\quad X_j^*X_j=Q_j^2,
+ \quad P_jX_j=X_jQ_j,
+\]
+so block multiplication gives $F_e^jF_s^j=0$.
+Their total sum is
+\[
+ \sum_{j=0}^1(F_e^j+F_s^j)
+ =\diag\left(\frac m{m+1}1_{m+1},1_m\right).
+\]
+The defect is $1/(m+1)$. For $m=0$, use zero towers
+on the single positive line, with defect one.
+
+For general $(a,b)$, distribute the $b$ negative
+coordinates among $r=a-b$ blocks, of sizes
+$m_\ell\ge\lfloor b/r\rfloor$, and give each block
+$m_\ell+1$ positive coordinates. Their signatures
+sum to $(a,b)$. Direct sums of the two-color
+construction give \eqref{eq:two-color-error}.
+Replacing $U$ by $-U$ does not change its inner
+automorphism, which handles the reversed signature.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:rokhlin-dimensions}{}\label{thm:rokhlin-dimensions}
+Let $\gamma$ be any product-type $\Z/2\Z$ action
+on an infinite-dimensional UHF algebra.
+Its ordinary Rokhlin dimension is zero when it has
+the strict Rokhlin property, one when it has the
+tracial Rokhlin property but not the strict property,
+and infinite when it does not have the tracial
+Rokhlin property.
+
+Its commuting-tower Rokhlin dimension is zero in
+the strict case and infinite in every other case.
+Thus both dimensions are completely determined by
+the criteria in Corollary~\ref{cor:cu-rokhlin}, using
+the crossed-product Cu-semigroup and its dual action.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the tail products
+\[
+ \prod_{j=n+1}^m\frac{|p_j-q_j|}{p_j+q_j}
+\]
+tend to zero for every fixed $n$.
+Let $(a_m,b_m)$ be the positive and negative
+multiplicities of the implementing involution on
+the tensor block from $n+1$ to $m$. Their relative
+imbalance is precisely the displayed product.
+A balanced block supplies exact one-color towers.
+Otherwise, after exchanging signs if needed, put
+$r_m=a_m-b_m>0$. Then
+\[
+ \frac{r_m}{a_m+b_m}\longrightarrow0,
+ \qquad \frac{b_m}{r_m}\longrightarrow\infty.
+\]
+Lemma~\ref{lem:two-colors} supplies two-color towers
+with norm defect tending to zero. These lie in the
+tail and commute exactly with the first $n$ factors.
+Approximating any prescribed finite set by a finite
+head proves $\dim_{\mathrm{Rok}}(\gamma)\le1$.
+The strict criterion decides whether its value is
+zero or one.
+
+Now suppose one tail product has a positive limit.
+Beyond a fixed head all normalized trace magnitudes
+are nonzero. Multiplying individual implementing
+involutions by signs, which does not change the
+action, makes their normalized traces positive.
+Write $W_m$ for their partial tensor products in
+the tracial von Neumann completion. The positive
+infinite product implies that the products over
+intervals with both endpoints tending to infinity
+tend to one. Hence
+\[
+ \|W_m-W_n\|_2^2
+ =2-2\prod_{j=n+1}^m\frac{|p_j-q_j|}{p_j+q_j}
+ \longrightarrow0.
+\]
+The bounded unitaries converge in $L^2$, and
+strongly, to a unitary implementing $\gamma$ in
+that completion, including the omitted finite head.
+
+A tracially inner automorphism cannot have finite
+ordinary Rokhlin dimension here. Indeed, norm-central
+tower sequences asymptotically commute in $L^2$
+with this implementing unitary, by approximating
+it in $L^2$ by elements of the UHF algebra.
+Equivariance would then imply
+$\|F_e^j-F_s^j\|_2\to0$ for every color.
+Approximate orthogonality gives
+\[
+ \|F_e^j\|_2^2
+ \le \|F_e^j\|_2\|F_e^j-F_s^j\|_2
+       +|\tau(F_e^jF_s^j)|\longrightarrow0.
+\]
+The other tower has the same limit. A finite sum
+of such towers tends to zero in $L^2$, contradicting
+its norm convergence to the unit. This proves
+infinite ordinary dimension in the remaining case.
+
+Finally suppose the strict property fails, so the
+balanced stages are not cofinal. The antisymmetric
+vector $(1,-1)$ from a sufficiently late stage
+survives in the crossed-product $K_0$ group, because
+every later multiplier $p_j-q_j$ is nonzero.
+Call its class $\eta$. This group is torsion-free,
+and the dual action sends $\eta$ to $-\eta$.
+
+Finite Rokhlin dimension with commuting towers
+would, by \cite[Lemma~1.7 and Corollary~4.2]{HP},
+make a power of the augmentation ideal of
+$R(\Z/2)$ annihilate equivariant $K$-theory.
+Under the equivariant crossed-product identification,
+the nontrivial character acts by the dual flip;
+this is also immediate from the two finite-stage
+representation summands, and agrees with the
+semimodule description in \cite{GS}.
+But for every $N\ge1$,
+\[
+ (1-\widehat\gamma_*)^N\eta=2^N\eta\ne0.
+\]
+This is a contradiction. The strict case has
+commuting-tower dimension zero by definition.
+\end{proof}
+
+In particular, every action in
+Theorem~\ref{thm:continuum} has ordinary Rokhlin
+dimension one and commuting-tower dimension infinity.
+The two-color matrices above provide explicit norm
+witnesses for the upper bound. The obstruction for
+commuting towers is the established equivariant
+$K$-theory obstruction of Hirshberg--Phillips.
+
+\section{Genuine representation products for arbitrary finite groups}
+\hypertarget{sec:finitegroups}{}\label{sec:finitegroups}
+
+The representation calculation and the commuting-tower obstruction
+extend beyond involutions. In this section let $G$ be a nontrivial
+finite group, let $g_0=|G|$, and let
+\[
+ v_i:G\longrightarrow U(d_i),\qquad \chi_i=\operatorname{Tr}(v_i)
+\]
+be genuine unitary representations. We assume that
+$D=\bigotimes_{i=1}^{\infty}M_{d_i}$ is infinite-dimensional, and put
+\[
+ \alpha_g=\bigotimes_i\Ad(v_i(g)),\qquad
+ D_N=\prod_{i=1}^N d_i,
+ \qquad V_{N,M}=\bigotimes_{i=N+1}^M v_i.
+\]
+The index $N=0$ is permitted, with $D_0=1$.
+The word ``genuine'' matters: actions implemented only by projective
+representations require twisted representation groups. They are
+treated separately in Corollary~\ref{cor:projective-products}.
+
+Write $\lambda_G$ for the regular representation and $R(G)$ for
+the complex representation ring. Its positive cone $R(G)_+$ consists
+of actual representations, and its augmentation ideal is
+$I(G)=\ker(\dim:R(G)\to\Z)$. Consider the two tail conditions
+\begin{align}
+ \mathcal R:\quad&
+ \text{for every $N$, some $M>N$ has
+ $V_{N,M}\cong k\lambda_G$ for an integer $k\ge1$};
+ \hypertarget{eq:regular-tail}{}\label{eq:regular-tail}\\
+ \mathcal O:\quad&
+ \lim_{M\to\infty}\prod_{i=N+1}^M
+       \frac{|\chi_i(g)|}{d_i}=0
+ \quad\text{for every $N$ and every $g\ne e$}.
+ \hypertarget{eq:character-tail}{}\label{eq:character-tail}
+\end{align}
+Since characters multiply under tensor product, $\mathcal R$ is
+equivalent to saying that for every $N$ and $g\ne e$ there is an
+$i>N$ with $\chi_i(g)=0$. Indeed, finitely many such indices can
+be put in one block; its character vanishes away from the identity,
+and the multiplicity of the trivial representation shows that it
+is an integer multiple of the regular representation.
+
+\begin{theorem}\hypertarget{thm:finite-group-dimensions}{}\label{thm:finite-group-dimensions}
+For the action above, $\mathcal R$ is equivalent to the strict
+Rokhlin property. Condition $\mathcal O$ is equivalent both to
+strong outerness and to the tracial Rokhlin property. The exact
+dimensions are
+\[
+ \dim_{\mathrm{Rok}}(\alpha)=
+ \begin{cases}
+ 0,&\mathcal R,\\
+ 1,&\mathcal O\text{ and not }\mathcal R,\\
+ \infty,&\text{not }\mathcal O,
+ \end{cases}
+ \qquad
+ \dim_{\mathrm{Rok}}^c(\alpha)=
+ \begin{cases}
+ 0,&\mathcal R,\\
+ \infty,&\text{not }\mathcal R.
+ \end{cases}
+\]
+Every $\alpha_g$ induces the identity on $\Cu(D)$.
+\end{theorem}
+
+The equivalences of $\mathcal R$ and $\mathcal O$ with the strict
+and tracial Rokhlin properties recover Wang's character criteria
+\cite[Theorem~3.3]{WangPreprint}; taking absolute values does not
+change convergence to zero. The commuting-dimension dichotomy is
+the product-type case of Gardella's more general AF-action theorem
+\cite[Corollary~4.20 in the cited preprint]{GardellaDimension}.
+The proofs below give explicit character and augmentation-ideal
+arguments for these previously established conclusions.
+
+The two-color input for the proof is exactly
+\cite[Proposition~6.1, Claim~6.1.1]{GHV}: for every tolerance there
+is an $n$ such that $\Ad(\lambda_G^{\otimes n}\oplus1)$ has two
+exactly equivariant, orthogonal-within-color tower families whose
+sum is within that tolerance of the unit. The amplification below
+applies this established finite-dimensional construction to an
+arbitrary nearly regular representation. We do not use a general
+strong-outerness theorem with an asserted bound of one; the general
+bound in \cite[Theorem~7.8]{GHV} is two.
+
+\begin{lemma}\hypertarget{lem:finite-group-K0}{}\label{lem:finite-group-K0}
+There is a scaled ordered-group identification
+\[
+ K_0(D\rtimes_\alpha G)
+ \cong H:=\varinjlim\bigl(R(G),\ x\mapsto[v_{N+1}]x\bigr).
+\]
+The positive cone is the direct-limit cone from $R(G)_+$, and
+the unit at stage $N$ is $D_N[\lambda_G]$. The canonical trace
+has value
+\begin{equation}\hypertarget{eq:finite-group-trace}{}\label{eq:finite-group-trace}
+ \rho([N,x])=\frac{\dim(x)}{D_Ng_0}.
+\end{equation}
+These identifications preserve the representation-ring module
+structure, up to the harmless simultaneous dual convention.
+In particular the augmentation ideal is the same under either
+convention.
+\end{lemma}
+
+\begin{proof}
+Put $W_N=\bigotimes_{i=1}^Nv_i$. The finite-stage crossed product
+is
+\[
+ M_{D_N}\rtimes_{\Ad(W_N)}G
+ \cong M_{D_N}\otimes C^*(G)
+ \cong\bigoplus_{\pi\in\widehat G}M_{D_N\dim\pi}.
+\]
+The first isomorphism sends the crossed-product group unitary
+to $W_N(g)\otimes u_g$. Label the minimal projection class
+in the $\pi$ summand by the dual representation $[\pi^*]$.
+Under inclusion into stage $N+1$, the multiplicity from the
+$\sigma$ summand to the $\pi$ summand is the multiplicity of
+$\sigma$ in $v_{N+1}\otimes\pi$. By character inner products,
+this is the multiplicity of $\pi^*$ in
+$v_{N+1}\otimes\sigma^*$. Thus the connecting map in these
+labels is multiplication by $[v_{N+1}]$.
+
+The unit has coordinates $D_N\dim\pi$, giving
+$D_N\lambda_G$. The canonical trace on the group algebra
+assigns the $\pi$ block weight $(\dim\pi)^2/g_0$.
+A minimal projection in that block consequently has trace
+$\dim\pi/(D_Ng_0)$, proving \eqref{eq:finite-group-trace}.
+The formula is compatible with the connecting maps, since
+dimensions are multiplied by $d_{N+1}$.
+
+The stage crossed products embed injectively and have dense
+union in the crossed product, as follows from the compatible
+faithful conditional expectations. Hence the crossed product
+is AF and its ordered group is the displayed limit. Equivariant
+Morita equivalence gives the same representation-ring module
+calculation; equivalently one can tensor the finite-stage
+equivariant range representations. Changing all labels to
+their duals conjugates the coefficient action by duality and
+preserves $I(G)$; see also the semimodule framework in \cite{GS}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-group-dimensions}]
+First fix $g\ne e$ and work in the tracial von Neumann
+completion of $D$. If a unitary $W$ implements $\alpha_g$,
+conditional expectation onto the first $N$ matrix factors
+has the form $E_N(W)=c_NW_N(g)$. Therefore
+\[
+ |c_N|\le\prod_{i=N+1}^M\frac{|\chi_i(g)|}{d_i}
+ \qquad(M>N).
+\]
+Under $\mathcal O$ every $c_N$ is zero, contradicting
+$E_N(W)\to W$ in $L^2$. Conversely, if the product in
+\eqref{eq:character-tail} has a positive limit for some
+$N,g$, multiply each of the subsequent $v_i(g)$ by a scalar
+phase so that its normalized trace is positive. These phases
+do not change the automorphisms. The partial tensor products
+are $L^2$-Cauchy, because the trace of their quotient is the
+product over the intervening interval, which tends to one
+as both endpoints tend to infinity. Their adjoints are also
+$L^2$-Cauchy. The limits are inverse unitaries in the finite
+von Neumann algebra and implement the tail automorphism;
+including the finite head implements $\alpha_g$ itself.
+This proves the equivalence with strong outerness.
+
+Under $\mathcal O$, for a fixed head $N$ the normalized
+characters of $V_{N,M}$ tend pointwise to the regular
+character divided by $g_0$. Let $b_{\pi,M}$ denote the
+multiplicity of an irreducible $\pi$, and put
+$d_{N,M}=\dim V_{N,M}$. Character orthogonality gives
+\[
+ \frac{b_{\pi,M}}{d_{N,M}}
+ =\frac1{g_0}\sum_{g\in G}
+   \frac{\chi_{V_{N,M}}(g)}{d_{N,M}}
+       \overline{\chi_\pi(g)}
+ \longrightarrow\frac{\dim\pi}{g_0}.
+\]
+Choose
+\[
+ k_M=\min_{\pi\in\widehat G}
+       \left\lfloor\frac{b_{\pi,M}}{\dim\pi}\right\rfloor.
+\]
+Then
+\begin{equation}\hypertarget{eq:nearly-regular}{}\label{eq:nearly-regular}
+ V_{N,M}\cong k_M\lambda_G\oplus R_M,
+ \qquad \frac{\dim R_M}{d_{N,M}}\to0,
+ \qquad \frac{\dim R_M}{k_M}\to0.
+\end{equation}
+The regular summand supplies exactly equivariant orthogonal
+projections with sum of trace tending to one. They commute
+with the prescribed finite head. Comparison of projections
+in a UHF algebra puts the complementary projection below a
+projection in any prescribed nonzero hereditary subalgebra.
+Approximation of a norm-one test element in the head also
+gives the usual norm-compression condition, exactly as in
+Proposition~\ref{prop:tracial}. Thus the action has the
+tracial Rokhlin property. Conversely, if some $\alpha_g$ is
+inner in the tracial completion, central tracial tower
+sequences are asymptotically fixed by it in $L^2$.
+Equivariance identifies each tower with a distinct orthogonal
+tower, forcing all their traces to tend to zero. This
+contradicts the sum having trace tending to one. This proves
+the tracial equivalence.
+
+We next obtain a norm, rather than trace, tower estimate.
+Fix a tolerance and choose an exponent $n$ from the cited
+GHV model. Set $L=g_0^{n-1}$. For $M$ large enough,
+\eqref{eq:nearly-regular} gives $k_M\ge L\dim R_M$.
+The elementary regular-representation identities imply
+\[
+ (\lambda_G^{\otimes n}\oplus1)\otimes R_M
+ \cong L(\dim R_M)\lambda_G\oplus R_M.
+\]
+Consequently $V_{N,M}$ is a direct sum of this representation
+and $(k_M-L\dim R_M)$ regular copies. Tensor the GHV
+two-color contractions with $1_{R_M}$ on the first part,
+and use exact regular towers in one color on the remaining
+part. If $R_M=0$, use exact regular towers everywhere.
+Direct sums preserve equivariance, within-color
+orthogonality, positivity, and the norm error. The towers
+are in the tail, so approximation by the head proves
+$\dim_{\mathrm{Rok}}(\alpha)\le1$ under $\mathcal O$.
+
+If $\mathcal O$ fails, some $\alpha_g$ has the unitary
+implementer just constructed. Norm-central positive tower
+sequences asymptotically commute with it in $L^2$, by
+approximating it there by elements of $D$. Thus, for each
+color and each $h\in G$, the towers indexed by $h$ and
+$gh$ become equal in $L^2$. Since $gh\ne h$, their
+approximate orthogonality forces their $L^2$ norms to
+vanish. A finite sum cannot then converge in norm to the
+unit. Hence ordinary Rokhlin dimension is infinite.
+
+Condition $\mathcal R$ supplies exact regular towers in
+arbitrarily late finite blocks and therefore gives the
+strict Rokhlin property. It remains to exclude finite
+commuting dimension if $\mathcal R$ fails. There are then
+$N$ and $g\ne e$ with $\chi_i(g)\ne0$ for every $i>N$.
+In $R(G)$ put
+\[
+ a=g_0[1]-[\lambda_G]\in I(G),
+\]
+and let $\eta\in H$ be represented by $[1]$ at stage $N$.
+For every positive integer $s$, the image of $a^s\eta$
+at a later stage $M$ has character value
+\[
+ g_0^s\prod_{i=N+1}^M\chi_i(g)\ne0.
+\]
+It is never zero at a finite stage, and thus is nonzero
+in $H$. Therefore $I(G)^sH\ne0$ for every $s$.
+Finite commuting Rokhlin dimension would imply
+$I(G)^sK_*^G(D)=0$ for some $s$, by
+\cite[Lemma~1.7 and Corollary~4.2]{HP}. Lemma~
+\ref{lem:finite-group-K0} gives a contradiction. This
+also proves the converse strict criterion, since strict
+Rokhlin dimension is zero with commuting towers.
+The ordinary value under $\mathcal O$ is therefore exactly
+one when $\mathcal R$ fails. Finally, the finite tensor
+products implement $\alpha_g$ approximately in norm for
+every fixed $g$, so Lemma~\ref{lem:approximately-inner}
+gives $\Cu(\alpha_g)=\id$.
+\end{proof}
+
+The same argument proves an exact module formulation:
+\[
+ \mathcal R
+ \quad\Longleftrightarrow\quad I(G)H=0
+ \quad\Longleftrightarrow\quad I(G)^sH=0
+       \text{ for some }s\ge1.
+\]
+In the forward direction every class can be advanced
+through a regular tail block, and an augmentation-zero
+representation annihilates a regular representation.
+The reverse direction is the surviving-character
+calculation above. For nonabelian $G$, this is a statement
+about the representation-ring module, not about an
+ordinary dual-group action.
+
+\begin{theorem}\hypertarget{thm:finite-group-cu}{}\label{thm:finite-group-cu}
+Assume $\mathcal O$. With $H$ and $\rho$ as in
+Lemma~\ref{lem:finite-group-K0}, the crossed product
+$B=D\rtimes_\alpha G$ is simple and has a unique tracial
+state. Its ordered group and entire Cuntz semigroup are
+\[
+ H_+=\{0\}\cup\{x\in H:\rho(x)>0\},
+ \qquad \Cu(B)\cong H_+\sqcup(0,\infty].
+\]
+The unit is the compact class represented at stage $N$
+by $D_N\lambda_G$. Compact addition and order come from
+$H_+$; soft addition is ordinary addition, and a sum with
+a soft term replaces the compact term by its $\rho$-value.
+For compact $h$ and positive soft $t$,
+\[
+ h\le t\iff\rho(h)<t,
+ \qquad t\le h\iff t\le\rho(h).
+\]
+A compact element is way below every element above it.
+For positive soft elements $s,t$, one has $s\ll t$
+exactly when $s<t$, and $s\ll h$ exactly when
+$s\le\rho(h)$ for a compact target.
+\end{theorem}
+
+\begin{proof}
+Let $x\in R(G)$ be a virtual representation at stage $N$.
+If $\dim x>0$, the multiplicity of an irreducible $\pi$
+in $x\otimes V_{N,M}$, divided by $d_{N,M}$, tends to
+\[
+ \frac{\dim x\,\dim\pi}{g_0}>0
+\]
+by the same character formula used in
+\eqref{eq:nearly-regular}. Thus $x$ becomes an actual
+representation, with all irreducible multiplicities
+strictly positive, at a sufficiently late stage. If
+$\dim x<0$, it never becomes positive. If $\dim x=0$,
+an actual representation in its class must be zero.
+This proves the stated positive cone, including the
+possibility that a virtual class is killed in the limit.
+
+Applying the same argument to each irreducible at a
+fixed stage shows that a sufficiently later multiplicity
+matrix has all entries positive. Hence the AF limit is
+simple. Every normalized positive functional on $H$ is
+$\rho$: integer comparisons between $nx$ and multiples
+of the unit squeeze its value to $\rho(x)$ as $n\to\infty$.
+States of the ordered group of a unital AF algebra are
+exactly its traces, so the tracial state is unique.
+
+Finally $H$ is countable and its scalar trace values are
+dense, since $D_N\to\infty$. A directed lower interval
+with a maximum trace value attained is principal: a
+common upper bound for an element attaining that value
+and any other element of the interval must equal the
+former, by the strict trace order. A nonprincipal
+interval with trace supremum $t$ consists of all compact
+classes of trace less than $t$. This includes $t=\infty$.
+These intervals are countably generated. The AF
+interval completion therefore gives the displayed
+Cu-semigroup, and interval inclusion, addition, and
+compact interpolation give all stated formulas, exactly
+as in the proof of \eqref{eq:full-cu}.
+\end{proof}
+
+Without $\mathcal O$, Lemma~\ref{lem:finite-group-K0}
+still gives a complete arithmetic construction: form
+the ordered representation-ring limit and then its
+countably generated directed lower intervals. Only
+the simplification to a strict trace cone requires
+$\mathcal O$. This distinction also avoids assuming
+that arbitrary finite-group crossed products have a
+dual automorphism analogous to the involution used
+earlier.
+
+\begin{corollary}\hypertarget{cor:projective-products}{}\label{cor:projective-products}
+Let $G$ be a nontrivial finite group and let
+$\alpha=\bigotimes_i\Ad(v_i)$ be a product action on an
+infinite-dimensional UHF algebra, where the $v_i$ may be
+projective unitary representations. The character magnitudes
+and zero sets below are independent of the choices of scalar
+lifts. Define $\mathcal O$ by \eqref{eq:character-tail} and put
+\[
+ \mathcal R':\qquad
+ \text{for every $N$ and $g\ne e$, some $i>N$ has
+ $\operatorname{Tr}(v_i(g))=0$}.
+\]
+Then Theorem~\ref{thm:finite-group-dimensions} holds with
+$\mathcal R'$ in place of $\mathcal R$. In particular ordinary
+Rokhlin dimension belongs to $\{0,1,\infty\}$ and commuting
+Rokhlin dimension belongs to $\{0,\infty\}$.
+
+After telescoping there is one fixed multiplier $\omega$
+such that the crossed-product ordered group is a limit of
+the twisted representation module $R_\omega(G)$, with
+connecting maps given by tensoring with genuine tail
+representations. The unit and trace formulas are the ones
+in Lemma~\ref{lem:finite-group-K0}, with the regular
+representation replaced by the $\omega$-twisted regular
+representation. Under $\mathcal O$, the full Cu formula
+of Theorem~\ref{thm:finite-group-cu} holds for this limit.
+\end{corollary}
+
+\begin{proof}
+We first give the finite cohomology reduction explicitly.
+If $\omega:G\times G\to\mathbb T$ is a normalized
+two-cocycle and $m=|G|$, set
+$b(g)=\prod_{x\in G}\omega(g,x)$. Multiplying the
+cocycle identity over $x$ gives
+\[
+ \omega(g,h)^m=\frac{b(g)b(h)}{b(gh)}.
+\]
+Choose $a(g)\in\mathbb T$ with $a(g)^m=b(g)$.
+The cohomologous cocycle
+$\omega(g,h)a(gh)/(a(g)a(h))$ takes values among the
+$m$th roots of unity. There are only finitely many such
+functions on $G\times G$, so $H^2(G,\mathbb T)$ is finite.
+This is the usual finiteness assertion for the Schur
+multiplier, with its needed argument included here.
+
+Let $\omega_i$ be the multiplier of $v_i$.
+The cumulative classes $[\omega_1\cdots\omega_N]$
+have a constant cofinal subsequence, indexed by
+$N_0<N_1<\cdots$. Each block from $N_j+1$ to $N_{j+1}$
+then has cohomologically trivial multiplier. Rescale its
+implementers by scalar functions on $G$ to obtain a genuine
+representation. Consequently the original action has the
+form
+\[
+ (D,\alpha)\cong(M_k\otimes B,\delta\otimes\beta),
+\]
+where $\delta$ is a finite-dimensional projective inner
+action and $\beta$ is a product action implemented by
+genuine representations.
+
+Both Rokhlin dimensions are unchanged by this finite head.
+Here is an exact central-sequence justification, so no
+claim that a completely positive expectation preserves
+order zero is needed. The expectation
+$E=\tr_k\otimes\id$ onto $1\otimes B$ is equivariant.
+It is the average of conjugations by a finite system of
+matrix Weyl unitaries in the head. For a norm-central
+bounded sequence $(x_n)$ in $M_k\otimes B$, therefore,
+$\|x_n-E(x_n)\|\to0$. Conversely $1\otimes(y_n)$ is
+central precisely when $(y_n)$ is central in $B$.
+Thus inclusion induces an equivariant isomorphism
+\[
+ B_\infty\cap B'
+ \cong (M_k\otimes B)_\infty\cap(M_k\otimes B)'.
+\]
+The exact tower equations in these quotient algebras,
+with or without commutation between colors, prove the
+dimension equalities. Strong outerness is likewise
+unchanged: after removing the finite head implementer,
+an implementer for $\id_{M_k}\otimes\beta_g$ commutes
+with $M_k$ and hence lies in its relative commutant.
+The trace criterion and the tracial Rokhlin equivalence
+also follow from the same conditional-expectation and
+tail-tower proofs as above.
+
+Telescoping and rescaling do not change normalized
+character magnitudes or the vanishing of products of
+characters. Thus $\mathcal O$ for the original factors
+is equivalent to $\mathcal O$ for the genuine blocks.
+Condition $\mathcal R'$ is equivalent to every tail of
+these genuine blocks containing a regular block, by
+the finite-group zero-set argument preceding
+Theorem~\ref{thm:finite-group-dimensions}. Apply that
+theorem to $\beta$ and use the finite-head equalities.
+
+Finally fix the multiplier $\omega$ of the retained
+finite head, using the rescalings just made. At later
+telescoped stages the implementing representation has
+exactly this multiplier. The crossed product at such
+a stage is
+\[
+ M_{D_N}\otimes C^*_{\overline\omega}(G).
+\]
+Its irreducible summands are labeled by the
+$\overline\omega$-projective irreducibles. With the dual
+labels used in Lemma~\ref{lem:finite-group-K0}, the group
+is $R_\omega(G)$ and the connecting maps are tensoring
+with the genuine block representations. The unit is
+$D_N\lambda_\omega$, and a minimal class of dimension
+$d$ has canonical trace $d/(D_N|G|)$.
+Character orthogonality holds for irreducible projective
+representations with one fixed multiplier, by the usual
+averaging argument (the two multipliers cancel).
+The proof of Theorem~\ref{thm:finite-group-cu} now applies
+unchanged: under $\mathcal O$ every positive-dimensional
+virtual projective representation eventually has all
+irreducible multiplicities positive. This gives the
+strict trace cone and the asserted Cu completion.
+\end{proof}
+
+The augmentation-ideal equivalence before
+Theorem~\ref{thm:finite-group-cu} is specific to the
+genuine representation limit. It must not be transferred
+to a twisted module without further hypotheses.
+For example, let $G=(\Z/2\Z)^2$ act on
+$M_2\otimes D'$ by the two Pauli conjugations on $M_2$
+and trivially on $D'$. Their implementers anticommute,
+so they form a nontrivial projective representation.
+Every automorphism is inner, whereas the twisted group
+algebra is $M_2$. The crossed product is therefore
+$M_4\otimes D'$, a simple uniquely tracial UHF algebra.
+Both Rokhlin dimensions are infinite. Thus uniqueness
+of the crossed-product trace does not characterize
+strong outerness in this broader projective class.
+
+\Needspace{15\baselineskip}
+\section{The obstruction to bare reconstruction}
+
+\begin{corollary}\hypertarget{cor:no-go}{}\label{cor:no-go}
+No assignment depending only on the isomorphism class of
+$\F(A,\gamma)$ can recover $\Cu(A\rtimes_\gamma\Z/2\Z)$ on
+all strongly outer tracial Rokhlin actions on CAR, even when both
+crossed products are required to be simple AF algebras.
+No isomorphism-invariant property of $\F(A,\gamma)$ characterizes
+the strict Rokhlin property within this class. In particular,
+there is no functor on unit-scaled Cu-actions naturally agreeing
+with the Cuntz semigroup of the crossed product on a category
+containing both actions of Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+The two inputs are identical, while their proposed outputs are
+nonisomorphic and the strict Rokhlin truth values differ.
+Theorem~\ref{thm:main} verifies all the additional restrictions.
+\end{proof}
+
+This is a precise limitation on the crossed-product program in
+Gardella--Perera \cite[Problem~16.10]{GP}. It coexists with the
+universal orbit-quotient theory of Bosa--Perera--Wu--Zacharias
+\cite{BPWZ}: an intrinsic orbit object for a Cu-action need not
+be the Cuntz semigroup of a $C^*$-crossed product. The dynamical
+radius of comparison of Asadi-Vasfi--Phillips \cite{AVP} likewise
+provides meaningful comparison information without asserting
+that the induced action determines every crossed-product class.
+For the present pair, the trivial induced actions yield identical
+orbit data, while the additional multiplicity data distinguish
+the crossed products explicitly.
+
+The arithmetic model and criteria above treat finite-group
+representation products, including the stated projective reduction,
+with the more detailed dual-action conclusions for $\Z/2\Z$.
+They do not furnish a general crossed
+product of arbitrary Cu-semigroups reproducing all operator-algebraic
+crossed products; Corollary~\ref{cor:no-go} rules out that demand
+from the bare data. A broader equivariant theory must specify what
+additional structure or what weaker comparison objective it retains.
+
+\section{Relation with the later reconstruction theory}
+The product calculations are retained with their complete proofs. The companion manuscript \emph{Crossed products, strict Rokhlin towers and completed coinvariants} gives the universal countable-group boundary: strict restrictions to finite subgroups suffice exactly for locally finite groups. Without the strictness hypothesis, the marked ordinary Cu action universally determines the output only for the trivial group. The finite-dimensional character formulas here are developed further in the supplementary volume \emph{Projection ranks and projective character range}, including semilinear module reconstruction, cyclic tests, projective phases and integral localizations. These extensions do not turn the raw orbit quotient into an adequate invariant for arbitrary actions.
+
+For a nontrivial finite group acting trivially on a UHF algebra $A$, the crossed product is $A\otimes C^*(G)$ and has the finite group-algebra block decomposition. The regular-product strict Rokhlin action used in the reconstruction construction instead has a simple UHF crossed product. This is the correct direction of the comparison.
+
+\Needspace{12\baselineskip}
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu, and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients of Cuntz
+semigroups}, Linear Algebra Appl. 725 (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}.
+\url{https://arxiv.org/abs/2409.16274}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. 13 (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{GS}
+E.~Gardella and L.~Santiago,
+\emph{The equivariant Cuntz semigroup},
+Proceedings of the London Mathematical Society 114 (2017), 189--241.
+\href{https://doi.org/10.1112/plms.12001}{doi:10.1112/plms.12001}.
+
+\bibitem{HP}
+I.~Hirshberg and N.~C.~Phillips,
+\emph{Rokhlin dimension: obstructions and permanence properties},
+Documenta Mathematica 20 (2015), 199--236.
+\href{https://doi.org/10.4171/DM/489}{doi:10.4171/DM/489}.
+\url{https://arxiv.org/abs/1410.6581}.
+
+\bibitem{GHV}
+E.~Gardella, I.~Hirshberg, and A.~Vaccaro,
+\emph{Strongly outer actions of amenable groups on
+$\mathcal Z$-stable nuclear $C^*$-algebras},
+J. Math. Pures Appl. 162 (2022), 76--123.
+\href{https://doi.org/10.1016/j.matpur.2022.04.003}{doi:10.1016/j.matpur.2022.04.003}.
+
+\bibitem{Phillips}
+N.~C.~Phillips,
+\emph{Finite cyclic group actions with the tracial Rokhlin property},
+Trans. Amer. Math. Soc. 367 (2015), 5271--5300.
+\href{https://doi.org/10.1090/TRAN/5566}{doi:10.1090/TRAN/5566}.
+\url{https://arxiv.org/abs/math/0609785v1}.
+The numbered references here use the arXiv version~1.
+
+\bibitem{Wang}
+Q.~Wang,
+\emph{Characterization of product-type actions with the Rokhlin properties},
+Indiana Univ. Math. J. 64 (2015), 295--308.
+\href{https://doi.org/10.1512/iumj.2015.64.5464}{doi:10.1512/iumj.2015.64.5464}.
+
+\bibitem{WangPreprint}
+Q.~Wang,
+\emph{Tracial Rokhlin property and non-commutative dimensions},
+preprint (2012), \url{https://arxiv.org/abs/1211.5450v1}.
+Theorem~3.3 gives the finite-group product-type character criteria
+used here; their journal treatment is \cite{Wang}.
+
+\bibitem{GardellaDimension}
+E.~Gardella,
+\emph{Rokhlin dimension for compact group actions},
+Indiana Univ. Math. J. 66 (2017), 659--703.
+\href{https://doi.org/10.1512/iumj.2017.66.5951}{doi:10.1512/iumj.2017.66.5951}.
+\url{https://arxiv.org/abs/1407.1277v2}.
+The locally representable AF-action result is Corollary~4.20
+of this preprint.
+
+\bibitem{AVP}
+M.~Ali Asadi-Vasfi and N.~Christopher Phillips,
+\emph{The dynamical radius of comparison for $C^*$-dynamical systems},
+preprint (2026), \url{https://arxiv.org/abs/2609.30211v2}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

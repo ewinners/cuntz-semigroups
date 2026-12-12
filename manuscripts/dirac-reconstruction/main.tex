@@ -1,0 +1,1013 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Dirac growth thresholds, crossed products and vertical indices}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\newunicodechar{𝔇}{\ensuremath{\mathfrak D}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Growth of a weighted signed Dirac operator determines when its bounded-commutator algebra recovers a quantum torus or a reduced crossed product. The proofs identify the sharp summability threshold, distinguish signed iterates from regularity for the absolute operator, and compute a quantum-metric modulus. The second part reconstructs vertical Dirac classes from coherent orbit data and proves integral local sections under the ordinary compact Lie Rokhlin property. Suspension clutching gives precise limitations on the resulting integral orbit and index diagrams.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Growth of a weighted signed Dirac operator determines when its
+bounded-commutator algebra recovers a quantum torus or a reduced crossed
+product. The proofs identify the sharp summability threshold,\allowbreak{}
+distinguish signed iterates from regularity for the absolute operator,\allowbreak{}
+and compute a quantum-metric modulus. The second part reconstructs
+vertical Dirac classes from coherent orbit data and proves integral
+local sections under the ordinary compact Lie Rokhlin property.
+Suspension clutching gives precise limitations on the resulting integral
+orbit and index diagrams.
+
+
+
+\section{A sharp growth threshold for recovering a quantum torus from
+its Dirac operator}\hypertarget{result-a-sharp-growth-threshold-for-recovering-a-quantum-torus-from-its-dirac-operator}{}\label{result-a-sharp-growth-threshold-for-recovering-a-quantum-torus-from-its-dirac-operator}
+
+On the canonical irrational rotation representation there is a sharp
+growth threshold at which an unbounded Dirac operator recovers the
+original algebra from its trace von Neumann closure. At and below the
+threshold the same unbounded operator,\allowbreak{} with a dense bounded-commutator
+algebra,\allowbreak{} can live on a proper simple extension preserving scaled Cu
+while adjoining any prescribed countable odd K-group. In particular even
+theta summability of the common unbounded operator does not force
+recovery. This strengthens the bounded-phase manuscript and the earlier
+rigidity for the ordinary flat Dirac operator.
+\href{../torus-dirac-extensions/main.pdf\#nameddest=result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{\emph{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}} ·
+\href{../torus-dirac-extensions/main.pdf\#nameddest=result-canonical-dirac-geometry-across-the-af-torus-embedding}{Flat
+Dirac rigidity}.
+
+Let D be the flat Clifford Dirac operator on the trace Hilbert space of
+a twisted d-torus,\allowbreak{} d≥\allowbreak{}1,\allowbreak{} with lattice Fourier variable k. Let F be its
+phase,\allowbreak{} with any fixed selfadjoint involution at the origin (finite
+matrix). For t≥\allowbreak{}1 let f(t)\textgreater0 be smooth,\allowbreak{} nondecreasing and
+unbounded. Assume \textbar tᵐf⁽ᵐ⁾(t)\textbar≤\allowbreak{}Cₘ f(t) and \(f(\lambda t)\le C\lambda^\rho f(t)\) for λ,\allowbreak{}t≥\allowbreak{}1 with some 0≤\allowbreak{}ρ\textless1. Write \(D_{f}\)=\allowbreak{}F f(⟨D⟩),\allowbreak{} using the
+Euclidean Japanese bracket ⟨k⟩=\allowbreak{}(1+\textbar k\textbar²)\ensuremath{^{1/2}} in the
+functional calculus. This operator has compact resolvent. On nonzero
+lattice vectors its matrix symbol is c(k/\textbar k\textbar)f(⟨k⟩),\allowbreak{}
+where c denotes selfadjoint Clifford multiplication. Constants in the
+proof may depend on d and f.
+
+Put \(L_{f}\)(x)=\allowbreak{}‖{[}\(D_{f}\),\allowbreak{}x{]}‖ on elements of the trace von Neumann algebra
+preserving the domain with bounded commutator. The norm closure of that
+domain is the original twisted group C*-algebra if and only if
+\(Σ_{j≥1}\)1/f(2ʲ)\textless∞. All Fourier polynomials are in the domain,\allowbreak{}
+since every fixed lattice translate changes the symbol by a bounded
+amount,\allowbreak{} by the first derivative bound and upper type less than one. For
+the divergence direction one coordinate suffices,\allowbreak{} including in the
+untwisted case. For the convergence direction the result applies to the
+whole von Neumann algebra without a continuity assumption on its gauge
+orbit.
+
+Here is a quantitative shell estimate. Let m be smooth with support in
+1/2≤\allowbreak{}\textbar ξ\textbar≤\allowbreak{}2 and let \(T_{R}\) multiply Fourier coefficients by
+m(k/R),\allowbreak{} R dyadic. Then ‖\(T_{R}\) x‖≤\allowbreak{}\(C_{m}\) \(L_{f}\)(x)/f(R) for large R. Partition
+frequency space into half-open lattice cubes of side comparable to
+R/(100√d). Only a uniformly finite set of offsets between cubes P and Q
+can support a nonzero block of \(T_{R}\) x,\allowbreak{} and for each such pair their
+centres are at distance between cR and CR. For each pair translate the
+symbol by an integer vector within fixed distance of the midpoint,\allowbreak{} via a
+twisted right regular translation. This is a legitimate new operator
+with the same commutator bound because right translations commute with
+the original left von Neumann algebra. In a fixed Clifford spin state
+polarized along the oriented line of the centres,\allowbreak{} compression gives a
+real scalar symbol equal to the dot product with that direction times
+f(⟨k⟩) after normalization of k. For instance use the spin state
+proportional to the positive spectral projection of Clifford
+multiplication by that direction in a balanced representation,\allowbreak{} or
+extract the coefficient with the normalized Clifford trace. In dimension
+one use the signed scalar symbol directly. On the two cubes the scalar
+values lie on opposite sides of ±c′f(R); use monotonicity and the
+upper-type comparison at cR.
+
+The equation for P x Q is a Sylvester equation with that spectral gap.
+For selfadjoints H₊≥\allowbreak{}a and H₋≤\allowbreak{}−a the integral ∫₀∞ exp(−sH₊) T exp(sH₋) ds
+bounds the inverse of H₊X−XH₋ by (2a)⁻¹. Thus ‖P x Q‖≤\allowbreak{}C \(L_{f}\)(x)/f(R).
+The scalar multiplier m((p−q)/R) is a Schur multiplier with uniform
+completely bounded norm by the L¹ norm of the Euclidean Fourier
+transform of m,\allowbreak{} using diagonal phase conjugations. Apply it to each
+individual block. For each cube offset the blocks have orthogonal
+domains and ranges,\allowbreak{} and summing finitely many offsets proves the
+estimate. A smooth dyadic partition of unity now has a norm-summable
+high frequency part when the displayed series converges. Its norm sum is
+x by equality of every Fourier coefficient,\allowbreak{} or by normal matrix
+coefficients against the lattice basis. Each finite shell is a Fourier
+polynomial. This proves the positive assertion and gives the norm error
+bound C \(L_{f}\)(x)\(Σ_{j≥J}\)1/f(2ʲ).
+
+For the converse let u(v)=\allowbreak{}∫₀ᵛ f(2ˢ)⁻¹ ds,\allowbreak{} which increases without bound
+exactly in the divergent case. On a canonical generator near angle zero
+use b(t)=\allowbreak{}γ(u(log₂(1/\textbar t\textbar))) on both sides and continue
+constantly outside a small symmetric neighborhood. Here γ is a bounded
+globally Lipschitz path with a nontrivial cluster set at infinity,\allowbreak{} for
+example a sine wave. The essential oscillation of b persists at zero,\allowbreak{} so
+b(U) is outside the original torus algebra: the gauge expectation fixing
+that generator shows its intersection with W*(U) is precisely C*(U). We
+prove b(U) belongs to the actual domain of \(L_{f}\).
+
+For clarity regularize \(D_{f}\) by a smooth compact radial Fourier cutoff at
+frequency M. The d-dimensional periodic scalar or Clifford kernel of
+this truncated multiplier,\allowbreak{} away from the diagonal at distance s≤\allowbreak{}1,\allowbreak{} is
+bounded uniformly in M by C f(1/s)s⁻ᵈ. Decompose in dyadic annuli of
+radius 2ˡ,\allowbreak{} taking a smooth continuation of the symbol off a small ball
+and treating the finitely many central modes separately. Differentiating
+the rescaled symbol on each annulus gives bounds \(C_{N}\) f(2ˡ); this is
+uniform in the final cutoff and uses the specified derivative bounds.
+Poisson summation or repeated summation by parts bounds the periodized
+kernels by \(C_{N}\) f(2ˡ)2ˡᵈ(1+2ˡs)⁻ᴺ. Summing below and above 1/s proves
+the estimate,\allowbreak{} with N\textgreater d+ρ. Integrating in the transverse d−1
+variables,\allowbreak{} using monotonicity and the bound on the compact remaining
+region,\allowbreak{} bounds every partial transverse Fourier kernel by C f(1/s)/s in
+terms of the longitudinal separation. In dimension one no transverse
+integration is needed. In the twisted torus choose ordered coordinate
+monomials or a cohomologous triangular multiplier so that the first
+generator is the ordinary bilateral shift along its coordinate; diagonal
+phase changes commute with the Dirac symbol. The bound therefore applies
+on every transverse lattice slice,\allowbreak{} uniformly.
+
+Partition the angle into annuli \textbar t\textbar∼2⁻ʲ plus one
+macroscopic remainder. On comparable annuli j,\allowbreak{}k,\allowbreak{}
+\textbar b(t)−b(s)\textbar≤\allowbreak{}C 2ʲ\textbar t−s\textbar/f(2ʲ). For opposite
+signs use
+\textbar\textbar t\textbar−\textbar s\textbar\textbar≤\allowbreak{}\textbar t−s\textbar.
+Multiplying the kernel estimate and integrating over
+\textbar t−s\textbar≤\allowbreak{}C2⁻ʲ gives a uniform Schur bound,\allowbreak{} since ∫₀ʰ
+f(1/v)dv≤\allowbreak{}C h f(1/h) for h≤\allowbreak{}1 by upper type ρ\textless1. At the exterior
+cutoff the constant continuation is locally Lipschitz,\allowbreak{} so the same
+estimate holds on the finitely many outer intervals. If k≥\allowbreak{}j+2 (enlarge
+the fixed margin for the chosen annuli),\allowbreak{} then \textbar t−s\textbar∼2⁻ʲ,\allowbreak{}
+while the path change is bounded by C(1+k−j)/f(2ʲ). Thus the
+Hilbert--Schmidt bound on that block is C(1+k−j)2\ensuremath{^{-(k-j)/2}}. The opposite
+case is symmetric. The scalar matrix of block bounds has uniformly
+finite row and column sums. This bounds the full commutator
+independently of the cutoff M and the transverse frequency.
+
+On finite Fourier vectors \(D_{f}\) truncated converges to \(D_{f}\).~The bounded
+commutator forms therefore converge on a core to the commutator form for
+the closed operator. The bounded form criterion gives domain
+preservation and a bounded extension,\allowbreak{} by testing against the adjoint
+domain and passing to the graph closure of the core. This avoids any
+assumption on diagonal kernel distributions or smoothness of the
+singular generator. Since u changes by o(1) on every bounded window at
+infinity,\allowbreak{} the axial functions also have vanishing mean oscillation and
+give compact commutators with the original phase by \href{../torus-dirac-extensions/main.pdf\#nameddest=result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}{\emph{A Cu-equivalent proper torus extension carrying the canonical Dirac phase}}.
+\href{../torus-dirac-extensions/main.pdf\#nameddest=result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}{Axial
+phase estimates}.
+
+On the two-dimensional irrational torus the converse allows any
+prescribed countable groups G₀ and G₁ in the extension of \href{../torus-dirac-extensions/main.pdf\#nameddest=result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{\emph{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}}. Use
+exactly the compact model K from that proof,\allowbreak{} a finite wedge of
+suspensions of compact metrizable finite-dimensional spaces. Embed each
+base in a Euclidean cube and embed its suspension as the double cone
+((1−\textbar s\textbar)x,\allowbreak{}s),\allowbreak{} −1≤\allowbreak{}s≤\allowbreak{}1. Every point is accessible from a
+chosen vertex by a finite polygonal path of uniformly bounded length;
+both halves can be traversed by following a generating segment to the
+equator. Use the wedge in separate Euclidean coordinate blocks. A tour
+of a dense sequence with dense tails,\allowbreak{} joined through the basepoint and
+parameterized by length (allow waiting),\allowbreak{} gives a globally Lipschitz path
+γ with cluster set all K. Apply the same block estimate to each
+coordinate of γ. The rotated translates,\allowbreak{} original group generators and
+their algebraic combinations belong to the bounded-commutator domain.
+They generate the same graph-closure construction with fibre K,\allowbreak{} so that
+domain is norm dense in the resulting simple algebra B. The literal
+unbounded operator and its compact resolvent are common to Aθ and B. The
+bounded-transform class restricts to the original oriented Dirac class
+and is zero on the added KK summand,\allowbreak{} by the explicit splitting and phase
+cancellation of \href{../torus-dirac-extensions/main.pdf\#nameddest=result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{\emph{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}}. For G₀=\allowbreak{}0 the concrete inclusion is a scaled Cu
+isomorphism while G₁ is arbitrary.
+
+For \(f(t)=(\log(e+t))^\beta\),\allowbreak{} β\textgreater0,\allowbreak{} the transition is exactly β=\allowbreak{}1:
+every β\textgreater1 recovers the original algebra from the full von
+Neumann representation; at β=\allowbreak{}1 the above proper extensions have a dense
+bounded-commutator algebra. The same critical examples work for all
+0\textless β≤\allowbreak{}1 by the block estimates with their smaller growth (or by
+using the critical path and estimating its variation). The critical
+operator is theta summable for every t\textgreater0 because
+lattice-shell multiplicities grow at most exponentially in j while
+exp(−t f(2ʲ)²) decays like exp(−c t j²). In fact the same conclusion
+holds for every β\textgreater1/2. For \(f(t)=t^s\),\allowbreak{}
+0\textless s\textless1,\allowbreak{} the original algebra is always recovered and the
+quantitative dyadic tail is O(2⁻ˢᴶ). The classification here is for the
+concrete represented geometry; it neither determines a Dirac operator
+from ordinary Cu nor assigns an arbitrary KK class to an abstract
+internal-hom path.
+
+The shell estimate uses only elementary Fourier analysis and operator inequalities. The topological K-group range and the Dirac splitting of the semicocycle extensions use the proof of \href{../torus-dirac-extensions/main.pdf\#nameddest=result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}.
+
+\section{Signed commutator order,\allowbreak{} regularity and the sharp
+theta-summable
+threshold}\hypertarget{result-signed-commutator-order-regularity-and-the-sharp-theta-summable-threshold}{}\label{result-signed-commutator-order-regularity-and-the-sharp-theta-summable-threshold}
+
+Let \(D_{f}\) be the oriented,\allowbreak{} radially weighted Dirac operator in the trace
+representation of a d-dimensional twisted torus,\allowbreak{} as defined on the
+preceding section,\allowbreak{} and let m≥\allowbreak{}1 be an integer. If \(Σ_{j}\) f(2ʲ)⁻ᵐ\textless∞,\allowbreak{}
+the norm closure of the elements admitting m bounded iterated
+commutators with the signed \(D_{f}\) is precisely the original twisted group
+algebra,\allowbreak{} provided Fourier polynomials admit those iterates. This last
+condition holds for the slowly varying symbols below. Conversely,\allowbreak{} for
+the smooth unbounded radial symbols with bounded derivative in the
+logarithmic variable specified below,\allowbreak{} the series test is necessary as
+well. In the divergent case a proper simple extension of the irrational
+rotation algebra can have the same scaled Cu,\allowbreak{} any prescribed additional
+odd K-group,\allowbreak{} and a regular unbounded spectral triple on a dense algebra
+admitting all signed derivatives up to m. In the theta-summable class
+the third signed commutator always suffices for containment,\allowbreak{} and
+examples show that the second need not suffice.
+\hyperref[result-a-sharp-growth-threshold-for-recovering-a-quantum-torus-from-its-dirac-operator]{First-commutator
+threshold and notation}.
+
+Write δ=\allowbreak{}ad(\(D_{f}\)) and ∂=\allowbreak{}ad(\textbar \(D_{f}\)\textbar),\allowbreak{} on the
+bounded-commutator domains for these closed selfadjoint operators.
+Bounded signed iterates through m mean membership in Dom δᵐ. They differ
+from the usual regularity condition of a spectral triple,\allowbreak{} which asks a
+and δa to lie in every domain of ∂. Suppose f has the comparability and
+smooth bounds of the preceding proof. For the forward containment the
+shell estimators only need monotonicity and comparability f(cR)≥\allowbreak{}c′ f(R)
+for a fixed 0\textless c\textless1. There is a uniform estimate ‖\(T_{R}\)
+x‖≤\allowbreak{}\(C_{m}\) f(R)⁻ᵐ ‖δᵐx‖. The constants depend on the smooth shell
+multiplier and dimension. Checking whether the Fourier generators have m
+bounded iterates is a separate domain assertion when f is allowed to
+grow rapidly.
+
+For a pair of separated cubes in the preceding midpoint argument,\allowbreak{}
+restrict the translated spin symbol \(D_{f}\) to the positive spectral
+subspace on the first cube and the negative one on the second. Their
+eigenvalues are ≥\allowbreak{}c f(R) and ≤\allowbreak{}−c f(R),\allowbreak{} respectively. Compressing δᵐx
+gives the m-th power of the Sylvester operator applied to the
+corresponding variable-projection block of x⊗\allowbreak{}1. The integral inverse
+from the preceding proof iterates m times and costs at most (2c f(R))⁻ᵐ.
+Both varying projections are within ε of the SAME constant projection,\allowbreak{}
+the positive Clifford projection along the line of the cube centres,\allowbreak{}
+since the second cube lies in the opposite direction. Choose cubes
+sufficiently narrow,\allowbreak{} uniformly in R,\allowbreak{} that 2ε\textless1. For a unit
+spinor in the range of the reference projection the difference between
+the compressed variable-projection block and the original scalar block
+has norm ≤\allowbreak{}2ε times that scalar block's norm,\allowbreak{} by adding and subtracting
+the constant projections. Absorb this error. In dimension one the two
+projections agree exactly on the relevant regions by the signed scalar
+choice (reverse the cube ordering if needed). Right translations commute
+with the scalar x,\allowbreak{} hence also conjugate its iterated commutators for the
+translated operator with the same bound. Uniform shell Schur multipliers
+and summation of the finitely many cube offsets complete the estimate.
+Summability identifies x by its Fourier series as on the preceding
+section.
+
+Hereafter assume additionally t\textbar f′(t)\textbar≤\allowbreak{}C,\allowbreak{} retaining
+positive,\allowbreak{} smooth,\allowbreak{} nondecreasing,\allowbreak{} unbounded f with the derivative bounds
+of the first proof. These functions satisfy an upper-type inequality of
+every positive exponent ε: for large t use t f′(t)/f(t)≤\allowbreak{}ε and integrate,\allowbreak{}
+and absorb the remaining compact interval into the constant. All Fourier
+polynomials lie in every signed and unsigned iterated domain. For a
+fixed displacement l the first matrix difference of the signed symbol at
+large radius R costs \(O_{l}\)(f(R)/R),\allowbreak{} and each additional signed factor
+costs at most O(f(R)). Every fixed power f(R)ᵃ/R stays bounded. The
+analogous unsigned factors are scalar differences and cause no problem.
+Combining this membership with the previous containment proves equality
+in the convergent case.
+
+If Σ f(2ʲ)⁻ᵐ diverges,\allowbreak{} define u(v)=\allowbreak{}∫₀ᵛ f(eˢ)⁻ᵐds. Choose a bounded
+smooth tour γ with bounded first and second derivatives and the desired
+cluster set. A nonconstant periodic scalar tour suffices for a strict
+extension. For prescribed K-groups use the straight double-cone models
+from the preceding proof. Parameterize each segment with a fixed smooth
+transition function constant to infinite order at both endpoints,\allowbreak{} giving
+it time at least one and at least its length. This still visits a dense
+sequence with dense tails; its derivatives of each fixed order are
+uniformly bounded since segment lengths are uniformly bounded here. Near
+zero take the even function b(t)=\allowbreak{}γ(u(log(1/\textbar t\textbar))) and use
+a smooth even continuation constant away from zero,\allowbreak{} for instance by
+making the logarithmic argument constant outside a fixed neighborhood
+with a smooth cutoff. Every coordinate is bounded and satisfies
+\textbar b′(t)\textbar≤\allowbreak{}C/(\textbar t\textbar{} f(1/\textbar t\textbar)ᵐ)
+and \textbar b″(t)\textbar≤\allowbreak{}C/(\textbar t\textbar²
+f(1/\textbar t\textbar)ᵐ). Its essential cluster set is unchanged.
+
+For each component the Fourier estimate
+\textbar b̂(l)\textbar≤\allowbreak{}C/(\textbar l\textbar{} f(\textbar l\textbar)ᵐ)
+holds for \textbar l\textbar≥\allowbreak{}2. On the half circle integrate by parts
+against cos(lt),\allowbreak{} first truncating away from zero. The boundary term
+there vanishes in the limit since b is bounded and sin(lt)→\allowbreak{}0. For
+t≤\allowbreak{}1/\textbar l\textbar{} use
+\textbar sin(lt)\textbar≤\allowbreak{}\textbar l\textbar t in the resulting b′
+integral,\allowbreak{} giving O(f(\textbar l\textbar)⁻ᵐ) before the exterior factor
+1/\textbar l\textbar. On t≥\allowbreak{}1/\textbar l\textbar{} integrate once more,\allowbreak{}
+using \textbar b′(1/\textbar l\textbar)\textbar/\textbar l\textbar{} and
+\(|l|^{-1}\int_{1/|l|}^{c}|b^{\prime\prime}(t)|\,dt\). The latter is bounded by C
+\(|l|^{-1}\int_1^{|l|}f(s)^{-m}\,ds\) plus
+O(\textbar l\textbar⁻¹),\allowbreak{} hence by C f(\textbar l\textbar)⁻ᵐ. To see this
+last inequality use upper type ε with mε\textless1. This proof does not
+require the Fourier series to be absolutely summable.
+
+In a fixed transverse lattice slice write p,\allowbreak{}q for longitudinal indices,\allowbreak{}
+\(R_{p}\)=\allowbreak{}⟨(p,\allowbreak{}n)⟩,\allowbreak{} \(h_{p}\)=\allowbreak{}f(\(R_{p}\)),\allowbreak{} and \(d_{p}\) for the signed Clifford matrix. The
+(p,\allowbreak{}q) entry of ∂ᵏδᵃ b is (h\textsubscript{\ensuremath{p}}−\(h_{q}\))ᵏ
+(\(L_{d_{p}}\)−\(R_{d_{q}}\))ᵃ(1)b̂(p−q),\allowbreak{} where left and right multiplication
+on spin matrices are indicated by L and R. For comparable radial shells
+\(R_{p}\),\allowbreak{}\(R_{q}\)∼R and a≥\allowbreak{}1,\allowbreak{} the first signed difference has norm ≤\allowbreak{}C
+f(R)\textbar p−q\textbar/R; use the direction change and the derivative
+estimate,\allowbreak{} or the trivial bound if \textbar p−q\textbar{} is already
+comparable to R. Each further signed factor costs ≤\allowbreak{}C f(R). The unsigned
+difference is bounded on comparable shells and satisfies
+\textbar h\textsubscript{\ensuremath{p}}−\(h_{q}\)\textbar≤\allowbreak{}C\textbar p−q\textbar/R. Therefore for a≤\allowbreak{}m
+the row and column sums for a pair of comparable shells are bounded by C
+f(R)ᵃ \(R^{-1}Σ_{1≤l≤CR}\) f(l)⁻ᵐ ≤\allowbreak{}C. When a=\allowbreak{}0 and k\textgreater0 use a
+single unsigned difference for the factor \textbar p−q\textbar/R; the
+case a=\allowbreak{}k=\allowbreak{}0 is bounded by construction.
+
+For radial shells j\textgreater i+2 one has \textbar p−q\textbar∼2ʲ even
+with fixed transverse n,\allowbreak{} because the full lattice radii differ by that
+amount. The signed difference power is bounded by C f(2ʲ)ᵃ,\allowbreak{} and the
+unsigned difference by C(1+j−i) from the bounded logarithmic derivative.
+The two longitudinal shells have at most C2ʲ and C2ⁱ sites. Thus the
+Hilbert--Schmidt bound for this block is \(C_{k}\)(1+j−i)ᵏ 2\ensuremath{^{-(j-i)/2}}
+f(2ʲ)ᵃ⁻ᵐ. The role-reversed case has the same estimate. The block norms
+sum uniformly in rows and columns,\allowbreak{} independently of transverse n.~These
+estimates give actual domains for all the displayed commutators: at each
+step the candidate bounded matrix agrees with the next commutator form
+on the finite Fourier core,\allowbreak{} which gives domain preservation for the
+closed diagonal operator and the asserted bounded extension. Apply
+induction to the two commuting diagonal derivations on matrix entries.
+The same argument after changing coordinates covers the group
+generators; products and adjoints follow by the Leibniz rule.
+
+Hence all the axis coordinates and torus generators belong to Dom ∂ᵏδᵃ
+for every k and every a≤\allowbreak{}m. They generate a dense unital *-algebra with
+those same domain properties,\allowbreak{} so in particular the triple on the proper
+extension is regular in the usual sense for m≥\allowbreak{}1. The earlier semicocycle
+and KK arguments apply unchanged to this tour. For \(f(t)=(\log(e+t))^\beta\)
+the exact m-th threshold is mβ\textgreater1: the forward direction for
+all β\textgreater0 also uses f(R)ᵃ/R bounded for each fixed a; the
+negative direction is needed only for β≤\allowbreak{}1. At mβ=\allowbreak{}1 the improper integral
+for the tour still diverges.
+
+If exp(−\(sD_{f}\)²) has finite trace for all s\textgreater0,\allowbreak{} monotonicity
+and the number of lattice points in a dyadic shell imply f(2ʲ)²/j→\allowbreak{}∞.
+Indeed infinitely many exceptions bounded by L would make the shell
+contributions grow exponentially for sufficiently small s. Even
+summability for one fixed s implies f(2ʲ)²≥\allowbreak{}c j eventually for some
+c\textgreater0. In particular Σ f(2ʲ)⁻³\textless∞ and the third signed
+commutator bound forces every such element back into the original torus.
+Equality by norm closure follows in particular in the slowly varying
+setting where the Fourier polynomials lie in Dom δ³. Sharpness within
+that same theta-summable and regular class is witnessed by
+f(t)=\allowbreak{}(log(e+t)·log log(eᵉ+t))\ensuremath{^{1/2}}. Here f(2ʲ)² grows like j log j. Every
+heat time is summable,\allowbreak{} but the inverse-square series diverges. Thus the
+same actual unbounded operator can have a regular dense algebra with two
+bounded signed commutators on a proper scaled-Cu-equivalent extension,\allowbreak{}
+including arbitrary prescribed new odd groups. By contrast f growing
+like log log(t+eᵉ) admits proper extensions with every fixed signed
+order finite on the same dense algebra: use the critical logarithmic
+tour from the first proof,\allowbreak{} whose Fourier bound is C/(l log l),\allowbreak{}
+dominating f(l)ᵃ for each fixed a in the block estimates. This latter
+operator is not theta summable.
+
+All K-group and index assertions concern the
+extensions proved in
+\href{../torus-dirac-extensions/main.pdf\#nameddest=result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{\emph{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}};
+the summability and derivative thresholds here concern the operators
+themselves.
+
+\section{Exact crossed-product Dirac reconstruction and the sharp
+quantum metric
+modulus}\hypertarget{result-exact-crossed-product-dirac-reconstruction-and-the-sharp-quantum-metric-modulus}{}\label{result-exact-crossed-product-dirac-reconstruction-and-the-sharp-quantum-metric-modulus}
+
+For every normal action α of ℤᵈ,\allowbreak{} d≥\allowbreak{}1,\allowbreak{} on a von Neumann algebra M and
+every scalar twist,\allowbreak{} the weighted signed group Dirac operator detects the
+reduced C*-crossed product inside the von Neumann crossed product with
+exactly the same summability threshold as for the scalar quantum torus.
+Adding any coefficient Dirac operator recovers the exact invariant
+coefficient algebra selected by its uniformly bounded translates. The
+same threshold determines when the product seminorm gives a compact
+quantum metric,\allowbreak{} and gives a sharp modulus for the dual torus action. The
+result does not require the action to be isometric for the coefficient
+geometry. \hyperref[result-a-sharp-growth-threshold-for-recovering-a-quantum-torus-from-its-dirac-operator]{Sharp
+scalar threshold and kernel estimates} ·
+\hyperref[result-signed-commutator-order-regularity-and-the-sharp-theta-summable-threshold]{Regularity and
+iterated signed commutators}.
+
+Use a faithful normal standard representation of M on H and the regular
+crossed representation on ℓ²(ℤᵈ,\allowbreak{}H); π(a) at lattice point n is α₋ₙ(a),\allowbreak{}
+and the group unitaries are twisted shifts. Write W for the von Neumann
+crossed product. The horizontal symbol on a separate spinor is
+d(n)=\allowbreak{}c(n/\textbar n\textbar) f(⟨n⟩) off zero; at zero choose a fixed
+Clifford-compatible bounded value. The hypotheses on f are positive
+smooth nondecreasing unbounded growth,\allowbreak{} \textbar tᵐf⁽ᵐ⁾(t)\textbar≤\allowbreak{}Cₘf(t)
+and \(f(\lambda t)\le C\lambda^\rho f(t)\) for λ,\allowbreak{}t≥\allowbreak{}1,\allowbreak{} 0≤\allowbreak{}ρ\textless1. Let
+\(L_{h}\)(x)=\allowbreak{}‖{[}\(D_{f}\),\allowbreak{}x{]}‖ on the actual bounded-commutator domain. Put
+\(S_{f}\)=\allowbreak{}\(Σ_{j≥1}\)1/f(2ʲ).
+
+The norm closure of Dom \(L_{h}\) inside W equals \(M⋊_{α,ω,r}\)ℤᵈ as a
+C*-algebra exactly when \(S_{f}\) is finite. In the summable direction the
+Fourier shell bound is ‖\(T_{R}\) x‖≤\allowbreak{}C \(L_{h}\)(x)/f(R),\allowbreak{} where \(T_{R}\) multiplies
+transfer-index g by the smooth annular multiplier m(g/R). To apply the
+midpoint proof,\allowbreak{} translate both lattice cubes by a common vector using
+the right twisted shifts coupled with the standard implementing
+unitaries of α on H. These commute with the left crossed action,\allowbreak{} and
+translate the horizontal symbol. The compressed spin direction,\allowbreak{}
+separated Sylvester estimate and Schur multiplier argument in the
+preceding proof work unchanged for B(H)-valued blocks. Alternatively
+apply the normal complete isometries \(α_{g}\) to the coefficient matrices of
+finite shifted compressions,\allowbreak{} including the scalar cocycle diagonal
+phases. Summable shells then converge in norm to x; uniqueness of
+crossed Fourier coefficients identifies the limit. Conversely every
+finite Fourier polynomial over M has bounded horizontal commutator,\allowbreak{}
+since the coefficient diagonal commutes and each fixed displacement
+changes the symbol boundedly.
+
+Let D₀ be a selfadjoint operator on H. On the regular representation
+repeat it on each lattice site. Put L\textsubscript{\ensuremath{\mathrm{orb}}}(a)=\allowbreak{}\(\operatorname{sup}_{n}\) ‖{[}D₀,\allowbreak{}\(α_{n}\)(a){]}‖,\allowbreak{}
+with infinite value if a translate fails the bounded-commutator domain
+condition. Let A be the norm closure in M of its finite domain. That
+domain is an α-invariant unital *-algebra,\allowbreak{} so A is an invariant
+C*-algebra. Define a single product operator 𝔇=\allowbreak{}D₀⊗\allowbreak{}σ₁+\(D_{f}\)⊗\allowbreak{}σ₂ on an extra
+two-component grading,\allowbreak{} leaving the horizontal spin implicit. The two
+diagonal operators before the Pauli factors strongly commute,\allowbreak{} so the
+product is selfadjoint on the common form of the natural graph domain
+and its square is the sum of their squares. If D₀ has compact resolvent
+so does 𝔇. The boundedness of {[}𝔇,\allowbreak{}x{]} is equivalent to boundedness of
+the two separate commutators: bounded spin-coordinate projections
+extract each commutator form on the common core,\allowbreak{} and the core-to-domain
+argument gives the conclusion. Their maximum bounds the product norm
+from below,\allowbreak{} and their sum bounds it from above.
+
+When \(S_{f}\)\textless∞,\allowbreak{} the norm closure of Dom ad(𝔇) inside W is precisely
+\(A⋊_{α,ω,r}\)ℤᵈ. Indeed for a fixed transfer g,\allowbreak{} the (n,\allowbreak{}n−g) entry of x
+is α₋ₙ(\(a_{g}\)) up to a scalar phase,\allowbreak{} where \(a_{g}\) is its g-th coefficient.
+The vertical commutator bounds every one of these coefficient
+commutators uniformly in n.~Thus \(a_{g}\)∈\allowbreak{}Dom L\textsubscript{\ensuremath{\mathrm{orb}}}. Apply the horizontal
+norm convergence; every finite Fourier polynomial with coefficients in
+Dom L\textsubscript{\ensuremath{\mathrm{orb}}} is in the product domain. If the action is isometric for a
+given spectral triple and its Lipschitz elements in M have norm closure
+A₀,\allowbreak{} then A=\allowbreak{}A₀. In the general case the formula identifies exactly the
+coefficient subalgebra which the chosen geometry supplies.
+
+If \(S_{f}\) diverges,\allowbreak{} in the von Neumann algebra of a single group generator
+u use the bounded oscillating b(u) from the scalar proof,\allowbreak{} with
+b(t)=\allowbreak{}γ(u(log₂(1/\textbar t\textbar))) near the singular point,\allowbreak{} where
+u(v)=\allowbreak{}∫₀ᵛ f(2ˢ)⁻¹ds. On each transverse slice the scalar twist changes
+the shift only by diagonal phases or rotations,\allowbreak{} so the horizontal
+estimates are uniform,\allowbreak{} and the vertical commutator vanishes. This
+element is outside even \(M⋊_{α,ω,r}\)ℤᵈ. The dual torus action is norm
+continuous on that C*-algebra; on W*(u) its action is circle translation
+on L∞(𝕋),\allowbreak{} whose norm-continuous elements are exactly C(𝕋),\allowbreak{} by
+convolution with approximate identities. The chosen b has no continuous
+representative. This needs neither a scalar trace nor a conditional
+expectation from M to scalars.
+
+For 0\textless δ sufficiently small set J=\allowbreak{}⌊log₂(1/δ)⌋ and
+\(Ω_{f}\)(δ)=\allowbreak{}\(Σ_{j≥J}\) f(2ʲ)⁻¹. In the convergent case the dual gauge action
+satisfies ‖α̂\ensuremath{_{s}}(x)−x‖≤\allowbreak{}C \(L_{h}\)(x) \(Ω_{f}\)(‖s‖) for x with bounded horizontal
+commutator and small torus displacement s. Indeed each shell has
+frequencies ≲2ʲ,\allowbreak{} so its translation difference is at most C min(1,\allowbreak{}2ʲ‖s‖)
+times its norm by the Banach-valued Bernstein inequality (apply scalar
+trigonometric Bernstein after bounded linear functionals). The zero
+coefficient makes no contribution. For finitely many low frequencies use
+the direct entry estimate ‖\(a_{g}\)‖ supₙ‖d(n+g)−d(n)‖≤\allowbreak{}\(L_{h}\)(x),\allowbreak{} where the
+supremum is positive for g≠\allowbreak{}0. In summing the low shells use the
+upper-type bound to obtain \(δΣ_{j< J}\) 2ʲ/f(2ʲ)≤\allowbreak{}C/f(2ᴶ). This
+is absorbed by the tail. The vertical seminorm need not enter.
+
+This modulus is attained up to fixed constants already on one coordinate
+circle. Choose the bounded even function b with b(0)=\allowbreak{}0 and
+\(b(t)=\int_{\log_2(1/|t|)}^\infty f(2^s)^{-1}\,ds\) near zero,\allowbreak{}
+continued by a constant away from a fixed neighborhood. It has bounded
+horizontal commutator by the comparable- and far-shell block estimates
+for differences in the scalar proof,\allowbreak{} and commutes with the vertical
+operator. The value difference between 0 and t is comparable to
+\(Ω_{f}\)(\textbar t\textbar) by monotonicity and the fixed-scale upper-type
+inequality. Translation gives the same lower bound on the norm gauge
+difference. Choose a coordinate with maximal displacement for a
+multidimensional torus shift. Thus the sharp modulus is of order δˢ for
+f(t)=\allowbreak{}tˢ,\allowbreak{} 0\textless s\textless1,\allowbreak{} and of order (log(1/δ))¹⁻ᵝ for
+f(t)=\allowbreak{}(log(e+t))ᵝ,\allowbreak{} β\textgreater1. These estimates concern actual norm
+continuity,\allowbreak{} not just pointwise continuity of the dual action.
+
+The product Connes seminorm on the reduced C*-crossed product of A
+induces the weak-* topology on its state space if and only if
+\(S_{f}\)\textless∞ and L\textsubscript{\ensuremath{\mathrm{orb}}} is a Lip-norm on A. In the convergent case
+consider the selfadjoint unit Lipschitz ball modulo scalars. Its finite
+Fourier truncations approximate it uniformly by the shell bound. All
+coefficient families in a fixed truncation have L\textsubscript{\ensuremath{\mathrm{orb}}}≤\allowbreak{}1. The nonzero
+transfer coefficients have uniformly bounded norm by the entry estimate;
+their real and imaginary parts belong to bounded totally bounded sets by
+the coefficient Lip-norm criterion. The zero coefficient is likewise
+totally bounded after subtracting one fixed state value times 1. Finite
+sums of these totally bounded coefficient sets,\allowbreak{} followed by the uniform
+tail estimate,\allowbreak{} give norm total boundedness modulo scalars. Conversely
+the vertical restriction of the product seminorm on the coefficient
+diagonal is exactly L\textsubscript{\ensuremath{\mathrm{orb}}},\allowbreak{} so total boundedness modulo scalars and
+separation of scalars for the crossed ball imply the same for the
+coefficient. The norm-total-boundedness criterion is
+\href{https://arxiv.org/abs/math/9807084}{Rieffel's Theorem 1.8 in
+\emph{Metrics on states from actions of compact groups}}: on the
+selfadjoint part, the state-space norm is the algebra norm, and the
+quotient is by the real scalar multiples of the unit. For the
+group-algebra background see
+\href{https://arxiv.org/abs/math/0205195}{Rieffel's later work}; compare
+the bounded-doubling unsigned-length setting of
+\href{https://arxiv.org/abs/1508.00980}{Christ and Rieffel}.
+
+In the divergent case the failure occurs even on the original reduced
+algebra with a single fixed pair of states at infinite distance. Write
+u(v)=\allowbreak{}∫₀ᵛ f(2ˢ)⁻¹ds. Use the continuous capped functions
+\(b_{N}\)(t)=\allowbreak{}min(N,\allowbreak{}u(log₂(1/\textbar t\textbar))) near 0,\allowbreak{} assigning \(b_{N}\)(0)=\allowbreak{}N
+and continuing by a fixed constant away from the singularity. Their
+vertical commutators vanish. Their horizontal commutators are bounded
+uniformly in N: capping is 1-Lipschitz in the logarithmic parameter,\allowbreak{} so
+the proof on comparable angle annuli bounds the differences by
+C2ʲ\textbar t−s\textbar/f(2ʲ),\allowbreak{} and on separated annuli bounds them by
+C(1+\textbar j−k\textbar)/f(2ᵐⁱⁿ⁽ʲ,\allowbreak{}ᵏ⁾). Both bounds are independent of
+height N. Each \(b_{N}\)(u₁) lies in C*(u₁),\allowbreak{} and evaluation at the singular
+angle and at any fixed distinct angle has differences tending to
+infinity. Take any state extensions of this pair to the crossed product.
+Normalizing the common commutator bound gives infinite Connes distance
+for that same pair. One can also use Fourier polynomials by Fejér
+smoothing the \(b_{N}\) separately; averaging the commuting gauge action
+preserves the bound. This shows why even theta summability of the
+critical signed operator does not ensure a compact quantum metric.
+
+The calculations concern the actual
+represented algebra and its Connes metric. Ordinary Cu alone does not
+supply the group-direction symbol,\allowbreak{} coefficient operator or its scale.
+
+\section{A vertical torus Dirac index from coherent orbit data and its
+precise loss at a free fixed
+inclusion}\hypertarget{result-a-vertical-torus-dirac-index-from-coherent-orbit-data-and-its-precise-loss-at-a-free-fixed-inclusion}{}\label{result-a-vertical-torus-dirac-index-from-coherent-orbit-data-and-its-precise-loss-at-a-free-fixed-inclusion}
+
+Let a second-countable torus Tᵈ act freely in the sense of Ellwood on a
+separable unital C*-algebra A. Write F for its fixed algebra,\allowbreak{} i for F→\allowbreak{}A
+and Δ(a)(g)=\allowbreak{}\(α_{g}\)(a). Give Tᵈ the ordered orientation for which its
+exterior top class pairs to +1 with the spin Dirac class. The vertical
+Dirac class ∂α∈\allowbreak{}\(KK_{d}\)(A,\allowbreak{}F) satisfies
+∂\(α⊗_{F}\){[}i{]}=\allowbreak{}{[}Δ{]}\(⊗_{C(T^{d})⊗A}\)({[}\(D_{T}\){]}⊠\(1_{A}\)). Its image on
+K-theory after i is exactly the oriented top exterior coefficient of the
+orbit family. This holds for free actions on noncommutative
+coefficients,\allowbreak{} including those for which the fixed inclusion has a kernel
+on K-theory.
+
+Complete A with inner product \(E_{F}\)(a*b),\allowbreak{} where \(E_{F}\) denotes Haar
+averaging. The Fourier submodules \(E_{n}\),\allowbreak{} n∈\allowbreak{}ℤᵈ,\allowbreak{} give an orthogonal Hilbert
+direct sum. Freeness gives saturation,\allowbreak{} hence each \(E_{n}\) is an F--F
+imprimitivity bimodule. Because F is unital,\allowbreak{} its identity endomorphism
+is compact. On the sum with spinors use the diagonal regular operator
+with block Clifford multiplication by n,\allowbreak{} with its natural
+square-summability domain. The block resolvents tend to zero in norm at
+infinity and each finite block is compact. Multiplication by a
+character-homogeneous element shifts the Fourier degree by its weight,\allowbreak{}
+so its commutator with this operator is bounded on the algebraic Fourier
+sum. This constructs ∂α. The unbounded vertical module and its place in
+Kasparov factorizations have antecedents in
+\href{https://arxiv.org/abs/1505.02863}{Forsyth and Rennie}.
+
+The isometry to the coefficient extension is explicit. Send b⊗\allowbreak{}a in \(E⊗_{F}\)
+A to g↦\allowbreak{}\(α_{g}\)(b)a in L²(Tᵈ,\allowbreak{}A). Haar averaging gives the inner product
+identity; Ellwood freeness makes the span uniformly dense in C(Tᵈ,\allowbreak{}A),\allowbreak{}
+hence dense in the Hilbert module. Multiplication on the left becomes
+multiplication by Δ,\allowbreak{} and the block generator becomes the usual flat
+torus Dirac operator. The external product with the identity is
+represented by that operator. Restriction along Δ gives the asserted
+equality,\allowbreak{} with the same proof after tensoring by any separable parameter
+algebra for which the chosen minimal tensor operations are defined. For
+a dual circle on F⋊ℤ the positive spectral half-space gives the Toeplitz
+cycle. Compression of the bilateral shift gives the usual PV boundary up
+to the common choice of orientation.
+\href{https://ncatlab.org/nlab/files/PimsnerVoiculescu-LES.pdf}{Pimsner
+and Voiculescu}
+
+\subsection{What the marked Cuntz data
+recover}\hypertarget{what-the-marked-cuntz-data-recover}{}\label{what-the-marked-cuntz-data-recover}
+
+For ordinary Rokhlin actions,\allowbreak{} the fixed inclusion is sequentially split.
+After external tensoring by a separable nuclear parameter algebra P it
+remains sequentially split: approximate on finite algebraic tensors or
+use the canonical map P⊗\allowbreak{}F∞→\allowbreak{}(P⊗\allowbreak{}F)∞. Thus \(K_{*}\)(P⊗\allowbreak{}i) is injective,\allowbreak{} and a
+vertical index class in \(K_{*}\)(P⊗\allowbreak{}F) is uniquely determined by its computed
+image. In particular in the torus case the top coefficient equals the
+signed composite of the coordinate orbit differentials from
+\href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-coherent-k-theory-descent-and-indistinguishable-strict-circle-actions-on-one-uniquely-tracial-coeffi}{the
+integral orbit calculation}. The top extraction works because the spin
+Dirac functional is zero on every proper exterior monomial: tensor the
+circle pairing,\allowbreak{} which kills the unused unit in odd degree.
+
+When all algebras in a test are unital and stably finite,\allowbreak{} compact Cuntz
+classes give precisely projection classes,\allowbreak{} so group completion reads K₀
+and the maps from Cu of the marked tensor-parameter arrows. To read odd
+K,\allowbreak{} use the evaluation kernel on K₀(C(𝕋)⊗\allowbreak{}−) with a marked oriented
+generator. Use the torus coordinate evaluations and the usual oriented
+Künneth basis on the target to take the top coefficient; the basis and
+the Dirac orientation are additional structure. For compact finite CW P
+in the bootstrap category,\allowbreak{} or more generally a KK-dualizable source with
+a bootstrap dual,\allowbreak{} the class on KK(P,\allowbreak{}A) is recovered by duality from
+\(K_{*}\)(P∨⊗\allowbreak{}A). A bootstrap dual with finitely generated K has a
+KK-equivalent model built from suspensions,\allowbreak{} scalar and finite Moore
+coefficient algebras,\allowbreak{} using UCT. With nonunital test objects take
+ordered unitizations before reading projections. Reconstruct torsion
+coefficients with the chosen Moore maps and duality identifications. The
+assertion identifies indices tested on such sources. It does not assert
+a universal coefficient splitting for an infinite source.
+
+For equal-dimensional oriented tori and an equivariant homomorphism with
+group homomorphism L,\allowbreak{} pulling back the orbit family multiplies the Chern
+top coefficient by det(\(L_{*}\)) on the top exterior power. Thus the formula
+is natural and includes the sign for an orientation reversal. The
+verification uses only Δ-naturality and the exterior Künneth
+decomposition. For singular L the formula is an identity for orbit
+coefficients and does not presuppose freeness of a reparametrized
+action.
+
+\subsection{The free Hopf action detects loss at the fixed
+inclusion}\hypertarget{the-free-hopf-action-detects-loss-at-the-fixed-inclusion}{}\label{the-free-hopf-action-detects-loss-at-the-fixed-inclusion}
+
+Take the Hopf circle action and its inverse on S³. The fixed algebra is
+C(S²) with the same pullback inclusion in both cases. Both induce the
+constant-inclusion map on the topological K-groups of the full orbit
+family. In even degree only the unit occurs. In odd degree the embedded
+vertical image vanishes: the circle Gysin sequence identifies the
+boundary image with the ideal generated by the reduced Bott class β in
+K⁰(S²),\allowbreak{} and pullback sends β to zero in K⁰(S³). Explicitly
+multiplication by 1−{[}L{]} in ℤ{[}β{]}/(β²) has annihilator ℤβ,\allowbreak{} with L
+the Hopf line. The boundary maps the generator of K¹(S³) to β up to
+orientation,\allowbreak{} and reversing the action changes the sign. The compressed
+circle cycle gives this Gysin map (the spectral line generates the
+Pimsner correspondence). Hence these permitted K-group inputs agree for
+two geometric indices with values +β and −β. This example compares orbit
+K-maps,\allowbreak{} fixed algebras and inclusions. It makes no assertion of equality
+of the orbit Cuntz maps.
+
+\section{Integral local sections for vertical Dirac indices of every
+compact Lie Rokhlin
+action}\hypertarget{result-integral-local-sections-for-vertical-dirac-indices-of-every-compact-lie-rokhlin-action}{}\label{result-integral-local-sections-for-vertical-dirac-indices-of-every-compact-lie-rokhlin-action}
+
+For a free action of a compact Lie group G of dimension d on a separable
+unital C*-algebra A,\allowbreak{} there is a vertical spin Dirac class ∂∈\allowbreak{}\(KK_{d}\)(A,\allowbreak{}F),\allowbreak{}
+F=\allowbreak{}Aᴳ,\allowbreak{} for an invariant framing and its orientation. After the fixed
+inclusion i,\allowbreak{} its class is the pullback of the group Dirac by the entire
+orbit homomorphism: ∂⊗\allowbreak{}{[}i{]}=\allowbreak{}{[}Δ{]}⊗\allowbreak{}({[}\(D_{G}\){]}⊠\(1_{A}\)). If the action
+has the ordinary Rokhlin property,\allowbreak{} the homomorphism
+\(K_{j}\)(A)→\allowbreak{}\(K_{j-d}\)(F) induced by ∂ is onto integrally in both degrees,\allowbreak{}
+and sections exist on every finitely generated subgroup. The same
+statements apply with external separable nuclear parameter algebras,\allowbreak{}
+using their K-classes; no real rank,\allowbreak{} UCT,\allowbreak{} or connectedness assumption on
+A is involved. Fix compatible orientation across group components. For a
+finite group the vertical class is the regular Hilbert-module transfer.
+
+On the completion of A for Haar expectation onto F,\allowbreak{} tensor the finite
+spin space and use an invariant orthonormal frame of the Lie algebra for
+the infinitesimal generators and Clifford action. The isotypic blocks
+are finite projective F-modules by Ellwood freeness (the finite
+representation-associated modules are finitely generated projective). On
+each block the square of the principal part is the representation
+Casimir plus a term bounded by a constant times one plus the square root
+of the Casimir. The spin connection is bounded. The positive Casimir
+eigenvalues escape to infinity,\allowbreak{} with only finitely many irreducibles
+below each bound. This gives a regular selfadjoint direct-sum operator
+with compact resolvent. Smooth spectral vectors have bounded commutators
+with it. After scalar extension the map b⊗\allowbreak{}a↦\allowbreak{}{[}g↦\allowbreak{}\(α_{g}\)(b)a{]} is unitary
+onto L²(G,\allowbreak{}A),\allowbreak{} by density in the freeness condition. It transports the
+representation to Δ and the generator to the framed spin Dirac up to the
+bounded connection choice. This proves the identity.
+\hyperref[result-a-vertical-torus-dirac-index-from-coherent-orbit-data-and-its-precise-loss-at-a-free-fixed-inclusion]{Torus proof and
+orientation convention} ·
+\href{https://arxiv.org/abs/2012.15364}{Schwieger and Wagner on lifting
+spectral triples to free compact actions}
+
+\subsection{The integral index lift}\hypertarget{the-integral-index-lift}{}\label{the-integral-index-lift}
+
+Choose an oriented open coordinate ball in G and extend its compactly
+supported complex Bott class by zero to \(\xi\in K^d(G)\). Its Dirac index is
+1,\allowbreak{} by excision and the local Bott pairing; reversing its sign if
+necessary fixes the convention. For the translation action on C(G),\allowbreak{} the
+preceding identity shows that applying the group Dirac in the first leg
+of the FULL orbit of ξ gives 1 in K₀(C(G)) integrally. This uses the
+family of translates and holds regardless of torsion in the Künneth
+groups.
+
+For s∈\allowbreak{}K(F),\allowbreak{} use central Rokhlin towers to multiply C(G) and F in A∞,\allowbreak{}
+giving an equivariant homomorphism Ψ. Lift the class \(Ψ_{*}\)(ξ⊠s) to
+finite-coordinate stabilized K-classes \(y_{n}\) in A. For a projection or
+unitary representative of s,\allowbreak{} its generated unital algebra B is
+commutative; for differences take the two lifts and subtract. On C(G)⊗\allowbreak{}B,\allowbreak{}
+take cpc lifts of Ψ and Haar average them equivariantly as in the
+\href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-cofree-rational-orbit-k-theory-for-compact-connected-rokhlin-groups-and-realization-on-a-fixed-simpl}{cofree
+proof}. The corrected sequence representing \(y_{n}\) is uniformly continuous
+in the group variable,\allowbreak{} since the cpc lifts are exactly equivariant and a
+fixed compact orbit is uniformly continuous. Applying Δ to these
+representatives therefore defines a K-class over C(G)⊗\allowbreak{}∏A before passage
+to the sequence quotient.
+
+Here is the coordinate justification for the integral index,\allowbreak{} which
+avoids splitting a torsion Künneth sequence. Work in the separable
+subalgebra of ∏A generated by the finite representative sequences,\allowbreak{} their
+group orbits,\allowbreak{} the needed cpc lifts and c₀(A). In the quotient by c₀(A),\allowbreak{}
+the orbit of Ψ(ξ⊠s) equals the image of the source orbit by id⊗\allowbreak{}Ψ,\allowbreak{} since
+the representative sequences have equicontinuous orbits. Apply the Dirac
+pushforward in the first leg. Its naturality,\allowbreak{} and the translation
+calculation,\allowbreak{} give the constant class \(i_{*}\)s in the quotient. By the
+six-term exact sequence,\allowbreak{} the difference between its lifted index and
+constant \(i_{*}\)s comes from \(K_{*}\)(c₀(A))=\allowbreak{}⊕\allowbreak{}\(K_{*}\)(A); it thus vanishes in
+every sufficiently late coordinate. Evaluation and Dirac pushforward
+commute. This proves \(i_{*}\)∂\ensuremath{_{*}}\(y_{n}\)=\allowbreak{}\(i_{*}\)s for all sufficiently large
+n.~Sequential splitting gives integral injectivity of \(i_{*}\),\allowbreak{} so these
+\(y_{n}\) lift s under ∂ itself.
+
+If s has finite order m,\allowbreak{} then \(mΨ_{*}\)(ξ⊠s)=\allowbreak{}0 by the homomorphism on C(G)⊗\allowbreak{}F
+(include stabilized matrices as needed),\allowbreak{} even if the
+single-representative commutative algebra did not already carry that
+torsion relation. Coordinate detection of equality in K of the sequence
+quotient gives m \(y_{n}\)=\allowbreak{}0 eventually. Choosing the lifts for each
+generator of a finitely generated subgroup therefore gives a section on
+it. For an external separable nuclear parameter P,\allowbreak{} apply the unital
+result to the action on P̃⊗\allowbreak{}A and fixed algebra P̃⊗\allowbreak{}F,\allowbreak{} with P̃ the forced
+unitization. The action there has central towers from the A factor. If s
+lies in the kernel of scalar evaluation,\allowbreak{} subtract from its lift the
+constant inclusion of the scalar evaluation of that lift. This kills its
+scalar component,\allowbreak{} preserves its finite-order relation,\allowbreak{} and does not
+change its index by naturality. The split exact sequence identifies the
+two evaluation kernels with the desired K-groups of P⊗\allowbreak{}A and P⊗\allowbreak{}F. For
+compact connected Lie G the rational pushforward reads precisely the top
+exterior coefficient,\allowbreak{} because the parallelizable group has Â=\allowbreak{}1 and the
+top exterior product of rational primitives spans its top cohomology.
+\href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-cofree-rational-orbit-k-theory-for-compact-connected-rokhlin-groups-and-realization-on-a-fixed-simpl}{Cofree
+orbit and rank calculation}
+
+\subsection{When a unit index detects a principal
+bundle}\hypertarget{when-a-unit-index-detects-a-principal-bundle}{}\label{when-a-unit-index-detects-a-principal-bundle}
+
+Let P→\allowbreak{}Y be a principal torus bundle over a compact metrizable base,\allowbreak{} with
+its vertical K-orientation. Then the free translation action has
+ordinary Rokhlin if and only if its vertical index hits {[}\(1_{Y}\){]}.
+Indeed if \(p_{!}\)(x)=\allowbreak{}1,\allowbreak{} the projection formula shows \(p^*:K^0(Y)\to K^0(P)\) has
+left inverse z↦\allowbreak{}\(p_{!}\)(x·z). Every coordinate associated line bundle \(L_{j}\)
+becomes trivial under \(p^*\). Hence {[}\(L_{j}\){]}=\allowbreak{}{[}1{]} already on Y,\allowbreak{} and
+determinant promotes this stable equality to an actual trivialization of
+each line. The tuple of trivializations gives a section of the principal
+torus bundle. Conversely a section trivializes the bundle and supplies
+both exact Rokhlin functions and the Bott index-one class. For SU(n) and
+U(n),\allowbreak{} a separate single compact Cu class detects triviality of a
+principal bundle: its standard representation bundle must be isomorphic
+to the trivial rank-n bundle,\allowbreak{} an equality of actual projection classes.
+A unitary frame then gives a section; for SU(n) adjust the first frame
+vector by the inverse of its determinant phase. The
+\href{https://ems.press/content/serial-article-files/42980}{unstable
+clutching calculation of Püttmann and Rigas, §3 and Lemma 3.1} for compact Lie groups explains why group completion may
+lose this test.
+
+\section{Suspension clutching,\allowbreak{} indistinguishable integral orbit and
+index KK diagrams,\allowbreak{} and factorially many compact Cu
+classes}\hypertarget{result-suspension-clutching-indistinguishable-integral-orbit-and-index-kk-diagrams-and-factorially-many-com}{}\label{result-suspension-clutching-indistinguishable-integral-orbit-and-index-kk-diagrams-and-factorially-many-com}
+
+Let G be a compact connected Lie group whose integral K*(G) is exterior
+on odd primitive generators,\allowbreak{} as holds when π₁(G) is torsion-free. Over
+the suspension Y=\allowbreak{}ΣX of a connected finite CW complex,\allowbreak{} form the principal
+G-bundle \(P_{a}\) clutched by a:X→\allowbreak{}G. The restriction K*(\(P_{a}\))→\allowbreak{}K*(G) to a
+marked fibre is onto exactly when every primitive generator pulls back
+to zero in K¹(X). Under this condition the full integral K-ring
+coaction,\allowbreak{} base pullback,\allowbreak{} fibre restriction and vertical spin Dirac
+K-homomorphism are isomorphic to those of the trivial bundle G×Y. If
+K*(Y) is free abelian,\allowbreak{} the corresponding KK classes of these arrows also
+identify,\allowbreak{} including their external products with coefficient algebras.
+The criterion is automatic over every odd sphere of dimension at least
+three. \href{https://doi.org/10.1016/0040-9383(67)90010-9}{Hodgkin's
+integral Hopf algebra}
+
+Trivialize over the two cones on X. The overlap transition on X×G
+multiplies the fibre coordinate by a(x). Its action on fibre classes is
+(a*⊗\allowbreak{}id)Δ,\allowbreak{} with harmless inversion if the opposite transition convention
+is used. K*(G) is free so this Künneth expression is integral without a
+Tor term. A fibre class b lifts precisely when the two cone classes
+restricting to b agree on the equator,\allowbreak{} by Mayer--Vietoris. Equator
+evaluation at the identity of G gives a*b=\allowbreak{}rank(b) if every b lifts.
+Conversely vanishing on the primitive generators gives (a*⊗\allowbreak{}id)Δ(b)=\allowbreak{}1⊗\allowbreak{}b
+for every b by the exterior coproduct. This proves the exact criterion.
+
+Choose odd lifts \(v_{i}\) of the primitive generators when the criterion
+holds. All exterior products \(v_{I}\) restrict to the basis of K*(G),\allowbreak{} and
+these elements are a basis of K*(\(P_{a}\)) over K*(Y). This follows by the
+generalized Leray--Hirsch argument,\allowbreak{} or the Mayer--Vietoris sequences on
+the two cones: multiplication by the lifted words identifies the direct
+sum of shifted base sequences with the total sequence on cones and
+overlaps,\allowbreak{} and hence on their union. The square of every odd lift
+vanishes even in the presence of torsion in the base: it is represented
+by a map into some U(n),\allowbreak{} where the square of the universal odd class is
+zero since K*(U(n)) is torsion-free. With graded commutativity this
+identifies the full algebra as an exterior algebra over K*(Y). Killing
+the chosen odd lifts defines a graded K*(Y)-algebra retraction p back to
+the base.
+
+Let δ be the actual orbit coaction and set L=\allowbreak{}(id⊗\allowbreak{}p)δ. It is an algebra
+and comodule map,\allowbreak{} and it respects base multiplication. Reduce modulo the
+augmentation ideal of K*(Y). The augmentation followed after p is the
+ordinary rank on the connected total space,\allowbreak{} since both augmentations
+agree on the chosen ring generators. Orbit evaluation at the chosen
+point of the marked fibre therefore identifies L on the reduction with
+restriction to that fibre,\allowbreak{} up to the consistent left/right convention.
+This is an isomorphism. The base augmentation ideal has square zero on a
+suspension,\allowbreak{} so the reduction of the matrix of L being invertible implies
+that L is already invertible: lift the inverse and correct the
+square-zero errors. The map sends the base to constants and respects the
+actual fibre map. The
+\hyperref[result-integral-local-sections-for-vertical-dirac-indices-of-every-compact-lie-rokhlin-action]{vertical index
+formula} and injectivity of base pullback now identify the vertical
+pushforward as well. If the K-groups of the base are free,\allowbreak{} all relevant
+K-groups are free and the UCT has no Ext ambiguity for the marked
+arrows. We compare ordinary KK diagrams,\allowbreak{} without identifying equivariant
+principal bundles.
+
+\subsection{Factorial multiplicity seen by an actual
+projection}\hypertarget{factorial-multiplicity-seen-by-an-actual-projection}{}\label{factorial-multiplicity-seen-by-an-actual-projection}
+
+For each n≥\allowbreak{}2 take G=\allowbreak{}SU(n),\allowbreak{} \(Y=S^{2n+1}\). There are n! inequivalent
+principal bundles over the marked base,\allowbreak{} indexed by
+\(π_{2n}\)(SU(n))≅ℤ/(n!). The Stiefel bundle \(SU(n+1)\to S^{2n+1}\)
+represents a generator. All clutching maps have vanishing pullback on K¹
+because \(X=S^{2n}\). The integral K-ring,\allowbreak{} coaction,\allowbreak{} fixed inclusion,\allowbreak{}
+fibre restriction,\allowbreak{} vertical index and ordinary KK diagrams just
+specified are therefore identical up to a marked isomorphism for all n!
+examples. For n=\allowbreak{}2 this already compares the quaternionic case SU(3)→\allowbreak{}S⁵
+with the product S³×S⁵.
+\href{https://ems.press/content/serial-article-files/42980}{Püttmann and
+Rigas, \emph{Presentations of the first homotopy groups of the unitary
+groups}, §3 and Lemma 3.1}
+
+The projection class in Cu(C(Y)) of the standard representation bundle
+distinguishes all n! cases,\allowbreak{} with the same base algebra and marked
+standard representation. Stable Cuntz equivalence of projections means
+actual bundle isomorphism after adding zero blocks,\allowbreak{} so no trivial
+summand is discarded. The map \(π_{2n}\)SU(n)→\allowbreak{}\(π_{2n}\)U(n) is an
+isomorphism by the determinant fibration. Consequently the rank-n
+bundles give n! distinct compact Cuntz classes and all become the same
+in K₀(C(Y)); only the trivial one permits an SU(n) frame and thus
+ordinary Rokhlin. This shows what is lost on passing from the
+representation module to its virtual class,\allowbreak{} even with the entire marked
+orbit and index KK diagrams. The associated standard module is
+additional geometric data of the action,\allowbreak{} not an unlabelled feature
+distinguishing different copies of the common fixed algebra.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

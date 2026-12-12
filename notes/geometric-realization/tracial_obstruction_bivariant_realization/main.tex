@@ -1,0 +1,519 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\cpc}{\operatorname{cpc}_{\perp}}
+\newcommand{\WW}{\operatorname{WW}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\U}{\mathcal Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HH}[2]{\left[\!\left[#1,#2\right]\!\right]}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{A tracial obstruction to bivariant Cuntz realization\\
+\large Free-group sources and finite injective trace representations}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We isolate a tracial obstruction to representing abstract bivariant
+Cuntz classes by completely positive contractive order-zero maps.
+If a unital algebra admits a nonzero order-zero map into the
+stabilization of an algebra with a faithful injective trace
+representation, then it has a tracial state with injective GNS
+von Neumann algebra. The proof compresses the supporting
+representation to a nonzero finite-trace spectral projection.
+For the reduced free-group algebra $A=C_r^*(\F_2)$, this implies
+that every order-zero map $A\to\U\otimes\K$ and
+$A\to\Z\otimes\K$ is zero. Nevertheless, the published
+computation of $\Cu(A)$ and the known internal-hom calculations
+give
+$\HH{\Cu(A)}{\Cu(\U)}\cong\Cu(\U)$ and
+$\HH{\Cu(A)}{\Cu(\Z)}\cong\Cu(\Z)$.
+Thus every nonzero class in these abstract internal homs fails
+realization, whereas the corresponding concrete stabilized
+bivariant Cuntz semigroups are zero. The ordinary free-group
+Cuntz-semigroup computation and the internal-hom identities
+are used as published inputs.
+\end{abstract}
+
+
+
+\section{The realization question}
+
+Antoine, Perera, and Thiel associate to a c.p.c.\ order-zero
+map $\theta:A\to B$ a class in the abstract internal hom
+$\HH{\Cu(A)}{\Cu(B)}$ and ask when this assignment is
+surjective \cite[Theorem~6.3, Definition~6.4, Problem~6.7]{APT}.
+Here and below, these numbers refer to the current arXiv
+version of their paper. The earlier February 2017 version
+numbered the realization question as Problem~8.7.
+
+The abstract internal hom is determined entirely by the two
+ordinary Cuntz semigroups. Actual order-zero maps have additional
+analytic constraints. We show that injectivity of a trace
+representation gives one such constraint, and combine it with
+the recently published ordinary Cuntz-semigroup computation for
+reduced free-group algebras.
+
+Let $\U$ denote the universal UHF algebra, with its normalized
+trace, and let $\Z$ denote the Jiang--Su algebra. Write
+$\cpc(A,B)$ for the set of c.p.c.\ order-zero maps.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For $A=C_r^*(\F_2)$ and $B\in\{\U,\Z\}$,
+\begin{equation}\hypertarget{eq:zero-maps}{}\label{eq:zero-maps}
+ \cpc(A,B\otimes\K)=\{0\},
+ \qquad
+ \cpc(A\otimes\K,B\otimes\K)=\{0\}.
+\end{equation}
+Consequently,
+\begin{equation}\hypertarget{eq:abstract-main}{}\label{eq:abstract-main}
+ \HH{\Cu(A)}{\Cu(\U)}\cong\Cu(\U)\ne0,
+ \qquad
+ \HH{\Cu(A)}{\Cu(\Z)}\cong\Cu(\Z)\ne0,
+\end{equation}
+while the concrete stabilized bivariant Cuntz semigroups satisfy
+\begin{equation}\hypertarget{eq:concrete-main}{}\label{eq:concrete-main}
+ \WW(A,\U)=0=\WW(A,\Z).
+\end{equation}
+The image of the order-zero realization map into either
+internal hom in \eqref{eq:abstract-main} is exactly $\{0\}$.
+\end{theorem}
+
+In particular, the obstruction is not confined to compact
+internal-hom classes. It excludes every nonzero class,
+including all soft classes. No conjectural factorization
+through concrete bivariant Cuntz equivalence is used in
+this statement.
+
+\section{Finite spectral compressions}
+
+We first prove a general obstruction. A von Neumann algebra
+is called injective in the usual operator-system sense.
+We use the standard facts that injectivity passes to corners
+and to expected von Neumann subalgebras, and is preserved
+under tensoring with $\mathcal B(\ell^2)$. In a finite
+von Neumann algebra with a faithful normal tracial state,
+every unital von Neumann subalgebra is the range of a
+trace-preserving normal conditional expectation. The latter
+expectation is obtained from orthogonal projection between
+the corresponding $L^2$ spaces. Composition with such an
+expectation proves the asserted inheritance of injectivity.
+
+\begin{lemma}\hypertarget{lem:finite-spectral}{}\label{lem:finite-spectral}
+Let $B$ be unital with a faithful tracial state $\tau$.
+Set $M=\pi_\tau(B)''$ and
+$\mathcal M=M\overline\otimes\mathcal B(\ell^2)$.
+Regard $B\otimes\K$ faithfully as a subalgebra of
+$\mathcal M$, and equip $\mathcal M$ with
+$T=\bar\tau\otimes\Tr$.
+For $h\in(B\otimes\K)_+$ and $\eps>0$, the spectral
+projection
+\[
+ q=\mathbf1_{[\eps,\infty)}(h)
+\]
+has finite $T$-trace.
+\end{lemma}
+
+\begin{proof}
+The assertion is immediate if $h=0$ or $q=0$. Let $P_N$ be the
+projection onto the first $N$ standard basis vectors of
+$\ell^2$, and set $p_N=1_B\otimes P_N$.
+Because $h$ belongs to $B\otimes\K$,
+\[
+ \|h-p_Nhp_N\|\longrightarrow0.
+\]
+Choose $N$ so that this norm is less than $\eps/2$ and
+write $p=p_N$. The spectral definition of $q$ gives
+$qhq\ge\eps q$, while
+\[
+ qp hpq\le\|h\|\,qpq.
+\]
+Consequently,
+\[
+ \|h\|\,qpq
+ \ge qphpq
+ \ge qhq-\frac{\eps}{2}q
+ \ge\frac{\eps}{2}q.
+\]
+Thus $qpq$ is invertible in the corner $q\mathcal Mq$.
+The polar normalization
+\[
+ v=pq(qpq)^{-1/2}
+\]
+belongs to $\mathcal M$ and satisfies
+$v^*v=q$ and $vv^*\le p$. Traciality therefore gives
+\[
+ T(q)=T(vv^*)\le T(p)=N.
+\]
+\end{proof}
+
+\begin{theorem}[Tracial obstruction]\hypertarget{thm:obstruction}{}\label{thm:obstruction}
+Let $A$ and $B$ be unital $C^*$-algebras.
+Suppose $B$ has a faithful tracial state $\tau$ whose GNS
+von Neumann algebra $\pi_\tau(B)''$ is injective.
+If there is a nonzero c.p.c.\ order-zero map
+\[
+ \theta:A\longrightarrow B\otimes\K,
+\]
+then $A$ has a tracial state $\sigma$ for which
+$\pi_\sigma(A)''$ is injective.
+\end{theorem}
+
+\begin{proof}
+Put $h=\theta(1_A)$. A positive map on a unital algebra
+is zero if its value on the unit is zero, so $h\ne0$.
+Represent the target inside $\mathcal M$ as in
+Lemma~\ref{lem:finite-spectral}.
+The order-zero structure theorem
+\cite[Theorem~2.3]{WZ} gives a supporting
+$*$-homomorphism $\pi$ such that
+\[
+ \theta(a)=h\pi(a)=\pi(a)h\qquad(a\in A).
+\]
+In this representation $\pi$ takes values in $\mathcal M$
+and $\pi(1_A)=s(h)$, the support projection of $h$.
+One may see this directly from the strong limits
+$(h+1/n)^{-1}\theta(a)$ on the support of $h$.
+
+Choose $0<\eps<\|h\|$, so that
+$q=\mathbf1_{[\eps,\infty)}(h)$ is nonzero.
+It commutes with $\pi(A)$, and
+Lemma~\ref{lem:finite-spectral} gives
+$0<T(q)<\infty$. Compression therefore defines a
+unital $*$-homomorphism
+\[
+ \pi_q:A\longrightarrow q\mathcal Mq,
+ \qquad \pi_q(a)=q\pi(a).
+\]
+Let
+\[
+ \sigma(a)=\frac{T(\pi_q(a))}{T(q)}.
+\]
+This is a tracial state. Since the normalized restriction
+of $T$ is faithful and normal on $q\mathcal Mq$,
+the GNS von Neumann algebra of $\sigma$ is naturally
+isomorphic to
+\[
+ N=\pi_q(A)''\subseteq q\mathcal Mq.
+\]
+For example, this follows by identifying the dense GNS
+subspace represented by $A$ with the same subspace of
+$L^2(N,T/T(q))$ and using Kaplansky density.
+
+The algebra $\mathcal M$ is injective by the hypothesis
+on $M$ and stability of injectivity under type-I
+amplification. Its corner $q\mathcal Mq$ is injective.
+The trace-preserving conditional expectation from this
+finite corner onto $N$ makes $N$ injective as well.
+Thus $\pi_\sigma(A)''$ is injective.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:no-trace}{}\label{cor:no-trace}
+If every tracial state of a unital algebra $A$ has
+noninjective GNS von Neumann algebra, and $B$ satisfies
+the target hypothesis of Theorem~\ref{thm:obstruction},
+then
+\[
+ \cpc(A,B\otimes\K)=\{0\}
+ \quad\hbox{and}\quad
+ \cpc(A\otimes\K,B\otimes\K)=\{0\}.
+\]
+\end{corollary}
+
+\begin{proof}
+The first conclusion is the contrapositive of the theorem.
+For the second, let $\Theta:A\otimes\K\to B\otimes\K$
+be c.p.c.\ and order zero. Its restriction to
+$A\otimes e_{jj}$ is order zero and hence zero for
+every $j$. Put
+$p_N=1_A\otimes\sum_{j=1}^N e_{jj}$.
+Then $\Theta(p_N)=0$ by linearity. For every positive
+$x$ in the corner $p_N(A\otimes\K)p_N$,
+\[
+ 0\le\Theta(x)\le\|x\|\Theta(p_N)=0.
+\]
+Thus $\Theta$ vanishes on every finite matrix corner.
+Their union is norm dense, proving $\Theta=0$.
+\end{proof}
+
+No exactness, nuclearity, simplicity, or uniqueness of
+trace is required of $A$ in these two statements. The
+condition is imposed on its possible tracial GNS algebras.
+The finite-trace compression is essential when the target
+is stabilized: the support of $h$ itself can have infinite
+trace, whereas every positive spectral cutoff has finite
+trace.
+
+\section{Free-group sources}
+
+We recall why the source and target hypotheses apply.
+The reduced free-group algebra $C_r^*(\F_2)$ is simple
+with a unique normalized trace $\tau_{\F_2}$, whose
+GNS algebra is $L(\F_2)$. These classical facts are
+reviewed, with the original references, in
+\cite[Section~1.2]{AGKEP}.
+
+\begin{lemma}\hypertarget{lem:free-noninjective}{}\label{lem:free-noninjective}
+The von Neumann algebra $L(\F_2)$ is not injective.
+\end{lemma}
+
+\begin{proof}
+If it were injective, in its standard representation
+on $\ell^2(\F_2)$ there would be a conditional
+expectation
+\[
+ E:\mathcal B(\ell^2(\F_2))\longrightarrow L(\F_2).
+\]
+For $f\in\ell^\infty(\F_2)$ let $D_f$ denote its
+diagonal multiplication operator and define
+$m(f)=\tau_{\F_2}(E(D_f))$.
+This is a state on $\ell^\infty(\F_2)$.
+Bimodularity of $E$ with respect to the left regular
+unitaries, followed by traciality, shows that $m$
+is invariant under left translation.
+
+Here is the elementary contradiction. Write
+$\F_2=\langle a,b\rangle$, and let $W_s$ be the set
+of nonempty reduced words beginning with
+$s\in\{a,a^{-1},b,b^{-1}\}$.
+A translation-invariant mean on an infinite group
+vanishes on singleton sets. These four sets partition
+$\F_2\setminus\{e\}$, so their means sum to one.
+But
+\[
+ a(\F_2\setminus W_{a^{-1}})=W_a,\qquad
+ b(\F_2\setminus W_{b^{-1}})=W_b.
+\]
+Translation invariance makes the two corresponding
+pairs of means each sum to one. Their total would
+therefore be two, a contradiction.
+\end{proof}
+
+The unique trace representation of the UHF algebra
+$\U$ is the hyperfinite $\mathrm{II}_1$ factor, hence
+is injective. Only the elementary implication from
+hyperfiniteness to injectivity is needed here:
+trace-preserving expectations onto increasing finite
+matrix algebras extend completely positively to an
+ambient $\mathcal B(H)$; a point-ultraweak cluster
+point fixes the weak closure and is a conditional
+expectation onto it. The trace of $\U$ is faithful.
+Corollary~\ref{cor:no-trace} therefore proves
+\eqref{eq:zero-maps} for $B=\U$.
+
+The Jiang--Su algebra admits a unital embedding into
+$\U$, as part of its standard UHF-absorption properties
+\cite[Corollary~6.3]{JS}. Composing any proposed nonzero map into
+$\Z\otimes\K$ with that faithful embedding would give
+a nonzero order-zero map into $\U\otimes\K$.
+This proves \eqref{eq:zero-maps} for $B=\Z$ as well.
+Alternatively, its faithful tracial GNS algebra is
+injective and one can apply the general theorem directly.
+
+\section{The nonzero abstract internal homs}
+
+This section uses published computations; they are not
+new ordinary Cuntz-semigroup results.
+For a transparent distinction between compact and soft
+classes, write
+\[
+ S=\{c_m:m\in\N_0\}\sqcup\{s_t:0<t\le\infty\},
+\]
+with zero $c_0$. Addition is
+\[
+ c_m+c_n=c_{m+n},\qquad
+ c_m+s_t=s_{m+t},\qquad
+ s_t+s_u=s_{t+u}.
+\]
+Order within each part is numerical, and the mixed order is
+\[
+ c_m\le s_t\ \Longleftrightarrow\ m<t,\qquad
+ s_t\le c_m\ \Longleftrightarrow\ t\le m.
+\]
+The $c_m$ are compact and
+$s_t\ll s_u$ exactly when $t<u$.
+For mixed pairs, $c_m\ll s_t$ means $m<t$,
+while $s_t\ll c_m$ means $t\le m$.
+This is the usual model of $\Cu(\Z)$.
+
+Theorem~D of \cite{AGKEP}, with the classical
+projection and stable-rank calculations used there,
+gives a unit-preserving isomorphism
+\begin{equation}\hypertarget{eq:published-free}{}\label{eq:published-free}
+ \Cu(C_r^*(\F_2))\cong S\cong\Cu(\Z).
+\end{equation}
+The ordinary computation resolves Gardella--Perera
+Problem~16.4 in that published work.
+
+Likewise, $\Cu(\U)$ is obtained by replacing the
+compact labels $\N_0$ by $\Q_{\ge0}$ in this model:
+\[
+ T=\{c_q:q\in\Q_{\ge0}\}
+        \sqcup\{s_t:0<t\le\infty\}.
+\]
+The same mixed strict and weak inequalities apply.
+Antoine--Perera--Thiel prove
+\begin{equation}\hypertarget{eq:apt-internal}{}\label{eq:apt-internal}
+ \HH{S}{S}\cong S,\qquad \HH{S}{T}\cong T
+ \quad\cite[Proposition~5.15, Example~5.16]{APT}.
+\end{equation}
+More explicitly, these isomorphisms are evaluation at
+the compact unit $c_1$ after applying the endpoint map
+of the internal hom. In their proof, every generalized
+morphism from $S$ to the target is multiplication by
+its value at $c_1$, and the auxiliary relation between
+such morphisms is the target's way-below relation.
+The path completion is consequently the target itself.
+
+Combining \eqref{eq:published-free} with
+\eqref{eq:apt-internal} proves \eqref{eq:abstract-main}.
+Both compact and soft nonzero parameters occur.
+For example, the compact unit parameter gives an
+actual unit-preserving Cu-morphism
+$\Cu(A)\to\Cu(B)$, while every positive real
+soft parameter gives a nonzero noncompact abstract
+bivariant class. Equation~\eqref{eq:zero-maps}
+excludes an order-zero realization of any of them.
+
+Bosa--Tornetta--Zacharias define the concrete stabilized
+invariant by
+\[
+ \WW(A,B)
+ =
+ \{\theta:A\otimes\K\to B\otimes\K:
+               \theta\text{ is c.p.c.\ and order zero}\}/\!\sim
+ \quad\cite[Definition~2.31]{BTZ}.
+\]
+Its defining set is a singleton in the present examples.
+This proves \eqref{eq:concrete-main} and completes the
+proof of Theorem~\ref{thm:main}.
+
+\section{Consequences and exact scope}
+
+The example separates abstract bivariant information
+from analytic realization even when the source is
+simple, unital, separable, exact, and stably finite.
+Its ordinary Cuntz semigroup agrees, with unit, with
+that of a simple nuclear algebra. The difference in
+tracial GNS injectivity is invisible to that
+ordinary semigroup and hence invisible to the
+abstract internal hom.
+
+There is also a direct comparison with the nuclear
+source. The identity on $\Z\otimes\K$ gives a
+nonzero element of $\WW(\Z,\Z)$, and a stabilized
+unital embedding $\Z\to\U$ gives a nonzero element
+of $\WW(\Z,\U)$. A nonzero map cannot be concretely
+Cuntz equivalent to the zero map, since every
+compression of the zero map is zero. In contrast,
+\[
+ \WW(C_r^*(\F_2),\Z)=
+ \WW(C_r^*(\F_2),\U)=0
+\]
+although the corresponding ordinary source
+Cu-semigroups are isomorphic. Thus these concrete
+bivariant values cannot be recovered from the
+ordinary source Cu-semigroup and the target
+Cu-semigroup alone.
+
+The same vanishing argument applies to any unital
+source all of whose tracial GNS algebras are
+noninjective, and to any target satisfying the
+faithful injective trace-representation hypothesis.
+It is not a statement about arbitrary AF targets:
+an AF algebra need not carry a faithful bounded
+trace. In particular, AF-embeddability of a cone
+cannot be replaced by embeddability into the
+universal UHF algebra.
+
+The order-zero structure theorem, injectivity facts,
+nonamenability obstruction, ordinary free-group
+Cu computation, and abstract internal-hom identities
+are established ingredients. The contribution here
+is their combination into a complete vanishing
+calculation for the concrete bivariant invariant
+alongside explicit nonzero abstract internal homs.
+Earlier notes in this research program already
+produce different nonrealizable classes using
+continuous-trace twists. The present result uses
+a tracial obstruction and simple exact sources;
+it is not presented as the first general failure
+of realization. Targeted literature searches
+have not identified this precise combined
+calculation, but do not establish exhaustive
+priority verification.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{AGKEP}
+T.~Amrutam, D.~Gao, S.~Kunnawalkam Elayavalli,
+and G.~Patchell,
+\emph{Strict comparison in reduced group $C^*$-algebras},
+Invent. Math. \textbf{242} (2025), 639--657.
+\href{https://doi.org/10.1007/s00222-025-01366-5}
+{doi:10.1007/s00222-025-01366-5}.
+\href{https://arxiv.org/abs/2412.06031}{arXiv:2412.06031v4}.
+
+\bibitem{APT}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups},
+Int. Math. Res. Not. IMRN \textbf{2020}, no.~17,
+5342--5386.
+\href{https://doi.org/10.1093/imrn/rny143}{doi:10.1093/imrn/rny143}.
+\href{https://arxiv.org/abs/1702.01588}{arXiv:1702.01588v2}.
+Numbered references use the 21 November 2018 arXiv version.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta, and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+J. Funct. Anal. \textbf{277} (2019), no.~4, 1061--1111.
+\href{https://doi.org/10.1016/j.jfa.2019.05.002}
+{doi:10.1016/j.jfa.2019.05.002}.
+
+\bibitem{JS}
+X.~Jiang and H.~Su,
+\emph{On a simple unital projectionless $C^*$-algebra},
+Amer. J. Math. \textbf{121} (1999), no.~2, 359--413.
+\href{https://doi.org/10.1353/ajm.1999.0012}
+{doi:10.1353/ajm.1999.0012}.
+
+\bibitem{WZ}
+W.~Winter and J.~Zacharias,
+\emph{Completely positive maps of order zero},
+M\"unster J. Math. \textbf{2} (2009), 311--324.
+\href{https://arxiv.org/abs/0903.3290}{arXiv:0903.3290}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

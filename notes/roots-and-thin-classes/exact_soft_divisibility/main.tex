@@ -1,0 +1,692 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Exact divisibility of zero-dimensional soft Cuntz semigroups},pdfsubject={Interval divisibility, thin torsion and coherent rational roots}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\tb}{\mathrm{tb}}
+\setlength{\emergencystretch}{2em}
+\title{Exact divisibility of zero-dimensional soft Cuntz semigroups\\
+\large An interval theorem and coherent rational roots}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+We combine the algebraic model of Thiel--Vilalta with the exact
+interval-divisibility theorem of Ortus--Pardo.  A countably based,
+simple, soft, weakly cancellative Cuntz semigroup satisfying (O5),
+(O6), and having covering dimension zero is exactly divisible:
+each element is an integer multiple of another element.
+Consequently its monoid of elements with thin boundary is positively
+divisible.  In the presence of a canonical unital Jiang--Su ray,
+one noncanonical finite root of the canonical soft unit, or of an
+amplified unit, extends to
+coherent positive rational roots, and their left regularization gives
+a second unital morphism from $\Cu(\mathcal Z)$.
+The thin Grothendieck group is torsion-free exactly when the soft
+semigroup is almost unperforated.
+With an additive softification and the compact/soft dichotomy,
+this equivalence extends to the entire ambient semigroup.
+Under explicit scalar and complete-gauge hypotheses, failure of
+almost unperforation then yields continuum many unital
+Jiang--Su morphisms with canonical soft-unit value.
+Conversely, an almost unperforated target admits at most one
+Cu-morphism from $\Cu(\mathcal Z)$ with a prescribed compact
+unit. Together with the first-type construction, this gives
+uniqueness exactly in the $\mathcal Z$-stable case.
+The interval theorem is an established result, which we credit and
+reproduce in the form needed here.  Exact divisibility does not assert
+uniqueness of roots, almost unperforation, or a canonical real-scalar
+action.
+\end{abstract}
+
+
+
+\section{The established interval theorem}
+
+All monoids in this section are commutative and are ordered
+algebraically.  An interval in a monoid $M$ is a nonempty, hereditary,
+upward-directed subset.  Its sum with another interval is the
+hereditary closure of their pointwise sums.  Write $\Lambda_\sigma(M)$
+for the monoid of countably generated intervals.
+
+\begin{lemma}[Ortus--Pardo]\hypertarget{lem:interval}{}\label{lem:interval}
+Let $M$ be a conical, cancellative, non-atomic, simple refinement monoid.
+Every nonzero soft interval $X\in\Lambda_\sigma(M)$ is exactly
+divisible: for every integer $n\geq1$ there is an interval
+$Y\in\Lambda_\sigma(M)$ such that $nY=X$.
+\end{lemma}
+
+This is \hyperref[ref:OP]{[OP]}, Proposition~3.8, with its scale
+interval $D$ taken to be $M$.  The scale $M$ is countably generated
+by the multiples of any order unit.  Every countably generated
+interval belongs to the paper's monoid $W^M_\sigma(M)$, since
+$X+M=M$.  In particular, no unperforation or functional-completeness
+assumption is needed.
+
+\begin{proof}
+We record the construction, with the inequalities made explicit.
+The case $n=1$ is immediate.  Pardo's halving theorem
+\hyperref[ref:P]{[P]}, Theorem~5.2, together with its Lemma~5.1(a),
+has the following consequence.  For any nonzero $p,r\in M$ one
+can write
+\begin{equation}\hypertarget{eq:small-remainder}{}\label{eq:small-remainder}
+ p=nq+s,\qquad (n-1)s<r.
+\end{equation}
+Indeed, first choose a nonzero $r_0$ with $(n-1)r_0<r$, and
+apply that theorem with remainder bounded by $r_0$.
+
+Choose a strictly increasing cofinal sequence $(x_i)$ for the soft
+interval $X$, with $x_1\ne0$.  Choose nonzero increments $p_i$ such
+that $p_1=x_1$ and $x_i=x_{i-1}+p_i$ for $i>1$.
+Set $z_1=p_1$ and $s_0=0$.  Recursively apply
+\eqref{eq:small-remainder} to obtain
+\begin{equation}\hypertarget{eq:recursion}{}\label{eq:recursion}
+ z_i=nq_i+s_i,\qquad
+ p_{i+1}=(n-1)s_i+z_{i+1},\qquad z_{i+1}\ne0.
+\end{equation}
+Define
+\[
+ y_i=\sum_{j=1}^i(q_j+s_{j-1}).
+\]
+Then $(y_i)$ is increasing, and summing \eqref{eq:recursion} gives
+\begin{equation}\hypertarget{eq:key-identity}{}\label{eq:key-identity}
+ x_i=ny_i+s_i.
+\end{equation}
+Also $y_{i+1}=y_i+q_{i+1}+s_i$, so
+\[
+ ny_i\leq x_i\leq ny_{i+1}.
+\]
+The interval generated by $(ny_i)$ is therefore $X$.
+If $Y$ is the interval generated by $(y_i)$, then $nY$ is precisely
+the interval generated by $(ny_i)$: any finite sum of members of
+$Y$ is bounded by $ny_i$ for a sufficiently large common index.
+Thus $nY=X$.
+\end{proof}
+
+\begin{remark}
+The repository version of \hyperref[ref:OP]{[OP]} has a displayed
+equality $ny_i=x_i$ in this calculation.  The identity is
+\eqref{eq:key-identity}; the two cofinal inequalities needed for
+the proposition are unchanged.  The argument above neither uses
+cancellation of an integer from an inequality nor selects unique
+roots.
+\end{remark}
+
+\section{The consequence for soft Cuntz semigroups}
+
+We use covering dimension and thin boundary in the sense of
+Thiel--Vilalta \hyperref[ref:TV]{[TV]}.  Thus an element $x$ has
+thin boundary if $x\ll x+z$ for every nonzero $z$.
+
+\begin{theorem}\hypertarget{thm:exact}{}\label{thm:exact}
+Let $S$ be a countably based, simple, soft, weakly cancellative
+Cu-semigroup satisfying (O5) and (O6), and suppose $\dim S=0$.
+Then for every $x\in S$ and integer $n\geq1$ there is $y\in S$
+with
+\[
+ ny=x.
+\]
+If $x\ne0$ has thin boundary, its root $y$ is nonzero and has thin
+boundary.  Consequently the cancellative monoid of zero and the
+thin elements of $S$ is positively divisible, and its Grothendieck
+group is divisible.
+\end{theorem}
+
+\begin{proof}
+By \hyperref[ref:TV]{[TV]}, Theorem~7.8, there is a countable,
+conical, cancellative, simple refinement monoid $M$ such that the
+algebraic Cu-semigroup $T=\Cu(M)$ has $T_\soft\cong S$.
+The proof of that theorem identifies $T$ with the intervals of $M$;
+its nonzero soft elements are exactly the intervals without a
+largest element.
+
+If $M$ had an atom $a$, simplicity would give $p\leq ka$ for every
+$p\in M$ and some integer $k$.  Refinement decomposes $p$ into
+$k$ summands each bounded by $a$; each is zero or $a$.  Hence
+$M\cong\N$, and $T_\soft$ would have only one nonzero element.
+But a nonzero soft Cu-semigroup has at least two nonzero elements:
+Cu-continuity supplies $0\ne x'\ll x$, and $x'=x$ would make
+$x$ compact.  Nonzero compact elements cannot be soft here,
+since simple weak cancellation implies stable finiteness; see
+\hyperref[ref:TV]{[TV]}, Paragraph~6.1.  Thus $M$ is non-atomic.
+
+For a nonzero soft interval $X$, Lemma~\ref{lem:interval} gives
+$nY=X$.  The interval $Y$ is nonzero.  It cannot have a largest
+element: otherwise $nY$ would also have a largest element.
+Thus $Y\in T_\soft$, and transporting the identity through the
+isomorphism gives the desired root in $S$.  The case $x=0$ is
+immediate.
+
+Thinness passes to summands by \hyperref[ref:TV]{[TV]},
+Lemma~6.10.  Therefore a root of a nonzero thin element is thin.
+The thin monoid is cancellative by the same paper's Lemma~6.9.
+If a group element is written $[a]-[b]$, choose positive roots
+$na'=a$ and $nb'=b$; then $[a']-[b']$ is its $n$th root.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:diagonal}{}\label{cor:diagonal}
+Let $A$ be one of the simple ordinary diagonal homogeneous limits
+covered by the two-colour refinement theorem
+\hyperref[ref:D]{[D]}, with unbounded
+fixed-stage diagonal multiplicities and the scalar-point property.
+Every soft element of $\Cu(A)$ is exactly divisible.  In particular,
+this holds for the positive-coordinate-tail Toms cube systems and
+for the stated simple first-type coordinate-and-point systems.
+\end{corollary}
+
+\begin{proof}
+The dimension theorem gives $\dim\Cu(A)_\soft=0$.
+The soft part has the inherited Cu structure, is simple and
+countably based, and satisfies the hypotheses of
+Theorem~\ref{thm:exact}; these properties are the simple
+stable-rank-one consequences used in the dimension theorem.
+\end{proof}
+
+The corollary supplies a stronger soft assertion than the exact
+almost-divisibility inequalities.  It does not make $\Cu(A)$
+almost unperforated.  It also makes no claim that compact elements
+have exact roots: those are controlled by the projection monoid.
+
+\section{From one finite root to a coherent rational family}
+
+Let $A$ be simple, separable, unital, stably finite and of stable
+rank one.  Let $S=\Cu(A)$ have compact unit $u$ and a canonical unital
+Jiang--Su ray $(\beta_t)_{t>0}$ of soft thin elements.  We assume
+the usual scalar relations
+\begin{equation}\hypertarget{eq:scalar}{}\label{eq:scalar}
+ \beta_s+\beta_t=\beta_{s+t},\qquad
+ \beta_t\leq nu\ (t\leq n),\qquad
+ nu\leq\beta_t\ (n<t),
+\end{equation}
+and the predecessor identity
+\begin{equation}\hypertarget{eq:predecessor}{}\label{eq:predecessor}
+ nu+x=\beta_n+x\qquad(n\geq1,\ 0\ne x\in S_\soft).
+\end{equation}
+These hold for the canonical scalar ray in the diagonal systems
+above; in particular $\beta_n$ is the largest soft predecessor
+of $nu$.
+
+\begin{corollary}\hypertarget{cor:coherent}{}\label{cor:coherent}
+Assume every soft element of $S$ has exact positive integer roots.
+If, for some integer $n\geq2$, there is an element $a\ne\beta_{1/n}$
+with $na=\beta_1$, then there exists an additive map
+\[
+ f:\Q_{>0}\longrightarrow S_\soft,
+ \qquad f(1)=\beta_1,
+\]
+whose values are thin and with $f(1/n)=a$.
+\end{corollary}
+
+\begin{proof}
+The element $a$ is soft: it is nonzero, and compactness of $a$
+would make $na=\beta_1$ compact.  The simple finite compact/soft
+dichotomy therefore applies.  Start with $d_0=n$ and $a_0=a$.
+Recursively set
+$d_{k+1}=(k+2)d_k$ and choose $a_{k+1}$ with
+$(k+2)a_{k+1}=a_k$.  Each $a_k$ is nonzero and thin because
+$d_ka_k=\beta_1$.
+Every positive rational has a denominator dividing some $d_k$.
+Define $f(m/d_k)=ma_k$.  The exact compatibility makes this
+definition independent of $k$ and of the representation of the
+rational number.  It is additive and has the required values.
+\end{proof}
+
+For a noncanonical equality $na=\beta_m$ with positive integers
+$m,n$, the same construction applies after replacing the compact
+unit $u$ by $mu$ and the canonical ray by $t\mapsto\beta_{mt}$.
+For a C*-algebra this is the normalization of $M_m(A)$.
+Exact division alone does not cancel the integer $m$ from a torsion
+equation, so this observation is expressly about an amplification.
+The next criterion instead constructs a root in the original
+unit normalization.
+
+\begin{corollary}\hypertarget{cor:strip-root}{}\label{cor:strip-root}
+Suppose, in addition, that the thin soft elements are sup-dense.
+Suppose there is an additive family of soft elements
+$(\Sigma_t)_{t>0}$ and a constant $0<R<1$ such that
+\[
+ \Sigma_s\not\leq\beta_t\quad\text{whenever }0<t-s<R,
+ \qquad
+ \Sigma_s\ll\beta_t\quad\text{whenever }t-s>R.
+\]
+Then for every integer $p\geq2$ there is a noncanonical finite root
+$a_p$ with
+\[
+ pa_p=\beta_1,
+ \qquad a_p\not\leq\beta_{1/p}.
+\]
+\end{corollary}
+
+\begin{proof}
+Choose
+\[
+ \max\{0,1/p-R\}<t<(1-R)/p.
+\]
+This is a nonempty interval: if $1/p>R$, its width is
+$R(1-1/p)>0$; otherwise its upper endpoint is positive.
+Then $0<1/p-t<R$ and $1-pt>R$, so
+\[
+ \Sigma_t\not\leq\beta_{1/p},
+ \qquad p\Sigma_t=\Sigma_{pt}\ll\beta_1.
+\]
+By thin sup-density there is a soft thin $x\leq\Sigma_t$ with
+$x\not\leq\beta_{1/p}$.  Thus $px\ll\beta_1$.
+Thin complementability, \hyperref[ref:TV]{[TV]}, Proposition~6.13,
+gives a complement $z$ with $px+z=\beta_1$.
+Applying the additive largest-soft retraction to this equality
+if necessary makes $z$ soft.  It is thin because it is a summand
+of the thin element $\beta_1$.  It is nonzero: otherwise
+$\beta_1=px\ll\beta_1$ would be compact.
+Choose $w$ with $pw=z$ using exact soft divisibility, and set
+$a_p=x+w$.  Then $pa_p=\beta_1$, whereas
+$x\leq a_p$ precludes $a_p\leq\beta_{1/p}$.
+\end{proof}
+
+The concrete supersoft-strip calculation \hyperref[ref:SC]{[SC]}
+for the Toms cube system
+supplies this family with $\Sigma_t$ the maximal supersoft class
+of constant rank $t$ and $R=3\theta/4\in(0,1)$, where $\theta$
+is the positive limiting coordinate fraction.  Its order and
+ambient way-below assertions are geometric inputs from that
+separate calculation; they are not inferred merely from the
+numerical rank of $\Sigma_t$.
+
+\section{Left regularization and the Jiang--Su morphism}
+
+\begin{theorem}\hypertarget{thm:regularization}{}\label{thm:regularization}
+Under \eqref{eq:scalar}--\eqref{eq:predecessor}, suppose an additive
+map $f:\Q_{>0}\to S_\soft$ has nonzero thin values and
+$f(1)=\beta_1$.  Define
+\[
+ \alpha_t=\sup_{q\in\Q,\ 0<q<t} f(q),\qquad 0<t\leq\infty.
+\]
+Sending the compact integer $n$ to $nu$ and the soft real $t$ to
+$\alpha_t$ defines a unital Cu-morphism
+$\Cu(\mathcal Z)\to S$.
+If $f(q)\ne\beta_q$ for some rational $q>0$, this morphism differs
+from the canonical one.
+\end{theorem}
+
+\begin{proof}
+For rationals $0<q<r$, additivity and thinness give
+$f(q)\ll f(q)+f(r-q)=f(r)$.  Thus the displayed supremum can be
+taken along any increasing cofinal rational sequence.
+Rational cofinality gives $\alpha_s+\alpha_t=\alpha_{s+t}$, and
+\eqref{eq:predecessor} gives
+\[
+ nu+\alpha_t
+ =\sup_{q<t}\bigl(\beta_n+f(q)\bigr)
+ =\sup_{q<t}f(n+q)=\alpha_{n+t}.
+\]
+The source mixed order relations are preserved: if $t\leq n$,
+then $f(q)\leq f(n)=\beta_n\leq nu$ for $q<t$; if $n<t$,
+choose $n<q<t$ and use
+$nu\leq nu+f(q-n)=f(q)\leq\alpha_t$.
+
+If $0<s<t$, choose rationals $s<q<r<t$.  Then
+$\alpha_s\leq f(q)\ll f(r)\leq\alpha_t$.
+The mixed way-below relations follow from the compactness of
+$nu$ and the mixed inequalities just proved.
+Increasing soft suprema are preserved by rational cofinality.
+An increasing sequence with compact supremum eventually attains
+it.  For a finite soft supremum, any compact terms are dominated
+by cofinal soft terms.  Finally, an unbounded increasing sequence
+of compact integers has image supremum
+$\sup_nnu=\sup_n\beta_n=\alpha_\infty$.
+These checks cover all increasing sequences in $\Cu(\mathcal Z)$.
+The compact unit is sent to $u$.
+
+For noncanonicity, write $q=m/n$ and suppose
+$f(q)\ne\beta_q$.  Since $nf(q)=\beta_m=n\beta_q$, an
+inequality $\beta_q\leq f(q)$ would give
+\[
+ f(q)+(n-1)\beta_q\leq nf(q)=n\beta_q.
+\]
+Order cancellation of the common thin summand, as in
+\hyperref[ref:TV]{[TV]}, Lemma~6.9, would force
+$f(q)\leq\beta_q$, a contradiction.  Hence
+$\beta_q\not\leq f(q)$.  Since $\alpha_q\leq f(q)$,
+also $\beta_q\not\leq\alpha_q$, proving the distinction.
+\end{proof}
+
+\begin{remark}
+The regularized soft unit need not equal $\beta_1$; it may be
+a smaller nonthin element.  Unitality concerns the compact source
+unit.  Thus no separate left-continuity hypothesis on the chosen
+exact roots is needed.  The theorem supplies the coherent-root
+step, but does not by itself construct a noncanonical finite root
+in any prescribed algebra.
+\end{remark}
+
+\section{Torsion and comparison in the thin group}
+
+\begin{theorem}\hypertarget{thm:torsion-aup}{}\label{thm:torsion-aup}
+Let $S$ satisfy the hypotheses of Theorem~\ref{thm:exact}, and
+let $H$ be the Grothendieck group of its monoid of thin elements.
+Then $H$ is torsion-free if and only if $S$ is almost unperforated.
+\end{theorem}
+
+\begin{proof}
+First suppose $H$ is torsion-free.  If thin $x,y$ satisfy
+$(n+1)x\leq ny$ and $x\ne0$, then
+\[
+ nx\ll (n+1)x\leq ny.
+\]
+ Thin complementability gives $nx+z=ny$, with $z$ thin.
+By Theorem~\ref{thm:exact}, write $z=nw$ with $w$ thin.
+The equality in $H$ implies $n([y]-[x]-[w])=0$.
+Torsion-freeness and the injectivity of the cancellative thin
+monoid in its group give $y=x+w$, hence $x\leq y$.
+Zero causes no difficulty.
+
+For arbitrary $x,y$ with $(n+1)x\leq ny$, approximate $x$ and
+$y$ increasingly by thin elements.  One may take each chosen
+approximant $x_i$ way-below $x$, using the thin basis furnished by
+\hyperref[ref:TV]{[TV]}, Theorem~7.8.  Then
+$(n+1)x_i\ll ny$, so some thin approximant $y_j\leq y$ satisfies
+$(n+1)x_i\leq ny_j$.  The thin case gives $x_i\leq y$.
+Taking the supremum proves $x\leq y$.
+
+Conversely, suppose $S$ is almost unperforated and
+$n([a]-[b])=0$ for thin $a,b$.  Cancellativity gives the actual
+identity $na=nb$.  If $a'\ll a$, softness supplies an integer
+$k$ with $(k+1)a'\leq ka$.  Consequently
+\[
+ (nk+1)a'\leq n(k+1)a'\leq nkb.
+\]
+Almost unperforation yields $a'\leq b$, and taking suprema gives
+$a\leq b$.  Interchanging $a,b$ gives equality, so the original
+group element is zero.
+\end{proof}
+
+Thus a failure of almost unperforation in a zero-dimensional soft
+semigroup forces actual torsion in its thin group, not merely a
+nonzero kernel of the rank pairing.  The strip criterion in
+Corollary~\ref{cor:strip-root} is stronger for the normalized cube
+application: it locates noncanonical roots directly at the
+canonical soft unit, without an amplification.
+
+\section{Ambient comparison and a conditional extension}
+
+The next observation handles the compact elements lost by
+softification. It is independent of any particular diagonal
+presentation.
+
+\begin{theorem}\hypertarget{thm:ambient-aup}{}\label{thm:ambient-aup}
+Let $S$ be a Cu-semigroup whose nonzero elements are either
+compact or soft. Suppose there is an additive, order-preserving
+map
+\[
+ \sigma:S\longrightarrow S_\soft,\qquad
+ \sigma(x)\leq x,\qquad \sigma(x)=x\quad(x\in S_\soft).
+\]
+Assume $\sigma(p)\ne0$ for every nonzero compact $p$, that the
+sum of a nonzero soft element with any element is soft, and that
+every soft element has exact positive integer roots. Then
+$S$ is almost unperforated if and only if $S_\soft$ is almost
+unperforated.
+
+If $S_\soft$ also satisfies the hypotheses of
+Theorem~\ref{thm:exact}, its thin Grothendieck group $H$ is
+torsion-free if and only if the whole semigroup $S$ is almost
+unperforated.
+\end{theorem}
+
+\begin{proof}
+Only the passage from the soft part to $S$ needs proof.
+Suppose $(n+1)x\leq ny$, where $n\geq1$. The case $x=0$ is
+immediate. If $x$ is soft, applying $\sigma$ gives
+$(n+1)x\leq n\sigma(y)$, so soft almost unperforation yields
+$x\leq\sigma(y)\leq y$.
+
+Otherwise $x=p$ is nonzero and compact. Choose a nonzero soft
+$z$ with
+\[
+ (2n+1)z=\sigma(p)\leq p,
+\]
+and put $w=p+z$, which is soft. Then
+\[
+ (2n+1)w=(2n+1)p+\sigma(p)
+       \leq2(n+1)p\leq2ny.
+\]
+Applying $\sigma$ and using $\sigma(w)=w$ gives
+$(2n+1)w\leq2n\sigma(y)$. Almost unperforation in the soft
+part therefore gives $p\leq w\leq\sigma(y)\leq y$.
+The group assertion follows from
+Theorem~\ref{thm:torsion-aup}.
+\end{proof}
+
+For a simple, infinite-dimensional, stably finite
+stable-rank-one C*-algebra, the compact/soft dichotomy and the
+additive largest-soft retraction are the standard softification
+properties used above; see \hyperref[ref:TV]{[TV]}, Section~6.
+Thus, whenever its soft part satisfies the zero-dimensional
+hypotheses of Theorem~\ref{thm:exact}, the equivalence in
+Theorem~\ref{thm:ambient-aup} applies. No scalar-rank or metric
+assumption is required for that equivalence.
+
+We state the further morphism consequence with its additional
+hypotheses visible. This avoids assuming that a scalar
+construction established for a diagonal limit exists in every
+simple C*-algebra.
+
+\begin{corollary}\hypertarget{cor:conditional-continuum}{}\label{cor:conditional-continuum}
+Let $A$ be simple, separable, infinite-dimensional, unital,
+stably finite and of stable rank one. Set $S=\Cu(A)$, and assume
+that $S_\soft$ satisfies the hypotheses of
+Theorem~\ref{thm:exact} and that $S$ has the softification
+properties of Theorem~\ref{thm:ambient-aup}.
+
+Assume also the scalar relations
+\eqref{eq:scalar}--\eqref{eq:predecessor}, with
+$\beta_1=\sigma(u)$. More precisely, suppose there is a dense
+additive subgroup $G_0\subseteq\mathbb R$ containing $1$ and
+additive scalar compact classes $c_q$ for $q\in(G_0)_+$, with
+$c_1=u$, such that
+\[
+ \beta_t=\sup_{\substack{q\in G_0\\0\leq q<t}}c_q.
+\]
+Suppose these compact classes are coinitial among the nonzero
+elements of $S$. Let $M$ be the monoid of zero and nonzero
+soft thin classes, let $H=G(M)$, and put
+$b(t)=[\beta_t]_H$ for $t>0$, extended additively to
+$t\in\mathbb R$. Assume
+\[
+ \ell(h)=\inf\{r>0:b(r)+h\in M,\ b(r)-h\in M\}
+\]
+is finite and defines a complete separable group metric on $H$.
+
+If $S$ is not almost unperforated, there are continuum many
+unit-preserving Cu-morphisms $\Cu(\mathcal Z)\to S$ whose
+soft-unit value is $\beta_1$ and whose finite soft values are
+all thin. For some prime $p$ these maps have pairwise different
+values at the soft parameter $1/p$. They lift to continuum
+many unital embeddings $\mathcal Z\to A$, no two approximately
+unitarily equivalent.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:ambient-aup} and
+Theorem~\ref{thm:torsion-aup} give nonzero torsion in $H$.
+Consequently $H[p]=\{h:ph=0\}$ is nonzero for some prime $p$.
+The root-partition argument of
+\hyperref[ref:L]{[L]}, Proposition~4.3, makes $H[p]$ path
+connected under precisely the divisible-refinement and
+complete-gauge assumptions stated here. To recall why, write
+$P=b(r)+k\in M$ for $k\in H[p]$ and $r>\ell(k)$.
+Refine $pP=b(pr/2)+b(pr/2)$ while prescribing the root $P$,
+and repeat the construction on a binary tree. At level $m$
+the resulting increments $k_w$ satisfy
+\[
+ pk_w=0,\qquad k_{w0}+k_{w1}=k_w,\qquad
+ \ell(k_w)\leq(p-1)r\,2^{-m}.
+\]
+Their consecutive partial sums define a Lipschitz path on
+dyadic parameters. Completeness extends it from zero to $k$.
+This argument uses only exact divisibility, finite refinement
+and the displayed gauge, rather than a trace-space model.
+
+The nonzero closed subgroup $H[p]$ is therefore nondiscrete
+and Polish. Every nonempty open subset has cardinality
+continuum, as follows from the usual nested disjoint-ball
+construction in a complete metric space without isolated
+points. In particular there are continuum many distinct
+$k\in H[p]$ with $\ell(k)<1/p$.
+For every such $k$,
+\[
+ a_k=b(1/p)+k\in M,\qquad p a_k=b(1).
+\]
+Here positivity follows directly from the gauge inequality;
+injectivity of $M\to H$ turns the second identity into
+$pa_k=\beta_1$ in $S$.
+
+The controlled positive-root construction in
+\hyperref[ref:J]{[J]}, Theorem~10.2, extends each $a_k$ to a
+Cu-morphism with soft value $a_k$ at $1/p$ and soft unit
+$\beta_1$. Its proof uses precisely the scalar coinitiality,
+compact cancellation, thin refinement and exact divisibility
+listed here: the dyadic roots satisfy
+$2a_{j+1}=a_j$ and $a_j\leq_{\mathrm{alg}}\beta_{2^{-j}}$.
+Vanishing scalar corrections retain every grid value, so
+left regularization does not identify the different $a_k$.
+The same bounds give thinness of every finite value and
+preserve all mixed compact/soft relations.
+
+Robert's Theorems~1.0.1 and~3.2.2(i)
+\hyperref[ref:R]{[R]} lift these unit-preserving Cu-morphisms
+to homomorphisms $\mathcal Z\to A$. Their unit projections
+are equivalent to $1_A$ and dominated by it; finiteness gives
+equality. Simplicity of $\mathcal Z$ gives injectivity, and
+distinct Cu-morphisms preclude approximate unitary equivalence.
+\end{proof}
+
+The corollary is a conditional extension beyond the first-type
+class. It does not assert that the scalar compact classes or the
+complete gauge exist for every algebra with zero-dimensional
+soft part. Within the diagonal setting where these inputs have
+already been proved, ambient failure of almost unperforation
+alone supplies the torsion needed for the morphism construction.
+
+\begin{lemma}\hypertarget{lem:unit-uniqueness}{}\label{lem:unit-uniqueness}
+Let $S$ be an almost unperforated Cu-semigroup. Two
+Cu-morphisms $\alpha,\beta:\Cu(\mathcal Z)\to S$ agreeing
+on the compact unit agree everywhere.
+\end{lemma}
+
+\begin{proof}
+Write $u$ for the common image of the compact unit and $s_t$
+for the soft source element of parameter $t$. Given
+$0<t<s<\infty$, choose positive integers $n,m$ such that
+$(n+1)t<m<ns$. The mixed order in $\Cu(\mathcal Z)$ gives
+\[
+ (n+1)\alpha(s_t)\leq m u\leq n\beta(s_s).
+\]
+Almost unperforation yields $\alpha(s_t)\leq\beta(s_s)$.
+Taking the increasing supremum over $t<s$ gives
+$\alpha(s_s)\leq\beta(s_s)$; interchange the maps for equality.
+The compact integers agree by additivity, and the infinite
+soft element agrees by preservation of increasing suprema.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:first-type-dichotomy}{}\label{cor:first-type-dichotomy}
+Let $A$ be a simple, infinite-dimensional, unital Villadsen
+algebra of the first type with finite-CW seed. There is a
+unique unit-preserving Cu-morphism $\Cu(\mathcal Z)\to\Cu(A)$
+if and only if $A$ is $\mathcal Z$-stable. If $A$ is not
+$\mathcal Z$-stable, there are continuum many such morphisms,
+all of whose finite soft values are thin and whose soft-unit
+value is the canonical soft predecessor of $[1_A]$.
+\end{corollary}
+
+\begin{proof}
+The constant matrix subalgebras in the diagonal presentation
+give a unital infinite-dimensional UHF subalgebra, and hence
+a canonical unit-preserving morphism from $\Cu(\mathcal Z)$.
+In the $\mathcal Z$-stable case, $\Cu(A)$ is almost unperforated,
+so Lemma~\ref{lem:unit-uniqueness} applies.
+The equivalence of these regularity properties in the stated
+class is Toms--Winter's Theorem~3.4
+\hyperref[ref:TW]{[TW]}. In the non-$\mathcal Z$-stable case,
+the continuum construction is
+\hyperref[ref:J]{[J]}, Theorem~1.1. Its hypotheses allow the
+repeated and unused coordinate maps of the standard
+first-type definition.
+\end{proof}
+
+\begin{thebibliography}{SC}
+\bibitem[J]{J}\hypertarget{ref:J}{}\label{ref:J}
+\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms:
+Exact soft roots and a solution of Problem 16.3},
+companion manuscript, 5 November 2026, Theorems~1.1 and~10.2.
+\bibitem[L]{L}\hypertarget{ref:L}{}\label{ref:L}
+\emph{Symmetric root lifting in the thin Cuntz group:
+Exact metric quotients and prescribed thin Jiang--Su rays},
+companion manuscript, 5 November 2026, Proposition~4.3.
+\bibitem[R]{R}\hypertarget{ref:R}{}\label{ref:R}
+L.~Robert,
+\emph{Classification of inductive limits of 1-dimensional
+NCCW complexes},
+Adv. Math. \textbf{231} (2012), 2802--2836.
+\href{https://doi.org/10.1016/j.aim.2012.07.010}{doi:10.1016/j.aim.2012.07.010}.
+\href{https://arxiv.org/abs/1007.1964}{arXiv:1007.1964v3},
+Theorems~1.0.1 and~3.2.2(i).
+\bibitem[D]{D}\hypertarget{ref:D}{}\label{ref:D}
+\emph{Covering dimension one for the Cuntz semigroup of Toms cube
+algebras: Two-colour refinement and exact almost divisibility},
+companion manuscript, 5 November 2026, Theorem~7.1.
+\bibitem[SC]{SC}\hypertarget{ref:SC}{}\label{ref:SC}
+\emph{An exact constant-rank strip in the Cuntz semigroup of a
+Toms cube system: Supersoft elements and ambient compact
+containment}, companion manuscript, 5 November 2026.
+\bibitem[OP]{OP}\hypertarget{ref:OP}{}\label{ref:OP}
+F.~Ortus and E.~Pardo,
+\emph{Monoids of intervals of simple refinement monoids and
+non-stable K-theory of multiplier algebras},
+Comm. Algebra \textbf{31} (2003), no.~10, 5011--5037.
+\href{https://doi.org/10.1081/AGB-120023145}{doi:10.1081/AGB-120023145}.
+\href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y\&sequence=1}{Author manuscript}, Proposition~3.8.
+\bibitem[P]{P}\hypertarget{ref:P}{}\label{ref:P}
+E.~Pardo,
+\emph{Metric completions of ordered groups and $K_0$ of exchange rings},
+Trans. Amer. Math. Soc. \textbf{350} (1998), no.~3, 913--933.
+\href{https://doi.org/10.1090/S0002-9947-98-01744-9}{doi:10.1090/S0002-9947-98-01744-9}.
+\href{https://rodin.uca.es/bitstream/handle/10498/16087/tams1.pdf?isAllowed=y\&sequence=1}{Primary PDF}, Lemma~5.1 and Theorem~5.2.
+\bibitem[TV]{TV}\hypertarget{ref:TV}{}\label{ref:TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\bibitem[TW]{TW}\hypertarget{ref:TW}{}\label{ref:TW}
+A.~S.~Toms and W.~Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J. Funct. Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+\href{https://www.math.purdue.edu/~atoms/vill1.pdf}{Author manuscript},
+Theorem~3.4.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

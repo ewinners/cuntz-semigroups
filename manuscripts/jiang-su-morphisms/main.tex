@@ -1,0 +1,1622 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type},pdfsubject={A solution of Gardella--Perera Problem 16.3 for the finite-CW first-type class}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Her}{Her}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rc}{rc}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\triv}{\mathbf 1}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\cite}[2][]{\hyperref[ref:#2]{[#2\if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.13em}
+\title{Nonunique unital Jiang--Su Cuntz-semigroup morphisms\\
+for Villadsen algebras of the first type\\
+\large Exact soft roots and a solution of Problem 16.3}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct distinct unit-preserving morphisms from the Cuntz semigroup
+of the Jiang--Su algebra to that of the nonregular diagonal algebra in
+Toms' counterexample. More generally, a simple infinite-dimensional,
+non-Jiang--Su-stable first-type Villadsen algebra with the stated
+finite-CW decomposition admits continuum many morphisms distinguished
+by their value on the soft element of rank one half. The construction
+starts with a noncanonical soft half of the scalar soft unit and extends
+it using exact divisibility and coherent rational roots. We prove that
+the distinction survives increasing suprema and all mixed compact/soft
+conditions. Under the stated stable-rank-one realization theorem these
+morphisms lift to unital embeddings that are pairwise not approximately
+unitarily equivalent.
+\end{abstract}
+
+\section{The result and the two constructions}
+
+Gardella--Perera Problem~16.3 asks for distinct unit-preserving
+Cu-morphisms from $\Cu(\J)$ into the Cuntz semigroup of a non-$\J$-stable
+algebra from the constructions of Toms or Villadsen of the first type
+\cite[Problem~16.3]{GP}. We prove the following theorem. The target
+algebra and its unit are fixed; no matrix amplification is needed.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $A$ be a simple, infinite-dimensional Villadsen algebra of the
+first type admitting a standard decomposition with a finite-CW seed.
+If $A$ is not $\J$-stable, there are continuum many Cu-morphisms
+\[
+ \Phi_\lambda:\Cu(\J)\longrightarrow\Cu(A),
+ \qquad \Phi_\lambda([1_{\J}])=[1_A],
+\]
+which are pairwise distinct on the soft element of value $1/2$.
+Every map sends the soft unit to the canonical scalar soft class
+$\beta_1$, and every finite soft value to a thin class.
+\end{theorem}
+
+Here the standard decomposition is the one in
+Toms--Winter \cite[Definitions~3.1--3.2]{TW}: the stages are
+$M_{r_i}(C(X^{k_i}))$ for a fixed compact seed $X$, and the
+eigenvalue maps are whole-block coordinate projections or constants.
+Coordinates may be repeated or unused. The finite-CW hypothesis and
+infinite-dimensionality are explicit. A finite-dimensional matrix
+algebra would not admit such a unital Cu-morphism.
+
+The following familiar subclass gives concrete examples.
+
+Put $X_0=[0,1]^6$, $C_0=Q_0=1$ and $r_0=4$. Choose integers
+$n_j,e_j\geq1$ and set
+\[
+ C_j=\prod_{v=1}^j n_v,\qquad
+ Q_j=\prod_{v=1}^j(n_v+e_v),\qquad
+ X_j=X_0^{C_j},\qquad A_j=M_{4Q_j}(C(X_j)).
+\]
+Identify $X_j=X_{j-1}^{n_j}$ and let
+\begin{equation}\hypertarget{eq:cube-system}{}\label{eq:cube-system}
+ \phi_{j-1,j}(a)=\operatorname{diag}
+ (a\circ\pi_1,\ldots,a\circ\pi_{n_j},
+       a(t_{j,1}),\ldots,a(t_{j,e_j})),
+ \qquad t_{j,h}\in X_{j-1}.
+\end{equation}
+Assume the evaluation points are chosen so that
+$A=\varinjlim(A_j,\phi_{j-1,j})$ is simple and
+\begin{equation}\hypertarget{eq:theta-main}{}\label{eq:theta-main}
+ \theta=\lim_j C_j/Q_j>0,
+ \qquad R=3\theta/4.
+\end{equation}
+These are ordinary first-type maps in the precise sense of
+Toms--Winter \cite[Definitions~3.1--3.2]{TW}. Simplicity can be
+arranged by a tail-dense schedule of point evaluations. For a completely
+specified multiplicity choice, one may take
+\begin{equation}\hypertarget{eq:explicit-multiplicities}{}\label{eq:explicit-multiplicities}
+ n_j=j(j+2),\qquad e_j=1,
+ \qquad Q_j=((j+1)!)^2,
+ \qquad C_j/Q_j=\frac{j+2}{2(j+1)}.
+\end{equation}
+Then $\theta=1/2$ and $R=3/8$.
+
+\begin{corollary}\hypertarget{cor:cubes}{}\label{cor:cubes}
+Every simple system \eqref{eq:cube-system} satisfying
+\eqref{eq:theta-main} is separable, unital, nuclear, stably finite,
+of stable rank one, and non-$\J$-stable. There are two distinct
+Cu-morphisms
+\[
+ \Phi_0,\Phi_1:\Cu(\J)\longrightarrow\Cu(A),
+ \qquad \Phi_0([1_{\J}])=\Phi_1([1_{\J}])=[1_A].
+\]
+They already differ on the soft element of value $1/2$.
+\end{corollary}
+
+The canonical map $\Phi_0$ is induced at the semigroup level by
+the constant UHF subalgebra. The second map comes from an exact
+square root of its soft unit. The root is selected by a geometric
+comparison obstruction, and the remaining denominators are supplied
+by an established theorem about intervals of refinement monoids.
+The proof below includes the analytic argument needed to apply that
+theorem; it does not assume that almost divisibility supplies exact
+roots. This first constructs a distinct pair.
+Section~\ref{sec:prescribed-thin-rays} then proves the prescribed-root
+extension and the continuum strengthening in Theorem~\ref{thm:main}.
+
+\begin{theorem}\hypertarget{thm:rp2-intro}{}\label{thm:rp2-intro}
+There is also a simple, unital, stably finite, non-$\J$-stable
+first-type algebra with seed $\mathbb{R}P^2$ for which the same
+conclusion holds. In this example a rank-one projection $p$ satisfies
+$2[p]=[1_A]$, and its largest soft predecessor is a noncanonical
+square root of the canonical soft unit.
+\end{theorem}
+
+
+\paragraph{Why a half determines the construction.}
+The compact unit alone need not determine a morphism out of
+$\Cu(\mathcal Z)$. The obstruction is already visible in the soft
+part: a nonregular target can have a noncanonical class $a$ with
+$2a=\beta_1$, where $\beta_1$ is the scalar soft class of rank one.
+Such a half is only the beginning. It must belong to one coherent
+rational ray, and its distinction from the scalar half must survive
+left regularization. The proof below separates these obligations:
+the local bundle obstruction produces the half, exact roots build
+the rational ray, and the cutoff argument retains the distinction
+when all real soft parameters are added. The later continuum theorem
+strengthens this existence argument; its metric parametrization is
+not needed merely to obtain two maps.
+
+\section{Soft elements, scalar classes and thin boundary}
+
+We use the usual Cuntz order on positive elements of $A\otimes\K$.
+The relation $x'\ll x$ is compact containment: whenever
+$x\leq\sup_m y_m$ for an increasing sequence, one has
+$x'\leq y_m$ for some $m$. A Cu-morphism preserves zero, addition,
+order, increasing suprema and this relation.
+
+An element $x$ is soft if for every $x'\ll x$ there is $n\geq1$
+with $(n+1)x'\leq nx$. It has thin boundary if
+\[
+ x\ll x+z\qquad\text{for every }z\ne0.
+\]
+We use the following established facts for a countably based, simple,
+weakly cancellative Cu-semigroup satisfying (O5) and (O6), in the
+nonelementary stably finite setting considered here. Its soft part,
+including zero, is a Cu-subsemigroup with the inherited compact
+containment. There is an additive, order-preserving,
+supremum-preserving map
+\begin{equation}\hypertarget{eq:softification}{}\label{eq:softification}
+ \gamma(x)=\max\{y:y\text{ is soft and }y\leq x\}.
+\end{equation}
+Thinness passes to summands and is preserved by addition.
+If $a,b$ are soft and $c$ is thin, then
+\begin{equation}\hypertarget{eq:thin-cancellation}{}\label{eq:thin-cancellation}
+ a+c\leq b+c\quad\Longrightarrow\quad a\leq b.
+\end{equation}
+If $x$ is thin, $y$ is soft and $x\ll y$, there is $z$ with
+$x+z=y$. These are Thiel--Vilalta Proposition~3.16,
+Lemmas~6.8--6.10 and Proposition~6.13 \cite{TV}.
+In the last assertion, $z$ is thin when $y$ is thin. If $x$ is
+also soft, applying $\gamma$ replaces the complement by a soft
+one: $x+\gamma(z)=y$. This replacement is necessary; a compact
+element can be a summand of a soft thin element.
+
+
+\begin{lemma}[Stable rank under the scalar-point hypothesis]\hypertarget{lem:scalar-point-sr1}{}\label{lem:scalar-point-sr1}
+Let a simple unital diagonal limit have compact metrizable stage spectra,
+injective ordinary diagonal maps, growing fixed-stage multiplicities,
+and the scalar-point property: every nonzero positive stage element
+eventually has a nonzero constant eigenvalue block. Then the limit has
+stable rank one, without a connectedness hypothesis on the spectra.
+\end{lemma}
+\begin{proof}
+Fix a stage element $a$ and $\varepsilon>0$. An invertible $a$ remains
+invertible. Otherwise choose a point $x_0$ where $a(x_0)$ is singular
+and an open neighborhood $U$ on which
+$\|a(x)-a(x_0)\|<\varepsilon/3$. A scalar bump supported in $U$
+and the scalar-point property provide a later constant eigenvalue
+block $a(z)$ with $z\in U$. Replacing that block by $a(x_0)$ changes
+the norm by less than $\varepsilon/3$. Constant left and right
+unitaries put it into a form with a literal zero row and column.
+Thus the image is close, up to those unitaries, to
+$d=\operatorname{diag}(0,b)$, where $b$ has size $r_j-1$.
+
+Choose a later multiplicity $Q=r_l/r_j>r_j-1$. After a permutation,
+the image of $d$ has a zero block of size $Q$ and residual diagonal
+blocks of size at most $r_j-1$. For any such matrix
+$D=\operatorname{diag}(0_K,B_1,\ldots,B_t)$, a cyclic row permutation
+$P$ moving rows $K+1,K+2,\ldots$ to the front makes $PD$ strictly
+upper triangular. Indeed an entry in a residual block has new row
+$r-K$ and column $c$ with $c-(r-K)\ge1$, since the block size is
+at most $K$. Hence $PD$ is nilpotent and $PD+\delta1$ is invertible
+for every nonzero scalar $\delta$. Equivalently $D+\delta P^*$ is
+invertible and tends to $D$. Take $|\delta|<\varepsilon/3$ and undo
+the unitaries and permutations. Invertibles are dense in the limit.
+\end{proof}
+
+The simple diagonal algebras used below satisfy the hypotheses of
+Lemma~\ref{lem:scalar-point-sr1}, as verified in the first-type
+application. Their Cuntz semigroups therefore have the stated weak
+cancellation and structural properties.
+Their normalized traces exist by compactness of the inverse system of
+stage trace spaces and are faithful by simplicity. This proves stable
+finiteness. For $x\in\Cu(A)$ write
+$\widehat x(\tau)=d_\tau(x)$ for its normalized tracial rank.
+
+The constant matrices form a unital infinite-dimensional UHF subalgebra
+$D\subset A$. Put
+\[
+ G=\bigcup_j r_j^{-1}\Z\subseteq\Q,
+ \qquad u=[1_A],
+\]
+and denote its scalar projection classes by $q_r$ for $r\in G_+$;
+thus $q_1=u$ and $q_r+q_s=q_{r+s}$. Define
+\begin{equation}\hypertarget{eq:beta}{}\label{eq:beta}
+ \beta_t=\sup_{r\in G,\,0\leq r<t}q_r
+ \qquad (0<t\leq\infty).
+\end{equation}
+The group $G$ is dense. The induced map from $\Cu(D)$ gives
+\begin{gather}
+ \beta_s+\beta_t=\beta_{s+t},\qquad
+ q_r+\beta_t=\beta_{r+t},\qquad
+ \beta_s\ll\beta_t\quad(s<t),\hypertarget{eq:scalar-laws}{}\label{eq:scalar-laws}\\
+ \beta_t\leq q_r\quad(t\leq r),\qquad
+ q_r\leq\beta_t\quad(r<t).
+\end{gather}
+Traces take $q_r$ and $\beta_t$ to $r$ and $t$, respectively,
+so no nonzero scalar class collapses. Each $\beta_t$, for finite
+$t>0$, is soft and noncompact.
+
+\begin{lemma}\hypertarget{lem:scalar-thin}{}\label{lem:scalar-thin}
+Every nonzero class in the simple coordinate-and-point systems
+dominates a nonzero scalar projection. The classes $\beta_t$ for
+$0<t<\infty$ are thin, and
+\begin{equation}\hypertarget{eq:predecessor}{}\label{eq:predecessor}
+ \gamma(nu)=\beta_n,
+ \qquad nu+x=\beta_n+x
+ \quad(n\geq1,\ 0\ne x\in\Cu(A)_{\soft}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Inductive-limit approximation gives a nonzero finite-stage positive
+class below a given nonzero class. A later point-evaluation block is
+nonzero and contains a constant rank-one projection. For a tail-dense
+schedule this is immediate. More generally, if all constant blocks
+vanished, evaluating every independent coordinate at a zero fibre
+would contradict eventual fullness in a simple injective limit;
+if no zero fibre exists, every point block is nonzero.
+
+If $q_\varepsilon\leq z\ne0$, then
+$\beta_t\ll\beta_t+q_\varepsilon\leq\beta_t+z$.
+This proves thinness. The sum of a nonzero soft element and a compact
+element is soft. Additivity of \eqref{eq:softification} thus gives
+$nu+x=\gamma(nu)+x$. Taking $x=\beta_\varepsilon$ and using
+\eqref{eq:scalar-laws} yields
+\[
+ \gamma(nu)+\beta_\varepsilon
+ =nu+\beta_\varepsilon
+ =\beta_n+\beta_\varepsilon.
+\]
+Cancellation of the thin common summand proves
+$\gamma(nu)=\beta_n$, and the second identity follows.
+\end{proof}
+
+\section{From a noncanonical square root to a Cu-morphism}
+
+\begin{proposition}\hypertarget{prop:root-to-map}{}\label{prop:root-to-map}
+Suppose the scalar relations above hold, every soft element has
+an exact positive integer root, and there is a soft element $a$ with
+\begin{equation}\hypertarget{eq:initial-root}{}\label{eq:initial-root}
+ 2a=\beta_1,\qquad a\ne\beta_{1/2}.
+\end{equation}
+Then there are two distinct unit-preserving Cu-morphisms
+$\Cu(\J)\to\Cu(A)$.
+\end{proposition}
+
+\begin{proof}
+Since $2a$ is thin, so is $a$. Set $d_0=2$, $a_0=a$.
+Recursively put $d_{k+1}=(k+2)d_k$ and choose a soft $a_{k+1}$
+such that $(k+2)a_{k+1}=a_k$. All $a_k$ are nonzero and thin,
+since $d_ka_k=\beta_1$. Every positive rational has denominator
+dividing some $d_k$. The formula
+\[
+ f(m/d_k)=ma_k
+\]
+therefore defines a positive additive map
+$f:\Q_{>0}\to\Cu(A)_{\soft}$, independently of the chosen
+representation. It satisfies $f(1)=\beta_1$ and $f(1/2)=a$.
+For $q<r$, thinness gives
+\begin{equation}\hypertarget{eq:rational-wb}{}\label{eq:rational-wb}
+ f(q)\ll f(q)+f(r-q)=f(r).
+\end{equation}
+
+Recall the standard description \cite[Theorem~7.3]{GP}
+\[
+ \Cu(\J)=\N_0\sqcup(0,\infty].
+\]
+The integers are compact. The second summand consists of soft values;
+addition there is ordinary addition, and mixed addition gives a soft
+value. The mixed order is $s\leq n$ if $s\leq n$ numerically,
+and $n\leq s$ if $n<s$ numerically. For soft values compact
+containment is strict numerical inequality.
+
+Define
+\begin{equation}\hypertarget{eq:new-ray}{}\label{eq:new-ray}
+ \alpha_t=\sup_{q\in\Q,\,0<q<t}f(q),
+ \qquad 0<t\leq\infty,
+\end{equation}
+and send a compact integer $n$ to $nu$, a soft value $t$ to
+$\alpha_t$, and zero to zero. Rational cofinality proves
+$\alpha_s+\alpha_t=\alpha_{s+t}$. Moreover,
+\[
+ nu+\alpha_t
+ =\sup_{q<t}(\beta_n+f(q))
+ =\sup_{q<t}f(n+q)=\alpha_{n+t},
+\]
+by \eqref{eq:predecessor}. If $t\leq n$, then
+$f(q)\leq f(n)=\beta_n\leq nu$ for $q<t$.
+If $n<t$, choose $n<q<t$; then
+\[
+ nu\leq nu+f(q-n)=\beta_n+f(q-n)=f(q)\leq\alpha_t.
+\]
+Thus every mixed order relation is preserved.
+
+For $0<s<t$, choose rational $s<q<r<t$. Then
+$\alpha_s\leq f(q)\ll f(r)\leq\alpha_t$.
+The mixed compact-containment relations follow from compactness
+of $nu$ and the mixed inequalities just proved. Increasing soft
+suprema are preserved by rational cofinality. An increasing sequence
+with compact supremum eventually attains it; a sequence with finite
+soft supremum has cofinal soft terms unless it stabilizes at a compact
+value. Finally,
+$\alpha_\infty=\sup_n\beta_n=\sup_nnu$.
+This checks all increasing suprema and all Cu-morphism axioms.
+The compact unit is sent to $u$.
+
+The canonical map sends soft $t$ to $\beta_t$ and compact $n$ to
+$nu$. These maps are distinct. Indeed, $\beta_{1/2}\leq a$ would
+imply
+\[
+ a+\beta_{1/2}\leq2a=2\beta_{1/2},
+\]
+and thin-summand cancellation would give $a\leq\beta_{1/2}$,
+contrary to \eqref{eq:initial-root}. Thus
+$\beta_{1/2}\not\leq a$. Since $\alpha_{1/2}\leq f(1/2)=a$,
+we have $\alpha_{1/2}\ne\beta_{1/2}$.
+\end{proof}
+
+The left regularization is essential. It is not assumed that
+$\alpha_q=f(q)$ for rational $q$, nor that $\alpha_1=\beta_1$.
+Unitality refers to the compact source unit. The order obstruction
+survives regularization by the last paragraph of the proof.
+
+\section{Small spectral bands in diagonal limits}\hypertarget{sec:bands}{}\label{sec:bands}
+
+We now establish the zero-dimensional soft structure needed for exact
+roots. In this section let $A=\varinjlim M_{r_i}(C(X_i))$ be a simple,
+unital, infinite-dimensional ordinary diagonal limit, with injective
+maps, and assume the scalar-point property used in
+Lemma~\ref{lem:scalar-thin}. We require
+\begin{equation}\hypertarget{eq:multgrowth}{}\label{eq:multgrowth}
+ r_j/r_i\longrightarrow\infty\qquad(j\to\infty)
+ \quad\text{for each fixed }i.
+\end{equation}
+These hypotheses will be verified for every target in the main theorem.
+All matrix amplifications below are finite, although their size may
+increase at later steps.
+
+We first record a perturbation fact that keeps the nonzero functional
+calculus while moving a positive element into an exact hereditary
+subalgebra.  This will prevent small spectral bands from being lost
+during the refinement construction.
+
+\begin{lemma}\hypertarget{lem:transport}{}\label{lem:transport}
+For each $L>0$ there is a modulus $\omega_L(\nu)\to0$ as
+$\nu\downarrow0$ with the following property.  In any C*-algebra, let
+$B\geq0$, $\|B\|\leq L$, $T=T^*$ and $\|T-B\|<\nu$.  Put
+$D=(T-2\nu)_+$.  There is an element $x$ such that
+\begin{equation}\hypertarget{eq:transport}{}\label{eq:transport}
+ x^*x=D,\qquad C:=xx^*\in\Her(B),\qquad
+ \|C-B\|\leq\omega_L(\nu).
+\end{equation}
+For every positive continuous scalar function $f$ with $f(0)=0$,
+$[f(C)]=[f(D)]$ in the Cuntz semigroup.
+\end{lemma}
+
+\begin{proof}
+Set $c=B^{1/2}D^{1/2}$, and take its polar decomposition $c=v|c|$
+in the bidual.  Since $B\geq T-\nu$, functional calculus gives
+\begin{equation}\hypertarget{eq:polar-domination}{}\label{eq:polar-domination}
+ |c|^2=D^{1/2}BD^{1/2}
+ \geq D^{1/2}(T-\nu)D^{1/2}
+ =D^2+\nu D\geq\nu D.
+\end{equation}
+The support projections of $|c|$ and $D$ therefore agree.
+
+The element $x=vD^{1/2}$ belongs to the original algebra.  To verify
+this, choose continuous cutoffs $e_\delta$ equal to zero on
+$[0,\delta]$ and one on $[2\delta,\infty)$.  Then
+$ve_\delta(|c|)D^{1/2}$ belongs to the algebra, and
+\eqref{eq:polar-domination} gives
+\[
+ \|(1-e_\delta(|c|))D^{1/2}\|^2
+ \leq\nu^{-1}
+ \|(1-e_\delta(|c|))|c|^2(1-e_\delta(|c|))\|
+ \leq4\delta^2/\nu.
+\]
+These elements converge to $x$.  They lie in the closed right ideal
+generated by $B^{1/2}$, so $xx^*\in\Her(B)$, while $x^*x=D$.
+
+It remains to obtain uniform norm control.  We have
+$\|D-B\|\leq3\nu$.  On norm-bounded sets, it follows that
+$c-D\to0$ and $|c|-D\to0$ uniformly.  The polar-root map
+\[
+ F(c)=v|c|^{1/2}
+\]
+is uniformly norm-continuous on bounded sets.  Indeed,
+\[
+ F_\delta(c)=c(|c|+\delta)^{-1/2}
+\]
+is uniformly continuous there by continuous functional calculus, and
+$\|F_\delta(c)-F(c)\|\leq\sqrt\delta$ uniformly.  Hence
+\[
+ \|x-D^{1/2}\|
+ \leq\|D^{1/2}-|c|^{1/2}\|+\|F(c)-F(D)\|
+ \longrightarrow0
+\]
+uniformly as $\nu\to0$.  This proves the norm estimate in
+\eqref{eq:transport}.  Finally, the two square products of $x$ have
+equivalent positive functional-calculus classes for every function
+vanishing at zero.  Equivalently, use $C=vDv^*$ and spectral-cutoff
+approximation inside the support of $D$.
+\end{proof}
+
+\subsection*{The commutator perturbation}
+
+The next lemma is independent of the dimension of the underlying space.
+Its fixed generator bound, rather than a bound on fibre rank alone,
+will allow the transition pieces to fit inside one scalar projection.
+
+\begin{lemma}\hypertarget{lem:bands}{}\label{lem:bands}
+Let $T_0=\operatorname{diag}(t_1,\ldots,t_M)$ be a continuous
+selfadjoint matrix field with blocks of size $r$.  For every norm
+tolerance there is a selfadjoint perturbation $T$ within that tolerance
+and a number $w_0>0$ such that
+\begin{equation}\hypertarget{eq:band-comparison}{}\label{eq:band-comparison}
+ [g(T)]\leq[\triv_r]
+\end{equation}
+for every positive continuous function $g$ supported in an interval of
+radius $w_0$.  The interval centre is arbitrary, and $\triv_r$ is the
+constant rank-$r$ projection in a stabilization of the same matrix
+field algebra.
+\end{lemma}
+
+\begin{proof}
+The case $M=1$ is immediate, so suppose $M\geq2$.  Choose distinct real
+numbers $\lambda_1,\ldots,\lambda_M$, and set
+\[
+ H=\operatorname{diag}(\lambda_1\triv_r,\ldots,\lambda_M\triv_r),
+ \qquad S=(\triv_r,\ldots,\triv_r)^T.
+\]
+Retain the diagonal of $T_0$ and put
+\begin{equation}\hypertarget{eq:off-diagonal}{}\label{eq:off-diagonal}
+ T_{jk}=\frac{i\kappa}{\lambda_j-\lambda_k}\triv_r
+ \qquad(j\ne k).
+\end{equation}
+This defines a selfadjoint field.  Choosing $\kappa>0$ sufficiently
+small makes the perturbation as small as required.  There is an exact
+identity
+\begin{equation}\hypertarget{eq:commutator}{}\label{eq:commutator}
+ -i[H,T]=\kappa(SS^*-\triv_{Mr}).
+\end{equation}
+
+At a point of the base space, let $P$ be the spectral projection of
+$T$ onto an interval of radius $w$ centred at $\mu$.  Since $P$ commutes
+with $T$,
+\[
+ \|P[H,T]P\|
+ =\|[PHP,P(T-\mu)P]\|
+ \leq2w\|H\|.
+\]
+Choose $w_0<\kappa/(4\|H\|)$.  Equation~\eqref{eq:commutator}
+then yields $PSS^*P\geq\tfrac12P$ for each such interval of radius
+$w_0$.  Multiplying by $g(T)$ on both sides gives the continuous-field
+inequality
+\[
+ g(T)SS^*g(T)\geq\tfrac12g(T)^2.
+\]
+No continuity of the spectral projection $P$ is needed here.  With
+$z=S^*g(T)$, it follows that
+\[
+ [g(T)]=[g(T)^2]\leq[z^*z]=[zz^*]\leq[\triv_r].
+\]
+The last comparison takes place in the fixed rank-$r$ matrix corner.
+\end{proof}
+
+The permitted width can shrink with $M$ and with the prescribed
+perturbation tolerance.  A Cu refinement concerns a fixed finite test,
+so no uniform lower bound on this width is required.
+
+We call a projection class \emph{scalar} if it is represented by a
+constant finite-rank projection at a stage.  Its normalized rank is its
+matrix rank divided by the corresponding $r_i$.  Such classes are
+ordered by normalized rank: a comparison is realized by constant
+projections at a common later stage.
+
+\begin{lemma}\hypertarget{lem:regularization}{}\label{lem:regularization}
+Let $B\in M_n(A)_+$, let $p$ be a nonzero scalar projection class, and
+let $\rho,\mu>0$.  There are $C\in\Her(B)_+$ and $0<w<\mu/4$ with
+\begin{equation}\hypertarget{eq:regularization}{}\label{eq:regularization}
+ \|C-B\|<\rho,\qquad [f(C)]\leq p
+\end{equation}
+for every positive continuous function $f$ supported in
+$(\mu-2w,\mu+2w)$.
+\end{lemma}
+
+\begin{proof}
+Choose $\nu>0$ small enough that Lemma~\ref{lem:transport} gives norm
+error less than $\rho$ under a fixed bound for $\|B\|$.  Approximate
+$B$ within $\nu/2$ by a positive element $b\in M_n(A_i)$.  At a
+sufficiently late stage $j$, its image is block diagonal with block
+size $nr_i$.  By~\eqref{eq:multgrowth}, we can choose $j$ such that the
+constant rank-$nr_i$ projection at stage $j$ is below $p$: its normalized
+rank is $nr_i/r_j$, which tends to zero for fixed $i$.
+
+Apply Lemma~\ref{lem:bands} to this image with norm error less than
+$\nu/2$.  The resulting selfadjoint $T$ satisfies $\|T-B\|<\nu$.
+Transport $(T-2\nu)_+$ to $C\in\Her(B)$ by
+Lemma~\ref{lem:transport}.  Choose $w<\mu/4$ with $2w$ smaller than
+the permitted band radius for $T$.  If $f$ is as stated, then
+$t\mapsto f((t-2\nu)_+)$ is supported in the interval of radius $2w$
+centred at $\mu+2\nu$.  Lemma~\ref{lem:bands} and transport of
+functional calculus give~\eqref{eq:regularization}.
+\end{proof}
+
+Each application of Lemma~\ref{lem:regularization} may use a fresh
+stage and a later amplification.  Previously constructed elements will
+not be perturbed in the argument below.
+
+
+\section{Dimension zero and exact divisibility of the soft part}
+
+\begin{theorem}\hypertarget{thm:soft-dimension}{}\label{thm:soft-dimension}
+Under the hypotheses of Section~\ref{sec:bands},
+$\dim\Cu(A)_{\soft}=0$. Its soft thin elements are sup-dense.
+\end{theorem}
+
+\begin{proof}
+We first prove a refinement assertion with a soft middle element.
+Fix $x'\ll x\ll\sum_{j=1}^m y_j$, where $x$ is soft and
+$x'\ne0$. By continuity of $\Cu$ \cite{CEI}, choose a positive
+contraction $a$ in a finite matrix algebra over a stage such that
+$x'\ll[a]\ll x$. Choose $0<\epsilon<1$ with
+\begin{equation}\hypertarget{eq:cutoff-cover}{}\label{eq:cutoff-cover}
+ x'\ll[(a-\epsilon)_+].
+\end{equation}
+The soft remainder property supplies a nonzero $t$ with
+$[a]+t\ll x$; see \cite[Paragraph~6.1]{TV}. By the scalar-point
+property, choose a nonzero scalar projection $q\leq t$ and a
+smaller nonzero scalar projection $p$ with $mp\leq q$.
+Thus $[a]+q\ll x$.
+
+Choose $y'_j\ll y_j$ with $[a]\leq\sum_jy'_j$. For any
+$\eta>0$, Cuntz comparison with representatives of the $y'_j$
+gives positive $a_j\in\Her(a)$ in the same finite matrix algebra
+as $a$ such that
+\begin{equation}\hypertarget{eq:cover-approx}{}\label{eq:cover-approx}
+ \left\|a-\sum_ja_j\right\|<\eta,
+ \qquad [a_j]\leq y'_j.
+\end{equation}
+Indeed, write the comparison implementer as a row to obtain
+$a\approx\sum_j v_j^*b_jv_j$, then compress each summand by a
+common approximate-unit cutoff of $a$. The summands remain below
+their respective $b_j$, lie in $\Her(a)$, and approximate $a$.
+
+Choose positive $\eta,\mu,\rho$ so small that
+\begin{equation}\hypertarget{eq:small-errors}{}\label{eq:small-errors}
+ \eta+m(5\mu/4+\rho)<\epsilon^2/16.
+\end{equation}
+Set $R_0=1$. Recursively put $B_j=R_{j-1}a_jR_{j-1}^*$ and use
+Lemma~\ref{lem:regularization} to find $C_j\in\Her(B_j)$ with
+$\|C_j-B_j\|<\rho$ and $0<w_j<\mu/4$, such that bumps supported
+in $\mu\pm2w_j$ have class at most $p$. Choose continuous
+contractions $g_j,h_j$ such that $g_j$ is zero below $\mu-w_j$
+and one above $\mu+w_j$, while $h_j$ is one on
+$[\mu-w_j,\mu+w_j]$ and supported in
+$(\mu-2w_j,\mu+2w_j)$. Define
+\[
+ s_j=(C_j-\mu-w_j)_+,\quad v_j=h_j(C_j),\quad
+ R_j=(1-g_j(C_j))R_{j-1}.
+\]
+The $R_j$ are contractions and $[v_j]\leq p$.
+
+The strong pieces $s_j$ are pairwise orthogonal and lie in
+$\Her(a)$. To see this inductively, $s_jR_j=0$; if an earlier
+$s_l$ annihilates $R_{j-1}$, it annihilates $B_j$ and its
+hereditary algebra, hence $C_j$, and it still annihilates $R_j$.
+Every $R_j$ lies in the relative unitization of $\Her(a)$, which
+also proves the hereditary assertion. Consequently
+\begin{equation}\hypertarget{eq:row-bounds}{}\label{eq:row-bounds}
+ \sum_j[s_j]\leq[a],\qquad \sum_j[v_j]\leq mp\leq q.
+\end{equation}
+At step $j$,
+\[
+ \|R_ja_jR_j^*\|
+ \leq\|(1-g_j(C_j))C_j(1-g_j(C_j))\|+\rho
+ <5\mu/4+\rho.
+\]
+Later left contractions preserve this estimate. Therefore
+\eqref{eq:cover-approx}--\eqref{eq:small-errors} give
+$\|R_maR_m^*\|<\epsilon^2/16$.
+
+Put
+\[
+ z=(1-R_m)a^{1/2}
+   =\sum_{j=1}^m g_j(C_j)R_{j-1}a^{1/2}.
+\]
+Then $\|z-a^{1/2}\|<\epsilon/4$ and
+$\|z^*z-a\|<\epsilon$, so
+$[(a-\epsilon)_+]\leq[z^*z]$ by norm-cutoff comparison.
+The displayed factorization gives
+$[z^*z]\leq\sum_j[g_j(C_j)]$.
+The scalar supports of $s_j$ and $v_j$ cover that of $g_j(C_j)$,
+so $[g_j(C_j)]\leq[s_j]+[v_j]$.
+With $z_j=[g_j(C_j)]$, we have proved
+\[
+ z_j\leq[C_j]\leq[B_j]\leq[a_j]\leq y'_j\ll y_j,
+ \qquad x'\ll\sum_jz_j\leq[a]+q\ll x.
+\]
+This is the required one-colour refinement in the ambient semigroup.
+
+For a test entirely in $S_{\soft}$, choose a soft $x''$ with
+$x'\ll x''\ll x$ and apply that refinement with $x''$ in place
+of $x'$. Applying the additive softification $\gamma$ yields
+$x''\leq\sum_j\gamma(z_j)$, while
+$\gamma(z_j)\leq z_j\ll y_j$ and
+$\sum_j\gamma(z_j)\ll x$. The intrinsic and ambient compact
+containment agree on the soft part by \cite[Proposition~3.16]{TV}.
+These are exactly the zero-dimensional covering conditions.
+Thin sup-density now follows from \cite[Theorem~7.8]{TV}.
+Thinness relative to the soft part is ambient thinness: every
+nonzero ambient class dominates a nonzero scalar compact and
+therefore a nonzero soft class.
+\end{proof}
+
+\begin{lemma}[Ortus--Pardo]\hypertarget{lem:interval-roots}{}\label{lem:interval-roots}
+Let $M$ be a conical, non-atomic, simple refinement monoid, with
+its algebraic order. Every nonzero soft countably generated
+interval $X$ has, for each integer $n\geq1$, a countably generated
+interval $Y$ with $nY=X$.
+\end{lemma}
+
+This is \cite[Proposition~3.8]{OP}. Its scale interval can be
+chosen to be $D=M$: the multiples of an order unit are cofinal,
+and $X+M=M$. Thus every countably generated interval belongs to
+the interval monoid used in that proposition. No unperforation
+hypothesis occurs in the result.
+
+\begin{proof}
+Here is the relevant construction. Pardo's halving theorem
+\cite[Theorem~5.2 and Lemma~5.1(a)]{Pardo} says that for nonzero
+$p,r\in M$ one can write
+$p=nq+s$ with $(n-1)s<r$.
+Choose a strictly increasing cofinal sequence $(x_i)$ in $X$,
+with nonzero increments $p_1=x_1$ and $x_i=x_{i-1}+p_i$.
+Set $z_1=p_1$, $s_0=0$. Recursively choose
+\[
+ z_i=nq_i+s_i,\qquad p_{i+1}=(n-1)s_i+z_{i+1},
+ \qquad z_{i+1}\ne0.
+\]
+For $y_i=\sum_{j=1}^i(q_j+s_{j-1})$, direct summation gives
+\[
+ x_i=ny_i+s_i,\qquad ny_i\leq x_i\leq ny_{i+1}.
+\]
+Thus the increasing sequence $(ny_i)$ generates $X$. The interval
+$Y$ generated by $(y_i)$ satisfies $nY=X$.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:exact-roots}{}\label{thm:exact-roots}
+Every soft element of an algebra satisfying Section~\ref{sec:bands}
+has an exact positive integer root. A root of a nonzero thin soft
+element is again nonzero, soft and thin.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:soft-dimension} and
+\cite[Theorem~7.8]{TV}, there is a countable conical cancellative
+simple refinement monoid $M$ such that, for $T=\Cu(M)$,
+\[
+ T_{\soft}\cong\Cu(A)_{\soft}.
+\]
+The proof of the cited theorem identifies $T$ with the countably
+generated intervals of $M$, and the nonzero soft intervals are
+those without a largest element. In this application $M$ is
+non-atomic. If it had an atom $e$, refinement and simplicity would
+make every element a multiple of $e$, so $M\cong\N_0$; its
+interval completion has only one nonzero soft element. This is
+impossible because $\Cu(A)_{\soft}$ contains all distinct
+$\beta_t$.
+
+Apply Lemma~\ref{lem:interval-roots} to the interval representing
+$x\ne0$. If $nY=X$ and $X$ has no largest element, neither does
+$Y$. Thus the root lies in $T_{\soft}$ and transports to the
+required soft root. Zero has root zero. Finally, thinness passes
+to summands, so any root of a nonzero thin element is thin.
+\end{proof}
+
+
+\section{A local bundle field with a noncanonical half-unit bound}
+
+We record the geometric construction in a form allowing repeated and
+unused coordinates. Consider a standard first-type decomposition
+\[
+ A_i=M_{r_i}(C(X_i)),\qquad X_i=X^{k_i},
+\]
+where $X$ is a finite CW complex. For $j>i$, let $M_{i,j}=r_j/r_i$
+be the total multiplicity and let $N_{i,j}$ be the number of
+\emph{distinct} coordinate projections $X_j\to X_i$ occurring
+among its eigenvalue maps. They are disjoint whole-block coordinates.
+Set
+\begin{equation}\hypertarget{eq:eta}{}\label{eq:eta}
+ \eta_i=\lim_{j\to\infty}\frac{N_{i,j}}{M_{i,j}}.
+\end{equation}
+For a standard decomposition these limits exist, since the ratios
+are decreasing in $j$ \cite[Section~3.1]{TW}.
+
+\begin{lemma}\hypertarget{lem:annular-obstruction}{}\label{lem:annular-obstruction}
+Suppose a Euclidean open chart in $X_i$ has dimension at least $3D$,
+where $D\geq1$, and let $r\geq1$ satisfy
+\begin{equation}\hypertarget{eq:annular-parameters}{}\label{eq:annular-parameters}
+ 2r+D<r_i,\qquad
+ c:=\frac{\eta_i(r+D)}{r_i}>\frac12.
+\end{equation}
+Then there is a class $v\in\Cu(A)$ with
+\[
+ 2v\ll\beta_1,\qquad
+ v\not\leq q_s\quad(s\in G_+,\ s<c).
+\]
+Moreover, its softification satisfies
+$\gamma(v)\not\leq\beta_{1/2}$.
+\end{lemma}
+
+\begin{proof}
+The standard product embedding puts $Y=(S^2)^D$ in
+$\R^{3D}$, and rescaling places it inside the prescribed chart.
+Take a tubular neighborhood $O$ with a retraction onto $Y$.
+Let $h_1,\ldots,h_D$ be the degree-two generators of
+$H^*(Y;\Z)$, and let $L$ be the tensor product of the pulled-back
+Hopf lines. Thus $c_1(L)=H:=h_1+\cdots+h_D$.
+Set $E=\triv^{r-1}\oplus L$.
+
+Every complex bundle of rank $k$ over a $2D$-dimensional finite
+CW complex embeds in a trivial bundle of rank $k+D$.
+One can see this directly from obstruction theory: the fibre
+$V_k(\C^{k+D})$ of the bundle of isometric embeddings is
+$2D$-connected, so it has a section over a base of dimension $2D$.
+Apply this both to $E$ and to $E\oplus E$. We obtain
+\begin{equation}\hypertarget{eq:bundle-upper}{}\label{eq:bundle-upper}
+ E\subset\triv^{r+D},\qquad E\oplus E\subset\triv^{2r+D}.
+\end{equation}
+Choose a continuous $f:X_i\to[0,1]$ supported in $O$ and equal
+to one on $Y$. Pull $E$ back to $O$, represent it by a projection
+$P_E$, and extend $a=fP_E$ by zero outside $O$. By the first
+inequality in \eqref{eq:annular-parameters}, this is an element of
+$A_i$, after adding zero matrix directions. The second embedding
+in \eqref{eq:bundle-upper}, pulled back to $O$ and multiplied
+by $\sqrt f$, gives a continuous comparison implementer vanishing
+at the boundary of $O$. Hence its limit class $v$ satisfies
+\[
+ 2v\leq q_{(2r+D)/r_i}\ll\beta_1.
+\]
+This uses an actual bundle embedding, not divisibility of a
+stable $K$-class.
+
+Suppose $v\leq q_s$. Represent the scalar projection at a stage
+and lift comparison of the fixed cutoff $(a-1/2)_+$ to a later
+stage $j$. The comparison persists at every further stage.
+Restrict $X_j=X_i^{k_j/k_i}$ to the product of $Y$ in every
+active distinct coordinate, freezing unused coordinates. If the
+active coordinate multiplicities are $\mu_1,\ldots,\mu_N\geq1$,
+where $N=N_{i,j}$, the source support bundle on this product is
+\[
+ F_j=\bigoplus_{\lambda=1}^{N}
+           \operatorname{pr}_\lambda^*E^{\oplus\mu_\lambda}
+        \ \oplus\ \triv^{b_j},\qquad b_j\geq0.
+\]
+The point-evaluation blocks contribute the trivial summand.
+Both restricted positive fields have constant-rank support and
+a spectral gap, so Cuntz comparison gives an embedding of $F_j$
+into the trivial target of rank $sr_j$.
+
+Let $F_j^\perp$ be its complement. With $H_\lambda$ the sum of
+the degree-two generators on the $\lambda$th copy of $Y$,
+\[
+ c(F_j^\perp)=\prod_{\lambda=1}^{N}(1+H_\lambda)^{-\mu_\lambda}.
+\]
+Its component of Chern index $DN$ has the nonzero coefficient
+\begin{equation}\hypertarget{eq:repeated-chern}{}\label{eq:repeated-chern}
+ \prod_{\lambda=1}^{N}
+ \left((-1)^D\binom{\mu_\lambda+D-1}{D}D!\right)
+ \prod_{\lambda=1}^{N}\prod_{h=1}^{D}h_{\lambda,h}
+ \ne0.
+\end{equation}
+Here the integral cohomology ring is
+$\Z[h_{\lambda,h}]/(h_{\lambda,h}^2)$, so the indicated product
+is a nonzero generator. Thus $\rank F_j^\perp\geq DN$.
+Since $\rank F_j=r\sum_\lambda\mu_\lambda+b_j\geq rN$,
+\[
+ sr_j\geq(r+D)N_{i,j}.
+\]
+Dividing by $r_j=r_iM_{i,j}$ gives $s\geq c$, contrary to
+$s<c$. Repeated coordinate maps therefore preserve the obstruction;
+no assumption that they occur once is hidden in the estimate.
+
+Finally, suppose $\gamma(v)\leq\beta_{1/2}$. Choose
+$\delta>0$ and $s\in G$ with $1/2+\delta<s<c$.
+The sum of a nonzero soft class and any class is soft, so
+additivity of $\gamma$ gives
+$v+\beta_\delta=\gamma(v)+\beta_\delta$. Consequently
+\[
+ v\leq v+\beta_\delta
+  =\gamma(v)+\beta_\delta
+  \leq\beta_{1/2+\delta}\leq q_s,
+\]
+contradicting the proved obstruction.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:geometric-root}{}\label{prop:geometric-root}
+Assume $A$ satisfies Section~\ref{sec:bands} and that the
+parameters in Lemma~\ref{lem:annular-obstruction} exist at a stage.
+Then there is a soft thin $a$ with $2a=\beta_1$ and
+$a\ne\beta_{1/2}$.
+\end{proposition}
+
+\begin{proof}
+Thin sup-density from Theorem~\ref{thm:soft-dimension} and
+$\gamma(v)\not\leq\beta_{1/2}$ provide a soft thin
+$x\leq\gamma(v)$ with $x\not\leq\beta_{1/2}$.
+Since $2x\leq2v\ll\beta_1$, the thin-complement theorem
+\cite[Proposition~6.13]{TV} gives $2x+z=\beta_1$.
+Apply $\gamma$ to obtain
+\[
+ 2x+\gamma(z)=\beta_1.
+\]
+The soft complement $\gamma(z)$ is thin because $\beta_1$ is
+thin. It is nonzero: the rank of $2x$ is bounded above by
+$(2r+D)/r_i<1$. By Theorem~\ref{thm:exact-roots}, choose a
+soft $w$ with $2w=\gamma(z)$. It is thin as a summand of the
+thin complement. Then
+\[
+ a=x+w,\qquad 2a=\beta_1,
+ \qquad a\not\leq\beta_{1/2}.
+\]
+The final inequality follows from $x\leq a$ and the choice of $x$.
+\end{proof}
+
+\section{Verification for all nonregular finite-CW first-type targets}
+
+We verify the hypotheses and the integer parameters, thereby proving
+Theorem~\ref{thm:main}. Let $A$ be as in that theorem and fix a
+standard decomposition with finite-CW seed $X$.
+The Toms--Winter theorem \cite[Theorem~3.4]{TW} identifies
+$\J$-stability with strict comparison in this class. Their
+Lemma~5.1 consequently gives
+\begin{equation}\hypertarget{eq:tail-one}{}\label{eq:tail-one}
+ \eta_i\longrightarrow1.
+\end{equation}
+In particular, after discarding finitely many stages every map
+contains a coordinate projection and is injective. The seed has
+positive dimension $d$: dimension zero gives an AF limit, which
+in the simple infinite-dimensional unital case is $\J$-stable.
+
+The matrix sizes $r_i$ tend to infinity. Otherwise their increasing
+integer sequence would eventually be constant, all later diagonal
+multiplicities would be one, and the simple limit would be a matrix
+algebra. Thus \eqref{eq:multgrowth} holds.
+The scalar-point property also follows from simplicity. If a
+nonzero finite-stage positive element had zero value at every
+later constant path and had a zero fibre, setting every active
+coordinate to that zero would give a zero fibre at every later
+stage, contradicting eventual fullness. If it has no zero fibre,
+a nonzero point block suffices. Such point blocks occur after each
+stage: otherwise a nonzero scalar function with a zero fibre would
+again give a nonfull limit element. This also handles repeated
+and unused coordinate projections.
+
+Lemma~\ref{lem:scalar-point-sr1} gives stable rank one, including
+disconnected finite-CW seeds. The trace and finiteness
+argument in Section~2 applies. Thus the scalar, thin-boundary,
+soft-dimension and exact-root results above all apply to $A$.
+
+It remains to choose $D,r$ in \eqref{eq:annular-parameters}.
+Choose a stage $i_0$ with $\eta_{i_0}>0$. Since $k_i/k_{i_0}$
+is at least the number of distinct active coordinates,
+\begin{equation}\hypertarget{eq:dimension-lower}{}\label{eq:dimension-lower}
+ \frac{d k_i}{r_i}
+ \geq\frac{d k_{i_0}}{r_{i_0}}
+       \frac{N_{i_0,i}}{M_{i_0,i}}
+ \geq\frac{d k_{i_0}}{r_{i_0}}\eta_{i_0}
+ =:\Delta>0.
+\end{equation}
+A top-dimensional open cell in $X$ gives a Euclidean open chart
+of dimension $dk_i$ in $X_i$.
+Fix $0<\delta<\min\{\Delta/4,1/4\}$ and put
+$c_\delta=1/2-3\delta/4$. At sufficiently large stages choose integers
+\[
+ D_i=\lfloor\delta r_i\rfloor,
+ \qquad r'_i=\lfloor c_\delta r_i\rfloor.
+\]
+They are positive, and $3D_i\leq dk_i$ by
+\eqref{eq:dimension-lower}. Moreover,
+\[
+ \frac{2r'_i+D_i}{r_i}\longrightarrow1-\frac\delta2<1,
+ \qquad
+ \eta_i\frac{r'_i+D_i}{r_i}
+   \longrightarrow\frac12+\frac\delta4>\frac12.
+\]
+Thus \eqref{eq:annular-parameters} holds with $r=r'_i$ at a
+sufficiently late stage. Proposition~\ref{prop:geometric-root}
+produces the noncanonical square root, and
+Proposition~\ref{prop:root-to-map} produces the two Cu-morphisms.
+This proves the existence of a distinct pair in the class of
+Theorem~\ref{thm:main}. Section~\ref{sec:prescribed-thin-rays}
+supplies its prescribed-root and continuum strengthening.
+
+For the cube systems of Corollary~\ref{cor:cubes}, the positive
+coordinate tail implies failure of strict comparison by
+\cite[Lemma~5.1]{TW}, and hence failure of $\J$-stability.
+All the other properties have already been checked. In the explicit
+system \eqref{eq:explicit-multiplicities}, the construction can be
+made numerical. For $i\geq16$, take
+\[
+ D=r_i/8,\qquad r=13r_i/32.
+\]
+The factorial matrix sizes make these integers. Here
+$2r+D=15r_i/16<r_i$, while
+\[
+ \eta_i\frac{r+D}{r_i}
+ =\frac{i+1}{i+2}\frac{17}{32}>\frac12.
+\]
+The product-sphere core fits because $3D\leq6C_i$.
+This supplies a concrete cutoff field from which the noncanonical
+root and the second map are obtained.
+
+\section{A torsion-line alternative over the projective plane}
+
+We prove Theorem~\ref{thm:rp2-intro} independently of the annular
+root selection. Put $X=\R P^2$ and let $L$ be its nontrivial
+complex line bundle. Since $2c_1(L)=0$ and rank-two complex
+bundles over a two-dimensional CW complex are classified by
+$c_1$, there is an actual isomorphism
+\[
+ L\oplus L\cong\triv^2.
+\]
+Represent $L$ by a rank-one projection $p\in M_2(C(X))$.
+Use \eqref{eq:explicit-multiplicities}, now with
+$X_i=X^{C_i}$ and $A_i=M_{2Q_i}(C(X_i))$, and choose a
+simple tail-dense point-evaluation schedule. Let $u=[1_A]$.
+Then $2[p]=u$. The constant UHF algebra is universal, so all
+positive rational scalar projection classes $q_s$ occur.
+
+At stage $i$ the image of $p$ has bundle
+\[
+ P_i=\bigoplus_{v=1}^{C_i}L_v\oplus\triv^{Q_i-C_i}.
+\]
+Let $h_v$ be the nonzero mod-two reduction of $c_1(L_v)$.
+Since $h_v^2=0$,
+\[
+ c(P_i)^{-1}=\prod_{v=1}^{C_i}(1+h_v),\qquad
+ c_{C_i}(P_i^{-1})=\prod_{v=1}^{C_i}h_v\ne0.
+\]
+Here $P_i^{-1}$ denotes only the inverse total Chern class,
+not an asserted inverse bundle. If $[p]\leq q_s$, projection
+comparison reflects at a finite stage and embeds $P_i$ into
+$\triv^{2sQ_i}$. Its complement then has rank at least $C_i$,
+so
+\[
+ (2s-1)Q_i\geq C_i.
+\]
+Because $C_i/Q_i>1/2$ at every finite stage,
+\begin{equation}\hypertarget{eq:rp2-cost}{}\label{eq:rp2-cost}
+ [p]\not\leq q_s\qquad\frac12<s<\frac34.
+\end{equation}
+The same obstruction applies after arbitrary ambient stabilization,
+since the rank of the target projection remains $2sQ_i$.
+
+Let $a=\gamma([p])$. Lemma~\ref{lem:scalar-thin} gives
+\[
+ 2a=\gamma(u)=\beta_1.
+\]
+If $a=\beta_{1/2}$, then
+\[
+ [p]\leq[p]+\beta_{1/16}
+ =a+\beta_{1/16}=\beta_{9/16}\leq q_{5/8},
+\]
+contradicting \eqref{eq:rp2-cost}. The class $a$ is thin as a
+summand of $\beta_1$. Exact soft roots and
+Proposition~\ref{prop:root-to-map} now give the two morphisms.
+The target is non-$\J$-stable, since \eqref{eq:rp2-cost}
+violates strict comparison: all normalized traces take $p$ to
+$1/2$ and $q_{5/8}$ to $5/8$.
+
+\section{Actual Jiang--Su embeddings and scope}
+
+\begin{corollary}\hypertarget{cor:embeddings}{}\label{cor:embeddings}
+Every algebra in Theorem~\ref{thm:main} admits two unital
+embeddings of $\J$ that are not approximately unitarily equivalent.
+Their induced Cu-morphisms are the two maps constructed above.
+\end{corollary}
+
+\begin{proof}
+The Jiang--Su algebra is a sequential inductive limit of
+one-dimensional NCCW complexes with trivial $K_1$.
+Robert's existence theorem \cite[Theorem~1.0.1]{Robert}, together
+with its unital-domain reduction
+\cite[Theorem~3.2.2(i)]{Robert}, realizes a Cu-morphism from
+$\Cu(\J)$ into the Cuntz semigroup of a stable-rank-one algebra
+whenever the class of a strictly positive element is bounded by
+that of a strictly positive target element. Here the unit classes
+are equal, so this condition holds and each $\Phi_j$ lifts to a
+homomorphism $\varphi_j:\J\to A$.
+
+The projection $e_j=\varphi_j(1)$ satisfies $[e_j]=[1_A]$.
+A faithful trace has $\tau(e_j)=\tau(1_A)$; since $e_j\leq1_A$,
+faithfulness gives $e_j=1_A$. The homomorphism is nonzero, and
+simplicity of $\J$ makes it injective. Approximately unitarily
+equivalent homomorphisms have identical Cu-morphisms, whereas
+$\Phi_0\ne\Phi_1$. Thus the embeddings are not approximately
+unitarily equivalent.
+\end{proof}
+
+The theorem fixes the finite-CW, infinite-dimensional first-type
+scope. Its proof allows repeated and unused coordinate maps and
+makes no bound on the radius of comparison. It does not compute
+the full Cuntz semigroup. In the unconstrained construction above,
+the noncomparison witness and thin cancellation ensure that the
+second morphism survives left regularization. The next section
+controls the roots and proves that every prescribed finite canonical
+root can instead be retained at its original rational parameter.
+
+
+% Append before the References section of
+% nonunique_jiang_su_cu_morphisms.tex.
+% The existing proof and its earlier scope statements remain valid; the
+% first paragraph below explains the stronger choice of successive roots.
+% Bibliographic addition needed: [Group], whose entry is supplied at the end
+% as comments. No new LaTeX macros are required.
+
+\section{Prescribed finite roots and continuum many thin-valued maps}
+\hypertarget{sec:prescribed-thin-rays}{}\label{sec:prescribed-thin-rays}
+
+The construction in Proposition~\ref{prop:root-to-map} did not control
+the successive roots. A refinement argument permits a stronger choice.
+It removes the possible loss at rational parameters under left
+regularization and keeps every finite soft value thin.
+
+Let
+\[
+ M=\{0\}\cup\{x\in\Cu(A):x\text{ is nonzero, soft and thin}\},
+\]
+equipped with its algebraic order. Theorem~\ref{thm:soft-dimension}
+and \cite[Proposition~7.3]{TV} show that $M$ is a conical
+cancellative refinement monoid. Theorem~\ref{thm:exact-roots} shows
+that every element of $M$ has an exact positive integer root in $M$.
+The next elementary argument uses both properties.
+
+\begin{lemma}\hypertarget{lem:interval-constrained-division}{}\label{lem:interval-constrained-division}
+Let $M$ be a divisible refinement monoid. If $x+w=ny$, where
+$n\geq1$ and $x,w,y\in M$, there are $z,v\in M$ such that
+\[
+ nz=x,\qquad z+v=y.
+\]
+\end{lemma}
+
+\begin{proof}
+Refine $x+w=y+\cdots+y$ to obtain
+\[
+ x=\sum_{i=1}^n x_i,\qquad w=\sum_{i=1}^n w_i,\qquad
+ x_i+w_i=y\quad(1\leq i\leq n).
+\]
+The finitely many binary decompositions of $y$ have a common
+refinement. Explicitly, successive applications of the refinement
+property produce $e_S\in M$, indexed by subsets
+$S\subseteq\{1,\ldots,n\}$, such that
+\[
+ y=\sum_S e_S,\qquad x_i=\sum_{S\ni i}e_S,\qquad
+ w_i=\sum_{S\not\ni i}e_S.
+\]
+Choose $d_S\in M$ with $nd_S=e_S$, allowing $d_S=0$ when
+$e_S=0$, and put
+\[
+ z=\sum_S |S|d_S,\qquad
+ v=\sum_S(n-|S|)d_S.
+\]
+Then $nz=\sum_i x_i=x$ and $z+v=\sum_S nd_S=y$.
+\end{proof}
+
+We also record the scalar cancellation fact that controls the
+passage from the algebraic monoid to the ambient Cu-semigroup.
+If $x$ is soft and
+\begin{equation}\hypertarget{eq:vanishing-scalar-correction}{}\label{eq:vanishing-scalar-correction}
+ x\leq y+\beta_\varepsilon\qquad\hbox{for every }\varepsilon>0,
+\end{equation}
+then $x\leq y$. Indeed, for $x'\ll x$, softness and scalar
+coinitiality give a nonzero scalar compact $q u$ such that
+$x'+q u\leq x$. Choose $0<\varepsilon<q$. Then
+\[
+ x'+q u\leq x\leq y+\beta_\varepsilon\leq y+q u.
+\]
+Cancellation of the compact summand gives $x'\leq y$.
+Taking the supremum over $x'\ll x$ proves the assertion.
+
+\begin{theorem}\hypertarget{thm:prescribed-finite-root}{}\label{thm:prescribed-finite-root}
+Let $A$ be an algebra in Theorem~\ref{thm:main}. Suppose that
+$n\geq2$ and $a\in\Cu(A)$ is a soft class satisfying
+\[
+ na=\beta_1.
+\]
+There is a unit-preserving Cu-morphism
+$\Phi:\Cu(\J)\to\Cu(A)$ whose finite soft values $\alpha_t$ satisfy
+\[
+ \alpha_{1/n}=a,\qquad \alpha_1=\beta_1,\qquad
+ \alpha_t\text{ is soft and thin for every }0<t<\infty.
+\]
+In particular, every prescribed finite canonical root is retained
+at its original parameter.
+\end{theorem}
+
+\begin{proof}
+Since $na$ is thin, $a$ is thin. Set $a_0=a$. We construct
+$a_j\in M$ with
+\begin{equation}\hypertarget{eq:controlled-dyadic-roots}{}\label{eq:controlled-dyadic-roots}
+ 2a_{j+1}=a_j,\qquad
+ a_j\leq_{\mathrm{alg}}\beta_{2^{-j}}.
+\end{equation}
+The bound holds initially because $a+(n-1)a=\beta_1$.
+If it holds at stage $j$, choose $w_j\in M$ with
+$a_j+w_j=\beta_{2^{-j}}=2\beta_{2^{-j-1}}$ and apply
+Lemma~\ref{lem:interval-constrained-division}. This gives the
+next root and the required algebraic bound. Every $a_j$ is
+nonzero, soft and thin.
+
+On the dense additive subgroup
+$D=n^{-1}\mathbb Z[1/2]\subseteq\mathbb R$, define
+\[
+ f\!\left(\frac{m}{n2^j}\right)=ma_j
+ \qquad(m\in\mathbb N,\ j\geq0).
+\]
+Compatibility in \eqref{eq:controlled-dyadic-roots} makes this
+well defined and additive on $D_{>0}$. We have
+$f(1/n)=a$ and $f(1)=\beta_1$. For $q,r\in D$ with $0<r<q$,
+\begin{equation}\hypertarget{eq:controlled-rational-increments}{}\label{eq:controlled-rational-increments}
+ f(q)=f(r)+f(q-r),\qquad
+ f(q-r)\leq\beta_{n(q-r)}.
+\end{equation}
+The second inequality follows by writing $q-r=m/(n2^j)$ and
+using $ma_j\leq m\beta_{2^{-j}}$.
+
+Set
+\[
+ \alpha_t=\sup_{\substack{q\in D\\0<q<t}}f(q)
+ \quad(0<t<\infty),\qquad
+ \alpha_\infty=\sup_m m u.
+\]
+For a fixed $q\in D_{>0}$, the inequality
+$\alpha_q\leq f(q)$ is immediate. Conversely, for each
+$\varepsilon>0$ choose $r\in D$ with
+$0<r<q$ and $n(q-r)<\varepsilon$. Equation
+\eqref{eq:controlled-rational-increments} gives
+\[
+ f(q)\leq f(r)+\beta_\varepsilon
+       \leq\alpha_q+\beta_\varepsilon.
+\]
+Apply \eqref{eq:vanishing-scalar-correction} to conclude
+\begin{equation}\hypertarget{eq:grid-values-retained}{}\label{eq:grid-values-retained}
+ \alpha_q=f(q)\qquad(q\in D_{>0}).
+\end{equation}
+This proves both prescribed values in the statement.
+
+Each $\alpha_t$ is soft, as an increasing supremum of soft
+elements. We prove thinness directly. Given $z\ne0$, scalar
+coinitiality permits a choice $\varepsilon>0$ with
+$\beta_{2\varepsilon}\leq z$. Choose $r,s\in D$ such that
+$0<r<t<s$ and $n(s-r)<\varepsilon$. Then
+\[
+ \alpha_t\leq f(s)
+ \leq f(r)+\beta_\varepsilon
+ \ll f(r)+\beta_{2\varepsilon}
+ \leq\alpha_t+z.
+\]
+The middle compact containment follows because
+$f(r)+\beta_\varepsilon$ is thin. Thus $\alpha_t$ has
+thin boundary.
+
+For clarity, all Cu-morphism axioms can now be checked without
+an additional regularization hypothesis. Density and additivity
+of $D$ give $\alpha_s+\alpha_t=\alpha_{s+t}$ and preservation
+of increasing soft suprema. If $s<t$, choose $q,r\in D$ with
+$s<q<r<t$; then
+$\alpha_s\leq f(q)\ll f(r)\leq\alpha_t$.
+Equation \eqref{eq:grid-values-retained} gives
+$\alpha_m=\beta_m$ at every positive integer. Therefore
+$m u+\alpha_t=\beta_m+\alpha_t=\alpha_{m+t}$.
+If $t\leq m$, then $\alpha_t\leq\beta_m\leq m u$;
+if $m<t$, then
+$m u\leq m u+\alpha_{t-m}=\alpha_t$.
+Compactness of $m u$ handles every mixed compact-containment
+relation. Increasing sequences involving compact values are
+treated exactly as in Proposition~\ref{prop:root-to-map}.
+Sending compact $m$ to $m u$, soft $t$ to $\alpha_t$, and zero
+to zero consequently defines the required Cu-morphism.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:continuum-thin-embeddings}{}\label{cor:continuum-thin-embeddings}
+For every algebra $A$ in Theorem~\ref{thm:main}, there are
+continuum many unit-preserving Cu-morphisms
+$\Cu(\J)\to\Cu(A)$ which are pairwise distinct already at the
+soft value $1/2$. Every one of them sends the soft unit to
+$\beta_1$, and every finite soft value to a thin class.
+They lift to continuum many unital embeddings
+$\J\to A$ that are pairwise not approximately unitarily
+equivalent.
+\end{corollary}
+
+\begin{proof}
+We use the complete thin-group metric, with its proof and
+first-type hypotheses given in \cite[Sections~3--4]{Group}.
+Let $H$ be the Grothendieck group of $M$, let $b(t)$ denote
+the group class of $\beta_t$, and set
+\[
+ \ell(h)=\inf\{r>0:b(r)+h\in M,\ b(r)-h\in M\}.
+\]
+This is a complete separated translation-invariant group metric.
+There are nonzero elements of $H[2]=\{h:2h=0\}$ arbitrarily
+close to zero. For this last assertion, the annular argument of
+the present paper applies in every sufficiently small scalar
+projection corner. Under its full-corner Cu isomorphism, a
+noncanonical root $2a=\beta_q$ gives
+$h=[a]_H-b(q/2)\ne0$ with $2h=0$ and $\ell(h)\leq q$.
+The scalar rank $q>0$ can be chosen arbitrarily small.
+
+Multiplication by two is continuous, so $H[2]$ is complete.
+The preceding small elements show that it has no isolated
+points. Every nonempty open ball in it therefore contains
+continuum many points: recursively choose two separated
+closed subballs inside each open ball with radii tending to
+zero, and use completeness along each infinite binary branch.
+The opposite cardinal bound follows from separability of
+$A$, since $H$ consists of differences of Cu-classes.
+
+For each
+$k\in H[2]$ with $\ell(k)<1/2$, put
+\[
+ a_k=b(1/2)+k\in M.
+\]
+The cone membership follows directly from the definition of
+$\ell$: choose $r<1/2$ with $b(r)+k\in M$ and add
+$b(1/2-r)$. Cancellativity of $M$ and the identity $2k=0$
+give $2a_k=\beta_1$. Distinct $k$ give distinct $a_k$.
+Apply Theorem~\ref{thm:prescribed-finite-root} with $n=2$.
+The resulting maps are distinct at $1/2$ and have all the
+asserted properties. The lifting argument in
+Corollary~\ref{cor:embeddings} applies to each of them.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:cantor-thin-rays}{}\label{prop:cantor-thin-rays}
+The thin-valued Cu-morphisms with canonical soft unit also contain
+a Cantor family in the following precise sense. There are maps
+$\Phi^\epsilon$, indexed by
+$\epsilon\in\{0,1\}^{\mathbb N}$, with finite soft values
+$\alpha^\epsilon_t$, such that
+\[
+ [t]\longmapsto[\alpha^\epsilon_t]_H-b(t)
+\]
+extends to a continuous function on $\mathbb R/\mathbb Z$,
+with value zero at $[0]$. The resulting parameter map from
+Cantor space to $C(\mathbb R/\mathbb Z,H)$ is a topological
+embedding for the uniform gauge metric.
+\end{proposition}
+
+\begin{proof}
+We use the symmetric root-lifting consequence of
+Lemma~\ref{lem:interval-constrained-division}:
+for $h\in H$ and $L>\ell(h)$, there is a homomorphism
+$F:\mathbb R\to H$ with $F(1)=h$ and Lipschitz constant
+less than $L$. Its complete coherent-root proof is
+\cite[Theorem~4.1]{Lift}. If $2h=0$, then $F(2)=0$.
+
+Choose $N_j=2^j$ and $\delta_j>0$ with
+$\sum_j\delta_j<1$. By the small-torsion argument above, choose
+$0\ne k_j\in H[2]$ with
+$\ell(k_j)<\delta_j/(2N_j)$. Choose $F_j$ as just described
+with Lipschitz constant less than $\delta_j/(2N_j)$, and put
+\[
+ \kappa_j(t)=F_j(2N_jt).
+\]
+This is a homomorphism of period $1/N_j$, has Lipschitz
+constant less than $\delta_j$, and satisfies
+$\kappa_j(1/(2N_j))=k_j$. Periodicity gives the uniform bound
+$\ell(\kappa_j(t))\leq\delta_j/(2N_j)$. Completeness of $H$
+therefore defines, for every binary sequence $\epsilon$,
+\[
+ \kappa^\epsilon(t)=\sum_{j\geq1}\epsilon_j\kappa_j(t).
+\]
+The sum is uniformly convergent, one-periodic and additive,
+with Lipschitz constant at most $\sum_j\delta_j<1$.
+
+For $t>0$ the group element
+$b(t)+\kappa^\epsilon(t)$ belongs to $M$: its deviation has
+gauge less than $t$, so a smaller positive scalar buffer
+already puts it in $M$. Denote the corresponding soft thin
+class by $\alpha^\epsilon_t$. Additivity and periodicity give
+$\alpha^\epsilon_1=\beta_1$. Gauge continuity gives ambient
+left continuity. In detail, if
+$x=\sup_{s<t}\alpha^\epsilon_s$, then for every $\eta>0$
+and $s<t$ sufficiently close to $t$,
+\[
+ \alpha^\epsilon_t
+ \leq\alpha^\epsilon_s+\beta_\eta
+ \leq x+\beta_\eta.
+\]
+Equation \eqref{eq:vanishing-scalar-correction} gives
+$\alpha^\epsilon_t=x$. Positive thin increments and the
+integer identities now verify all Cu-morphism axioms as in
+Theorem~\ref{thm:prescribed-finite-root}.
+
+Uniform tail estimates prove continuity in $\epsilon$.
+If two binary sequences first differ at $j$, evaluate their
+difference at $t_j=1/(2N_j)$. The earlier summands cancel,
+the $j$th summand is $\pm k_j\ne0$, and every later summand
+vanishes: for $i>j$, the integer $N_i/N_j$ is even, so
+$F_i(N_i/N_j)=0$. The parameter map is therefore injective.
+A continuous injection from compact Cantor space into the
+Hausdorff uniform function space is a topological embedding.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:thin-ray-circle-classification}{}\label{prop:thin-ray-circle-classification}
+Let $K\subseteq H$ be the kernel of the affine trace pairing.
+For a unit-preserving Cu-morphism
+$\Phi:\Cu(\J)\to\Cu(A)$, the following conditions are equivalent:
+every finite soft value is thin, and the soft unit is sent to
+$\beta_1$. This sector of Cu-morphisms is in bijection with
+\[
+ \left\{\kappa\in\operatorname{Hom}_{\mathrm{cont}}
+       (\mathbb R/\mathbb Z,K):
+       b(t)+\kappa([t])\in M\ \hbox{for }0<t<1\right\}.
+\]
+The correspondence sends the soft value $t$ to the class with
+group image $b(t)+\kappa([t])$, sends compact $m$ to $m u$,
+and sends the infinite soft value to $\sup_m m u$.
+\end{proposition}
+
+\begin{proof}
+Write $\alpha_t=\Phi(t)$ for soft parameters. These classes are
+soft. To see this directly, for $x'\ll\alpha_t$ choose $s<t$
+with $x'\leq\alpha_s$, and then an integer $n$ with
+$(n+1)s\leq nt$. It follows that
+$(n+1)x'\leq n\alpha_t$. Their normalized trace values are $t$,
+since every normalized target functional pulls back to the
+unique normalized functional on $\Cu(\J)$.
+
+If $w=\alpha_1$ is thin, the mixed addition law and
+Lemma~\ref{lem:scalar-thin} give
+\[
+ 2w=u+w=\beta_1+w.
+\]
+Thin cancellation gives $w=\beta_1$. Conversely, if
+$\alpha_1=\beta_1$, then
+$\alpha_t+\alpha_{1-t}=\beta_1$ for $0<t<1$, so each
+summand is thin. Integer translates prove thinness for every
+finite parameter.
+
+Under these equivalent conditions, additivity defines a group
+homomorphism $F:\mathbb R\to H$ by
+$F(t)=[\alpha_t]_H$ for $t>0$. It is continuous at zero.
+For $\varepsilon>0$, thinness gives
+$\beta_1\ll\beta_1+\beta_\varepsilon$. Since
+$\alpha_{1-t}\uparrow\beta_1$ as $t\downarrow0$,
+\[
+ \beta_1\leq\alpha_{1-t}+\beta_\varepsilon
+\]
+for all sufficiently small $t>0$. Cancel the thin common
+summand $\alpha_{1-t}$ from
+$\beta_1=\alpha_{1-t}+\alpha_t$ to obtain
+$\alpha_t\leq\beta_\varepsilon$. Thin complementability,
+after adding an arbitrary $\beta_\delta$, gives
+$\alpha_t\leq_{\mathrm{alg}}\beta_{\varepsilon+\delta}$.
+Hence $\ell(F(t))\leq\varepsilon$, and continuity follows.
+Now $F(1)=b(1)$, so
+$\kappa([t])=F(t)-b(t)$ is well defined and continuous on
+$\mathbb R/\mathbb Z$. The trace computation above puts its
+values in $K$, and positivity gives the stated condition.
+
+Conversely, let $\kappa$ satisfy that condition. Periodicity
+and addition of scalar integer classes define positive thin
+classes $\alpha_t$ for all $t>0$, with
+$[\alpha_t]_H=b(t)+\kappa([t])$. This family is additive.
+Continuity in the gauge and
+\eqref{eq:vanishing-scalar-correction} show that
+$\alpha_t=\sup_{s<t}\alpha_s$. Positive thin increments give
+$\alpha_s\ll\alpha_t$ when $s<t$. The identities
+$\alpha_m=\beta_m$ verify the mixed addition and order
+relations exactly as in
+Theorem~\ref{thm:prescribed-finite-root}. The prescribed values
+at zero, compact integers and infinity therefore define a
+unit-preserving Cu-morphism. The two constructions are
+inverse, proving the bijection.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:polish-thin-sector}{}\label{cor:polish-thin-sector}
+In the uniform gauge topology of
+Proposition~\ref{prop:thin-ray-circle-classification}, the
+canonical-soft-unit sector is a Polish space. Its maps with
+Lipschitz circle deviations form a dense subset.
+\end{corollary}
+
+\begin{proof}
+The group $K$ is Polish in the gauge metric
+\cite[Sections~3--5]{Group}. Therefore
+$C(\mathbb R/\mathbb Z,K)$ is Polish in the uniform metric,
+and its homomorphism subspace is closed.
+The nonzero cone $M\setminus\{0\}$ is open: every nonzero
+thin class has a positive scalar summand, which absorbs
+a sufficiently small gauge perturbation. The same scalar
+margin proves
+\[
+ (M\setminus\{0\})+\overline M\subseteq M\setminus\{0\}.
+\]
+Indeed, if $x-b(\varepsilon)\in M$ and $y\in\overline M$,
+choose $y'\in M$ with $\ell(y-y')<\varepsilon$ and write
+$x+y=(x-b(\varepsilon))+y'+(b(\varepsilon)+y-y')$.
+
+For a continuous homomorphism $\kappa$, positivity need
+only be checked at rational $0<t<1$. If these tests hold,
+choose rational $0<q<t$ and approximate $t-q$ from within
+$(0,1)$ by positive rationals. The corresponding limit
+belongs to $\overline M$, so the preceding inclusion gives
+$b(t)+\kappa([t])\in M$. Consequently the parameter space is
+the countable intersection of the open conditions
+\[
+ b(q)+\kappa([q])\in M\setminus\{0\}
+ \qquad(q\in\mathbb Q,\ 0<q<1).
+\]
+It is a $G_\delta$ subset of a Polish space and is therefore
+Polish.
+
+Let $\alpha$ be one of its rays. For $N\geq2$, apply
+Theorem~\ref{thm:prescribed-finite-root} to
+$a=\alpha_{1/N}$. Denote the resulting ray by
+$\alpha^{(N)}$. Its construction gives
+$\alpha^{(N)}_h\leq\beta_{Nh}$ for $h>0$, by taking
+increasing suprema in
+\eqref{eq:controlled-rational-increments}. Thus its group
+ray is $N$-Lipschitz, and its circle deviation is
+$(N+1)$-Lipschitz. The two rays agree at every $j/N$.
+Within a grid interval the residual group classes $x,y$
+of the two rays satisfy
+$0\leq_{\mathrm{alg}}x,y\leq_{\mathrm{alg}}a$.
+It follows that
+$-a\leq_{\mathrm{alg}}x-y\leq_{\mathrm{alg}}a$, and hence
+$\ell(x-y)\leq\ell(a)$. Their circle deviations therefore
+have uniform distance at most $\ell([\alpha_{1/N}]_H)$.
+This tends to zero by the continuity proved in
+Proposition~\ref{prop:thin-ray-circle-classification}.
+\end{proof}
+
+This strengthening fixes the soft unit as well as the compact
+unit. It also preserves any chosen finite canonical root,
+whereas the unconstrained construction earlier in the paper
+only required a noncomparison witness to survive regularization.
+The Cantor-family assertion concerns the Cu-ray deviations in
+the stated gauge topology; no continuous selection of lifts
+to $*$-homomorphisms is asserted. These results do not identify
+all unit-preserving Cu-morphisms outside the canonical-soft-unit
+sector, nor do they compute the full Cuntz semigroup of the target.
+
+% Add to the bibliography:
+% \paragraph{[Group]}\hypertarget{ref:Group}{}\label{ref:Group}
+% Companion paper,
+% \emph{The abstract multiplier $K_0$ group of a nonregular Villadsen
+% algebra: Thin Cuntz classes, completeness, and maximal divisible torsion},
+% 5 November 2026, Sections~3--5.
+% Source: canonical_multiplier_group.tex.
+%
+% \paragraph{[Lift]}\hypertarget{ref:Lift}{}\label{ref:Lift}
+% Companion paper,
+% \emph{Symmetric root lifting in the thin Cuntz group:
+% Exact metric quotients and prescribed thin Jiang--Su rays},
+% 5 November 2026, Theorem~4.1.
+% Source: symmetric_root_lifting.tex.
+
+\section*{Attribution and research process}
+The mathematical source of this edition is the original November 2026
+manuscript. Its complete proofs are preserved. The abstract and opening
+have been refocused, and the scalar-point proof of stable rank one has
+been inserted to cover disconnected spectra without appealing beyond
+the connected-stage scope of the Elliott--Ho--Toms argument. The later
+research records distinguish the finite-CW, compact-metrizable and
+compact-Hausdorff variants; their full statements remain in the
+supplementary notes and the result index. In particular the exact
+continuum bound in the present theorem is stated in its separable class.
+
+
+
+\section*{References}
+
+\paragraph{[CEI]}\hypertarget{ref:CEI}{}\label{ref:CEI}
+K.~T.~Coward, G.~A.~Elliott and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J.~Reine Angew.~Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[EHT]}\hypertarget{ref:EHT}{}\label{ref:EHT}
+G.~A.~Elliott, T.~M.~Ho and A.~S.~Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J.~Funct.~Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{Author's copy}.
+
+\paragraph{[GP]}\hypertarget{ref:GP}{}\label{ref:GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of C*-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+\href{https://arxiv.org/abs/2212.02290}{arXiv:2212.02290}.
+
+\paragraph{[Group]}\label{ref:Group}
+Companion paper,
+\emph{The abstract multiplier $K_0$ group of a nonregular Villadsen
+algebra: Thin Cuntz classes, completeness, and maximal divisible torsion},
+5 November 2026, Sections~3--5.
+
+\paragraph{[Lift]}\label{ref:Lift}
+Companion paper,
+\emph{Symmetric root lifting in the thin Cuntz group:
+Exact metric quotients and prescribed thin Jiang--Su rays},
+5 November 2026, Theorem~4.1.
+
+\paragraph{[OP]}\hypertarget{ref:OP}{}\label{ref:OP}
+F.~Ortus and E.~Pardo,
+\emph{Monoids of intervals of simple refinement monoids and
+non-stable K-theory of multiplier algebras},
+Comm. Algebra \textbf{31} (2003), no.~10, 5011--5037.
+\href{https://doi.org/10.1081/AGB-120023145}{doi:10.1081/AGB-120023145}.
+\href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y\&sequence=1}{Author manuscript}, Proposition~3.8.
+
+\paragraph{[Pardo]}\hypertarget{ref:Pardo}{}\label{ref:Pardo}
+E.~Pardo,
+\emph{Metric completions of ordered groups and $K_0$ of exchange rings},
+Trans. Amer. Math. Soc. \textbf{350} (1998), no.~3, 913--933.
+\href{https://doi.org/10.1090/S0002-9947-98-01744-9}{doi:10.1090/S0002-9947-98-01744-9}.
+\href{https://rodin.uca.es/bitstream/handle/10498/16087/tams1.pdf?isAllowed=y\&sequence=1}{Primary PDF}, Lemma~5.1 and Theorem~5.2.
+
+\paragraph{[Robert]}\hypertarget{ref:Robert}{}\label{ref:Robert}
+L.~Robert,
+\emph{Classification of inductive limits of 1-dimensional NCCW complexes},
+Adv. Math. \textbf{231} (2012), no.~5, 2802--2836.
+\href{https://doi.org/10.1016/j.aim.2012.07.010}{doi:10.1016/j.aim.2012.07.010}.
+\href{https://arxiv.org/abs/1007.1964v3}{arXiv:1007.1964v3}.
+
+\paragraph{[TV]}\hypertarget{ref:TV}{}\label{ref:TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\href{https://arxiv.org/abs/2101.04522v2}{arXiv:2101.04522v2}.
+
+\paragraph{[TW]}\hypertarget{ref:TW}{}\label{ref:TW}
+A.~S.~Toms and W.~Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J.~Funct.~Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+\href{https://www.math.purdue.edu/~atoms/vill1.pdf}{Author's copy}.
+
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

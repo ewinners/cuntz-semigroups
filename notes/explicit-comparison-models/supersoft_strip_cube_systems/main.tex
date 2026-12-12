@@ -1,0 +1,840 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An exact constant-rank strip in the Cuntz semigroup of a Toms cube system},pdfsubject={Supersoft elements, comparison thresholds, and ambient compact containment}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rc}{rc}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\triv}{\mathbf 1}
+\newcommand{\aprt}{\hyperref[ref:aprt]{[APRT]}}
+\newcommand{\brttw}{\hyperref[ref:brttw]{[BRTTW]}}
+\newcommand{\cei}{\hyperref[ref:cei]{[CEI]}}
+\newcommand{\eht}{\hyperref[ref:eht]{[EHT]}}
+\newcommand{\gp}{\hyperref[ref:gp]{[GP]}}
+\newcommand{\toms}{\hyperref[ref:toms]{[Toms]}}
+\newcommand{\smooth}{\hyperref[ref:smooth]{[Toms09]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{An exact constant-rank strip in the Cuntz semigroup\newline
+of a Toms cube system\newline
+\large Supersoft elements and ambient compact containment}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+For simple diagonal AH limits with cube spectra, independent coordinate
+maps, and a positive surviving coordinate proportion, we compute an
+explicit two-parameter submonoid of the Cuntz semigroup. It interpolates
+between the scalar soft ray and the supersoft ray of
+Antoine--Perera--Robert--Thiel. If $R>0$ is the limiting half
+dimension-to-rank ratio, its finite noncompact elements are
+$x_{t,a}$, where $t>0$ and $0\leq a\leq R$. Their normalized tracial
+ranks are all constantly $t$, while
+\[
+ x_{s,a}+x_{t,b}=x_{s+t,\min\{a+b,R\}},\qquad
+ x_{s,a}\leq x_{t,b}\iff s\leq t\text{ and }s+a\leq t+b,
+\]
+and their way-below relation in the ambient Cuntz semigroup is
+$x_{s,a}\ll x_{t,b}$ exactly when $s+a<t$.
+We also compute the mixed relations with every compact element and
+the suprema of increasing sequences in this submonoid. A local bundle
+obstruction gives the sharp lower bound: an upper bound from a finite
+stage for $x_{s,a}$ must have some normalized rank at least $s+a$.
+The same argument recovers the exact comparison radius $R$.
+Only the edge $a=0$ consists of thin elements. Although the computed
+submonoid is closed under increasing suprema, it is not a Cu subobject
+with the inherited ambient way-below relation. This is an exact partial
+calculation for the cube systems in Gardella--Perera Problem~16.1;
+it does not compute the whole Cuntz semigroup or its covering dimension.
+\end{abstract}
+
+
+
+\section{The system and the answer}
+
+Choose integers $n_i\geq1$ for $i\geq2$, and define
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{j=2}^{i}n_j,\qquad
+ Q_i=\prod_{j=2}^{i}(n_j+j),\qquad r_i=4Q_i.
+\]
+Set $X_i=[0,1]^{6C_i}$ and $A_i=M_{r_i}(C(X_i))$.
+Identify $X_i$ with $X_{i-1}^{n_i}$, write
+$\pi^i_1,\ldots,\pi^i_{n_i}:X_i\to X_{i-1}$ for its independent
+coordinate projections, and let
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ \phi_{i-1}(a)=\operatorname{diag}
+ \bigl(a\circ\pi^i_1,\ldots,a\circ\pi^i_{n_i},
+        a(t^i_1),\ldots,a(t^i_i)\bigr),
+ \qquad t^i_h\in X_{i-1}.
+\end{equation}
+Each coordinate map occurs exactly once. We assume that the evaluation
+points have been chosen so that the limit $A=\varinjlim(A_i,\phi_i)$
+is simple and that
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ \theta=\lim_{i\to\infty}\frac{C_i}{Q_i}>0.
+ \qquad\text{Put}\qquad R=\frac{3\theta}{4}.
+\end{equation}
+Such choices exist: one can take $n_i$ sufficiently large that
+$\sum_i i/n_i<\infty$, and schedule evaluation points whose coordinate
+images meet every open set in every earlier cube. The system is the
+cube form used in \toms, Section~3, with its multiplicities and
+point evaluations left explicit. No claim is made that every allowed
+choice is the same particular algebra.
+
+Write $S=\Cu(A)$ and $u=[1_A]$. The algebra is separable, nuclear,
+unital, and stably finite. It has stable rank one by \eht,
+Theorem~4.1. Its compact elements are precisely
+\[
+ \{qu:q\in G_+\},\qquad
+ G=\bigcup_i r_i^{-1}\Z\subseteq\Q.
+\]
+The notation $qu$ here denotes the projection class of normalized
+rank $q$, including $0u=0$. The group $G$ is dense in $\R$;
+it need not equal $\Q$. For $x\in S$, write
+$\widehat x(\tau)=d_\tau(x)$, where $\tau\in T(A)$ is normalized
+by $\tau(1_A)=1$.
+
+Define the scalar soft elements
+\begin{equation}\hypertarget{eq:beta}{}\label{eq:beta}
+ \beta_t=\sup_{q\in G,\,0\leq q<t}qu\qquad(0<t<\infty).
+\end{equation}
+The supremum can equivalently be taken along any increasing sequence
+in $G_+$ converging to $t$. Let $\alpha$ denote the supersoft section
+of \aprt, Definition~7.3, and define
+\begin{equation}\hypertarget{eq:sigma-strip}{}\label{eq:sigma-strip}
+ \sigma_t=\alpha(t\widehat u),\qquad
+ x_{t,a}=\sigma_t\wedge\beta_{t+a}\quad
+ (t>0, 0\leq a\leq R).
+\end{equation}
+The infimum exists because $A$ has stable rank one. We use the
+numbering of the arXiv v3 version of \aprt\ throughout.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For the system \eqref{eq:system}--\eqref{eq:theta}, the elements
+$x_{t,a}$ are noncompact and have constant normalized tracial rank $t$.
+Their parameters are unique, and
+\begin{align}
+ x_{s,a}+x_{t,b}&=x_{s+t,\min\{a+b,R\}},
+ &qu+x_{t,a}&=x_{q+t,a},\hypertarget{eq:addition}{}\label{eq:addition}\\
+ x_{s,a}\leq x_{t,b}
+ &\iff s\leq t\ \text{and}\ s+a\leq t+b,
+ &x_{s,a}\ll x_{t,b}&\iff s+a<t.\hypertarget{eq:order-wb}{}\label{eq:order-wb}
+\end{align}
+For $q\in G_{>0}$, the mixed relations are
+\begin{align}
+ x_{s,a}\leq qu\ \Longleftrightarrow\ x_{s,a}\ll qu
+ &\Longleftrightarrow s+a\leq q,\hypertarget{eq:compact-upper}{}\label{eq:compact-upper}\\
+ qu\leq x_{t,b}\ \Longleftrightarrow\ qu\ll x_{t,b}
+ &\Longleftrightarrow q<t.\hypertarget{eq:compact-lower}{}\label{eq:compact-lower}
+\end{align}
+The boundary elements are $x_{t,0}=\beta_t$ and
+$x_{t,R}=\sigma_t$. The comparison radius satisfies $\rc(A)=R$.
+
+The set
+\begin{equation}\hypertarget{eq:submonoid}{}\label{eq:submonoid}
+ \mathcal M=\{0,\infty u\}\cup\{qu:q\in G_{>0}\}
+       \cup\{x_{t,a}:t>0, 0\leq a\leq R\}
+\end{equation}
+is closed under addition and suprema of increasing sequences in $S$.
+For an increasing sequence of strip elements with
+$t_n\to t<\infty$ and $t_n+a_n\to c$, its supremum is
+$x_{t,c-t}$. An unbounded sequence of ranks has supremum $\infty u$.
+The only thin elements among the $x_{t,a}$ are those with $a=0$.
+For $a>0$, $x_{t,a}$ is not the supremum of any rapidly increasing
+sequence from $\mathcal M$ with respect to the ambient relation $\ll$.
+Consequently the inclusion of $\mathcal M$ is not a Cu subobject with
+that inherited relation.
+\end{theorem}
+
+Here an element $x$ is called \emph{thin} when
+$x\ll x+z$ for every nonzero $z\in S$.
+The largest element $\infty u$ is absorbing under addition.
+Every finite element displayed in \eqref{eq:submonoid} is way below
+$\infty u$, while $\infty u$ is not way below itself.
+Between compact elements both order and way-below mean the usual
+inequality of their parameters. Together with the theorem, these
+conventions specify every operation and ambient relation on
+$\mathcal M$.
+
+The result distinguishes constant tracial rank from Cuntz equivalence,
+even within one explicit ordered interval between scalar and supersoft
+elements. It is not a computation of all of $S$. In particular the
+covering-dimension questions in \gp, Problems~16.1--16.2, are not
+settled by this calculation.
+
+\section{Scalar elements and the supersoft section}
+
+All projections at a finite stage are trivial bundles because $X_i$
+is contractible. Projections and their equivalences lift along
+injective inductive limits. This identifies $V(A)$ with $G_+$;
+stable finiteness identifies these with the compact elements of $S$.
+The inverse limit of the nonempty compact stage trace spaces is
+nonempty. Its traces are faithful by simplicity, so all matrix
+amplifications are finite. These observations also justify the
+finiteness assertions preceding Theorem~\ref{thm:main}.
+
+\begin{lemma}\hypertarget{lem:scalar}{}\label{lem:scalar}
+The elements $\beta_t$ are noncompact and have rank $t$. For positive
+finite $s,t$, and $q\in G_{>0}$,
+\begin{gather}
+ \beta_s+\beta_t=\beta_{s+t},\qquad
+ qu+\beta_t=\beta_{q+t},\qquad
+ \beta_s\ll\beta_t\iff s<t,\hypertarget{eq:beta-laws}{}\label{eq:beta-laws}\\
+ qu\leq\beta_t\iff q<t,\qquad
+ \beta_t\leq qu\iff t\leq q.\hypertarget{eq:beta-compact}{}\label{eq:beta-compact}
+\end{gather}
+Every nonzero element of $S$ dominates a nonzero scalar compact.
+Consequently every $\beta_t$ is thin.
+\end{lemma}
+
+\begin{proof}
+The rank, addition, and supremum statements follow directly from
+\eqref{eq:beta}, density of $G$, and preservation of increasing
+suprema by addition and functionals. Compactness of $qu$ gives the
+first relation in \eqref{eq:beta-compact}; rank and the definition
+give the second. A compact value of $\beta_t$ would be dominated
+by some $qu$ with $q<t$, contradicting ranks. The way-below statement
+follows by inserting a compact $qu$ with $s\leq q<t$ for one
+direction, and using \eqref{eq:beta} for the other.
+
+Let $z\ne0$. Finite-stage approximation gives a nonzero positive
+element $b$ from some $A_i\otimes\K$ whose image has class at most
+$z$. At some later stage a constant eigenvalue map of
+$\phi_{i,j}$ must evaluate $b$ at a point where it is nonzero.
+Indeed, if $b$ has no zero fibre then every point evaluation suffices.
+Otherwise, if all constant paths evaluate $b$ to zero, put every
+independent coordinate at a zero of $b$. This gives a zero fibre
+at every later stage, contradicting eventual fullness of the image
+of a nonzero positive element in a simple injective limit.
+The resulting nonzero constant block contains a constant rank-one
+projection in its hereditary subalgebra. Its image is a nonzero
+scalar compact below $z$. If $qu\leq z$ with $q>0$, then
+\[
+ \beta_t\ll\beta_{t+q}=\beta_t+qu\leq\beta_t+z,
+\]
+which proves thinness.
+\end{proof}
+
+We record the supersoft facts used in the proof. The existence,
+rank, and maximality assertions below are supplied by \aprt,
+Proposition~7.4, Theorem~7.10, and Proposition~8.2. The addition
+identities follow from its Theorem~8.4 and Corollary~8.5.
+\begin{gather}
+ \widehat{\sigma_t}=t\widehat u,\qquad
+ \sigma_t\text{ is soft},\qquad
+ \sigma_t=\sup_{0<s<t}\sigma_s,\hypertarget{eq:sigma-facts}{}\label{eq:sigma-facts}\\
+ \widehat z\leq c\widehat u, c<t\ \Longrightarrow\ z\leq\sigma_t,
+ \qquad
+ z\text{ soft},\ \widehat z\leq t\widehat u
+       \ \Longrightarrow\ z\leq\sigma_t,\hypertarget{eq:maximality}{}\label{eq:maximality}\\
+ \sigma_s+\sigma_t=\sigma_{s+t},\qquad
+ \sigma_s+\beta_t=\sigma_{s+t},\qquad
+ qu+\sigma_t=\sigma_{q+t}.\hypertarget{eq:absorption}{}\label{eq:absorption}
+\end{gather}
+All hypotheses of those results hold: $A$ is separable, unital, of
+stable rank one, and has no finite-dimensional quotient. Rank
+inequalities on normalized traces are equivalent to the relevant
+inequalities on the full functional cone, since $A$ is simple and
+exact. Binary infima distribute over addition by \aprt,
+Theorem~3.8.
+
+For clarity, softness means that for each $y\ll x$ there is an
+integer $n\geq1$ such that $(n+1)y\leq nx$. In particular,
+\begin{equation}\hypertarget{eq:soft-gap}{}\label{eq:soft-gap}
+ x\text{ soft},\ \widehat x=t\widehat u, y\ll x
+ \quad\Longrightarrow\quad
+ \widehat y\leq \frac{n}{n+1}t\widehat u
+ \quad\text{for some }n.
+\end{equation}
+Every noncompact element of a simple Cuntz semigroup is soft in
+the setting used here. One can see the needed assertion directly
+from almost algebraic order: given $y\ll x$, choose
+$y\ll y'\ll x$ and $z$ with $y+z\leq x\leq y'+z$.
+If $x$ is noncompact, then $z\ne0$; simplicity implies
+$y\leq nz$ for some $n$, and thus $(n+1)y\leq nx$.
+This also proves softness of the noncompact scalar elements without
+an additional structural theorem.
+
+We will use two standard consequences of continuity of $\Cu$ for
+inductive limits \cei. If $x'\ll x$ in $S$, there is a positive
+element $b_j$ in a finite matrix algebra over some $A_j$ with
+\begin{equation}\hypertarget{eq:stage-interpolation}{}\label{eq:stage-interpolation}
+ x'\leq[\phi_{j,\infty}(b_j)]\ll x.
+\end{equation}
+If two positive elements from a stage satisfy comparison in the
+limit, every fixed positive cutoff of the first compares to the
+second at some later stage. The latter comparison then persists
+at all subsequent stages. Both facts also follow by norm
+approximation of a positive representative, or of a comparison
+implementer, by elements from the increasing union of stages.
+
+Finally, the sharp homogeneous comparison bound in \smooth,
+Corollary~5.2, and the limit result in \brttw,
+Propositions~3.2.3--3.2.4, give
+\begin{equation}\hypertarget{eq:radius-upper}{}\label{eq:radius-upper}
+ \rc(A)\leq\liminf_i\frac{\dim X_i-1}{2r_i}
+ =\lim_i\frac{6C_i-1}{8Q_i}=R.
+\end{equation}
+Thus a uniform normalized tracial gap strictly larger than $R$
+implies Cuntz comparison, also for elements of $A\otimes\K$.
+The finiteness hypothesis needed to identify the functional and
+algebraic versions of the radius holds both at the stages and
+in the simple limit.
+
+\section{Surviving traces and their bounded Borel ranks}
+
+For $j\leq l$, put
+\[
+ c_{j,l}=\frac{C_l}{C_j},\qquad
+ m_{j,l}=\frac{Q_l}{Q_j},\qquad
+ \eta_{j,l}=\frac{c_{j,l}}{m_{j,l}},\qquad
+ \eta_j=\lim_{l\to\infty}\eta_{j,l}
+       =\frac{\theta Q_j}{C_j}.
+\]
+The map $\phi_{j,l}$ has exactly $c_{j,l}$ independent coordinate
+eigenvalue maps, each once, and $m_{j,l}-c_{j,l}$ constant
+eigenvalue maps, counted with multiplicity. Let $\Lambda_{j,l}$
+be the multiset of their values in $X_j$, and define
+\begin{equation}\hypertarget{eq:point-measures}{}\label{eq:point-measures}
+ \nu_{j,l}=\frac1{m_{j,l}}
+                 \sum_{z\in\Lambda_{j,l}}\delta_z.
+\end{equation}
+An old constant path is repeated by the full multiplicity of the
+next map. Its normalized mass is therefore unchanged, while new
+constant paths add a positive measure. It follows that
+\begin{equation}\hypertarget{eq:tv}{}\label{eq:tv}
+ \nu_{j,l}\uparrow\nu_j,\qquad
+ \nu_j(X_j)=1-\eta_j,\qquad
+ \|\nu_j-\nu_{j,l}\|=\eta_{j,l}-\eta_j\longrightarrow0.
+\end{equation}
+Notice also that $\eta_j\to1$ as $j\to\infty$.
+
+\begin{lemma}\hypertarget{lem:traces}{}\label{lem:traces}
+For every $j$ and $z\in X_j$, there is a trace $\tau_{j,z}\in T(A)$
+whose restriction to $A_j$ is integration of normalized matrix
+trace against $\eta_j\delta_z+\nu_j$. For any positive
+$b\in M_N(A_j)$ and its image class $y\in S$,
+\begin{equation}\hypertarget{eq:rank-trace}{}\label{eq:rank-trace}
+ d_{\tau_{j,z}}(y)=\frac1{r_j}
+ \left(\eta_j\rank b(z)+\int_{X_j}\rank b(w)\,d\nu_j(w)\right).
+\end{equation}
+If all coordinate blocks of a point of $X_l=X_j^{c_{j,l}}$ lie
+in a subset where $\rank b$ is the same integer $M$, then the
+normalized fibre rank of $\phi_{j,l}(b)$ there tends to
+\[
+ \frac1{r_j}\left(\eta_j M+\int_{X_j}\rank b\,d\nu_j\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluate at the point of $X_l$ whose $c_{j,l}$ coordinate blocks
+are all $z$. The restriction of that normalized fibre trace to
+$A_j$ has measure $\eta_{j,l}\delta_z+\nu_{j,l}$.
+Restrict the same stage trace to every earlier stage. Compactness
+of the product of the stage trace spaces gives a cluster point
+of these finite coherent tuples; its coordinates are compatible
+and therefore define $\tau_{j,z}$. Formula \eqref{eq:tv} determines
+its restriction to $A_j$.
+
+For a positive matrix field, the rank formula for its dimension
+function follows by monotone convergence applied to continuous
+functional calculus. This proves \eqref{eq:rank-trace}. At a point
+as in the last assertion, the normalized fibre rank is exactly
+\[
+ \frac1{r_j}\left(\eta_{j,l}M+
+                        \int_{X_j}\rank b\,d\nu_{j,l}\right).
+\]
+The function $\rank b$ is bounded and Borel. Total-variation
+convergence in \eqref{eq:tv} therefore proves the asserted limit.
+Weak-star convergence alone would not justify this passage for
+a discontinuous rank function.
+\end{proof}
+
+\section{A local bundle obstruction to finite-stage upper bounds}
+
+We first isolate the elementary topology. For every $D\geq1$,
+the manifold $Y_D=(S^2)^D$ admits a smooth embedding into
+$\R^{2D+1}$. For $D=1$ this is the usual sphere. Inductively,
+an oriented hypersurface embedding has a trivial normal line;
+after adding two ambient coordinates its normal bundle is the
+trivial rank-three real bundle. The boundary of a small tubular
+neighborhood is $Y_D\times S^2$, proving the induction.
+Rescaling places this embedding inside any prescribed open ball
+of dimension at least $2D+1$.
+
+Write $h_1,\ldots,h_D$ for the positive generators of the factors
+of $H^2(Y_D;\Z)$ and $H=h_1+\cdots+h_D$. There is a complex
+line bundle $L$ with $c_1(L)=H$, obtained as the tensor product
+of the pulled-back Hopf lines. Since $Y_D$ has dimension $2D$,
+cellular approximation takes a classifying map for $L$ into
+$\C P^D$. Consequently
+\begin{equation}\hypertarget{eq:line-embed}{}\label{eq:line-embed}
+ L\subseteq\triv^{D+1},\qquad
+ E=\triv^{r-1}\oplus L\subseteq\triv^{r+D}.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:chern-cost}{}\label{lem:chern-cost}
+Suppose $Y_D$ lies in an open ball $V\subset X_j$ on which a
+positive element $b\in M_N(A_j)$ has constant maximal fibre rank
+$M$ and trivial support bundle. Let $a\in A_j\otimes\K$ be a
+positive contraction supported in a tubular neighborhood of $Y_D$
+inside $V$, obtained by multiplying the projection of
+$E=\triv^{r-1}\oplus L$ by a scalar cutoff equal to one on $Y_D$.
+If the image of $a$ is Cuntz below the image of $b$ in $A\otimes\K$,
+then
+\begin{equation}\hypertarget{eq:fixed-stage-cost}{}\label{eq:fixed-stage-cost}
+ \sup_{\tau\in T(A)}d_\tau([b])\ \geq
+ \frac{\eta_j(r+D)}{r_j}.
+\end{equation}
+Here $[b]$ denotes the image class in $S$.
+\end{lemma}
+
+\begin{proof}
+Lift comparison of the fixed cutoff $(a-1/2)_+$ to a stage $l$;
+it then holds at every later stage. Restrict at such a stage to
+\[
+ Y_D^{c_{j,l}}\subseteq X_j^{c_{j,l}}=X_l.
+\]
+The support bundle of the restricted target is trivial: the
+coordinate blocks are pullbacks of the trivial support over $V$,
+and the point-evaluation blocks are constant. The restricted
+source support is
+\[
+ E^{(l)}=\bigoplus_{v=1}^{c_{j,l}}\operatorname{pr}_v^*E
+                        \ \oplus\ \triv^{N_l}
+\]
+for an integer $N_l\geq0$ arising from constant blocks. On this
+compact restriction both positive elements have continuous
+constant-rank support projections and a uniform nonzero spectral
+gap. Their Cuntz comparison therefore yields a vector-bundle
+embedding of $E^{(l)}$ into the target support.
+
+Let $F$ be the orthogonal complement. If $H_v$ denotes the pullback
+of $H$ from the $v$th copy of $Y_D$, its total Chern class satisfies
+\[
+ c(F)=\prod_{v=1}^{c_{j,l}}(1+H_v)^{-1}.
+\]
+In the integral cohomology ring
+$\Z[h_{v,k}]/(h_{v,k}^2)$ the component of Chern index
+$Dc_{j,l}$ is
+\begin{equation}\hypertarget{eq:top-chern}{}\label{eq:top-chern}
+ (-1)^{Dc_{j,l}}(D!)^{c_{j,l}}
+             \prod_{v=1}^{c_{j,l}}\prod_{k=1}^{D}h_{v,k}\ne0.
+\end{equation}
+Hence $\rank F\geq Dc_{j,l}$, and the target support rank is at
+least $(r+D)c_{j,l}$. The source's constant-block ranks only
+increase this lower bound and need not be matched individually
+with any target block.
+
+Divide by $r_l=r_jm_{j,l}$ and let $l\to\infty$.
+Lemma~\ref{lem:traces}, applied at any point of $Y_D$, identifies
+the target-rank limit with a normalized trace value of $[b]$.
+The resulting lower bound is \eqref{eq:fixed-stage-cost}.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:sigma-cost}{}\label{prop:sigma-cost}
+Let $s>0$, and suppose that $y\in S$ is represented by a positive
+element from one finite stage. If $\sigma_s\leq y$ and
+$\widehat y\leq v\widehat u$, then $v\geq s+R$.
+\end{proposition}
+
+\begin{proof}
+Propagate a fixed finite-matrix representative of $y$ to arbitrarily
+late stages $j$, and call it $b_j$. Its maximum fibre rank $M_j$
+is attained. The set where this rank is attained is open and
+meets the interior of $X_j$. On a sufficiently small ball there,
+the support projection is continuous and trivial. Indeed, the
+smallest nonzero eigenvalue at a maximum-rank point stays positive
+near that point, and no larger rank can occur.
+
+Put
+\[
+ D_j=3C_j-1,\qquad k_j=\lceil sr_j\rceil-1.
+\]
+For all sufficiently large $j$, both are positive, and
+$2D_j+1=6C_j-1<\dim X_j$. Embed $Y_{D_j}$ in the chosen ball
+and form the positive contraction $a_j$ of
+Lemma~\ref{lem:chern-cost}, using the rank-$k_j$ bundle
+$\triv^{k_j-1}\oplus L$. Its fibre ranks are at most $k_j$, so
+\[
+ \widehat{[a_j]}\leq(k_j/r_j)\widehat u<s\widehat u.
+\]
+By \eqref{eq:maximality}, $[a_j]\leq\sigma_s\leq y$.
+Lemma~\ref{lem:chern-cost} now gives
+\[
+ v\geq\frac{\eta_j(k_j+D_j)}{r_j}.
+\]
+Since $\eta_j\to1$, $k_j/r_j\to s$, and
+\[
+ \frac{\eta_jD_j}{r_j}
+   =\frac{\theta Q_j}{C_j}\frac{3C_j-1}{4Q_j}
+   =R-\frac{\theta}{4C_j}\longrightarrow R,
+\]
+we obtain $v\geq s+R$.
+\end{proof}
+
+\section{Exact thresholds for scalar and supersoft elements}
+
+\begin{proposition}\hypertarget{prop:two-rays}{}\label{prop:two-rays}
+For $s,t>0$ and $q\in G_{>0}$,
+\begin{align}
+ \sigma_s\leq qu&\iff s+R\leq q,
+ &qu\leq\sigma_t&\iff q<t,\hypertarget{eq:sigma-compact}{}\label{eq:sigma-compact}\\
+ \sigma_s\leq\beta_t&\iff s+R\leq t,
+ &\beta_s\leq\sigma_t&\iff s\leq t,\hypertarget{eq:two-order}{}\label{eq:two-order}\\
+ \sigma_s\ll\sigma_t&\iff s+R<t,
+ &\sigma_s\ll\beta_t&\iff s+R<t,\hypertarget{eq:two-wb}{}\label{eq:two-wb}\\
+ \beta_s\ll\sigma_t&\iff s<t.&&\hypertarget{eq:beta-sigma-wb}{}\label{eq:beta-sigma-wb}
+\end{align}
+In particular $\rc(A)=R$ and $\sigma_t\leq\beta_{t+R}$.
+\end{proposition}
+
+\begin{proof}
+The necessity of the first relation follows from
+Proposition~\ref{prop:sigma-cost}, taking $y=qu$. If $q-s>R$,
+\eqref{eq:radius-upper} gives $\sigma_s\leq qu$. If $q-s=R$,
+apply that strict-gap argument to every $\sigma_{s'}$ with $s'<s$
+and use \eqref{eq:sigma-facts}. This includes the endpoint.
+
+If $q<t$, the strict bound in \eqref{eq:maximality} gives
+$qu\leq\sigma_t$. Conversely a compact $qu\leq\sigma_t$ is
+way below $\sigma_t$, so softness and \eqref{eq:soft-gap} give
+$q<t$. This proves \eqref{eq:sigma-compact}.
+
+If $\sigma_s\leq\beta_t$, then $\sigma_s\leq qu$ for every
+$q\in G$ with $q>t$. Letting $q\downarrow t$ proves $s+R\leq t$.
+When $s+R<t$, insert a compact $qu$ with $s+R\leq q<t$.
+When $s+R=t$, use the increasing supremum of $\sigma_{s'}$ for
+$s'<s$. The other assertion in \eqref{eq:two-order} follows
+from ranks and the soft maximality assertion in
+\eqref{eq:maximality}.
+
+Suppose $\sigma_s\ll\sigma_t$. By
+\eqref{eq:stage-interpolation}, choose a finite-stage class $y$
+with $\sigma_s\leq y\ll\sigma_t$. Softness gives
+$\widehat y\leq v\widehat u$ for some $v<t$.
+Proposition~\ref{prop:sigma-cost} gives $s+R\leq v<t$.
+Conversely, if $s+R<t$, choose $q\in G$ with $s+R\leq q<t$;
+then $\sigma_s\leq qu\ll\sigma_t$.
+Using the defining supremum for $\beta_t$ proves the second
+assertion of \eqref{eq:two-wb} in the same way.
+The final assertion follows from softness for necessity and from
+a scalar compact between the two ranks for sufficiency.
+
+For the lower bound on the radius, let $0\leq r<R$, choose
+$r<\delta<R$, and choose $q\in G$ with $q>\delta$. Set
+$s=q-\delta$. Then
+\[
+ d_\tau(\sigma_s)+r=s+r<q=d_\tau(qu)
+ \quad(\tau\in T(A)),\qquad \sigma_s\nleq qu.
+\]
+Thus $\rc(A)\geq R$. Together with \eqref{eq:radius-upper} this
+proves equality.
+\end{proof}
+
+This proposition quantifies a failure of the supersoft section to
+preserve way-below. The real parameters satisfy $s\ll t$ whenever
+$s<t$ in the soft scalar semigroup, while their supersoft images
+require the additional gap $R$. It also explains why the additive
+family $\sigma_t$ cannot directly be the image of the finite soft
+part of a unit-preserving morphism $\Cu(\J)\to S$: besides
+failing way-below preservation, $\sigma_n\nleq nu$ for every
+positive integer $n$.
+
+\section{The strip: addition, order, and compact containment}
+
+We now use \eqref{eq:sigma-strip} for all $0\leq a\leq R$.
+Since $\beta_t\leq\sigma_t$ and
+$\sigma_t\leq\beta_{t+R}$, its two edges are
+\begin{equation}\hypertarget{eq:edges}{}\label{eq:edges}
+ x_{t,0}=\beta_t,\qquad x_{t,R}=\sigma_t.
+\end{equation}
+Moreover $\beta_t\leq x_{t,a}\leq\sigma_t$, so
+$\widehat{x_{t,a}}=t\widehat u$. Each $x_{t,a}$ is noncompact:
+if it were compact, $x_{t,a}\leq\sigma_t$ would give
+$x_{t,a}\ll\sigma_t$, contradicting \eqref{eq:soft-gap} at rank
+$t$. Hence all these elements are soft.
+
+\begin{proposition}\hypertarget{prop:strip-algebra}{}\label{prop:strip-algebra}
+The addition formulas \eqref{eq:addition}, the order formula in
+\eqref{eq:order-wb}, and the compact comparison formulas
+\eqref{eq:compact-upper}--\eqref{eq:compact-lower} hold.
+\end{proposition}
+
+\begin{proof}
+Distributivity of infima over addition and \eqref{eq:absorption}
+give
+\begin{align*}
+ x_{s,a}+x_{t,b}
+ &=\sigma_{s+t}\wedge\sigma_{s+t+b}\wedge
+            \sigma_{s+t+a}\wedge\beta_{s+t+a+b}\\
+ &=\sigma_{s+t}\wedge\beta_{s+t+a+b}.
+\end{align*}
+If $a+b\geq R$, the last meet equals $\sigma_{s+t}$ by
+Proposition~\ref{prop:two-rays}; otherwise it is
+$x_{s+t,a+b}$. The formula for addition by $qu$ follows by the
+same distributivity and the scalar translation identities.
+
+If $s\leq t$ and $s+a\leq t+b$, monotonicity of the two
+components defining the meet gives $x_{s,a}\leq x_{t,b}$.
+Conversely suppose that inequality holds. Ranks give $s\leq t$.
+If $a\leq b$, this already gives $s+a\leq t+b$.
+If $a>b$, fix any $v>0$ and add $x_{v,R-a}$ to obtain
+\[
+ \sigma_{s+v}\leq x_{t+v,b+R-a}
+                      \leq\beta_{t+v+b+R-a}.
+\]
+Proposition~\ref{prop:two-rays} implies $s+a\leq t+b$.
+This proves the order formula, which also proves uniqueness of
+the parameters.
+
+If $s+a\leq q$, then $x_{s,a}\leq\beta_{s+a}\leq qu$.
+For the converse add $x_{v,R-a}$ to $x_{s,a}\leq qu$, obtaining
+\[
+ \sigma_{s+v}\leq qu+x_{v,R-a}
+       =x_{q+v,R-a}\leq\beta_{q+v+R-a}.
+\]
+The same threshold gives $s+a\leq q$. Since $qu$ is compact,
+comparison to it implies way-below it. Finally
+$qu\leq x_{t,b}$ is equivalent to the simultaneous inequalities
+$qu\leq\sigma_t$ and $qu\leq\beta_{t+b}$, which by the already
+proved formulas is equivalent to $q<t$.
+\end{proof}
+
+The next proposition is the needed refinement of
+Proposition~\ref{prop:sigma-cost}. It uses only a prescribed
+fraction of the local dimension.
+
+\begin{proposition}\hypertarget{prop:strip-cost}{}\label{prop:strip-cost}
+Let $s>0$ and $0\leq a\leq R$. Suppose that $y\in S$ comes from
+one finite stage, $x_{s,a}\leq y$, and
+$\widehat y\leq v\widehat u$. Then $v\geq s+a$.
+\end{proposition}
+
+\begin{proof}
+For $a=0$, ranks give the conclusion. Suppose $a>0$. As in
+Proposition~\ref{prop:sigma-cost}, propagate a finite-matrix
+representative of $y$ to stage $j$ and choose an interior ball on
+which its support is trivial and its rank is the maximum rank.
+For all sufficiently large $j$, set
+\[
+ D_j=\lfloor ar_j\rfloor-1\geq1,
+ \qquad k_j=\lceil sr_j\rceil-1\geq1.
+\]
+Because $a\leq R\leq3C_j/r_j$, one has
+$D_j\leq3C_j-1$ and $2D_j+1<\dim X_j$. Embed $Y_{D_j}$ in
+that ball and use \eqref{eq:line-embed} to construct the positive
+contraction $a_j$ with bundle $\triv^{k_j-1}\oplus L$ on its
+core, now as an actual positive matrix below a constant projection
+of rank $k_j+D_j$. Extension along a tubular retraction followed
+by a scalar cutoff supported inside the tubular neighborhood
+makes this a globally defined continuous matrix on $X_j$.
+
+The two strict inequalities
+\[
+ \frac{k_j}{r_j}<s,\qquad
+ q_j:=\frac{k_j+D_j}{r_j}<s+a
+\]
+give
+\[
+ [a_j]\leq\sigma_s,\qquad
+ [a_j]\leq q_ju\leq\beta_{s+a}.
+\]
+Thus $[a_j]\leq x_{s,a}\leq y$, and
+Lemma~\ref{lem:chern-cost} implies
+\[
+ v\geq\frac{\eta_j(k_j+D_j)}{r_j}.
+\]
+Let $j\to\infty$. The three factors satisfy
+$\eta_j\to1$, $k_j/r_j\to s$, and $D_j/r_j\to a$.
+This proves the claim, including the endpoint $a=R$.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:strip-wb}{}\label{prop:strip-wb}
+For finite positive $s,t$ and $a,b\in[0,R]$,
+\[
+ x_{s,a}\ll x_{t,b}\quad\Longleftrightarrow\quad s+a<t.
+\]
+\end{proposition}
+
+\begin{proof}
+If $s+a<t$, then
+\[
+ x_{s,a}\leq\beta_{s+a}\ll\beta_t\leq x_{t,b}.
+\]
+Conversely suppose $x_{s,a}\ll x_{t,b}$. Choose a finite-stage
+class $y$ with $x_{s,a}\leq y\ll x_{t,b}$, using
+\eqref{eq:stage-interpolation}. The target is soft and has
+constant rank $t$, so \eqref{eq:soft-gap} gives a number $v<t$
+with $\widehat y\leq v\widehat u$. By
+Proposition~\ref{prop:strip-cost}, $s+a\leq v<t$.
+\end{proof}
+
+\section{Suprema, thinness, and the limit of this computation}
+
+We complete the proof of Theorem~\ref{thm:main} by checking
+the assertions concerning suprema and ambient approximation.
+
+Suppose $x_{t_n,a_n}$ is increasing. The order formula says that
+both $t_n$ and $c_n=t_n+a_n$ are increasing. If $t_n\to t<\infty$,
+then $c_n\to c$ with $t\leq c\leq t+R$. Infima commute with
+increasing suprema in any inf-semilattice Cu-semigroup:
+an element way below the meet of two such suprema lies below
+both sequences at a common index. Hence
+\begin{equation}\hypertarget{eq:strip-sup}{}\label{eq:strip-sup}
+ \sup_n x_{t_n,a_n}
+ =\left(\sup_n\sigma_{t_n}\right)\wedge
+       \left(\sup_n\beta_{c_n}\right)
+ =\sigma_t\wedge\beta_c=x_{t,c-t}.
+\end{equation}
+The continuity of $\sigma$ used here is precisely
+\aprt, Proposition~7.4(iii); the elementary infimum observation
+also appears there as Remark~3.11. If $t_n\to\infty$,
+then the supremum dominates every scalar compact and is $\infty u$.
+
+An increasing sequence consisting of scalar compacts either
+attains its largest rank, giving that compact as supremum, or
+has supremum $\beta_t$ when its finite rank supremum $t$ is not
+attained. The unbounded case again gives $\infty u$.
+For a sequence mixing compact and strip terms, if compact terms
+occur cofinally, their subsequence determines the supremum by
+this rule. Otherwise the sequence is eventually in the strip
+and \eqref{eq:strip-sup} applies. This proves closure of
+$\mathcal M$ under increasing suprema, with the evident cases
+of zero and an attained $\infty u$ included.
+
+Thinness on the edge $a=0$ was proved in Lemma~\ref{lem:scalar}.
+If $a>0$, choose $0<\delta\leq a$. The addition formula gives
+\[
+ x_{t,a}+\beta_\delta=x_{t+\delta,a},
+\]
+whereas Proposition~\ref{prop:strip-wb} shows that
+$x_{t,a}\not\ll x_{t+\delta,a}$. Thus $x_{t,a}$ is not thin.
+These elements nevertheless all have the continuous constant
+rank function $t$.
+
+Finally suppose $a>0$ and that an ambient rapidly increasing
+sequence $(z_n)$ in $\mathcal M$ has supremum $x_{t,a}$.
+No $z_n$ is $\infty u$. Each has normalized rank at most $t$.
+If $z_n$ is a scalar compact $qu$, then $z_n\leq x_{t,a}$
+forces $q<t$, so $z_n\leq\beta_t$. If $z_n=x_{s,b}$, inspect
+the next term. When $z_{n+1}=x_{s',b'}$, the way-below formula
+gives $s+b<s'\leq t$. When $z_{n+1}=qu$, the compact upper
+formula gives $s+b\leq q<t$. In either case
+$z_n\leq\beta_{s+b}\leq\beta_t$. Zero terms cause no issue.
+Thus every $z_n\leq\beta_t$, and their supremum is at most
+$\beta_t$. This contradicts the injective strip parametrization
+$x_{t,a}\ne x_{t,0}=\beta_t$.
+
+This failure concerns the \emph{ambient} way-below relation. An
+ordered monoid may have a different intrinsic way-below relation
+when it is tested only against its own increasing sequences.
+The preceding argument makes no assertion that such an intrinsic
+structure on $\mathcal M$ cannot be completed or organized
+differently. It shows that the explicit inclusion does not give
+a Cu subobject of $S$ with the displayed ambient relation.
+
+The construction therefore identifies a tractable part of the
+constant-rank fibre of $S$ and exactly measures its obstruction
+to finite-stage upper approximation. It leaves other classes
+and their refinement relations undetermined. In particular it
+does not settle the covering dimension of $S$, and the
+non-scalar strip values do not themselves supply a second
+unit-preserving Jiang--Su ray.
+
+\section*{References}
+
+\paragraph{[APRT]}\hypertarget{ref:aprt}{}\label{ref:aprt}
+Ramon Antoine, Francesc Perera, Leonel Robert, and Hannes Thiel,
+\emph{$C^*$-algebras of stable rank one and their Cuntz semigroups},
+Duke Mathematical Journal \textbf{171} (2022), no.~1, 33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+The theorem numbering used here is that of
+\href{https://arxiv.org/abs/1809.03984v3}{arXiv:1809.03984v3},
+4 December 2024.
+
+\paragraph{[BRTTW]}\hypertarget{ref:brttw}{}\label{ref:brttw}
+Bruce Blackadar, Leonel Robert, Aaron P.~Tikuisis, Andrew S.~Toms,
+and Wilhelm Winter, \emph{An algebraic approach to the radius of
+comparison}, Transactions of the American Mathematical Society
+\textbf{364} (2012), 3657--3674.
+\href{https://doi.org/10.1090/S0002-9947-2012-05538-3}{doi:10.1090/S0002-9947-2012-05538-3}.
+\href{https://www.math.purdue.edu/~atoms/radius.pdf}{Author manuscript};
+the cited proposition numbers are also in this manuscript.
+
+\paragraph{[CEI]}\hypertarget{ref:cei}{}\label{ref:cei}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik \textbf{623}
+(2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[EHT]}\hypertarget{ref:eht}{}\label{ref:eht}
+George A.~Elliott, Toan M.~Ho, and Andrew S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+Journal of Functional Analysis \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{Author's copy}.
+
+\paragraph{[GP]}\hypertarget{ref:gp}{}\label{ref:gp}
+Eusebio Gardella and Francesc Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84};
+\href{https://arxiv.org/abs/2212.02290}{arXiv:2212.02290},
+especially Problems~16.1--16.3.
+
+\paragraph{[Toms]}\hypertarget{ref:toms}{}\label{ref:toms}
+Andrew S.~Toms, \emph{On the classification problem for nuclear
+$C^*$-algebras}, Annals of Mathematics \textbf{167} (2008),
+1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\paragraph{[Toms09]}\hypertarget{ref:smooth}{}\label{ref:smooth}
+Andrew S.~Toms, \emph{Comparison theory and smooth minimal
+$C^*$-dynamics}, Communications in Mathematical Physics
+\textbf{289} (2009), 401--433.
+\href{https://doi.org/10.1007/s00220-008-0665-4}{doi:10.1007/s00220-008-0665-4}.
+\href{https://www.math.purdue.edu/~atoms/smooth.pdf}{Author's copy}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

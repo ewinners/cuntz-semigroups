@@ -1,0 +1,1024 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools,graphicx}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\operatorname{pr}}
+\title{Normal localization preserves nonmonotone Cuntz obstructions\\
+\large Exact product costs and diagonal-limit order}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute Cuntz comparison for normally localized finite coordinate
+flags in Bott bundles over even-dimensional spheres.
+The angular rank may increase and decrease.
+Its effective event size is
+\(G=\max_j\min\{g_j,\min_{i\geq j}r_i\}\), where
+\(r_i\) are the band ranks and \(g_j\) the birth or death sizes.
+For unequal Bott indices, a coordinate repeated \(\nu\) times has
+exact free-padding cost \((d-\nu G)_+\) when the source normal
+cutoff is at least the target cutoff.
+These costs add across independent coordinates and are unchanged
+by arbitrary common global free summands.
+For the reverse cutoff order, the exact cost is
+\(\max\{\nu m,d+\nu\mu\}\) for nonzero source index,
+where \(m\) is the full rank and \(\mu\) the minimum rank;
+it is \(\nu m\) for zero source index.
+A swept sphere and two complementary bundle repairs prove the
+product lower bounds, including comparisons which mix the two regimes.
+We then obtain exact order and ambient way-below formulas in simple
+repeated-coordinate diagonal limits, with attained order endpoints.
+An explicit rank-three example becomes isomorphic after a common
+free rank-three summand on every spherical product, while its
+normally localized independent-product cost is exactly twice the
+number of coordinates.
+The results concern the stated finite profiles and their images in
+diagonal limits; they do not compute the whole Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{The localized class and its exact comparison cost}
+
+Hilbert-bundle clutching was developed by Dupr\'e
+\cite{DupreI,DupreII} and is described in the Hilbert-module setting
+by Robert--Tikuisis \cite[Section~6.1]{RT}.
+Their examples show that restrictions to constant-rank strata do
+not determine a Cuntz class in higher dimensions.
+The question here is quantitative: how much free padding is
+required by a prescribed finite angular flag, and what happens
+when that flag is multiplied by a normal function vanishing at
+the boundary of a tube?
+The normal boundary imposes a constraint which a common free
+summand can remove on the sphere itself.
+Our lower-bound construction detects that constraint on embedded
+spheres which traverse both the angular and the normal variables.
+
+Fix \(d\geq1\), \(m\geq d\), and
+\(Y=S^{2d}=\Sigma S^{2d-1}\).
+Write \(t\in[-1,1]\) for latitude and
+\(\omega\in S^{2d-1}\) for the suspension variable.
+Let \(E_k^m\) be the rank-\(m\) Bott bundle of stable index
+\(k\in\Z\), with \(E_0^m\) trivial.
+Choose south and north frames with transition
+\[
+U_k:S^{2d-1}\longrightarrow U(m),
+\]
+independent of latitude. North coordinates are \(U_k\) times
+south coordinates.
+We use the standard clutching, stable-range, and Chern-class
+facts summarized in \cite{Hatcher}.
+In particular, \(\pi_{2d-1}U(N)\cong\Z\) for \(N\geq d\),
+with the stable index as generator coordinate.
+
+A \emph{regular pure-event profile} consists of continuous
+coordinate eigenvalues \(\lambda_1(t),\ldots,\lambda_m(t)\)
+in \([0,1]\), equal to one near the north pole and constant in
+\(\{0,1\}\) near the south pole.
+There are finitely many disjoint event ramps separated by
+nonempty flat bands.
+In each ramp one group of coordinates changes strictly
+monotonically from zero to one or from one to zero; all other
+coordinates are constant in \(\{0,1\}\).
+All coordinates in the changing group use the same ramp.
+A coordinate may die and be born again at later events.
+The field \(a_k\) on \(E_k^m\) is diagonal with these
+eigenvalues in its south frame and is the identity near the
+north pole.
+
+Let \(r_0,\ldots,r_s=m\) be the successive flat-band ranks,
+\(g_j=|r_j-r_{j-1}|\), and set
+\begin{equation}\hypertarget{eq:parameters}{}\label{eq:parameters}
+\mu=\min_{0\leq i\leq s}r_i,\qquad
+\rho_j=\min_{j\leq i\leq s}r_i,\qquad
+G=\max_{1\leq j\leq s}\min\{g_j,\rho_j\}.
+\end{equation}
+Put \(G=0\) when there are no events.
+For pure events the actual event rank is an adjacent band rank,
+so \(\mu\) also is the minimum over all points of the sphere.
+Put \(M=\max_jg_j\), with \(M=0\) for no events.
+
+Embed \(Y\) as a round sphere in the interior of a cube \(X\)
+of dimension at least \(2d+1\).
+Choose a full tubular neighborhood, pull back \(E_k^m\) and
+\(a_k\), and choose a scalar normal function \(h\in[0,1]\)
+which equals one near the core and vanishes at the boundary.
+Along one outward normal ray, require that \(h\) traverse every
+value in \((0,1)\) strictly monotonically.
+After placing the pulled-back bundle in a trivial ambient
+bundle, extend \(h a_k\) by zero to \(X\).
+For \(0\leq e<1\), put
+\begin{equation}\hypertarget{eq:tubefield}{}\label{eq:tubefield}
+A_{k,e}=(h a_k-e)_+.
+\end{equation}
+The notation \(\nu A_{k,e}\) means \(\nu\) orthogonal copies
+on the \emph{same} coordinate of \(X\).
+We write \(\thb^q\) for a globally free rank-\(q\) module.
+
+Define the nonnegative integer
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+\mathcal C_\nu(k,e;l,t)=
+\begin{cases}
+0,&e\geq t,\ k=l,\\
+(d-\nu G)_+,&e\geq t,\ k\ne l,\\
+\nu m,&e<t,\ k=0,\\
+\max\{\nu m,d+\nu\mu\},&e<t,\ k\ne0.
+\end{cases}
+\end{equation}
+
+\begin{theorem}[Exact finite product comparison]\hypertarget{thm:finite}{}\label{thm:finite}
+Let \(C\geq1\), \(\nu_i\geq1\), \(k_i,l_i\in\Z\),
+and \(0\leq e_i,t_i<1\).
+On \(X^C\), with \(B,D\) arbitrary nonnegative integers,
+\begin{align*}
+&\left[\bigoplus_{i=1}^C\pr_i^*(\nu_i A_{k_i,e_i})\right]
+  +[\thb^B]\\
+&\hspace{1cm}\leq
+\left[\bigoplus_{i=1}^C\pr_i^*(\nu_i A_{l_i,t_i})\right]
+  +[\thb^D]
+\end{align*}
+if and only if
+\begin{equation}\hypertarget{eq:finitecondition}{}\label{eq:finitecondition}
+D-B\geq\sum_{i=1}^C\mathcal C_{\nu_i}(k_i,e_i;l_i,t_i).
+\end{equation}
+The brackets denote classes in \(\Cu(C(X^C))\).
+In particular, a common global free summand does not reduce
+any of these product costs.
+\end{theorem}
+
+The independence of the coordinates is essential.
+Repeated copies on one coordinate change \(G\) to \(\nu G\)
+and \(\mu\) to \(\nu\mu\); they do not multiply the sphere
+dimension.
+The theorem permits different cutoff regimes in different
+independent coordinates, but it does not cover arbitrary sums
+of differently cut-off fields on one coordinate.
+
+\section{Angular embeddings used for the upper bounds}
+
+For a positive field \(a\) in a finite bundle, let
+\(H_a=\overline{a\Gamma(E)}\).
+Its elements are exactly the continuous sections whose values
+lie in the pointwise ranges of \(a\).
+Indeed, \(a(a+1/n)^{-1}\xi\to\xi\) uniformly for every such
+section, by monotone convergence of the squared pointwise
+errors and Dini's theorem.
+Thus positive amplitudes do not affect the module once the
+coordinate supports are fixed.
+We use the Hilbert-module interpretation of Cuntz comparison:
+an isometric module embedding gives comparison, and every
+positive source cutoff of a Cuntz-smaller field embeds in the
+target module \cite{CEI}.
+
+\begin{lemma}[Unbuffered angular embeddings]\hypertarget{lem:angularupper}{}\label{lem:angularupper}
+For the equal profiles above and \(k\ne l\), there is an
+isometric module embedding
+\[
+H_{a_k}\longrightarrow H_{a_l}\oplus\thb^q,
+\qquad q=(d-G)_+.
+\]
+There is also an isometric embedding into a free module of rank
+\begin{equation}\hypertarget{eq:freecost}{}\label{eq:freecost}
+f_k=\begin{cases}
+m,&k=0,\\
+\max\{m,d+\mu\},&k\ne0.
+\end{cases}
+\end{equation}
+Both statements apply jointly to \(\nu\) copies, with
+\((m,G,\mu)\) replaced by \((\nu m,\nu G,\nu\mu)\).
+\end{lemma}
+
+\begin{proof}
+Put \(h_0=k-l\) and first suppose \(q<d\).
+By the definition of \(G\), an event has size
+\(g\geq d-q\), and every band north of that event has rank
+at least \(d-q\).
+Before that event use the constant coordinate embedding and
+choose full unitary lifts of stable index zero.
+
+At a selected birth, the newly available coordinates together
+with the \(q\) free coordinates have dimension \(g+q\geq d\).
+On that space choose a unitary map of stable index \(h_0\),
+and leave all old source columns fixed.
+Changing the full lift at the birth does not change the map on
+the old source; the born source sections vanish at their
+boundary.
+
+At a selected death, let \(r\) be the rank after the death.
+Choose \(H:S^{2d-1}\to U(r+q)\) of index \(h_0\), which is
+possible because \(r+q\geq d\).
+Extend it by the identity on the dying coordinates to
+\(\widehat H\in U(r+g+q)\).
+Choose \(W\) of index \(-h_0\) on the \(g+q\)-dimensional
+complement of the persistent source columns.
+Then \(\widehat H W\) has index zero and agrees with \(H\)
+on those persistent columns.
+Homotope the pre-death degree-zero lift to \(\widehat H W\)
+in the preceding open band, and use \(H\) after the death.
+The stable range makes this homotopy possible.
+
+Thereafter carry the lift of index \(h_0\) northward.
+At a birth extend by identity columns.
+Before a death homotope the lift to an extension of a chosen
+index-\(h_0\) lift on the surviving target and free coordinates.
+Every such target ambient dimension is at least \(d\), so
+equality of stable indices gives the required homotopy.
+Column labels may be permuted by constant unitaries.
+Near the north pole the full north-coordinate unitary has
+index \(l+h_0-k=0\), and hence extends over the north cap.
+All homotopies take place in positive-width bands; at an event
+only vanishing source columns can change discontinuously.
+This defines an isometric map on all continuous module sections.
+If \(q\geq d\), introduce index \(h_0\) in the unused free
+columns at the start and use the same northward construction.
+Equal indices permit the coordinate identification directly.
+
+For the free-target assertion, the case \(k=0\) uses the
+trivial full bundle of rank \(m\).
+For \(k\ne0\), set \(f=\max\{m,d+\mu\}\).
+Carry constant source columns into \(\C^f\) until a band
+where the source rank is \(\mu\).
+There are \(f-\mu\geq d\) unused target columns there.
+Change the full unitary lift to index \(k\) on those columns,
+fixing the actual source frame.
+Assign and unassign columns at subsequent source births and
+deaths. The target ambient space never changes.
+At the north cap the source clutching cancels this index,
+so the resulting degree-zero lift extends.
+This again is an uncut isometric module embedding.
+The same constructions applied to the repeated profile prove
+the last statement.
+\end{proof}
+
+\begin{lemma}[Transport through normal cutoffs]\hypertarget{lem:transport}{}\label{lem:transport}
+If \(e\geq t\), the individual upper cost in
+\eqref{eq:cost} is valid.
+If \(e<t\), \(A_{k,e}\) embeds in a free module of rank
+\(f_k\), and the corresponding repeated-profile assertion
+also holds.
+\end{lemma}
+
+\begin{proof}
+At a normal value \(h>e\), put \(\alpha=e/h<1\).
+The support boundaries of \((a_k-\alpha)_+\) move inside
+their own disjoint ramps and retain their order and sizes.
+An increasing, piecewise affine latitude homeomorphism carries
+these moved boundaries to those of the uncut profile.
+It can be chosen continuously in \(\alpha<1\), using the
+inverse of the strictly monotone ramp in each moving endpoint.
+The latitude-independent clutching maps identify the pulled-back
+bundles with the original ones.
+Transport the embeddings of Lemma~\ref{lem:angularupper} through
+these homeomorphisms.
+
+On the open set \(h>e\) the resulting maps are continuous on
+every persisting source frame and are isometries.
+Every source section vanishes at the boundary \(h=e\);
+indeed, the generating positive field has norm at most
+\(h-e\) there.
+The norm-one maps therefore extend by zero on source sections.
+This yields the localized embeddings, including the case
+\(e=0\) at the outer tube boundary.
+For ordered cutoffs first compare to the equal-cutoff target
+\(A_{l,e}\) and then include its module in \(H_{A_{l,t}}\).
+For reverse cutoffs use the transported free-target embedding
+and ignore the target field.
+Repeated copies are treated jointly before localization.
+\end{proof}
+
+\section{A swept sphere with small support events}
+
+\begin{lemma}[Anchor latitude]\hypertarget{lem:anchor}{}\label{lem:anchor}
+If \(G<M\), there is a flat band of rank at most \(G\) such
+that every event north of it has size at most \(G\).
+Equivalently,
+\begin{equation}\hypertarget{eq:minimax}{}\label{eq:minimax}
+G=\min\left\{M,\ 
+\min_{0\leq i\leq s}\max\{r_i,\max_{j>i}g_j\}\right\},
+\end{equation}
+where an empty tail maximum is zero.
+\end{lemma}
+
+\begin{proof}
+Choose the last event of size greater than \(G\).
+Its northward minimum rank is at most \(G\), by
+\eqref{eq:parameters}. A band realizing that bound is an
+anchor, and every event north of it has size at most \(G\).
+For any band \(i\), an event south of or at that band has
+\(\rho_j\leq r_i\), while a later event contributes at most
+\(g_j\). Thus \(G\leq\max\{r_i,\max_{j>i}g_j\}\),
+and also \(G\leq M\).
+The constructed anchor, or the case \(G=M\), gives equality.
+\end{proof}
+
+Fix ordered cutoffs \(e\geq t\), and suppose a positive
+obstruction is sought, so \(G<d\).
+If \(G=M\), use an ordinary parallel sphere with normal
+value \(h_+>e\).
+Otherwise choose an anchor latitude \(t_*\) as in
+Lemma~\ref{lem:anchor}, strictly inside \((-1,1)\) and in
+the interior of its nonempty flat band; since \(r(t_*)\leq G<d\leq m\),
+it lies away from the full-rank north pole.
+On the chosen normal ray use a low point with \(h=t\) and a
+high point with \(h=h_+>e\).
+In normal-value and latitude coordinates take the simple path
+\begin{equation}\hypertarget{eq:sweeppath}{}\label{eq:sweeppath}
+(t,1)\longrightarrow(t,t_*)\longrightarrow(h_+,t_*)
+\longrightarrow(h_+,1).
+\end{equation}
+The first coordinate in this display is the normal value;
+the symbol \(t\) in it is the fixed target cutoff.
+
+Parametrize the path by \(s\in[-1,1]\), writing
+\((v(s),\tau(s))\), and let \(u(v)\) be the corresponding
+point on the normal ray.
+With the tubular embedding denoted by \(\Psi\), define
+\begin{equation}\hypertarget{eq:sweepembedding}{}\label{eq:sweepembedding}
+F([\omega,s])=
+\Psi\bigl((\sqrt{1-\tau(s)^2}\,\omega,\tau(s)),u(v(s))\bigr).
+\end{equation}
+The angular variable collapses at the two distinct endpoints,
+and \(-1<\tau(s)<1\) at every interior parameter.
+The path is simple, so \(F\) is a continuous injection from
+\(S^{2d}\) into the cube and therefore an embedding.
+Write \(Z\) for its image, with the low-normal endpoint as
+its new south pole.
+
+Both fields vanish on the first leg because
+\(h=t\leq e\) and \(\lambda_a\leq1\).
+On the horizontal leg, the anchor target directions appear
+when \(h>t\), and the corresponding source directions when
+\(h>e\).
+There are at most \(G\) of them.
+On the high-normal leg, each source and target boundary lies
+inside the same original event ramp, whose group size is at
+most \(G\).
+These transition windows are disjoint.
+For \(\nu\) repetitions at most \(\nu G\) coordinates
+need to be handled in any one window.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.76\textwidth]{figures/nonmonotone_sweep.pdf}
+\caption{A sweep for the rank sequence \((3,0,1,2,3)\).
+The low-normal leg is identically zero. Anchoring in the zero
+band avoids the death of size three; only the later births of
+size one remain on the high-normal leg. The two endpoints are
+distinct points above the old north pole.}
+\hypertarget{fig:sweep}{}\label{fig:sweep}
+\end{figure}
+
+\begin{lemma}[Full extensions on the sweep]\hypertarget{lem:sweepbundle}{}\label{lem:sweepbundle}
+The restricted source and target modules on \(Z\) may be
+represented in full bundles of ranks \(m,m\) and Bott
+indices \(k,l\), respectively.
+Global free summands remain the same trivial bundles.
+\end{lemma}
+
+\begin{proof}
+Use the old south-coordinate frames on the interior of the
+path, where \(\tau<1\).
+Near the new north pole, the path follows increasing old
+latitude at fixed high normal value; its transition to the
+old north frame is precisely \(U_k\), or \(U_l\).
+Near the new south pole the restricted module is zero on a
+whole neighborhood. Fill the unused directions there by a
+new south chart and define the full bundle using just the
+transition \(U_k\) at the new north cap.
+Identity on the active south-coordinate spaces, together
+with the north chart, identifies the resulting range module
+with the actual restricted one.
+There is no extension condition at the new south pole because
+the module is zero in a neighborhood of it.
+
+The old latitude runs down and then up along the sweep.
+Consequently the pullback of the old \emph{full} bundle can
+have index zero. It is not the full extension just chosen.
+Only inactive directions near the new south pole have been
+filled differently, so no module section is changed.
+Free summands, which are active there, are never re-clutched.
+\end{proof}
+
+\section{The recorder repair and ordered-cutoff lower bounds}
+
+Suppose a sufficiently small cutoff of a sum of source
+modules, including a global free source summand, embeds
+isometrically in the target sum by \(\Phi\).
+Restrict to products of the spheres just constructed.
+Choose all event windows first, and then choose the source
+cutoff small enough that moved source boundaries stay in
+those windows and every persistent coordinate remains
+uniformly positive.
+There are finitely many scalar eigenvalues and windows, so
+one cutoff works independently of the multiplicities.
+Free source directions survive a cutoff smaller than one.
+
+In each full source bundle choose diagonal switches
+\(P=\operatorname{diag}(p_a)\), with \(0\leq p_a\leq1\),
+zero where the source cutoff is absent, one on common active
+coordinates outside the windows, and one near the new north
+pole. Set \(P=1\) on all free source directions.
+Then \(\Phi P\) is a continuous bundle map.
+Let \(J(1-P)\) be the new south-coordinate identity into the
+corresponding full target bundle, multiplied by the
+complementary switches; it extends globally because it
+vanishes near the new north pole.
+
+Reserve a recorder \(\thb^{\nu G}\) for a factor of
+multiplicity \(\nu\).
+Inside each window, assign the changing coordinates to
+distinct recorder coordinates and use coefficients
+\begin{equation}\hypertarget{eq:recordercoeff}{}\label{eq:recordercoeff}
+\lambda_a^{\mathrm{target}}(1-p_a).
+\end{equation}
+These are positive whenever the target coordinate is active
+and \(p_a<1\).
+Outside the window they vanish: either the coordinate is
+inactive in the target or its switch is one.
+The same recorder can therefore be reused at the disjoint
+windows. Let \(L\) denote the combined recorder map.
+
+\begin{lemma}[Ordered-factor repair]\hypertarget{lem:recorder}{}\label{lem:recorder}
+For any collection of ordered-cutoff factors, the map
+\begin{equation}\hypertarget{eq:recordermap}{}\label{eq:recordermap}
+\xi\longmapsto\bigl(\Phi P\xi+J(1-P)\xi,\ L\xi\bigr)
+\end{equation}
+is a full-bundle injection. Its target has acquired an extra
+free summand of rank \(\sum_i\nu_iG\).
+This remains valid when \(\Phi\) acts on additional source
+summands and arbitrary global free source directions,
+provided those directions use switch one or are handled by
+the independent extra-buffer repair of the next section.
+\end{lemma}
+
+\begin{proof}
+In the kernel, the recorder equation first forces to zero
+every target-active coordinate on which \(p_a<1\).
+The remaining source vector is a sum of switch-one
+coordinates and target-inactive, switch-zero coordinates.
+The former are mapped isometrically by \(\Phi\), and the
+latter by \(J\).
+Every image under \(J\) is in a target-inactive coordinate
+of its full target factor.
+It is therefore orthogonal to the image of \(\Phi\) on
+the \emph{entire} source module, including every other
+factor and every free source summand.
+Different \(J\)-coordinate images are also orthogonal.
+Both remaining parts must vanish, proving injectivity.
+On a compact base a continuous injective bundle map can be
+normalized by its positive inverse square root to an
+isometric bundle injection.
+\end{proof}
+
+For ordered factors with different indices and
+\(\nu_iG<d\), the resulting injection is
+\begin{equation}\hypertarget{eq:orderedfull}{}\label{eq:orderedfull}
+\bigoplus_i\pr_i^*(\nu_iE_{k_i}^m)\oplus\thb^B
+\longrightarrow
+\bigoplus_i\pr_i^*(\nu_iE_{l_i}^m)
+\oplus\thb^{D+\sum_i\nu_iG}.
+\end{equation}
+Here the bundles are the full extensions of
+Lemma~\ref{lem:sweepbundle}, or the old full bundles on
+ordinary parallel spheres when \(G=M\).
+Freeze every zero-cost factor at a point outside its tube.
+
+Let \(z_i\) generate \(H^{2d}(S^{2d};\Z)\) on factor \(i\),
+and put \(c_d=(-1)^{d-1}(d-1)!\).
+The total Chern class of the complement in
+\eqref{eq:orderedfull} is
+\begin{equation}\hypertarget{eq:chernproduct}{}\label{eq:chernproduct}
+\prod_i\bigl(1+c_d\nu_i(l_i-k_i)z_i\bigr).
+\end{equation}
+Its top product term is nonzero.
+If there are \(C'\) retained factors, the complement must
+have rank at least \(dC'\).
+Since its rank is \(D-B+\sum_i\nu_iG\), this gives
+\begin{equation}\hypertarget{eq:orderedlower}{}\label{eq:orderedlower}
+D-B\geq\sum_i(d-\nu_iG)_+.
+\end{equation}
+If no factors are retained, placing every coordinate outside
+the tube gives \(D\geq B\).
+This proves the ordered-cutoff part of Theorem~\ref{thm:finite}.
+
+\section{Protected minimum frames and exposed source regions}
+
+The reverse cutoff order produces a different obstruction.
+We first isolate its angular form.
+
+\begin{lemma}[Protected minimum frame]\hypertarget{lem:protected}{}\label{lem:protected}
+For one angular profile, a sufficiently small source cutoff
+admits a diagonal switch \(P\) and a map \(J\) such that
+\(P=1\) near the north pole, \(P\) maps full sections into
+the cutoff module, and
+\[
+J(1-P):E_k^m\longrightarrow\thb^{m-\mu}
+\]
+is globally continuous and satisfies
+\(\|J(1-P)\xi\|=\|(1-P)\xi\|\) for every fiber vector.
+The cutoff can be chosen independently of multiplicity.
+\end{lemma}
+
+\begin{proof}
+At each event choose \(\mu\) coordinates in its actual
+active set and keep this coordinate frame constant on a
+small event collar.
+On every intervening closed band, all band-active coordinates
+are uniformly positive. Connect the two chosen frames by a
+path in the connected Stiefel manifold
+\(V_\mu(\C^{r_i})\) of that band's active space.
+Make analogous choices near both poles, constant in south
+coordinates near the north end.
+This gives a latitude-dependent orthonormal frame \(u(t)\)
+in the active source space for \(t<1\).
+Choose the finitely many collars and paths \emph{before}
+choosing a cutoff \(\eps\).
+Compactness then gives one \(\eps>0\) such that all
+coordinates used by the frame have eigenvalue at least
+\(2\eps\).
+
+Complete \(u(t)\) to a continuous unitary \(Q(t)\in U(m)\)
+on the latitude interval, constant near its ends.
+The completion exists by path lifting for
+\(U(m)\to V_\mu(\C^m)\).
+Let \(J\) be the last \(m-\mu\) rows of \(Q^*\), an
+isometry from \(u(t)^\perp\) to \(\C^{m-\mu}\).
+Choose \(p\in C([0,1],[0,1])\) with \(p=0\) on
+\([0,\eps]\) and \(p=1\) on \([2\eps,1]\), and set
+\(P=p(a_k)\).
+Then \(Pu=u\), so \(\operatorname{ran}(1-P)\subseteq u^\perp\).
+The map \(J(1-P)\) vanishes near the north pole and hence
+extends there by zero.
+Neither \(u\) nor its completion is required to extend
+as a full frame across that pole.
+Repeating the construction repeats the eigenvalues and
+frames, without changing the allowed cutoff.
+\end{proof}
+
+Suppose a cutoff of \(H_{a_k}\oplus\thb^B\) embeds in
+\(\thb^D\) by \(\Phi\). Set \(P=1\) on the free source.
+The protected-frame repair is
+\begin{equation}\hypertarget{eq:protectedmap}{}\label{eq:protectedmap}
+\xi\longmapsto(\Phi P\xi,J(1-P)\xi).
+\end{equation}
+It injects \(E_k^m\oplus\thb^B\) into
+\(\thb^{D+m-\mu}\), because
+\begin{equation}\hypertarget{eq:normestimate}{}\label{eq:normestimate}
+\|\Phi P\xi\|^2+\|J(1-P)\xi\|^2
+=\|P\xi\|^2+\|(1-P)\xi\|^2
+\geq\tfrac12\|\xi\|^2.
+\end{equation}
+For \(k\ne0\), its complement has rank \(D-B-\mu\)
+and nonzero degree-\(2d\) Chern class.
+Thus \(D-B\geq d+\mu\); the full-rank north fiber also
+forces \(D-B\geq m\).
+
+For independent factors of multiplicities \(\nu_i\), use
+separate buffers of ranks \(\nu_i(m-\mu)\).
+They are orthogonal to the original target and to one another,
+so \eqref{eq:normestimate} works with one arbitrary
+embedding \(\Phi\) of the entire source sum.
+Retain the factors with \(k_i\ne0\) and
+\(d+\nu_i\mu>\nu_i m\).
+Freeze every other factor at its full-rank north point,
+adding \(\nu_i m\) to the free source rank.
+On the retained product the complement has rank
+\(D-B'-\sum_i\nu_i\mu\), and its nonzero product Chern
+class forces that rank to be at least \(d\) times the
+number of retained factors.
+Consequently the exact free-target product cost is
+\begin{equation}\hypertarget{eq:freeproduct}{}\label{eq:freeproduct}
+\sum_i f_{k_i,\nu_i},\qquad
+f_{k,\nu}=\begin{cases}
+\nu m,&k=0,\\
+\max\{\nu m,d+\nu\mu\},&k\ne0.
+\end{cases}
+\end{equation}
+Lemma~\ref{lem:angularupper} gives the matching upper bound.
+
+Now let \(e<t\). Choose a parallel normal sphere at
+\(e<h_*\leq t\).
+The target \(A_{l,t}\) is identically zero there.
+The source has angular cutoff level \(e/h_*<1\), whose
+support profile is carried to the original one by the
+latitude homeomorphism of Lemma~\ref{lem:transport}.
+Its full index, full rank, and minimum rank are still
+\(k,m,\mu\).
+A further sufficiently small source cutoff keeps that
+profile. Applying \eqref{eq:freeproduct} on the exposed
+spheres proves the reverse-cutoff lower bound.
+The transported free-target embeddings give equality.
+The target index \(l\) has no effect in this regime.
+
+\section{Combining the regimes}
+
+We finish the proof of Theorem~\ref{thm:finite} for a product
+which mixes ordered and reverse cutoff pairs.
+For the upper bound, apply Lemma~\ref{lem:transport} jointly
+to each repeated coordinate and take the direct sum.
+Map \(\thb^B\) identically into the target free summand.
+Condition \eqref{eq:finitecondition} supplies every required
+additional free direction.
+
+For necessity, retain only ordered factors of positive cost;
+freeze the other ordered factors outside their tubes.
+For reverse-cutoff factors use exposed normal spheres,
+retain only those with nonzero source index and
+\(d+\nu_i\mu>\nu_i m\), and freeze the others at their
+exposed full-rank north points.
+The latter contribute \(\nu_i m\) to a new free source
+rank \(B'\).
+Choose all finite collars, protected frames, and sweep
+windows first, then one source cutoff small enough for
+every construction.
+
+Combine the switches in a block diagonal \(P\).
+Let \(J_{\mathrm{ord}}\) and \(L_{\mathrm{ord}}\) be the
+ordered-factor identities and recorders, and let
+\(J_{\mathrm{free}}\) be the protected-frame maps into
+separate new free buffers.
+The full repair is
+\begin{equation}\hypertarget{eq:combinedrepair}{}\label{eq:combinedrepair}
+\xi\longmapsto
+\bigl(\Phi P\xi+J_{\mathrm{ord}}(1-P)\xi,
+      L_{\mathrm{ord}}\xi,
+      J_{\mathrm{free}}(1-P)\xi\bigr).
+\end{equation}
+In its kernel the protected buffers force \((1-P)\xi=0\)
+on every exposed factor.
+The recorder equation eliminates every ordered coordinate
+which is target-active with switch below one.
+The remaining ordered identities land in target-inactive
+coordinates and are orthogonal to \(\Phi P\xi\), including
+the images of all exposed and free source vectors.
+Thus \eqref{eq:combinedrepair} is injective.
+
+Its complement rank is
+\begin{equation}\hypertarget{eq:combinedrank}{}\label{eq:combinedrank}
+D-B'+\sum_{\mathrm{ordered}}\nu_iG
+       -\sum_{\mathrm{exposed}}\nu_i\mu.
+\end{equation}
+Each retained ordered factor has nonzero Bott difference
+\(l_i-k_i\); each retained exposed factor has nonzero
+difference \(-k_i\) from source to the zero target.
+Their product Chern class is nonzero in index \(d\) times
+the total number of retained factors.
+Applying the rank bound to \eqref{eq:combinedrank} yields
+precisely the sum in \eqref{eq:finitecondition}.
+If no topological factors remain, the same statement is
+the pointwise rank bound on the chosen frozen fiber.
+This completes the proof.
+
+\section{Order in repeated-coordinate diagonal limits}
+
+Fix a stage \(A_i=M_r(C(X))\) in an injective unital
+diagonal AH system with simple limit \(A\) and matrix sizes
+tending to infinity.
+Write \(r_j=rM_j\).
+Assume that, viewed from this fixed stage, each later base
+is a product of copies of \(X\), and every nonconstant
+eigenvalue map is a whole-\(X\) coordinate projection.
+Distinct coordinate projections are independent; write
+\(\nu_{j,1},\ldots,\nu_{j,C_j}\) for their multiplicities.
+All other eigenvalue maps are constant.
+Put \(N_j=\sum_s\nu_{j,s}\), and assume the limits
+\begin{equation}\hypertarget{eq:densities}{}\label{eq:densities}
+\begin{gathered}
+\eta=\lim_j\frac{N_j}{M_j}>0,\qquad
+\zeta=\lim_j\frac{C_j}{M_j},\\
+\gamma_\nu=\lim_j
+ \frac{\#\{s:\nu_{j,s}=\nu\}}{M_j}\quad(1\leq\nu<d)
+\end{gathered}
+\end{equation}
+exist.
+They exist automatically in ordinary towers whose
+successive nonconstant maps are repeated independent
+whole-stage coordinate projections: the normalized total
+and distinct nonconstant counts decrease, and for each
+fixed \(K\) the normalized number of distinct coordinates
+with weight at most \(K\) decreases.
+Indeed, each old weight is multiplied by a positive
+integer on a new nonconstant branch, while the normalized
+number of descendants is at most the old normalized count.
+Differences of the convergent cumulative counts give each
+\(\gamma_\nu\).
+
+Define
+\begin{equation}\hypertarget{eq:alpha}{}\label{eq:alpha}
+\alpha_0=d\zeta,\qquad
+\alpha_L=\sum_{\nu L<d}(d-\nu L)\gamma_\nu
+\quad(1\leq L<d),\qquad
+\alpha_L=0\quad(L\geq d).
+\end{equation}
+Set
+\begin{equation}\hypertarget{eq:HF}{}\label{eq:HF}
+H(k,l)=\begin{cases}0,&k=l,\\\alpha_G,&k\ne l,\end{cases}
+\qquad
+F(k)=\begin{cases}
+\eta m,&k=0,\\
+\eta m+\alpha_{m-\mu},&k\ne0.
+\end{cases}
+\end{equation}
+These are the normalized limits of the corresponding
+finite sums in \eqref{eq:cost}, since
+\[
+\max\{\nu m,d+\nu\mu\}
+=\nu m+(d-\nu(m-\mu))_+.
+\]
+For cutoff pairs write
+\begin{equation}\hypertarget{eq:Hregimes}{}\label{eq:Hregimes}
+H_{e,t}(k,l)=\begin{cases}H(k,l),&e\geq t,\\F(k),&e<t,
+\end{cases}
+\quad
+H^+_{e,t}(k,l)=\begin{cases}H(k,l),&e>t,\\F(k),&e\leq t.
+\end{cases}
+\end{equation}
+
+Let \(\sigma_j\) be the normalized counting measure of
+constant eigenvalue values in \(X\).
+An old constant branch is repeated by every later branch
+with unchanged normalized mass; new constant branches add
+mass. Hence
+\begin{equation}\hypertarget{eq:sigma}{}\label{eq:sigma}
+\sigma_j\uparrow\sigma,\qquad
+\sigma(X)=1-\eta,\qquad
+\|\sigma-\sigma_j\|\longrightarrow0.
+\end{equation}
+The measure \(\sigma\) has full support.
+To see this, suppose a proper nonempty open set is missed
+by every constant branch and choose a nonzero scalar
+function supported there.
+At every later stage put all independent coordinate values
+outside its support. The image then has a zero fiber.
+Its nonzero image in the simple limit is full, so a finite
+sum of conjugates dominates a positive multiple of the unit.
+Approximate those conjugating elements at a sufficiently
+late stage; the same strict domination there contradicts
+the zero fiber.
+
+Define the point-evaluation rank mass
+\begin{equation}\hypertarget{eq:p}{}\label{eq:p}
+p(e)=\int_X\rk(A_{k,e}(x))\,d\sigma(x)
+=\sum_{a=1}^m\sigma\{h\lambda_a>e\}.
+\end{equation}
+It is independent of \(k\).
+For every \(e<1\) and every sufficiently small \(\eps>0\),
+\begin{equation}\hypertarget{eq:strictloss}{}\label{eq:strictloss}
+p(e+\eps)<p(e),\qquad
+\lim_{\eps\downarrow0}p(e+\eps)=p(e).
+\end{equation}
+The strict loss follows from a northern angular neighborhood
+where all \(\lambda_a=1\) and an open normal annulus with
+\(e<h<e+\eps\), which has positive \(\sigma\)-mass.
+The limit is monotone convergence of strict-superlevel
+rank functions.
+
+Let \(u=[1_A]\), \(\Lambda=\bigcup_jr_j^{-1}\Z\), and
+for \(a>0\) put
+\[
+\beta_a=\sup\{qu:q\in\Lambda,\ 0\leq q<a\},
+\qquad\beta_0=0.
+\]
+The group \(\Lambda\) is dense because \(r_j\to\infty\).
+Write
+\[
+x_{k,e}=[\phi_{i,\infty}(A_{k,e})],\qquad
+X(k,e,a)=x_{k,e}+\beta_a.
+\]
+
+\begin{theorem}[Exact limit order and ambient way-below]
+\hypertarget{thm:limit}{}\label{thm:limit}
+For \(a,b\geq0\), \(k,l\in\Z\), and \(0\leq e,t<1\),
+\begin{equation}\hypertarget{eq:limitorder}{}\label{eq:limitorder}
+X(k,e,a)\leq X(l,t,b)
+\quad\Longleftrightarrow\quad
+r(b-a)+p(t)-p(e)\geq H_{e,t}(k,l).
+\end{equation}
+Every equality endpoint in this criterion is attained.
+The way-below relation in the full ambient \(\Cu(A)\) is
+\begin{equation}\hypertarget{eq:limitwb}{}\label{eq:limitwb}
+X(k,e,a)\ll X(l,t,b)
+\quad\Longleftrightarrow\quad
+r(b-a)+p(t)-p(e)>H^+_{e,t}(k,l).
+\end{equation}
+The fixed profile is nonzero, so the targets here are
+nonzero. If a separate zero class is adjoined, the usual
+relation \(0\ll0\) is retained.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the comparison in \eqref{eq:limitorder}
+holds.
+Fix a sufficiently small \(\eps>0\), and choose
+\(a'\in\Lambda\) with \(0\leq a'<a\), using \(a'=0\)
+if \(a=0\).
+If \(e<t\), require \(\eps<t-e\).
+The source with cutoff \(e+\eps/2\), together with the
+compact scalar projection \(a'u\), is way below the
+original source.
+Use the increasing scalar supremum in the target to choose
+a scalar projection \(b'u\), with \(b'\leq b\), for
+which that smaller source is below \(x_{l,t}+b'u\).
+Continuity of \(\Cu\) for inductive limits \cite{CEI}
+reflects the source with cutoff \(e+\eps\) to some finite
+stage with this cutoff fixed: the intervening cutoff
+\(e+\eps/2\) supplies the compact-containment margin.
+Every later stage inherits the comparison.
+
+At stage \(j\), the constant matrix blocks have free
+module ranks equal to their ordinary matrix ranks.
+Together with the scalar projections, their net free
+budget, divided by \(M_j\), is
+\begin{equation}\hypertarget{eq:finitebudget}{}\label{eq:finitebudget}
+r(b'-a')+
+\int_X\bigl(\rk(A_{l,t})-
+                 \rk(A_{k,e+\eps})\bigr)\,d\sigma_j.
+\end{equation}
+Theorem~\ref{thm:finite} bounds this below by the normalized
+sum of the independent-coordinate costs.
+Our choice of \(\eps\) leaves the cutoff regime unchanged,
+so that cost sum tends to \(H_{e,t}(k,l)\).
+Let \(j\to\infty\), use \(b'\leq b\), and then let
+\(\eps\downarrow0\) and \(a'\uparrow a\).
+Equations \eqref{eq:sigma} and \eqref{eq:strictloss} give
+the required numerical inequality.
+
+Conversely, suppose that numerical inequality holds.
+Choose a cofinal family of sufficiently small positive
+source cutoffs \(\eps\), retaining the original cutoff
+regime, and scalar projections \(a'u\) as above.
+The strict loss \(p(e)-p(e+\eps)>0\) supplies a positive
+extra budget even when \eqref{eq:limitorder} is an equality.
+If \(b>0\), choose \(b'\in\Lambda\), \(b'<b\), close
+enough to \(b\) to retain that margin; if \(b=0\), use
+\(b'=0\).
+For all sufficiently late stages, convergence of
+\eqref{eq:finitebudget} and of the finite cost sums makes
+the actual integer free budget at least the required
+integer cost.
+Theorem~\ref{thm:finite} then compares the chosen source
+cutoff plus \(a'u\) to the target plus \(b'u\).
+Take the supremum over source cutoffs and scalar projections.
+This proves \eqref{eq:limitorder}, including its endpoints.
+
+For the way-below relation choose \(t_n\downarrow t\)
+strictly, with \(t_n<1\), and \(b_n\uparrow b\), with
+\(b_n<b\) when \(b>0\), and \(b_n=0\) when \(b=0\).
+Then \(X(l,t_n,b_n)\ll X(l,t,b)\), and these classes
+have supremum \(X(l,t,b)\).
+The field part is a positive spectral cutoff.
+For the scalar part choose a compact scalar projection
+strictly between \(b_n\) and \(b\).
+
+If \(e>t\), the cost of comparing to these approximants
+eventually is \(H(k,l)\); if \(e\leq t\), it always is
+\(F(k)\).
+This is exactly \(H^+_{e,t}\).
+Comparison with one sufficiently late target approximant
+forces strict inequality in \eqref{eq:limitwb}, because
+\(p(t_n)<p(t)\) and the scalar target contribution does
+not increase.
+Conversely, a strict margin survives for a sufficiently
+close target approximant by \eqref{eq:strictloss} and
+\(b_n\uparrow b\).
+Apply \eqref{eq:limitorder} to that approximant to obtain
+the desired ambient way-below relation.
+\end{proof}
+
+\section{A localization and stabilization contrast}
+
+Take \(d=m=3\) and a profile with successive ranks
+\begin{equation}\hypertarget{eq:example}{}\label{eq:example}
+(3,0,1,2,3).
+\end{equation}
+Its event sizes are \((3,1,1,1)\), its northward minimum
+ranks are \((0,1,2,3)\), and hence
+\(\mu=0\), \(G=1\), and \(M=3\).
+For distinct indices the localized same-cutoff cost of
+one coordinate repeated \(\nu\) times is
+\[
+(3-\nu)_+.
+\]
+In particular, \(C\) unrepeated independent coordinates
+have exact cost \(2C\), unchanged by any common global
+free summand.
+
+On the sphere itself, add a common free rank-three module.
+The resulting profile has ranks \((6,3,4,5,6)\), the same
+event sizes, and effective size three.
+The construction of Lemma~\ref{lem:angularupper}, with
+\(q=0\), gives an isometric embedding between the two
+equal-rank modules in either direction; in fact each such
+map is onto.
+To justify the last assertion, its image is closed, its
+fiber map is onto at every point, and local approximation
+of sections followed by a partition of unity makes that
+image dense.
+Thus
+\begin{equation}\hypertarget{eq:sphereiso}{}\label{eq:sphereiso}
+H_{a_k}\oplus\thb^3\cong H_{a_l}\oplus\thb^3
+\qquad\text{on }S^6.
+\end{equation}
+On a product of any number of independent spheres the
+same rank-three free summand can be reused successively
+in \eqref{eq:sphereiso}, giving an isomorphism of the two
+whole sums after that common summand.
+This reuse is the elementary shared-stabilization argument;
+the content of Theorem~\ref{thm:finite} is that it cannot
+be localized through the normal zero boundary while
+preserving its free columns.
+
+In the diagonal limit of Section~7, distinct labels at the
+same normal cutoff satisfy
+\begin{equation}\hypertarget{eq:examplelimit}{}\label{eq:examplelimit}
+x_{k,e}\leq x_{l,e}+\beta_a
+\quad\Longleftrightarrow\quad
+ra\geq2\gamma_1+\gamma_2.
+\end{equation}
+For unrepeated coordinate maps this threshold is
+\(ra\geq2\eta\).
+The order endpoint is attained, whereas the ambient
+way-below relation uses the reverse-cutoff cost at
+\(e=t\), as stated in \eqref{eq:limitwb}.
+
+The paper computes all cutoff orders for one fixed regular
+pure-event profile, including independent coordinates,
+coordinate multiplicities, and global free source summands.
+Different profiles and sums with several normal cutoffs
+on the same coordinate lead to a simultaneous angular and
+normal compatibility problem.
+Pointwise or one-dimensional slice comparisons alone do
+not settle that problem.
+No completion of the displayed family to the whole
+\(\Cu\)-semigroup is asserted, and the general computations
+asked for in Gardella--Perera Problems~16.1--16.2 remain
+beyond the present theorem \cite{GP}.
+
+\begin{thebibliography}{9}
+
+\bibitem{CEI}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for \(C^*\)-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{DupreI}
+M.~J.~Dupr\'e, \emph{Classifying Hilbert bundles. I},
+J. Funct. Anal. \textbf{15} (1974), 244--278.
+\href{https://doi.org/10.1016/0022-1236(74)90035-4}
+{doi:10.1016/0022-1236(74)90035-4}.
+
+\bibitem{DupreII}
+M.~J.~Dupr\'e, \emph{Classifying Hilbert bundles. II},
+J. Funct. Anal. \textbf{22} (1976), 295--322.
+\href{https://doi.org/10.1016/0022-1236(76)90014-8}
+{doi:10.1016/0022-1236(76)90014-8}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of \(C^*\)-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{Hatcher}
+A.~Hatcher, \emph{Vector Bundles and K-Theory},
+version 2.2, November 2017.
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{RT}
+L.~Robert and A.~Tikuisis,
+\emph{Hilbert \(C^*\)-modules over a commutative \(C^*\)-algebra},
+Proc. Lond. Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,901 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.12em}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\JS}{\mathcal Z}
+\newcommand{\sft}{\mathrm s}
+\newcommand{\cpt}{\mathrm c}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\id}{\operatorname{id}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={A tensor flip: the full dynamical Cuntz quotient and crossed-product comparison}}
+\title{A tensor flip: the full dynamical Cuntz quotient\\
+and crossed-product comparison}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an outer involution on a unital simple separable nuclear
+finite Jiang--Su stable C*-algebra and compute its raw dynamical Cuntz
+quotient, the full Cuntz semigroup of its crossed product, and every
+fiber and every omitted class of the canonical comparison map.
+The raw quotient is complete. The comparison map is an isomorphism
+on the soft part, while its compact fibers are finite and have
+unbounded cardinality. The crossed product has a three-vertex trace
+simplex, $K_0\cong\Z^5$, and a two-dimensional trace kernel that is
+retained explicitly in the projection coordinates.
+The calculation uses Izumi's equivariant tensor-flip theorem with a
+specified positive $K$-theory basis, together with a direct trace
+extension argument and an elementary orbit-monoid calculation.
+For the induced interval action, we also compute the entire
+crossed-product Cuntz semigroup and exhibit a compact-valued step
+function that has pointwise source lifts but no global lower
+semicontinuous source lift. It is nevertheless the image of a
+specific element in the completed dynamical quotient.
+\end{abstract}
+
+\section{Statement and conventions}
+
+For a group action on a $\Cu$-semigroup $S$, write $S/G$ for the raw
+dynamical $\mathrm W$-quotient of Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}, and $\gamma(S/G)$ for its completion.
+This quotient imposes additive orbit relations, order, and the
+appropriate approximation closure; it is not the set of individual
+orbits. An invariant $\Cu$-morphism into a $\Cu$-semigroup factors
+through the raw quotient and then its completion
+\cite[Sections 8--10]{BPWZ}. We use this property to exclude extra
+relations, and construct all required comparisons directly.
+
+We identify the zero elements when writing a compact part and a soft
+part as a disjoint union. Strict inequalities between vectors mean
+strict inequalities in every coordinate. For a compact element $p$,
+its rank vector will be denoted $r(p)$; a soft vector is its own rank
+vector. These conventions do not identify different compact classes
+with equal ranks.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There are a unital simple separable nuclear stably finite
+$\JS$-stable C*-algebra $B$ and an outer automorphism $\beta$ with
+$\beta^2=\id$ having the following properties.
+
+The raw quotient $\Cu(B)/C_2$ is complete and is the explicit
+$\Cu$-semigroup $H$ in Definition~\ref{def:H}. Its soft part is
+$\{0\}\cup(0,\infty]^3$. Its compact labels have ranks $(a,s,d)$,
+where $a,d\ge1$ and $s\ge2$ are integers. At a fixed rank, there
+are $\lfloor s/2\rfloor$ labels if $\min(a,d)=1$; if $a,d\ge2$,
+there is one label for $s=2,3$ and two labels for $s\ge4$.
+
+Put $E=B\rtimes_\beta C_2$. This algebra is simple, nuclear,
+stably finite, and $\JS$-stable. In an explicit integral basis,
+\[
+ K_0(E)=\Z^5,\qquad K_1(E)=0,\qquad
+ [1_E]=(1,1,1,1,2).
+\]
+For $g=(r_+,r_-,s_+,s_-,t)$ set
+\[
+ \ell(g)=(r_++r_-,t,s_++s_-),\qquad
+ P_E=\{0\}\cup\{g\in\Z^5:\ell(g)>0\}.
+\]
+Then
+\[
+ \Cu(E)=P_E\sqcup\bigl(\{0\}\cup(0,\infty]^3_{\sft}\bigr),
+\]
+with the full compact--soft operations described in
+Theorem~\ref{thm:target}.
+
+The canonical comparison map
+$\kappa:H\to\Cu(E)$ is
+\begin{align*}
+ \kappa(c)&=(a,a,d,d,s)
+ &&\text{for every compact label }c\text{ of rank }(a,s,d),\\
+ \kappa((a,s,d)_{\sft})&=(2a,s,2d)_{\sft}.
+\end{align*}
+Its soft restriction is an isomorphism onto the entire soft part.
+Its compact range is exactly
+\[
+ \{(a,a,d,d,s):a,d\ge1,\ s\ge2\},
+\]
+and its compact fibers have precisely the cardinalities stated above.
+There are no fibers mixing compact and soft elements.
+\end{theorem}
+
+The $K$-group calculation is an application of Izumi's established
+tensor-flip method \cite{Izumi}. General failures of injectivity and
+surjectivity for the dynamical-to-crossed-product comparison map
+were already established by Asadi-Vasfi--Phillips
+\cite[Section 3]{AVP}. The point here is the simultaneous full
+computation, including the raw quotient, its intrinsic way-below
+relation, the trace-zero projection coordinates, the exact compact
+range, and all fiber sizes. We make no separate general novelty
+claim for noninjectivity or nonsurjectivity alone.
+
+\section{The algebra and its trace simplex}
+
+Consider the scaled ordered group
+\[
+ G_0=\Z^2,\qquad G_0^+=\{0\}\cup\Z_{>0}^2,
+ \qquad u=(1,1).
+\]
+It is simple and weakly unperforated, and its state space is the
+interval with coordinate evaluations as endpoints. The range theorem
+of Elliott--Gong--Lin--Niu \cite[Theorem 2.8]{EGLN} gives a unital
+simple separable nuclear finite $\JS$-stable algebra $A_{00}$ with
+this scaled ordered $K_0$, with $K_1(A_{00})=0$, and with the trace
+interval paired identically with the state interval. The theorem
+realizes the algebra as an inductive limit of subhomogeneous
+algebras, so it is in the bootstrap class. No Riesz interpolation
+assumption on $G_0$ is being made.
+
+Let
+\[
+ D_0=\bigotimes_{j\in\Z}\JS,\qquad
+ A_0=A_{00}\otimes D_0,
+\]
+and define
+\begin{equation}\hypertarget{eq:algebras}{}\label{eq:algebras}
+ B=(A_0\otimes A_0)\otimes\JS,\qquad
+ \beta=\operatorname{flip}_{A_0}\otimes\id_{\JS},\qquad
+ E=B\rtimes_\beta C_2.
+\end{equation}
+The infinite tensor power $D_0$ is isomorphic to $\JS$; it has a
+unique trace, and the natural unital tensor maps preserve $K$-theory.
+These are standard Jiang--Su properties
+\cite{JS,CGSTW}. Thus $A_0$ has the stated invariant of $A_{00}$.
+The final fixed tensor factor in \eqref{eq:algebras} gives
+\begin{equation}\hypertarget{eq:fixedZ}{}\label{eq:fixedZ}
+ E\cong\bigl((A_0\otimes A_0)\rtimes_{\mathrm{flip}}C_2\bigr)
+ \otimes\JS,
+\end{equation}
+so $E$ is $\JS$-stable directly.
+
+Schochet's natural K\"unneth theorem
+\cite[Theorem 2.14]{Schochet} gives
+\[
+ K_0(B)=\Z^4,\qquad K_1(B)=0,
+ \qquad [1_B]=(1,1,1,1).
+\]
+We order the coordinates as $(11,12,21,22)$. The automorphism
+$\beta_*$ fixes coordinates $11,22$ and interchanges $12,21$.
+In particular, $\beta$ is outer. Since $B$ is simple, the outer-action
+simplicity theorem \cite[Theorem 3.1]{Kishimoto} makes $E$ simple.
+It is nuclear because the acting group is finite. The canonical
+extensions of invariant faithful traces show that $E$ is stably
+finite. R\o rdam's theorem \cite[Theorem 6.7]{Rordam} gives stable
+rank one for both $B$ and $E$.
+
+\begin{lemma}\hypertarget{lem:tracesB}{}\label{lem:tracesB}
+The extreme traces of $B$ are exactly the four product traces
+$\tau_{ij}$, $i,j\in\{1,2\}$. Their pairing with $K_0(B)$ is
+coordinate evaluation. The invariant trace simplex has vertices
+\[
+ \tau_L=\tau_{11},\qquad
+ \tau_M=\tfrac12(\tau_{12}+\tau_{21}),\qquad
+ \tau_R=\tau_{22}.
+\]
+\end{lemma}
+
+\begin{proof}
+The two endpoint traces $\tau_1,\tau_2$ of $A_0$ are linearly
+independent, and every positive tracial functional on $A_0$ is a
+unique nonnegative linear combination of them. If $\tau$ is a trace
+on $A_0\otimes A_0$, then, for $b\ge0$, the functional
+$a\mapsto\tau(a\otimes b)$ has the form
+\[
+ \tau(a\otimes b)=\tau_1(a)\lambda_1(b)+\tau_2(a)\lambda_2(b),
+ \qquad \lambda_i(b)\ge0.
+\]
+Uniqueness of coefficients makes each $\lambda_i$ additive and
+homogeneous on the positive cone, hence a positive linear
+functional. Traciality in the second variable makes each
+$\lambda_i$ tracial. Decomposing them in $\tau_1,\tau_2$ proves that
+$\tau$ is a convex combination of the four product traces. Their
+coordinate $K_0$ pairings prove linear independence. The uniquely
+traced fixed factor $\JS$ introduces no additional traces, by the
+same coefficient argument. Naturality of the K\"unneth pairing gives
+the asserted coordinates, and the flip gives the invariant simplex.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:traceextension}{}\label{prop:traceextension}
+Restriction is an affine homeomorphism
+\[
+ T(E)\longrightarrow T(B)^\beta.
+\]
+Every trace on $E$ is the canonical extension of its restriction.
+\end{proposition}
+
+\begin{proof}
+Let $U$ be the canonical order-two implementing unitary, let
+$\mu\in T(E)$, and put $\tau=\mu|_B$. Choose a nonscalar unitary
+$v\in\JS$, and let
+$\theta=|\tau_{\JS}(v)|^2<1$. The strict inequality follows from
+faithfulness of the unique trace and equality in Cauchy--Schwarz.
+Let $v_j$ be the copy of $v$ in the left $D_0$ factor at site $j$,
+and let $v'_j=\beta(v_j)$ be its copy in the right factor.
+
+For an element $a$ with finite $D_0$ support, take sites outside
+that support. Then $v_j$ commutes with $a$, so
+\[
+ \mu(aU)=\mu(v_j aUv_j^*)=\mu(a x_jU),
+ \qquad x_j=v_j(v'_j)^*.
+\]
+At every product extreme trace, and hence at every invariant trace,
+\[
+ \tau(x_j)=\theta,\qquad
+ \tau(x_j^*x_k)=\theta^2\quad(j\ne k).
+\]
+Consequently
+\[
+ \left\|N^{-1}\sum_{j=1}^N x_j-\theta1\right\|_{2,\tau}^2
+ =\frac{1-\theta^2}{N}.
+\]
+Cauchy--Schwarz for $\mu$ gives
+$\mu(aU)=\theta\mu(aU)$, so $\mu(aU)=0$. Finite-support density
+extends this to all $a\in B$. Thus $\mu=\tau\circ E_B$, where $E_B$
+is the conditional expectation. Conversely, an invariant trace
+extends in this way to a trace. Compactness gives the homeomorphism.
+\end{proof}
+
+The calculation applies to all convex combinations of the four
+product traces. It does not assume that an invariant trace itself
+is a product trace.
+
+\section{Integral projection coordinates for the crossed product}
+
+We need the K-theory isomorphism with specified generators, because
+an unspecified equivariant KK-equivalence would not determine the
+trace pairing or the inclusion map.
+
+\begin{lemma}\hypertarget{lem:naturalIzumi}{}\label{lem:naturalIzumi}
+Let $\varphi:C\to A$ be a KK-equivalent *-homomorphism between
+separable nuclear C*-algebras. Then its tensor square is an
+equivariant KK-equivalence for the literal tensor flips. In
+particular, the induced crossed-product map is a K-theory
+isomorphism.
+\end{lemma}
+
+\begin{proof}
+This is the specified-map form of the proof of
+Izumi \cite[Theorem 2.1]{Izumi}. After double suspension and
+stabilization, use the constant asymptotic morphism induced by
+$\varphi$ and a completely positive asymptotic inverse. Tensor
+each map and its inverse homotopies with itself. These tensor
+squares and homotopies are equivariant for the flips. The complex
+equivariant Bott equivalences used in that proof are natural for
+$\varphi$, so they remove the double suspensions without changing
+the specified equivariant class. Compact-factor flips are inner
+and are removed by the Hilbert-space flip. Descent gives the last
+assertion. Thus the result identifies the map induced by
+$\varphi\otimes\varphi$, not merely some equivariant equivalence.
+\end{proof}
+
+Let
+\[
+ a=(1,1),\qquad b=(1,2)
+\]
+be a positive integral basis of $K_0(A_0)$. Choose orthogonal
+projections $p_a,p_b$ representing these classes in $A_0\otimes\K$,
+with $p_a$ a rank-one matrix copy of $1_{A_0}$. The *-homomorphism
+\[
+ \varphi:\C^2\longrightarrow A_0\otimes\K
+\]
+defined by these projections is a KK-equivalence: its $K_0$ map is
+an integral isomorphism, both $K_1$ groups vanish, and the UCT
+has no Ext terms here.
+
+For $p\in M_k(A_0)$, let $F_k$ be the Hilbert-space flip on
+$\C^k\otimes\C^k$. In the corresponding stabilization of the
+crossed product, $W=F_kU$ implements the flip on the two matrix
+algebra factors together with the flip on $A_0\otimes A_0$.
+The projection $p\otimes p$ commutes with $W$. Put
+\[
+ P_\pm(p)=(p\otimes p)(1\pm W)/2.
+\]
+Write
+\[
+ a_\pm=[P_\pm(p_a)],\qquad b_\pm=[P_\pm(p_b)],
+ \qquad c=[p_a\otimes p_b].
+\]
+These classes are viewed in $K_0(E)$ using the last fixed $\JS$
+factor. Tensoring with its unit is a natural K-theory isomorphism.
+
+\begin{proposition}\hypertarget{prop:Kbasis}{}\label{prop:Kbasis}
+The classes $a_+,a_-,b_+,b_-,c$ form an integral basis of $K_0(E)$,
+and $K_1(E)=0$. The unit is $a_++a_-$. Their trace vectors, in the
+order $(\tau_L,\tau_M,\tau_R)$, are
+\[
+ a_\pm:\ (1/2,1/2,1/2),\qquad
+ b_\pm:\ (1/2,1,2),\qquad
+ c:\ (1,3/2,2).
+\]
+\end{proposition}
+
+\begin{proof}
+The algebra
+\[
+ (\C^2\otimes\C^2)\rtimes_{\mathrm{flip}}C_2
+ \cong\C^4\oplus M_2
+\]
+has four scalar minimal projections and one $M_2$ rank-one
+projection as its K-theory basis. By Lemma~\ref{lem:naturalIzumi},
+their images under $\varphi\otimes\varphi$ form an integral basis.
+After the explicit compact-factor flip identification these images
+are exactly $a_+,a_-,b_+,b_-,c$. The unit assertion uses the
+rank-one unit copy $p_a$.
+
+Proposition~\ref{prop:traceextension} kills every nonidentity
+Fourier coefficient, including matrix coefficients. Thus
+$P_\pm(p)$ has one half of the trace of $p\otimes p$.
+The coordinate traces of $a,b$ are $(1,1)$ and $(1,2)$.
+Taking products, and averaging the two middle product traces,
+gives the displayed values. These are computations on actual
+projections, not a trace pairing inferred from an abstract
+KK-equivalence.
+\end{proof}
+
+Define integral classes
+\begin{align}
+ x_{1+}&=3a_++a_-+b_--2c,&
+ x_{1-}&=a_++3a_-+b_+-2c,\hypertarget{eq:newbasis1}{}\label{eq:newbasis1}\\
+ x_{2+}&=a_-+b_+-c,&
+ x_{2-}&=a_++b_--c,\hypertarget{eq:newbasis2}{}\label{eq:newbasis2}\\
+ y&=3c-2(a_++a_-)-(b_++b_-).&&\hypertarget{eq:newbasis3}{}\label{eq:newbasis3}
+\end{align}
+They are not asserted to be positive classes. Their integral
+inverse relations are
+\begin{align*}
+ a_+&=x_{1+}+x_{2+}+y,&a_-&=x_{1-}+x_{2-}+y,\\
+ b_+&=x_{1+}+3x_{2+}+x_{2-}+2y,&
+ b_-&=x_{1-}+x_{2+}+3x_{2-}+2y,\\
+ c&=x_{1+}+x_{1-}+2x_{2+}+2x_{2-}+3y.&&
+\end{align*}
+Hence they form another integral basis. We use the coordinate order
+$(x_{1+},x_{1-},x_{2+},x_{2-},y)$ from now on.
+
+\begin{corollary}\hypertarget{cor:inclusion}{}\label{cor:inclusion}
+For $g=(r_+,r_-,s_+,s_-,t)\in K_0(E)$ the trace vector is
+$\ell(g)/2$, where $\ell(g)=(r_++r_-,t,s_++s_-)$. The unit is
+$(1,1,1,1,2)$. The inclusion $i:B\to E$ induces
+\begin{equation}\hypertarget{eq:inclusionK}{}\label{eq:inclusionK}
+ i_*(d_1,m,n,d_2)=(d_1,d_1,d_2,d_2,m+n).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The trace and unit formulas follow by substitution.
+To check the inclusion on K-theory itself, rather than only its
+trace values, let $e_1,e_2$ be the original coordinate basis of
+$K_0(A_0)$. Then $e_1=2a-b$ and $e_2=b-a$. The images of
+$a\otimes a$ and $b\otimes b$ are $a_++a_-$ and $b_++b_-$.
+The images of $a\otimes b$ and $b\otimes a$ are both $c$,
+since the implementing unitary interchanges them.
+Bilinearity and \eqref{eq:newbasis1}--\eqref{eq:newbasis3} give
+\[
+ i_*(e_1\otimes e_1)=x_{1+}+x_{1-},\quad
+ i_*(e_2\otimes e_2)=x_{2+}+x_{2-},\quad
+ i_*(e_1\otimes e_2)=i_*(e_2\otimes e_1)=y.
+\]
+This is \eqref{eq:inclusionK}.
+\end{proof}
+
+\section{The full Cuntz semigroups of source and target}
+
+For $n\ge1$, put
+\[
+ P_n=\{0\}\cup\Z_{>0}^{n},\qquad
+ D_n=\{0\}\cup(0,\infty]^{n}.
+\]
+The strict compact--soft semigroup $S_n=P_n\sqcup D_n$ has
+coordinate soft order and addition, ordinary compact addition,
+and
+\begin{equation}\hypertarget{eq:mixedSn}{}\label{eq:mixedSn}
+ p\le q\ \Longleftrightarrow\ p=q\text{ or }p<q,
+ \qquad d_{\sft}\le p\ \Longleftrightarrow\ d\le p,
+ \qquad p\le d_{\sft}\ \Longleftrightarrow\ p<d
+\end{equation}
+for nonzero compact $p,q$. A sum with a nonzero soft summand is
+soft with the numerical sum of coordinates.
+
+\begin{theorem}\hypertarget{thm:target}{}\label{thm:target}
+The natural coordinate models are
+\[
+ \Cu(B)\cong S_4,
+ \qquad
+ \Cu(E)\cong P_E\sqcup D_3,
+ \quad P_E=\{0\}\cup\{g\in\Z^5:\ell(g)>0\}.
+\]
+On $P_E$, addition is group addition and
+\[
+ g\le h\quad\Longleftrightarrow\quad
+ g=h\text{ or }\ell(g)<\ell(h).
+\]
+Soft coordinates in the target are twice the three tracial rank
+functions. Its mixed order and addition are
+\begin{align*}
+ d_{\sft}\le g&\ \Longleftrightarrow\ d\le\ell(g),&
+ g\le d_{\sft}&\ \Longleftrightarrow\ \ell(g)<d,\\
+ g+d_{\sft}&=(\ell(g)+d)_{\sft}.&&
+\end{align*}
+A supremum is compact exactly when the increasing sequence is
+eventually equal to that compact element. Otherwise the supremum
+is soft, with coordinatewise supremum of the rank vectors.
+For a compact target, way-below is the order below that target.
+For a soft target, a nonzero element is way below it exactly when
+its rank vector is finite and strictly smaller in every coordinate.
+Also $0\ll z$ for every $z$.
+\end{theorem}
+
+\begin{proof}
+For $B$, nonzero projections have strictly positive values at all
+four faithful extreme traces. Conversely, a class in $K_0(B)$
+with all four values strictly positive is represented as $[p]-[q]$;
+strict projection comparison in a simple finite $\JS$-stable
+algebra \cite[Corollary 4.10]{Rordam} gives $q\precsim p$.
+It is therefore a positive projection class. Thus $K_0(B)^+=P_4$.
+Stable rank one identifies its projection monoid with this cone.
+The same argument, using Corollary~\ref{cor:inclusion}, gives
+$K_0(E)^+=P_E$.
+
+Elliott--Robert--Santiago \cite[Corollary 6.8]{ERS} identifies the
+remaining Cuntz classes of each simple finite $\JS$-stable algebra
+with the strictly positive lower semicontinuous affine functions on
+its trace simplex, with the stated compact--soft order and addition.
+On a finite-vertex simplex these functions are determined by their
+positive extended values on the vertices. This gives $D_4,D_3$,
+with the indicated normalization for $D_3$.
+
+The supremum and way-below formulas follow directly from these
+orders. A nonstationary increasing compact sequence strictly
+increases all integral rank coordinates; if it has infinitely many
+compact changes, those coordinates diverge. If it eventually has
+soft terms, their coordinate suprema give the least upper bound.
+For a soft target, increasing finite vectors strictly below its
+coordinates approximate it; this proves both necessity and
+sufficiency of the finite strict-margin condition for way-below.
+\end{proof}
+
+The trace kernel of $K_0(E)$ is the free group generated by
+$x_{1+}-x_{1-}$ and $x_{2+}-x_{2-}$. At each fixed positive
+integral $\ell$-vector, the compact classes form an affine copy
+of $\Z^2$, consisting of pairwise incomparable elements.
+The full target calculation therefore retains information that a
+rank-only model would discard.
+
+\section{The raw quotient of the four-coordinate semigroup}
+
+Let $\sigma:S_4\to S_4$ interchange the two middle coordinates.
+The natural source identification in Theorem~\ref{thm:target}
+intertwines $\Cu(\beta)$ with $\sigma$.
+
+\begin{definition}\hypertarget{def:H}{}\label{def:H}
+The semigroup $H$ has soft part $D_3$, with coordinates $(a,s,d)$.
+Its nonzero compact labels have integer ranks $(a,s,d)$ with
+$a,d\ge1$ and $s\ge2$. If $\min(a,d)=1$, the labels at this
+rank are indexed by the unordered partitions $\{k,s-k\}$,
+$1\le k\le\lfloor s/2\rfloor$. If $a,d\ge2$, there is always
+a boundary label $A_{a,s,d}$, corresponding to $k=1$; for $s\ge4$
+there is also an interior label $B_{a,s,d}$, corresponding to every
+$k\ge2$.
+
+Different compact labels compare exactly when all three rank
+coordinates strictly increase. Each compact label equals only
+itself. Soft order is coordinate order, and
+\[
+ d_{\sft}\le c\ \Longleftrightarrow\ d\le r(c),
+ \qquad c\le d_{\sft}\ \Longleftrightarrow\ r(c)<d.
+\]
+Any two nonzero compact labels add to the interior label with
+the sum of their ranks. A sum with a nonzero soft term is soft
+with the numerical sum of ranks.
+\end{definition}
+
+\begin{lemma}\hypertarget{lem:HCu}{}\label{lem:HCu}
+These rules make $H$ a countably based $\Cu$-semigroup. Its
+supremum and way-below rules are the rank-vector rules of
+Theorem~\ref{thm:target}, with the compact labels left distinct.
+\end{lemma}
+
+\begin{proof}
+The interior label required for a sum always exists: its first
+and third ranks are at least two and its middle rank is at least
+four. Addition is associative and order preserving because it
+adds ranks and any sum of two nonzero compact labels is the
+specified interior label.
+
+An increasing compact sequence is either eventually constant or
+has infinitely many strict increases in each of three integral
+coordinates; in the latter case its soft supremum is
+$(\infty,\infty,\infty)$. Once soft terms are cofinal, the
+coordinatewise soft supremum is the least upper bound. If compact
+and soft terms alternate cofinally, the same rule applies: every
+compact term is followed by an element with strictly larger ranks,
+so it is below the soft coordinate supremum.
+
+The way-below rule for a compact target follows from its
+compactness. A soft target is approximated by finite strictly
+smaller positive rational vectors. These approximants show that
+way-below requires and is implied by a finite strict rank margin.
+They verify rapidly increasing approximation and countable
+basing. The rank margins are preserved by addition, and the
+supremum formulas commute with addition. These are (O1)--(O4).
+\end{proof}
+
+Define $\pi_4:S_4\to H$ by
+\begin{equation}\hypertarget{eq:pi4}{}\label{eq:pi4}
+ \begin{aligned}
+ \pi_4((a,m,n,d)_{\cpt})
+ &=\text{the label of rank }(a,m+n,d)\text{ with pair }\{m,n\},\\
+ \pi_4((a,u,v,d)_{\sft})&=(a,u+v,d)_{\sft}.
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\hypertarget{thm:rawH}{}\label{thm:rawH}
+The map $\pi_4$ induces isomorphisms, including auxiliary relations,
+\[
+ S_4/C_2\cong H\cong\gamma(S_4/C_2).
+\]
+In particular, this raw quotient is already complete.
+\end{theorem}
+
+\begin{proof}
+We first compute the ordinary additive orbit relations between
+compact elements. A vector with any coordinate equal to one is
+an additive atom. The only orbit move on an atom is the literal
+middle flip, so its unordered middle partition is retained.
+If all coordinates are at least two, then for $m\ge3,n\ge2$,
+\begin{align*}
+ (a,m,n,d)
+ &=(1,2,1,1)+(a-1,m-2,n-1,d-1)\\
+ &\sim(1,1,2,1)+(a-1,m-2,n-1,d-1)\\
+ &=(a,m-1,n+1,d).
+\end{align*}
+Repeated transfers and the whole middle flip connect every
+interior partition at fixed $(a,m+n,d)$. A move with nonzero
+context keeps every coordinate at least two, so it never connects
+an atom to an interior vector. The three rank coordinates are
+invariant. This gives exactly the compact labels of $H$.
+
+The map $\pi_4$ is an invariant $\Cu$-morphism. Addition and order
+follow from the definitions. For increasing suprema, if a compact
+image stabilizes, an increasing source sequence with that compact
+image has all four coordinates fixed and is eventually constant.
+All other suprema follow from coordinate sums, including infinite
+coordinates. Way-below is preserved by the finite strict-margin
+rules. Thus $\pi_4$ factors through the raw quotient, ruling out
+all additional identifications and comparisons not present in $H$.
+
+We now construct every comparison in $H$ in the raw quotient.
+Write $q:S_4\to S_4/C_2$. For a nonzero soft vector, half splitting
+and one flip give
+\begin{equation}\hypertarget{eq:balancing}{}\label{eq:balancing}
+ q((a,u,v,d)_{\sft})
+ =q((a,(u+v)/2,(u+v)/2,d)_{\sft}).
+\end{equation}
+This identity is valid for infinite coordinates as well.
+It realizes every equality and order relation between soft ranks.
+If a soft rank is below the rank of a compact label, it is below
+the balanced softification of a representative of that label;
+the softification itself is below the compact representative.
+If a compact rank is strictly below a soft rank, choose $\delta>0$
+so that $(1+\delta)$ times the compact rank is still below the
+soft rank. In $S_4$, a compact element is below
+$(1+\delta)$ times its softification. Equation~\eqref{eq:balancing}
+then gives the desired comparison. If two distinct compact labels
+have strictly ordered ranks, compare them through a soft rank
+strictly between them. Their equalities are the explicit orbit
+moves already constructed. Hence the raw quotient is
+order-isomorphic to $H$.
+
+It remains to compare auxiliary relations. Every element below
+a compact image is auxiliary-below it, since its source compact
+representative is way below itself. If $x$ has a finite rank
+strictly below a soft target $q(v)$, choose $v'\ll v$ with
+$r(x)<r(\pi_4(v'))$. The middle coordinate sum of such
+approximants can approach the target sum arbitrarily closely.
+Then $x\le q(v')\prec q(v)$. The reverse implication follows
+from the induced $\mathrm W$-morphism to $H$. Thus the raw
+auxiliary relation is exactly the intrinsic way-below relation
+of $H$, proving completeness.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:AO}{}\label{rem:AO}
+The quotient $H$ fails original almost algebraic order. The
+compact images of $(1,1,1,1)$ and $(2,1,2,2)$ have strictly
+ordered ranks $(1,2,1)<(2,3,2)$. An exact compact remainder
+would have middle rank one, which is unavailable; a nonzero soft
+remainder gives a soft sum. Since the lower element is compact,
+almost algebraic order would require such an exact remainder.
+This failure is compatible with completeness of the raw quotient.
+\end{remark}
+
+\section{The exact comparison map}
+
+\begin{theorem}\hypertarget{thm:kappa}{}\label{thm:kappa}
+Under the preceding identifications, the canonical map
+$\kappa:H\to\Cu(E)$ is
+\[
+ \kappa(c)=(a,a,d,d,s)
+ \quad\bigl(r(c)=(a,s,d)\bigr),\qquad
+ \kappa((a,s,d)_{\sft})=(2a,s,2d)_{\sft}.
+\]
+It has precisely the range and fibers in Theorem~\ref{thm:main}.
+\end{theorem}
+
+\begin{proof}
+The compact formula is \eqref{eq:inclusionK}. A $\Cu$-morphism
+preserves softness. Every nonzero compact target class has a
+finite strictly positive value at each faithful trace, so it
+cannot be soft: the softness inequality applied to the compact
+element itself would contradict that finite value. Therefore a
+nonzero soft source class has soft image. Its rank values at
+$\tau_L,\tau_M,\tau_R$ are $a,s/2,d$, giving the displayed
+target vector under the normalization by twice the trace ranks.
+
+The soft map is a coordinate rescaling and is an isomorphism onto
+$D_3$. The compact map depends only on $(a,s,d)$ and determines
+that triple uniquely. Every compact label at the triple occurs,
+and no others share its image. Definition~\ref{def:H} therefore
+gives the exact fiber sizes. Images of different types cannot
+coincide. This also describes every omitted compact class.
+\end{proof}
+
+In particular, both spectral projections $(1\pm U)/2$ are
+omitted. They have classes $a_\pm$ with $\ell$-vector $(1,1,1)$,
+whereas every nonzero compact image has first and third
+$\ell$-coordinates even and at least two. They are distinct
+projection classes, since $a_+-a_-$ is nonzero in the computed
+integral basis. More generally, even at a trace rank attained by
+the compact range, all its other trace-kernel translates are
+omitted.
+
+\section{The interval crossed product and a gluing obstruction}
+
+Put $I=[0,1]$, $A=C(I,B)$, and let $\alpha$ act pointwise by
+$\beta$. Since the interval action is trivial,
+\[
+ A\rtimes_\alpha C_2\cong C(I,E).
+\]
+
+\begin{corollary}\hypertarget{cor:intervalCu}{}\label{cor:intervalCu}
+There are natural identifications
+\[
+ \Cu(A)=\Lsc(I,S_4),\qquad
+ \Cu(A\rtimes_\alpha C_2)=\Lsc(I,\Cu(E)).
+\]
+Thus Theorem~\ref{thm:target} gives the entire Cuntz semigroup
+of this interval crossed product.
+\end{corollary}
+
+\begin{proof}
+Both fibers are separable, simple, of stable rank one, and have
+$K_1=0$. Hence every ideal of either fiber has zero $K_1$.
+The natural evaluation theorem of Antoine--Perera--Santiago
+\cite[Corollary 2.7]{APS} applies to each interval algebra.
+\end{proof}
+
+Here lower semicontinuity means that, whenever $z'\ll f(t)$,
+one has $z'\ll f(s)$ on a neighborhood of $t$. The operations
+in these function semigroups are pointwise.
+
+\begin{proposition}\hypertarget{prop:nolift}{}\label{prop:nolift}
+The compact-valued function $v\in\Lsc(I,\Cu(E))$ given by
+\begin{equation}\hypertarget{eq:step}{}\label{eq:step}
+ v(0)=(1,1,1,1,2),\qquad
+ v(t)=(2,2,2,2,3)\quad(t>0)
+\end{equation}
+belongs pointwise to the image of $\Cu(B)\to\Cu(E)$, but it has
+no global lift in $\Lsc(I,S_4)$. It is the image of a particular
+element of the completed dynamical quotient
+$\gamma(\Lsc(I,S_4)/C_2)$ which has no raw representative.
+\end{proposition}
+
+\begin{proof}
+The difference between the two compact values in
+\eqref{eq:step} is $(1,1,1,1,1)$ and has strictly positive
+$\ell$-vector. Hence $v$ is lower semicontinuous.
+Pointwise lifts are $p=(1,1,1,1)$ at zero and
+$q=(2,1,2,2)$ at positive points. Any source lift of a compact
+target value must be compact, as in the proof of
+Theorem~\ref{thm:kappa}. Formula~\eqref{eq:inclusionK} forces
+its value at zero to be $p$, and at every positive point to be
+either $q$ or $(2,2,1,2)$. Neither of these dominates $p$ in
+$S_4$, since one middle coordinate remains equal to one.
+Compactness of $p$ contradicts lower semicontinuity at zero.
+
+For completeness, we construct the asserted element in the
+completed dynamical quotient. Set, for $0<\lambda\le1$,
+\[
+ u_\lambda=1+\lambda/10-3\lambda^2/5,\quad
+ v_\lambda=1+\lambda/10+3\lambda^2/5,\quad
+ z_\lambda=1+\lambda/10,
+\]
+and define $w:[0,\infty)\to S_4$ by
+\[
+ w(0)=p_{\cpt},\qquad
+ w(\lambda)=(z_\lambda,u_\lambda,v_\lambda,z_\lambda)_{\sft}
+ \ (0<\lambda\le1),\qquad
+ w(\lambda)=q_{\cpt}\ \ (\lambda>1).
+\]
+This function is lower semicontinuous: near zero all four soft
+coordinates exceed one, and at $\lambda=1$ the soft value
+$(1.1,0.5,1.7,1.1)$ is below $q$. Put $g_n(t)=w(nt)$.
+We verify that their raw classes increase by an actual global
+one-flip comparison.
+
+For $r=(n+1)/n$ and $\lambda_0=1/r$, let
+\[
+ \delta(\lambda)=
+ \begin{cases}
+ \max\{u_\lambda-u_{r\lambda},0\},&0\le\lambda\le\lambda_0,\\
+ (u_{\lambda_0}-1/2)(1-\lambda)/(1-\lambda_0),
+       &\lambda_0\le\lambda\le1,\\
+ 0,&\lambda\ge1.
+ \end{cases}
+\]
+The expressions agree at $\lambda_0$, and $\delta$ is continuous,
+vanishes on an initial interval, and satisfies $0\le\delta\le2/5$.
+Where $\delta>0$, split $w(\lambda)=a(\lambda)+b(\lambda)$ as
+\begin{align*}
+ a(\lambda)&=(\delta,2\delta,\delta,\delta)_{\sft},\\
+ b(\lambda)&=(z_\lambda-\delta,u_\lambda-2\delta,
+                         v_\lambda-\delta,z_\lambda-\delta)_{\sft}.
+\end{align*}
+Where $\delta=0$, set $a=0$ and $b=w$. These are globally lower
+semicontinuous functions with strictly positive displayed
+coordinates. To check the only less immediate coordinate,
+on the first interval where $\delta>0$,
+$u_\lambda-2\delta=2u_{r\lambda}-u_\lambda$ is concave;
+at the two endpoints of that interval it is positive, and at
+$\lambda_0$ it is $1-u_{\lambda_0}\ge1/10$. On the second
+interval $u_\lambda-2\delta$ is again concave, with positive
+endpoint values $1-u_{\lambda_0}$ and $1/2$.
+
+The transformed sum has coordinates
+\[
+ \sigma(a)+b=(z_\lambda,u_\lambda-\delta,
+                            v_\lambda+\delta,z_\lambda)_{\sft}.
+\]
+For $\lambda\le\lambda_0$, its middle coordinates are bounded
+by $u_{r\lambda},v_{r\lambda}$: if $\delta>0$, the first is
+equal to $u_{r\lambda}$ and the second comparison follows from
+the increasing sum $u_\lambda+v_\lambda=2+\lambda/5$; if
+$\delta=0$, both comparisons are immediate. The diagonal
+coordinates also increase. For $\lambda_0<\lambda\le1$,
+$u_\lambda-\delta\le0.9<1$ and $v_\lambda+\delta\le1.7<2$.
+The latter function is convex on this interval and has endpoint
+values $1.5+\lambda_0/5\le1.7$ and $1.7$.
+Also $z_\lambda<2$, so the transformed soft vector is below
+$q$. Outside these intervals the assertion is equality.
+Thus
+\[
+ g_n=a_n+b_n,\qquad \sigma(a_n)+b_n\le g_{n+1}
+\]
+in $\Lsc(I,S_4)$, where $a_n(t)=a(nt)$ and similarly for $b_n$.
+It follows that the raw quotient classes of $g_n$ increase.
+
+Let $j:\Lsc(I,S_4)\to\gamma(\Lsc(I,S_4)/C_2)$ be the canonical
+map, and put $x=\sup_n j(g_n)$. Its crossed-product image is
+exactly $v$: at zero all terms have value $i_*(p)$, and at each
+positive point they are eventually $i_*(q)$.
+
+If $x=j(f)$ for a source function $f$, evaluation and the quotient
+calculation of Theorem~\ref{thm:rawH} would force
+$\pi_4(f(0))=\pi_4(p)$ and
+$\pi_4(f(t))=\pi_4(q)$ for $t>0$. The first fiber is the
+single compact vector $p$, and the second fiber consists of
+$q$ and $(2,2,1,2)$. The same compact-persistence contradiction
+therefore excludes a raw representative. Equivalently, one can
+apply the already proved no-global-lift assertion to the image
+$v$ of such a representative.
+\end{proof}
+
+The proposition computes the crossed-product image of the missing
+completion point and exhibits its global lifting obstruction.
+It does not identify the whole completed interval quotient with
+$\Lsc(I,H)$, and it does not assert that all fibers of the interval
+comparison map are determined pointwise. These remain separate
+comparison and gluing questions.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{APS}
+R.~Antoine, F.~Perera and L.~Santiago,
+\emph{Pullbacks, $C(X)$-algebras, and their Cuntz semigroup},
+J. Funct. Anal. \textbf{260} (2011), 2844--2880.
+\href{https://doi.org/10.1016/j.jfa.2011.02.016}{doi:10.1016/j.jfa.2011.02.016}.
+
+\bibitem{AVP}
+M.~A.~Asadi-Vasfi and N.~C.~Phillips,
+\emph{The dynamical radius of comparison for C*-dynamical systems},
+\href{https://arxiv.org/abs/2609.30211v1}{arXiv:2609.30211v1} (2026).
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients of
+Cuntz semigroups}, Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{CGSTW}
+J.~R.~Carri\'on, J.~Gabe, C.~Schafhauser, A.~Tikuisis and S.~White,
+\emph{Classifying *-homomorphisms I: Unital simple nuclear
+C*-algebras},
+\href{https://arxiv.org/abs/2307.06480v4}{arXiv:2307.06480v4} (2026).
+
+\bibitem{EGLN}
+G.~A.~Elliott, G.~Gong, H.~Lin and Z.~Niu,
+\emph{On the classification of simple amenable C*-algebras with
+finite decomposition rank, II},
+J. Noncommut. Geom. \textbf{19} (2025), 73--104.
+\href{https://doi.org/10.4171/JNCG/560}{doi:10.4171/JNCG/560}.
+
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a C*-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}{doi:10.1353/ajm.2011.0027}.
+
+\bibitem{Izumi}
+M.~Izumi, \emph{The K-theory of the flip automorphisms},
+Adv. Stud. Pure Math. \textbf{80} (2019), 123--137.
+Numbered citations refer to
+\href{https://arxiv.org/abs/1701.01946v2}{arXiv:1701.01946v2} (2017).
+
+\bibitem{JS}
+X.~Jiang and H.~Su,
+\emph{On a simple unital projectionless C*-algebra},
+Amer. J. Math. \textbf{121} (1999), 359--413.
+\href{https://doi.org/10.1353/ajm.1999.0012}{doi:10.1353/ajm.1999.0012}.
+
+\bibitem{Kishimoto}
+A.~Kishimoto,
+\emph{Outer automorphisms and reduced crossed products of simple
+C*-algebras}, Comm. Math. Phys. \textbf{81} (1981), 429--435.
+\href{https://doi.org/10.1007/BF01209077}{doi:10.1007/BF01209077}.
+
+\bibitem{Rordam}
+M.~R{\o}rdam,
+\emph{The stable and the real rank of $\mathcal Z$-absorbing
+C*-algebras}, Int. J. Math. \textbf{15} (2004), 1065--1084.
+\href{https://doi.org/10.1142/S0129167X04002661}{doi:10.1142/S0129167X04002661}.
+
+\bibitem{Schochet}
+C.~Schochet,
+\emph{Topological methods for C*-algebras II: Geometric
+resolutions and the K\"unneth formula},
+Pacific J. Math. \textbf{98} (1982), 443--458.
+\href{https://msp.org/pjm/1982/98-2/pjm-v98-n2-p15-s.pdf}{Publisher PDF}.
+
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

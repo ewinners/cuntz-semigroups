@@ -1,0 +1,1217 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\KK}{KK}
+\DeclareMathOperator{\Lsc}{Lsc}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nb}{\overline{\mathbb N}}
+\newcommand{\ih}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\newcommand{\D}{\mathcal D}
+\title{Scalar-target abstract bivariant Cuntz semigroups,\\geometric cycles, and integral homology}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For compact metrizable $X$, we compute the internal hom
+$\ih{\Cu(C(X))}{\Cu(\C)}$. It is the Cu-semigroup of countably
+supported functions from the underlying set of $X$ to
+$\Nb=\N_0\cup\{\infty\}$, with pointwise order and addition.
+Its compact part consists of finite effective zero-cycles.
+The pointwise Scott evaluation topology on its degree-$n$ part
+is exactly the topology of the symmetric product $\Sym^n(X)$.
+We prove a parameterized version: finite-degree Cu-morphisms into
+$\Lsc(Y,\Nb)$ are precisely continuous families of zero-cycles.
+For connected pointed finite CW complexes, stabilization at the
+basepoint consequently recovers integral homology by the
+Dold--Thom theorem. Rational periodization recovers analytic
+$K$-homology. The same construction applies to endomorphism
+algebras of finite-rank vector bundles by Morita equivalence.
+Every element is represented by a completely positive contractive
+order-zero map $C(X)\to\K$. We identify the natural pairing of the
+compact part with vector bundles and the resulting map to analytic
+$K$-homology. For path-connected $X$, this map has precisely the
+augmentation subgroup as its kernel. We also exhibit distinct internal-hom
+elements with the same endpoint generalized Cu-morphism. An explicit
+convergent-sequence example gives a negative answer to the
+factorization question in Antoine--Perera--Thiel Remark~6.10: their
+order-zero assignment does not descend through concrete bivariant
+Cuntz equivalence. In contrast to the commutative calculation, the
+scalar-target internal hom of the Jiang--Su Cuntz semigroup is zero.
+These give concrete geometric constructions for
+Gardella--Perera Problem~16.11, with the topology and the precise
+scope of the homology comparison specified explicitly.
+\end{abstract}
+
+
+
+\section{Statement and conventions}
+
+Throughout, $X$ is compact and metrizable, and $\Nb$ has its usual
+Cu-structure. We use the abstract internal hom of Antoine, Perera,
+and Thiel \cite{APT}, rather than the concrete bivariant theory
+defined by comparison of order-zero maps. This distinction matters
+for the conclusions below. Put
+\[
+ S_X=\Cu(C(X)),\qquad
+ \D(X)=\{m:X\to\Nb: \supp(m)\text{ is countable}\}.
+\]
+Here support means the set where $m$ is nonzero, without taking its
+closure. Addition, order, and increasing sequential suprema in
+$\D(X)$ are pointwise. Define
+\[
+ M(X)=\{m:X\to\N_0: \supp(m)\text{ is finite}\}.
+\]
+An element of $M(X)$ will also be written as an effective zero-cycle
+$\sum_x m(x)[x]$. This is a finite formal sum of points; it is not
+being taken modulo rational equivalence or homology.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There is a natural Cu-isomorphism
+\[
+ \ih{S_X}{\Nb}\ \cong\ \D(X).
+\]
+Under this isomorphism, the compact element defined by
+$\Cu(\ev_x)$ is the function $\delta_x$. The compact part is
+$M(X)$, and the way-below relation is
+\[
+ m\ll n\quad\Longleftrightarrow\quad m\in M(X)\text{ and }m\le n.
+\]
+For a continuous map $f:X\to Y$, the induced map on these internal
+homs is the push-forward
+\[
+ (f_*m)(y)=\sum_{x\in f^{-1}(y)}m(x).
+\]
+\end{theorem}
+
+The sum in the last formula is the supremum of its finite subsums.
+It is well defined because $m$ has countable support. In particular,
+the abstract isomorphism class of this scalar-target internal hom
+retains the underlying cardinality of $X$ but not its topology.
+The theorem is proved directly from the path construction and the
+correspondence between functionals on $\Cu(A)$ and lower
+semicontinuous quasitraces \cite{ERS}. No computation of the whole
+semigroup $\Cu(C(X))$ is required.
+
+\section{Finite scalar-valued morphisms}
+
+Write $e=[1_{C(X)}]\in S_X$. Recall that a generalized Cu-morphism
+preserves zero, addition, order, and increasing sequential suprema;
+it need not preserve $\ll$.
+
+\begin{lemma}\hypertarget{lem:finite-unit}{}\label{lem:finite-unit}
+Let $A$ be unital and let $\varphi:\Cu(A)\to\Nb$ be a
+generalized Cu-morphism such that $\varphi([1_A])<\infty$.
+Then $\varphi$ is a Cu-morphism.
+\end{lemma}
+\begin{proof}
+If $a'\ll a$ in $\Cu(A)$, then $a'\le N[1_A]$ for some
+$N\in\N$. Indeed, $[1_A]$ is full and
+$\sup_N N[1_A]$ is the largest element, so compact containment
+gives the asserted finite bound. Consequently $\varphi(a')$ is
+finite. Since $\varphi(a')\le\varphi(a)$, we have
+$\varphi(a')\ll\varphi(a)$ in $\Nb$. Thus $\varphi$ preserves
+the way-below relation.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:atoms}{}\label{lem:atoms}
+Every generalized Cu-morphism $\varphi:S_X\to\Nb$ with
+$\varphi(e)<\infty$ has a unique expression
+\[
+ \varphi([a])=\sum_{x\in F} n_x\rank(a(x)),
+ \qquad a\in(C(X)\otimes\K)_+,
+\]
+where $F\subseteq X$ is finite and $n_x$ are positive integers.
+The zero map corresponds to $F=\varnothing$.
+\end{lemma}
+\begin{proof}
+Compose $\varphi$ with the inclusion $\Nb\subseteq[0,\infty]$.
+This is a functional on $S_X$. The functional--quasitrace
+correspondence \cite[Proposition~4.2]{ERS}, followed by the Riesz
+representation theorem, gives a finite positive regular Borel
+measure $\mu$ on $X$ such that
+\begin{equation}\hypertarget{eq:rank-int}{}\label{eq:rank-int}
+ \varphi([a])=\int_X\rank(a(x))\,d\mu(x),
+ \qquad \mu(X)=\varphi(e).
+\end{equation}
+Here the trace on matrices is unnormalized. Formula
+\eqref{eq:rank-int} follows first in finite matrices from
+monotone convergence applied to $a^{1/k}$, after rescaling $a$
+to a contraction, and then in $C(X)\otimes\K$ by the usual
+lower semicontinuous extension. Quasitraces on $C(X)$ are traces.
+
+For every open set $U\subseteq X$, metrizability provides
+$g_U\in C(X)_+$ with $\{g_U>0\}=U$. Thus
+\[
+ \mu(U)=\varphi([g_U])\in\N_0.
+\]
+This number is finite because $\mu(X)<\infty$. If
+$x\in\supp(\mu)$ in the measure-theoretic sense, then every
+open neighborhood $U$ of $x$ has $\mu(U)\ge1$. Outer regularity
+therefore gives $\mu(\{x\})\ge1$. It follows that the support of
+$\mu$ is finite, with at most $\mu(X)$ points. The complement
+of that finite support has measure zero. Choosing an open
+neighborhood of each support point which excludes the other
+support points shows that its mass is an integer. Hence
+$\mu=\sum_{x\in F}n_x\delta_x$, which proves the formula.
+Uniqueness follows from uniqueness of the representing measure.
+\end{proof}
+
+For $m\in M(X)$ let $\varphi_m=\sum_x m(x)\Cu(\ev_x)$.
+These maps are Cu-morphisms. Conversely, any Cu-morphism
+$S_X\to\Nb$ maps the compact element $e$ to a compact, hence
+finite, element. Lemma~\ref{lem:atoms} therefore also classifies
+all Cu-morphisms $S_X\to\Nb$.
+
+\begin{lemma}\hypertarget{lem:order}{}\label{lem:order}
+For $m,n\in M(X)$, the following conditions are equivalent:
+\[
+ m\le n,\qquad \varphi_m\le\varphi_n,\qquad
+ \varphi_m\prec\varphi_n.
+\]
+The auxiliary relation in the last expression means that
+$\varphi_m(a')\ll\varphi_n(a)$ whenever $a'\ll a$.
+\end{lemma}
+\begin{proof}
+Pointwise domination of multiplicities plainly implies domination
+of the corresponding maps. Conversely, for each point in the
+finite set $\supp(m)\cup\supp(n)$, choose an open neighborhood
+which misses the other points. Testing on $[g_U]$ gives
+$m(x)\le n(x)$.
+
+For Cu-morphisms, order implies $\prec$: if $a'\ll a$, then
+$\varphi_m(a')\ll\varphi_m(a)\le\varphi_n(a)$. Conversely,
+$\prec$ implies order by taking rapidly increasing
+approximations to each $a$ and using preservation of suprema.
+\end{proof}
+
+\section{The path computation}
+
+We recall exactly the part of the internal-hom construction that
+is needed. A representative is a family
+$(\varphi_\lambda)_{\lambda\in(0,1)\cap\mathbb Q}$ of generalized
+Cu-morphisms such that
+\[
+ \varphi_\lambda\prec\varphi_\mu\quad(\lambda<\mu).
+\]
+One path is below another if each of its stages is $\prec$ some
+stage of the other. Mutual domination defines equivalence.
+Addition is pointwise at the path level. This is
+\cite[Definitions~5.1 and 5.3]{APT}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a path $(\varphi_\lambda)_\lambda$. Since $e\ll e$, for
+every $\lambda<\mu$ we have
+\[
+ \varphi_\lambda(e)\ll\varphi_\mu(e).
+\]
+An element way below anything in $\Nb$ is finite. Thus every
+$\varphi_\lambda$ has finite value on $e$, and by
+Lemma~\ref{lem:atoms} it equals $\varphi_{m_\lambda}$ for a
+unique $m_\lambda\in M(X)$. Lemma~\ref{lem:order} makes
+$(m_\lambda)_\lambda$ increasing in the pointwise order.
+Associate to this path
+\[
+ m(x)=\sup_\lambda m_\lambda(x).
+\]
+Its support is countable, as it is contained in a countable union
+of finite sets.
+
+Suppose two paths give $m,n\in\D(X)$. Path domination implies
+$m\le n$. Conversely, suppose $m\le n$ and fix a stage
+$m_\lambda$. Its support is finite and its values are finite.
+For each point of that support, some stage of the second path
+has multiplicity at least $m_\lambda(x)$. Choosing one common
+later stage gives $m_\lambda\le n_\mu$, and therefore
+$\varphi_{m_\lambda}\prec\varphi_{n_\mu}$. This proves that
+path domination is exactly pointwise order on the associated
+functions. In particular, the assignment descends to an
+order embedding on path equivalence classes.
+
+Every $m\in\D(X)$ is the supremum of an increasing sequence
+$(m_j)$ in $M(X)$: enumerate its support, use the first $j$
+points, and truncate each multiplicity at $j$. In the finite
+support case the same truncation prescription applies.
+Parameterizing this sequence by an increasing unbounded
+integer-valued function of $\lambda\in(0,1)\cap\mathbb Q$
+gives an admissible path. Equal successive stages cause no
+problem, since $\varphi_{m_j}\prec\varphi_{m_j}$. The order
+embedding is therefore onto.
+
+Addition is respected directly. An order isomorphism between
+these sequentially complete posets preserves their suprema
+and their way-below relations. To identify the latter explicitly,
+finite-support finite-valued $m\le n$ is way below $n$ by
+checking its finitely many coordinates. Conversely, writing
+$n=\sup_j n_j$ with $n_j\in M(X)$ shows that $m\ll n$
+forces $m\le n_j$ for some $j$, hence $m\in M(X)$.
+This also verifies the asserted Cu-structure on $\D(X)$.
+
+Finally, precomposition with
+$\Cu(f^*):S_Y\to S_X$ sends $\Cu(\ev_x)$ to
+$\Cu(\ev_{f(x)})$. It therefore gives the stated push-forward
+on finite cycles. Preservation of increasing suprema gives the
+formula for every countably supported multiplicity function.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:discrete}{}\label{cor:discrete}
+Let $X_{\mathrm d}$ denote the set $X$ with the discrete topology.
+Then
+\[
+ \ih{\Cu(C(X))}{\Cu(\C)}\cong\Cu(c_0(X_{\mathrm d})).
+\]
+Two such internal homs are isomorphic if and only if their
+underlying spaces have the same cardinality.
+\end{corollary}
+\begin{proof}
+A positive element of $c_0(X_{\mathrm d})\otimes\K$ has
+countable support, and pointwise rank gives its Cuntz class.
+Every countably supported multiplicity function is realized by
+choosing compact positive operators with the prescribed ranks
+and norms tending to zero along the support. Pointwise finite
+rank cutdowns verify the comparison and hence the stated
+Cu-isomorphism. Alternatively, this is the Cu-direct sum of one
+copy of $\Nb$ for every $x\in X$.
+
+The minimal nonzero elements of $\D(X)$ are exactly the
+$\delta_x$. Thus an isomorphism induces a bijection of the
+underlying sets. Conversely, a bijection transports multiplicity
+functions and gives a Cu-isomorphism.
+\end{proof}
+
+\section{Realization by order-zero maps}
+
+Antoine--Perera--Thiel associate an internal-hom element to each
+c.p.c. order-zero map by taking the Cu maps of its cutdowns
+\cite[Theorem~6.3]{APT}. The next statement gives a full
+realization result for the present source and target.
+
+\begin{theorem}\hypertarget{thm:realize}{}\label{thm:realize}
+The natural assignment
+\[
+ \{\text{c.p.c. order-zero maps }C(X)\to\K\}
+ \longrightarrow \ih{S_X}{\Nb}
+\]
+is surjective.
+\end{theorem}
+\begin{proof}
+Given $m\in\D(X)$, list its points with repetition according to
+multiplicity as $(x_j)_{j\in J}$, where $J$ is finite or
+countable. Infinite multiplicity means that the corresponding
+point occurs infinitely often. Define
+\[
+ \phi(f)=\operatorname{diag}(2^{-j}f(x_j))_{j\in J}\in\K.
+\]
+For the zero multiplicity function, take the zero map.
+The displayed map is completely positive and contractive, and
+it preserves orthogonality of positive elements. Writing
+$h=\operatorname{diag}(2^{-j})$ and
+$\pi(f)=\operatorname{diag}(f(x_j))$, it has the order-zero
+factorization $\phi(f)=h\pi(f)$.
+
+For $\varepsilon>0$, the order-zero cutdown is
+\[
+ \phi_\varepsilon(f)=(h-\varepsilon)_+\pi(f).
+\]
+Only finitely many diagonal entries survive. Its generalized
+Cu-map is the finite sum of $\Cu(\ev_{x_j})$ over those
+surviving entries, counted with repetitions. Taking
+$\varepsilon\downarrow0$ yields exactly $m$ in the path
+computation of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Endpoints and information loss}
+
+The endpoint of an internal-hom path is the pointwise supremum
+of its generalized Cu-morphisms. Under our identification its
+formula is
+\begin{equation}\hypertarget{eq:endpoint}{}\label{eq:endpoint}
+ \sigma(m)([a])=\sum_{x\in X}m(x)\rank(a(x)),
+\end{equation}
+where a zero multiplicity or zero rank contributes zero, including
+when the other factor is infinite. The endpoint map need not
+be injective, even in this commutative example.
+
+\begin{proposition}\hypertarget{prop:endpoint}{}\label{prop:endpoint}
+For $X=[0,1]$, there are $m\ne n$ in $\D(X)$ with
+$\sigma(m)=\sigma(n)$.
+\end{proposition}
+\begin{proof}
+Choose a countable dense subset $D\subseteq[0,1]$, let
+$m=1_D$, and choose $x_*\in[0,1]\setminus D$. Set
+$n=m+\delta_{x_*}$. Every nonempty relatively open subset of
+$[0,1]$ meets $D$ infinitely often. If
+$a\in(C([0,1])\otimes\K)_+$ is nonzero, its nonzero locus
+contains a nonempty open set, on which its rank is at least
+one. Formula~\eqref{eq:endpoint} consequently gives
+\[
+ \sigma(m)([a])=\sigma(n)([a])=\infty.
+\]
+Both endpoints vanish on the zero class. Yet $m(x_*)=0$ and
+$n(x_*)=1$, so the two internal-hom elements are distinct.
+\end{proof}
+
+The full internal hom therefore contains more than the endpoint
+rank functional, even though its abstract isomorphism class
+forgets the topology of $X$. These are different assertions:
+the path remembers the individual atoms, while the endpoint
+can identify infinitely supported atomic configurations.
+
+\section{Vector bundles and analytic \texorpdfstring{$K$}{K}-homology}
+
+Let $p\in M_k(C(X))$ be a projection. The evaluation pairing
+of the compact internal-hom element associated to $m\in M(X)$
+with $[p]\in\Cu(C(X))$ is
+\[
+ \langle m,[p]\rangle=\sum_xm(x)\rank(p(x)).
+\]
+Both variables may be group-completed on their compact parts.
+This gives the familiar rank pairing of finite zero-cycles with
+virtual complex vector bundles,
+\[
+ \Z^{(X)}\times K^0(X)\longrightarrow\Z.
+\]
+The notation $\Z^{(X)}$ denotes the free abelian group on the
+set of points of $X$.
+
+There is a more intrinsic analytic formulation. Each
+$\ev_x:C(X)\to\C$ defines a class in
+$\KK(C(X),\C)$, the even analytic $K$-homology group.
+Thus
+\begin{equation}\hypertarget{eq:k-homology}{}\label{eq:k-homology}
+ \eta_X:\Gr\bigl(\ih{S_X}{\Nb}_c\bigr)=\Z^{(X)}
+ \longrightarrow\KK(C(X),\C),
+ \qquad [x]\longmapsto[\ev_x]_{\KK}.
+\end{equation}
+The equality with the preceding rank pairing follows by taking
+the Kasparov product with the vector-bundle class. It can also
+be checked directly on the finite-dimensional representation
+$f\mapsto\bigoplus_x f(x)1_{m(x)}$.
+
+\begin{proposition}\hypertarget{prop:augmentation}{}\label{prop:augmentation}
+Suppose that $X$ is nonempty and path-connected. Then the image
+of $\eta_X$ is the infinite cyclic subgroup generated by a point
+evaluation, and
+\[
+ \ker\eta_X=
+ \left\{\sum_x n_x[x]:\sum_x n_x=0\right\}.
+\]
+\end{proposition}
+\begin{proof}
+A path from $x$ to $y$ yields a homotopy of the evaluations
+$\ev_x$ and $\ev_y$. Homotopy invariance of $\KK$ therefore
+makes their classes equal. Fixing $x_0\in X$ gives
+\[
+ \eta_X\left(\sum_x n_x[x]\right)
+ =\left(\sum_x n_x\right)[\ev_{x_0}]_{\KK}.
+\]
+The point-evaluation class has infinite order: precomposition
+with the unital inclusion $\C\to C(X)$ sends it to the
+generator $1\in\KK(\C,\C)=\Z$. This proves both assertions.
+\end{proof}
+
+In particular, point evaluations at $0$ and $1$ on $[0,1]$
+give distinct compact internal-hom elements but equal
+$\KK$-classes. Their distinction is visible by a positive
+function vanishing at one endpoint and not at the other.
+Consequently the assignment of a homomorphism to its abstract
+bivariant Cu-class cannot factor through its $\KK$-class in
+general. This is the exact obstruction, rather than an assertion
+that a relation with $K$-homology does not exist: the canonical
+map \eqref{eq:k-homology} specifies such a relation and
+Proposition~\ref{prop:augmentation} computes its kernel in a
+large elementary class.
+
+\section{Failure of descent through order-zero Cuntz equivalence}
+\hypertarget{sec:nonfactorization}{}\label{sec:nonfactorization}
+
+The two bivariant constructions differ even at the level of
+the equivalence relation on order-zero maps.  Write
+\(\beta(\phi)\) for the abstract internal-hom class assigned to
+a c.p.c. order-zero map \(\phi:A\to B\) by
+\cite[Theorem~6.3 and Definition~6.4]{APT}.  It is represented
+by the path of generalized Cu-morphisms of the cutdowns
+\(\phi_\varepsilon=(\phi-\varepsilon)_+\), with
+\(\varepsilon\) decreasing to zero.
+
+In the concrete theory, \(\phi\precsim_{\mathrm{BTZ}}\psi\)
+means that there are elements \(v_j\) of the target algebra
+such that
+\[
+ v_j^*\psi(a)v_j\longrightarrow\phi(a)
+ \quad\text{in norm for every }a\in A.
+\]
+Mutual subequivalence defines Cuntz equivalence.
+There is no uniform norm bound on the \(v_j\) in this
+definition; see \cite[Proposition~2.7 and Definition~2.8]{BTZ}.
+The stabilized semigroup of classes denoted
+\(\mathrm{WW}(A,B)\) in those papers uses maps
+\(A\otimes\K\to B\otimes\K\) and implementing elements in
+\(B\otimes\K\).
+
+\begin{theorem}[Nonfactorization]\hypertarget{thm:nonfactorization}{}\label{thm:nonfactorization}
+Let
+\[
+ X_0=\{0\}\cup\{1/n:n\geq1\}.
+\]
+There are c.p.c. order-zero maps
+\(\phi,\psi:C(X_0)\to\K\) such that
+\[
+ [\phi\otimes\mathrm{id}_{\K}]
+       =[\psi\otimes\mathrm{id}_{\K}]
+       \quad\text{in }\mathrm{WW}(C(X_0),\K),
+\]
+but
+\[
+ \beta(\phi)<\beta(\psi)
+       \quad\text{in }\ih{\Cu(C(X_0))}{\Nb}.
+\]
+Their endpoint generalized Cu-morphisms nevertheless agree.
+Consequently, in general the assignment
+\(\phi\mapsto\beta(\phi)\) does not factor through
+\(\mathrm{WW}(A,B)\), even as a map of sets.
+This gives a negative answer to the factorization question
+formulated in \cite[Remark~6.10]{APT}.
+\end{theorem}
+
+\begin{proof}
+Use matrix units \((e_{ij})_{i,j\geq0}\) on
+\(\ell^2(\N_0)\), and put \(x_n=1/n\), \(w_n=2^{-n}\).
+Define
+\begin{equation}\hypertarget{eq:nonfact-maps}{}\label{eq:nonfact-maps}
+ \phi(f)=\sum_{n=1}^{\infty}w_nf(x_n)e_{nn},
+ \qquad
+ \psi(f)=f(0)e_{00}
+          +\sum_{n=1}^{\infty}w_nf(x_n)e_{nn}.
+\end{equation}
+The series converge in norm to compact operators.
+Both maps are completely positive contractions, since they
+are diagonal sums of positive multiples, of size at most
+one, of point evaluations.  They preserve orthogonality
+of positive functions, so both have order zero.
+
+Set \(P_N=\sum_{n=1}^N e_{nn}\).  Then
+\[
+ P_N\psi(f)P_N=\sum_{n=1}^N w_nf(x_n)e_{nn}
+       \longrightarrow\phi(f),
+\]
+with norm error at most \(2^{-(N+1)}\|f\|\).
+Thus \(\phi\precsim_{\mathrm{BTZ}}\psi\).
+For the reverse direction, define the finite-rank operator
+\[
+ V_N=P_N+w_{N+1}^{-1/2}e_{N+1,0}.
+\]
+The index \(N+1\) lies outside the range of \(P_N\), so
+all cross terms vanish in the following computation:
+\begin{equation}\hypertarget{eq:nonfact-compression}{}\label{eq:nonfact-compression}
+ V_N^*\phi(f)V_N
+       =f(x_{N+1})e_{00}
+           +\sum_{n=1}^{N}w_nf(x_n)e_{nn}.
+\end{equation}
+Consequently
+\[
+ \|V_N^*\phi(f)V_N-\psi(f)\|
+ \leq
+ \max\left\{
+       |f(x_{N+1})-f(0)|,\,
+       2^{-(N+1)}\|f\|
+      \right\}
+ \longrightarrow0.
+\]
+This proves \(\psi\precsim_{\mathrm{BTZ}}\phi\).
+Although \(\|V_N\|\) tends to infinity, the completely
+positive maps
+\[
+ \theta_N(f)=V_N^*\phi(f)V_N
+\]
+are contractions: their value at the unit is the positive
+diagonal operator with entries
+\(1,w_1,\ldots,w_N,0,\ldots\), and thus has norm one.
+This observation also gives a direct verification of
+the stabilized equivalence.
+
+Indeed, let \(p_N\) be finite-rank projections increasing
+strongly to the identity on an auxiliary separable Hilbert
+space, and put
+\[
+ R_N=V_N\otimes p_N,\qquad Q_N=P_N\otimes p_N
+       \quad\text{in }\K\otimes\K.
+\]
+For an elementary tensor \(f\otimes k\),
+\[
+ R_N^*(\phi\otimes\mathrm{id}_{\K})(f\otimes k)R_N
+       =\theta_N(f)\otimes p_Nkp_N
+       \longrightarrow\psi(f)\otimes k.
+\]
+The conjugated maps are the completely positive
+contractions
+\(\theta_N\otimes(k\mapsto p_Nkp_N)\).
+Their uniform contractivity and the density of the
+algebraic tensor product extend the convergence to every
+element of \(C(X_0)\otimes\K\).
+Similarly,
+\[
+ Q_N^*(\psi\otimes\mathrm{id}_{\K})(\,\cdot\,)Q_N
+       \longrightarrow\phi\otimes\mathrm{id}_{\K}
+\]
+pointwise in norm.  All implementing operators are in
+\(\K\otimes\K\), as required by
+\cite[Definition~2.31]{BTZ}.
+This proves equality of the stabilized concrete classes.
+
+We next compute the abstract classes.  The order-zero
+supporting homomorphisms in \eqref{eq:nonfact-maps}
+are the diagonal point evaluations, and their commuting
+positive elements are respectively
+\[
+ h_\phi=\sum_{n\geq1}w_ne_{nn},
+ \qquad
+ h_\psi=e_{00}+\sum_{n\geq1}w_ne_{nn}.
+\]
+For \(\varepsilon>0\), the cutdown \(\phi_\varepsilon\)
+retains exactly the evaluations at those \(x_n\) with
+\(w_n>\varepsilon\).  For \(0<\varepsilon<1\),
+the cutdown \(\psi_\varepsilon\) additionally retains
+the evaluation at zero.
+Theorem~\ref{thm:main}, or its finite-stage proof,
+therefore identifies
+\[
+ \beta(\phi)=m,\qquad
+ \beta(\psi)=m+\delta_0,\qquad
+ m(0)=0,\quad m(x_n)=1\quad(n\geq1).
+\]
+These classes are strictly ordered.
+
+There is also a direct obstruction to path domination,
+independent of the full internal-hom computation.
+Fix \(1/2<\varepsilon<1\).  The cutdown
+\(\psi_\varepsilon\) is a nonzero multiple of
+\(\mathrm{ev}_0\), and hence its generalized
+Cu-morphism is \(\Cu(\mathrm{ev}_0)\).
+For every \(\delta>0\), the set
+\[
+ F_\delta=\{x_n:w_n>\delta\}
+\]
+is finite.  Its complement \(U_\delta=X_0\setminus F_\delta\)
+is clopen and contains zero.  Thus the characteristic
+function \(g_\delta=1_{U_\delta}\) is a projection in
+\(C(X_0)\), so \([g_\delta]\ll[g_\delta]\), while
+\[
+ \Cu[\psi_\varepsilon]([g_\delta])=1,\qquad
+ \Cu[\phi_\delta]([g_\delta])=0.
+\]
+It follows that
+\(\Cu[\psi_\varepsilon]\not\prec\Cu[\phi_\delta]\)
+for every \(\delta>0\), precisely preventing the
+domination required for equality of the abstract
+path classes.
+
+Finally, for \(a\in(C(X_0)\otimes\K)_+\), the two
+endpoint values are
+\[
+ \Cu[\phi]([a])=\sum_{n\geq1}\rank(a(x_n)),
+ \qquad
+ \Cu[\psi]([a])=\rank(a(0))
+                     +\sum_{n\geq1}\rank(a(x_n)).
+\]
+If \(a(0)=0\), these values agree directly.
+If \(a(0)\ne0\), norm continuity implies
+\(a(x_n)\ne0\) for all sufficiently large \(n\).
+The sum is then infinite, so the values again agree.
+Thus the endpoint maps coincide although the
+abstract internal-hom classes differ.
+Equal concrete quotient classes with unequal
+abstract classes rule out any factorization of
+the asserted assignment.
+\end{proof}
+
+The source in this example is the commutative AF algebra
+\(C(X_0)\), equivalently the algebra of convergent scalar
+sequences, and the target is the algebra of compact
+operators.  The failure therefore occurs before any
+noncommutative complication in the source.
+The obstruction can be read directly from
+\eqref{eq:nonfact-compression}: approximate comparison
+can replace a limit-point evaluation by evaluations
+far along a converging sequence, whereas each stage of
+an internal-hom path records its finite set of evaluation
+points exactly.
+
+
+\section{Scalar vanishing for the Jiang--Su algebra}
+\hypertarget{sec:jiang-su-scalar-vanishing}{}\label{sec:jiang-su-scalar-vanishing}
+
+The scalar-target construction above has a specific obstruction to
+being transferred to the domain $\mathcal Z$. We give the exact
+path calculation. This is a bounded observation relevant to
+Gardella--Perera Problem~16.3, not a solution of that problem.
+
+Write
+\[
+ S_{\mathcal Z}=\Cu(\mathcal Z)
+     =\N_0\sqcup(0,\infty],
+ \qquad u=c_1=[1_{\mathcal Z}],
+\]
+where $c_n$ denotes a compact integer and $s_t$ a soft value
+\cite[Theorem~7.3]{GP}. In particular,
+\[
+ s_t=k s_{t/k},\qquad
+ s_t\le c_m\ \Longleftrightarrow\ t\le m,\qquad
+ c_m\le s_t\ \Longleftrightarrow\ m<t,
+\]
+and $s_\infty=\sup_n s_n$. A generalized Cu-morphism is required
+to preserve zero, addition, order, and increasing sequential
+suprema, but not necessarily the way-below relation.
+
+\begin{lemma}\hypertarget{lem:jiang-su-finite-scalar}{}\label{lem:jiang-su-finite-scalar}
+If $f:S_{\mathcal Z}\to\Nb$ is a generalized Cu-morphism and
+$f(u)<\infty$, then $f=0$.
+\end{lemma}
+
+\begin{proof}
+Set $M=f(u)\in\N_0$. Fix $0<t<\infty$ and choose an integer
+$m\ge t$. Since $s_t\le c_m=m u$, we have
+\[
+ 0\le f(s_t)\le mM<\infty.
+\]
+For every positive integer $k$, additivity gives
+\[
+ f(s_t)=k f(s_{t/k}).
+\]
+Thus the nonnegative integer $f(s_t)$ is divisible by every
+positive integer. It must be zero. The source inequality
+$u\le s_2$ now gives $M=0$, and hence $f(c_n)=0$ for every
+$n$. Finally, preservation of increasing suprema gives
+$f(s_\infty)=\sup_n f(s_n)=0$.
+\end{proof}
+
+In fact the generalized morphism monoid here has exactly two
+elements. Besides zero there is the map $\omega$ taking every
+nonzero element to $\infty$. To verify that these exhaust the
+possibilities, suppose $f(u)=\infty$. Since
+$u\le s_2$, we have $f(s_2)=\infty$. Given $t>0$, choose $k$
+with $kt\ge2$. Then
+\[
+ \infty=f(s_2)\le f(s_{kt})=k f(s_t),
+\]
+so $f(s_t)=\infty$. Positive compact integers also map to
+$\infty$, and therefore $f=\omega$. The map $\omega$ preserves
+the required operations, including increasing suprema, but is
+not a Cu-morphism because $u\ll u$ while
+$\omega(u)=\infty\not\ll\infty$.
+
+\begin{proposition}\hypertarget{prop:jiang-su-scalar-vanishing}{}\label{prop:jiang-su-scalar-vanishing}
+In the abstract bivariant theory of Antoine--Perera--Thiel,
+\[
+ \ih{\Cu(\mathcal Z)}{\Nb}=0.
+\]
+In particular, every Cu-morphism
+$\Cu(\mathcal Z)\to\Nb$ is zero.
+\end{proposition}
+
+\begin{proof}
+In the path model \cite{APT}, the auxiliary relation on
+generalized morphisms is
+\[
+ f\prec g
+ \quad\Longleftrightarrow\quad
+ f(a')\ll g(a)\ \text{ whenever }a'\ll a.
+\]
+Let $(f_\lambda)_\lambda$ represent an internal-hom element,
+with rational parameters in $(0,1)$ and
+$f_\lambda\prec f_\mu$ for $\lambda<\mu$. For any fixed
+$\lambda$, choose a later parameter $\mu$. Applying the
+auxiliary relation to $u\ll u$ gives
+\[
+ f_\lambda(u)\ll f_\mu(u).
+\]
+Every element way below another element of $\Nb$ is finite.
+Lemma~\ref{lem:jiang-su-finite-scalar} therefore implies
+$f_\lambda=0$. Since this holds at every parameter, the path
+is the zero path, and there are no other internal-hom elements.
+
+If $f$ is itself a Cu-morphism, compactness of $u$ gives
+$f(u)\ll f(u)$, so $f(u)$ is finite. The same lemma again
+gives $f=0$.
+\end{proof}
+
+For the multiplicity semigroup $\D(X)$ computed above, each
+coordinate evaluation $m\mapsto m(x)$ is a Cu-morphism to
+$\Nb$, and these evaluations separate elements. It follows
+that every Cu-morphism $\Cu(\mathcal Z)\to\D(X)$ is zero:
+its composite with every coordinate evaluation is zero by
+Proposition~\ref{prop:jiang-su-scalar-vanishing}. In particular,
+factoring through the computed scalar internal hom cannot
+produce a nonzero Cu-morphism out of $\Cu(\mathcal Z)$.
+
+\begin{corollary}\hypertarget{cor:jiang-su-scalar-order-zero}{}\label{cor:jiang-su-scalar-order-zero}
+Every completely positive contractive order-zero map
+$\varphi:\mathcal Z\to\K$ is zero.
+\end{corollary}
+
+\begin{proof}
+Put $h=\varphi(1)\in\K_+$. For $\varepsilon>0$, the
+standard order-zero cut-down $\varphi_\varepsilon$ has
+$\varphi_\varepsilon(1)=(h-\varepsilon)_+$, and its induced
+map on Cuntz semigroups is a generalized Cu-morphism
+\cite[\S6]{APT}. The operator $(h-\varepsilon)_+$ has finite
+rank because $h$ is compact. Its class is the value of
+$\Cu[\varphi_\varepsilon]$ at $u$, so
+Lemma~\ref{lem:jiang-su-finite-scalar} makes this class zero.
+Consequently $(h-\varepsilon)_+=0$ for every $\varepsilon>0$,
+whence $h=0$ and $\varphi=0$.
+\end{proof}
+
+The point-multiplicity and convergent-sequence constructions
+for $C(X)$ consequently cannot be transplanted by replacing
+their domain with $\mathcal Z$: the scalar target admits no
+nonzero path, Cu-morphism, or order-zero map of the required
+kind. This vanishing does not imply
+$\ih{\Cu(\mathcal Z)}{\Cu(A)}=0$ for an AH inductive limit
+$A$, and it does not prove uniqueness of unit-preserving
+Cu-morphisms into the non-$\mathcal Z$-stable Toms or
+first-type Villadsen algebras. Those targets can admit
+nonzero divisible rays even though the scalar target cannot.
+
+\section{The evaluation topology and symmetric products}
+\hypertarget{sec:topology}{}\label{sec:topology}
+
+The abstract Cu-isomorphism type in Theorem~\ref{thm:main} forgets
+the topology of $X$. Its canonical evaluation pairing with $S_X$
+retains more information. We now use that pairing, and distinguish
+it carefully from the Scott topology of the internal hom itself.
+
+For $n\in\N_0$ put
+\[
+ M_n(X)=\{\varphi\in\Cu(S_X,\Nb):\varphi(e)=n\}.
+\]
+These are the degree-$n$ compact elements of the internal hom.
+Give $M_n(X)$ the initial topology for the evaluation maps
+$\varphi\mapsto\varphi(a)$, $a\in S_X$, where $\Nb$ has its
+Scott topology. Equivalently a subbasis consists of
+\begin{equation}\hypertarget{eq:eval-subbasis}{}\label{eq:eval-subbasis}
+ \{\varphi\in M_n(X):\varphi(a)\geq k\},
+ \qquad a\in S_X,\quad k\in\N.
+\end{equation}
+The degree restriction is part of the definition.
+If all degrees are assembled, we give $\coprod_nM_n(X)$ the
+coproduct topology, so degree is discrete. This is a graded
+refinement of global pointwise Scott convergence: in the latter,
+the zero morphism specializes below every morphism.
+
+\begin{theorem}\hypertarget{thm:symmetric-topology}{}\label{thm:symmetric-topology}
+The bijection from Lemma~\ref{lem:atoms} induces a natural
+homeomorphism
+\[
+ \Sym^n(X)=X^n/\mathfrak S_n\ \longrightarrow\ M_n(X),
+ \qquad [x_1,\ldots,x_n]\longmapsto
+       \sum_{j=1}^n\Cu(\ev_{x_j}).
+\]
+Consequently $\coprod_nM_n(X)$ is the topological monoid of finite
+effective zero-cycles, with its usual symmetric-product topology.
+\end{theorem}
+
+\begin{proof}
+For $a=[b]\in S_X$, the rank function
+$x\mapsto\rank(b(x))$ is lower semicontinuous. Hence the symmetric
+function
+\[
+ (x_1,\ldots,x_n)\longmapsto\sum_{j=1}^n\rank(b(x_j))
+\]
+is lower semicontinuous and descends to the quotient $\Sym^n(X)$.
+The displayed bijection is therefore continuous for every
+subbasic set in \eqref{eq:eval-subbasis}.
+
+For the reverse inclusion of topologies, fix a multiset with
+distinct support points $x_1,\ldots,x_l$ of multiplicities
+$m_1,\ldots,m_l$, where $\sum_jm_j=n$. Its usual symmetric-product
+neighborhoods have a basis obtained by requiring precisely $m_j$
+points, counted with multiplicity, in each of pairwise disjoint
+open neighborhoods $U_j$ of the $x_j$. Indeed, pull a neighborhood
+back to $X^n$, choose product neighborhoods of its finitely many
+permuted representatives, and shrink around the distinct support
+points. The usual product and quotient topologies give this basis.
+For a scalar positive function $g_{U_j}$ with cozero set $U_j$,
+\[
+ \varphi([g_{U_j}])=\#\{\text{points of the multiset in }U_j\},
+\]
+including multiplicities. The finitely many inequalities
+$\varphi([g_{U_j}])\geq m_j$ force equality in every count and
+leave no points outside their union, since total degree is $n$.
+Thus each such neighborhood is open in the evaluation topology.
+This proves the homeomorphism. Addition and push-forward of cycles
+are the corresponding continuous maps between symmetric products,
+which also proves the final assertion and naturality.
+\end{proof}
+
+The canonical evaluation pairing is essential here. For example,
+any two uncountable compact metrizable spaces have abstractly
+isomorphic semigroups $\D(X)$, whereas their degree-one evaluation
+spaces are homeomorphic to their respective original spaces.
+No reconstruction from the unpaired semigroup $\D(X)$ is claimed.
+
+\section{Continuous families as Cu-morphisms}
+\hypertarget{sec:families}{}\label{sec:families}
+
+For a compact metrizable space $Y$, let
+$L_Y=\Lsc(Y,\Nb)$, with pointwise order, addition, and increasing
+suprema. It is a Cu-semigroup. The rank map
+\[
+ \rho_X:S_X\longrightarrow L_X,
+ \qquad \rho_X([a])(x)=\rank(a(x)),
+\]
+is a Cu-morphism. To recall the compact-containment assertion,
+if $a'\ll[a]$, then $a'\leq[(a-\varepsilon)_+]$ for some
+$\varepsilon>0$. The latter rank function is bounded on compact
+$X$, and the closure of its $k$th level set lies in the $k$th level
+set of $\rho_X([a])$, by continuity of eigenvalues. These are
+precisely the way-below conditions for $L_X$; see also
+\cite[Corollary~4.8]{TV}. Pointwise evaluation likewise preserves
+the Cu structure.
+
+\begin{theorem}[Finite-degree families]\hypertarget{thm:families}{}\label{thm:families}
+For compact metrizable spaces $X,Y$ and $n\in\N_0$, there is a
+natural bijection
+\[
+ \{\Phi\in\Cu(S_X,L_Y):\Phi(e)\equiv n\}
+ \ \cong\ C(Y,\Sym^n(X)).
+\]
+The family $f:Y\to\Sym^n(X)$ corresponds to
+\begin{equation}\hypertarget{eq:family-map}{}\label{eq:family-map}
+ \Phi_f(a)(y)=\sum_{x\in f(y)}\rho_X(a)(x),
+\end{equation}
+where repetitions in $f(y)$ are counted.
+\end{theorem}
+
+\begin{proof}
+First consider the map
+\[
+ T_n:L_X\longrightarrow L_{\Sym^n(X)},\qquad
+ T_n(g)([x_1,\ldots,x_n])=\sum_jg(x_j).
+\]
+The sum is lower semicontinuous. This map preserves zero, order,
+addition, and increasing suprema, the last because the sum is
+finite. We check that it preserves $\ll$.
+Suppose $g\ll h$. There is a finite bound $M$ for $g$, and
+\[
+ \overline{\{g\geq r\}}\subseteq\{h\geq r\}
+ \quad (1\leq r\leq M).
+\]
+The function $T_n(g)$ is bounded by $nM$. If multisets
+$z_i\to z$ satisfy $T_n(g)(z_i)\geq k$, lift them to tuples in
+$X^n$. By compactness, a subsequence of those tuples converges to
+a tuple representing $z$. There are only finitely many possible
+vectors of $g$-values in $\{0,\ldots,M\}^n$; pass to a further
+subsequence on which that vector is constant, say $(r_1,\ldots,r_n)$.
+Each limiting coordinate belongs to
+$\overline{\{g\geq r_j\}}$ when $r_j>0$, so its $h$-value is
+at least $r_j$. Thus $T_n(h)(z)\geq\sum_jr_j\geq k$.
+This proves
+$\overline{\{T_n(g)\geq k\}}\subseteq\{T_n(h)\geq k\}$
+for every relevant $k$, and hence $T_n(g)\ll T_n(h)$.
+The sequential argument suffices because the spaces are metrizable.
+The case $n=0$ is the zero map.
+
+Pullback along a continuous map between compact metrizable spaces
+is a Cu-morphism on these lower semicontinuous function semigroups:
+the same bounded-level-set criterion verifies $\ll$ preservation.
+Therefore $\Phi_f=f^*T_n\rho_X$ is a Cu-morphism and has unit
+value $n$.
+
+Conversely, let $\Phi$ be a Cu-morphism with $\Phi(e)\equiv n$.
+For each $y\in Y$, evaluation gives a Cu-morphism
+$a\mapsto\Phi(a)(y)$ of degree $n$. Lemma~\ref{lem:atoms}
+assigns it a unique multiset $f(y)$. The preimage under $f$ of
+\eqref{eq:eval-subbasis} is
+$\{y:\Phi(a)(y)\geq k\}$, which is open.
+Theorem~\ref{thm:symmetric-topology} now makes $f$ continuous.
+The pointwise formula proves both that the constructions are
+inverse and that they are natural in $X$ and $Y$.
+\end{proof}
+
+This theorem is formulated entirely with Cu-morphisms and the
+standard scalar-rank parameter objects $L_Y$. The latter are
+canonical Cu retracts of $\Cu(C(Y))$ by \cite[Corollary~4.8]{TV}.
+When $Y=[0,1]$, rank is an isomorphism
+$\Cu(C([0,1]))\cong L_{[0,1]}$, so the parameterized statement
+uses the actual Cuntz semigroup of the interval algebra.
+For higher-dimensional $Y$ we retain the stated rank target;
+we do not identify every Cu-morphism into $\Cu(C(Y))$ with a
+family of point cycles.
+
+\section{Homology and the Hurewicz map}
+\hypertarget{sec:homology}{}\label{sec:homology}
+
+Now assume that $X$ is a connected finite CW complex with a
+chosen basepoint $x_0$. Put $\delta=\Cu(\ev_{x_0})$ and form the
+based space
+\[
+ \mathscr C(X,x_0)=\varinjlim_n
+ \bigl(M_n(X),\ \varphi\longmapsto\varphi+\delta\bigr),
+\]
+with the usual direct-limit topology, or its compactly generated
+version. The basepoint at degree $n$ is $n\delta$.
+
+\begin{theorem}[Homology from the scalar bivariant pairing]
+\hypertarget{thm:homology}{}\label{thm:homology}
+For every connected pointed finite CW complex $(X,x_0)$ and
+$k\geq1$ there is a natural isomorphism
+\[
+ \pi_k\mathscr C(X,x_0)\ \cong\ H_k(X;\Z).
+\]
+The map induced by the degree-one inclusion
+$x\mapsto\Cu(\ev_x)$ is the ordinary Hurewicz homomorphism
+$\pi_k(X,x_0)\to H_k(X;\Z)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:symmetric-topology}, the displayed directed
+system is the system of symmetric products
+$\Sym^n(X)\to\Sym^{n+1}(X)$ obtained by adjoining $x_0$.
+Its direct limit is the infinite symmetric product
+$\Sym^\infty(X,x_0)$. The Dold--Thom theorem gives
+\[
+ \pi_k\Sym^\infty(X,x_0)\cong\widetilde H_k(X;\Z)
+ \quad(k\geq1),
+\]
+and identifies the degree-one inclusion with the Hurewicz map
+\cite{DT}; see \cite[Theorem~4K.6 and Section~4.K]{HatcherAT}.
+For positive degrees reduced and unreduced homology agree.
+All identifications are natural for based continuous maps.
+\end{proof}
+
+There is an equivalent formulation involving only parameterized
+Cu-morphisms. A degree-$n$ based family on $S^k$ is a Cu-morphism
+\[
+ \Phi:S_X\to L_{S^k},\qquad
+ \Phi(e)\equiv n,\qquad
+ \operatorname{ev}_*\Phi=n\delta.
+\]
+Two such maps are homotopic when there is a Cu-morphism into
+$L_{S^k\times[0,1]}$ with the prescribed end restrictions and
+constant basepoint restriction $n\delta$ throughout the homotopy.
+Stabilization adds the constant family $\delta$.
+Theorem~\ref{thm:families} identifies the resulting stable based
+homotopy classes with $\pi_k\mathscr C(X,x_0)$, hence with
+$H_k(X;\Z)$. Here is a direct compactness justification for the
+stabilization assertion. In an increasing union of compact
+Hausdorff spaces $K_n$ along closed embeddings, with the final
+topology, every compact subset lies in a single $K_n$.
+Otherwise choose distinct $z_n$ in that compact subset outside
+$K_n$. Every subset of $\{z_n:n\geq1\}$ meets each fixed stage
+in a finite, hence closed, set, and is therefore closed in the
+union. This would give a closed infinite discrete subspace of a
+compact space, a contradiction. Each stage has its original
+subspace topology, since its closed subsets are closed at every
+later stage and hence in the union. Apply this observation to
+$K_n=\Sym^n(X)$: the basepoint-adjoining maps are closed
+embeddings. Compact spheres and homotopies consequently factor
+through finite stages. The same conclusion holds for the
+compactly generated version. Thus no infinitely varying degree
+is needed in an individual representative or homotopy.
+
+For example, if $X=S^d$ with $d\geq1$, these stable family groups
+are $\Z$ in degree $d$ and zero in all other positive degrees.
+The generator is represented by the rank map
+$S_{S^d}\to L_{S^d}$: it corresponds to the family consisting of
+the single point $y$ at parameter $y$. For a two-dimensional torus,
+the degree-one group is $\Z^2$ and the degree-two group is $\Z$.
+The geometry is in families of scalar bivariant elements; the
+individual scalar pairing with a vector bundle still sees its
+fiber rank, as computed earlier.
+
+Connectedness is needed for this formulation. If
+$X=\{x_0,a\}$ is discrete, the components of its basepoint-stabilized
+symmetric product form $\N_0$, whereas
+$\widetilde H_0(X;\Z)=\Z$. One can handle disconnected spaces by
+an additional group-completion construction, but no such step is
+implicit in the theorem above.
+
+\section{Rational analytic K-homology and Morita equivalence}
+\hypertarget{sec:rational-khomology}{}\label{sec:rational-khomology}
+
+For connected finite CW complexes, the homological Chern character
+\cite[pp.~395 and~398]{DL} and the equivalence of topological and
+analytic $K$-homology give
+natural isomorphisms
+\begin{align}
+ \KK_0(C(X),\C)\otimes\mathbb Q
+ &\cong \mathbb Q\oplus
+   \bigoplus_{j\geq1}\pi_{2j}\mathscr C(X,x_0)\otimes\mathbb Q,
+   \hypertarget{eq:even-character}{}\label{eq:even-character}\\
+ \KK_1(C(X),\C)\otimes\mathbb Q
+ &\cong \bigoplus_{j\geq0}
+   \pi_{2j+1}\mathscr C(X,x_0)\otimes\mathbb Q.
+   \hypertarget{eq:odd-character}{}\label{eq:odd-character}
+\end{align}
+Only finitely many summands are nonzero. The extra even
+$\mathbb Q$ is the degree-zero homology contribution, represented
+by evaluation at $x_0$. The equivalence with analytic $K$-homology
+is the theorem of Baum--Higson--Schick \cite[Theorem~6.2]{BHS}.
+For completeness, the rational comparison itself is a consequence
+of the homological Chern character for complex $K$-theory: it is a
+natural transformation to periodic rational homology, is an
+isomorphism on a point by Bott periodicity, and therefore is an
+isomorphism on finite CW pairs by the long exact sequences and
+induction over cells. Combining that established comparison with
+Theorem~\ref{thm:homology} gives
+\eqref{eq:even-character}--\eqref{eq:odd-character}.
+These formulas retain the rational qualification; they do not
+assert that integral $K$-homology is the direct sum of ordinary
+integral homology groups.
+
+The construction also applies to genuinely noncommutative
+endomorphism algebras. Let $E$ be a complex vector bundle of
+constant rank $d\geq1$ over $X$, and let
+$A_E=\Gamma(X,\operatorname{End}(E))$.
+The module of sections of $E$ is an imprimitivity bimodule and
+induces a Cu-isomorphism
+\[
+ \Cu(A_E)\cong S_X,
+ \qquad [1_{A_E}]\longmapsto[E].
+\]
+At every point, $[E]$ has rank $d$. Thus every finite scalar
+Cu-morphism out of $\Cu(A_E)$ takes its unit to a multiple $dn$,
+and its degree $n$ is recovered by division by $d$.
+The evaluation topologies are carried to each other by the
+Cu-isomorphism, since their subbasic sets test all elements of
+the source. Consequently the degree-$n$ compact scalar sector
+of $\ih{\Cu(A_E)}{\Nb}$ is again $\Sym^n(X)$, and the
+basepoint-stabilized family groups are $H_k(X;\Z)$.
+Morita invariance of $\KK$ transports
+\eqref{eq:even-character}--\eqref{eq:odd-character} to $A_E$.
+This includes nontrivial endomorphism bundles and all matrix
+algebras over $C(X)$.
+
+The scalar construction does not give a homology theory for all
+$C^*$-algebras with the expected $K$-theoretic comparison.
+Proposition~\ref{prop:jiang-su-scalar-vanishing} is a precise
+limitation: the scalar internal hom for $\mathcal Z$ is zero,
+although its ordinary $K$-theoretic information is nonzero.
+The positive geometric statement concerns the commutative and
+Morita-equivalent targets just specified.
+
+
+\section{Scope relative to Problem 16.11}
+
+The abstract bivariant theory in \cite{APT} and the concrete
+order-zero comparison theory of Bosa--Tornetta--Zacharias
+\cite{BTZ} are distinct constructions. In particular, the
+topological reconstruction results for the latter's Cuntz
+homology cannot simply be transferred to the internal hom
+computed here. Our computation uses the former throughout.
+
+Gardella--Perera Problem~16.11 asks for further connections
+with noncommutative geometry \cite{GP}. The calculation here
+provides explicit connections through effective zero-cycles,
+continuous families, integral homology, the Hurewicz map, and
+rational analytic $K$-homology, as well as a precise obstruction
+to identifying the two bivariant constructions. It does not establish a general
+universal coefficient theorem, a homotopy-invariant bivariant
+replacement, or a general index pairing for noncommutative
+algebras. Those broader objectives are not consequences of
+this paper. No claim of priority is needed for the computation
+or for these consequences.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{APT}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups},
+International Mathematics Research Notices 2020 (2020), 5342--5386.
+\href{https://doi.org/10.1093/imrn/rny143}{doi:10.1093/imrn/rny143}.
+Preprint: \url{https://arxiv.org/abs/1702.01588v2}.
+Numbered references to this paper use arXiv version~2.
+
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert, and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a $C^*$-algebra},
+American Journal of Mathematics 133 (2011), 969--1005.
+Preprint: \url{https://arxiv.org/abs/0805.3122}.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta, and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+Journal of Functional Analysis 277 (2019), 1061--1111.
+\href{https://doi.org/10.1016/j.jfa.2019.05.002}{doi:10.1016/j.jfa.2019.05.002}.
+Published full text:
+\url{https://eprints.gla.ac.uk/186332/1/186332.pdf}.
+Numbered references to this paper use the published version.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences 13 (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Advances in Mathematics 394 (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+Preprint: \url{https://arxiv.org/abs/2101.04522}.
+
+\bibitem{DT}
+A.~Dold and R.~Thom,
+\emph{Quasifaserungen und unendliche symmetrische Produkte},
+Annals of Mathematics (2) 67 (1958), 239--281.
+\href{https://doi.org/10.2307/1970005}{doi:10.2307/1970005}.
+
+\bibitem{HatcherAT}
+A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press,
+2002, Section~4.K. Author text:
+\url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+
+\bibitem{BHS}
+P.~Baum, N.~Higson, and T.~Schick,
+\emph{On the equivalence of geometric and analytic $K$-homology},
+Pure and Applied Mathematics Quarterly 3 (2007), 1--24.
+\href{https://doi.org/10.4310/PAMQ.2007.v3.n1.a1}{doi:10.4310/PAMQ.2007.v3.n1.a1}.
+Preprint: \url{https://arxiv.org/abs/math/0701484}.
+
+\bibitem{DL}
+J.~F.~Davis and W.~L\"uck,
+\emph{The topological $K$-theory of certain crystallographic groups},
+Journal of Noncommutative Geometry 7 (2013), 373--431.
+\href{https://doi.org/10.4171/JNCG/121}{doi:10.4171/JNCG/121}.
+Author's published copy: \url{https://jfdavis.pages.iu.edu/papers/dl3.pdf}.
+
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

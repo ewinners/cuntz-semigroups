@@ -1,0 +1,719 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Noncanonical soft unit values in simple cube AH algebras},pdfsubject={Exact scalar packing and finite regularization of integer unit relations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\rc}{rc}
+\DeclareMathOperator{\Her}{Her}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\triv}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\aprt}{\hyperref[ref:aprt]{[APRT]}}
+\newcommand{\brttw}{\hyperref[ref:brttw]{[BRTTW]}}
+\newcommand{\cei}{\hyperref[ref:cei]{[CEI]}}
+\newcommand{\eht}{\hyperref[ref:eht]{[EHT]}}
+\newcommand{\gp}{\hyperref[ref:gp]{[GP]}}
+\newcommand{\toms}{\hyperref[ref:toms]{[Toms]}}
+\newcommand{\smooth}{\hyperref[ref:smooth]{[Toms09]}}
+\newcommand{\tv}{\hyperref[ref:tv]{[TV]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Noncanonical soft unit values\newline
+in simple cube AH algebras\newline
+\large Exact scalar packing and integer unit relations}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+In a simple diagonal AH algebra with cube spectra and a positive surviving
+coordinate proportion, we construct a soft Cuntz class $w$ of constant
+normalized tracial rank one which lies strictly below the canonical scalar
+soft class $\beta_1$. It nevertheless satisfies
+$nw=(n-1)[1_A]+w$ for every positive integer $n$.
+The construction starts with a matrix field whose singular locus is an
+embedded product of two-spheres. Its support bundle there is a sum of Hopf
+lines and a trivial bundle. We compute exactly the scalar projections
+below every multiple of this field. Infimum preservation by the rank map
+then gives lower classes of constant rank, and a finite regularization
+produces the exact integer relations. The scalar projection threshold of
+$w$ can approach $1-R$, where $R$ is the limiting half
+dimension-to-rank ratio. The element $w$ is not thin.
+These results isolate an explicit candidate for the soft unit value of a
+noncanonical Jiang--Su morphism. They do not provide compatible fractional
+roots, and therefore do not settle the existence of a second
+unit-preserving morphism $\Cu(\J)\to\Cu(A)$.
+\end{abstract}
+
+
+
+\section{The system and the result}
+
+Choose integers $n_i\geq1$ for $i\geq2$, and put
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{h=2}^{i}n_h,\qquad
+ Q_i=\prod_{h=2}^{i}(n_h+h),\qquad r_i=4Q_i.
+\]
+Let $X_i=[0,1]^{6C_i}$ and $A_i=M_{r_i}(C(X_i))$.
+Using $X_i=X_{i-1}^{n_i}$, define
+\begin{equation}\hypertarget{eq:maps}{}\label{eq:maps}
+ \phi_{i-1}(a)=\operatorname{diag}
+ \bigl(a\circ\pi_1^i,\ldots,a\circ\pi_{n_i}^i,
+       a(t_1^i),\ldots,a(t_i^i)\bigr),
+\end{equation}
+where the $\pi_h^i$ are the independent coordinate projections and
+$t_h^i\in X_{i-1}$. Assume that the evaluation points are chosen so that
+$A=\varinjlim(A_i,\phi_i)$ is simple, and that
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ \theta=\lim_i C_i/Q_i>0,\qquad R=3\theta/4.
+\end{equation}
+One can ensure the latter condition by taking
+$\sum_i i/n_i<\infty$, while scheduling evaluation points so that their
+coordinate images meet every open set in every earlier cube.
+This is the independent-coordinate cube form of the system used in
+\toms, Section~3.
+
+Write $S=\Cu(A)$ and $u=[1_A]$. The algebra is separable, simple,
+unital, nuclear, stably finite, and of stable rank one. Its compact
+projection classes form
+\[
+ \{qu:q\in G_+\},\qquad
+ G=\bigcup_i r_i^{-1}\Z.
+\]
+Here $qu$ means the projection class of normalized rank $q$;
+$G$ is dense in $\R$ and need not be all of $\Q$.
+For $0<t<\infty$, define
+\[
+ \beta_t=\sup_{q\in G,\;0\leq q<t}qu.
+\]
+Normalized tracial ranks are denoted by
+$\widehat x(\tau)=d_\tau(x)$, with $\tau(1_A)=1$.
+An element $x\in S$ is \emph{thin} if
+$x\ll x+z$ for every nonzero $z\in S$.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For the system \eqref{eq:maps}--\eqref{eq:theta}, there are
+noncompact elements $w\in S$ such that
+\begin{equation}\hypertarget{eq:main-relations}{}\label{eq:main-relations}
+ \widehat w=\widehat u,\qquad
+ w<\beta_1,\qquad
+ nw=(n-1)u+w\quad(n\in\N_{>0}).
+\end{equation}
+More precisely, for every sufficiently late stage $j$ and every
+$1\leq D\leq3C_j-1$, set
+\[
+ \eta_j=\frac{\theta Q_j}{C_j},\qquad
+ P_j=1+(1-2\eta_j)\frac{D}{r_j}.
+\]
+If $\eta_j>1/2$, the construction gives $w$ satisfying
+\begin{equation}\hypertarget{eq:main-packing}{}\label{eq:main-packing}
+ qu\leq w\quad\Longleftrightarrow\quad q<P_j
+ \qquad(q\in G_{>0}).
+\end{equation}
+Thus $0<P_j<1$, and $w$ is not thin.
+Taking $D=3C_j-1$ and $j\to\infty$ makes $P_j\to1-R$.
+\end{theorem}
+
+The equalities in \eqref{eq:main-relations} are all the positive
+integer unit relations required of the image of the soft integer $1$
+under a unit-preserving morphism from $\Cu(\J)$. They impose no
+compatible roots by themselves. The final section states precisely
+what remains to construct such a morphism.
+
+\section{Order-theoretic and comparison inputs}
+
+Stable rank one follows from \eht, Theorem~4.1. Since the cubes are
+contractible, all finite-stage projection bundles are trivial.
+Lifting projections and their equivalences along the injective limit
+identifies $V(A)$ with $G_+$. The nonempty compact stage trace spaces
+have a nonempty inverse limit; simplicity makes the resulting traces
+faithful. This proves stable finiteness and identifies the compact
+elements of $S$ with its projection classes.
+
+We use three established structural facts. Stable rank one implies
+weak cancellation in $S$. Binary infima exist and addition distributes
+over them by \aprt, Theorem~3.8. Most importantly,
+\aprt, Theorem~6.12, says that the rank map preserves infima in
+$L(F(S))$:
+\begin{equation}\hypertarget{eq:rank-inf}{}\label{eq:rank-inf}
+ \widehat{x\wedge y}=\widehat x\wedge\widehat y.
+\end{equation}
+We use the numbering of arXiv:1809.03984v3. The infimum on the
+right need not be the pointwise minimum of two arbitrary affine
+functions. Whenever $\widehat x\leq\widehat y$ pointwise, however,
+it is precisely $\widehat x$. This is the only case needed below.
+
+The homogeneous comparison estimate in \smooth, Corollary~5.2,
+and the limit results in \brttw, Propositions~3.2.3--3.2.4, give
+\begin{equation}\hypertarget{eq:radius}{}\label{eq:radius}
+ \rc(A)\leq\lim_i\frac{6C_i-1}{2r_i}=R<1.
+\end{equation}
+Consequently a uniform normalized tracial gap strictly larger than
+$R$ implies comparison, also in the stabilization. Nuclearity
+identifies normalized quasitraces with traces.
+
+\begin{lemma}\hypertarget{lem:scalar}{}\label{lem:scalar}
+The elements $\beta_t$ are noncompact, soft, and thin, with constant
+rank $t$. For $q\in G_{>0}$,
+\[
+ qu\leq\beta_t\iff q<t,\qquad
+ \beta_s+\beta_t=\beta_{s+t},\qquad
+ qu+\beta_t=\beta_{q+t}.
+\]
+If $x$ is nonzero and soft, then
+\begin{equation}\hypertarget{eq:predecessor}{}\label{eq:predecessor}
+ \beta_q+x=qu+x\qquad(q\in G_{>0}).
+\end{equation}
+If a compact $p\leq x$, there is a unique element $v$ with
+$x=p+v$.
+\end{lemma}
+
+\begin{proof}
+Density of $G$ and continuity of addition and functionals give
+the scalar identities and ranks. Compactness of $qu$ gives the
+strict endpoint in $qu\leq\beta_t$. A compact $\beta_t$ would
+lie below a scalar compact of rank less than $t$, which is
+impossible.
+
+Every nonzero class in $S$ dominates a nonzero scalar compact.
+Indeed, it dominates a nonzero finite-stage positive element.
+At some later stage a point-evaluation block of that element must
+be nonzero. Otherwise, if the element has a zero fibre, putting
+every independent coordinate at such a fibre would give a zero
+fibre at every later stage, contradicting eventual fullness in
+the simple injective limit. If it has no zero fibre, any point
+evaluation suffices. The nonzero constant block contains a
+rank-one projection in its hereditary algebra.
+Thus, for every nonzero $z$, there is $q>0$ with $qu\leq z$,
+and
+\[
+ \beta_t\ll\beta_{t+q}=\beta_t+qu\leq\beta_t+z.
+\]
+This proves thinness.
+
+We recall also why noncompact classes here are soft. If
+$x'\ll x$ and $x$ is noncompact, choose $x'\ll x''\ll x$.
+Almost algebraic order supplies $c$ with
+$x'+c\leq x\leq x''+c$. One has $c\ne0$, since otherwise
+$x\leq x''\ll x$ would make $x$ compact. Simplicity and
+$x'\ll x$ imply $x'\leq nc$ for some $n$, giving
+$(n+1)x'\leq nx$.
+
+To prove \eqref{eq:predecessor}, let $x'\ll x$. A soft
+nonzero class in this simple semigroup has a nonzero remainder:
+there is $c\ne0$ with $x'+c\leq x$. This follows by the same
+almost-algebraic-order argument, with an additional intermediate
+approximation if necessary. Choose a scalar compact
+$0<\delta u\leq c$ with $\delta<q$. Then
+\[
+ qu+x'\leq(q-\delta)u+x\leq\beta_q+x.
+\]
+Passing to the supremum over $x'\ll x$ gives the difficult
+inequality; the reverse follows from $\beta_q\leq qu$.
+
+Finally, almost algebraic order applied to $p\ll p\leq x$
+gives $p+v=x$. Weak cancellation permits cancellation of a
+compact common summand and hence makes $v$ unique. More
+explicitly, if $a+p\leq b+p$, then for every $a'\ll a$,
+$a'+p\ll a+p\leq b+p$; weak cancellation gives $a'\ll b$,
+and therefore $a\leq b$.
+\end{proof}
+
+We will also use the thin-summand cancellation result of \tv,
+Lemma~6.9: if $a,b$ are soft, $c$ is thin, and
+$a+c\leq b+c$, then $a\leq b$. Its softness hypothesis is
+essential. No cancellation with an arbitrary soft common
+summand is used in this paper.
+
+\section{A finite-stage bundle field and its traces}
+
+For $l\geq j$, put
+\[
+ c_{j,l}=C_l/C_j,\qquad m_{j,l}=Q_l/Q_j,\qquad
+ \eta_{j,l}=c_{j,l}/m_{j,l}.
+\]
+The map $\phi_{j,l}$ has $c_{j,l}$ independent coordinate paths
+and $m_{j,l}-c_{j,l}$ constant paths, counted with multiplicity.
+Let $\Lambda_{j,l}$ be the multiset of constant values in $X_j$,
+and define
+\[
+ \nu_{j,l}=\frac{1}{m_{j,l}}
+                   \sum_{z\in\Lambda_{j,l}}\delta_z.
+\]
+An old constant path is repeated by the full multiplicity of
+each subsequent map. Its normalized mass stays fixed, and new
+constant paths add positive measure. Hence
+\begin{equation}\hypertarget{eq:measures}{}\label{eq:measures}
+ \nu_{j,l}\uparrow\nu_j,\quad
+ \nu_j(X_j)=1-\eta_j,\quad
+ \|\nu_j-\nu_{j,l}\|=\eta_{j,l}-\eta_j\longrightarrow0.
+\end{equation}
+There are further point evaluations after every finite stage,
+so $\eta_{j,l}>\eta_j$ for every finite $l$. Also
+$\eta_j\to1$.
+
+Fix a stage $j$ with $\eta_j>1/2$, and abbreviate
+\[
+ r=r_j,\qquad \eta=\eta_j,\qquad
+ 1\leq D\leq3C_j-1.
+\]
+Since $3C_j<r_j$, one has $D<r$. Embed
+$Y=(S^2)^D$ smoothly in an interior ball of $X_j$.
+To see that the required dimension suffices, begin with
+$S^2\subset\R^3$. An oriented hypersurface has a trivial
+normal line. After adding two ambient coordinates, the normal
+bundle is trivial of rank three; the boundary of its tubular
+neighborhood is the product of that hypersurface with $S^2$.
+Induction embeds $(S^2)^D$ in $\R^{2D+1}$, and
+$2D+1<6C_j$.
+
+Choose the embedding disjoint from the countable set
+$\bigcup_{l\geq j}\Lambda_{j,l}$. This can be done by a small
+generic translation of an initial embedding: for each forbidden
+point, the translations placing it on $Y$ form a translate
+of a lower-dimensional smooth manifold and have Lebesgue
+measure zero. Their countable union cannot fill the open
+set of translations that stay inside the chosen ball.
+
+Let $L_i$ be the Hopf line from the $i$-th sphere, and put
+\begin{equation}\hypertarget{eq:bundle}{}\label{eq:bundle}
+ F=\triv^{r-D}\oplus\bigoplus_{i=1}^{D}L_i
+       \subseteq\triv^{r+D}.
+\end{equation}
+The embedding uses $L_i\subseteq\triv^2$.
+Extend its projection $p_F$ along a tubular retraction.
+Choose a continuous scalar function $0\leq f\leq1$, supported
+inside the tubular neighborhood, with $f^{-1}(1)=Y$. In the
+fixed trivial block of dimension $r+D$, define
+\begin{equation}\hypertarget{eq:field}{}\label{eq:field}
+ y_j=1-f(1-p_F).
+\end{equation}
+It is the identity outside the neighborhood. Padding by zero
+places it in a finite matrix algebra over $A_j$.
+Let $y\in S$ be its image class.
+
+The rank is $r$ on $Y$ and $r+D$ off $Y$.
+All eventual point-evaluation blocks of $y_j$ are invertible
+on that fixed block. Define
+\begin{equation}\hypertarget{eq:parameters}{}\label{eq:parameters}
+ d=D/r,\qquad M=1+d,\qquad
+ m_0=1+(1-\eta)d,\qquad P=1+(1-2\eta)d.
+\end{equation}
+Thus $0<P<1<m_0<M$.
+
+\begin{lemma}\hypertarget{lem:trace}{}\label{lem:trace}
+The minimum and maximum of $\widehat y$ on $T(A)$ are exactly
+$m_0$ and $M$. In particular $y$ is noncompact and soft.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_\tau$ be the measure representing the restriction of
+a normalized trace $\tau$ to $A_j$. Restricting through a later
+stage shows that $\mu_\tau$ contains the positive measure
+$\nu_{j,l}$. Passing to nonnegative continuous scalar functions
+and using \eqref{eq:measures} gives $\mu_\tau\geq\nu_j$.
+Consequently
+\[
+ \mu_\tau=\nu_j+\eta\rho
+\]
+for a probability measure $\rho$ on $X_j$. Since $\nu_j(Y)=0$,
+the bounded Borel rank function of $y_j$ gives
+\[
+ d_\tau(y)=M-d\,\mu_\tau(Y),\qquad
+ m_0\leq d_\tau(y)\leq M.
+\]
+The rank formula follows by monotone convergence of continuous
+functional-calculus approximations to the support projection.
+
+For any $z\in X_j$, there is a surviving trace whose restriction
+has measure $\eta\delta_z+\nu_j$. Evaluate at the point of
+$X_l=X_j^{c_{j,l}}$ with every coordinate equal to $z$, restrict
+these fibre traces to earlier stages, and take a simultaneous
+cluster point in the product of the compact stage trace spaces.
+Equation \eqref{eq:measures} identifies the resulting restriction.
+Taking $z$ on or off $Y$ attains the two endpoints. Since the
+rank function on traces is nonconstant, $y$ cannot be a compact
+projection class. Lemma~\ref{lem:scalar} then gives softness.
+\end{proof}
+
+\section{Exact scalar packing of every multiple}
+
+\begin{proposition}\hypertarget{prop:packing}{}\label{prop:packing}
+For every positive integer $k$, put
+\[
+ P_k=kM-(k+1)\eta d=k m_0-\eta d.
+\]
+Then
+\begin{equation}\hypertarget{eq:packing}{}\label{eq:packing}
+ qu\leq ky\quad\Longleftrightarrow\quad q<P_k
+ \qquad(q\in G_{>0}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose first that $qu\leq ky$. Represent $qu$ by a projection
+at a sufficiently late stage. Comparison lifts to some later
+stage $l$: choose a comparison implementer in the limit whose
+compression of the target is within less than one of the
+source projection, approximate it by a finite-stage element,
+and use the usual projection perturbation argument. Equivalently,
+apply continuity of $\Cu$ to the fixed cutoff of the source
+projection. The comparison then persists at all later stages;
+see \cei.
+
+Restrict at such a stage to
+$Y^{c_{j,l}}\subseteq X_l$. The target support bundle is
+\[
+ E_l=\bigoplus_{v=1}^{c_{j,l}}\operatorname{pr}_v^*(kF)
+                  \oplus\triv^{k(r+D)(m_{j,l}-c_{j,l})}.
+\]
+Here $kF$ means the direct sum of $k$ copies of $F$.
+Both restricted positive fields have continuous support
+projections with uniform nonzero spectral gaps. Comparison
+therefore embeds the trivial rank-$qr_l$ source bundle
+into $E_l$.
+
+Write $h_{v,i}$ for the degree-two generator from the $i$-th
+sphere in the $v$-th coordinate copy. Since $h_{v,i}^2=0$,
+\[
+ c(E_l)=\prod_{v=1}^{c_{j,l}}\prod_{i=1}^{D}
+                  (1+h_{v,i})^k
+        =\prod_{v,i}(1+k h_{v,i}).
+\]
+Its top component is
+\begin{equation}\hypertarget{eq:chern}{}\label{eq:chern}
+ c_{Dc_{j,l}}(E_l)
+   =k^{Dc_{j,l}}\prod_{v,i}h_{v,i}\ne0.
+\end{equation}
+The complement of the trivial source has the same total
+Chern class, so its rank is at least $Dc_{j,l}$. As
+$\rank E_l=k(r+D)m_{j,l}-kD c_{j,l}$, this gives
+\[
+ q\leq P_{k,l}:=
+   \frac{k(r+D)-(k+1)\eta_{j,l}D}{r}.
+\]
+The strict inequality $\eta_{j,l}>\eta$ implies $P_{k,l}<P_k$,
+proving the necessary strict endpoint.
+
+For sufficiency, a trivial rank-$(kr-D)$ subbundle of $kF$
+is explicit. Over $S^2$, clutching classifies complex
+rank-$k$ bundles by the winding number of their determinant,
+and hence
+\[
+ kL_i\cong\triv^{k-1}\oplus L_i^{\otimes k}.
+\]
+Together with the $k(r-D)$ trivial summands, this gives
+\[
+ kF\cong\triv^{kr-D}\oplus
+                    \bigoplus_{i=1}^{D}L_i^{\otimes k}.
+\]
+A frame of the displayed trivial summand is a map
+\[
+ e:Y\longrightarrow V_{kr-D}(\C^{k(r+D)}).
+\]
+The complex Stiefel manifold here is $2(k+1)D$-connected.
+For completeness, the general connectivity
+$2(N-\ell)$ of $V_\ell(\C^N)$ follows inductively from
+the fibration which forgets the last vector, whose fibre
+is $S^{2(N-\ell)+1}$. Since $\dim Y=2D$, the frame map
+is null-homotopic.
+
+Extend it over the cube by composing with the tubular
+retraction near $Y$, then using the null-homotopy to make
+the frame constant near the boundary of the neighborhood,
+and finally extending that constant frame outside.
+Denote the extended frame again by $e$. Its compression
+\[
+ e^*\operatorname{diag}(y_j,\ldots,y_j)e
+\]
+is positive invertible everywhere: on $Y$ its range is
+inside $kF$, and off $Y$ the target is invertible on
+the fixed ambient block. Compactness gives a uniform
+positive lower bound. Thus
+\[
+ v=\operatorname{diag}(y_j,\ldots,y_j)^{1/2}e
+ \bigl(e^*\operatorname{diag}(y_j,\ldots,y_j)e\bigr)^{-1/2}
+\]
+satisfies $v^*v=1_{kr-D}$ and has $vv^*$ in the hereditary
+algebra of $\operatorname{diag}(y_j,\ldots,y_j)$.
+This proves that the scalar projection of rank $kr-D$
+is Cuntz below $k y_j$.
+
+At stage $l$, take this projection in every coordinate
+block and the full support projection in every invertible
+point block. Their sum is a global trivial projection
+below $ky$ with normalized rank $P_{k,l}$.
+As $P_{k,l}\uparrow P_k$, every $q<P_k$ is eventually
+below one of these scalar projections. This proves
+\eqref{eq:packing}.
+\end{proof}
+
+\section{Lower constant-rank classes and finite regularization}
+
+\begin{proposition}\hypertarget{prop:lower}{}\label{prop:lower}
+For $0<t\leq m_0$, the class
+$z_t=\beta_t\wedge y$ is noncompact, soft, and has constant
+rank $t$. Its scalar projection threshold is
+\[
+ qu\leq z_t\quad\Longleftrightarrow\quad q<\min\{t,P\}.
+\]
+In particular $z_t<\beta_t$ whenever $P<t\leq m_0$.
+\end{proposition}
+
+\begin{proof}
+Since $t\widehat u\leq\widehat y$,
+\eqref{eq:rank-inf} gives $\widehat{z_t}=t\widehat u$.
+A compact class below $\beta_t$ has rank strictly less
+than $t$, so $z_t$ is noncompact and is therefore soft.
+A scalar compact lies below the meet exactly when it
+lies below both factors. Lemma~\ref{lem:scalar} and
+Proposition~\ref{prop:packing}, with $k=1$, give the
+stated strict threshold. For $P<t$, density of $G$
+exhibits a scalar compact below $\beta_t$ but not below
+$z_t$.
+\end{proof}
+
+Put $z=z_1$. We now turn this strict lower class into the
+element in Theorem~\ref{thm:main}.
+
+\begin{proposition}\hypertarget{prop:regularization}{}\label{prop:regularization}
+There are an integer $K\geq1$ and a noncompact soft class
+$w$ such that
+\[
+ nz=(n-1)u+w\quad(n\geq K),\qquad
+ \widehat w=\widehat u,\qquad
+ w\leq z<\beta_1.
+\]
+Moreover $mw=(m-1)u+w$ for every positive integer $m$,
+and $qu\leq w$ exactly when $q<P$.
+\end{proposition}
+
+\begin{proof}
+For every $k\geq1$, Lemma~\ref{lem:trace} gives
+\[
+ \widehat{ky}-\widehat{(k-1)u}
+   \geq \bigl(1+k(m_0-1)\bigr)\widehat u>R\widehat u.
+\]
+By \eqref{eq:radius}, $(k-1)u\leq ky$.
+Compact subtraction gives a unique $v_k$ with
+\begin{equation}\hypertarget{eq:vk}{}\label{eq:vk}
+ ky=(k-1)u+v_k.
+\end{equation}
+Its rank is $k\widehat y-(k-1)\widehat u$, uniformly
+at least $1+k(m_0-1)$. Since $m_0>1$, comparison
+therefore gives
+\begin{equation}\hypertarget{eq:eventual}{}\label{eq:eventual}
+ \beta_1\leq v_k\qquad\text{for all sufficiently large }k.
+\end{equation}
+
+Distributing an $n$-fold sum of the meet defining $z$ gives
+\[
+ nz=\beta_n\wedge
+       \bigwedge_{k=1}^{n}\bigl((n-k)\beta_1+ky\bigr).
+\]
+The classes $ky$ are noncompact, since their tracial ranks
+are nonconstant, so \eqref{eq:predecessor} applies to them.
+Using \eqref{eq:vk} and
+$\beta_n=(n-1)u+\beta_1$, distribute the common compact
+summand to obtain
+\begin{equation}\hypertarget{eq:finite-meet}{}\label{eq:finite-meet}
+ nz=(n-1)u+w_n,\qquad
+ w_n=\beta_1\wedge v_1\wedge\cdots\wedge v_n.
+\end{equation}
+Choose $K$ so that \eqref{eq:eventual} holds for all $k>K$,
+and set $w=w_K$. The finite meet $w_n$ then equals $w$
+for every $n\geq K$. This is finite stabilization; no
+continuity of decreasing infima is asserted.
+
+Each $\widehat v_k\geq\widehat u$, so
+\eqref{eq:rank-inf} gives $\widehat w=\widehat u$.
+Also $v_1=y$, and hence $w\leq z<\beta_1$.
+As before, a compact class of rank one cannot lie below
+$\beta_1$, so $w$ is noncompact and soft.
+
+Fix $m\geq1$ and take $n\geq K$. Applying
+\eqref{eq:finite-meet} at $n$ and $mn$ yields
+\[
+ m(n-1)u+mw=mnz=(mn-1)u+w.
+\]
+Cancellation of the compact $m(n-1)u$ gives
+$mw=(m-1)u+w$.
+
+It remains to compute the exact scalar threshold.
+The finite-meet expansion and Proposition~\ref{prop:packing}
+give
+\begin{align*}
+ qu\leq nz
+ &\iff q<\min\left\{n,\,
+             \min_{1\leq k\leq n}(n-k+P_k)\right\}\\
+ &\iff q<n-1+P.
+\end{align*}
+Indeed, a scalar below $(n-k)u+ky$ can be tested by
+cancelling $(n-k)u$ when $q>n-k$; for $q\leq n-k$
+the same strict threshold is automatic because $P_k>0$.
+Furthermore
+$n-k+P_k=n+k(m_0-1)-\eta d$ increases strictly in $k$,
+and $P<1$. For $n\geq K$, compact cancellation in
+\eqref{eq:finite-meet} now gives
+$qu\leq w$ if and only if $q<P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The required relations and exact packing are
+Proposition~\ref{prop:regularization}. If $w$ were thin,
+softness and \eqref{eq:predecessor} would rewrite
+$2w=u+w$ as
+\[
+ w+w=\beta_1+w.
+\]
+Thin-summand cancellation from \tv, Lemma~6.9, would give
+$w=\beta_1$, contradicting the strict packing threshold.
+Thus $w$ is not thin.
+
+Finally, for $D=3C_j-1$,
+$D/r_j\to3\theta/4=R$ and $\eta_j\to1$, so the
+threshold $P_j=1+(1-2\eta_j)D/r_j$ tends to $1-R$.
+\end{proof}
+
+\section{What the integer relations do and do not supply}
+
+Write $s_t$ for the soft element of rank $t$ in
+$\Cu(\J)=\N_0\sqcup(0,\infty]$. If
+$\Phi:\Cu(\J)\to S$ is a unit-preserving Cu-morphism and
+$w=\Phi(s_1)$, then the source addition law forces
+\[
+ nw=(n-1)u+w\qquad(n\geq1).
+\]
+The theorem constructs a noncanonical $w$ satisfying
+these exact relations in a concrete cube AH target.
+Constant rank and the integer unit relations therefore
+do not by themselves force $w=\beta_1$.
+
+A full morphism requires much more. In particular there
+must be compatible classes $a_n=\Phi(s_{1/n!})$ satisfying
+\[
+ (n+1)a_{n+1}=a_n,\qquad n!a_n=w,
+\]
+together with the order, increasing-supremum, ambient
+way-below, and mixed compact/soft relations of the source.
+No such classes are constructed here. Compact subtraction
+in \eqref{eq:vk} does not divide $w$, and cancellation of
+integer multiples is unavailable in this perforated target.
+
+The comparison argument also explains why a formal translation
+does not fill this gap. The expression $w+\beta_t-u$ can
+be realized by compact subtraction only when
+$u\leq w+\beta_t$. Using the exact scalar threshold of $w$
+and the defining supremum of $\beta_t$, this holds precisely
+when
+\[
+ 1<P+t.
+\]
+Thus that simple translated family is not available for
+arbitrarily small positive parameters.
+
+The construction settles a bounded structural question about
+the constant-rank fibre and supplies exact nonthin integer
+unit values. It does not solve the existence question for a
+second Jiang--Su morphism in \gp, Problem~16.3, and makes
+no claim about the covering dimension of the full Cuntz
+semigroup.
+
+\section*{References}
+
+\paragraph{[APRT]}\hypertarget{ref:aprt}{}\label{ref:aprt}
+Ramon Antoine, Francesc Perera, Leonel Robert, and Hannes Thiel,
+\emph{$C^*$-algebras of stable rank one and their Cuntz semigroups},
+Duke Mathematical Journal \textbf{171} (2022), no.~1, 33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+The numbering used here is that of
+\href{https://arxiv.org/abs/1809.03984v3}{arXiv:1809.03984v3},
+4 December 2024.
+
+\paragraph{[BRTTW]}\hypertarget{ref:brttw}{}\label{ref:brttw}
+Bruce Blackadar, Leonel Robert, Aaron P.~Tikuisis, Andrew S.~Toms,
+and Wilhelm Winter, \emph{An algebraic approach to the radius of
+comparison}, Transactions of the American Mathematical Society
+\textbf{364} (2012), 3657--3674.
+\href{https://doi.org/10.1090/S0002-9947-2012-05538-3}{doi:10.1090/S0002-9947-2012-05538-3}.
+\href{https://www.math.purdue.edu/~atoms/radius.pdf}{Author manuscript}.
+
+\paragraph{[CEI]}\hypertarget{ref:cei}{}\label{ref:cei}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik \textbf{623}
+(2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[EHT]}\hypertarget{ref:eht}{}\label{ref:eht}
+George A.~Elliott, Toan M.~Ho, and Andrew S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+Journal of Functional Analysis \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{Author's copy}.
+
+\paragraph{[GP]}\hypertarget{ref:gp}{}\label{ref:gp}
+Eusebio Gardella and Francesc Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84};
+\href{https://arxiv.org/abs/2212.02290}{arXiv:2212.02290}.
+
+\paragraph{[Toms]}\hypertarget{ref:toms}{}\label{ref:toms}
+Andrew S.~Toms, \emph{On the classification problem for nuclear
+$C^*$-algebras}, Annals of Mathematics \textbf{167} (2008),
+1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\paragraph{[Toms09]}\hypertarget{ref:smooth}{}\label{ref:smooth}
+Andrew S.~Toms, \emph{Comparison theory and smooth minimal
+$C^*$-dynamics}, Communications in Mathematical Physics
+\textbf{289} (2009), 401--433.
+\href{https://doi.org/10.1007/s00220-008-0665-4}{doi:10.1007/s00220-008-0665-4}.
+\href{https://www.math.purdue.edu/~atoms/smooth.pdf}{Author's copy}.
+
+\paragraph{[TV]}\hypertarget{ref:tv}{}\label{ref:tv}
+Hannes Thiel and Eduard Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Advances in Mathematics \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\href{https://arxiv.org/abs/2101.04522v2}{arXiv:2101.04522v2},
+12 August 2021, especially Lemma~6.9.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

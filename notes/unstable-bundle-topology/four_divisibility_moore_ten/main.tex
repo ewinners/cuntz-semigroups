@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\triv}{\theta}
+\newcommand{\Pn}[1]{P^{#1}(2)}
+\newcommand{\redKU}{\widetilde{KU}}
+\newcommand{\redKSp}{\widetilde{KSp}}
+\title{Ranks of Bott sums on products of\\ten-dimensional Moore spaces}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $g$ be the nonzero reduced complex $K$-class on the
+mod-two Moore space $P^{10}(2)$, and let $g_C$ be its
+external sum on $C$ independent factors. We prove that the
+least rank of an actual representative is $2C$ for every
+positive even $C$. For odd $C$ the least rank lies between
+$2C$ and $2C+1$, and it equals three when $C=1$.
+The same values and bounds hold for actual complements
+of the external sums of rank-three seed bundles. In
+particular, the normalized actual complement cost tends
+to two. The topological input is a four-divisibility
+statement for the Samelson square of a generator of
+$\pi_7SU(4)$, derived from classical unitary and spin
+fibrations. Combining this with an actual order-four
+Moore extension of the Hopf map gives a rank-four bundle
+on $P^{10}(2)\times P^{10}(2)$. A separate coaction
+argument removes the possible stable cross term.
+All even-product formulas and odd-product bounds extend
+to the canonical eight-periodic pullback seeds in mixed
+dimensions congruent to two modulo eight.
+\end{abstract}
+
+
+
+\section{Statements and conventions}
+
+Write
+\[
+ \Pn n=S^{n-1}\cup_2e^n,\qquad
+ i_n:S^{n-1}\longrightarrow\Pn n,\qquad
+ q_n:\Pn n\longrightarrow S^n.
+\]
+For even $n$, let $g_n$ denote the generator of
+$\redKU^0(\Pn n)=\Z/2$. It is the pullback of a complex
+Bott generator by $q_n$, and $\redKU^1(\Pn n)=0$.
+For a reduced stable class $x$ on a finite connected
+CW complex, put
+\[
+ \gd(x)=\min\{r:[E]-r=x
+       \text{ for an actual complex rank-$r$ bundle }E\}.
+\]
+
+Set $W=\Pn{10}$ and $g=g_{10}$. Choose a rank-three
+representative $E$ of $g$; the required seed facts are
+recalled in Section~\ref{sec:inputs}. On $W^C$, define
+\[
+ g_C=\sum_{j=1}^C\pi_j^*g,\qquad
+ E_C=\bigoplus_{j=1}^C\pi_j^*E,\qquad d_C=\gd(g_C),
+\]
+and define its \emph{actual complement cost} by
+\[
+ \kappa_C=\min\{k:\ E_C\oplus F\cong\triv^{3C+k}
+       \text{ for an actual rank-$k$ bundle }F\}.
+\]
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The base seed satisfies $d_1=\kappa_1=3$. For every even
+integer $C\ge2$,
+\[
+ d_C=\kappa_C=2C.
+\]
+For every odd integer $C\ge3$,
+\[
+ 2C\le d_C=\kappa_C\le2C+1.
+\]
+Consequently
+\[
+ \lim_{C\to\infty}\frac{d_C}{C}
+ =\lim_{C\to\infty}\frac{\kappa_C}{C}=2.
+\]
+In particular, the least ambient trivial rank for the
+rank-$3C$ seed $E_C$ is $5C$ when $C$ is even.
+\end{theorem}
+
+The exact odd values for $C\ge3$ are not determined here.
+The geometric input to the even formula is the following
+divisibility consequence of classical homotopy calculations.
+
+\begin{theorem}\hypertarget{thm:four}{}\label{thm:four}
+If $\epsilon_7$ generates $\pi_7SU(4)\cong\Z$, then
+\[
+ \langle\epsilon_7,\epsilon_7\rangle
+       \in4\pi_{14}SU(4).
+\]
+\end{theorem}
+
+All uses of localization will be stated explicitly.
+Samelson products are taken with respect to the ordinary
+Lie-group multiplication.
+
+\section{Seed, Moore, and gamma inputs}\hypertarget{sec:inputs}{}\label{sec:inputs}
+
+We record only the seed facts needed for the construction.
+They are special cases of the full mod-two Moore seed
+calculation, and also follow directly from standard
+low-dimensional unitary-fiber results.
+
+\begin{lemma}\hypertarget{lem:seeds}{}\label{lem:seeds}
+The class $g_{10}$ has least rank three. The class $g_{20}$
+has a rank-three representative. Each chosen rank-three
+seed on a suspension has an actual rank-three inverse
+complement.
+\end{lemma}
+
+\begin{proof}
+Let $F=U/U(3)$. Kono--Theriault
+\cite[Lemma 2.1, p.~361]{KT} give
+$\pi_9F\cong\Z$ and $\pi_{11}F\cong\Z$.
+The fibration $U(3)\to U\to F$, together with
+$\pi_8SU(3)=\Z/12$ and $\pi_{10}SU(3)=\Z/30$,
+shows that the maps $\pi_9U\to\pi_9F$ and
+$\pi_{11}U\to\pi_{11}F$ have indices twelve and
+thirty. The required unitary groups and their
+stabilization are recorded, for example, in
+\cite[Lemma 5.1, p.~548]{Theriault}.
+The stable clutching maps
+\[
+ \epsilon_9q_9:\Pn9\to U,\qquad
+ \epsilon_{11}q_{11}:\Pn{11}\to U
+\]
+therefore become null in $F$: precomposition by a Moore
+top quotient kills doubles, and both indices are even.
+They lift to $U(3)$, giving rank-three representatives
+of $g_{10}$ and $g_{12}$.
+
+Oka's actual map
+\[
+ A:\Pn{13}\longrightarrow\Pn5
+\]
+\cite[p.~95]{Oka} is a unit on the nonzero reduced
+complex $K$-groups. Its $K$-degree follows from Adams's
+Moore-coextension formula
+\cite[Proposition 12.3 and Lemma 12.5]{Adams}, applied
+to the order-two stable image $120\sigma$ of the
+attaching class in Oka's construction. Thus
+$\Sigma^7A:\Pn{20}\to\Pn{12}$ pulls the rank-three
+$g_{12}$ seed back to a rank-three $g_{20}$ seed.
+
+For the lower bound on $g_{10}$, every rank-two
+representative would have trivial determinant, since
+$H^2(W;\Z)=0$, and hence would be a quaternionic line.
+But the coefficient sequence gives
+\[
+ \redKSp^{\,0}(W)=0:
+\]
+both adjacent sphere coefficients are
+$KSp^{-10}(\mathrm{pt})=KO^{-14}(\mathrm{pt})=0$
+and $KSp^{-9}(\mathrm{pt})=KO^{-13}(\mathrm{pt})=0$.
+It cannot therefore represent the nonzero complex
+class. A rank-one representative would also give a
+rank-two one after adding a trivial line.
+
+Finally, for a bundle on a suspension with clutching
+map $u$, take the inverse clutching map $u^{-1}$.
+The block map $\operatorname{diag}(u,u^{-1})$ is
+null homotopic by the standard rotation homotopy.
+Thus these two bundles sum to an actual trivial bundle.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:eta}{}\label{lem:eta}
+There is a suspension map
+$\bar\eta_7:\Pn9\to S^7$ such that
+\[
+ \bar\eta_7i_9=\eta_7,\qquad
+ 2\bar\eta_7=\eta_7\eta_8q_9,\qquad
+ 4\bar\eta_7=0.
+\]
+Its suspension $v=\Sigma\bar\eta_7:\Pn{10}\to S^8$
+pulls a complex Bott generator $b_8$ back to $g_{10}$.
+\end{lemma}
+
+\begin{proof}
+The relation $2\eta_6=0$ gives an extension
+$\bar\eta_6:\Pn8\to S^6$; take its suspension.
+Mukai's actual Moore identity
+\cite[Lemma 1.1(ii), p.~271]{Mukai} is
+$2\id_{\Pn9}=i_9\eta_8q_9$.
+Postcomposing it with $\bar\eta_7$ gives
+$2\bar\eta_7=\eta_7\eta_8q_9$.
+The latter class has order at most two, proving
+$4\bar\eta_7=0$. In fact it is nonzero:
+the Moore cofiber sequence injects
+$\pi_9S^7=\Z/2\{\eta_7\eta_8\}$ under $q_9^*$.
+These are the usual order-four Moore extension
+identities; see also Toda \cite{Toda}.
+
+The complex $e$-invariant of the stable Hopf element
+is $1/2$. Adams's formula
+\cite[Proposition 12.3]{Adams} identifies the
+$K$-degree of $v$ modulo two with
+$\pm2e_{\C}(\eta)=1$. Hence $v^*b_8=g_{10}$.
+\end{proof}
+
+This map is a Moore-to-sphere extension. No
+degree-two periodic self-map of a Moore space is
+asserted.
+
+\begin{lemma}\hypertarget{lem:gamma}{}\label{lem:gamma}
+For the nonzero class $g_n$ on $\Pn n$, where $n\ge4$
+is even,
+\[
+ \gamma_t(g_n)=1+g_n(t+t^2).
+\]
+For independent even-dimensional Moore factors,
+the external product of their nonzero reduced
+classes is nonzero. In particular $d_C\ge2C$.
+\end{lemma}
+
+\begin{proof}
+This is the mod-two specialization of the classical Moore-space
+gamma calculation; see \cite[Proposition 2.3.1]{Matthey}.
+For completeness, write $n=2m$. On the even sphere, Newton identities
+and the Bott formula for Adams operations give
+\[
+ \lambda^j(b_n)=(-1)^{j-1}j^{m-1}b_n.
+\]
+Pull back to the order-two class $g_n$.
+Since $m\ge2$, its coefficient is odd precisely
+when $j$ is odd. Working modulo two, with $u=t/(1+t)$,
+we obtain
+\[
+ \gamma_t(g_n)=\lambda_u(g_n)
+ =1+g_n\frac{u}{1+u^2}
+ =1+g_n(t+t^2).
+\]
+
+The split complex $K$-theory K\"unneth sequence,
+iterated over the Moore factors, embeds the
+tensor product of their reduced $\Z/2$ summands
+in the product $K$-group; see \cite{Bodigheimer}.
+Thus $g_1\cdots g_C\ne0$, and multiplicativity
+of gamma operations gives
+\[
+ \gamma_{2C}(g_C)=g_1\cdots g_C\ne0.
+\]
+If $[F]-r=g_C$, then
+$\gamma_t(g_C)=(1-t)^r\lambda_{t/(1-t)}(F)$
+is a polynomial of degree at most $r$.
+Consequently $r\ge2C$.
+\end{proof}
+
+\section{Four-divisibility of the Samelson square}
+
+We prove Theorem~\ref{thm:four}. Throughout the proof
+all groups are localized at two. Put
+\[
+ A=\pi_{14}SU(4),\qquad
+ B=\pi_{14}SU(5),\qquad
+ C=\pi_{14}Spin(7),
+\]
+and write $f:A\to B$ and $j:A\to C$ for the standard
+inclusion maps, using $SU(4)=Spin(6)$.
+Oguchi's primary calculation
+\cite[Theorem 6.6, p.~95]{Oguchi} gives
+\begin{equation}
+ B\cong\Z/16.
+\end{equation}
+The fibration $SU(4)\to SU(5)\to S^9$ and the
+stable groups $\pi_{14}S^9=0$,
+$\pi_{15}S^9=\Z/2$ show that $f$ is onto and
+its kernel has order at most two.
+
+Kishimoto--Miyauchi \cite[pp.~12--14]{KM} record
+the decomposition
+\begin{equation}\hypertarget{eq:spin}{}\label{eq:spin}
+ C=\Z/8\{A_0\}\oplus\Z/2\{Z_0\}\oplus\Z/8\{B_0\},
+\end{equation}
+where
+\[
+ A_0=[\bar\nu_6+\epsilon_6],\qquad
+ Z_0=[\nu_5]_7\nu_8^2,\qquad
+ B_0=[\eta_5\epsilon_6]_7.
+\]
+Their Lemma 4.4 gives an element $x\in\pi_8SU(4)$
+with $j(x\nu_8^2)=Z_0$. Set $z=x\nu_8^2$.
+Since $\pi_8SU(5)=0$, one has $f(z)=0$.
+Its nonzero image $Z_0$ proves
+\begin{equation}\hypertarget{eq:kernel}{}\label{eq:kernel}
+ \ker f=\langle z\rangle\cong\Z/2.
+\end{equation}
+
+Let $p:Spin(7)\to S^6$ be the fibration projection.
+The exact projection information on
+\cite[p.~14]{KM} is
+\[
+ p_*A_0=\bar\nu_6+\epsilon_6,\qquad p_*B_0=0,
+ \qquad
+ \pi_{14}S^6=\Z/8\{\bar\nu_6\}\oplus\Z/2\{\epsilon_6\}.
+\]
+The first displayed image has order eight.
+Also $p_*Z_0=0$, since $Z_0=jz$.
+Exactness gives
+\begin{equation}\hypertarget{eq:image}{}\label{eq:image}
+ \im j=\ker p_*=\Z/2\{Z_0\}\oplus\Z/8\{B_0\}.
+\end{equation}
+It follows from \eqref{eq:kernel}--\eqref{eq:image}
+that $j$, modulo its $Z_0$ coordinate, induces a
+surjection
+\[
+ \bar j:B=\Z/16\twoheadrightarrow\Z/8\{B_0\}.
+\]
+Every such surjection sends a generator to an odd
+multiple of a generator, and hence
+\begin{equation}\hypertarget{eq:preimage}{}\label{eq:preimage}
+ \bar j^{-1}(4(\Z/8))=4(\Z/16).
+\end{equation}
+
+Now let $s=\langle\epsilon_7,\epsilon_7\rangle$.
+The same Spin fibration gives
+\[
+ j\epsilon_7=\pm2\zeta_7,
+\]
+where $\zeta_7$ generates $\pi_7Spin(7)\cong\Z$.
+Indeed, the map to $\pi_7S^6=\Z/2$ is onto because
+$\pi_6SU(4)=0$, while the finite group
+$\pi_8S^6$ maps trivially into $\pi_7SU(4)=\Z$.
+Naturality and bilinearity of Samelson products yield
+\[
+ js=4\langle\zeta_7,\zeta_7\rangle\in4C.
+\]
+Since $js$ also belongs to $\ker p_*$,
+\eqref{eq:spin}--\eqref{eq:image} imply
+\[
+ js\in4C\cap\ker p_*=\{0,4B_0\}.
+\]
+Here $4A_0$ is excluded because its projection is
+$4\bar\nu_6\ne0$.
+
+By \eqref{eq:preimage}, write $f(s)=4b$ and choose
+$a\in A$ with $f(a)=b$. Then $s-4a$ is either zero
+or $z$. Projection of $j(s-4a)$ onto the $Z_0$
+coordinate is zero, whereas the same projection
+of $jz$ is one. Thus $s=4a$.
+This proves the theorem at two. The integral
+group $\pi_{14}SU(4)$ is finite; multiplication
+by four is an automorphism on its odd-primary
+part. The integral conclusion follows.
+\qed
+
+\begin{remark}
+This argument uses the full projection information
+in the Spin fibration. Knowing only that the
+extra order-two summand is detected in $Spin(7)$
+would give a weaker parity argument.
+No preferred generator of the large cyclic
+summand of $\pi_{14}SU(4)$ is needed.
+\end{remark}
+
+\section{The actual rank-four product}
+
+Choose $e:S^8\to BSU(4)$ classifying the complex
+Bott generator, with adjoint $\epsilon_7$.
+Lemma~\ref{lem:eta} shows that
+\[
+ ev:W\longrightarrow BSU(4)
+\]
+is an actual rank-four representative of $g$.
+Its adjoint is $\epsilon_7\bar\eta_7$.
+
+\begin{proposition}\hypertarget{prop:square}{}\label{prop:square}
+There is an actual rank-four bundle $F$ on $W^2$
+with $[F]-4=g_1+g_2$.
+\end{proposition}
+
+\begin{proof}
+The extension theorem for products of suspensions
+\cite[Corollaries 4.3 and 4.6; Proposition 5.1]{Arkowitz}
+says that the two axial maps $ev$ extend over $W^2$
+if their generalized Whitehead product vanishes.
+The adjoint obstruction is
+\[
+ \langle\epsilon_7\bar\eta_7,
+        \epsilon_7\bar\eta_7\rangle
+ =s(\bar\eta_7\wedge\bar\eta_7).
+\]
+By Theorem~\ref{thm:four}, write $s=4a$.
+The Moore maps in Lemma~\ref{lem:eta} are suspensions,
+so precomposition here respects addition.
+A degree-four map on $S^{14}=S^7\wedge S^7$ can
+also be represented by degree four on its first
+sphere factor. Therefore
+\[
+ s(\bar\eta_7\wedge\bar\eta_7)
+ =a\bigl((4\bar\eta_7)\wedge\bar\eta_7\bigr)=0.
+\]
+This gives an actual rank-four extension $E'$.
+
+The stable class of that extension need not yet
+be the external sum. The product splitting and
+the K\"unneth calculation give
+\[
+ [E']-4=g_1+g_2+\lambda g_1g_2,\qquad
+ \lambda\in\Z/2.
+\]
+Consider
+\[
+ W\wedge W\xrightarrow{q_{10}\wedge1}
+ S^{10}\wedge W=\Pn{20}.
+\]
+The smashed Moore cofiber sequence shows that
+this map pulls $g_{20}$ to $g_1g_2$:
+the relevant groups are $\Z/2$, and the kernel
+is the subgroup of doubles. By
+Lemma~\ref{lem:seeds}, a rank-three $g_{20}$ seed,
+augmented by one trivial line and pulled back,
+gives an actual map
+\[
+ h:W\wedge W\longrightarrow BSU(4)
+\]
+representing the cross class.
+
+The mapping-cone model of the product of two
+suspensions supplies a coaction
+\[
+ W^2\longrightarrow W^2\vee(W\wedge W).
+\]
+Use $h$ on the second summand if $\lambda=1$,
+and the constant map otherwise. This changes
+the extension without changing its restrictions
+to the axes. After stabilization it adds exactly
+the chosen cross class, so the resulting
+rank-four bundle $F$ has $[F]-4=g_1+g_2$.
+\end{proof}
+
+The gamma lower bound proves $d_2=4$.
+It remains to verify that this stable inverse
+is an actual complement for the prescribed
+rank-three seeds; matching their unstable
+axial representatives was not assumed.
+
+\begin{corollary}\hypertarget{cor:complement}{}\label{cor:complement}
+The rank-six external seed satisfies
+\[
+ E_2\oplus F\cong\triv^{10}.
+\]
+In particular $\kappa_2=4$.
+\end{corollary}
+
+\begin{proof}
+The reduced class $g_1+g_2$ has order two, so
+$F$ is a stable inverse to $E_2$.
+Their sum is stably trivial of complex rank ten
+over the twenty-dimensional complex $W^2$.
+The stabilization fiber $U/U(10)$ is
+twenty-connected. Thus stabilization is
+injective on rank-ten bundle classes over
+this base, and the sum is actually trivial.
+The gamma lower bound excludes a smaller
+actual complement.
+\end{proof}
+
+\section{Independent products and periodic dimensions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:seeds} gives the one-factor
+statement. For even $C$, divide the coordinates
+into pairs. Pull back the actual rank-four
+complements from Corollary~\ref{cor:complement}
+to the corresponding pairs and take their
+direct sum. This is an actual complement of
+rank $2C$. Lemma~\ref{lem:gamma} proves its
+optimality, both as a representative and as
+a complement.
+
+For odd $C$, pair all but one coordinate.
+Use the rank-three inverse-clutch complement
+for the remaining coordinate. This gives
+$\kappa_C\le2C+1$, while the gamma bound
+gives $d_C\ge2C$.
+
+In fact $d_C=\kappa_C$ for these base products.
+Every rank-$d_C$ representative of $g_C$ is
+a stable inverse, and its sum with $E_C$ has
+rank $3C+d_C\ge5C$ over dimension $10C$.
+This lies in the injective complex stable
+range, so it is an actual complement.
+The normalized limits follow from the
+displayed bounds.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:periodic}{}\label{cor:periodic}
+For arbitrary integers $k_1,\ldots,k_C\ge0$, put
+\[
+ X=\prod_{j=1}^C\Pn{10+8k_j},\qquad
+ x=\sum_{j=1}^C\pi_j^*g_{10+8k_j}.
+\]
+Choose each rank-three seed by pulling $E$ back
+under the iterated actual eight-periodic Moore
+maps. For even $C\ge2$, both $\gd(x)$ and
+the actual complement cost of the external
+seed equal $2C$. For odd $C$,
+\[
+ 2C\le\gd(x)\le\kappa(x)\le2C+1.
+\]
+When $C=1$, both costs equal three.
+\end{corollary}
+
+\begin{proof}
+Suspending Oka's map by $5+8j$ gives
+\[
+ \Pn{18+8j}\longrightarrow\Pn{10+8j},
+\]
+an actual $K$-unit. Composing these maps gives
+an actual map $\Pn{10+8k}\to W$ pulling $g$
+back to the nonzero class.
+Pull back the bundle constructions and the
+actual trivializations in the preceding
+proof coordinate by coordinate.
+Lemma~\ref{lem:gamma} supplies the same
+lower bound. The one-factor rank-two
+quaternionic obstruction also repeats
+in dimensions congruent to two modulo
+eight.
+
+The higher-dimensional complement assertions
+therefore come from actual pullback
+trivializations. Stable cancellation on
+the larger product spaces is not invoked.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:spherical}{}\label{cor:spherical}
+The reduced class $b_8+g_{10}$ on
+$S^8\times\Pn{10}$ has an actual rank-four
+representative, and four is its least rank.
+\end{corollary}
+
+\begin{proof}
+The axial obstruction is
+$s(1\wedge\bar\eta_7)$, which vanishes by
+Theorem~\ref{thm:four} and
+Lemma~\ref{lem:eta}. Its possible stable
+cross term is realized on
+$S^8\wedge\Pn{10}=\Pn{18}$ by a rank-three
+seed: pull the $g_{10}$ seed back under
+$\Sigma^5A$. The same coaction argument
+removes that cross term. Restriction to
+$S^8$ gives the rank-four lower bound.
+\end{proof}
+
+\section{Scope and literature}
+
+The homotopy groups, their specified generators,
+and their projections used in
+Theorem~\ref{thm:four} are classical inputs
+from Oguchi and the work summarized by
+Kishimoto--Miyauchi. The eta extension,
+its order, and its complex $e$-invariant
+are classical. Oka's actual Adams map,
+together with Adams's degree formula,
+supplies the periodic pullbacks.
+The argument here combines those inputs
+to obtain an actual product extension,
+repairs its stable cross class, and
+retains an actual complement at every
+stage.
+
+A bounded literature search, including
+work on unitary Samelson products,
+gauge groups, periodic low-rank homotopy
+families, and geometric dimension of
+Moore classes, did not locate the exact
+even-product rank and complement formula
+stated here. This is not a claim that
+the Samelson divisibility or the bundle
+formula has no prior occurrence.
+The precise odd values are not resolved by these arguments in
+this manuscript.
+
+These results concern stable classes
+realized by actual finite-rank bundles,
+and the complement costs of specified
+seeds. They provide finite-rank data for
+Cuntz-semigroup comparison. A full
+Cuntz-semigroup computation also requires
+the order and gluing of modules over
+varying supports, which are not supplied
+by the rank formula alone.
+
+\begin{thebibliography}{99}\small
+\bibitem{Adams}
+J.~F. Adams,
+\emph{On the groups $J(X)$. IV},
+Topology \textbf{5} (1966), 21--71.
+\href{https://doi.org/10.1016/0040-9383(66)90004-8}{doi:10.1016/0040-9383(66)90004-8}.
+
+\bibitem{Arkowitz}
+M. Arkowitz,
+\emph{The generalized Whitehead product},
+Pacific J. Math. \textbf{12} (1962), 7--23.
+\href{https://msp.org/pjm/1962/12-1/pjm-v12-n1-p02-p.pdf}{Publisher's PDF}.
+
+\bibitem{Bodigheimer}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://www.math.uni-bonn.de/people/cfb/PUBLICATIONS/splitting-the-kuenneth-sequence-in-K-theory.pdf}{Author-hosted scan}.
+
+\bibitem{KT}
+A. Kono and S. Theriault,
+\emph{The order of the commutator on $SU(3)$ and an application to gauge groups},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{20} (2013), 359--370.
+\href{https://doi.org/10.36045/bbms/1369316550}{doi:10.36045/bbms/1369316550}.
+
+\bibitem{KM}
+D. Kishimoto and T. Miyauchi,
+\emph{Higher homotopy associativity in the Harris decomposition of Lie groups},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{150} (2020), 2982--3000.
+\href{https://doi.org/10.1017/prm.2019.57}{doi:10.1017/prm.2019.57}.
+Page references use
+\href{https://arxiv.org/abs/1904.01207v2}{arXiv:1904.01207v2}.
+
+\bibitem{Matthey}
+M. Matthey,
+\emph{$K$-theories, $C^*$-algebras and assembly maps},
+doctoral thesis, Universit\'e de Neuch\^atel, 2000.
+\href{https://libra.unine.ch/bitstreams/ab9fdca9-bd00-42b1-83bc-a26c52abc249/download}{Institutional repository}.
+
+\bibitem{Mukai}
+J. Mukai,
+\emph{Note on existence of the unstable Adams map},
+Kyushu J. Math. \textbf{49} (1995), 271--279.
+\href{https://doi.org/10.2206/kyushujm.49.271}{doi:10.2206/kyushujm.49.271}.
+
+\bibitem{Oguchi}
+K. \^Oguchi,
+\emph{Generators of 2-primary components of homotopy groups of
+spheres, unitary groups and symplectic groups},
+J. Fac. Sci. Univ. Tokyo Sect. I \textbf{11} (1964), 65--111.
+\href{https://doi.org/10.15083/00039896}{doi:10.15083/00039896}.
+
+\bibitem{Oka}
+S. Oka,
+\emph{Existence of the unstable Adams map},
+Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{42} (1988), 95--108.
+\href{https://doi.org/10.2206/kyushumfs.42.95}{doi:10.2206/kyushumfs.42.95}.
+
+\bibitem{Theriault}
+S. Theriault,
+\emph{The homotopy types of $SU(3)$-gauge groups over simply connected $4$-manifolds},
+Publ. RIMS \textbf{48} (2012), 543--563.
+\href{https://doi.org/10.2977/PRIMS/80}{doi:10.2977/PRIMS/80}.
+
+\bibitem{Toda}
+H. Toda,
+\emph{Composition Methods in Homotopy Groups of Spheres},
+Annals of Mathematics Studies, vol.~49,
+Princeton University Press, 1962.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

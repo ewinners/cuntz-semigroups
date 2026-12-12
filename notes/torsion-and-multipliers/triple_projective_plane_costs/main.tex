@@ -1,0 +1,788 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Exact external bundle costs on three real projective planes}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RP}{\mathbb RP}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\thb}{\theta}
+\setlength{\emergencystretch}{2em}
+\title{Exact external bundle costs on three real projective planes\\
+\large All reduced classes, a higher K\"unneth class, and an explicit projection cone}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For every reduced complex $K$-theory class $g$ on
+$X=(\mathbb RP^2)^3$, we compute the least rank of an actual bundle
+representative and all independent external-sum costs:
+$\gd(g^{\boxplus C})=C\gd(g)$ for every $C\geq1$.
+The reduced group is $(\mathbb Z/2)^8$, and its $256$ classes have
+geometric dimensions $0,1,2,3$ with respective multiplicities
+$1,7,120,128$.  We give an explicit Boolean formula in an additive
+basis consisting of coordinate line classes, their products, and
+one higher K\"unneth--Tor class.  The triple line product has all
+ordinary Chern classes zero but external cost exactly two.
+The additional Tor class has a nonzero third Chern class and cost
+exactly three.  The calculation supplies a fully explicit finite
+subgroup of the projection cone and of the thin trace kernel in
+positive-tail diagonal AH limits.  Mixed external sums have exactly
+additive costs as well, giving a measurable finite-group model
+with this cost as its fiber metric.  A separate gamma-operation
+argument proves that no nonzero reduced $K_0$-class in an arbitrary
+power-of-$\mathbb RP^2$ system has zero asymptotic cost.  Costs for
+all classes on higher powers and the full nonalgebraic Cuntz
+semigroup are not computed here.  An eight-point submetric of the
+computed thin trace kernel has exact real $L^1$ distortion $6/5$;
+in particular, it is not of negative type and admits no isometric
+embedding into a real $L^1$ space.
+\end{abstract}
+
+
+
+\section{Geometric dimension and the main computation}
+
+All bundles are complex.  For a connected finite CW complex $Y$ and
+$g\in\widetilde K^0(Y)$, write
+\[
+ \gd_Y(g)=\min\{r\geq0:g=[E]-[\thb^r]
+                       \text{ for a rank-}r\text{ bundle }E\}.
+\]
+For $C\geq1$ put
+\[
+ g^{\boxplus C}=\sum_{v=1}^C\operatorname{pr}_v^*g
+       \in\widetilde K^0(Y^C),
+ \qquad
+ d_\infty(g)=\lim_{C\to\infty}\frac{\gd(g^{\boxplus C})}{C}.
+\]
+Direct sums make the numerator subadditive, so the limit exists
+and equals its infimum.  The invariant is defined by stable classes
+with actual bundle representatives; it does not presume cancellation
+of arbitrary bundles.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $X=(\RP^2)^3$.  For every $g\in\widetilde K^0(X)$ and every
+$C\geq1$,
+\begin{equation}\hypertarget{eq:linear}{}\label{eq:linear}
+ \gd_{X^C}(g^{\boxplus C})=C\,\gd_X(g),
+ \qquad d_\infty(g)=\gd_X(g).
+\end{equation}
+The value is zero for $g=0$, one for a nonzero class represented
+by a line bundle minus the trivial line, three when $c_3(g)\ne0$,
+and two in all other cases.  The four sets have cardinalities
+$1,7,128,120$, respectively.
+\end{theorem}
+
+The order of the cases in the statement separates the geometric
+tests.  Equivalently, the counts by increasing dimension are
+\[
+\begin{array}{c|rrrr}
+ \gd(g)&0&1&2&3\\ \hline
+ \#\{g\}&1&7&120&128.
+\end{array}
+\]
+We prove the rank classification first, then construct the higher
+class and give a Boolean formula that makes every case explicit.
+
+\section{The exponent-two and gamma-operation arguments}
+
+Let $L$ be the nontrivial complex line bundle on $\RP^2$.
+The elementary groups are
+\[
+ K^0(\RP^2)=\Z\oplus\Z/2\langle[L]-1\rangle,
+ \qquad K^1(\RP^2)=0.
+\]
+The complex $K$-theory K\"unneth sequence for finite CW complexes
+splits as an exact sequence of abelian groups
+\cite[Theorem~5.8]{Bod}.  Tensor products and
+$\operatorname{Tor}$ of elementary two-groups are again elementary
+two-groups.  Induction therefore gives
+\begin{equation}\hypertarget{eq:exponent}{}\label{eq:exponent}
+ K^0((\RP^2)^n)=\Z\oplus T_n,\qquad
+ K^1((\RP^2)^n)=T'_n,\qquad 2T_n=2T'_n=0.
+\end{equation}
+The only free summand is the rank.  For $n=2,3$ the same calculation
+gives
+\begin{align}
+ K^0((\RP^2)^2)&=\Z\oplus(\Z/2)^3,
+ &K^1((\RP^2)^2)&=\Z/2,\hypertarget{eq:two}{}\label{eq:two}\\
+ K^0(X)&=\Z\oplus(\Z/2)^8,
+ &K^1(X)&=(\Z/2)^5.\hypertarget{eq:three}{}\label{eq:three}
+\end{align}
+The splitting in \eqref{eq:exponent} matters: an unsplit extension
+of two-groups would not by itself exclude elements of order four.
+
+\begin{lemma}\hypertarget{lem:external-nonzero}{}\label{lem:external-nonzero}
+If $0\ne a\in\widetilde K^0((\RP^2)^n)$, then
+$a^{\boxtimes C}\ne0$ in $K^0(((\RP^2)^n)^C)$ for every $C\geq1$.
+\end{lemma}
+
+\begin{proof}
+The tensor-product term injects into the $K$-theory of a product.
+For elementary two-groups, the tensor product of two nonzero
+elements is nonzero: choose linear functionals to $\F_2$ taking
+both elements to one.  At each induction step the nonzero product
+still belongs to an elementary two-group by \eqref{eq:exponent}.
+The K\"unneth injection therefore proves the assertion successively.
+\end{proof}
+
+The same proof shows that an external product of any finite
+sequence of nonzero reduced classes on powers of $\RP^2$ is
+nonzero; the classes need not be equal.
+
+For a rank-zero class use
+\[
+ \gamma_t(g)=\lambda_{t/(1-t)}(g),
+ \qquad \lambda_s([E])=\sum_j[\Lambda^jE]s^j.
+\]
+If $g=[E]-[\thb^r]$, the elementary identity
+\begin{equation}\hypertarget{eq:gamma-polynomial}{}\label{eq:gamma-polynomial}
+ \gamma_t(g)=
+   \sum_{j=0}^r[\Lambda^jE]\,t^j(1-t)^{r-j}
+\end{equation}
+shows that its degree is at most $r$.  Also
+$\gamma_t(g+h)=\gamma_t(g)\gamma_t(h)$ and
+$\gamma^1(g)=g$.  Thus a nonzero $\gamma^j(g)$ obstructs a
+representative of rank smaller than $j$.
+
+\begin{lemma}\hypertarget{lem:gamma-height}{}\label{lem:gamma-height}
+For a nonzero reduced class $g$ on $(\RP^2)^n$, let $h$ be the
+largest index with $\gamma^h(g)\ne0$.  Then
+\[
+ \gd(g^{\boxplus C})\geq hC
+       \quad(C\geq1),\qquad d_\infty(g)\geq h\geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+There is a finite-rank representative, so
+\eqref{eq:gamma-polynomial} makes $h$ finite, while
+$\gamma^1(g)=g$ makes $h\geq1$.  Multiplicativity gives
+\[
+ \gamma^{hC}(g^{\boxplus C})
+      =(\gamma^h(g))^{\boxtimes C}\ne0
+\]
+by Lemma~\ref{lem:external-nonzero}.  The rank obstruction
+\eqref{eq:gamma-polynomial} proves the claim.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:rank-classification}{}\label{prop:rank-classification}
+For $g\in\widetilde K^0(X)$, the geometric classification and the
+external equality \eqref{eq:linear} hold as stated in
+Theorem~\ref{thm:main}, independently of the cardinality assertion.
+\end{proposition}
+
+\begin{proof}
+Since $\dim X=6$, every stable reduced class has a rank-three
+representative.  This is the usual stable realization range,
+obtained from $U(r+1)/U(r)=S^{2r+1}$ and obstruction theory for
+$BU(r)\to BU$; see \cite{Hatcher}.
+For a rank-three representative $E$, the unit sphere bundle has
+fiber $S^5$.  On a six-dimensional base its only obstruction to a
+section is the Euler class, equal to $c_3(E)$.  The unitary
+structure group acts trivially on the relevant $\Z$ coefficient.
+Hence $c_3(g)=0$ gives a nowhere-zero section and a rank-two
+representative after removing that trivial line.
+
+The integral group $H^6(X;\Z)$ is $\Z/2$, and its reduction to
+$H^6(X;\F_2)$ is injective, as is checked explicitly below.
+If $c_3(g)\ne0$, its mod-two reduction has nonzero independent
+external powers.  The top Chern class
+\[
+ c_{3C}(g^{\boxplus C})
+       =\prod_{v=1}^C\operatorname{pr}_v^*c_3(g)
+\]
+is therefore nonzero modulo two.  Any representative has rank
+at least $3C$.  External sums of the rank-three representative
+give the matching upper bound.
+
+Suppose next that $c_3(g)=0$ and $g$ is not represented by a
+line minus one.  Choose a rank-two representative $E$.
+Formula \eqref{eq:gamma-polynomial} gives
+\begin{equation}\hypertarget{eq:gamma-two}{}\label{eq:gamma-two}
+ \gamma^2(g)=[\det E]-[E]+1.
+\end{equation}
+If this vanished, $g=[\det E]-1$ would be a line class.
+Thus it is nonzero, while higher gamma operations vanish.
+Lemma~\ref{lem:gamma-height} gives the lower bound $2C$, and
+the actual rank-two representative gives the upper bound.
+
+For a nonzero line class, $\gamma_t(g)=1+gt$, so the same lemma
+gives the lower bound $C$, attained by the external sum of the
+line.  The zero case is immediate.
+\end{proof}
+
+\section{Cohomology and the higher K\"unneth class}
+
+Use degree-one generators $a_1,a_2,a_3$ for
+\begin{equation}\hypertarget{eq:modtwo}{}\label{eq:modtwo}
+ H^*(X;\F_2)=
+       \F_2[a_1,a_2,a_3]/(a_1^3,a_2^3,a_3^3).
+\end{equation}
+Write $\rho$ for integral reduction and $\beta$ for the integral
+Bockstein.  If $h_i=c_1(L_i)$, then
+$h_i=\beta(a_i)$ and $\rho(h_i)=a_i^2$.
+In particular, $H^2(X;\Z)=(\Z/2)^3$.
+
+The reduced integral cellular cochain complex of $\RP^2$ has
+one $\Z$ in each of degrees one and two, with differential
+multiplication by two.  Its threefold tensor product is the
+reduced cochain complex of
+\[
+ Y=\RP^2\wedge\RP^2\wedge\RP^2.
+\]
+The full product complex splits by coordinate support, so the
+quotient map $q:X\to Y$ includes this support-three summand on
+cohomology.  The tensor complex has groups of ranks
+$1,3,3,1$ in degrees $3,4,5,6$, and gives
+\begin{equation}\hypertarget{eq:cohomology}{}\label{eq:cohomology}
+ H^3(Y;\Z)=0,\qquad H^4(Y;\Z)=\Z/2,\qquad
+ H^6(X;\Z)=H^6(Y;\Z)=\Z/2.
+\end{equation}
+In top degree the image of the preceding differential is $2\Z$.
+Thus reduction of its generator is the nonzero class
+\[
+ \omega=a_1^2a_2^2a_3^2,
+\]
+which proves the injectivity used above.
+
+Let $z\in H^4(X;\Z)$ be the nonzero support-three class.  The
+cochain Bockstein calculation gives
+\begin{equation}\hypertarget{eq:z}{}\label{eq:z}
+ z=\beta(a_1a_2a_3),\qquad
+ \rho(z)=a_1^2a_2a_3+a_1a_2^2a_3+a_1a_2a_3^2.
+\end{equation}
+The signs in an integral cochain representative disappear upon
+reduction.  Let $\Omega$ denote the generator of $H^6(X;\Z)$
+with $\rho(\Omega)=\omega$.
+
+\begin{lemma}\hypertarget{lem:tau}{}\label{lem:tau}
+There is a class $\tau\in\widetilde K^0(X)$ with
+\begin{equation}\hypertarget{eq:tau}{}\label{eq:tau}
+ c_1(\tau)=0,\qquad c_2(\tau)=z,\qquad c_3(\tau)=\Omega.
+\end{equation}
+It maps nontrivially to the additional
+$\operatorname{Tor}(K^1((\RP^2)^2),K^0(\RP^2))\cong\Z/2$
+term in the even K\"unneth sequence.  Its geometric and external
+costs are exactly three.
+\end{lemma}
+
+\begin{proof}
+Consider the complex $K$-theory Atiyah--Hirzebruch spectral
+sequence on $Y$ \cite[Section~2]{AH}.  The term
+$H^4(Y;\Z)=\Z/2$ in even total degree has no incoming or
+outgoing differential.  For an incoming odd differential the
+first possible source is $H^1(Y;\Z)=0$; the remaining sources
+are in negative degrees.  Even differentials vanish because
+the odd coefficient groups of complex $K$-theory are zero.
+All outgoing odd differentials land above dimension six.
+Hence this class survives to the reduced $K^0$ filtration.
+The first nonzero Chern edge map in degree four is $-c_2$,
+with coefficient one.  This normalization follows from the
+rank-two Bott generator on $S^4$ and naturality on the cellular
+filtration.  There is consequently a reduced class on $Y$ with
+$c_2$ the indicated generator and $c_1=0$.
+Pull it back along $q$ to obtain $\tau$.
+
+For a complex bundle the mod-two identity
+\begin{equation}\hypertarget{eq:wu}{}\label{eq:wu}
+ \operatorname{Sq}^2\rho(c_2)
+      =\rho(c_1c_2+c_3)
+\end{equation}
+follows directly from the splitting principle: on degree-two
+Chern roots $x_i$, $\operatorname{Sq}^2x_i=x_i^2$,
+$\operatorname{Sq}^1x_i=0$, and the Cartan formula gives
+$\operatorname{Sq}^2 e_2=e_1e_2+e_3$.
+Apply this to any stable representative of $\tau$.
+Each of the three summands in \eqref{eq:z} has square
+$\operatorname{Sq}^2$ equal to $\omega$: the two degree-one
+factors must each receive $\operatorname{Sq}^1$; all other
+terms contain a cube or higher power of some $a_i$.
+Thus
+\[
+ \operatorname{Sq}^2\rho(z)=3\omega=\omega.
+\]
+Since $c_1(\tau)=0$ and top reduction is injective,
+\eqref{eq:wu} proves $c_3(\tau)=\Omega$.
+
+The tensor-product part of the even K\"unneth sequence is
+generated by the coordinate line classes and their products.
+Their second Chern classes lie in the support-two span of
+$h_1h_2,h_1h_3,h_2h_3$.  The class $z$ is in the distinct
+support-three summand.  Therefore $\tau$ does not belong to the
+tensor-product part, and its image in the remaining Tor term is
+nonzero.  Its order is two by \eqref{eq:exponent}.
+Proposition~\ref{prop:rank-classification} gives its exact cost.
+\end{proof}
+
+\section{A Boolean formula for all 256 classes}
+
+Put
+\[
+ x_i=[L_i]-1,\qquad z_{ij}=x_ix_j,\qquad w=x_1x_2x_3.
+\]
+The seven monomials $x_i,z_{ij},w$ are linearly independent over
+$\F_2$ by the tensor-product injection.  Lemma~\ref{lem:tau}
+supplies the eighth basis vector.  Thus every reduced class has a
+unique expression
+\begin{equation}\hypertarget{eq:basis}{}\label{eq:basis}
+ g=\sum_{i=1}^3 A_i x_i+
+      B_{12}z_{12}+B_{13}z_{13}+B_{23}z_{23}
+      +Cw+D\tau,
+ \qquad A_i,B_{ij},C,D\in\F_2.
+\end{equation}
+The capital letters are binary coefficients, not external-sum
+multiplicities.
+
+\begin{lemma}\hypertarget{lem:chern-formulas}{}\label{lem:chern-formulas}
+The generators satisfy
+\[
+ c(x_i)=1+h_i,\qquad
+ c(z_{ij})=1+h_ih_j,\qquad c(w)=1.
+\]
+Moreover $h_i z=0$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+The first formula is the definition of a line class.  For the
+second use
+$z_{ij}=[L_iL_j]-[L_i]-[L_j]+1$ and multiplicativity of the
+total Chern class.  Since $2h_i=h_i^2=0$,
+\[
+ c(z_{ij})=\frac{1+h_i+h_j}{(1+h_i)(1+h_j)}
+          =1+h_ih_j.
+\]
+For the third formula, take universal line bundles over
+$(S^2)^3$.  Their reduced product has Chern character concentrated
+in degree six, equal to the product of the three degree-two
+generators.  Thus its first and second Chern classes vanish,
+and its third is twice that product.  The quotient maps
+$\RP^2\to S^2$ classify the nontrivial complex lines by pulling
+back the degree-two generator.  Pullback therefore gives
+$c_1(w)=c_2(w)=0$ and $c_3(w)=2h_1h_2h_3=0$.
+There are no higher classes on $X$.
+
+Finally, $\rho(h_i z)=a_i^2\rho(z)=0$ by
+\eqref{eq:modtwo}--\eqref{eq:z}.  The product lies in degree six,
+where reduction is injective, so the integral product is zero.
+\end{proof}
+
+Define the Boolean polynomial
+\begin{equation}\hypertarget{eq:polynomial}{}\label{eq:polynomial}
+ P(g)=A_1A_2A_3+A_1B_{23}+A_2B_{13}+A_3B_{12}+D
+       \quad\text{in }\F_2.
+\end{equation}
+Multiplying the total Chern classes from
+Lemma~\ref{lem:chern-formulas} and \eqref{eq:tau} gives
+\begin{equation}\hypertarget{eq:c3}{}\label{eq:c3}
+ c_3(g)=P(g)\,\Omega.
+\end{equation}
+The term $Cw$ does not enter this formula.
+The only possible cross term involving $c_2(\tau)$ is
+$c_1(g)z$, and it vanishes by the lemma.
+
+\begin{theorem}[Explicit cost table]\hypertarget{thm:table}{}\label{thm:table}
+For the coordinates \eqref{eq:basis}, the common value
+$\gd(g)=d_\infty(g)$ is given by
+\begin{equation}\hypertarget{eq:table}{}\label{eq:table}
+ \begin{cases}
+ 0,& g=0,\\
+ 1,& D=0,\ B_{ij}=A_iA_j,\ C=A_1A_2A_3,
+             \ (A_1,A_2,A_3)\ne(0,0,0),\\
+ 3,& P(g)=1,\\
+ 2,& \text{otherwise}.
+ \end{cases}
+\end{equation}
+There are respectively $1,7,128,120$ classes in these cases.
+In particular,
+\[
+ c(w)=1,\quad \gd(w^{\boxplus C})=2C,
+ \qquad
+ c_3(\tau)\ne0,\quad \gd(\tau^{\boxplus C})=3C.
+\]
+\end{theorem}
+
+\begin{proof}
+Complex line bundles on $X$ are classified by
+$H^2(X;\Z)=(\Z/2)^3$.  They are precisely
+$L_1^{A_1}L_2^{A_2}L_3^{A_3}$.  Expanding their reduced
+$K$-classes gives exactly
+$D=0$, $B_{ij}=A_iA_j$, and $C=A_1A_2A_3$.
+The eight classes, including zero, are distinct because their
+first Chern classes are distinct.
+Equation \eqref{eq:c3} and
+Proposition~\ref{prop:rank-classification} now prove the table.
+
+For each choice of the other seven coefficients, changing $D$
+toggles $P$.  Thus $128$ classes have third Chern class nonzero.
+The other $128$ include zero and the seven nonzero line classes,
+leaving $120$ classes of rank two.  The class $w$ is nonzero by
+the K\"unneth injection, has zero first Chern class, and hence
+cannot be a nontrivial line class.  Its value is therefore two.
+This completes the proof of Theorem~\ref{thm:main} as well.
+\end{proof}
+
+\begin{proposition}[Mixed external sums]\hypertarget{prop:mixed}{}\label{prop:mixed}
+For arbitrary $g_1,\ldots,g_C\in\widetilde K^0(X)$,
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+ \gd_{X^C}\left(\sum_{v=1}^C\operatorname{pr}_v^*g_v\right)
+       =\sum_{v=1}^C\gd_X(g_v).
+\end{equation}
+In particular, the gamma height of each nonzero class on $X$
+equals its geometric dimension.
+\end{proposition}
+
+\begin{proof}
+Only the geometric-dimension-three case needs an additional
+gamma calculation.  The integral cohomology groups in positive
+even degrees have orders
+\[
+ |H^2(X;\Z)|=2^3,\qquad |H^4(X;\Z)|=2^4,\qquad
+ |H^6(X;\Z)|=2.
+\]
+The degree-four group is the direct sum of three support-two
+groups and the support-three group generated by $z$.
+Their product is $2^8=|\widetilde K^0(X)|$.  In the
+Atiyah--Hirzebruch spectral sequence, a nonzero differential
+touching a positive even term would strictly reduce the product
+of the orders of the even associated-graded groups.  Extensions
+do not change that product.  The rank unit is permanent.
+Thus all these even terms survive.  In particular, the last
+filtration term is
+\[
+ F^6\widetilde K^0(X)\cong H^6(X;\Z)\cong\Z/2,
+\]
+and its generator is $w$, by multiplicativity of the edge map.
+
+For a rank-three bundle $E$, the class
+$\gamma^3([E]-3)$ is its $K$-theoretic Euler class, up to the
+irrelevant sign.  It lies in $F^6$ and has edge $c_3(E)$ with
+coefficient one.  This normalization can be seen from the
+splitting principle: after splitting $E$, the class is
+$\prod_{j=1}^3([L_j]-1)$, whose first edge is the product of
+the three first Chern classes.  This is distinct from the
+factorial in the third Chern class of a Bott generator.
+Consequently,
+\[
+ \gamma^3(\tau)=w,\qquad
+ \gamma^3(g)=P(g)w.
+\]
+Whenever $\gd(g)=3$, this gamma operation is nonzero and all
+higher ones vanish.  For ranks one and two the same conclusion
+was proved in Proposition~\ref{prop:rank-classification}.
+
+For each nonzero $g_v$, let $h_v=\gd(g_v)$.
+The highest gamma component of the mixed external sum in
+\eqref{eq:mixed} is the external product of the nonzero
+$\gamma^{h_v}(g_v)$.  It is nonzero by the observation after
+Lemma~\ref{lem:external-nonzero}.  Formula
+\eqref{eq:gamma-polynomial} gives the lower bound
+$\sum_v h_v$.  External sums of minimum-rank representatives
+give the matching upper bound.  Zero summands are omitted.
+\end{proof}
+
+\section{Consequences for diagonal projection cones}
+
+Consider a simple independent-coordinate diagonal limit
+\[
+ A_i=M_{r_0Q_i}\bigl(C(X^{C_i})\bigr),\qquad
+ C_1=Q_1=1,\qquad
+ \frac{C_i}{Q_i}\longrightarrow\theta>0,
+\]
+where every independent whole coordinate occurs once and the
+remaining slots are point evaluations, with such slots arbitrarily
+far out.  Assume the point choices give simplicity.
+The exact projection-cone theorem \cite[Theorems~1.1 and~2.1]{Cones}
+states that a class of normalized rank $r$ and a reduced tag
+$g$ from the initial seed is positive precisely when
+\[
+ r>\frac{\theta}{r_0}d_\infty(g).
+\]
+Its proof uses actual minimum-rank representatives for the upper
+comparison, and a later point-evaluation slot excludes the endpoint.
+Projection cancellation follows from stable rank one for these
+simple diagonal limits \cite{EHT}.
+
+\begin{corollary}\hypertarget{cor:cone}{}\label{cor:cone}
+For the $256$-element seed subgroup
+$F=\widetilde K^0((\RP^2)^3)$, let
+$\lambda=\theta/r_0$ and let $d(g)$ be the Boolean function
+\eqref{eq:table}.  The complete positive cone on the ordered
+subgroup $G\oplus F\subseteq K_0(A)$, where
+$G=\bigcup_i(r_0Q_i)^{-1}\Z$, is
+\[
+ \{(0,0)\}\ \cup\
+       \{(r,g):r\in G,\ r>\lambda d(g)\}.
+\]
+Its interval completion embeds as the full increasing-supremum
+closure of these projection classes.  Finite noncompact labels
+have the form $(t,g)$ with $t>\lambda d(g)$, and their comparison
+is exactly
+\[
+ (s,g)\leq(t,h)
+       \quad\Longleftrightarrow\quad
+       t-s\geq\lambda d(h-g).
+\]
+The strict version gives compact containment between finite
+noncompact labels.  The corresponding finite subgroup of the
+ambient thin trace kernel has translation-invariant metric
+$\lambda d(h-g)$.
+\end{corollary}
+
+\begin{proof}
+Independent coordinate pullbacks preserve the seed group:
+restriction to one coordinate, with all others at base points,
+is a left inverse on reduced classes.  The cone formula and
+Theorem~\ref{thm:table} give the stated threshold.
+The interval-completion calculation, including all compact and
+mixed endpoint conventions, is
+\cite[Theorems~3.1 and~4.1]{Cones}.  It applies equally to this
+finite subgroup and uses only its specified compact cone.
+Here every nonzero tag has cost at least $\lambda$, so a bounded
+increasing sequence of compact labels can change its tag only
+finitely often.  This gives precisely the stated noncompact
+labels.  The ambient scalar cost is the same geometric cost by
+\cite[Section~5]{Cones}.  Since $F$ has exponent two, the cost
+is symmetric.
+\end{proof}
+
+This cost is not merely the weighted sum of the eight binary
+coordinates.  The Boolean formula records the interaction between
+the line classes, their products, and the Tor class.
+
+\begin{corollary}[Measurable block labels]\hypertarget{cor:measurable}{}\label{cor:measurable}
+Keep the system of Corollary~\ref{cor:cone}, and let
+$\Omega$ be the inverse-limit probability space of the independent
+coordinate sets, with each of the $C_i$ coordinates having mass
+$1/C_i$.  Let $D_{\mathrm{loc}}$ be the group of cylinder functions
+$\Omega\to F$.  The ordered $K_0$ subgroup obtained by allowing an
+arbitrary seed tag on each independent block has compact cone
+\[
+ \{(0,0)\}\ \cup\
+ \left\{(r,g):r\in G,\ g\in D_{\mathrm{loc}},\
+       r>\lambda\int_\Omega d(g(\omega))\,d\mu(\omega)\right\}.
+\]
+Its finite noncompact interval labels are
+\[
+ (t,g),\qquad g\in L^0(\Omega,F),\qquad
+ t>\lambda\int_\Omega d(g)\,d\mu.
+\]
+Their order is
+\[
+ (s,g)\leq(t,h)\quad\Longleftrightarrow\quad
+ t-s\geq\lambda\int_\Omega d(h-g)\,d\mu.
+\]
+The ambient thin trace kernel therefore contains an isometric copy
+of $L^0(\Omega,F)$ with metric
+\[
+ (g,h)\longmapsto\lambda\int_\Omega d(h-g)\,d\mu.
+\]
+\end{corollary}
+
+\begin{proof}
+At stage $i$, the reduced class with labels
+$g_1,\ldots,g_{C_i}$ is their independent external sum.
+Proposition~\ref{prop:mixed} computes its external asymptotic
+cost as $\sum_v d(g_v)$.  The normalized projection-cone formula
+is therefore
+\[
+ \kappa(g)=\frac{\theta}{r_0C_i}\sum_{v=1}^{C_i}d(g_v)
+          =\lambda\int_\Omega d(g)\,d\mu.
+\]
+Restriction to one block shows that the group of these tags is
+indeed the direct sum of the block groups.  Later coordinate
+replication is precisely refinement of cylinder partitions.
+Because $1\leq d(v)\leq3$ for $v\ne0$, the resulting metric is
+equivalent to convergence in measure.  Its completion is
+$L^0(\Omega,F)$, and the cost is bounded by $3\lambda$.
+The full interval and scalar-cost arguments of
+\cite[Theorem~4.1 and Section~5]{Cones} apply to this specified
+compact cone.  They give every assertion, including preservation
+of ambient order and compact containment.
+\end{proof}
+
+The block-coordinate subgroup in this corollary need not be the
+entire reduced $K$-group of higher powers: classes involving
+interactions between distinct blocks have not been discarded from
+the ambient algebra, but are not parametrized by this submodel.
+
+\begin{corollary}[No zero-cost tags on any power]\hypertarget{cor:zero}{}\label{cor:zero}
+In an independent positive-tail system built from powers of
+$\RP^2$, every nonzero reduced $K_0$-class has strictly positive
+asymptotic cost.  Consequently, softification is injective on
+equal-rank projection differences: two equal-rank projections
+have the same largest soft predecessor if and only if they are
+equivalent.
+\end{corollary}
+
+\begin{proof}
+Represent a nonzero reduced class $g$ at a finite power of
+$\RP^2$.  The coordinate maps are injective on reduced
+$K$-theory by the restriction argument just used.
+Lemma~\ref{lem:gamma-height} gives $d_\infty(g)\geq1$.
+The external formula of \cite[Theorem~2.1]{Cones} multiplies
+this by the strictly positive factor $\eta_i/r_i$.
+Thus the zero-cost subgroup is zero.  The soft-predecessor
+kernel formula in \cite[Proposition~5.1]{Cones} gives the last
+assertion.
+\end{proof}
+
+The last corollary proves separation, not a formula for the size
+of every cost on higher powers.  The six-dimensional section
+argument that made \eqref{eq:table} complete does not automatically
+extend to higher-dimensional bases.  In particular, neither
+ordinary Chern classes nor gamma height alone are asserted to
+compute every higher-stage geometric dimension.  The nonalgebraic
+part of $\Cu(A)$ also remains outside this calculation.
+
+\section{An exact metric obstruction to an \texorpdfstring{$L^1$}{L1} model}
+
+Consider the eight-element subgroup generated by $x_1,x_2,z_{12}$.
+Use the alternative additive basis
+\[
+ a=x_1,\qquad b=x_2,\qquad
+ c=x_1+x_2+z_{12}=[L_1L_2]-1.
+\]
+These three generators are line classes.  Their pairwise sums and
+their threefold sum are nonzero classes of geometric dimension two.
+Consequently, identifying this group with $\F_2^3$ in the basis
+$a,b,c$, its normalized cost is
+\begin{equation}\hypertarget{eq:capped-hamming}{}\label{eq:capped-hamming}
+ d(v)=\min\{\operatorname{wt}(v),2\},
+ \qquad d(v,w)=d(v-w),
+\end{equation}
+where $\operatorname{wt}$ is the Hamming weight.
+The actual ambient metric is the constant multiple $\lambda d$.
+
+A metric $d$ is of negative type if
+$\sum_{v,w}t_vt_wd(v,w)\leq0$ whenever the real coefficients satisfy
+$\sum_vt_v=0$.  For real $L^1$ distances this follows without any
+embedding theorem.  For real numbers $s_v$ and coefficients of sum
+zero,
+\begin{equation}\hypertarget{eq:cuts}{}\label{eq:cuts}
+ \sum_{v,w}t_vt_w|s_v-s_w|
+ =-2\int_{\R}\left(\sum_{\{v:s_v>r\}}t_v\right)^2\,dr
+ \leq0.
+\end{equation}
+Integrating this identity pointwise proves the same inequality
+for a finite family of real $L^1$ functions.
+
+\begin{theorem}\hypertarget{thm:lone}{}\label{thm:lone}
+The eight-point metric \eqref{eq:capped-hamming} is not of negative
+type.  Its least distortion in a real $L^1$ space is exactly $6/5$.
+In particular, the thin trace-kernel metric of the above
+$\mathbb RP^2$-seed target does not admit an isometric embedding
+into a real $L^1$ space.
+\end{theorem}
+
+\begin{proof}
+Let $\chi(v)=(-1)^{\operatorname{wt}(v)}$.  Its eight values sum to
+zero, whereas
+\[
+ \sum_{v\in\F_2^3}\chi(v)d(v)=-3+6-2=1.
+\]
+Translation invariance and multiplicativity of this character give
+\[
+ \sum_{v,w}\chi(v)\chi(w)d(v-w)
+       =8\sum_z\chi(z)d(z)=8>0.
+\]
+This contradicts negative type and hence \eqref{eq:cuts}.
+
+For the quantitative lower bound, rescale an $L^1$ embedding so
+that its distances $D(v,w)$ satisfy
+$d(v,w)\leq D(v,w)\leq Ld(v,w)$, where $L$ is its distortion.
+In the negative-type inequality for $\chi$, the nonzero positive
+terms correspond to differences of Hamming weight two.
+There are $24$ such ordered pairs, each of original distance two,
+so their contribution is at least $48$.  The negative terms have
+weights one and three: their original total distance is
+$24\cdot1+8\cdot2=40$.  Their contribution in absolute value is at
+most $40L$.  The inequality forces $48\leq40L$, hence
+$L\geq6/5$.
+
+For equality, map $v=(v_1,v_2,v_3)$ into real $\ell_1^6$ by
+\[
+ v\longmapsto
+ \left(\frac45v_1,\frac45v_2,\frac45v_3,
+ \frac15(v_1+v_2\bmod2),
+ \frac15(v_1+v_3\bmod2),
+ \frac15(v_2+v_3\bmod2)\right).
+\]
+For differences of Hamming weights one, two, and three, the
+resulting distances are $6/5$, $2$, and $12/5$, respectively.
+They lie between the original distances $1,2,2$ and $6/5$ times
+those distances.  This realizes distortion $6/5$.
+The actual ambient submetric is $\lambda d$, and a common scaling
+does not change distortion or the sign of the negative-type test.
+\end{proof}
+
+The obstruction concerns the specified noncontractible-seed
+target.  It does not by itself assert the same metric obstruction
+for a fixed contractible cube target.  It does show that the full
+thin trace kernel contains metric information beyond the
+coordinate-line support metrics that occur in elementary
+measurable submodels.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{AH}
+M. F. Atiyah and F. Hirzebruch,
+\emph{Vector bundles and homogeneous spaces},
+in \emph{Differential Geometry},
+Proc. Sympos. Pure Math. \textbf{3},
+American Mathematical Society, 1961, 7--38.
+\href{https://hirzebruch.mpim-bonn.mpg.de/id/eprint/87/}{Primary collection record}.
+
+\bibitem{Bod}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://doi.org/10.1007/BF01420413}{doi:10.1007/BF01420413}.
+
+\bibitem{Cones}
+\emph{Asymptotic geometric dimension and projection cones:
+The entire algebraic Cuntz subsemigroup of diagonal AH limits},
+companion research paper, 5 November 2026.
+Source: \href{../../explicit-comparison-models/asymptotic_projection_cones/main.pdf}{\emph{Asymptotic geometric dimension and projection cones The entire algebraic Cuntz subsemigroup of diagonal AH limits}}.
+
+\bibitem{EHT}
+G. A. Elliott, T. M. Ho and A. S. Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Vector Bundles and $K$-Theory},
+Version 2.2, November 2017, Chapters 1 and 3.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html}{Author's text}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,1034 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\mathrm{Cu}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\pr}[1]{\langle #1\rangle}
+\newcommand{\TV}{\hyperlink{refTV}{[TV]}}
+\newcommand{\APT}{\hyperlink{refAPT}{[APT]}}
+\newcommand{\Thi}{\hyperlink{refThi}{[Thi]}}
+\newcommand{\Weh}{\hyperlink{refWeh}{[Weh]}}
+\newcommand{\NS}{\hyperlink{refNS}{[NS]}}
+\title{Finite radius, dimension one, and distinct Jiang--Su rays\protect\\
+in a simple Cuntz semigroup}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For each rational $0<\kappa<1$ we construct a countably based, simple,
+weakly cancellative Cu-semigroup with compact submonoid $\Q_+$, covering
+dimension one, and radius of comparison exactly $\kappa/2$. It has a
+unique normalized functional, is almost divisible, satisfies (O5), (O6$^+$), Riesz
+interpolation, and the semigroup analogue of property (SP), and has a
+zero-dimensional soft part. Nevertheless, it fails $m$-comparison for
+every finite $m$, with soft witnesses below its compact unit. It also
+admits two distinct unit-preserving Cu-morphisms from the Cuntz semigroup
+of the Jiang--Su algebra. Both maps have thin-boundary finite soft values and
+agree at every integer soft value. A one-sided circle cost gives a
+second example with the same structural properties, exact radius
+$\kappa$, and a unit-preserving ray whose every finite soft value
+is nonthin. The proof uses an explicit circle
+cone and a buffered interpolation construction preserving a fixed
+comparison threshold, followed by interval completion and retention of
+only the rational compact elements. No realization as the Cuntz
+semigroup of a $C^*$-algebra is asserted. The theorem rules out several
+purely axiomatic routes from finite Cuntz-semigroup dimension or finite
+radius to comparison, uniqueness, or automatic thinness of Jiang--Su rays.
+\end{abstract}
+
+
+
+\section{Statement and conventions}
+
+A Cu-semigroup is a positively ordered abelian monoid with suprema of
+increasing sequences, rapidly increasing approximating sequences, and
+the usual compatibility of addition with suprema and the way-below
+relation $\ll$. We use the standard axioms (O5) and (O6$^+$); the
+particular formulations needed below are stated in the proofs. Weak
+cancellation means
+\[
+ a+c\ll b+c\quad\Longrightarrow\quad a\ll b.
+\]
+An element $u$ is a full compact element if $u\ll u$ and every element
+is below $\sup_n nu$. We write $a<_s b$ if $(n+1)a\leq nb$ for some
+positive integer $n$. The semigroup has $m$-comparison if
+\[
+ a<_s b_j\quad(0\leq j\leq m)
+ \quad\Longrightarrow\quad a\leq b_0+\cdots+b_m.
+\]
+
+We use covering dimension in the sense of \TV. Thus $\dim S\leq d$
+means that, whenever $a'\ll a\ll b_1+\cdots+b_l$, there are
+$z_{j,k}$, with $1\leq j\leq l$ and $0\leq k\leq d$, satisfying
+\[
+ z_{j,k}\ll b_j,\qquad
+ a'\ll\sum_{j,k}z_{j,k},\qquad
+ \sum_jz_{j,k}\ll a\quad(0\leq k\leq d).
+\]
+We say that $S$ has the semigroup property (SP) when every nonzero
+element dominates a nonzero compact element. An element $a$ has thin
+boundary when $a\ll a+z$ for every nonzero $z$.
+
+\newpage
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every rational $0<\kappa<1$, there are a countably based simple
+Cu-semigroup $S$ and a full compact element $u$ such that $S$ is weakly
+cancellative, almost divisible, satisfies (O5) and (O6$^+$), and has Riesz interpolation.
+It has binary infima which distribute over addition.
+Its compact submonoid is
+order-isomorphic to $\Q_+$, with $u$ corresponding to $1$, and every
+nonzero element dominates a positive rational multiple of $u$.
+Moreover,
+\[
+ \dim S=1,\qquad \dim S_{\soft}=0,
+ \qquad \rc(S,u)=\frac\kappa2.
+\]
+There is exactly one normalized functional on $S$.
+For every integer $m\geq0$ there are nonzero soft elements $X_m,Y_m$
+such that
+\[
+ X_m,Y_m\leq u,\qquad X_m<_sY_m,
+ \qquad X_m\not\leq(m+1)Y_m.
+\]
+Consequently $S$ fails every finite $m$-comparison property.
+Its canonical scalar soft elements
+\[
+ s_t=\sup\{qu:q\in\Q_+,\ q<t\},\qquad 0<t<\infty,
+\]
+have thin boundary in $S$. There are distinct unit-preserving
+Cu-morphisms
+\[
+ \alpha,\beta:\Cu(\mathcal Z)\longrightarrow S
+\]
+whose finite soft values all have thin boundary. They agree on the compact
+elements and at every integer soft value, but their values at each
+rational soft parameter $0<q<1/2$ are incomparable.
+\end{theorem}
+
+Here a normalized functional is an additive, order-preserving map
+$S\to[0,\infty]$ preserving increasing suprema and taking $u$ to $1$.
+The radius $\rc(S,u)$ is the infimum of the numbers $r\geq0$ such that
+$\lambda(a)+r<\lambda(b)$ for every normalized functional implies
+$a\leq b$. Either standard choice of strict or non-strict numerical
+inequality gives the same radius in the example.
+
+The extra axiom (O8) follows as well, by \NS, Proposition~7.5, from
+weak cancellation, (O5), and (O6). The theorem is an abstract Cu result.
+It does not compute $\Cu(A)$ or its dimension for a Toms or Villadsen
+algebra, and does not produce a $C^*$-algebra realizing $S$.
+
+\section{A Riesz completion preserving a fixed comparison threshold}
+
+We first give the ordered-group construction needed in the proof.
+Order-reflecting embeddings into simple Riesz groups are available in
+great generality by \Weh, including groups with torsion; see its
+Remark~3.13. The following explicit adjunction retains, in addition,
+a prescribed comparison threshold.
+
+\begin{lemma}\hypertarget{lem:completion}{}\label{lem:completion}
+Let $(G_0,P_0)$ be a countable ordered abelian group containing the
+ordinarily ordered subgroup $\Q u$. Suppose that an additive map
+$\tau_0:G_0\to\R$, with $\tau_0(u)=1$, and a number $R>0$
+have the following properties: $\tau_0(p)>0$ for every
+$p\in P_0\setminus\{0\}$; every $g$ with $\tau_0(g)>R$ belongs
+to $P_0$; and every nonzero $p\in P_0$ admits a rational
+$q>0$ such that $p-qu\in P_0$.
+Then $(G_0,P_0)$ embeds order reflectingly into a countable simple
+Riesz ordered group $(G,P)$ carrying an extension $\tau$ of $\tau_0$
+with the same three properties. The map $\tau$ is the unique
+normalized state on $(G,P)$.
+\end{lemma}
+
+\begin{proof}
+We describe how to adjoin one interpolation witness while preserving
+all three properties and the old order. Suppose $a_i\leq b_j$ for
+$i,j\in\{1,2\}$ in the current group. If one cross pair is equal,
+that common value already interpolates. Otherwise choose rational
+$\varepsilon>0$ so small that
+\[
+ b_j-a_i-2\varepsilon u\in P\setminus\{0\}
+ \qquad(i,j\in\{1,2\}).
+\]
+This is possible by the scalar buffer hypothesis, after decreasing
+each buffer if necessary. Adjoin a free group generator $z$, and extend
+$\tau$ by choosing $\tau(z)$ strictly between
+$\max_i\tau(a_i)+\varepsilon$ and
+$\min_j\tau(b_j)-\varepsilon$. Let $C$ be the cone generated by
+$P$ and the four elements
+\[
+ z-a_i-\varepsilon u,\qquad b_j-z-\varepsilon u.
+\]
+Every nonzero generator has positive $\tau$, so $C$ is proper and
+$\tau$ is strictly positive on its nonzero elements.
+
+The cone $C$ reflects the old order. Indeed, an expression in these
+generators which belongs to the old group has equal total coefficients
+on the positive and negative occurrences of $z$. A nonnegative integer
+matrix with the corresponding row and column sums therefore rewrites
+that expression as
+\[
+ p+\sum_{i,j}n_{ij}(b_j-a_i-2\varepsilon u),
+ \qquad p\in P,\quad n_{ij}\in\N.
+\]
+It belongs to $P$. Thus $C\cap G=P$.
+
+Enlarge the cone to
+\[
+ D=C\cup\{h:\tau(h)>R\}.
+\]
+This is an additive proper cone: the sum of a threshold element and a
+nonzero element of $C$ is still above the threshold. It still reflects
+the old order, since every old element above the threshold was already
+positive. Finally put
+\[
+ P'=\{0\}\cup
+ \{h:h-qu\in D\text{ for some rational }q>0\}.
+\]
+This is again a proper additive cone. It preserves the old cone
+exactly, by the old scalar buffer hypothesis and $P'\subseteq D$.
+Every element of trace greater than $R$ remains positive after
+subtracting a sufficiently small rational scalar, so the threshold
+property is preserved. If $h\ne0$ belongs to $P'$, halving its
+defining buffer shows that $h$ strictly dominates a positive rational
+scalar in the new order. Also $\tau(h)>0$. The four inequalities
+$a_i<z<b_j$ hold in the new order, since their defining generators
+have the buffer $\varepsilon u$.
+
+Apply this construction successively to all interpolation quadruples,
+using countable rounds so that every quadruple appearing in any
+intermediate group is eventually treated. All transition maps reflect
+order. The union $(G,P)$ is countable and has interpolation, and all
+three hypotheses persist. It is directed because sufficiently large
+integer multiples of $u$ dominate every group element. It is simple:
+if $p>0$ and $g\in G$, then
+$\tau(Np-g)>R$ for sufficiently large $N$, whence $g<Np$.
+
+To prove uniqueness of the normalized state, let $f$ be any such
+state and $g\in G$. If an integer $m$ satisfies
+$m-n\tau(g)>R$, then $mu-ng\in P$ and $nf(g)\leq m$.
+Choosing the least such integer and sending $n\to\infty$ gives
+$f(g)\leq\tau(g)$. Applying this to $-g$ proves equality.
+\end{proof}
+
+Fix rational $0<\kappa<1$, put $R=\kappa/2$, and consider
+\[
+ G_0=\Q\oplus(\Q/\Z),\qquad u=(1,\overline0),
+ \qquad \tau_0(q,t)=q.
+\]
+For $t\in\Q/\Z$ write $\|t\|_{\mathbb T}$ for its distance to
+zero in the circle of circumference one, and define
+\[
+ P_0=\{0\}\cup
+ \{(q,t):q>\kappa\|t\|_{\mathbb T}\}.
+\]
+The circle distance is subadditive, so $P_0$ is a proper additive
+cone. It contains every element of trace greater than $R$, and every
+positive element has a positive scalar buffer. Thus
+Lemma~\ref{lem:completion} applies. We fix the resulting $(G,P,\tau)$
+and write $M=P$, with its algebraic order. The original circle cone
+remains order reflected in $G$.
+
+The monoid $M$ is cancellative, conical, simple, countable, and has
+refinement. It has no atoms, and any two nonzero elements have a
+common nonzero rational scalar lower bound. The subgroup
+$H=\Q u$ retains its ordinary order. These are the only structural
+properties needed in the next two sections.
+
+\section{Interval completion and soft predecessors}
+
+Let $T$ be the monoid of nonempty directed lower subsets of $M$,
+ordered by inclusion. For intervals $I,J$ put
+\[
+ I+J=\{a\in M:a\leq b+c\text{ for some }b\in I,c\in J\}.
+\]
+The zero is $\{0\}$, and increasing suprema are unions. Every interval
+is countably generated because $M$ is countable. This is the standard
+algebraic Cu completion $\Cu(M)$ of \APT, Section~5.5. Write
+$\pr p=[0,p]$ for a principal interval. Its useful explicit features are
+\[
+ I\ll J\ \Longleftrightarrow\
+ I\subseteq\pr p\text{ for some }p\in J,
+ \qquad
+ T_c=\{\pr p:p\in M\}.
+\]
+In particular, $T$ is countably based and algebraic.
+
+For completeness, weak cancellation follows directly from this model.
+If $I+K\ll J+K$, choose $q\in J$ and $r\in K$ with
+$I+K\subseteq\pr{q+r}$. For every $p\in I$ one has
+$p+r\leq q+r$, so cancellation in $M$ gives $p\leq q$.
+Hence $I\subseteq\pr q\ll J$. Simplicity follows from the fact
+that every nonzero element of $M$ is an order unit.
+
+We also record direct verifications of the two order axioms. Suppose
+$I+J\subseteq K$, $I'\ll I$, and $J'\ll J$. Choose $a\in I$ and
+$b\in J$ with $I'\subseteq\pr a$ and $J'\subseteq\pr b$. The
+interval
+\[
+ D=\{d\in M:a+d\in K\}
+\]
+contains all of $J$ and satisfies $K=\pr a+D$. It is directed: a common
+upper bound in $K$ for $a+d_1,a+d_2$ can be written $a+d$ with
+$d\geq d_1,d_2$. Thus
+\[
+ I'+D\subseteq K\subseteq I+D,
+ \qquad J'\ll D,
+\]
+which is (O5).
+
+For (O6$^+$), use the sufficient one-witness formulation in \Thi,
+Lemma~6.3. Given $A'\ll A\subseteq B+C$ and
+$X'\ll X\subseteq A,B$, choose $p\in A$, $q\in X$ with
+$A'\subseteq\pr p$, $X'\subseteq\pr q$. Take $v\in A$ above
+$p,q$, and $b\in B$, $c\in C$ with $v\leq b+c$ and $q\leq b$.
+Riesz interpolation in $G$ gives an element $e$ satisfying
+\[
+ q,\ v-c\leq e\leq v,b.
+\]
+Then $e\in M$, and $E=\pr e$ satisfies
+$A'\subseteq E+C$ and $X'\ll E\subseteq A,B$. This proves the
+required sufficient condition.
+
+The intersection of two intervals is again an interval. Indeed,
+given two elements in the intersection, choose upper bounds in each
+interval and interpolate between these two lower and two upper bounds.
+Consequently $T$ has Riesz interpolation.
+
+For $p\ne0$ define
+\[
+ \gamma(p)=[0,p)=\{a\in M:a<p\},
+ \qquad \gamma(0)=\{0\}.
+\]
+
+\begin{lemma}\hypertarget{lem:gamma}{}\label{lem:gamma}
+The interval $\gamma(p)$ is the largest nonprincipal interval below
+$\pr p$ when $p\ne0$. It is soft, and the map $\gamma:M\to T$
+is additive and order preserving. For $p,q\in M$ and every nonzero
+interval $Z$ one has
+\[
+ \gamma(p+q)=\gamma(p)+\gamma(q),
+ \qquad
+ \gamma(p)+\pr q=\gamma(p+q)\quad(p\ne0),
+ \qquad
+ \pr p\subseteq\gamma(p)+Z.
+\]
+If $I$ is nonprincipal, then $\pr p+I=\gamma(p)+I$.
+\end{lemma}
+
+\begin{proof}
+For $a,b<p$, choose a positive rational scalar smaller than both
+$p-a$ and $p-b$. Subtracting this scalar from $p$ gives a common
+upper bound still strictly below $p$. Smaller rational buffers also
+show that $[0,p)$ has no largest element. It is therefore a
+nonprincipal interval. Every nonprincipal interval below $\pr p$
+omits $p$, proving maximality. In this simple Cu-semigroup every
+noncompact element is soft; alternatively a strict cofinal sequence
+in such an interval verifies softness directly.
+
+If $a<p+q$, refinement gives $a=b+c$ with $b\leq p$ and
+$c\leq q$. At least one inequality is strict. If $b=p$ and $c<q$,
+choose $0<t<p,q-c$ and rewrite
+$a=(p-t)+(c+t)$, making both inequalities strict. The symmetric
+case is identical. This proves additivity of $\gamma$; the same
+argument permits $c\leq q$ and proves the identity with $\pr q$.
+The cases involving zero are immediate whenever the asserted identity
+includes them.
+
+For nonzero $Z$, choose $z\in Z\setminus\{0\}$ and
+$0<t<p,z$, when $p\ne0$. Then
+$p=(p-t)+t\in\gamma(p)+Z$. If $I$ is nonprincipal and $b\in I$,
+choose $c\in I$ with $b<c$. Applying the last conclusion to the
+nonzero element $c-b$ shows
+$\pr p+\pr b\subseteq\gamma(p)+\pr c$.
+Taking unions gives $\pr p+I=\gamma(p)+I$.
+\end{proof}
+
+The submonoid of soft elements $T_{\soft}$, including zero, is a
+Cu-subsemigroup. We use the standard facts that $\dim T=0$ and
+$\dim T_{\soft}=0$: the former follows from algebraicity, weak
+cancellation, (O5), and (O6), and the latter from the soft retraction;
+see \TV, Propositions~5.6, 3.16, and 3.17.
+
+\section{Retaining only rational compact elements}
+
+Identify $M$ with its principal intervals when convenient, and define
+\[
+ S=T_{\soft}\cup\{\pr{qu}:q\in\Q_+\}\subseteq T.
+\]
+We equip $S$ with the inherited order and addition. Define a map
+$r:T\to S$ which fixes every element of $S$ and sends a foreign
+compact $\pr p$, with $p\notin H$, to $\gamma(p)$.
+
+\begin{proposition}\hypertarget{prop:selection}{}\label{prop:selection}
+The inherited structure makes $S$ a countably based Cu-subsemigroup
+of $T$, with the same way-below relation on its elements. It is simple,
+weakly cancellative, and satisfies (O5), (O6$^+$), and Riesz
+interpolation. It has binary infima which distribute over addition.
+Its compact elements are exactly $\Q_+u$.
+\end{proposition}
+
+\begin{proof}
+A sum with a nonprincipal interval remains nonprincipal, by
+cancellation in $M$. Thus $S$ is closed under addition. An increasing
+sequence in $S$ cannot have a foreign principal interval as supremum,
+since compactness would force that principal interval to occur in the
+sequence. Hence increasing suprema belong to $S$ and agree with those
+in $T$.
+
+Every nonprincipal interval $I$ has a strictly increasing cofinal
+sequence $(p_n)$ in $M$. Then
+\[
+ I=\sup_n\gamma(p_n),
+ \qquad
+ \gamma(p_n)\ll\gamma(p_{n+1}),
+\]
+because $\gamma(p_n)\subseteq\pr{p_n}\subseteq\gamma(p_{n+1})$.
+These sequences, together with the constant sequences at retained
+compact elements, establish the Cu approximation axiom in $S$.
+They also show that intrinsic way-below agrees with ambient way-below.
+The remaining Cu axioms are inherited. The countable set of
+$\gamma(p)$ and retained principal intervals supplies a countable
+basis. The assertions about compact elements, simplicity, and weak
+cancellation now follow directly from the corresponding facts in $T$.
+
+The map $r$ is monotone. The only point requiring attention is a
+nonprincipal interval below a foreign compact: maximality in
+Lemma~\ref{lem:gamma} places that interval below its predecessor.
+Moreover,
+\begin{equation}\hypertarget{eq:module}{}\label{eq:module}
+ r(s+t)=s+r(t)\qquad(s\in S,\ t\in T).
+\end{equation}
+When $s$ is nonzero soft, this follows from
+$\pr p+s=\gamma(p)+s$. When $s=\pr h$ with $h\in H_+$,
+a foreign compact $\pr p$ remains foreign after adding $s$:
+$p+h\in H$ would imply $p\in H$. Thus the formula follows from
+$\gamma(p+h)=\gamma(p)+\pr h$. The other cases are immediate.
+
+To transfer (O5), choose its witness $D$ in $T$ for data in $S$,
+using the explicit construction above, which contains the whole second
+summand $J$. Apply $r$. Monotonicity and \eqref{eq:module} give the
+required order inequalities with $r(D)$, while
+$J'\ll J=r(J)\leq r(D)$ gives the required way-below relation.
+
+For (O6$^+$), suppose $a'\ll a\leq b+c$ and
+$x'\ll x\leq a,b$ in $S$. Choose $x'\ll x''\ll x$. The
+one-witness property in $T$ supplies $e$ such that
+$a'\leq e+c$ and $x''\ll e\leq a,b$. Applying $r$ gives
+\[
+ a'\leq r(e)+c,
+ \qquad x''\leq r(e)\leq a,b.
+\]
+Thus $x'\ll r(e)$, and \Thi, Lemma~6.3, gives (O6$^+$) in $S$.
+Finally, applying the monotone retraction $r$ to a $T$-interpolant
+for four elements of $S$ gives an interpolant in $S$.
+
+Binary infima in $T$ are intersections, and
+\[
+ (I\cap J)+K=(I+K)\cap(J+K).
+\]
+For the nontrivial inclusion, if $x$ belongs to the right-hand side,
+choose $a\in I$, $b\in J$, and a common $k\in K$ such that
+$x\leq a+k,b+k$. Riesz interpolation between the lower bounds
+$0,x-k$ and the upper bounds $a,b,x$ gives $y$ satisfying
+$y\in I\cap J$ and $0\leq x-y\leq k$. Thus $x\in(I\cap J)+K$.
+In $S$ the infimum is $r(I\cap J)$. Applying $r$ to the displayed
+identity and using \eqref{eq:module} proves distributivity in $S$.
+\end{proof}
+
+The map $r$ is not asserted to preserve arbitrary sums or increasing
+suprema. Those properties are unnecessary: its monotonicity and the
+module identity \eqref{eq:module} are exactly what the preceding proof
+uses.
+
+\begin{proposition}\hypertarget{prop:spdim}{}\label{prop:spdim}
+The semigroup $S$ has property (SP), its canonical scalar soft ray has
+thin boundary in $S$, and $\dim S=1$.
+\end{proposition}
+
+\begin{proof}
+Every nonzero interval contains a nonzero element of $M$, and each
+such element dominates a nonzero rational scalar. Hence $S$ has (SP).
+
+For rational $t>0$,
+\begin{equation}\hypertarget{eq:scalarpredecessor}{}\label{eq:scalarpredecessor}
+ \gamma(tu)=\sup_{q\in\Q_+,\ q<t}\pr{qu}.
+\end{equation}
+Indeed, if $p<tu$, choose a rational buffer $\delta>0$ with
+$tu-p-\delta u\in P$, and choose rational $q<t$ with
+$q>t-\delta$. Then $qu-p\geq(q-t+\delta)u>0$, so
+$p<qu$. The reverse inclusion is immediate.
+For arbitrary finite real $t>0$ the displayed scalar supremum defines
+$s_t$. If $q>0$ is rational, choose rational $v$ with $t<v<t+q$.
+Then
+\[
+ s_t\leq vu\ll s_{t+q}=s_t+qu.
+\]
+Every nonzero $z$ dominates such a $qu$, proving
+$s_t\ll s_t+z$.
+
+The soft part of $S$ agrees with $T_{\soft}$ and has dimension zero.
+By \TV, Proposition~3.17, $\dim S\leq1$. We show that $S$ is not
+algebraic. Fix rational $0<q<1/2$ and put
+$x=(q,\overline q)\in P_0$. Order reflection gives
+\[
+ ru\leq\gamma(x)\quad\Longleftrightarrow\quad
+ 0\leq r<(1-\kappa)q.
+\]
+Choose rational $0<\varepsilon<\min\{\kappa q,(1-\kappa)q\}$.
+The element
+$v=x-\varepsilon u$ is positive and belongs to $\gamma(x)$.
+It is not below any $ru$ with $r<(1-\kappa)q$, since
+\[
+ ru-v=(r-q+\varepsilon,-\overline q)\notin P_0.
+\]
+Thus $\gamma(x)$ is not the supremum of its compact lower bounds.
+Since compact elements are full in $S$, \TV, Proposition~5.6,
+excludes dimension zero. Therefore $\dim S=1$.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:adiv}{}\label{prop:adiv}
+The semigroup $S$ is almost divisible: for $x'\ll x$ and a positive
+integer $n$, there is $y\in S$ with $ny\leq x$ and $x'\leq(n+1)y$.
+\end{proposition}
+
+\begin{proof}
+The soft semigroup $T_{\soft}$ is countably based, simple,
+nonelementary, weakly cancellative, zero-dimensional, and satisfies
+(O5). It is therefore almost divisible by \TV, Proposition~7.13.
+If $x\in S$ is soft, choose a soft $x''$ with
+$x'\leq x''\ll x$, using a rapidly increasing soft approximation
+of $x$. Almost divisibility inside $T_{\soft}$ supplies the required
+$y$. This also covers the case where $x'$ is compact.
+If $x=qu$ is compact, take $y=(q/n)u$; then
+$ny=x$ and $x'\leq x\leq(n+1)y$.
+\end{proof}
+
+\section{The unique functional and exact radius}
+
+\begin{lemma}\hypertarget{lem:states}{}\label{lem:states}
+The unique normalized functional on $S$ is
+\[
+ \lambda(I)=\sup_{p\in I}\tau(p).
+\]
+In particular $\lambda(\gamma(p))=\tau(p)$ for every $p\in M$.
+\end{lemma}
+
+\begin{proof}
+The displayed formula defines a normalized functional on $T$, hence
+on $S$. Conversely, let $\lambda'$ be a normalized functional on
+$S$. The additive order-preserving map
+$p\mapsto\lambda'(\gamma(p))$ on $M$ extends to a group
+homomorphism $f:G\to\R$. Its values are finite because every
+$p\in M$ is bounded by an integer multiple of $u$. Formula
+\eqref{eq:scalarpredecessor} gives
+$f(u)=\lambda'(\gamma(u))=1$, so $f$ is a normalized state and
+Lemma~\ref{lem:completion} gives $f=\tau$.
+
+Every nonprincipal interval is the supremum of a sequence
+$\gamma(p_n)$, so $\lambda'$ agrees with the displayed formula on
+all soft elements. It agrees on the rational compact elements by
+normalization and additivity. This proves uniqueness. The final
+assertion follows either from this argument or from the arbitrarily
+small scalar buffers below $p$.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:radius}{}\label{prop:radius}
+One has $\rc(S,u)=R=\kappa/2$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\lambda(I)+R<\lambda(J)$. Given $p\in I$, choose
+$q\in J$ with $\tau(q)>\tau(p)+R$. The threshold property gives
+$q-p\in P$, so $p\in J$. Hence $I\subseteq J$, proving
+$\rc(S,u)\leq R$.
+
+For the converse set $w=(2+R,\overline{1/2})\in P_0$. The seed
+element $w-2u=(R,\overline{1/2})$ is not positive, and remains
+nonpositive in $G$. Consequently
+\[
+ 2u\not\leq\gamma(w),
+ \qquad
+ \lambda(\gamma(w))-\lambda(2u)=R.
+\]
+Every threshold smaller than $R$ therefore fails comparison.
+\end{proof}
+
+\section{Failures of all finite comparison properties below the unit}
+
+Fix $m\geq0$, put $M=m+2$, and choose rational numbers
+\[
+ 0<\eta<\frac{1}{2(M+1)},\qquad
+ 0<\delta<\min\left\{\frac{\kappa\eta}{4},
+                        \frac{2\kappa\eta}{2M-1}\right\}.
+\]
+Set
+\[
+ x=(\kappa\eta+\delta,-\overline\eta),
+ \qquad y=(\kappa\eta+2\delta,\overline\eta).
+\]
+Both elements are positive and strictly below $u$ in the seed cone.
+For all sufficiently large positive integers $n$,
+\[
+ ny-(n+1)x
+   =(n\delta-\kappa\eta-\delta,\overline{(2n+1)\eta})
+   \in P_0,
+\]
+since the circle cost never exceeds $R$. Thus $x<_s y$. However,
+\[
+ My-x=
+ \big((M-1)\kappa\eta+(2M-1)\delta,
+       \overline{(M+1)\eta}\big)\notin P_0.
+\]
+Indeed, its second-coordinate cost is exactly
+$\kappa(M+1)\eta$, larger than its first coordinate. Both conclusions
+persist by order reflection.
+
+Put $X=\gamma(x)$ and $Y=\gamma(y)$. Then $X<_sY$ and
+$X,Y\leq u$. If $X\leq(m+1)Y$, choose any nonzero $Z\leq Y$.
+Lemma~\ref{lem:gamma} yields
+\[
+ \pr x\leq X+Z\leq(m+2)Y\leq\pr{My},
+\]
+contradicting $x\not\leq My$. Taking all the elements $b_j$ in
+the definition of $m$-comparison equal to $Y$ proves its failure.
+The functional values are
+\[
+ \lambda(X)=\kappa\eta+\delta,
+ \qquad \lambda(Y)=\kappa\eta+2\delta.
+\]
+There is no conflict with the finite radius: as $m$ grows, these
+witnesses have correspondingly small normalized ranks.
+
+\section{Two distinct unit-preserving Jiang--Su rays}
+
+Recall the model
+\[
+ \Cu(\mathcal Z)=\N_0\sqcup(0,\infty],
+\]
+with one zero, compact integers, and soft real parameters. A compact
+$n$ is below a soft $t$ exactly when $n<t$, whereas a soft $t$ is
+below a compact $n$ exactly when $t\leq n$. Addition of a soft
+element and any element is soft, with the numerical parameters added;
+see \APT, Section~7.3.
+
+For rational $q>0$ set
+\[
+ g_q=(q,\overline q)\in G_0,
+ \qquad A_q=\gamma(g_q),
+ \qquad B_q=\gamma(qu).
+\]
+The element $g_q$ is positive since
+$\kappa\|\overline q\|_{\mathbb T}\leq\kappa q<q$.
+The identities $g_q+g_r=g_{q+r}$ and
+$g_r-g_q=g_{r-q}>0$ for $r>q$ show that $(A_q)$ is additive
+and rapidly increasing. Here rapid increase can be checked in $T$
+using its foreign compact intervals, and then passed to $S$ because
+the two way-below relations agree.
+
+For rational $t>0$ one has
+\begin{equation}\hypertarget{eq:raycontinuity}{}\label{eq:raycontinuity}
+ A_t=\sup_{q\in\Q,\,0<q<t}A_q.
+\end{equation}
+To see this, let $p<g_t$, and choose a rational scalar buffer
+$\delta>0$ with $g_t-p-\delta u\in P$. For sufficiently small
+rational $h>0$, with $h<t$, the seed relation
+\[
+ \delta u-g_h=(\delta-h,-\overline h)>0
+\]
+holds, because $\delta-h>\kappa h$ when
+$h<\delta/(1+\kappa)$ and $h<1/2$. Thus $p<g_{t-h}$.
+This proves \eqref{eq:raycontinuity}. The corresponding identity
+for $(B_q)$ is \eqref{eq:scalarpredecessor}.
+
+Define, for $0<t\leq\infty$,
+\[
+ \alpha_t=\sup_{q\in\Q,\,0<q<t}A_q,
+ \qquad
+ \beta_t=\sup_{q\in\Q,\,0<q<t}B_q.
+\]
+These are nonzero soft elements; they are additive in $t$, preserve
+increasing suprema, and satisfy
+$\alpha_s\ll\alpha_t$ and $\beta_s\ll\beta_t$ for finite
+$s<t$. Since $g_n=nu$ for positive integers $n$,
+\[
+ \alpha_n=\beta_n=\gamma(nu),
+ \qquad \alpha_\infty=\beta_\infty=\sup_n nu.
+\]
+
+Map each compact integer $n$ to $nu$, and each soft parameter $t$
+to $\alpha_t$, respectively $\beta_t$. These define
+unit-preserving Cu-morphisms. To check the mixed addition relation,
+use Lemma~\ref{lem:gamma}:
+\[
+ nu+\alpha_t=\gamma(nu)+\alpha_t=\alpha_{n+t},
+\]
+and likewise for $\beta$. If $t\leq n$, the inequalities
+$g_q<nu$ for $q<t$ give $\alpha_t\leq nu$; if $n<t$, choose
+$n<q<t$ to obtain $nu\leq\gamma(g_q)\leq\alpha_t$.
+These verify the mixed order relations and, because $nu$ is compact,
+the mixed way-below relations. The soft relations follow from the
+rapid increase and continuity already proved. Suprema are then
+preserved, since a compact supremum of an increasing source sequence
+is attained, while a soft supremum is detected by its increasing
+numerical parameters.
+
+The two maps are distinct. Fix rational $0<q<1/2$ and choose
+rational $0<\varepsilon<\min\{\kappa q,(1-\kappa)q\}$.
+The seed element $(q-\varepsilon,\overline0)$ belongs to
+$B_q$ but not to $A_q$, since
+\[
+ g_q-(q-\varepsilon,\overline0)
+   =(\varepsilon,\overline q)\notin P_0.
+\]
+Conversely, $g_q-\varepsilon u$ belongs to $A_q$ but not to
+$B_q$, since
+\[
+ qu-(g_q-\varepsilon u)
+   =(\varepsilon,-\overline q)\notin P_0.
+\]
+These witnesses need not be retained compact elements of $S$: they
+are elements of the intervals themselves, and therefore distinguish
+their inclusion order. Thus $\alpha_q=A_q$ and $\beta_q=B_q$
+are incomparable in $S$.
+
+Finally, all finite soft values of both rays have thin boundary.
+This was proved for $\beta_t=s_t$ in
+Proposition~\ref{prop:spdim}. Given $t>0$, choose an integer $n>t$.
+The equality $\alpha_t+\alpha_{n-t}=\alpha_n=\beta_n$ and weak
+cancellation transfer thin boundary from $\beta_n$ to $\alpha_t$:
+for every nonzero $z$,
+\[
+ \alpha_t+\alpha_{n-t}\ll
+ (\alpha_t+z)+\alpha_{n-t}
+ \quad\Longrightarrow\quad
+ \alpha_t\ll\alpha_t+z.
+\]
+This completes Theorem~\ref{thm:main}.
+
+\section{A finite-radius example with a nonthin unit ray}
+\hypertarget{sec:oriented}{}\label{sec:oriented}
+
+The same construction also shows that finite radius and scalar
+coinitiality do not force the soft values of a unital Jiang--Su ray
+to have thin boundary.  The distinction comes from replacing the
+symmetric circle cost by a one-sided cost.
+
+Fix a rational $0<\kappa<1$.  For $z\in\Q/\Z$, let
+$\{z\}\in[0,1)$ be its rational representative, including $\{0\}=0$.
+On $G_0=\Q\oplus\Q/\Z$ set
+\[
+ c(z)=\kappa\{z\},\qquad
+ P_0=\{0\}\cup\{(r,z):r>c(z)\},\qquad
+ u=(1,0),\qquad \tau_0(r,z)=r.
+\]
+The inequality $c(z+w)\le c(z)+c(w)$ proves additivity of the
+cone.  Every nonzero positive element has a positive rational
+buffer, and every element of trace greater than $\kappa$ is
+positive.  Thus Lemma~\ref{lem:completion} applies with threshold
+$R=\kappa$.  Form its interval completion $T$ and retain only
+rational compact elements, exactly as in
+Proposition~\ref{prop:selection}; denote the resulting semigroup
+by $S^{\rightarrow}$.
+
+All the structural arguments for the selected semigroup still
+apply: it is countably based, simple, weakly cancellative and
+almost divisible, satisfies (O5) and (O6$^+$), has Riesz
+interpolation and addition-distributive binary infima, and its
+compact submonoid is $\Q_+u$.  Every nonzero element dominates a
+nonzero scalar compact.  Its soft part is zero-dimensional, and
+the normalized functional is uniquely determined by $\tau$.
+
+\begin{theorem}\hypertarget{thm:nonthinray}{}\label{thm:nonthinray}
+The semigroup $S^{\rightarrow}$ has
+\[
+ \dim S^{\rightarrow}=1,\qquad
+ \rc(S^{\rightarrow},u)=\kappa.
+\]
+It admits unit-preserving Cu-morphisms
+$\alpha,\beta:\Cu(\mathcal Z)\to S^{\rightarrow}$ for which every
+finite positive soft value of $\beta$ has thin boundary, whereas
+no finite positive soft value of $\alpha$ has thin boundary.
+In particular,
+\[
+ \alpha_n<\beta_n\qquad(n\in\N_{>0}).
+\]
+For nonintegral $t>0$, the classes $\alpha_t$ and $\beta_t$ are
+incomparable.  The semigroup also fails every finite
+$m$-comparison property, with soft witnesses below $u$.
+\end{theorem}
+
+\begin{proof}
+For positive rational $q$, put $g_q=(q,q+\Z)$.  Since
+$q>\kappa\{q\}$, the element $g_q$ is positive.  Moreover,
+$g_r-g_q=g_{r-q}>0$ whenever $r>q$.  Define
+\[
+ \alpha_t=\sup_{\substack{q\in\Q\\0<q<t}}\gamma(g_q),
+ \qquad
+ \beta_t=\sup_{\substack{q\in\Q\\0\le q<t}}qu
+ \qquad(0<t<\infty).
+ \tag{O1}\hypertarget{eq:orientedrays}{}\label{eq:orientedrays}
+\]
+Both expressions are noncompact intervals and therefore belong
+to $S^{\rightarrow}_{\soft}$.  Set their values at infinity to
+the largest element, and send the compact integer $n$ to $nu$.
+It is essential to retain the supremum in
+\eqref{eq:orientedrays}; one must not replace $\alpha_q$ by
+$\gamma(g_q)$.
+
+The identity $\gamma(g_q)+\gamma(g_r)=\gamma(g_{q+r})$ and
+cofinality of rational sums give
+$\alpha_s+\alpha_t=\alpha_{s+t}$.
+Likewise $g_{q+n}=g_q+nu$ and the predecessor identity give
+$\alpha_t+nu=\alpha_{t+n}$.  Increasing suprema in the parameter
+are preserved directly from \eqref{eq:orientedrays}.
+
+For $s<t$, choose rational $q,r$ with $s<q<r<t$.
+As intervals in $T$,
+\[
+ \alpha_s\subseteq\pr{g_q},\qquad g_q\in\gamma(g_r)
+ \subseteq\alpha_t.
+ \tag{O2}\hypertarget{eq:orientedwb}{}\label{eq:orientedwb}
+\]
+The interval criterion for compact containment gives
+$\alpha_s\ll_T\alpha_t$.  The selected semigroup inherits this
+relation, so $\alpha_s\ll_{S^{\rightarrow}}\alpha_t$.
+The foreign compact $\pr{g_q}$ is used only to prove the
+ambient relation; every value of the map lies in
+$S^{\rightarrow}$.
+
+If $n<t$, choose $n<q<\min\{t,n+1\}$.  Then
+$g_q-nu=(q-n,q-n+\Z)>0$, since $\kappa<1$, and consequently
+$nu\le\alpha_t$.  If $t\le n$, every $q<t$ satisfies
+$g_q<nu$.  Indeed, if $q=m+f$ with $0<f<1$, then
+\[
+ n-q\ge1-f>\kappa(1-f)=c(-q+\Z);
+ \]
+the integral case is immediate.  Thus $\alpha_t\le nu$.
+These inequalities, \eqref{eq:orientedwb}, and compactness of
+$nu$ verify all mixed order and compact-containment relations
+in $\Cu(\mathcal Z)$.  Thus $\alpha$ is a unit-preserving
+Cu-morphism.  The canonical map $\beta$ is such a morphism by
+the earlier scalar construction.  Both have rank $t$ at their
+soft parameter $t$.
+
+We record exact scalar comparisons.  Define
+\[
+ H_\kappa(t)=
+ \begin{cases}
+ \lfloor t\rfloor+(1-\kappa)\{t\},&t\notin\N,\\
+ t-\kappa,&t\in\N_{>0},
+ \end{cases}
+ \qquad
+ K_\kappa(t)=
+ \begin{cases}
+ \lfloor t\rfloor+\kappa+(1-\kappa)\{t\},
+       &t\notin\N,\\
+ t,&t\in\N_{>0}.
+ \end{cases}
+ \tag{O3}\hypertarget{eq:orientedprofiles}{}\label{eq:orientedprofiles}
+\]
+For positive rational $r$, order reflection of the seed gives
+\[
+ ru\le\alpha_t
+ \ \Longleftrightarrow\
+ r<\sup_{0<q<t}\bigl(q-\kappa\{q\}\bigr)
+ \ \Longleftrightarrow\
+ r<H_\kappa(t).
+ \tag{O4}\hypertarget{eq:orientedpacking}{}\label{eq:orientedpacking}
+\]
+Here the first equivalence is simply membership of $ru$ in the
+union of the intervals $\gamma(g_q)$.  The displayed supremum
+is not attained before $t$; at an integral endpoint it is the
+left limit $t-\kappa$.  Passing to scalar suprema gives
+\[
+ \beta_s\le\alpha_t
+ \quad\Longleftrightarrow\quad s\le H_\kappa(t).
+ \tag{O5}\hypertarget{eq:orientedlower}{}\label{eq:orientedlower}
+\]
+
+For completeness, the reverse scalar comparison is
+\[
+ \alpha_t\le\beta_s
+ \quad\Longleftrightarrow\quad K_\kappa(t)\le s.
+ \tag{O6}\hypertarget{eq:orientedupper}{}\label{eq:orientedupper}
+\]
+To prove sufficiency, observe that
+\[
+ \sup_{0<q<t}\bigl(q+\kappa\{-q\}\bigr)=K_\kappa(t).
+ \]
+Every individual term is strictly smaller than this supremum.
+Hence, if $s\ge K_\kappa(t)$, each $g_q$, $q<t$, is bounded
+above by $ru$ for some rational $r<s$.  This puts the entire
+interval $\alpha_t$ below $\beta_s$.
+Conversely, fix rational $q<t$ and sufficiently small rational
+$\varepsilon>0$ that
+$p=g_q-\varepsilon u>0$.  Then $p\in\gamma(g_q)\subseteq\alpha_t$.
+If $\alpha_t\le\beta_s$, there is a rational $r<s$ with
+$p\le ru$.  Reflected seed order implies
+\[
+ r\ge q-\varepsilon+\kappa\{-q\}.
+ \]
+Letting $\varepsilon\downarrow0$ and then taking the supremum
+over $q<t$ gives $s\ge K_\kappa(t)$.
+
+Equations \eqref{eq:orientedlower} and
+\eqref{eq:orientedupper} show $\alpha_n<\beta_n$ at every
+positive integer, and incomparability at every nonintegral
+positive parameter.  They also show that $\alpha_1$ is not
+algebraic: every compact below it has rank strictly below
+$1-\kappa$, whereas its rank is one.  The same argument used
+in Proposition~\ref{prop:spdim} now yields
+$\dim S^{\rightarrow}=1$.
+
+No finite $\alpha_t$ is thin. Fix a rational $0<\delta<\kappa$.
+If $\alpha_t\ll\alpha_t+\delta u$, then
+\[
+ \alpha_t+\delta u=\sup_{q<t}\gamma(g_q+\delta u)
+\]
+would give a rational $q<t$ such that
+$\alpha_t\le\gamma(g_q+\delta u)$. Choose rational
+$q<r<\min\{t,q+\delta\}$ and put $h=r-q\in(0,\delta)$.
+The element $g_r$ belongs to $\alpha_t$, by inserting a rational
+parameter between $r$ and $t$. But
+\[
+ g_q+\delta u-g_r=(\delta-h,-h+\Z),\qquad
+ (\delta-h)-\kappa(1-h)
+       =(\delta-\kappa)-(1-\kappa)h<0.
+\]
+Order reflection therefore forbids $g_r\le g_q+\delta u$,
+a contradiction. Thus the single small scalar compact
+$\delta u$ witnesses failure of thinness at every finite $t$.
+The canonical $\beta_t$ are thin by scalar coinitiality.
+
+The threshold construction gives
+$\rc(S^{\rightarrow},u)\le\kappa$ by the same interval argument
+as Proposition~\ref{prop:radius}.  For the lower bound, fix
+rational $0<r<\kappa$, and choose rational $z\in(0,1)$ with
+$r<\kappa z$.  The seed element $w=(2+r,z+\Z)$ is positive,
+but $w-2u=(r,z+\Z)$ is not.  Hence
+\[
+ 2u\not\le\gamma(w),\qquad
+ \lambda(\gamma(w))-\lambda(2u)=r.
+ \]
+These gaps approach $\kappa$ from below, proving exact radius
+$\kappa$.  No failure at the endpoint gap $\kappa$ is asserted.
+
+Finally, let $m\ge0$ and $M=m+2$.  Choose positive rational
+$\eta,\delta$ sufficiently small that
+\[
+ (M-1)\kappa\eta+(2M-1)\delta<\kappa(1-\eta),
+ \qquad
+ \delta<1-\kappa,\qquad \kappa\eta+2\delta<1.
+ \]
+Put
+\[
+ x=(\kappa\eta+\delta,\eta+\Z),\qquad
+ y=(\kappa\eta+2\delta,0).
+ \]
+Then $0<x,y<u$ in the seed.  Since the scalar part of
+$ny-(n+1)x$ tends to infinity and the circle cost is bounded
+by $\kappa$, one has $x<_s y$.  On the other hand,
+$My-x$ has circle component $-\eta+\Z$ and scalar part
+strictly less than $\kappa(1-\eta)$, so $x\not\le My$.
+Set $X=\gamma(x)$ and $Y=\gamma(y)$.  They are soft, lie below
+$u$, and satisfy $X<_sY$.  If $X\le(m+1)Y$, the predecessor
+identity $x\le X+Z$ for any nonzero soft $Z\le Y$ would give
+$x\le(m+2)Y\le My$, a contradiction.  Thus all finite
+$m$-comparison properties fail.
+\end{proof}
+
+The construction realizes, within an actual abstract Cu-semigroup,
+the nonthin alternative for a unit-preserving Jiang--Su ray.
+It does not realize that semigroup by a $C^*$-algebra.  In
+particular, it rules out a proof of automatic thinness using
+only the structural properties asserted here, while leaving
+open additional restrictions specific to the required AH
+algebras.
+
+\section{Scope of the construction}
+
+Finite covering dimension together with finite radius, weak
+cancellation, almost divisibility, distributive binary infima, the stated order axioms, dense rational compact
+elements, and (SP) does not imply strict comparison or any finite
+$m$-comparison property for abstract Cu-semigroups. The same
+hypotheses do not imply uniqueness of unit-preserving morphisms from
+$\Cu(\mathcal Z)$, even when all finite values of the two soft rays have
+thin boundary and agree at every integer parameter. The one-sided
+variant shows that these hypotheses also do not force a unit-preserving
+ray to have thin finite soft values.
+
+Thus any proof of the corresponding comparison or uniqueness
+statements for the concrete Cuntz semigroups of diagonal AH algebras
+must use further information. The construction does not assert a
+$C^*$-algebra realization, does not determine the dimension of a Toms
+or Villadsen Cuntz semigroup, and does not supply two Jiang--Su rays
+in any such algebra. These distinctions are essential: the complete
+result here is a counterexample to the proposed abstract implications.
+
+\newpage
+\section*{References}
+
+\noindent\hypertarget{refAPT}{[APT]} R.~Antoine, F.~Perera, and
+H.~Thiel, \emph{Tensor products and regularity properties of Cuntz
+semigroups}, Memoirs of the American Mathematical Society
+\textbf{251} (2018), no.~1199.
+\url{https://doi.org/10.1090/memo/1199}.
+Preprint: \url{https://arxiv.org/abs/1410.0483}.
+
+\medskip
+\noindent\hypertarget{refThi}{[Thi]} H.~Thiel,
+\emph{Ranks of operators in simple $C^*$-algebras with stable rank
+one}, Communications in Mathematical Physics \textbf{377} (2020),
+37--76. The sufficient formulation of (O6$^+$) used here is
+Lemma~6.3 in \url{https://arxiv.org/abs/1711.04721}.
+
+\medskip
+\noindent\hypertarget{refTV}{[TV]} H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups}, Advances in Mathematics
+\textbf{394} (2022), article~108016.
+\url{https://doi.org/10.1016/j.aim.2021.108016}.
+\url{https://arxiv.org/abs/2101.04522}.
+
+\medskip
+\noindent\hypertarget{refNS}{[NS]} H.~Thiel and E.~Vilalta,
+\emph{Nowhere scattered $C^*$-algebras}, Journal of Noncommutative
+Geometry \textbf{18} (2024), 231--263.
+\url{https://ems.press/content/serial-article-files/30415}.
+
+\medskip
+\noindent\hypertarget{refWeh}{[Weh]} F.~Wehrung,
+\emph{Embedding simple commutative monoids into simple refinement
+monoids}, Semigroup Forum \textbf{56} (1998), 104--129.
+\url{https://arxiv.org/abs/math/0503155}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

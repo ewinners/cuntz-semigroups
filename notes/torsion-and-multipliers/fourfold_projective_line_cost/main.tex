@@ -1,0 +1,497 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Quaternionic compression on four real projective planes},pdfsubject={Exact external bundle costs for 2048 coordinate classes}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\gd}{gd}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\RP}{\mathbb RP}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\thb}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.12em}
+\title{Quaternionic compression on four\\
+real projective planes\\
+\large Exact external bundle costs for 2048 coordinate classes}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Put $x_i=[L_i]-1$ for the complexified real tautological lines on
+$X=(\mathbb RP^2)^4$. We compute geometric dimension for all
+2048 classes in the coordinate subspace spanned by monomials
+of degree at least two. A quaternionic lift reduces the
+calculation to one integral Euler obstruction. If $B_{ij}$
+are the six quadratic coefficients, the result is four when
+$B_{12}B_{34}+B_{13}B_{24}+B_{14}B_{23}=1$, two for every
+other nonzero class, and zero for the zero class. The respective
+multiplicities are 896, 1151 and one. Geometric dimensions
+add exactly under arbitrary independent external sums.
+The least actual trivial-bundle complement has the same
+rank. In particular, all 31 nonzero combinations of the
+cubic and quartic monomials are invisible to ordinary Chern
+classes and have exact asymptotic cost two. The associated
+diagonal projection cone is explicit. The computation
+concerns the specified coordinate subspace, rather than
+all of $K^0(X)$ or all higher-product classes.
+\end{abstract}
+
+
+
+\section{The class and its exact external cost}
+
+For a rank-zero class $h\in\widetilde K^0(Y)$ on a finite CW
+complex, write
+\[
+ \gd_Y(h)=\min\{r\geq0:h=[E]-[\thb^r]
+                 \text{ for an actual complex rank-}r\text{ bundle }E\}.
+\]
+On $Y^C$, let $h^{\boxplus C}=\sum_{v=1}^C\pi_v^*h$.
+The asymptotic geometric dimension is
+\[
+ d_\infty(h)=\lim_{C\to\infty}\frac{\gd(h^{\boxplus C})}{C}.
+\]
+The limit exists by subadditivity.
+
+Let $\lambda_i$ be the real tautological line from the $i$th
+factor of
+$X=(\RP^2)^4$, let $L_i=\lambda_i\otimes_{\R}\C$, and put
+\[
+ x_i=[L_i]-1,\qquad g=x_1x_2x_3x_4.
+\]
+The additive reduced $K$-groups of every finite power of
+$\RP^2$ have exponent two. Indeed,
+$\widetilde K^0(\RP^2)=\Z/2$, $K^1(\RP^2)=0$, and the
+split complex $K$-theory K\"unneth sequence preserves this
+assertion inductively in both degrees
+\cite[Theorem~5.8]{Bod}. The tensor term injects at each step,
+so $g\ne0$.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There is a complex rank-two bundle $E$ on $X$ such that
+\[
+ [E]-2=g,\qquad E\oplus E\cong\thb^4.
+\]
+All positive ordinary Chern classes of $E$ vanish. For every
+$C\geq1$,
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ \gd(g^{\boxplus C})=2C,\qquad d_\infty(g)=2.
+\end{equation}
+If $E_C=\bigoplus_{v=1}^C\pi_v^*E$, then the smallest integer
+$k$ for which $E_C$ embeds into $\thb^{2C+k}$ is also $2C$.
+\end{theorem}
+
+The same argument computes a larger, precisely specified
+subspace. For $I\subseteq\{1,2,3,4\}$ write
+$x_I=\prod_{i\in I}x_i$, put $w=x_1x_2x_3x_4$, and let
+\[
+ F=\operatorname{span}_{\F_2}\{x_I:|I|\geq2\}
+       \subseteq\widetilde K^0(X),
+ \qquad F\cong(\Z/2)^{11}.
+\]
+The independence of these monomials follows from the
+injection of the fourfold $K^0(\RP^2)$ tensor term.
+Write an element of $F$ uniquely as
+\[
+ h=\sum_{i<j}B_{ij}x_ix_j+
+       \sum_{i<j<k}C_{ijk}x_ix_jx_k+D w
+       \qquad(B_{ij},C_{ijk},D\in\F_2),
+\]
+and define
+\[
+ P(h)=B_{12}B_{34}+B_{13}B_{24}+B_{14}B_{23}\in\F_2,
+ \qquad
+ d(h)=
+ \begin{cases}
+ 0,&h=0,\\
+ 2,&h\ne0,\ P(h)=0,\\
+ 4,&P(h)=1.
+ \end{cases}
+\]
+
+\begin{theorem}\hypertarget{thm:subspace}{}\label{thm:subspace}
+For $h\in F$, one has $\gd_X(h)=d_\infty(h)=d(h)$.
+There are one, 1151 and 896 classes of geometric dimensions
+zero, two and four, respectively. For every finite list
+$h_1,\ldots,h_C\in F$,
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+ \gd_{X^C}\!\left(\sum_{v=1}^C\pi_v^*h_v\right)
+       =\sum_{v=1}^C d(h_v).
+\end{equation}
+Each $h$ has a rank-$d(h)$ representative $E_h$ with
+$E_h\oplus E_h$ trivial. For the corresponding external
+sum of these bundles, the least actual trivial-complement
+rank is also the right side of \eqref{eq:mixed}.
+\end{theorem}
+
+The subspace $F$ omits the linear coordinate classes and
+the additional K\"unneth torsion classes. It is not
+identified with the whole reduced $K$-group of $X$.
+
+The relevant construction is quaternionic. The notation
+$KSp^0(Y)$ denotes the Grothendieck group of quaternionic
+vector bundles. Tensoring a quaternionic bundle with a real
+bundle gives the usual $KO^0(Y)$-module structure on
+$KSp^0(Y)$. Forgetting to a complex bundle is compatible with
+this module structure:
+\begin{equation}\hypertarget{eq:module}{}\label{eq:module}
+ \operatorname{forget}(\xi\cdot v)
+   =\operatorname{forget}(\xi)\cdot(v\otimes_{\R}\C).
+\end{equation}
+This follows directly from the tensor construction; no
+surjectivity of the forgetting map is asserted.
+
+\section{An actual quaternionic-line representative}
+
+\begin{lemma}\hypertarget{lem:chern}{}\label{lem:chern}
+The class $g$ satisfies $c_i(g)=0$ for every $i>0$.
+More precisely, if $h_i=c_1(L_i)$, its only possible nonzero
+positive Chern class is
+\[
+ c_4(g)=-6h_1h_2h_3h_4=0.
+\]
+\end{lemma}
+
+\begin{proof}
+We first calculate on the torsion-free universal test space
+$Z=(S^2)^4$. Let $H_i$ be the Hopf line on the $i$th sphere
+and $u_i=c_1(H_i)$, so $u_i^2=0$. The Chern character of
+$G=\prod_i([H_i]-1)$ is
+$u_1u_2u_3u_4$. Newton's integral Chern identities therefore give
+\[
+ c_1(G)=c_2(G)=c_3(G)=0,\qquad
+ c_4(G)=-6u_1u_2u_3u_4.
+\]
+Here the calculation is valid integrally because the
+cohomology of $Z$ is torsion-free. Collapse the one-skeleton
+of each $\RP^2$ to obtain a map $\RP^2\to S^2$. It pulls the
+Hopf line back to $L_i$: its map on $H^2(-;\Z)$ is the
+quotient $\Z\to\Z/2$. Pulling the displayed integral identities
+back to $X$ proves the asserted formulas. The product
+$h_1h_2h_3h_4$ has order two, and higher Chern classes vanish
+by dimension. This use of a torsion-free test space avoids
+inferring a torsion Chern class from its rational character.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:quaternionic}{}\label{lem:quaternionic}
+The class $g$ is the reduced complex class of an actual
+quaternionic line bundle on $X$.
+\end{lemma}
+
+\begin{proof}
+First work on $X_{12}=\RP^2\times\RP^2$. The rank-zero class
+$x_1x_2$ has an actual complex rank-two representative $E_{12}$.
+For completeness, any stable class can first be represented
+by a sufficiently large bundle minus a trivial bundle;
+a rank at least three bundle over this four-dimensional
+space has a unit section because its unit sphere is at
+least four-connected. Repeated splitting gives a rank-two
+representative. This is the elementary stable realization
+argument for complex bundles; see \cite[Chapter~1]{Hatcher}.
+
+The first Chern class of $x_1x_2$ is zero. Thus
+$\det E_{12}$ is trivial, and a determinant trivialization
+reduces its structure group to $SU(2)=Sp(1)$. In particular
+$E_{12}$ is the underlying complex bundle of a quaternionic
+line $Q$. Pull all these bundles to $X$ and set
+\[
+ \xi=([Q]-[\Hh])\,
+       ([\lambda_3]-1)([\lambda_4]-1)
+       \in\widetilde {KSp}^{\,0}(X).
+\]
+Equation \eqref{eq:module} says that its reduced complex
+class is precisely $g$.
+
+Represent $\xi$ by a quaternionic bundle $V$ minus a trivial
+bundle of the same rank. This is possible by embedding the
+negative bundle of a virtual presentation into a sufficiently
+large trivial quaternionic bundle and taking its orthogonal
+complement. If the quaternionic rank is at least three,
+its unit sphere has dimension at least eleven. Obstruction
+theory on the eight-dimensional base then supplies a unit
+section. Splitting its quaternionic span repeatedly gives a
+quaternionic rank-two representative $V$ of $\xi$.
+
+The unit sphere bundle of $V$ has fibre $S^7$. Its sole
+obstruction to a section over $X$ is the integral Euler
+class in $H^8(X;\Z)$. The quaternionic structure orients
+the underlying real bundle, so the coefficient system is
+untwisted even though the base is nonorientable. This
+Euler class is the top Chern class of the underlying
+complex rank-four bundle:
+\[
+ e(V_{\R})=c_4(V_{\C})=c_4(g)=0
+\]
+by Lemma~\ref{lem:chern}. The standard Euler obstruction
+criterion is explained in \cite[Chapter~3]{Hatcher}.
+A unit section spans a trivial quaternionic line; its
+orthogonal complement is a quaternionic line $Q'$.
+Consequently $V\cong\Hh\oplus Q'$, and the underlying
+complex rank-two bundle of $Q'$ has reduced class $g$.
+\end{proof}
+
+\section{The fourfold external lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $E$ be the bundle constructed in
+Lemma~\ref{lem:quaternionic}. Its determinant is trivial.
+For a reduced rank-two class, the elementary gamma identity is
+\[
+ \gamma_t([E]-2)
+   =(1-t)^2+[E]t(1-t)+[\det E]t^2.
+\]
+Thus
+\[
+ \gamma_t(g)=1+gt+gt^2,
+\]
+because $g$ has order two and $\det E\cong\thb$.
+For the external sum, multiplicativity gives
+\begin{equation}\hypertarget{eq:top-gamma}{}\label{eq:top-gamma}
+ \gamma^{2C}(g^{\boxplus C})
+       =g\boxtimes\cdots\boxtimes g\ne0.
+\end{equation}
+To justify the nonvanishing, the reduced $K^0$ groups on
+the relevant powers of $\RP^2$ are elementary two-groups,
+as noted above. The tensor product of nonzero elements in
+two such groups is nonzero, and the $K$-theory K\"unneth
+map on that tensor term is injective. Iterating proves
+\eqref{eq:top-gamma}.
+
+If a reduced class has an actual representative of rank $r$,
+its gamma polynomial has degree at most $r$:
+\[
+ \gamma_t([F]-r)=
+   \sum_{j=0}^r[\Lambda^jF]t^j(1-t)^{r-j}.
+\]
+Equation \eqref{eq:top-gamma} therefore gives the lower
+bound $2C$. The actual bundle $E_C$ gives the matching
+upper bound, proving \eqref{eq:cost}.
+
+Since $2g=0$, the rank-four bundle $E\oplus E$ is
+stably trivial. Stable cancellation for complex rank-four
+bundles over an eight-dimensional finite CW complex gives
+$E\oplus E\cong\thb^4$; this is within the usual
+$\dim X\leq2\rank$ injectivity range for $BU(r)\to BU$
+\cite[Chapter~1]{Hatcher}. Hence
+$E_C\oplus E_C\cong\thb^{4C}$. Conversely, a rank-$k$
+complement to $E_C$ has reduced class
+$-g^{\boxplus C}=g^{\boxplus C}$, so \eqref{eq:cost}
+forces $k\geq2C$. This proves the actual embedding assertion.
+\end{proof}
+
+\section{The full determinant-zero coordinate subspace}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subspace}]
+Every generating monomial $x_I$, $|I|\geq2$, has a
+quaternionic lift. Choose two indices in $I$, use their
+quaternionic line from Lemma~\ref{lem:quaternionic}, and
+multiply its reduced class by $[\lambda_i]-1$ for each
+remaining index. Equation \eqref{eq:module} identifies the
+complex image with $x_I$. Taking sums gives a quaternionic
+lift of every $h\in F$. The section argument in that lemma
+therefore gives a quaternionic rank-two representative,
+whose underlying complex bundle has rank four.
+
+The Chern classes of a quadratic monomial satisfy
+\[
+ c(x_ix_j)=1+h_ih_j.
+\]
+This follows from the two-sphere version of the integral
+calculation in Lemma~\ref{lem:chern}, with the sign
+irrelevant because $h_ih_j$ has order two. A cubic monomial
+has only the possible class
+$c_3=2h_ih_jh_k=0$, and the quartic monomial has total
+Chern class one by that lemma. The identity $h_i^2=0$
+now gives
+\begin{equation}\hypertarget{eq:pfaffian-chern}{}\label{eq:pfaffian-chern}
+ c(h)=1+\sum_{i<j}B_{ij}h_ih_j+
+                   P(h)h_1h_2h_3h_4.
+\end{equation}
+The top class $\Omega=h_1h_2h_3h_4$ is nonzero: its
+modulo-two reduction is the product of the four nonzero
+top-square generators of $H^*(\RP^2;\F_2)$.
+
+If $P(h)=1$, then $c_4(h)\ne0$ and no representative
+of rank less than four is possible. The quaternionic
+representative gives the upper bound. If $P(h)=0$,
+the quaternionic rank-two representative has zero Euler
+class and splits a trivial quaternionic line, exactly as
+in Lemma~\ref{lem:quaternionic}. This gives a complex
+rank-two representative. When $h\ne0$ it cannot be a
+line difference, because $c_1(h)=0$ and a complex line
+with vanishing first Chern class is trivial. This proves
+the one-factor geometric dimensions.
+
+For the count, write
+$u=(B_{12},B_{13},B_{14})$ and
+$v=(B_{34},B_{24},B_{23})$. Then $P(h)=u\cdot v$.
+For $u\ne0$, exactly four of the eight $v$ have dot
+product one; for $u=0$ none do. Thus 28 of the 64
+quadratic coefficient vectors have $P=1$, and 36 have
+$P=0$. The five cubic and quartic coefficients are free.
+This gives $28\cdot32=896$ classes of rank four and
+$36\cdot32-1=1151$ nonzero classes of rank two.
+The 31 nonzero classes with all $B_{ij}=0$ have total
+Chern class one by \eqref{eq:pfaffian-chern}.
+
+We prove mixed external additivity directly with gamma
+operations. Each individual generating monomial has
+rank two and trivial determinant, so its gamma polynomial
+is $1+x_I(t+t^2)$, as in the proof of
+Theorem~\ref{thm:main}. In the coordinate $K$-ring,
+$x_i^2=-2x_i=0$. A product of three monomials of
+degrees at least two is therefore zero; a nonzero
+product of two must consist of complementary pairs
+and equals $w$. Multiplying the gamma polynomials gives
+the exact identity
+\begin{equation}\hypertarget{eq:full-gamma}{}\label{eq:full-gamma}
+ \gamma_t(h)=1+h t+(h+P(h)w)t^2+P(h)w t^4.
+\end{equation}
+Thus the highest nonzero gamma index equals $d(h)$.
+For a list of nonzero $h_v$, the top gamma coefficient
+of their external sum is the external product of their
+individual top coefficients. It is nonzero by the
+elementary-two K\"unneth argument used in
+\eqref{eq:top-gamma}. The gamma rank bound gives the
+lower inequality in \eqref{eq:mixed}; the external sum
+of the actual minimal representatives gives the upper
+inequality. Zero summands do not affect either argument.
+
+Finally, $2h=0$. For $h\ne0$, the complex rank of
+$E_h\oplus E_h$ is either four or eight, so stable
+cancellation over the eight-dimensional base makes it
+actually trivial. The external sum consequently has
+a complement of its own rank. Any complement has
+the same reduced class, because every $h_v$ has order
+two, and \eqref{eq:mixed} gives the matching lower
+bound. Taking equal $h_v$ proves $d_\infty(h)=d(h)$.
+\end{proof}
+
+\section{The explicit projection cone}
+
+Here is one exact use in the diagonal comparison problem.
+Consider a simple independent-coordinate system
+\[
+ A_i=M_{r_0Q_i}(C(X^{C_i})),
+ \qquad \frac{C_i}{Q_i}\downarrow\theta>0,
+\]
+with $C_0=Q_0=1$, whose maps consist of independent whole-coordinate pullbacks
+and point evaluations. Assume point slots occur arbitrarily
+late, so every finite coordinate-tail ratio is strictly
+larger than its limit. Let $G=\bigcup_i(r_0Q_i)^{-1}\Z$
+be the scalar rank group.
+
+\begin{corollary}\hypertarget{cor:cone}{}\label{cor:cone}
+On the subgroup $G[1]\oplus F$ of $K_0(A)$, the positive cone is
+\[
+ \{0\}\ \cup\
+ \left\{(r,h):r\in G,\ h\in F,\
+                     r>\frac{\theta}{r_0}d(h)\right\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Every class in $F$ persists under independent replication:
+restricting to one active seed coordinate recovers it,
+and point evaluations kill its reduced class.
+The whole-projection-cone formula proved in
+\cite[Sections~2--3]{Cones} is
+$\kappa(h)=(\theta/r_0)d_\infty(h)$, with positivity
+equivalent to the strict inequality $r>\kappa(h)$.
+Theorem~\ref{thm:subspace} gives $d_\infty(h)=d(h)$.
+This proves the formula, including every excluded endpoint.
+\end{proof}
+
+For labels $h_v\in F$ assigned independently to the $C_i$
+seed blocks of stage $i$, the same computation and
+\eqref{eq:mixed} give the exact normalized cost
+\[
+ \kappa((h_v)_{v=1}^{C_i})
+       =\frac{\theta}{r_0 C_i}\sum_{v=1}^{C_i}d(h_v).
+\]
+Thus the coordinate-label completion is governed by the
+integral of the finite metric $d(h-k)$, as in the measured
+construction of \cite{Measured}. This describes labels
+built from the specified block subgroup $F$; it does not
+remove the omitted higher-product K\"unneth classes.
+
+The bundle calculation is independent of the choice of an
+AH system. The corollary only evaluates one specified
+subgroup of the full projection group. In particular it
+does not compute all higher classes on powers of
+$(\RP^2)^4$, and it says nothing by itself about
+nonalgebraic positive-element comparison.
+
+There is also a useful boundary to the result. The class
+$g$ is supported in the top filtration and can be obtained
+by pulling back a stable top-cell class. This does not
+transfer a geometric-dimension lower bound from an
+eight-dimensional Moore space. In the present product,
+the explicit $KO$-module construction supplies a
+quaternionic lift; that additional lift is exactly what
+makes the rank-two compression possible. The corresponding
+Moore-space generator has a different quaternionic
+forgetting obstruction, and its independent external
+asymptotic constant remains a separate question
+\cite[Section~5]{Moore}.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{Bod}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://doi.org/10.1007/BF01420413}{doi:10.1007/BF01420413}.
+
+\bibitem{Cones}
+\emph{Asymptotic geometric dimension and projection cones:
+The entire algebraic Cuntz subsemigroup of diagonal AH limits},
+companion research paper, 5 November 2026.
+Source: \href{../../explicit-comparison-models/asymptotic_projection_cones/main.pdf}{\emph{Asymptotic geometric dimension and projection cones The entire algebraic Cuntz subsemigroup of diagonal AH limits}}.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Vector Bundles and $K$-Theory},
+Version 2.2, November 2017, Chapters 1 and 3.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html}{Author's text}.
+
+\bibitem{Moore}
+\emph{Asymptotic bundle embedding costs:
+A stable reduction and an exact obstruction invisible to ordinary
+Chern classes}, companion research paper,
+5 November 2026, Section~5.
+Source: \href{../../explicit-comparison-models/asymptotic_bundle_costs/main.pdf}{\emph{Asymptotic bundle embedding costs A stable reduction and an exact obstruction invisible to ordinary Chern classes}}.
+
+\bibitem{Measured}
+\emph{Measurable torsion functions inside a Cuntz semigroup},
+companion research paper, 5 November 2026.
+Source: \href{../measurable_torsion_cu_subsemigroups/main.pdf}{\emph{Measurable torsion functions inside a Cuntz semigroup An explicit ordered and metric submodel}}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

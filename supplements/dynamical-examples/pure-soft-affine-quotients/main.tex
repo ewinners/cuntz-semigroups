@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\LAff}{\operatorname{LAff}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Dynamical quotients of purely soft affine cones}}
+\title{Dynamical quotients of purely soft affine cones}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(K\) be a metrizable Choquet simplex and let a group act
+by arbitrary automorphisms on the Cuntz semigroup
+\(\{0\}\sqcup\LAff(K)_{++}\).
+We compute its raw dynamical quotient.
+If nonzero finite invariant functionals exist, their normalized
+base is a Choquet simplex \(L\), and the quotient is
+\(\{0\}\sqcup\LAff(L)_{++}\).
+If no such functional exists, the quotient has two elements.
+In both cases the raw quotient is already complete.
+No invariant scale, amenability, or countability of the group
+is required.
+The proof uses the intrinsic characterization of continuous
+affine elements by thin boundary, the dual-lattice
+characterization of Choquet simplexes, positive affine
+extensions, and published comparison results for soft elements.
+\end{abstract}
+
+\section{The computation}
+
+For a nonempty metrizable Choquet simplex \(K\), put
+\[
+D(K)=\{0\}\sqcup\LAff(K)_{++}.
+\]
+The nonzero elements are the lower semicontinuous affine
+functions \(K\to(0,\infty]\).
+Order, addition, and increasing suprema are pointwise.
+This is a \(\Cu\)-semigroup; see \cite[Lemmas 5.3--5.4]{ABP}.
+Write \(E=\Aff(K)\), the real Banach space of finite continuous
+affine functions, with uniform norm and pointwise order.
+Its order unit \(1\) is the constant function.
+
+Let an arbitrary group \(G\) act on \(D(K)\) by
+\(\Cu\)-automorphisms \(\alpha_g\).
+Every such automorphism preserves the finite continuous
+strictly positive functions and extends uniquely to a bounded
+real-linear order automorphism \(A_g\) of \(E\);
+this is proved in Section~\ref{sec:automorphisms}.
+Define
+\begin{equation}\hypertarget{eq:L}{}\label{eq:L}
+L=\{x\in K:A_g(a)(x)=a(x)
+            \text{ for every }a\in E,\ g\in G\}.
+\end{equation}
+Thus \(L\) is the base of the invariant positive functionals
+on \(E\), normalized at \(1\).
+The action need not fix \(1\).
+
+The \emph{raw dynamical quotient} \(D(K)/G\) means the
+\(\mathrm W\)-quotient of Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}, before application of the
+\(\Cu\)-completion functor \(\gamma\).
+It includes the additive and approximation relations.
+It is not the set of individual orbits.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+If \(L\ne\varnothing\), then \(L\) is a metrizable Choquet
+simplex, and restriction induces \(\Cu\)-isomorphisms
+\[
+\boxed{\quad
+D(K)/G\ \cong\ \gamma(D(K)/G)\ \cong\ D(L),
+\qquad [f]\longmapsto f|_L .
+\quad}
+\]
+Every nonzero element of \(D(L)\) has a lift that is an
+increasing sum of strictly positive continuous affine
+functions on \(K\).
+For nonzero \(h,k\in D(L)\), compact containment is given by
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+h\ll k
+\quad\Longleftrightarrow\quad
+h\le a<k
+\text{ pointwise for some }a\in\Aff(L)_{++}.
+\end{equation}
+Also \(0\ll k\) for every \(k\).
+There are no nonzero compact elements.
+
+If \(L=\varnothing\), the raw and completed quotients are
+both \(\{0,\infty\}\), with \(\infty+\infty=\infty\).
+The nonzero element in this case is compact.
+\end{theorem}
+
+In particular, the raw quotient is already a
+\(\Cu\)-semigroup for every abstract action on \(D(K)\).
+There is no amenability, countability, or Bauer assumption.
+
+The proof combines established ingredients.
+The intrinsic continuous part is identified in
+\cite[Example 6.4]{TV}.
+The dual-lattice characterization of a Choquet simplex is
+classical; we use the formulation in \cite[Theorem 2.2]{BR}.
+The functional correspondence is
+\cite[Proposition 11.2]{BPWZ}, and comparison is
+\cite[Theorem 5.3.12 and Remark 5.3.13]{APT}.
+The contribution here is the explicit raw-quotient
+computation, including positive representatives and the
+case of actions that do not preserve a scale.
+No priority claim is made for the underlying simplex or
+comparison theory.
+
+\section{The intrinsic continuous part}\hypertarget{sec:automorphisms}{}\label{sec:automorphisms}
+
+We first recall the compact-containment formula for \(D(K)\).
+By \cite[Lemma 5.3]{ABP}, every \(h\in D(K)\setminus\{0\}\)
+has an approximation
+\begin{equation}\hypertarget{eq:affineapprox}{}\label{eq:affineapprox}
+a_1<a_2<\cdots,\qquad
+a_n\in\Aff(K)_{++},\qquad h=\sup_n a_n,
+\end{equation}
+where the inequalities are pointwise strict.
+Consequently, for nonzero \(f,h\),
+\begin{equation}\hypertarget{eq:sourcewaybelow}{}\label{eq:sourcewaybelow}
+f\ll h
+\quad\Longleftrightarrow\quad
+f\le a<h\text{ for some }a\in\Aff(K)_{++}.
+\end{equation}
+For the forward implication, first find \(n\) with
+\(f\le a_n\), and then use \(a_n<a_{n+1}\le h\).
+Conversely, if \(f\le a<h\le\sup_j h_j\), with \(h_j\)
+increasing, the increasing open sets
+\(\{x:a(x)<h_j(x)\}\) cover compact \(K\).
+One of them is all of \(K\), proving \(f\ll h\).
+
+An element \(f\) has \emph{thin boundary} if
+\(f\ll f+g\) for every nonzero \(g\).
+The following characterization is
+\cite[Example 6.4]{TV}; we include its short proof.
+
+\begin{lemma}\hypertarget{lem:thin}{}\label{lem:thin}
+The elements with thin boundary in \(D(K)\) are precisely
+\[
+M=\{0\}\cup\Aff(K)_{++}.
+\]
+\end{lemma}
+
+\begin{proof}
+Every nonzero lower semicontinuous strictly positive
+function on compact \(K\) has a positive uniform lower
+bound. Thus, if \(f\) is continuous and finite,
+\(f\le f<f+g\) gives \(f\ll f+g\)
+by \eqref{eq:sourcewaybelow}.
+
+Conversely, let \(f\ne0\) have thin boundary.
+For every \(\varepsilon>0\), the relation
+\(f\ll f+\varepsilon1\) gives a continuous affine
+\(a_\varepsilon\) such that
+\[
+f\le a_\varepsilon<f+\varepsilon.
+\]
+This first implies that \(f\) is finite and bounded.
+It then expresses \(f\) as a uniform limit of continuous
+functions, so \(f\) is continuous.
+Zero has thin boundary as well.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:extend}{}\label{prop:extend}
+Every \(\Cu\)-automorphism \(\alpha\) of \(D(K)\)
+preserves \(M\) and extends uniquely to a bounded
+real-linear order automorphism \(A\) of \(E\).
+For every increasing continuous affine approximation
+\(f=\sup_n a_n\) as in \eqref{eq:affineapprox},
+\[
+\alpha(f)=\sup_n A(a_n).
+\]
+\end{proposition}
+
+\begin{proof}
+Thin boundary is intrinsic to the \(\Cu\) structure,
+so Lemma~\ref{lem:thin} proves invariance of \(M\).
+The additive monoid \(M\) is cancellative, and its
+Grothendieck group is \(E\): every \(a\in E\) is a
+difference of two strictly positive continuous affine
+functions, by adding a sufficiently large constant.
+Thus \(\alpha|_M\) extends uniquely to an additive
+bijection \(A:E\to E\).
+
+The equation \(nh=f\) has the unique solution \(h=f/n\)
+in \(D(K)\). Hence \(\alpha\) commutes with positive
+rational scalars. For real \(r>0\), take positive
+rationals \(r_j\uparrow r\) and use
+\[
+\alpha(rf)=\alpha(\sup_jr_jf)
+          =\sup_jr_j\alpha(f)=r\alpha(f).
+\]
+Therefore \(A\) is real-linear.
+
+If \(a\ge0\) in \(E\), then \(a+\varepsilon1\in M\)
+for every \(\varepsilon>0\), so
+\(A(a)+\varepsilon A(1)\ge0\).
+Letting \(\varepsilon\downarrow0\) gives \(A(a)\ge0\).
+The same argument for the inverse shows that \(A\)
+is an order automorphism.
+Since
+\(-\|a\|1\le a\le\|a\|1\), it follows that
+\[
+\|A(a)\|\le\|A(1)\|\,\|a\|.
+\]
+Thus \(A\) and its inverse are bounded.
+The final assertion follows from preservation of suprema.
+\end{proof}
+
+\section{The invariant base and affine extensions}
+
+We will use the vector-lattice structure of \(E^*\);
+this is equivalent to the Choquet property
+\cite[Theorem 2.2]{BR}.
+For \(\varphi\in E^*\), its lattice positive and negative
+parts satisfy
+\begin{equation}\hypertarget{eq:jordannorm}{}\label{eq:jordannorm}
+\|\varphi\|=\varphi_+(1)+\varphi_-(1).
+\end{equation}
+Here \(E\) itself need not be a lattice.
+To verify \eqref{eq:jordannorm}, extend \(\varphi\)
+norm-preservingly to \(C(K,\R)\), and represent it by
+a signed measure \(\rho\).
+The restrictions \(\psi_\pm\) of \(\rho_\pm\) to \(E\)
+are positive, satisfy \(\varphi=\psi_+-\psi_-\), and have
+total mass \(\|\varphi\|\).
+The lattice inequalities
+\(\varphi_\pm\le\psi_\pm\) give one direction.
+The reverse follows from the triangle inequality and
+the fact that a positive functional has norm equal
+to its value at \(1\).
+
+\begin{lemma}\hypertarget{lem:base}{}\label{lem:base}
+If \(L\ne\varnothing\), then \(L\) is a metrizable
+Choquet simplex.
+The restriction map
+\[
+R:E\longrightarrow\Aff(L),\qquad R(a)=a|_L,
+\]
+is onto. Every strictly positive function in \(\Aff(L)\)
+has a strictly positive extension in \(\Aff(K)\).
+\end{lemma}
+
+\begin{proof}
+Each \(A_g^*\) is an order automorphism of \(E^*\),
+hence a lattice automorphism.
+The invariant subspace
+\[
+V=(E^*)^G
+\]
+is therefore a vector sublattice.
+Every positive functional on \(E\) is a nonnegative
+multiple of a point evaluation on \(K\).
+Consequently
+\begin{equation}\hypertarget{eq:basecone}{}\label{eq:basecone}
+V_+=\{c\,\ev_x:c\ge0,\ x\in L\}.
+\end{equation}
+Normalization is at the reference function \(1\);
+it does not require that \(A_g(1)=1\).
+Invariant Jordan parts show that this cone spans \(V\).
+The set \(L\) is closed and convex by \eqref{eq:L},
+so it is compact metrizable.
+It is a base of a lattice cone, and thus a Choquet
+simplex by the classical lattice-cone characterization
+recalled in \cite[Section 2]{BR}.
+
+Put
+\[
+B=\overline{\operatorname{span}}
+       \{a-A_g(a):a\in E,\ g\in G\}.
+\]
+Then \(B^\perp=V\).
+Quotient duality, \eqref{eq:jordannorm}, and
+\eqref{eq:basecone} give
+\begin{align}
+\|a+B\|_{E/B}
+&=\sup_{\varphi\in V,\ \|\varphi\|\le1}
+                    |\varphi(a)| \notag\\
+&=\sup_{x\in L}|a(x)|.
+\hypertarget{eq:quotientnorm}{}\label{eq:quotientnorm}
+\end{align}
+Indeed, the invariant Jordan parts have masses whose
+sum is at most one, proving the upper bound.
+Point evaluations give the reverse inequality.
+Hence \(R\) has kernel \(B\) and closed range.
+
+Its range is dense. Suppose a bounded functional on
+\(\Aff(L)\) annihilates \(R(E)\).
+Extend it to \(C(L,\R)\) and represent the extension by
+a signed measure \(\rho\).
+Constants belong to \(R(E)\), so \(\rho_+\) and
+\(\rho_-\) have the same mass.
+If the common mass is nonzero, let \(x_+,x_-\in L\)
+be the barycentres of their normalized measures.
+Annihilation says \(a(x_+)=a(x_-)\) for all \(a\in E\).
+Since \(E\) separates points of \(K\), \(x_+=x_-\).
+Thus the functional vanishes on every member of
+\(\Aff(L)\). The zero-mass case is immediate.
+Hahn--Banach gives density, and hence surjectivity.
+
+Let \(b\in\Aff(L)_{++}\), and choose \(a\in E\)
+with \(Ra=b\).
+If \(a+B\) were disjoint from the open cone
+\(E_{++}=\Aff(K)_{++}\), separation would give a
+nonzero continuous functional \(\varphi\), annihilating
+\(B\), with
+\[
+\varphi(a)\le0,\qquad \varphi(u)\ge0\quad(u\in E_{++}).
+\]
+The separating level is zero by positive scaling
+and arbitrarily small positive constants.
+Adding \(\varepsilon1\) and taking a limit proves
+that \(\varphi\) is positive on the closed positive cone.
+Thus \(\varphi=c\,\ev_x\) for some \(c>0\), \(x\in L\),
+by \eqref{eq:basecone}. This contradicts
+\(\varphi(a)=c b(x)>0\).
+So \(a+B\) contains a strictly positive extension.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:lifts}{}\label{cor:lifts}
+If \(L\ne\varnothing\), restriction
+\(r:D(K)\to D(L)\) is an invariant surjective
+\(\Cu\)-morphism.
+\end{corollary}
+
+\begin{proof}
+Given \(h\in D(L)\setminus\{0\}\), choose
+\(b_n\in\Aff(L)_{++}\) with
+\(b_n<b_{n+1}\) and \(\sup_n b_n=h\), using
+\cite[Lemma 5.3]{ABP}.
+Lemma~\ref{lem:base} gives \(u_n\in\Aff(K)_{++}\)
+such that
+\[
+Ru_1=b_1,\qquad Ru_n=b_n-b_{n-1}\quad(n\ge2).
+\]
+Then
+\begin{equation}\hypertarget{eq:lift}{}\label{eq:lift}
+f=\sup_n\sum_{j=1}^n u_j
+\end{equation}
+is strictly positive, lower semicontinuous and affine,
+and \(r(f)=h\).
+Thus \(r\) is onto.
+It preserves addition and increasing suprema pointwise,
+and it preserves compact containment by
+\eqref{eq:sourcewaybelow}.
+Finally, if \(f=\sup_n a_n\), Proposition~\ref{prop:extend}
+and \eqref{eq:L} give
+\(r(\alpha_g(f))=\sup_nR(A_g(a_n))=\sup_nR(a_n)=r(f)\).
+\end{proof}
+
+\section{Functionals and dynamical comparison}
+
+\begin{lemma}\hypertarget{lem:functionals}{}\label{lem:functionals}
+The functionals on \(D(K)\) are zero, the functionals
+\(c\,\ev_x\) with \(c>0\), \(x\in K\), and
+\[
+\lambda_\infty(f)=
+\begin{cases}
+0,&f=0,\\
+\infty,&f\ne0.
+\end{cases}
+\]
+A finite nonzero functional is invariant precisely
+when its point \(x\) belongs to \(L\).
+\end{lemma}
+
+\begin{proof}
+Let \(\lambda\) be a functional and put \(c=\lambda(1)\).
+If \(c=0\), boundedness of continuous affine elements
+and \eqref{eq:affineapprox} give \(\lambda=0\).
+
+If \(0<c<\infty\), define for \(a\in E\)
+\[
+\Lambda(a)=\lambda(a+t1)-tc
+\]
+with \(t>0\) sufficiently large.
+Additivity makes this independent of \(t\).
+Rational homogeneity and order bounds give real
+homogeneity; hence \(\Lambda\) is linear.
+For \(a\ge0\), use \(a+\varepsilon1\) and let
+\(\varepsilon\downarrow0\) to see \(\Lambda(a)\ge0\).
+Thus \(\Lambda\) is a positive bounded functional,
+and \(\Lambda=c\,\ev_x\) for a unique \(x\in K\).
+Approximation \eqref{eq:affineapprox} gives
+\(\lambda(f)=cf(x)\) for every \(f\).
+
+If \(c=\infty\), every nonzero \(f\) dominates a
+positive constant, so \(\lambda(f)=\infty\).
+This defines the displayed functional.
+Finally, Proposition~\ref{prop:extend} shows that
+invariance on \(E\) is equivalent to invariance on
+all of \(D(K)\).
+\end{proof}
+
+Put
+\[
+P=D(K)/G,\qquad T=\gamma(P),\qquad q:D(K)\to T.
+\]
+By \cite[Theorem 9.3 and Paragraph 10.2]{BPWZ},
+the natural map \(P\to T\) reflects order and the
+prescribed auxiliary relation, and every \(t\in T\)
+is the supremum of a rapidly increasing sequence
+from \(q(D(K))\).
+Thus surjectivity of \(q\) proves raw completeness.
+
+\begin{lemma}\hypertarget{lem:soft}{}\label{lem:soft}
+The semigroup \(T\) is unperforated and all its
+elements are soft.
+\end{lemma}
+
+\begin{proof}
+Division by each positive integer \(n\) is a
+\(\Cu\)-automorphism of \(D(K)\), commuting with every
+\(\alpha_g\) by unique divisibility.
+It descends to a \(\Cu\)-automorphism \(D_n\) of \(T\).
+The identities \(nD_n(t)=D_n(nt)=t\) hold on
+\(q(D(K))\), hence on all of \(T\) by image
+approximation. Therefore \(ns\le nt\) implies \(s\le t\).
+
+For \(f\in D(K)\),
+\(f=\sup_{n\ge2}(1-1/n)f\).
+If \(x'\ll q(f)\), choose \(n\) with
+\(x'\le q((1-1/n)f)\), and then \(m\) such that
+\((m+1)(1-1/n)\le m\).
+It follows that
+\[
+(m+1)x'\le m q(f),
+\]
+so \(q(f)\) is soft.
+For general \(t=\sup_kq(f_k)\), with
+\(q(f_k)\ll q(f_{k+1})\), every \(t'\ll t\)
+satisfies \(t'\le q(f_k)\ll q(f_{k+1})\) for
+some \(k\). Softness of the latter yields
+\((m+1)t'\le m q(f_{k+1})\le mt\).
+\end{proof}
+
+By \cite[Theorem 5.3.12]{APT}, an almost unperforated
+\(\Cu\)-semigroup compares soft elements by its
+functionals. The theorem does not require (O5);
+see \cite[Remark 5.3.13]{APT}.
+Consequently Lemma~\ref{lem:soft} gives
+\begin{equation}\hypertarget{eq:comparison}{}\label{eq:comparison}
+s\le t
+\quad\Longleftrightarrow\quad
+\lambda(s)\le\lambda(t)\text{ for every }\lambda\in F(T).
+\end{equation}
+Moreover, \cite[Proposition 11.2]{BPWZ} identifies
+\begin{equation}\hypertarget{eq:functor}{}\label{eq:functor}
+F(T)\cong F(D(K))^G
+\end{equation}
+by precomposition with \(q\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The extension of \(\lambda_\infty\) under
+\eqref{eq:functor} proves that \(q(f)\ne0\)
+whenever \(f\ne0\).
+Every nonzero \(t\in T\) dominates some nonzero
+image element, so its value under this extension
+is infinity.
+
+If \(L=\varnothing\), Lemma~\ref{lem:functionals}
+and \eqref{eq:functor} say that zero and this
+infinite functional are the only functionals on \(T\).
+Equation~\eqref{eq:comparison} therefore identifies
+all nonzero elements of \(T\).
+The class \(q(1)\) represents that unique nonzero
+element, so \(q\) is onto and the raw quotient
+is \(\{0,\infty\}\).
+
+Suppose \(L\ne\varnothing\).
+Corollary~\ref{cor:lifts} and the universal property
+of the completed quotient give a \(\Cu\)-morphism
+\[
+\Phi:T\longrightarrow D(L),
+\qquad \Phi(q(f))=f|_L.
+\]
+It reflects zero: a nonzero element dominates
+a nonzero \(q(f)\), whose restriction is strictly
+positive everywhere on \(L\).
+If \(\Phi(s)\le\Phi(t)\), all finite invariant
+functionals compare in the correct direction.
+So does the infinite functional: if \(s\ne0\),
+then \(\Phi(s)\ne0\), forcing \(\Phi(t)\ne0\)
+and hence \(t\ne0\).
+Lemma~\ref{lem:functionals},
+\eqref{eq:functor}, and \eqref{eq:comparison}
+give \(s\le t\).
+Thus \(\Phi\) is an order embedding.
+
+Corollary~\ref{cor:lifts} says
+\(\Phi(q(D(K)))=D(L)\).
+For \(t\in T\), choose \(f\) with
+\(\Phi(q(f))=\Phi(t)\).
+Injectivity gives \(q(f)=t\).
+Therefore \(q\) is onto and \(\Phi\) is a
+\(\Cu\)-isomorphism.
+Formula~\eqref{eq:waybelow} and the absence of
+nonzero compact elements follow from
+\eqref{eq:sourcewaybelow} for \(L\).
+The representative assertion is \eqref{eq:lift}.
+\end{proof}
+
+\section{Scale-preserving actions and scope}
+
+If \(\alpha_g(1)=1\) for every \(g\), the automorphisms
+\(A_g\) are unital order automorphisms of \(E\).
+Their duals induce affine homeomorphisms of
+\(K=S(E,1)\), and \(L\) is the corresponding
+fixed-point simplex.
+The classical fact that a fixed-point set of a
+Choquet simplex is again a simplex is also stated
+and proved in \cite[Proposition 2.2]{BV}.
+The preceding proof handles arbitrary abstract
+actions through the invariant positive cone.
+
+The distinction matters even for \(K\) a singleton.
+Multiplication by \(2\) on \(D(K)=[0,\infty]\)
+has no nonzero finite invariant functional.
+Thus \(L=\varnothing\) and the quotient is
+\(\{0,\infty\}\), although normalization of the
+dual action gives a projective action on a singleton.
+Projective fixed points alone do not determine the
+answer when scales vary.
+
+The positive extension argument is used to produce
+representatives. It does not infer cancellation
+in an orbit monoid from an equality in the
+vector-space quotient \(E/B\).
+Dynamical comparison is instead supplied by
+\eqref{eq:comparison} and \eqref{eq:functor}.
+
+The theorem computes the specified abstract
+dynamical quotient.
+It does not identify it with the Cuntz semigroup
+of a crossed product without an additional
+C*-algebraic argument.
+Completeness fails in the general nonalgebraic (O5) setting:
+\cite{IntervalCompletion} gives an incomplete raw quotient
+for an outer involution on a unital separable nuclear stably
+finite Jiang--Su stable $C^*$-algebra. The purely soft
+affine-cone hypothesis here isolates a positive class
+within that broader setting.
+
+\begin{thebibliography}{99}
+\bibitem{ABP}
+R.~Antoine, J.~Bosa and F.~Perera,
+\emph{Completions of monoids with applications to the Cuntz
+semigroup}, Internat. J. Math. \textbf{22} (2011), 837--861.
+\href{https://doi.org/10.1142/S0129167X11007057}
+{doi:10.1142/S0129167X11007057}.
+
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Tensor products and regularity properties of Cuntz
+semigroups}, Mem. Amer. Math. Soc. \textbf{251} (2018),
+no.~1199.
+\href{https://doi.org/10.1090/memo/1199}
+{doi:10.1090/memo/1199}.
+
+\bibitem{BV}
+U.~Bader and I.~Vigdorovich,
+\emph{Charmenability and stiffness of arithmetic groups},
+J. Eur. Math. Soc. \textbf{28} (2026), 3581--3621.
+\href{https://doi.org/10.4171/JEMS/1535}
+{doi:10.4171/JEMS/1535}.
+
+\bibitem{BR}
+B.~Blackadar and M.~R{\o}rdam,
+\emph{The space of tracial states on a C*-algebra},
+Expo. Math. \textbf{44} (2026), no.~1, article 125618.
+\href{https://doi.org/10.1016/j.exmath.2024.125618}
+{doi:10.1016/j.exmath.2024.125618}.
+The cited numbering agrees with
+\href{https://arxiv.org/abs/2409.09644v2}
+{arXiv:2409.09644v2}.
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients
+of Cuntz semigroups}, Linear Algebra Appl. \textbf{725}
+(2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), article 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}
+{doi:10.1016/j.aim.2021.108016}.
+
+\bibitem{IntervalCompletion}
+\emph{Completing a pointwise tensor-flip Cuntz quotient},
+companion manuscript in this collection.
+\href{../interval-flip-dynamical-completion/main.pdf\#nameddest=thm:main}{The completed interval quotient and the missing raw supremum}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

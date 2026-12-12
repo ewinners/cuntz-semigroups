@@ -1,0 +1,2097 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=26mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Twisted spectral realization in dimension two},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Twisted spectral realization in dimension two}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Locally finite incidence spectra and compact bivariant Cuntz
+classes}
+\author{}
+\date{December 2026}
+
+\AtBeginDocument{\let\setminus\smallsetminus}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+
+
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+Let \(A\) be a separable continuous-trace algebra with arbitrary locally
+compact second-countable spectrum \(X\) and arbitrary Dixmier--Douady
+class. Let \(Y\) be a connected closed surface. We characterize exactly
+which compact elements of \[
+[[\operatorname{Cu}(A),\operatorname{Cu}(C(Y))]]
+\] are induced by homomorphisms or by completely positive contractive
+order-zero maps. A compact class is specified by a vaguely continuous
+locally finite integer configuration kernel and characters on the actual
+projection Grothendieck groups of its compact connected balanced source
+components.
+
+For each finite balanced component, form its incidence space over \(Y\),
+pull the continuous-trace algebra to that space, and choose a
+trivialization. The realizable characters are precisely the affine
+family obtained by adding a rank multiple of an arbitrary target Chern
+class to the symmetric determinant norm of the pulled-back source
+projection. The condition is independent of the chosen trivialization.
+It is necessary and sufficient for every compact class, including
+infinite kernels and noncompact source spectra.
+
+The existence proof includes two spectral lifting theorems over every
+compact metrizable base of covering dimension at most two. Every
+continuous finite configuration on an arbitrary compact metrizable
+source is realized in any prescribed finite-rank bundle. Every vaguely
+continuous locally finite configuration is realized by a
+compact-operator-valued homomorphism. We prove these statements through
+Michael's selection theorem, controlling collision strata, varying
+prescribed units, and infinite spectral tails. We then prove that the
+compactified incidence space has dimension at most two by an explicit
+finite-cover argument. This removes the source twist on the incidence
+algebra and realizes every rank kernel for arbitrary continuous-trace
+sources.
+
+The argument also proves necessity for arbitrary source maps: each
+extends contractively to the incidence section algebra, and finite
+incidence corners reduce its projection characters to the determinant
+calculation. Order-zero normalization is local on those finite corners;
+no global spectral gap for an infinite kernel is assumed.
+
+\hypertarget{compact-cuntz-data-and-the-realization-question}{%
+\subsection{1. Compact Cuntz data and the realization
+question}\label{compact-cuntz-data-and-the-realization-question}}
+
+We first prove the commutative spectral-selection and determinant
+results in full, then use them to treat arbitrary continuous-trace
+source twists. Theorems A and B are the finite and locally finite
+selection theorems. Theorem D gives the commutative compact criterion.
+Theorems E and F, stated in Section 7 and proved in Sections 8--17, are
+the general twisted rank realization and exact compact character
+criterion.
+
+Write \(\mathcal K=\mathcal K(\ell^2)\),
+\(\overline{\mathbb N}=\mathbb N\cup\{\infty\}\), and \[
+S_X=\operatorname{Cu}(C_0(X)),\qquad
+B_Y=\operatorname{Cu}(C(Y)),\qquad
+H_Y=H^2(Y;\mathbb Z).
+\] A compact internal-hom element corresponds to a unique actual
+Cu-morphism \(S_X\to B_Y\) {[}APT, Proposition 5.12{]}. This statement
+is restricted to compact elements. General rapid-path classes need not
+be determined by their endpoint morphisms.
+
+For a positive field \(a\in C_0(X,\mathcal K)\), let
+\(r_x([a])=\operatorname{rank}a(x)\). For a compact connected subset
+\(C\subset X\), write \(K^0(C)\) for the Grothendieck group of finite
+complex vector bundles. Cohomology of such a source subset is Čech
+cohomology. In particular, its complex line bundles are classified by
+\(H^2(C;\mathbb Z)\).
+
+\hypertarget{the-actual-surface-target}{%
+\subsubsection{1.1. The actual surface
+target}\label{the-actual-surface-target}}
+
+Finite nonzero bundles on a connected closed surface are classified by
+rank and first Chern class: \[
+P_Y(n,c),\qquad n\ge1,\ c\in H_Y.
+\] Every \(c\) occurs at every positive rank. A rank-\(n\) bundle with
+prescribed \(c\) is \(L_c\oplus\theta^{n-1}\). For rank at least two,
+the sphere-bundle obstruction to a nowhere-zero section vanishes in
+dimension two; repeated splitting reduces the classification to the
+determinant line.
+
+Robert's surface theorem {[}Rob, Theorem 1.2{]} identifies every other
+Cu class by its lower semicontinuous rank function. Addition and order
+are rank addition and pointwise rank comparison, except that two finite
+constant-rank outputs of equal rank must have equal Chern label to be
+ordered. Their labels add under direct sum. Compact containment is
+exactly order together with compact containment of the rank functions.
+
+This formulation includes nonorientable surfaces, where
+\(H_Y\cong\mathbb Z/2\); no division or torsion-freeness assumption is
+used below.
+
+\hypertarget{locally-finite-kernels}{%
+\subsubsection{1.2. Locally finite
+kernels}\label{locally-finite-kernels}}
+
+An integer configuration on \(X\) is a measure \[
+\mu=\sum_x m_x\delta_x,\qquad m_x\in\mathbb N,
+\] with finite total multiplicity on every compact subset. Its support
+is discrete and closed in \(X\), and is at most countable. The
+configuration space \(\Gamma(X)\) has the vague topology, detected by
+integrals against \(C_c(X)\).
+
+A compact-stage kernel is a vaguely continuous map
+\(y\mapsto\mu_y\in\Gamma(X)\). Compactness of \(Y\) gives \[
+\sup_{y\in Y}\mu_y(K)<\infty
+\] for every compact \(K\subset X\), by testing a nonnegative compactly
+supported function at least one on \(K\). Its rank action is \[
+R_\mu(s)(y)=\sum_x\mu_y(x)r_x(s).
+\]
+
+Here is the scalar normalization behind this description. An actual
+Cu-morphism \(S_X\to\overline{\mathbb N}\), viewed as a nonnegative real
+functional, corresponds to a lower semicontinuous trace by {[}ERS,
+Proposition 4.2 and Remarks 4.3--4.5{]}. Traces on the commutative
+compact-operator field integrate the ordinary matrix trace against a
+Radon measure. Its dimension functional integrates fiber rank. A
+rank-one bump supported on a relatively compact open set is compactly
+contained in a larger such bump, so its integer functional value is
+finite. Thus every relatively compact open has finite integer measure. A
+nonnegative Radon measure with these values is a locally finite integer
+sum of atoms: shrinking neighborhoods at a point gives its integer atom
+mass, and a minimizing zero-mass neighborhood excludes diffuse residual
+mass. Compact sets contain only finitely many positive integer atoms.
+
+Applying this to point evaluations of a Cu-morphism \(S_X\to B_Y\) gives
+the kernel. Rank-one open-support probes give lower continuity of open
+counts. Preservation of compact containment gives the corresponding
+upper limit condition for configurations supported in one compact set: a
+limiting finite subconfiguration must occur in the limiting fiber with
+at least its full multiplicity. Indeed, use nested relatively compact
+neighborhoods of its distinct limiting atoms and the target
+compact-containment closure condition on each open-count level. Local
+finite bounds and these two inequalities give vague continuity,
+including collision multiplicities.
+
+Conversely, vague continuity and the compact-set bounds imply that this
+rank action preserves compact containment. A source cutdown
+\((a-\epsilon)_+\) has bounded rank supported in a compact set. Along a
+convergent parameter sequence, extract any finite subconfiguration
+accounting for a proposed rank level; its limiting atoms retain their
+multiplicities, and the corresponding nonzero eigenvalues persist in the
+larger source field. This gives the required closure inclusion of rank
+levels. Uniform finite bounds on the cutdown supply the other part of
+the rank compact-containment criterion.
+
+\hypertarget{balanced-components}{%
+\subsubsection{1.3. Balanced components}\label{balanced-components}}
+
+Call an open set \(U\subset X\) finite balanced if \[
+\mu_y(U)=n_U<\infty
+\] is constant on \(Y\). Its restricted finite configuration is
+continuous. To see this locally, put the finitely many distinct atoms at
+a parameter into disjoint source neighborhoods. Lower continuity retains
+at least their multiplicities nearby, and their sum is already the
+constant total \(n_U\), so no further atom is available. Compactness of
+\(Y\) then makes the actual union of supports \[
+C_U=\bigcup_{y\in Y}\operatorname{supp}(\mu_y|_U)
+\] a compact subset of \(U\).
+
+Balanced opens are closed under union and intersection, since \[
+\mu_y(U\cup V)+\mu_y(U\cap V)=n_U+n_V.
+\] The two counts are lower semicontinuous integers with constant sum,
+hence continuous; connectedness of \(Y\) makes them constant. Their
+cores satisfy \[
+C_{U\cup V}=C_U\cup C_V,\qquad
+C_{U\cap V}=C_U\cap V=C_V\cap U.
+\] Thus \(C_U\) is clopen in the union core.
+
+Every clopen subset of \(C_U\) has constant positive degree if nonempty,
+and is itself the core of an isolating balanced open. There are at most
+\(n_U\) connected components: otherwise compactness and the equality of
+components and quasi-components would provide \(n_U+1\) disjoint
+nonempty clopen pieces, each with positive degree. Components are
+therefore a finite clopen decomposition.
+
+A component persists as the identical component in any larger union
+core. Hence all finite balanced cores determine one canonical pairwise
+disjoint family \((C_j)\) of compact connected source subsets. Each has
+positive constant degree \(n_j\), a relatively compact isolating open,
+and a continuous kernel \[
+\mu_j:Y\longrightarrow\operatorname{Sym}^{n_j}(C_j).
+\] Every point of \(C_j\) is an actual atom at some parameter. The
+family is countable, because at one fixed parameter each \(C_j\)
+contains an atom of the countable configuration. Every finite balanced
+core is a finite union of these components.
+
+Local finiteness of the family on compact source sets is stronger and
+will be proved in Section 5. It is not needed to define the data.
+
+\hypertarget{projection-characters-and-compact-class-identification}{%
+\subsubsection{1.4. Projection characters and compact-class
+identification}\label{projection-characters-and-compact-class-identification}}
+
+\textbf{Proposition 1.1.} A compact internal-hom class is determined by
+a vaguely continuous kernel \(\mu\) and arbitrary homomorphisms \[
+\lambda_j:K^0(C_j)\longrightarrow H_Y.
+\] For a source class \(s\), its output has rank \(R_\mu(s)\). If that
+rank is not a positive finite constant, the rank uniquely determines the
+output. If it is the constant \(n>0\), only finitely many balanced
+components are active, \(s\) restricts there to finite range bundles
+\(V_{s,j}\), and its output is \[
+P_Y\left(n,\sum_{j\ {\rm active}}\lambda_j([V_{s,j}])\right).
+\]
+
+\emph{Proof.} Let \(f(x)=r_x(s)\). If the output is constant \(n\), its
+active atoms have rank at most \(n\), and \[
+n=\sum_{k=1}^n\mu_y(\{f\ge k\}).
+\] Each summand is a lower semicontinuous finite integer function with
+constant sum, hence constant on \(Y\). The first level is finite
+balanced, so its compact core contains every active atom and is a finite
+union of \(C_j\)'s. Every further level cuts out a clopen part of that
+core. Thus the source rank is finite constant on each active component
+and zero at all other atoms.
+
+A positive representative has a uniform gap above zero on each of those
+compact constant-rank restrictions. Its restricted range is a finite
+bundle. Equivalent source classes give equivalent restricted bundles.
+
+Every bundle on a compact source subset extends as a projection on a
+neighborhood: positively lift its projection matrix, then use the
+spectral gap at one to cut down near the compact subset. Multiplication
+by a central cutoff gives a positive global lift supported in any
+prescribed neighborhood. If two restrictions are equivalent, lift a
+partial isometry, compress to the corresponding high spectral
+projections, and use polar normalization on a smaller neighborhood. A
+common cutoff gives equivalent positive subelements below both
+representatives. The high spectral projections need not be the entire
+ranges away from the compact subset, where additional small eigenvalues
+can occur.
+
+For an actual Cu-morphism \(F\), positively lift a projection on \(C_j\)
+inside its isolating neighborhood. Its image is a finite bundle. Define
+\(\lambda_j\) to be its Chern label. The preceding common-subelement
+argument makes this independent of the lift and representative: the
+output bundles have equal rank and lie above one common equal-rank
+bundle, so their labels agree. Direct sums make the assignment additive
+and extend it to \(K^0(C_j)\). The same argument determines every
+compact output by the displayed formula.
+
+Conversely, arbitrary such characters give a map preserving order,
+addition and increasing suprema. In an ordered pair with equal finite
+output ranks, the positive weighted ranks force equality of all active
+restricted ranks; projection subequivalence at equal fiber ranks is
+equivalence, so the character values agree. A constant finite output for
+a sum makes each summand rank constant, and the bundle labels add. If an
+increasing sequence has finite constant output rank \(n\), compactness
+of \(Y\) forces one image to reach rank \(n\) everywhere; the restricted
+projections are then equivalent to the limit projections, so the exact
+label stabilizes. Other outputs and suprema are determined by rank.
+
+The vague rank kernel preserves compact containment as explained above.
+The surface criterion combines that rank property with actual target
+order, so the resulting map is an actual Cu-morphism. Proposition 5.12
+of {[}APT{]} identifies it with a unique compact internal-hom element.
+\(\square\)
+
+The problem addressed here is which of these arbitrary characters occur
+for homomorphisms. For each component set \[
+K_j=\lambda_j([1_{C_j}]).
+\] A homomorphism must realize \(K_j\) as the first Chern class of its
+finite unit corner, but it cannot choose the remaining character
+independently of its spectral configuration.
+
+\hypertarget{determinant-norms-and-necessary-characters}{%
+\subsection{2. Determinant norms and necessary
+characters}\label{determinant-norms-and-necessary-characters}}
+
+\hypertarget{the-symmetric-norm-of-a-line-bundle}{%
+\subsubsection{The symmetric norm of a line
+bundle}\label{the-symmetric-norm-of-a-line-bundle}}
+
+For a line bundle \(L\to C\), take the external tensor product \[
+L^{\boxtimes n}\longrightarrow C^n.
+\] The symmetric group acts by permuting the base coordinates and tensor
+factors, using the ordinary tensor symmetry of complex lines. At a
+repeated point, every stabilizer acts trivially on the corresponding
+fiber. Indeed, interchanging two copies of the same one-dimensional
+space fixes their tensor product: \(v\otimes w=w\otimes v\) under the
+canonical symmetry, since \(w\) is a scalar multiple of \(v\).
+
+The quotient is therefore a line bundle \[
+L^{(n)}\longrightarrow\operatorname{Sym}^n(C).
+\tag{2.1}
+\] A direct local construction avoids relying on a general descent
+theorem. Around a configuration with distinct support points
+\(x_1,\ldots,x_s\) and multiplicities \(m_1,\ldots,m_s\), choose
+pairwise disjoint neighborhoods \(U_i\) trivializing \(L\).
+Configurations with exactly \(m_i\) points in each \(U_i\) form an open
+neighborhood in the symmetric power. The tensor product of the chosen
+nonzero sections over all its atoms is invariant under ordering and
+gives a nonzero local section of (2.1). These local trivializations also
+cover collision configurations.
+
+The construction is multiplicative: \[
+(L\otimes M)^{(n)}
+\cong L^{(n)}\otimes M^{(n)}.
+\] Define \[
+\operatorname{Nm}_{\mu_C}(L)=\mu_C^*L^{(n_C)}.
+\tag{2.2}
+\] It gives a group homomorphism \[
+\Theta_{\mu_C}:H^2(C;\mathbb Z)\longrightarrow H^2(Y;\mathbb Z),
+\qquad
+\Theta_{\mu_C}(c_1L)=c_1(\operatorname{Nm}_{\mu_C}L).
+\tag{2.3}
+\] No ordering of the configuration or eigenvalue branches is part of
+this definition.
+
+\hypertarget{the-necessary-character-formula}{%
+\subsubsection{The necessary character
+formula}\label{the-necessary-character-formula}}
+
+\textbf{Theorem C (determinant necessity).} If the compact class is
+induced by a \(*\)-homomorphism \[
+\varphi:C_0(X)\longrightarrow C(Y)\otimes\mathcal K,
+\] then for every finite balanced component \(C\) and every
+\(\xi\in K^0(C)\), \[
+\boxed{\lambda_C(\xi)
+=\operatorname{rank}(\xi)\,K_C
++\Theta_{\mu_C}\bigl(c_1(\xi)\bigr),\qquad
+K_C=\lambda_C([1_C]).}
+\tag{2.4}
+\] The same necessary formula holds for realization by a completely
+positive contractive order-zero map whose abstract bivariant class is
+the given compact class.
+
+In particular, every realizable character annihilates \[
+\ker\bigl((\operatorname{rank},c_1):
+K^0(C)\longrightarrow\mathbb Z\oplus H^2(C;\mathbb Z)\bigr).
+\tag{2.5}
+\] The norm term in (2.4) is prescribed by the kernel. It is not an
+independently selectable homomorphism on first Chern classes.
+
+\hypertarget{isolating-the-finite-representation-corner}{%
+\subsubsection{Isolating the finite representation
+corner}\label{isolating-the-finite-representation-corner}}
+
+Choose an isolating relatively compact open neighborhood \(U\) of \(C\).
+Thus every atom of \(\mu_y\) lying in \(U\) lies in \(C\), and
+\(\mu_y(C)=n_C\). Choose \(f\in C_c(U)\), \(0\le f\le1\), equal to one
+on a neighborhood of \(C\).
+
+For a homomorphism, the positive function \(f-f^2\) is zero at every
+atom of every \(\mu_y\), so its image has rank zero in every target
+fiber. Hence \[
+P_C=\varphi(f)=\varphi(f)^2
+\] is a continuous projection of constant rank \(n_C\). It is
+independent of the particular \(f\): two such functions agree at every
+atom in the finite corner and vanish at all other atoms, so their images
+agree. Let \(E_C\to Y\) be the rank-\(n_C\) bundle defined by \(P_C\).
+
+Compression gives a unital homomorphism \[
+\psi_C:C(C)\longrightarrow\Gamma(\operatorname{End}E_C).
+\tag{2.6}
+\] To define it, extend a function on \(C\) to a compactly supported
+function on \(X\), apply \(\varphi\), and compress by \(P_C\). The
+result is independent of the extension: if a function vanishes on \(C\),
+its product with \(f\) vanishes at all atoms, so its compressed image is
+zero. The spectrum of the finite-dimensional representation
+\((\psi_C)_y\), counted with multiplicities, is exactly \((\mu_C)_y\).
+
+For a rank-\(r\) vector bundle \(V\to C\), represented by a projection
+\(p\in M_m(C(C))\), the bundle \[
+W_V=\operatorname{ran}\bigl(\psi_C^{(m)}(p)\bigr)
+\] has rank \(n_Cr\). Its first Chern class is exactly
+\(\lambda_C([V])\), by the positive-lift description in Proposition 1.1.
+For \(V=1_C\), this gives \[
+K_C=c_1(E_C).
+\tag{2.7}
+\]
+
+\hypertarget{the-determinant-identity-including-collisions}{%
+\subsubsection{The determinant identity, including
+collisions}\label{the-determinant-identity-including-collisions}}
+
+The bundle identity underlying (2.4) is \[
+\boxed{\det(W_V)
+\cong(\det E_C)^{\otimes r}
+\otimes\operatorname{Nm}_{\mu_C}(\det V).}
+\tag{2.8}
+\]
+
+To prove it, choose a neighborhood of a parameter \(y_0\) on which the
+spectral atoms stay in pairwise disjoint source neighborhoods
+\(U_1,\ldots,U_s\), each trivializing \(V\), with constant cluster
+multiplicities \(m_i\). Continuous spectral projections split \(E_C\)
+there as \(\bigoplus_i E_i\). One obtains these projections by functions
+which equal one on the corresponding cluster and zero on all the others.
+Shrink the parameter neighborhood so the \(E_i\)'s also admit local
+frames.
+
+The source frames for \(V|_{U_i}\) identify \[
+W_V\cong\bigoplus_i(E_i\otimes\mathbb C^r)
+\] locally. Normalize its determinant frame by the \(r\)-th power of the
+corresponding determinant frame of \(E_C\).
+
+A change of frame \(A_i\) in \(E_i\) acts on \(E_i\otimes\mathbb C^r\)
+with determinant \((\det A_i)^r\), which cancels the normalization. If
+two clusters of dimensions \(m_i,m_j\) are interchanged, the determinant
+of the rank-\(r\) output block permutation has sign \[
+(-1)^{r^2m_im_j},
+\] whereas the \(r\)-th power of the input determinant permutation has
+sign \[
+(-1)^{rm_im_j}.
+\] These signs agree because \(r^2\equiv r\pmod2\). Thus cluster
+ordering contributes no extra sign line.
+
+Finally, change a source frame of \(V\) by a matrix function
+\(g:U_i\to GL_r(\mathbb C)\). At each parameter, finite-dimensional
+commutative representation theory gives \[
+\det\bigl(\psi_{C,i}^{(r)}(g)\bigr)
+=\prod_{x\in\operatorname{supp}(\mu_y|_{U_i})}
+\det(g(x))^{\mu_y(x)}.
+\tag{2.9}
+\] This equality only uses pointwise simultaneous diagonalization; it
+does not require continuous individual eigenprojections. Its right side
+is the transition function of the norm of \(\det V\). On overlaps of two
+cluster choices, refine the neighborhoods by their intersections and
+apply the same calculation. This proves that the normalized determinant
+frames glue by exactly the transitions of (2.2), establishing (2.8).
+
+Taking \(c_1\) gives (2.4) for vector bundles. Additivity extends it to
+virtual bundles. The argument allows collisions, nontrivial eigenbundle
+monodromy, arbitrary compact source components, and torsion in either
+cohomology group.
+
+\hypertarget{local-order-zero-normalization}{%
+\subsubsection{Local order-zero
+normalization}\label{local-order-zero-normalization}}
+
+For an order-zero realization \(\varphi\), use its supporting
+homomorphism \(\pi\) and commuting positive multiplier \(h\), so
+\(\varphi(a)=h\pi(a)\), as in {[}WZ, Theorem 2.3{]}. With the same
+isolating \(f\), the image \(\varphi(f-f^2)\) is zero by its rank. On
+the support of the order-zero representation, this makes \(\pi(f)\) a
+projection onto the finite \(C\)-corner.
+
+The positive element \(h_C=\varphi(f)\) has constant finite rank \(n_C\)
+on compact \(Y\). Its smallest positive eigenvalue is continuous and has
+a positive minimum. Therefore its range projection \(P_C\) belongs to
+\(C(Y)\otimes\mathcal K\), and \(h_C\) is invertible in that finite
+bundle corner. The formula \[
+\psi_C(a)=h_C^{-1}P_C\varphi(\widetilde a)P_C
+\tag{2.10}
+\] is a unital homomorphism on \(C(C)\). Equivalently it is
+\(P_C\pi(\widetilde a)P_C\). A function vanishing on \(C\) has zero
+compressed image by the same rank argument, so (2.10) is independent of
+the extension.
+
+Positive images of source projection lifts have the same range bundles
+as their normalized images under \(\psi_C\). Thus the character is still
+computed by (2.8). This proves the order-zero necessity locally on every
+finite balanced component, even if \(X\) is noncompact and no global
+finite-rank unit exists.
+
+When \(X\) is compact, the entire nonzero kernel has finite constant
+total degree. The same argument with \(f=1\) globally normalizes any
+such order-zero realization to a homomorphism. All sufficiently small
+order-zero cutoffs have this same supporting finite representation,
+hence the same compact bivariant class.
+
+\hypertarget{finite-spectra-in-prescribed-bundles}{%
+\subsection{3. Finite spectra in prescribed
+bundles}\label{finite-spectra-in-prescribed-bundles}}
+
+\hypertarget{the-lifting-theorem}{%
+\subsubsection{The lifting theorem}\label{the-lifting-theorem}}
+
+\textbf{Theorem A (prescribed finite spectrum).} Let \(C\) be a nonempty
+compact metrizable space, \(Y\) a compact metrizable space of covering
+dimension at most two, and \(E\to Y\) a complex vector bundle of
+positive constant rank \(n\). For every continuous map \[
+\mu:Y\longrightarrow\operatorname{Sym}^n(C)
+\tag{3.1}
+\] there is a unital homomorphism \[
+\varphi:C(C)\longrightarrow
+\Gamma(\operatorname{End}E)
+\tag{3.2}
+\] whose finite-dimensional fiber representation at \(y\) has spectrum,
+with multiplicity, exactly \(\mu_y\).
+
+No local contractibility, finite-dimensionality, or manifold hypothesis
+is imposed on \(C\). The vector bundle \(E\) is prescribed in advance.
+
+The selection theorem used is the following form of Michael's
+finite-dimensional theorem, with a complete primary proof in V. Gutev,
+\emph{Constructing selections stepwise over skeletons of nerves of
+covers}, Serdica Math. J. 44 (2018), 137--154, Theorem 1.1: a lower
+semicontinuous map from a paracompact space of dimension at most \(k+1\)
+into a family of nonempty closed subsets of a completely metrizable
+space has a continuous selection if that family is
+equi-\(\mathrm{LC}^k\) and each of its members is \(C^k\). Here \(k=1\),
+so the global requirements are path connectedness and simple
+connectedness. The primary theorem and definitions are on printed p.138:
+\url{https://www.math.bas.bg/serdica/2018/2018-137-154.pdf} .
+
+The proof below verifies all of those hypotheses.
+
+\hypertarget{a-compact-complete-space-of-finite-representations}{%
+\subsubsection{A compact complete space of finite
+representations}\label{a-compact-complete-space-of-finite-representations}}
+
+Embed \(E\) into a trivial rank-\(N\) bundle, and let \[
+p:Y\longrightarrow\operatorname{Gr}_n(\mathbb C^N)
+\] be its projection. Define \[
+\mathcal R_{n,N}(C)=
+\{\psi:C(C)\to M_N:
+\psi\text{ is a }*\text{-homomorphism and }
+\operatorname{rank}\psi(1)=n\}.
+\tag{3.3}
+\] Give it the point-norm topology.
+
+This space is compact metrizable. Indeed, the continuous map \[
+V_n(\mathbb C^N)\times C^n\longrightarrow\mathcal R_{n,N}(C),
+\qquad
+(v_1,\ldots,v_n;x_1,\ldots,x_n)
+\longmapsto
+\left[f\mapsto\sum_{i=1}^nf(x_i)v_iv_i^*\right]
+\tag{3.4}
+\] is surjective by finite-dimensional commutative representation
+theory. Its domain is compact and its target is Hausdorff. A countable
+dense set in the unit ball of \(C(C)\) gives a metric for point-norm
+convergence, for example a weighted sum of its evaluation distances.
+Thus (3.3) is a compact, and therefore completely metrizable, space. No
+unjustified closedness claim in an arbitrary operator-norm Banach space
+is required.
+
+The unit-and-spectrum map is \[
+q:\mathcal R_{n,N}(C)\longrightarrow
+\operatorname{Gr}_n(\mathbb C^N)\times\operatorname{Sym}^n(C),
+\qquad q(\psi)=(\psi(1),\operatorname{sp}\psi).
+\tag{3.5}
+\] It is continuous. The unit projection is visibly continuous, and the
+spectrum is detected by \[
+\operatorname{Tr}(\psi(f))=\sum_{x\in\operatorname{sp}\psi}f(x).
+\] The symmetric power is homeomorphic to the compact space of integer
+measures of total mass \(n\) with its weak topology, so these trace
+evaluations prove continuity of the second coordinate.
+
+The map \(q\) is open. For a fixed unit projection \(P\), unitary
+conjugation by \(U(P\mathbb C^N)\) has precisely the spectrum fibers as
+its orbits. Its orbit quotient is homeomorphic to
+\(\operatorname{Sym}^n(C)\), since the compact orbit quotient and that
+Hausdorff space are continuously bijective. An orbit quotient map is
+open. For \(P\) varying in a sufficiently small Grassmann neighborhood
+of \(P_0\), a canonical small unitary \(A(P)\), with \[
+A(P)P_0A(P)^*=P,
+\tag{3.6}
+\] trivializes the representation space over that neighborhood. Under
+this trivialization \(q\) is the product of the identity on the
+Grassmann neighborhood and the fixed-unit open spectrum quotient. Hence
+it is open globally.
+
+One may take \(A(P)\) as the polar unitary of \[
+PP_0+(1-P)(1-P_0)
+\] when \(\|P-P_0\|<1\). It is continuous in \(P\) and tends to the
+identity as \(P\to P_0\).
+
+For every \(y\), the desired fiber is \[
+\mathcal F_y=q^{-1}(p(y),\mu_y).
+\tag{3.7}
+\] It is nonempty and closed in the compact complete space (3.3).
+Openness of \(q\) and continuity of \((p,\mu)\) make
+\(y\mapsto\mathcal F_y\) lower semicontinuous.
+
+\hypertarget{every-fiber-is-c1}{%
+\subsubsection{\texorpdfstring{Every fiber is
+\(C^1\)}{Every fiber is C\^{}1}}\label{every-fiber-is-c1}}
+
+If a configuration has distinct atoms of multiplicities
+\(m_1,\ldots,m_s\), then its fixed-unit fiber is \[
+U(n)\big/\bigl(U(m_1)\times\cdots\times U(m_s)\bigr).
+\tag{3.8}
+\] It is path connected. The homomorphism on fundamental groups induced
+by the stabilizer inclusion is \[
+\mathbb Z^s\longrightarrow\mathbb Z,\qquad
+(a_1,\ldots,a_s)\longmapsto\sum_i a_i,
+\] which is onto. Since the stabilizer is connected, the long exact
+sequence gives a trivial fundamental group for (3.8). Thus every
+continuous map from \(S^0\) or \(S^1\) into a fiber extends over the
+corresponding ball.
+
+The next step supplies the uniform local control needed at collision
+strata. Individual simple connectedness by itself would not be
+sufficient.
+
+\hypertarget{equi-mathrmlc1-at-an-arbitrary-representation}{%
+\subsubsection{\texorpdfstring{Equi-\(\mathrm{LC}^1\) at an arbitrary
+representation}{Equi-\textbackslash mathrm\{LC\}\^{}1 at an arbitrary representation}}\label{equi-mathrmlc1-at-an-arbitrary-representation}}
+
+Fix \(\psi_0\in\mathcal R_{n,N}(C)\), with unit \(P_0\), distinct
+spectral points \(x_1,\ldots,x_s\), and corresponding mutually
+orthogonal spectral projections \(P_1^0,\ldots,P_s^0\). Let
+\(\mathcal O\) be any neighborhood of \(\psi_0\). Shrink to a basic
+neighborhood specified by a finite set \(\mathcal G\subset C(C)\) and an
+error bound \(\varepsilon>0\): \[
+\|\psi(f)-\psi_0(f)\|<\varepsilon
+\qquad(f\in\mathcal G).
+\tag{3.9}
+\]
+
+Choose pairwise disjoint source neighborhoods \(U_i\), with disjoint
+closures, so small that \[
+|f(x)-f(x_i)|<\varepsilon/8
+\qquad(x\in U_i,\ f\in\mathcal G).
+\tag{3.10}
+\] Choose \(g\in C(C,[0,1])\) which vanishes at every \(x_i\) and equals
+one outside \(\bigcup_iU_i\). Choose functions \(\chi_i\) which are one
+on \(\overline U_i\) and zero on every other \(\overline U_j\).
+
+Take a smaller point-norm neighborhood \(\mathcal V\) of \(\psi_0\) by
+requiring closeness on \(1,g,\chi_1,\ldots,\chi_s\) and on the original
+finite set \(\mathcal G\). The tolerances will be small enough for the
+following properties.
+
+If \(\psi\in\mathcal V\) has unit \(P\) and spectrum \(\sigma\), then
+\(\|\psi(g)\|<1/2\) forces every atom of \(\sigma\) to lie in
+\(\bigcup_iU_i\): an atom outside would contribute the eigenvalue one.
+The operators \[
+Q_i(\psi)=\psi(\chi_i)
+\] are therefore the exact cluster projections. They are close to
+\(P_i^0\), so their ranks are the fixed ranks
+\(m_i=\operatorname{rank}P_i^0\), and their sum is \(P\).
+
+Now fix one fiber \(\mathcal F_{P,\sigma}=q^{-1}(P,\sigma)\), and a
+continuous map \[
+z:S^k\longrightarrow\mathcal V\cap\mathcal F_{P,\sigma},
+\qquad k=0\text{ or }1.
+\tag{3.11}
+\] The unit \(P\) is constant along this whole sphere. First conjugate
+by the one fixed small unitary \(A(P)\) of (3.6): \[
+\alpha(z)=A(P)^*zA(P).
+\] Every \(\alpha(z)\) has unit exactly \(P_0\). Its cluster projections
+\[
+\widetilde Q_i(z)=A(P)^*Q_i(z)A(P)
+\] are close to \(P_i^0\).
+
+Inside \(P_0\mathbb C^N\), take the polar unitary of \[
+T(z)=\sum_i\widetilde Q_i(z)P_i^0+(1-P_0).
+\tag{3.12}
+\] For sufficiently small cluster errors this is invertible and its
+polar unitary \(U(z)\) is close to the identity. It satisfies \[
+U(z)P_i^0U(z)^*=\widetilde Q_i(z)
+\] and equals the identity on \(1-P_0\). In particular \(U(z)\) belongs
+to \(U(P_0)\oplus1\).
+
+Use its principal logarithm to define \[
+U_t(z)=\exp(t\log U(z)).
+\] This entire contraction stays in \(U(P_0)\oplus1\). Thus the collar
+homotopy \[
+\alpha_t(z)=U_t(z)^*\alpha(z)U_t(z)
+\tag{3.13}
+\] preserves both the fixed unit \(P_0\) and the fixed spectrum
+\(\sigma\). At its inner endpoint, the cluster projections are the
+constant \(P_i^0\).
+
+This order of alignment is important. The varying cluster unitaries are
+contracted only after the unit has been aligned by the constant
+\(A(P)\). Contracting an arbitrary unitary that moves \(P\) to \(P_0\)
+directly to the identity would leave the required fixed-unit fiber.
+
+The inner boundary map now lies in the product of fixed-cluster
+representation orbits \[
+\prod_i
+\left(
+U(m_i)\Big/\prod_{x\in\operatorname{supp}(\sigma|_{U_i})}
+U(\sigma(x))
+\right).
+\tag{3.14}
+\] Each factor is path connected and simply connected by the preceding
+argument. Hence the map extends over \(D^{k+1}\) inside this product.
+
+Every representation in (3.14) is uniformly close to \(\psi_0\) on
+\(\mathcal G\), independently of how many collisions or splittings occur
+inside a cluster. Indeed, on the fixed \(P_i^0\)-block its value on
+\(f\) has eigenvalues \(f(x)\), \(x\in U_i\), whereas \(\psi_0(f)\) is
+the scalar \(f(x_i)\) on that block. The operator-norm difference is at
+most the oscillation in (3.10).
+
+The collar (3.13) is also small. A unitary \(V\) changes a
+representation on \(f\) by at most \(2\|V-1\|\|f\|\). Choose the
+original tolerances in \(\mathcal V\) so that \(A(P)\), \(U(z)\), and
+their logarithmic paths are sufficiently close to the identity for this
+error, together with (3.9)--(3.10), to remain below \(\varepsilon\).
+These tolerances depend only on \(\psi_0,\mathcal G,\varepsilon\), not
+on the particular fiber or its internal multiplicity pattern.
+
+Attach the collar (3.13) to the filling in (3.14), and conjugate the
+entire resulting disk back by the same constant \(A(P)\). Its boundary
+is the original map (3.11); its unit is \(P\) and its spectrum is
+\(\sigma\) everywhere; and its image lies in \(\mathcal O\).
+
+This proves that every map
+\(S^k\to\mathcal V\cap\mathcal F_{P,\sigma}\), for \(k\le1\), extends
+over \(D^{k+1}\) into \(\mathcal O\cap\mathcal F_{P,\sigma}\), uniformly
+over all fibers. Thus the family of fibers of \(q\) is
+equi-\(\mathrm{LC}^1\). The argument uses only continuity of finitely
+many source functions near the finitely many spectral points. It does
+not move source points during a fiber filling and imposes no local
+topology hypothesis on \(C\).
+
+\hypertarget{applying-the-selection-theorem}{%
+\subsubsection{Applying the selection
+theorem}\label{applying-the-selection-theorem}}
+
+The base \(Y\) is paracompact and has dimension at most two. The ambient
+space (3.3) is completely metrizable. The values (3.7) are nonempty
+closed sets, each is \(C^1\), the entire family is
+equi-\(\mathrm{LC}^1\), and the set-valued map is lower semicontinuous.
+
+Michael's theorem therefore supplies a continuous section
+\(y\mapsto\psi_y\in\mathcal F_y\). Set \[
+\varphi(f)(y)=\psi_y(f).
+\] Point-norm continuity makes this a continuous matrix field for every
+\(f\). The homomorphism identities hold fiberwise, its unit is \(p\),
+and its spectrum is exactly (3.1). This proves Theorem A.
+
+\hypertarget{locally-finite-spectra-and-infinite-tails}{%
+\subsection{4. Locally finite spectra and infinite
+tails}\label{locally-finite-spectra-and-infinite-tails}}
+
+\hypertarget{the-rank-kernel-lifting-theorem}{%
+\subsubsection{The rank-kernel lifting
+theorem}\label{the-rank-kernel-lifting-theorem}}
+
+\textbf{Theorem B (locally finite spectra).} Let \(Y\) be compact
+metrizable with \(\dim Y\le2\). Every vaguely continuous map \[
+\mu:Y\longrightarrow\Gamma(X)
+\tag{4.1}
+\] is the spectrum-with-multiplicity kernel of a homomorphism \[
+\varphi:C_0(X)\longrightarrow C(Y)\otimes\mathcal K.
+\tag{4.2}
+\]
+
+The total degree may vary with \(y\), and may be infinite. No chosen
+eigenvalue labelling, fixed total support projection, or fixed corank is
+assumed.
+
+We use the Michael selection theorem stated in Section 3 and proved in
+{[}Gut, Theorem 1.1{]}. The argument below verifies completeness, closed
+fibers, lower semicontinuity, global simple connectedness, and uniform
+local simple connectedness in the presence of an infinite spectral tail.
+
+\hypertarget{complete-point-norm-representation-space}{%
+\subsubsection{Complete point-norm representation
+space}\label{complete-point-norm-representation-space}}
+
+Put \[
+\mathcal R(X)=\operatorname{Hom}(C_0(X),\mathcal K)
+\] with point-norm topology. Choose a countable dense set \((f_j)\) in
+the unit ball of \(C_0(X)\). A compatible metric is \[
+d(\pi,\rho)=\sum_{j=1}^{\infty}2^{-j}
+\|\pi(f_j)-\rho(f_j)\|.
+\tag{4.3}
+\] It is complete. A Cauchy sequence converges in norm on each \(f_j\);
+contractivity makes it converge in norm on every source element. The
+limits belong to \(\mathcal K\), and the linear, multiplicative and star
+identities pass to the limits. Thus the limiting map is again a
+homomorphism. This does not impose a unit or a corank condition which
+might fail to be closed under point-norm limits.
+
+Every representation in \(\mathcal R(X)\) is a locally finite sum of
+point evaluations with finite multiplicities. One elementary proof is to
+choose a strictly positive element of its abelian image algebra in
+\(\mathcal K\). Its nonzero eigenspaces are finite dimensional and
+invariant for the whole image; simultaneous diagonalization on those
+eigenspaces gives characters. Infinite multiplicity at a point is
+impossible because a source function nonzero there would have noncompact
+image. Infinitely many spectral atoms in a compact source set are also
+impossible: a function equal to one on that set would have an
+infinite-dimensional eigenvalue-one space.
+
+Consequently every representation has the form \[
+\pi(f)=\sum_i f(x_i)P_i,
+\tag{4.4}
+\] where the \(x_i\)'s are distinct and locally finite, \(P_i\)'s are
+mutually orthogonal finite-rank projections, and the sum converges in
+norm. The representation may be zero on an additional orthogonal
+complement of any dimension. Conversely every such family defines a
+homomorphism.
+
+Let \[
+q:\mathcal R(X)\longrightarrow\Gamma(X),\qquad
+q(\pi)=\sum_i\operatorname{rank}(P_i)\delta_{x_i}.
+\tag{4.5}
+\] It is surjective.
+
+\hypertarget{continuity-and-openness-of-the-spectrum-map}{%
+\subsubsection{Continuity and openness of the spectrum
+map}\label{continuity-and-openness-of-the-spectrum-map}}
+
+To prove continuity, suppose \(\pi_\nu\to\pi\) pointwise in norm and
+take \(f\in C_c(X)\). Choose \(h\in C_c(X)_+\) equal to one on
+\(\operatorname{supp}f\). Every atom of \(q(\pi_\nu)\) in
+\(\operatorname{supp}f\) gives an eigenvalue one of \(\pi_\nu(h)\). Norm
+convergence to the compact operator \(\pi(h)\) therefore bounds their
+total multiplicity uniformly by a finite number \(M\). For example, when
+\(\|\pi_\nu(h)-\pi(h)\|<1/4\), the number of eigenvalues at least
+\(3/4\) of \(\pi_\nu(h)\) is bounded by the number at least \(1/2\) of
+\(\pi(h)\).
+
+The images \(\pi_\nu(f)\) and \(\pi(f)\) thus have uniformly bounded
+finite rank. Hence \[
+\left|\operatorname{Tr}\pi_\nu(f)-\operatorname{Tr}\pi(f)\right|
+\le 2M\|\pi_\nu(f)-\pi(f)\|\longrightarrow0.
+\] Their traces are the integrals of \(f\) against the spectral
+configurations, proving vague continuity of (4.5). In particular every
+fixed-spectrum fiber is closed in the complete space (4.3).
+
+For openness, fix \(\pi_0\), finitely many test functions
+\(\mathcal G\subset C_0(X)\), and a desired point-norm error
+\(\varepsilon\). Choose a small \(\delta>0\), and let \[
+K_\delta=\{x:\max_{f\in\mathcal G}|f(x)|\ge\delta\},
+\] a compact set. Choose all finitely many atoms \(x_1,\ldots,x_s\) of
+\(q(\pi_0)\) for which one of these test values is at least
+\(\delta/2\). Around them choose pairwise disjoint relatively compact
+neighborhoods \[
+x_i\in W_i,\qquad \overline W_i\subset U_i,
+\] containing no other original atoms and with oscillation of every test
+function less than \(\delta\) on \(U_i\).
+
+There is a vague-open neighborhood of \(q(\pi_0)\) in which a
+configuration \(\sigma\) has exactly the original multiplicity \(m_i\)
+in each \(U_i\), all these atoms lying in \(W_i\), and no atom in \[
+K_\delta\setminus\bigcup_iU_i.
+\] For instance, use the open conditions \(\sigma(W_i)\ge m_i\),
+\(\sigma(\overline U_i)\le m_i\), and zero mass on the displayed compact
+set. Open-set counts are lower semicontinuous and compact-set counts
+upper semicontinuous for vague locally finite integer configurations.
+These elementary facts also follow directly by compactly supported bump
+functions, using integrality.
+
+Represent the atoms of \(\sigma\) in \(U_i\) on the old spectral space
+\(P_i^0\mathcal H\), with arbitrary orthogonal subprojections of their
+prescribed multiplicities. Represent all remaining atoms on the
+infinite-dimensional complement of the finite projection
+\(\sum_iP_i^0\). On the selected blocks, test-function errors are
+bounded by their oscillations. On the complement, both the old and new
+values have norm at most a fixed multiple of \(\delta\), because all
+uncontrolled atoms have small test values. Choosing \(\delta\) small
+gives a representation in the desired neighborhood of \(\pi_0\) with
+spectrum exactly \(\sigma\).
+
+No continuous choice in this construction is needed; it proves that the
+image of every open representation neighborhood contains a configuration
+neighborhood. Thus \(q\) is open. For (4.1), the set-valued map \[
+y\longmapsto\mathcal F_y=q^{-1}(\mu_y)
+\tag{4.6}
+\] is therefore lower semicontinuous, with nonempty closed values.
+
+\hypertarget{the-exact-topology-of-a-fixed-infinite-spectrum-fiber}{%
+\subsubsection{The exact topology of a fixed infinite-spectrum
+fiber}\label{the-exact-topology-of-a-fixed-infinite-spectrum-fiber}}
+
+Fix \[
+\sigma=\sum_{i\in I}m_i\delta_{x_i},
+\] where \(I\) is finite or countable and \(m_i\ge1\). The fiber
+\(q^{-1}(\sigma)\) is homeomorphic to \[
+\mathcal P_\sigma=
+\{(P_i)_{i\in I}:
+P_i=P_i^*=P_i^2,\ \operatorname{rank}P_i=m_i,\ 
+P_iP_j=0\ (i\ne j)\},
+\tag{4.7}
+\] with the product of the projection norm topologies.
+
+For the forward continuity, a compactly supported source function can
+isolate each \(x_i\) from all other atoms, so \(P_i=\pi(f_i)\).
+Conversely, product-norm convergence of the \(P_i\)'s gives point-norm
+convergence in (4.4): for each \(f\in C_0(X)\), \[
+\sup_{i>r}|f(x_i)|\longrightarrow0
+\tag{4.8}
+\] under any enumeration of the atoms. Indeed, only finitely many atoms
+lie in \(\{|f|\ge\epsilon\}\). Orthogonality bounds the norm of the
+omitted tail by the supremum in (4.8), uniformly over every family of
+projections. This proves the asserted topology, including for maps from
+a whole compact parameter space.
+
+There is deliberately no condition on \(\sum_iP_i\). For infinite
+spectra, different points of the fiber may have different complement
+dimensions and need not lie in a single unitary orbit. A
+homogeneous-space argument which ignored this would not prove the needed
+statement.
+
+\hypertarget{every-infinite-spectrum-fiber-is-c1}{%
+\subsubsection{\texorpdfstring{Every infinite-spectrum fiber is
+\(C^1\)}{Every infinite-spectrum fiber is C\^{}1}}\label{every-infinite-spectrum-fiber-is-c1}}
+
+Take a continuous map from \(S^k\), \(k=0\) or \(1\), into (4.7). Extend
+its projection coordinates one at a time across \(D^{k+1}\).
+
+Suppose the first \(r\) coordinates have already been extended, and put
+\(Q(z)=\sum_{i\le r}P_i(z)\). Its complement is an infinite-dimensional
+Hilbert bundle over the disk. It admits a norm-continuous unitary
+trivialization. This can be seen without an infinite-dimensional
+classification theorem: use the radial homotopy \(Q(tz)\), subdivide
+\(t\) into finitely many uniform intervals on which neighboring
+projections differ by norm less than \(1/2\), and multiply their
+canonical polar unitaries. The resulting continuous unitary carries
+\(Q(0)\) to \(Q(z)\), and hence identifies their complements.
+
+Under this trivialization, the next boundary projection is a map \[
+S^k\longrightarrow\operatorname{Gr}_{m_{r+1}}(\mathcal H_0)
+\] for a fixed infinite-dimensional Hilbert space \(\mathcal H_0\). This
+Grassmannian is path connected and simply connected. A direct argument
+for simple connectedness is to approximate the compact image of a loop
+uniformly by projections into a sufficiently large finite-dimensional
+subspace; polar normalization gives a small projection homotopy. The
+finite complex Grassmannian is simply connected by its unitary-group
+fibration. Thus the boundary projection extends across the disk.
+Conjugate it back into the varying complement.
+
+Continue for every coordinate. The resulting projection family is
+coordinatewise norm continuous and remains orthogonal. Formula (4.8)
+makes its associated representation point-norm continuous uniformly on
+the disk. Hence the original sphere map has an extension. The
+zero-spectrum fiber is a point. Every fiber of (4.5) is therefore
+\(C^1\).
+
+\hypertarget{equi-mathrmlc1-with-a-uniformly-small-infinite-tail}{%
+\subsubsection{\texorpdfstring{Equi-\(\mathrm{LC}^1\), with a uniformly
+small infinite
+tail}{Equi-\textbackslash mathrm\{LC\}\^{}1, with a uniformly small infinite tail}}\label{equi-mathrmlc1-with-a-uniformly-small-infinite-tail}}
+
+Fix \(\pi_0\) and a basic neighborhood \(\mathcal O\), determined by
+finite tests \(\mathcal G\) and tolerance \(\varepsilon\). Select the
+finitely many active atoms of \(\pi_0\) for which some test value is at
+least \(\varepsilon/32\). Choose disjoint relatively compact
+neighborhoods \(U_i\) of those atoms, containing no other original
+atoms, with test oscillations less than \(\varepsilon/32\). Let
+\(P_i^0\) be their original spectral projections.
+
+Choose \(\chi_i\in C_c(U_i)\), with \(0\le\chi_i\le1\), equal to one
+near \(x_i\), and put \[
+W_i=\{x:\chi_i(x)>1/2\}.
+\] The compact set \[
+K_{\rm bad}=
+\{x:\max_{f\in\mathcal G}|f(x)|\ge\varepsilon/16\}
+\setminus\bigcup_iW_i
+\tag{4.9}
+\] contains no original atom. Since the original spectrum is closed and
+locally finite, choose \(g\in C_c(X,[0,1])\) equal to one on
+\(K_{\rm bad}\) and zero on every original spectral atom. Thus
+\(\pi_0(g)=0\).
+
+Take a smaller neighborhood \(\mathcal V\) by requiring
+\(\|\pi(g)\|<1/2\), closeness of \(\pi(\chi_i)\) to \(P_i^0\), and
+sufficient closeness on \(\mathcal G\). For any \(\pi\in\mathcal V\),
+the operators \(\pi(\chi_i)\) have a uniform spectral gap at \(1/2\), so
+\[
+Q_i(\pi)=1_{(1/2,\infty)}(\pi(\chi_i))
+\] are norm-continuous finite-rank projections close to \(P_i^0\), with
+the same ranks. They are mutually orthogonal, and they select exactly
+the atoms in \(W_i\). The condition on \(g\) excludes every atom in
+(4.9). Therefore all remaining atoms have \[
+|f(x)|<\varepsilon/16
+\qquad(f\in\mathcal G).
+\tag{4.10}
+\]
+
+Now fix one spectrum \(\sigma\), and a sphere map
+\(z:S^k\to\mathcal V\cap q^{-1}(\sigma)\), \(k=0,1\). Write
+\(Q(z)=\sum_iQ_i(z)\) and \(P_0=\sum_iP_i^0\). The polar unitary of \[
+T(z)=\sum_iQ_i(z)P_i^0+(1-Q(z))(1-P_0)
+\tag{4.11}
+\] is uniformly close to the identity and maps each \(P_i^0\) to
+\(Q_i(z)\). Its principal-logarithm contraction gives a small collar
+homotopy by conjugation, always preserving the fixed spectrum
+\(\sigma\). There is no prescribed total unit in this representation
+space.
+
+At the inner end, every selected cluster acts on the fixed \(P_i^0\)
+block. The remaining representation acts on the fixed
+infinite-dimensional complement \(1-P_0\). The inner sphere map
+therefore lies in a product of finite flag fibers for the selected
+clusters and the fixed-spectrum tail fiber \[
+q^{-1}(\sigma_{\rm tail})\subset
+\operatorname{Hom}(C_0(X),\mathcal K((1-P_0)\mathcal H)).
+\] Every factor is \(C^1\), including the tail by the preceding section,
+so this sphere map extends over the disk.
+
+The entire internal extension remains small on \(\mathcal G\). On each
+selected block the error is bounded by the source oscillation. On the
+tail, the new representation has norm at most \(\varepsilon/16\) on
+every test by (4.10), while the old tail has norm below
+\(\varepsilon/32\). These estimates are uniform over all projection
+fillings, however many tail atoms there are. The collar is also small
+because conjugation by a unitary \(U\) changes a test value by at most
+\(2\|U-1\|\|f\|\). Shrinking \(\mathcal V\) ensures that this collar and
+the internal disk lie in \(\mathcal O\).
+
+If there are no active atoms, the same argument has \(P_0=0\); the
+entire fiber is a small tail, and its \(C^1\) property supplies the disk
+directly. Thus the family of all fibers of (4.5) is
+equi-\(\mathrm{LC}^1\).
+
+All hypotheses of Michael's theorem are now proved. A continuous
+selection of (4.6) defines (4.2), proving Theorem B.
+
+\hypertarget{balanced-splitting-and-the-exact-compact-criterion}{%
+\subsection{5. Balanced splitting and the exact compact
+criterion}\label{balanced-splitting-and-the-exact-compact-criterion}}
+
+\hypertarget{balanced-components-are-locally-finite-at-compact-stages}{%
+\subsubsection{Balanced components are locally finite at compact
+stages}\label{balanced-components-are-locally-finite-at-compact-stages}}
+
+Now let \(Y\) be a connected closed surface and let \(\mu\) be the
+kernel of a compact abstract class. It is vaguely continuous. Its
+canonical finite balanced components \(C_j\) are compact connected
+source subsets, each with an isolating open neighborhood and finite
+positive constant degree \(n_j\).
+
+First, each restricted kernel \(\mu_j=\mu|_{C_j}\) is vaguely
+continuous, independently of any local-finiteness assertion about the
+family. A finite balanced open has constant finite count. Near a
+parameter, disjoint neighborhoods of its finitely many atoms retain at
+least their multiplicities by lower semicontinuity; their total is
+already the constant degree, so the finite configuration varies
+continuously. A connected component of its compact core is clopen in
+that finite core. Its count is a continuous integer function on
+connected \(Y\), hence constant, and an isolating source open identifies
+its restriction with a continuous finite configuration on that
+component. This proves the needed continuity of \(\mu_j\) before the
+next argument. Each \(C_j\) is the actual union of supports of this
+finite continuous kernel, not merely the closure of such a union. In
+particular every point of \(C_j\) occurs as an atom at some parameter;
+compactness of \(Y\) and configuration continuity make that actual union
+compact.
+
+\textbf{Lemma 5.1.} For every compact \(K\subset X\), only finitely many
+\(C_j\)'s meet \(K\).
+
+\emph{Proof.} Fix \(y_0\), and list the finitely many atoms of
+\(\mu_{y_0}\) in \(K\). Choose disjoint relatively compact neighborhoods
+\(W_i,U_i\), with \(\overline W_i\subset U_i\), around those atoms, and
+no other original atoms in \(\overline U_i\). Let \(m_i\) be their
+multiplicities. The compact set \(K\setminus\bigcup_iU_i\) contains no
+original atom. Vague continuity and the open/compact count tests give a
+parameter neighborhood on which \[
+\mu_y(W_i)\ge m_i,\qquad
+\mu_y(\overline U_i)\le m_i,\qquad
+\mu_y\!\left(K\setminus\bigcup_iU_i\right)=0.
+\] Thus every atom in \(K\) is in one of the inner clusters, every
+cluster has exactly \(m_i\) atoms counted with multiplicity, and each
+annulus \(\overline U_i\setminus W_i\) is atom free. If there are no
+original atoms in \(K\), the last compact-count condition alone gives a
+neighborhood with no atoms in \(K\). These tests explicitly exclude new
+atoms in the part of \(K\) outside the chosen clusters.
+
+Since a surface is locally connected, shrink to a connected parameter
+neighborhood \(V\) of \(y_0\). Let \(\chi_i\) be one on an inner cluster
+and supported in its atom-free outer collar. For every balanced
+component \(C_j\), the function \[
+y\longmapsto \int\chi_i\,d\mu_j(y)
+\] is continuous by the already proved continuity of \(\mu_j\). It is
+integer valued on \(V\), because all atoms there avoid the transition
+annulus. Hence it is constant on \(V\).
+
+If a component has an atom in \(K\) at any parameter of \(V\), it must
+already have an atom in one of those finitely many clusters at \(y_0\).
+Distinct balanced components are disjoint, so there can be only finitely
+many such components. A finite cover of compact \(Y\) by these connected
+neighborhoods proves the claim. \(\square\)
+
+The distinction from arbitrary rapid stages matters. General
+lower-count-continuous stages need not have this local-finiteness
+property; the proof uses vague continuity, hence compactness of the
+bivariant class, and local connectedness of the surface.
+
+\hypertarget{splitting-off-the-balanced-part}{%
+\subsubsection{Splitting off the balanced
+part}\label{splitting-off-the-balanced-part}}
+
+The locally finite family of compact closed sets \(C_j\) has closed
+union \[
+S_{\rm bal}=\bigcup_j C_j.
+\] Define \[
+\mu_{\rm bal}=\sum_j\mu_j,\qquad
+\mu_{\rm rem}=\mu-\mu_{\rm bal}.
+\tag{5.1}
+\] For a compactly supported source test function, only finitely many
+components contribute, by Lemma 5.1. Thus \(\mu_{\rm bal}\) is vaguely
+continuous. The remainder is a positive locally finite integer kernel
+and is also vaguely continuous.
+
+The remainder has no nonempty finite balanced component. Otherwise let
+\(D\) be one of its compact balanced components. Every point of \(D\)
+occurs as an actual remainder atom at some parameter, so \(D\) is
+disjoint from \(S_{\rm bal}\). The latter is closed. Shrink an isolating
+remainder neighborhood of \(D\) to avoid \(S_{\rm bal}\). On this
+neighborhood \(\mu\) and \(\mu_{\rm rem}\) agree, so \(D\) is also a
+finite balanced component of \(\mu\), contradicting its disjointness
+from \(S_{\rm bal}\).
+
+Consequently the compact class carried by \(\mu_{\rm rem}\) has no
+projection-character data: no positive source element can have nonzero
+finite constant output rank unless its active support is a finite
+balanced core.
+
+\hypertarget{complete-compact-realization-criterion-for-all-commutative-sources}{%
+\subsubsection{Complete compact realization criterion for all
+commutative
+sources}\label{complete-compact-realization-criterion-for-all-commutative-sources}}
+
+Let a compact class from \(C_0(X)\) to the actual surface target have
+kernel \(\mu\) and characters \[
+\lambda_j:K^0(C_j)\longrightarrow H^2(Y;\mathbb Z).
+\] Put \(K_j=\lambda_j([1_{C_j}])\), and let \(\Theta_{\mu_j}\) denote
+the symmetric line-norm map.
+
+\textbf{Theorem D (complete compact realization criterion).} The compact
+class has a \(*\)-homomorphism realization if and only if \[
+\boxed{\lambda_j(\xi)=
+\operatorname{rank}(\xi)K_j+
+\Theta_{\mu_j}(c_1\xi)
+\quad\text{for every }j,\ \xi\in K^0(C_j).}
+\tag{5.2}
+\] The same condition is equivalent to completely positive contractive
+order-zero realization.
+
+Necessity is Theorem C, which applies to every finite balanced corner
+without requiring a source unit.
+
+For sufficiency, apply Theorem A to each \(C_j\), its degree-\(n_j\)
+kernel, and a rank-\(n_j\) bundle \(E_j\) on \(Y\) with first Chern
+class \(K_j\). The resulting homomorphism on \(C(C_j)\) has exactly the
+character in (5.2). Put these representations in pairwise orthogonal
+finite matrix blocks, and precompose each with restriction from
+\(C_0(X)\).
+
+Their countable direct sum is a homomorphism into
+\(C(Y)\otimes\mathcal K\). Indeed, for \(f\in C_0(X)\), Lemma 5.1
+implies \[
+\sup_{j>r}\sup_{x\in C_j}|f(x)|\longrightarrow0.
+\] Only finitely many components meet \(\{|f|\ge\epsilon\}\). Hence the
+block sum converges uniformly in operator norm. Call it
+\(\varphi_{\rm bal}\).
+
+Apply Theorem B to \(\mu_{\rm rem}\), obtaining \(\varphi_{\rm rem}\) in
+a separate infinite-dimensional corner. Then \[
+\varphi=\varphi_{\rm bal}\oplus\varphi_{\rm rem}
+\] has exactly the kernel \(\mu\). An isolating neighborhood of \(C_j\)
+contains no remainder atoms and no atoms of another balanced component,
+so its character is exactly that supplied by the \(j\)-th finite corner.
+The remainder carries no additional character. Thus every decorated
+compact datum agrees with the prescribed class. Proposition 1.1 proves
+equality of the full bivariant class. A homomorphism is order zero,
+giving the final equivalence.
+
+The same conclusion applies after stabilizing the source, by the usual
+rank-one corner identification and stabilization of the constructed
+homomorphism.
+
+\hypertarget{examples-composition-and-precise-scope}{%
+\subsection{6. Examples, composition, and precise
+scope}\label{examples-composition-and-precise-scope}}
+
+\hypertarget{multiplicity-dirac-kernels}{%
+\subsubsection{6.1. Multiplicity-Dirac
+kernels}\label{multiplicity-dirac-kernels}}
+
+If \(\mu_y=N\delta_{h(y)}\), then the symmetric line norm is the
+\(N\)-fold tensor power of ordinary pullback. The criterion is therefore
+\[
+\lambda_C(\xi)=\operatorname{rank}(\xi)K+N h^*c_1(\xi),
+\qquad C=h(Y).
+\] It is explicitly realized by \(f\mapsto(f\circ h)P_E\), with
+\(E=L_K\oplus\theta^{N-1}\). For a surjective map between closed
+surfaces, the extra cohomology transport is exactly \(N h^*\).
+
+On \(S^2\), the numerical transport is \(d=N\deg h\), while the unit
+label is arbitrary. In particular an \(N\)-fold identity kernel permits
+many abstract compact characters, but homomorphism and order-zero
+realization force \(d=N\).
+
+For a globally labelled finite kernel \(\mu_y=\sum_i\delta_{h_i(y)}\),
+the norm transport is \(\sum_i h_i^*\). Assigning each balanced
+component's unit label to one labelled eigenline gives a direct diagonal
+realization. The selection theorem proves existence without any global
+labelling, including collisions and nontrivial monodromy.
+
+\hypertarget{norm-composition}{%
+\subsubsection{6.2. Norm composition}\label{norm-composition}}
+
+For continuous finite kernels \(\mu:Y\to\operatorname{Sym}^n(X)\) and
+\(\nu:Z\to\operatorname{Sym}^m(Y)\), let \(\mu\star\nu\) be their
+convolution. Tensor reordering gives a canonical isomorphism \[
+\operatorname{Nm}_\nu(\operatorname{Nm}_\mu L)
+\cong\operatorname{Nm}_{\mu\star\nu}L.
+\] All tensor factors are lines, so collisions and permutations cause no
+signs. Hence \[
+\Theta_{\mu\star\nu}=\Theta_\nu\Theta_\mu.
+\] For unit labels \(K,L\) of the first and second representations, the
+composite unit label is \[
+nL+\Theta_\nu(K).
+\] This agrees with the compact abstract composition law and specifies
+its geometrically realizable cohomology transport.
+
+\hypertarget{chern-reversal-and-higher-source-information}{%
+\subsubsection{6.3. Chern reversal and higher source
+information}\label{chern-reversal-and-higher-source-information}}
+
+For \(X=Y=S^2\), the compact Cu-automorphism with identity kernel, zero
+unit label, and Chern transport \(d=-1\) reverses every bundle Chern
+number while fixing every non-bundle rank class. The kernel norm has
+transport \(+1\), so the criterion excludes both homomorphism and
+order-zero realization. The identity-kernel rank retraction, with
+transport zero, is excluded in the same way.
+
+For a general compact balanced component \(C\), realizable characters
+kill \[
+\ker\bigl((\operatorname{rank},c_1):
+K^0(C)\to\mathbb Z\oplus H^2(C;\mathbb Z)\bigr).
+\] The abstract compact model imposes no such condition. The obstruction
+therefore detects source projection information beyond rank and
+determinant whenever an abstract character sees it.
+
+\hypertarget{scope}{%
+\subsubsection{6.4. Scope}\label{scope}}
+
+The finite prescribed-bundle theorem allows an arbitrary compact
+metrizable source and any compact metrizable base of covering dimension
+at most two. The locally finite spectral theorem allows an arbitrary
+locally compact second-countable source and the same class of bases. The
+exact decorated compact-class criterion uses a connected closed surface
+target, its actual bundle-sensitive Cu semigroup, and its local
+connectedness for the balanced splitting.
+
+Theorems A--D concern commutative sources and their untwisted
+stabilizations. Sections 7--17 extend the realization criterion to
+arbitrary continuous-trace sources by pulling their compact-operator
+bundles to a low-dimensional incidence space. Ordinary determinant lines
+are taken only after that pullback has been trivialized. All realization
+criteria in this paper concern compact bivariant elements; arbitrary
+rapid-path classes can retain information beyond their endpoints.
+
+\hypertarget{statements-and-conventions}{%
+\subsection{7. Statements and
+conventions}\label{statements-and-conventions}}
+
+Let \(A\) be a separable continuous-trace algebra with locally compact
+second-countable Hausdorff spectrum \(X\). Put
+\(A^{\mathrm s}=A\otimes\mathcal K\), and write \[
+A^{\mathrm s}=\Gamma_0(X,\mathscr K_A)
+\] for its locally trivial bundle of compact-operator algebras.
+Initially let \(Y\) be any compact metrizable space with \(\dim Y\le2\).
+
+A locally finite integer configuration is \[
+\mu_y=\sum_{x\in X}m_y(x)\delta_x,\qquad
+m_y(x)\in\mathbb N\cup\{0\},
+\] with finite total multiplicity on every compact subset of \(X\). Its
+support is a closed discrete subset of \(X\). Assume that
+\(y\mapsto\mu_y\) is vaguely continuous, meaning that \[
+y\longmapsto\int_X f\,d\mu_y
+\] is continuous for every \(f\in C_c(X)\). Compactness of \(Y\) implies
+uniform finite bounds on the counts of any fixed compact source subset.
+
+\textbf{Theorem E (arbitrary twisted rank kernels).} For every such
+kernel there exists a \(*\)-homomorphism \[
+\varphi:A^{\mathrm s}\longrightarrow C(Y,\mathcal K)
+\tag{7.1}
+\] such that \[
+\operatorname{rank}\varphi(a)(y)
+ =\sum_xm_y(x)\operatorname{rank}a(x)
+\qquad(a\in(A^{\mathrm s})_+).
+\tag{7.2}
+\] No dimension restriction on \(X\) and no torsion restriction on
+\(\delta(A)\) is needed.
+
+For the character statement, assume in addition that \(Y\) is a nonempty
+connected closed surface and write \[
+H_Y=\check H^2(Y;\mathbb Z).
+\] Proposition 7.1 below identifies every compact element of \[
+[[\operatorname{Cu}(A),\operatorname{Cu}(C(Y))]]
+\tag{7.3}
+\] with a vaguely continuous locally finite kernel \(\mu\), together
+with characters on its canonical compact connected balanced source
+components \(C_j\): \[
+\lambda_j:P_A(C_j)\longrightarrow H_Y,
+\qquad
+P_A(C_j)=G(V(A^{\mathrm s}|_{C_j})).
+\tag{7.4}
+\] This is the actual projection Grothendieck group; an identification
+with the entire \(K_0\) of a nonunital algebra is not presumed. The rank
+homomorphism on (7.4) is denoted \(r_j\).
+
+The incidence construction below associates to a chosen trivialization
+\(\tau\) a canonical character \[
+\chi_{\tau,j}:P_A(C_j)\longrightarrow H_Y.
+\tag{7.5}
+\]
+
+\textbf{Theorem F (complete twisted compact criterion).} The compact
+class \((\mu,\lambda)\) is induced by a \(*\)-homomorphism (7.1) if and
+only if for every canonical balanced component \(C_j\) there exists
+\(K_j\in H_Y\) such that \[
+\boxed{\lambda_j(\xi)=\chi_{\tau,j}(\xi)+r_j(\xi)K_j
+       \quad\text{for every }\xi\in P_A(C_j).}
+\tag{7.6}
+\] The same criterion characterizes realization of the given compact
+bivariant class by a completely positive contractive order-zero map.
+
+All \(K_j\)'s are freely selectable in the existence construction. They
+need not be uniquely determined by \(\lambda_j\); for example the actual
+source projection group may be zero, or its rank image and the torsion
+of \(H_Y\) may make some choices indistinguishable. Formula (7.6) is
+independent of \(\tau\) as an affine condition.
+
+The zero kernel gives the zero class and zero map. It can be omitted
+from all subsequent nonzero-component arguments.
+
+\hypertarget{compact-data-for-continuous-trace-sources}{%
+\subsubsection{7.1. Compact data for continuous-trace
+sources}\label{compact-data-for-continuous-trace-sources}}
+
+\textbf{Proposition 7.1.} A compact element of (7.3) is determined by
+the vaguely continuous kernel \(\mu\) and arbitrary characters (7.4).
+For a source class \(s\), its output rank is \[
+R_\mu(s)(y)=\sum_xm_y(x)r_x(s).
+\] If this rank is not a positive finite constant, it determines the
+target class. If it is the constant \(n>0\), only finitely many
+canonical balanced components are active, the source class has a finite
+range projection \(p_{s,j}\) on each active component, and its target
+Chern label is \[
+\sum_{j\ \mathrm{active}}\lambda_j([p_{s,j}]).
+\] Every such family of characters gives a compact class.
+
+\emph{Proof.} By {[}APT, Proposition 5.12{]}, it suffices to classify
+actual Cu morphisms. The scalar argument of Section 1.2 applies locally
+in a trivializing chart of the stable compact-operator bundle. More
+explicitly, the functional--trace correspondence {[}ERS{]} identifies a
+scalar Cu morphism with integration of fiber rank against a measure on
+\(X\). The source is continuous trace, hence exact, and its fiber trace
+is the usual compact-operator trace. Inside any relatively compact
+trivializing chart, a rank-one positive bump is compactly contained in a
+larger rank-one bump. Its scalar value is therefore finite. Varying the
+smaller open support shows that every relatively compact open in the
+chart has finite integer measure. The minimizing-neighborhood argument
+in Section 1.2 forces that measure to be a locally finite integer sum of
+atoms. A finite chart cover of any compact source set gives global local
+finiteness and the rank formula.
+
+For a Cu morphism with target \(B_Y\), compose with fiber rank at every
+\(y\). Local rank-one probes identify the resulting atomic measures
+uniquely. Open-support probes give lower continuity of open counts.
+Compact containment of nested probes gives the upper limiting
+configuration inequality, retaining collision multiplicities. Covering a
+compact source window by finitely many trivializing charts supplies
+uniform count bounds. Thus the kernel is vaguely continuous, by the same
+compact-window argument as in Section 1.2. Conversely a vaguely
+continuous kernel gives a rank map preserving compact containment:
+source spectral cutdowns have bounded rank supported in a compact set,
+and the limiting-configuration argument is local in such charts. This
+does not require a global rank-one source projection.
+
+The balanced component construction depends only on the kernel, so
+Section 1.3 applies unchanged. If a source rank function has constant
+finite weighted output \(n\), its open rank-level sets have finite
+constant counts, as in (11.6) below. Its entire active atom support is
+one finite balanced core. The rank is a positive finite constant on
+every active connected component and zero at all other atoms. A positive
+representative therefore has a uniformly separated finite range
+projection on each active compact component. Its projection class is
+independent of the representative, since restriction preserves Cuntz
+equivalence and equivalent projections are Murray--von Neumann
+equivalent.
+
+The local comparison of finite restrictions also works with a twist. A
+projection on a compact subset has a positive quotient lift. Near that
+subset, cut at the uniform spectral gap to extend its restricted range
+as a high-eigenvalue projection. It need not be the full range of the
+original positive away from the subset. A partial isometry between two
+restricted projections lifts to a source section. Compress to the two
+high spectral projections and polar-normalize on a smaller neighborhood;
+equality of their finite fiber ranks gives the exact final projection. A
+central compactly supported cutoff now produces equivalent positive
+subelements below both original positives, retaining the prescribed
+projection on the compact subset. No global projection lift or global
+trivialization is used.
+
+For a projection \(p\) on \(C_j\), choose a positive lift supported in
+its isolating open. Its image has constant rank \(n_jr_j(p)\). Define
+\(\lambda_j(p)\) to be that output's Chern class. The common-subelement
+argument just given proves independence of the lift and equivalence
+representative: the two same-rank output bundles dominate the same
+same-rank bundle, so the surface order forces equal labels. Direct sums
+make the assignment additive, and it extends uniquely to the actual
+Grothendieck group \(P_A(C_j)\). Applying the same local comparison to
+the finite active core of any source element gives the displayed
+formula.
+
+Conversely define a map by that formula and the kernel. For an ordered
+source pair with equal finite output rank, equality of the positive
+weighted fiber ranks forces the same active support and equal finite
+ranks on each of its components. Projection subequivalence at equal
+fiber ranks is projection equivalence, so the labels agree. All other
+target comparisons are rank comparisons. If a sum output has finite
+constant rank, both summand ranks are finite lower semicontinuous
+functions with constant sum on connected \(Y\), hence constant; their
+projection labels add.
+
+If an increasing source sequence has finite constant output rank \(n\),
+the increasing opens where an image rank reaches \(n\) cover compact
+\(Y\). One stage reaches rank \(n\) everywhere. Its projection
+restrictions are below those of the limit with equal weighted rank and
+are therefore equivalent, so the exact label stabilizes. Other suprema
+are determined by rank. Finally, the surface way-below criterion is
+actual order together with rank compact containment. The already
+verified rank property gives preservation of way-below. This is an
+actual Cu morphism, hence a compact internal-hom class. \(\square\)
+
+\hypertarget{the-incidence-space-and-its-proper-source-projection}{%
+\subsection{8. The incidence space and its proper source
+projection}\label{the-incidence-space-and-its-proper-source-projection}}
+
+Define \[
+Z=Z_\mu=\{(y,x)\in Y\times X:m_y(x)>0\},
+\qquad
+p(y,x)=y,\qquad e(y,x)=x.
+\tag{8.1}
+\] Multiplicity is retained in the measure, not by replacing an
+incidence point by several distinct topological points.
+
+\textbf{Lemma 8.1.} The space \(Z\) is closed in \(Y\times X\), locally
+compact, metrizable and second countable. The map \(e:Z\to X\) is
+proper. Each fiber of \(p\) is closed and discrete.
+
+\emph{Proof.} Suppose \((y_i,x_i)\in Z\) converges to
+\((y,x)\in Y\times X\). If \(x\) were not an atom of \(\mu_y\), local
+finiteness would give a relatively compact neighborhood \(U\) of \(x\)
+containing no atom of \(\mu_y\). Choose \(f\in C_c(U,[0,1])\) equal to
+one on a smaller neighborhood of \(x\). Then \[
+\int f\,d\mu_{y_i}\ge1
+\] eventually, whereas \(\int f\,d\mu_y=0\), contradicting vague
+continuity. Thus \(Z\) is closed. Its asserted topological properties
+follow from those of the product. For compact \(K\subset X\), the
+inverse image \(e^{-1}(K)\) is closed in the compact set \(Y\times K\),
+hence compact. The final claim is the local finiteness of each
+configuration. \(\square\)
+
+In particular the pullback of a source section really vanishes at
+infinity: \[
+e^*:A^{\mathrm s}\longrightarrow
+B_\mu:=\Gamma_0(Z,e^*\mathscr K_A).
+\tag{8.2}
+\] For \(a\in A^{\mathrm s}\), the set where the pullback has norm at
+least \(\epsilon\) is \(e^{-1}(\{x:\|a(x)\|\ge\epsilon\})\), which is
+compact. This properness check is essential for a noncompact source.
+
+The map \(p:Z\to Y\) need not be proper or closed when infinitely many
+atoms escape to infinity. No such assertion will be used.
+
+\hypertarget{an-elementary-dimension-bound-including-infinite-spectra}{%
+\subsection{9. An elementary dimension bound including infinite
+spectra}\label{an-elementary-dimension-bound-including-infinite-spectra}}
+
+Let \(X^+=X\cup\{\infty\}\) be the one-point compactification. If \(X\)
+is already compact, take the disjoint extra point. Since \(X\) is second
+countable and locally compact, \(X^+\) is compact metrizable. Put \[
+\widehat Z=Z\cup(Y\times\{\infty\})\subset Y\times X^+.
+\tag{9.1}
+\] The closedness proved in Lemma 8.1 shows that \(\widehat Z\) is
+closed, hence compact metrizable. The map \[
+\widehat p:\widehat Z\longrightarrow Y
+\] is onto and closed.
+
+For a fixed \(y\), its fiber is the discrete set of atoms of \(\mu_y\),
+together with \(\infty\). Every compact subset of \(X\) contains only
+finitely many of those atoms. Thus every neighborhood of \(\infty\)
+contains all but finitely many atoms, and conversely finite sets of
+atoms can be excluded by a neighborhood of \(\infty\). The fiber is the
+one-point compactification of a discrete countable set, or a finite
+discrete set with one extra isolated point. In either case it is zero
+dimensional.
+
+Here is a direct covering proof of \[
+\dim\widehat Z\le\dim Y\le2.
+\tag{9.2}
+\] Take a finite open cover \(\mathcal U\) of \(\widehat Z\). On each
+compact zero-dimensional fiber \(\widehat p^{-1}(y)\), choose a finite
+disjoint clopen partition refining the restricted cover. The compact
+pieces of that partition have pairwise disjoint open neighborhoods
+\(O_{y,1},\ldots,O_{y,s_y}\) in \(\widehat Z\), each contained in an
+appropriate member of \(\mathcal U\). These neighborhoods cover the
+fiber. Closedness of \(\widehat p\) gives an open neighborhood \(V_y\)
+of \(y\) with \[
+\widehat p^{-1}(V_y)\subset\bigcup_iO_{y,i}.
+\] Choose finitely many \(V_y\)'s covering \(Y\), and refine them by a
+finite open cover of multiplicity at most three. For each member \(W\)
+of this refinement, select its containing \(V_y\) and use the sets \[
+\widehat p^{-1}(W)\cap O_{y,i}.
+\] These sets refine \(\mathcal U\) and cover \(\widehat Z\). For one
+fixed \(W\) their pieces are disjoint. A point lies in at most three of
+the \(W\)'s, so the lifted cover has multiplicity at most three. This
+proves (9.2).
+
+The space \(Z\) is an open subspace of the separable metric space
+\(\widehat Z\). Heredity of covering dimension for metric subspaces
+{[}Eng{]} gives \[
+\dim Z\le2,\qquad \check H^3(Z;\mathbb Z)=0.
+\tag{9.3}
+\] The usual metric dimension and Čech cohomology facts here may also be
+read from the standard refinement definition and its cohomological
+dimension bound. Only the elementary zero-dimensional-fiber case was
+needed, and it has been proved explicitly; there is no appeal to a
+finite-to-one map theorem for the original nonproper map \(p\).
+
+By stable Dixmier--Douady classification {[}DD; Ros, Theorem 1.1{]}, the
+pullback algebra \(B_\mu\) has class \(e^*\delta(A)=0\). Choose a
+spectrum-preserving isomorphism \[
+\tau:B_\mu\xrightarrow{\cong}C_0(Z,\mathcal K).
+\tag{9.4}
+\] This choice trivializes the algebra on the incidence space. It says
+nothing about triviality of \(A^{\mathrm s}\) over \(X\), or over the
+union of the original balanced source components.
+
+\hypertarget{the-lifted-configuration-and-unrestricted-rank-realization}{%
+\subsection{10. The lifted configuration and unrestricted rank
+realization}\label{the-lifted-configuration-and-unrestricted-rank-realization}}
+
+Lift the kernel to \(Z\) by \[
+\nu_y=\sum_xm_y(x)\delta_{(y,x)}.
+\tag{10.1}
+\] It is locally finite, and \(e_*\nu_y=\mu_y\). Its compact-set counts
+are uniformly bounded: if \(D\subset Z\) is compact, then \[
+\nu_y(D)\le\mu_y(e(D)),
+\] and \(e(D)\) is compact.
+
+\textbf{Lemma 10.1.} The kernel \(y\mapsto\nu_y\) is vaguely continuous.
+
+\emph{Proof.} Let \(f\in C_c(Z)\). Since \(Z\) is closed in
+\(Y\times X\), extend \(f\) to a compactly supported continuous function
+\(\widetilde f\) on that product. A compact cutoff after a bounded
+Tietze extension provides such an extension. Approximate
+\(\widetilde f\) uniformly by finite sums \[
+\sum_lg_l(y)h_l(x),
+\qquad
+g_l\in C(Y),\quad h_l\in C_c(X),
+\] all supported in one fixed compact source window. This follows from
+Stone--Weierstrass on a compact window, multiplied by a compactly
+supported source cutoff. The integral of each such sum against \(\nu_y\)
+is \[
+\sum_lg_l(y)\int_Xh_l\,d\mu_y,
+\] which is continuous. The error in the integrals is bounded by the
+uniform approximation error times the uniformly bounded number of atoms
+in that compact window. The integrals therefore converge uniformly.
+\(\square\)
+
+Theorem B now gives \[
+\psi:C_0(Z)\longrightarrow C(Y,\mathcal K)
+\] with spectral kernel \(\nu\). Amplify by
+\(\operatorname{id}_{\mathcal K}\), and form \[
+A^{\mathrm s}
+ \xrightarrow{e^*} B_\mu
+ \xrightarrow{\tau} C_0(Z,\mathcal K)
+ \xrightarrow{\psi\otimes\operatorname{id}_{\mathcal K}}
+ C(Y,\mathcal K\otimes\mathcal K).
+\tag{10.2}
+\] After a fixed identification of the two compact-operator factors,
+this is (7.1). Trivialization preserves rank, and the last map sums
+ranks with multiplicities \(\nu\); equation (7.2) follows. This proves
+Theorem E.
+
+All selection hypotheses used in (10.2) were proved in Section 4. The
+construction uses Theorem B on the untwisted incidence algebra; it does
+not assume a separate selection theorem for twisted representation
+fibers.
+
+\hypertarget{balanced-source-components-and-incidence-corners}{%
+\subsection{11. Balanced source components and incidence
+corners}\label{balanced-source-components-and-incidence-corners}}
+
+Return to a connected closed surface \(Y\). An open \(U\subset X\) is
+finite balanced if \(\mu_y(U)\) is a finite constant. Its restricted
+kernel is a continuous finite configuration. Its actual support union \[
+C_U=\bigcup_{y\in Y}\operatorname{supp}(\mu_y|_U)
+\] is a compact subset of \(U\).
+
+Finite balanced opens are closed under union and intersection: both
+resulting counts are lower semicontinuous integers, and their sum is the
+constant \(\mu_y(U)+\mu_y(V)\). Connectedness makes both counts
+constant. The cores of the two opens are clopen in the union core. Each
+core has only finitely many connected components, because disjoint
+nonempty clopen pieces have positive constant degree and their degrees
+sum to the finite total. Components persist as identical connected
+subsets under unions of balanced cores.
+
+Thus all these components form the canonical pairwise disjoint family
+\((C_j)\). Each \(C_j\) is compact and connected, is the actual support
+union of a continuous finite kernel \[
+\mu_j:Y\longrightarrow\operatorname{Sym}^{n_j}(C_j),
+\qquad n_j\ge1,
+\tag{11.1}
+\] and has an isolating relatively compact open \(U_j\) such that the
+atoms of \(\mu_y\) in \(U_j\) are precisely those on \(C_j\). At one
+fixed parameter every \(C_j\) contains an atom, so the family is
+countable.
+
+The family is locally finite in \(X\) by Lemma 5.1. That proof uses only
+vague continuity of the kernel and local connectedness of the surface,
+so it applies to the present twisted-source data without modification.
+It explicitly excludes new atoms in a compact window outside the
+selected clusters, and uses that every point of a balanced component is
+an actual atom at some parameter.
+
+In particular their union is closed in \(X\). Put \[
+Z_j=Z\cap(Y\times C_j).
+\tag{11.3}
+\] This is compact. It is also open in \(Z\), since isolation gives \[
+Z\cap(Y\times U_j)=Z_j.
+\] Thus \(Z_j\) is compact clopen. The family \((Z_j)\) is locally
+finite in \(Z\): a compact subset projects under \(e\) to a compact
+subset of \(X\). Consequently \[
+Z_{\mathrm{rem}}=Z\setminus\bigcup_jZ_j
+\tag{11.4}
+\] is clopen as well, and its restriction of \(e\) is proper.
+
+The restrictions of (10.1) give continuous finite configurations \[
+\nu_j:Y\longrightarrow\operatorname{Sym}^{n_j}(Z_j)
+\tag{11.5}
+\] and a vaguely continuous locally finite remainder kernel on
+\(Z_{\mathrm{rem}}\). A space \(Z_j\) need not be connected, even though
+\(C_j\) is connected. No connectedness of \(Z_j\) will be required.
+
+The incidence remainder can acquire finite balanced components as a
+kernel on \(Z_{\mathrm{rem}}\). We do not claim otherwise. What matters
+is that an original source element with nonzero finite constant output
+has active support in a finite union of the original \(C_j\)'s. Indeed,
+if its source rank is \(f\) and its output rank is the constant \(n\),
+then \[
+n=\sum_{k=1}^{n}\mu_y(\{f\ge k\}).
+\tag{11.6}
+\] Every summand is lower semicontinuous with constant finite total,
+hence constant. The first rank-level open is finite balanced; its
+compact core is a finite union of \(C_j\)'s and contains every active
+atom. Thus no incidence-remainder contribution can affect a finite
+output character of an original source element.
+
+\hypertarget{the-incidence-determinant-character}{%
+\subsection{12. The incidence determinant
+character}\label{the-incidence-determinant-character}}
+
+For a compact metrizable space \(D\) and a continuous configuration
+\(\sigma:Y\to\operatorname{Sym}^n(D)\), Section 2 constructs the
+symmetric norm \[
+\Theta_\sigma:\check H^2(D;\mathbb Z)\longrightarrow H_Y,\qquad
+\Theta_\sigma(c_1L)=c_1(\sigma^*L^{(n)}).
+\tag{12.1}
+\] Its local trivializations cover collision configurations, and it is
+multiplicative for tensor products of line bundles. No atom labeling is
+required.
+
+Let \(p\) be a finite-rank projection over \(C_j\). Pull it back along
+\[
+e_j:Z_j\longrightarrow C_j
+\] and use the restriction of (9.4). The result is a finite-rank
+projection field over \(Z_j\), with range bundle \(V_{\tau,p}\). Since
+\(C_j\) is connected, its rank is the constant \(r_j([p])\), also on all
+of the possibly disconnected \(Z_j\). Define \[
+\boxed{
+\chi_{\tau,j}([p]-[q])
+ =\Theta_{\nu_j}\!\left(c_1(V_{\tau,p})-c_1(V_{\tau,q})\right).
+}
+\tag{12.2}
+\] Direct sums and equivalences of projections show that this is a
+well-defined character on (7.4).
+
+The determinant formula from Section 2 takes the following form. If a
+unital homomorphism \[
+\psi:C(D)\longrightarrow\operatorname{End}(E)
+\] has spectral kernel \(\sigma:Y\to\operatorname{Sym}^n(D)\), where
+\(E\) has rank \(n\), then for any source bundle \(V\) of constant rank
+\(r\), \[
+\det(\psi_*(V))
+ \cong(\det E)^{\otimes r}
+       \otimes\operatorname{Nm}_{\sigma}(\det V).
+\tag{12.3}
+\] Locally trivialize \(V\) on disjoint neighborhoods of the distinct
+spectral atoms. The determinant of an induced transition matrix is the
+product of its source determinants at those atoms, with their
+multiplicities; changing the representation frame contributes
+\((\det E)^r\). This proves (12.3) through collisions as well. It
+follows that \[
+c_1(\psi_*(V))=r\,c_1(E)+\Theta_\sigma(c_1V).
+\tag{12.4}
+\]
+
+\hypertarget{every-original-homomorphism-extends-to-the-incidence-algebra}{%
+\subsection{13. Every original homomorphism extends to the incidence
+algebra}\label{every-original-homomorphism-extends-to-the-incidence-algebra}}
+
+The next lemma is the key necessity statement. It prevents the
+sufficiency construction from concealing an extra freedom present in
+arbitrary twisted-source homomorphisms.
+
+\textbf{Lemma 13.1.} Suppose
+\(\varphi:A^{\mathrm s}\to C(Y,\mathcal K)\) is a homomorphism with rank
+kernel \(\mu\). It has a unique \(C(Y)\)-linear homomorphic extension \[
+\Phi:B_\mu\longrightarrow C(Y,\mathcal K)
+\tag{13.1}
+\] satisfying \(\Phi(e^*a)=\varphi(a)\). Here \(C(Y)\) acts on \(B_\mu\)
+through \(p\). After the trivialization (9.4), the spectral kernel of
+\(\Phi\) is (10.1).
+
+\emph{Proof.} Fix \(y\) and put \(S_y=\operatorname{supp}\mu_y\), a
+closed discrete subset of \(X\). The fiber map \(\varphi_y\) annihilates
+the source ideal \(I_{S_y}\) of sections vanishing on \(S_y\).
+Conversely, a positive source section nonzero at a point of \(S_y\) has
+nonzero image by the rank formula. Hence \(\varphi_y\) factors through
+the restriction quotient and \[
+\|\varphi_y(a)\|
+ \le \sup_{x\in S_y}\|a(x)\|.
+\tag{13.2}
+\] For finite sums define \[
+\Phi_0\!\left(\sum_lg_l\,e^*a_l\right)(y)
+ =\sum_lg_l(y)\varphi(a_l)(y),
+\qquad g_l\in C(Y).
+\tag{13.3}
+\] Apply (13.2) to the source section \(\sum_lg_l(y)a_l\). It shows \[
+\|\Phi_0(b)(y)\|\le
+   \sup_{x\in S_y}\|b(y,x)\|
+   \le\|b\|_{B_\mu}.
+\tag{13.4}
+\] Thus (13.3) is well defined and contractive. Fiberwise it preserves
+products and adjoints, and its values are continuous compact-operator
+fields.
+
+Its domain is dense in \(B_\mu\). Source sections span every fiber of
+the pullback bundle. Compactly supported local partitions of unity
+therefore approximate a compactly supported section by finite sums
+\(f_l e^*a_l\), with \(f_l\in C_c(Z)\). The scalar algebra generated by
+restrictions of \(g(y)h(x)\), with \(g\in C(Y)\), \(h\in C_0(X)\), is
+dense in \(C_0(Z)\): it is selfadjoint, separates points, and vanishes
+nowhere. Absorb \(h\) into \(a_l\). This gives approximation by the
+domain of (13.3), and arbitrary sections follow by norm approximation
+with compact support. Contractivity yields (13.1), and density gives
+uniqueness.
+
+The extension is \(C(Y)\)-linear. Its fiber at \(y\) therefore has
+spectral support in \(p^{-1}(y)\). On that fiber, \(e\) identifies the
+points with \(S_y\); the multiplicities are exactly those of the
+original rank kernel, because source sections attain all
+compact-operator fiber values. A spectrum-preserving trivialization does
+not alter these multiplicities. \(\square\)
+
+The same density and norm argument works at every matrix level. This
+will also be used for order-zero maps below.
+
+\hypertarget{homomorphism-necessity-of-the-affine-formula}{%
+\subsection{14. Homomorphism necessity of the affine
+formula}\label{homomorphism-necessity-of-the-affine-formula}}
+
+Transport (13.1) through \(\tau\), and retain the notation \(\Phi\) for
+\[
+\Phi:C_0(Z,\mathcal K)\longrightarrow C(Y,\mathcal K).
+\] Since \(Z_j\) is compact clopen, \(1_{Z_j}\otimes e_{11}\) is an
+actual source element. Its image \[
+P_j=\Phi(1_{Z_j}\otimes e_{11})
+\tag{14.1}
+\] is a projection of constant rank \(n_j\). Let \(E_j\) be its range
+bundle and put \(K_j=c_1(E_j)\).
+
+The corner homomorphism \[
+\psi_j:C(Z_j)\longrightarrow\operatorname{End}(E_j),
+\qquad
+\psi_j(f)=\Phi(f\otimes e_{11})
+\tag{14.2}
+\] is unital and has kernel \(\nu_j\). The images of the remaining
+matrix units identify the restriction of \(\Phi\) to
+\(C(Z_j,\mathcal K)\) with its matrix amplification. A projection over
+compact \(Z_j\) can be uniformly approximated by a finite matrix corner
+within norm less than one, giving Murray--von Neumann equivalence by
+polar normalization. Formula (12.4) therefore applies to every
+\(V_{\tau,p}\), not only projections that happen to lie initially in a
+fixed matrix corner. It yields \[
+c_1(\Phi_*(V_{\tau,p}))
+ =r_j([p])K_j+\chi_{\tau,j}([p]).
+\tag{14.3}
+\]
+
+To identify this with the original character, take a positive lift of
+\(p\) to \(A^{\mathrm s}\) supported inside the isolating neighborhood
+\(U_j\). Such a lift exists by the quotient lifting property and a
+central cutoff. No global projection lift is required. At every spectral
+atom outside \(C_j\) it is zero, and on \(C_j\) its finite range
+projection is \(p\). Under the incidence extension its entire nonzero
+output is the \(Z_j\) corner just computed. Thus the definition of the
+original projection character gives (14.3) with left side
+\(\lambda_j([p])\). Taking differences proves (7.6).
+
+\hypertarget{sufficiency-with-all-finite-corners-and-an-infinite-remainder}{%
+\subsection{15. Sufficiency with all finite corners and an infinite
+remainder}\label{sufficiency-with-all-finite-corners-and-an-infinite-remainder}}
+
+Assume the affine condition (7.6). For every \(j\), choose a
+rank-\(n_j\) vector bundle \(E_j\to Y\) with \(c_1(E_j)=K_j\). Theorem A
+applies to the compact metrizable source \(Z_j\), including when it is
+disconnected. It gives a unital homomorphism \[
+\psi_j:C(Z_j)\longrightarrow\operatorname{End}(E_j)
+\] with kernel \(\nu_j\). Amplify with
+\(\operatorname{id}_{\mathcal K}\), use \(\tau|_{Z_j}\), and precompose
+with source restriction and pullback. This gives \[
+\varphi_j:A^{\mathrm s}\longrightarrow C(Y,\mathcal K)
+\tag{15.1}
+\] with rank kernel \(\mu_j\) and character
+\(\chi_{\tau,j}+r_jK_j=\lambda_j\).
+
+On the clopen remainder \(Z_{\mathrm{rem}}\), the restriction of the
+incidence kernel is vaguely continuous and locally finite. Its source
+projection is proper. The unrestricted construction (10.2), now on that
+remainder, gives a homomorphism \[
+\varphi_{\mathrm{rem}}:A^{\mathrm s}\longrightarrow C(Y,\mathcal K)
+\tag{15.2}
+\] with the remainder rank kernel. This construction may choose bundle
+data on incidence-balanced components of the remainder. Such data cannot
+affect an original finite output character, by (11.6).
+
+Embed the targets of (15.1)--(15.2) in mutually orthogonal Hilbert-space
+blocks and define \[
+\varphi=\varphi_{\mathrm{rem}}\oplus\bigoplus_j\varphi_j.
+\tag{15.3}
+\] This is an actual compact-operator-valued continuous homomorphism.
+Indeed, \[
+\|\varphi_j(a)\|\le\sup_{x\in C_j}\|a(x)\|.
+\tag{15.4}
+\] For any \(\epsilon>0\), the compact set \(\{x:\|a(x)\|\ge\epsilon\}\)
+meets only finitely many \(C_j\)'s. Thus the right sides of (15.4) tend
+uniformly to zero along the remaining components. The direct sum is a
+uniform norm limit of finite sums of continuous compact-operator fields.
+
+Its rank kernel is \(\mu\). On each original balanced component its
+character is exactly \(\lambda_j\), because the other corners and the
+remainder vanish on an isolating lift. Every other target class is
+determined by its rank. Hence the compact internal-hom class is the
+prescribed one. This proves homomorphism sufficiency.
+
+\hypertarget{order-zero-necessity-is-local-on-each-finite-incidence-corner}{%
+\subsection{16. Order-zero necessity is local on each finite incidence
+corner}\label{order-zero-necessity-is-local-on-each-finite-incidence-corner}}
+
+Suppose a cpc order-zero map
+\(\varphi:A^{\mathrm s}\to C(Y,\mathcal K)\) represents the given
+compact internal-hom element. Its endpoint rank kernel and characters
+are \((\mu,\lambda)\). At each \(y\), a source section vanishing on
+\(S_y\) is annihilated, so the fiber map factors through
+\(A^{\mathrm s}|_{S_y}\) as a cpc order-zero map. The quotient norm
+estimate gives (13.2) at all matrix levels.
+
+Consequently (13.3) extends to a \(C(Y)\)-linear cpc map on \(B_\mu\).
+It remains order zero because each fiber factors through its discrete
+restriction algebra and has an order-zero supporting representation
+there. Positivity and orthogonality may equivalently be checked
+fiberwise. After using \(\tau\), write \[
+\Phi:C_0(Z,\mathcal K)\longrightarrow C(Y,\mathcal K)
+\] for this extension.
+
+Fix one \(j\) and set \[
+q_j=\Phi(1_{Z_j}\otimes e_{11}).
+\] Its rank is the constant \(n_j\). The least nonzero eigenvalue has a
+positive uniform lower bound \(\epsilon_j\) on compact \(Y\). Let
+\(q_j^{-2}\) mean the inverse square on its support, extended by zero
+off that support. Then \[
+\Psi_j(e_{ab})
+ =\Phi(1_{Z_j}\otimes e_{a1})\,
+      q_j^{-2}\,
+      \Phi(1_{Z_j}\otimes e_{1b})
+\tag{16.1}
+\] are matrix units. In the supporting representation {[}WZ, Theorem
+2.3{]}, \(\Phi(b)=H\pi(b)\), the expression is simply \(\pi(e_{ab})\) on
+this spectral corner. Including central functions gives a homomorphism
+\[
+\Psi_j:C(Z_j,\mathcal K)\longrightarrow C(Y,\mathcal K).
+\] Moreover \[
+\epsilon_j\Psi_j(b)\le\Phi(b)\le\Psi_j(b)
+\qquad(b\in C(Z_j,\mathcal K)_+),
+\tag{16.2}
+\] including at matrix levels. Thus the two maps have identical finite
+range bundles and Cuntz classes on this corner.
+
+The homomorphism necessity proof now applies to each \(\Psi_j\), giving
+the affine formula (7.6). This proves order-zero necessity. The already
+constructed homomorphism is cpc order zero, so sufficiency follows.
+
+There is deliberately no assertion that the \(\epsilon_j\)'s have a
+common positive lower bound. For infinitely many components, the
+endpoint map alone does not determine the bivariant path. For example,
+on \(C_0(\mathbb N)\), weights tending to zero give an order-zero map
+whose endpoint has one atom at every integer, while its positive
+spectral cutoffs see only finitely many atoms. Its rapid path need not
+be the compact class of the endpoint Cu morphism. The hypothesis here is
+realization of the given \textbf{compact bivariant class}, and the
+conclusion is obtained by local necessity plus construction of a
+homomorphism with the same compact data. No global infinite-corner
+normalization is used.
+
+\hypertarget{trivialization-independence-and-useful-specializations}{%
+\subsection{17. Trivialization independence and useful
+specializations}\label{trivialization-independence-and-useful-specializations}}
+
+Let \(\tau'=\alpha\tau\) be another spectrum-preserving trivialization
+on \(Z\). The automorphism \(\alpha\) is a point-norm continuous field
+of automorphisms of \(\mathcal K\). Its image of \(e_{11}\), interpreted
+in the multiplier algebra on a noncompact base, defines a line bundle
+\(R\to Z\). Matrix units give, on each compact \(Z_j\), \[
+V_{\tau',p}\cong V_{\tau,p}\otimes R|_{Z_j}.
+\] Therefore \[
+\chi_{\tau',j}(\xi)
+ =\chi_{\tau,j}(\xi)
+  +r_j(\xi)\Theta_{\nu_j}(c_1(R|_{Z_j})).
+\tag{17.1}
+\] The affine condition is unchanged if \[
+K'_j=K_j-\Theta_{\nu_j}(c_1(R|_{Z_j})).
+\tag{17.2}
+\] Thus (7.6) is intrinsic, although its displayed origin depends on
+\(\tau\).
+
+If the source is untwisted and the evident trivialization is used, then
+\(V_{\tau,p}=e_j^*V_p\). Naturality of the norm and \(e_*\nu_j=\mu_j\)
+give \[
+\chi_{\tau,j}(\xi)=\Theta_{\mu_j}(c_1(\xi)).
+\] The theorem recovers exactly the complete commutative
+determinant-norm criterion.
+
+For \(\mu_y=n\delta_{h(y)}\), the incidence space is the graph of \(h\),
+homeomorphic to \(Y\), and the lifted configuration repeats its unique
+point \(n\) times. Consequently \[
+\chi_{\tau}(\xi)=n\,c_1(\tau h^*\xi),
+\] and (7.6) becomes the previously proved twisted single-point formula.
+
+If all actual projection groups \(P_A(C_j)\) vanish, the character
+condition is vacuous and every compact class with the given kernel is
+homomorphism-realizable. If some projection groups are nontrivial, the
+affine condition can exclude abstract compact characters even though
+every rank kernel is realizable. The twist is removed on the incidence
+algebra for the construction, but the restricted source projection data
+still determine which characters can occur.
+
+The theorem does not assert that every noncompact path class is induced
+by an order-zero map, or that endpoints classify arbitrary internal-hom
+elements. It does not compute a general non-surface target with higher
+bundle invariants. The complete conclusion is the realization criterion
+for all compact classes in (7.3), together with the more general rank
+realization of Theorem E over every compact base of dimension at most
+two.
+
+The formulation for the original, possibly unstabilized algebra \(A\) is
+equivalent. For sufficiency, restrict the constructed map on
+\(A\otimes\mathcal K\) to the corner \(a\mapsto a\otimes e_{11}\); this
+corner induces the standard Cu isomorphism and preserves the stated rank
+and projection data. For necessity, tensor a given homomorphism or cpc
+order-zero realization on \(A\) with \(\operatorname{id}_{\mathcal K}\),
+then identify the stabilized target with \(C(Y,\mathcal K)\). Matrix
+amplification preserves the order-zero relations and its bivariant class
+under the Cu stability identifications. Thus arbitrary original
+continuous-trace fiber ranks introduce no additional hypothesis.
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+
+{[}APT{]} R. Antoine, F. Perera, and H. Thiel, \emph{Abstract bivariant
+Cuntz semigroups}. Proposition 5.12 identifies compact internal-hom
+elements with actual Cu-morphisms; Section 6 constructs the order-zero
+classes used here. \url{https://arxiv.org/pdf/1702.01588}
+
+{[}ERS{]} G. A. Elliott, L. Robert, and L. Santiago, \emph{The cone of
+lower semicontinuous traces on a C*-algebra}. Proposition 4.2 and
+Remarks 4.3--4.5 provide the functional/trace correspondence and its
+exact-algebra form. \url{https://arxiv.org/pdf/0805.3122}
+
+{[}Gut{]} V. Gutev, \emph{Constructing selections stepwise over
+skeletons of nerves of covers}, Serdica Mathematical Journal 44 (2018),
+137--154. Theorem 1.1 gives a primary self-contained proof of Michael's
+finite-dimensional selection theorem.
+\url{https://www.math.bas.bg/serdica/2018/2018-137-154.pdf}
+
+{[}Mic{]} E. Michael, \emph{Continuous selections II}, Annals of
+Mathematics 64 (1956), 562--580. The original finite-dimensional
+selection theorem is Theorem 1.2. \url{https://doi.org/10.2307/1969603} See also \href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p16-s.pdf}{Michael, Continuous selections and finite-dimensional sets (1980), Theorem 1.4}.
+
+{[}Rob{]} L. Robert, \emph{The Cuntz semigroup of some spaces of
+dimension at most two}. Theorem 1.2 supplies the compact-surface Cu
+model; Lemma 3.2 gives the proper-surface-subset topology used in bundle
+arguments. \url{https://arxiv.org/pdf/0711.4396}
+
+{[}WZ{]} W. Winter and J. Zacharias, \emph{Completely positive maps of
+order zero}, Münster Journal of Mathematics 2 (2009), 311--324. The
+supporting-homomorphism theorem is Theorem 2.3.
+\url{https://arxiv.org/pdf/0903.3290}
+
+{[}DD{]} J. Dixmier and A. Douady, \emph{Champs continus d'espaces
+hilbertiens et de C*-algèbres}, Bulletin de la Société Mathématique de
+France 91 (1963), 227--284.
+\url{https://www.numdam.org/article/BSMF_1963__91__227_0.pdf}
+
+{[}Eng{]} R. Engelking, \emph{Dimension Theory}, North-Holland,
+Amsterdam, 1978. The metric subspace and cohomological dimension results
+are used after the explicit finite-cover proof of the incidence
+dimension bound.
+\url{https://www.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf}
+
+{[}Ros{]} J. Rosenberg, \emph{Continuous-trace algebras from the bundle
+theoretic point of view}, Journal of the Australian Mathematical
+Society, Series A 47 (1989), 368--381. Theorem 1.1 states stable
+Dixmier--Douady classification.
+\url{https://www.math.umd.edu/~jmr/CTAlgebrasBundles.pdf}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

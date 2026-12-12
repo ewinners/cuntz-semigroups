@@ -1,0 +1,42 @@
+name: Publication verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Install PDF inspection dependency
+        run: python -m pip install --only-binary=:all: PyMuPDF==1.26.5
+      - name: Check integrity regressions
+        run: python scripts/test_publication_checks.py
+      - name: Check publication and PDF destinations
+        run: python scripts/check_publication.py --pdfs
+      - name: Reproduce complete finite certificates
+        run: python scripts/check_certificates.py --full
+      - name: Reproduce small spectral-probe examples
+        run: python scripts/check_probe_examples.py
+      - name: Reproduce finite local protection calculation
+        run: python scripts/check_local_eta_protection.py --output build/verification/local-eta-protection.json
+      - name: Reproduce restored support and coordinate counts
+        run: python scripts/check_restored_steenrod_counts.py
+      - name: Reproduce finite nonzero-eta certificate
+        run: python scripts/check_mixed_c5_eta.py
+      - name: Reproduce point-96 actual boundary
+        run: python scripts/check_point96_actual_chain.py
+      - name: Reproduce bounded Cartan comparisons
+        run: python scripts/check_cartan_boundary_inputs.py

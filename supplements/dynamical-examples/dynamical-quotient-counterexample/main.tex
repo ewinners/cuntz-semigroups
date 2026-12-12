@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\mathrm{Cu}}
+\newcommand{\W}{\mathrm W}
+\newcommand{\I}{\Lambda_\sigma}
+\newcommand{\down}[1]{\mathord\downarrow #1}
+\newcommand{\cnt}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\alg}{\mathrm{alg}}
+\setlength{\emergencystretch}{2em}
+\title{A dynamical quotient of an algebraic Cuntz semigroup\ that is not a Cuntz semigroup}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an action of $\Z/2\Z$ on a countably based algebraic
+$\Cu$-semigroup whose dynamical $\W$-quotient, in the sense of
+Bosa--Perera--Wu--Zacharias, has an increasing sequence with no
+supremum. Thus the completion in their dynamical construction can be
+necessary, even for an involution of an algebraic $\Cu$-semigroup.
+The example is the interval completion of an explicitly presented
+positively ordered free commutative monoid. Two atom counts and a
+one-step rewriting obstruction give a direct proof of the missing
+supremum. We also identify dynamical quotients of algebraic
+$\Cu$-semigroups with the image of an interval-completion map on
+their compact monoids. If the compact monoid is algebraically
+ordered, this map is surjective. In particular, for every group
+action on an algebraic $\Cu$-semigroup satisfying (O5), the
+uncompleted dynamical quotient is already an algebraic
+$\Cu$-semigroup. An averaging argument also gives completeness
+for finite-group actions when multiplication by the group order
+is a $\Cu$-automorphism. The counterexample fails (O5) and therefore is
+not the Cuntz semigroup of a $C^*$-algebra.
+\end{abstract}
+
+\section{Introduction and the precise question}
+
+Bosa, Perera, Wu, and Zacharias construct a dynamical
+$\W$-semigroup $S/G$ from an action of a group $G$ on a
+$\W$-semigroup $S$ \cite{BPWZ}. They then apply the
+$\Cu$-completion functor $\gamma$. In \cite[Paragraph~9.9,
+p.~295]{BPWZ}, they record that no example was known of a
+$G$-$\Cu$-semigroup for which $S/G$ was not already a
+$\Cu$-semigroup. The following theorem supplies such an example.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There are a countably based algebraic $\Cu$-semigroup $S$ and an
+action of $G=\Z/2\Z$ by $\Cu$-automorphisms such that $S/G$
+contains an increasing sequence with no supremum. In particular,
+$S/G$ fails (O1), and its canonical map to $\gamma(S/G)$ is not
+surjective.
+\end{theorem}
+
+Here $S/G$ always denotes the dynamical quotient of
+\cite{BPWZ}, with its additive, order-theoretic, and continuity
+relations. It does not denote the ordinary set of orbits. This
+distinction matters: after taking the dynamical quotient, the
+group can act separately on different summands of an element.
+
+There is a useful complementary result.
+
+\begin{theorem}\hypertarget{thm:positive-intro}{}\label{thm:positive-intro}
+Let $S$ be an algebraic $\Cu$-semigroup whose compact monoid is
+algebraically ordered. For every group action on $S$, the dynamical
+quotient $S/G$ is an algebraic $\Cu$-semigroup. This applies, in
+particular, when $S$ satisfies (O5).
+\end{theorem}
+
+The construction is therefore situated outside the algebraic
+(O5) class. It answers a definite abstract completeness question
+within the program concerning actions on $\Cu$-semigroups in
+\cite[Problem~16.10]{GP}. It does not provide a $C^*$-algebraic
+counterexample or a general theory of crossed products of
+$\Cu$-semigroups.
+
+\section{Interval completions and dynamical quotients}
+
+We use positively ordered abelian monoids, with zero as their least
+element. An \emph{interval} in a partially ordered set is a
+nonempty directed lower subset. It is countably generated if it
+has a countable cofinal subset. A directed countably generated
+interval has an increasing cofinal sequence.
+
+\begin{definition}
+For a positively ordered abelian monoid $M$, let $\I(M)$ be the
+set of its countably generated intervals. The order is inclusion,
+and the addition is
+\[
+ I+J=\{z\in M:z\le x+y\text{ for some }x\in I,\ y\in J\}.
+\]
+For $m\in M$, write $\down m=\{x\in M:x\le m\}$.
+\end{definition}
+
+\begin{lemma}\hypertarget{lem:intervals}{}\label{lem:intervals}
+The ordered monoid $\I(M)$ is an algebraic $\Cu$-semigroup.
+Increasing suprema are unions, its compact elements are precisely
+the principal intervals, and
+\begin{equation}\hypertarget{eq:interval-wb}{}\label{eq:interval-wb}
+ I\ll J
+ \quad\Longleftrightarrow\quad
+ I\subseteq\down m\subseteq J\quad\text{for some }m\in M.
+\end{equation}
+Every order-preserving monoid map $\pi:M\to N$ induces a
+$\Cu$-morphism
+\begin{equation}\hypertarget{eq:extension}{}\label{eq:extension}
+ \I(\pi):\I(M)\longrightarrow\I(N),
+ \qquad I\longmapsto\down{\pi(I)}.
+\end{equation}
+If $M$ is countable, $\I(M)$ is countably based.
+\end{lemma}
+
+\begin{proof}
+If $I_1\subseteq I_2\subseteq\cdots$ are countably generated
+intervals, their union is a directed lower set. The union of
+countable cofinal subsets of the $I_n$ is countable and cofinal in
+that union. Thus it is their supremum in $\I(M)$.
+
+Choose an increasing cofinal sequence $(m_n)$ in an interval $I$.
+Then $I=\bigcup_n\down m_n$. A principal interval is compact:
+if $\down m\subseteq\bigcup_n J_n$ for an increasing sequence of
+intervals, then $m\in J_n$ for some $n$, hence $\down m\subseteq
+J_n$. Consequently every interval is an increasing supremum of
+compact elements. Applying the definition of $\ll$ to this
+principal approximation of $J$ proves the forward implication in
+\eqref{eq:interval-wb}. The reverse follows from compactness of
+$\down m$. Taking $I=J$ in that formula shows that every compact
+interval is principal.
+
+The addition is well-defined and associative, and
+$\down m+\down n=\down{(m+n)}$. This identity and
+\eqref{eq:interval-wb} give compatibility of addition with
+$\ll$. Addition commutes with increasing unions directly from
+its definition. These observations verify (O1)--(O4).
+
+The formula in \eqref{eq:extension} is an interval, is additive,
+and preserves inclusion and increasing unions. It sends
+$\down m$ to $\down{\pi(m)}$. Formula
+\eqref{eq:interval-wb} therefore proves preservation of $\ll$.
+Finally, the principal intervals form a countable basis if $M$
+is countable.
+\end{proof}
+
+Conversely, if $S$ is an algebraic $\Cu$-semigroup and $M=S_c$
+is its compact monoid, then
+\begin{equation}\hypertarget{eq:algebraic-identification}{}\label{eq:algebraic-identification}
+ S\longrightarrow\I(M),\qquad
+ x\longmapsto\{m\in M:m\le x\}
+\end{equation}
+is a $\Cu$-isomorphism. An increasing compact approximation of
+$x$ gives directedness and countable cofinality. The inverse takes
+an increasing cofinal sequence to its supremum. Compactness makes
+the two assignments inverse, and the preceding formulas give
+addition and $\ll$.
+
+We recall the dynamical conventions needed below. For a
+$\Cu$-semigroup $S$ with group action, write $\le_G$ for the
+normal left-closed additive preorder of
+\cite[Paragraph~8.2, p.~289]{BPWZ}. It is the least additive
+preorder containing the original order and the relations
+$x\sim gx$ and satisfying
+\begin{equation}\hypertarget{eq:leftclosure}{}\label{eq:leftclosure}
+ \bigl(x'\le_G y\text{ for every }x'\ll x\bigr)
+ \quad\Longrightarrow\quad x\le_G y.
+\end{equation}
+The quotient $S/G$ is obtained by antisymmetrization. Its
+auxiliary relation, denoted by $\prec_G$, is given by
+\begin{equation}\hypertarget{eq:quotient-aux}{}\label{eq:quotient-aux}
+ [x]\prec_G[y]
+ \quad\Longleftrightarrow\quad
+ x\le_G y'\ll y\text{ for some }y'\in S;
+\end{equation}
+see \cite[Paragraph~3.10 and Proposition~3.11, pp.~267--268]{BPWZ}.
+The universal property in \cite[Theorem~8.6, p.~291]{BPWZ}
+implies that every invariant $\Cu$-morphism $f:S\to T$ factors
+as an order-preserving $\W$-morphism from $S/G$ into $T$.
+For the order assertion alone, one can also observe that
+$f(x)\le f(y)$ defines an additive left-closed preorder containing
+the original order and all orbit relations.
+
+\section{The signed ordered monoid}
+
+Let $M$ be the free abelian monoid on the generators
+\[
+ a_n^\eps,\ b_n^\eps,
+ \qquad n\ge1,\quad\eps\in\{0,1\}.
+\]
+Its elements are finite words with nonnegative integer
+multiplicities in these generators. Give $M$ the least positive,
+translation-invariant preorder containing the relations
+\begin{equation}\hypertarget{eq:rewrite}{}\label{eq:rewrite}
+ a_n^\eps+b_n^\eps
+ \ \le\ 
+ a_{n+1}^\eps+b_{n+1}^{1-\eps}
+ \qquad(n\ge1,\ \eps\in\{0,1\}).
+\end{equation}
+Thus a comparison is a finite sequence of moves, each of which
+either adjoins a word or applies \eqref{eq:rewrite} inside a
+word. This finite-move description follows directly by taking the
+transitive and translation-invariant closure of the generating
+relations.
+
+Define $\cnt:M\to\N^2$ by
+\[
+ \cnt(a_n^\eps)=(1,0),\qquad
+ \cnt(b_n^\eps)=(0,1).
+\]
+Also let $w(m)$ be the sum of the levels of all atoms of $m$,
+counting multiplicity. Adjoining a nonzero word strictly
+increases at least one coordinate of $\cnt$, while a rewrite
+preserves $\cnt$ and increases $w$ by two. No nontrivial cycle
+of moves is possible. The specified preorder is therefore a
+partial order.
+
+The involution $g$ sends $a_n^\eps$ to $a_n^{1-\eps}$ and
+$b_n^\eps$ to $b_n^{1-\eps}$. It exchanges the two relations at
+each level in \eqref{eq:rewrite}, and hence is an automorphism of
+the positively ordered monoid $M$. Put
+\[
+ S=\I(M),\qquad G=\{1,g\}\cong\Z/2\Z.
+\]
+Lemma~\ref{lem:intervals} makes this a countably based algebraic
+$G$-$\Cu$-semigroup.
+
+The count map extends to an invariant $\Cu$-morphism
+\begin{equation}\hypertarget{eq:count-extension}{}\label{eq:count-extension}
+ D:S\longrightarrow\Nbar^2,
+ \qquad D(I)=\sup_{m\in I}\cnt(m),
+\end{equation}
+where the supremum is coordinatewise. This can be read as the
+extension in Lemma~\ref{lem:intervals}, since
+$\I(\N^2)\cong\Nbar^2$. It yields an order-preserving map
+$\overline D:S/G\to\Nbar^2$.
+
+We need a second invariant comparison map. Let $N$ be the free
+abelian monoid on $a_n,b_n$, $n\ge1$, equipped with the least
+positive translation-invariant preorder containing
+\begin{equation}\hypertarget{eq:unsigned}{}\label{eq:unsigned}
+ u_n:=a_n+b_n\le a_{n+1}+b_{n+1}=:u_{n+1}.
+\end{equation}
+This too is a partial order by the count and weight argument.
+Forgetting signs gives an invariant ordered-monoid map
+\[
+ \pi:M\longrightarrow N,
+ \qquad \pi(a_n^\eps)=a_n,\quad
+ \pi(b_n^\eps)=b_n.
+\]
+Its extension
+\begin{equation}\hypertarget{eq:comparison-extension}{}\label{eq:comparison-extension}
+ F=\I(\pi):S\longrightarrow\I(N)
+\end{equation}
+is an invariant $\Cu$-morphism and therefore factors through an
+order-preserving map $\overline F:S/G\to\I(N)$.
+
+\begin{lemma}\hypertarget{lem:bounded-word}{}\label{lem:bounded-word}
+If $v\in N$, $u_n\le v$, and $\cnt(v)\le(1,1)$, then
+$v=u_k$ for some $k\ge n$.
+
+In $M$, a word of count $(1,1)$ can make at most one nontrivial
+move without increasing either count. Such a move starts with
+an equal-level pair of equal signs, and ends with an equal-level
+pair of opposite signs at the next level.
+\end{lemma}
+
+\begin{proof}
+Starting at count $(1,1)$, a move that adjoins a nonzero word
+would exceed the permitted count and could never be undone.
+In $N$, the only available moves are therefore
+$u_k\to u_{k+1}$, which proves the first assertion. In $M$,
+the only available move is \eqref{eq:rewrite}; its output has
+opposite signs, so no further rewrite is possible. A pair at
+different levels has no available rewrite to begin with.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:no-lift}{}\label{lem:no-lift}
+There is no $x\in S$ such that
+\[
+ D(x)\le(1,1)
+ \quad\text{and}\quad
+ \down{u_n}\subseteq F(x)\text{ for every }n\ge1.
+\]
+\end{lemma}
+
+\begin{proof}
+Represent $x$ by an interval $J\subseteq M$. Every word in $J$
+has count at most $(1,1)$. The condition $u_n\in F(J)$ yields
+$m_n\in J$ with $u_n\le\pi(m_n)$. By
+Lemma~\ref{lem:bounded-word}, $m_n$ is an equal-level pair at
+some level $k_n\ge n$.
+
+Fix one equal-level pair $m\in J$, of level $k$. Choose $n>k+1$.
+Directedness gives a common upper bound $r\in J$ of $m$ and
+$m_n$. Its count is $(1,1)$. By
+Lemma~\ref{lem:bounded-word}, the only possible such upper
+bounds of $m$ are $m$ itself and, when its signs agree, its
+single successor at level $k+1$. Neither can dominate a pair of
+level at least $n>k+1$. This contradiction proves the claim.
+\end{proof}
+
+\section{An increasing sequence with no supremum}
+
+We now prove Theorem~\ref{thm:main} directly, without needing to
+identify the entire completion of the quotient.
+
+For a word $m\in M$, write $[m]$ for the class of $\down m$ in
+$S/G$. Since the dynamical preorder is additive and identifies
+each generator with its sign flip, the two signs of every atom
+may be changed independently when computing this quotient class.
+In particular,
+\[
+ c_n:=[a_n^0+b_n^0]=[a_n^\eps+b_n^\delta]
+ \qquad(\eps,\delta\in\{0,1\}).
+\]
+Relation~\eqref{eq:rewrite} gives $c_n\le c_{n+1}$.
+
+Let $\eps_n$ denote $n-1$ modulo two, and define
+\begin{align}
+ P_n&=a_n^{\eps_n}+b_n^{\eps_n}
+          +\sum_{j=2}^n a_j^{\eps_{j-1}},\hypertarget{eq:Pn}{}\label{eq:Pn}\\
+ Q_n&=a_n^0+b_n^0+\sum_{j=2}^n b_j^1.
+          \hypertarget{eq:Qn}{}\label{eq:Qn}
+\end{align}
+Both are increasing sequences in $M$. To obtain $P_{n+1}$ from
+$P_n$, apply \eqref{eq:rewrite} to the aligned pair at level $n$
+and then adjoin $a_{n+1}^{\eps_{n+1}}$. To obtain $Q_{n+1}$,
+rewrite $a_n^0+b_n^0$ and then adjoin $b_{n+1}^0$.
+Their counts are
+\[
+ \cnt(P_n)=(n,1),\qquad \cnt(Q_n)=(1,n).
+\]
+The intervals
+\[
+ P=\bigcup_n\down{P_n},\qquad
+ Q=\bigcup_n\down{Q_n}
+\]
+belong to $S$. Let $p$ and $q$ be their classes in $S/G$.
+The displayed aligned pairs in \eqref{eq:Pn} and
+\eqref{eq:Qn} show that both $p$ and $q$ are upper bounds for
+$(c_n)$. Moreover,
+\begin{equation}\hypertarget{eq:two-counts}{}\label{eq:two-counts}
+ \overline D(p)=(\infty,1),\qquad
+ \overline D(q)=(1,\infty).
+\end{equation}
+
+Suppose that $(c_n)$ had a supremum $r$ in $S/G$. Then $r\le p,q$,
+and applying \eqref{eq:two-counts} gives
+$\overline D(r)\le(1,1)$. Choose $x\in S$ representing $r$.
+For every $n$, the comparison $c_n\le r$, followed by the
+order-preserving map $\overline F$, gives
+\[
+ \down{u_n}=\overline F(c_n)\subseteq F(x).
+\]
+Since $D(x)=\overline D(r)\le(1,1)$, this contradicts
+Lemma~\ref{lem:no-lift}. The sequence has no supremum, completing
+the proof of Theorem~\ref{thm:main}.
+
+\begin{remark}
+The two upper bounds are essential to the direct argument. Merely
+showing that $\bigcup_n\down{u_n}$ is absent from $F(S)$ would
+not, without an additional completion argument, rule out a larger
+least upper bound inside that image. The count constraints imposed
+by $p$ and $q$ exclude every such candidate.
+\end{remark}
+
+\section{The exact quotient and its completion}
+
+The following description applies to arbitrary algebraic
+$\Cu$-semigroups and arbitrary acting groups. No finiteness,
+refinement, cancellation, or (O5) assumption is needed in this
+section.
+
+Let $M$ be a positively ordered monoid with a group action. Write
+$\sqsubseteq_G$ for the least additive preorder on $M$ containing
+the original order and all relations $m\sim gm$. Let $N_G$ be its
+antisymmetrization, and let $\pi_G:M\to N_G$ be the natural map.
+This compact-monoid construction involves only finite additive
+and transitive consequences; it does not impose the left-closure
+operation in \eqref{eq:leftclosure}. Put
+\[
+ S=\I(M),\qquad F_G=\I(\pi_G):S\to\I(N_G).
+\]
+
+\begin{proposition}\hypertarget{prop:exact-image}{}\label{prop:exact-image}
+For $x,y\in S$ one has
+\begin{equation}\hypertarget{eq:kernel}{}\label{eq:kernel}
+ x\le_G y\quad\Longleftrightarrow\quad F_G(x)\subseteq F_G(y).
+\end{equation}
+The induced map
+\[
+ E:S/G\longrightarrow\I(N_G)
+\]
+is an order embedding whose image is $F_G(S)$. It identifies the
+quotient auxiliary relation with the restriction of $\ll$ in
+$\I(N_G)$. Its extension to the $\Cu$-completion is an
+isomorphism
+\begin{equation}\hypertarget{eq:completion}{}\label{eq:completion}
+ \gamma(S/G)\cong\I(N_G).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The map $F_G$ is invariant, so the forward implication in
+\eqref{eq:kernel} follows from the defining property of
+$\le_G$. For the reverse, assume $F_G(x)\subseteq F_G(y)$,
+and let $m\in M$ be compact with $m\le x$, using the principal
+embedding of $M$. There is $n\in M$, $n\le y$, such that
+$\pi_G(m)\le\pi_G(n)$. By definition this means
+$m\sqsubseteq_G n$. Every finite relation defining
+$\sqsubseteq_G$ also holds for $\le_G$, hence
+$m\le_G n\le_G y$. Every $x'\ll x$ is below a compact such $m$.
+Equation~\eqref{eq:leftclosure} gives $x\le_G y$.
+This proves the order-embedding assertion.
+
+Suppose $[x]\prec_G[y]$. By \eqref{eq:quotient-aux}, there is
+$y'\ll y$ with $x\le_G y'$. Then
+$F_G(x)\le F_G(y')\ll F_G(y)$. Conversely, if
+$F_G(x)\ll F_G(y)$, formula~\eqref{eq:interval-wb} gives
+$v\in N_G$ with
+\[
+ F_G(x)\subseteq\down v\subseteq F_G(y).
+\]
+There is a compact $m\le y$ with $v\le\pi_G(m)$.
+Thus $F_G(x)\subseteq F_G(m)$, so $x\le_G m$ by
+\eqref{eq:kernel}. Since $m\ll y$,
+$[x]\prec_G[y]$ follows.
+
+The image of $E$ contains every principal interval of $N_G$:
+choose a lift in $M$ of its generator. These principal intervals
+generate $\I(N_G)$ by increasing suprema. For completeness,
+the extension in \eqref{eq:completion} can be checked directly
+using the sequential construction of $\gamma$. Send a
+$\prec_G$-increasing sequence $(t_i)$ to $\sup_iE(t_i)$.
+If its image is dominated by the image of $(s_j)$, then for each
+$i$ the relation
+\[
+ E(t_i)\ll E(t_{i+1})\le\sup_jE(s_j)
+\]
+gives $E(t_i)\le E(s_j)$ for some $j$, and therefore
+$E(t_i)\ll E(s_{j+1})$. Auxiliary-relation reflection gives
+$t_i\prec_G s_{j+1}$, exactly the comparison needed in the
+completion. This proves that the extension is order-reflecting.
+It is surjective because every interval in $N_G$ has an
+increasing principal approximation. The formulas for addition
+show that it is a $\Cu$-isomorphism.
+\end{proof}
+
+In the example of Section~3, $N_G$ is exactly the monoid $N$ in
+\eqref{eq:unsigned}. Indeed, orbit relations identify the two
+versions of each generator, and \eqref{eq:rewrite} becomes
+$u_n\le u_{n+1}$. Conversely, all comparisons in $N$ lift to
+finite original comparisons and separate sign changes of atoms.
+Thus the missing interval
+\[
+ I_\infty=\bigcup_n\down{u_n}
+\]
+is explicitly an element of $\gamma(S/G)\setminus(S/G)$.
+Lemma~\ref{lem:no-lift} proves its absence from $F_G(S)$.
+
+\section{Algebraic order makes the quotient complete}
+
+Recall that a positively ordered monoid $M$ is algebraically
+ordered when $x\le y$ is equivalent to the existence of
+$z\in M$ with $x+z=y$.
+
+\begin{lemma}\hypertarget{lem:compact-algebraic}{}\label{lem:compact-algebraic}
+If $M$ is algebraically ordered, then its compact dynamical
+quotient $N_G$ is algebraically ordered.
+\end{lemma}
+
+\begin{proof}
+Let $\sim$ be the ordinary monoid congruence generated by
+$m\sim gm$. On $M$, define
+\[
+ m\trianglelefteq n
+ \quad\Longleftrightarrow\quad
+ m+c\sim n\text{ for some }c\in M.
+\]
+It is an additive preorder containing the original algebraic
+order and the orbit relations. Conversely, any additive
+preorder containing those relations contains both directions of
+$\sim$, and therefore contains $\trianglelefteq$. Hence
+$\trianglelefteq$ is precisely $\sqsubseteq_G$.
+After antisymmetrization, $\pi_G(m)\le\pi_G(n)$ therefore gives
+$\pi_G(m)+\pi_G(c)=\pi_G(n)$ for some $c\in M$.
+This is algebraic order on $N_G$.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:positive}{}\label{thm:positive}
+Let $M$ be a positively ordered monoid with a group action.
+If its compact dynamical quotient $N_G$ is algebraically
+ordered, then
+\[
+ \I(M)/G\cong\I(N_G)
+\]
+as $\W$-semigroups, and the left-hand side is an algebraic
+$\Cu$-semigroup. In particular this holds whenever $M$ is
+algebraically ordered.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:exact-image}, it is enough to show that
+$F_G=\I(\pi_G)$ is surjective. Let
+$I=\bigcup_n\down{v_n}$ in $\I(N_G)$, where $(v_n)$ is
+increasing. Choose $m_1\in M$ with $\pi_G(m_1)=v_1$.
+For every $n$, algebraic order gives $w_n\in N_G$ with
+$v_n+w_n=v_{n+1}$. Choose $z_n\in M$ lifting $w_n$ and set
+\[
+ m_{n+1}=m_n+z_n.
+\]
+Then $(m_n)$ is increasing in $M$, and induction gives
+$\pi_G(m_n)=v_n$. Consequently
+\[
+ F_G\left(\bigcup_n\down{m_n}\right)
+   =\bigcup_n\down{v_n}=I.
+\]
+Surjectivity and the auxiliary-relation identification in
+Proposition~\ref{prop:exact-image} prove the result. The last
+assertion follows from Lemma~\ref{lem:compact-algebraic}.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:O5}{}\label{cor:O5}
+For every group action on an algebraic $\Cu$-semigroup $S$
+satisfying (O5), the dynamical quotient $S/G$ is an algebraic
+$\Cu$-semigroup. It is enough to assume the weaker
+almost-algebraic-order condition
+\begin{equation}\hypertarget{eq:weak-O5}{}\label{eq:weak-O5}
+ x'\ll x\le y\quad\Longrightarrow\quad
+ x'+z\le y\le x+z\text{ for some }z\in S.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $a,b\in S_c$ with $a\le b$. Applying
+\eqref{eq:weak-O5} with $x'=x=a$ and $y=b$ gives
+$a+z=b$. Since $S$ is algebraic, write
+$z=\sup_nz_n$ for an increasing sequence of compact elements.
+Compactness of $b$ gives $b\le a+z_n$ for some $n$, while
+$a+z_n\le b$. Thus $a+z_n=b$, proving that $S_c$ is
+algebraically ordered. Use
+\eqref{eq:algebraic-identification} and
+Theorem~\ref{thm:positive}.
+\end{proof}
+
+\begin{remark}
+The compact-complement principle underlying this corollary is
+standard; compare \cite[Remark~10.7]{GP}. No refinement or
+cancellation theorem is needed here. The substantive lifting
+point is that algebraic order in $N_G$ allows every increasing
+quotient chain to be lifted recursively by adjoining complements.
+Thus trying to repair the example by adding complement generators
+and making the compact order algebraic necessarily removes the
+incompleteness established in Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{proposition}\hypertarget{prop:not-O5}{}\label{prop:not-O5}
+The $\Cu$-semigroup in Theorem~\ref{thm:main} fails
+\eqref{eq:weak-O5}, and hence fails (O5). It is not isomorphic
+to $\Cu(A)$ for any $C^*$-algebra $A$.
+\end{proposition}
+
+\begin{proof}
+Consider the compact principal intervals corresponding to
+\[
+ a=a_1^0+b_1^0,
+ \qquad b=a_2^0+b_2^1.
+\]
+Their comparison is strict by the finite-move description:
+$a<b$. If \eqref{eq:weak-O5} held, compactness of $a$ would
+give $a+z=b$ for some $z\in S$. Applying $D$ gives
+$(1,1)+D(z)=(1,1)$, hence $D(z)=(0,0)$. The count map is
+faithful at zero: an interval of count $(0,0)$ contains only the
+zero word. Therefore $z=0$, contradicting $a\ne b$.
+Every $\Cu(A)$ satisfies (O5)
+\cite[Proposition~10.8]{GP}, which proves the final assertion.
+\end{proof}
+
+\begin{corollary}
+Let $A$ be a $C^*$-algebra for which $\Cu(A)$ is algebraic.
+For every group action on $\Cu(A)$, its dynamical quotient is
+already a $\Cu$-semigroup. In particular this holds for
+real-rank-zero $C^*$-algebras.
+\end{corollary}
+
+\begin{proof}
+Combine (O5) for $\Cu(A)$ with Corollary~\ref{cor:O5}.
+For real rank zero, every positive class is an increasing
+supremum of projection classes, so $\Cu(A)$ is algebraic.
+\end{proof}
+
+\section{Finite averaging when division preserves order}
+
+There is another elementary completeness criterion that does not
+require algebraicity or (O5). The divisibility assumption is stated
+as an order-theoretic isomorphism, rather than only existence and
+uniqueness of roots.
+
+\begin{proposition}\hypertarget{prop:averaging}{}\label{prop:averaging}
+Let a finite group $G$ of order $n$ act on a $\Cu$-semigroup
+$S$. Suppose multiplication by $n$ is a $\Cu$-automorphism of
+$S$, and write $\delta$ for its inverse. Then
+\[
+ E(x)=\delta\left(\sum_{g\in G}gx\right)
+\]
+is an invariant idempotent $\Cu$-morphism with image the fixed
+point set $S^G$. With its inherited order, addition, and
+increasing suprema, $S^G$ is a sub-$\Cu$-semigroup of $S$,
+and the map induced by $E$ gives
+\[
+ S/G\cong S^G.
+\]
+In particular the uncompleted dynamical quotient is a
+$\Cu$-semigroup.
+\end{proposition}
+
+\begin{proof}
+Multiplication by $n$ commutes with every automorphism of $S$,
+so its inverse $\delta$ does too. Finite sums of
+$\Cu$-morphisms are $\Cu$-morphisms by (O3) and (O4).
+Thus $E$ is a $\Cu$-morphism, and reindexing the sum proves
+both $E(gx)=E(x)$ and $gE(x)=E(x)$. For $y\in S^G$,
+$E(y)=\delta(ny)=y$. Hence $E$ is idempotent and its image is
+exactly $S^G$.
+
+We verify the inherited $\Cu$-structure. Increasing suprema of
+fixed points are fixed. If $y\in S^G$ and
+$x_1\ll x_2\ll\cdots$ has supremum $y$ in $S$, then
+$E(x_1)\ll E(x_2)\ll\cdots$ is an ambient rapidly increasing
+sequence of fixed points with supremum $y$. Moreover the
+intrinsic and ambient way-below relations agree on fixed
+points. Ambient compact containment implies intrinsic compact
+containment because fixed-point increasing suprema are ambient
+suprema. Conversely, if $z$ is intrinsically way below $y$,
+then $z\le E(x_k)\ll y$ for some $k$ in the preceding
+approximation, so $z\ll y$ in $S$. The remaining Cu axioms
+are inherited. Consequently both inclusion $S^G\hookrightarrow
+S$ and $E:S\to S^G$ are $\Cu$-morphisms.
+
+Let $q:S\to S/G$ denote the quotient map. Additivity, orbit
+invariance, and commutation of $\delta$ with the action give
+\[
+ q(E(x))
+ =\sum_{g\in G}q(\delta(gx))
+ =nq(\delta(x))
+ =q(n\delta(x))=q(x).
+\]
+The invariant map $E$ induces a $\W$-morphism
+$\overline E:S/G\to S^G$. The restriction of $q$ to $S^G$
+is a $\W$-morphism in the opposite direction. Their two
+composites are identities by the preceding equality and
+$E|_{S^G}=\mathrm{id}$. This proves the asserted isomorphism.
+\end{proof}
+
+For example, the hypothesis holds for a $\Cu$-semigroup equipped
+with an order-preserving scalar action by the nonnegative reals:
+multiplication by $1/n$ is an order-preserving inverse of
+multiplication by $n$, so the latter is an order isomorphism and
+hence a $\Cu$-isomorphism. Such examples need not be algebraic.
+Almost divisibility alone does not furnish the inverse required
+in Proposition~\ref{prop:averaging}.
+
+\section{Remaining scope}
+
+Theorem~\ref{thm:main} shows that the passage from the dynamical
+$\W$-quotient to its $\Cu$-completion is a genuine operation in
+the abstract category. The finite-group and algebraicity
+hypotheses alone do not eliminate it. Corollary~\ref{cor:O5}
+identifies a broad setting in which it is unnecessary.
+
+The counterexample in this paper fails (O5); that restriction
+belongs to this particular construction. The separate interval
+tensor-flip construction in \cite{IntervalCompletion} gives an
+incomplete raw quotient for an actual nonalgebraic $\Cu(A)$
+satisfying (O5) and (O6), with $A$ unital, separable, nuclear,
+stably finite and Jiang--Su stable and the involution outer.
+Thus completeness for arbitrary Cuntz semigroups of $C^*$-algebras
+also fails. Neither conclusion identifies a dynamical quotient
+with the Cuntz semigroup of an operator-algebraic crossed product;
+that is a separate reconstruction problem.
+
+\begin{thebibliography}{99}
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu, and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients of
+Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}.
+\href{https://eprints.gla.ac.uk/359618/1/359618.pdf}{Published open-access PDF}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), no.~1, 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+
+\bibitem{IntervalCompletion}
+\emph{Completing a pointwise tensor-flip Cuntz quotient},
+companion manuscript in this collection.
+\href{../interval-flip-dynamical-completion/main.pdf\#nameddest=thm:main}{The completed interval quotient and the missing raw supremum}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

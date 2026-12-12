@@ -1,0 +1,1326 @@
+\documentclass[11pt,a4paper]{article}
+
+
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Product subgroups in multiplier K-theory at constant tracial scale},pdfsubject={Finite coefficients, common bundle cores, and noncontinuous scale}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Her}{Her}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\triv}{\theta}
+\newcommand{\aprt}{\hyperref[ref:aprt]{[APRT]}}
+\newcommand{\blackadar}{\hyperref[ref:blackadar]{[B]}}
+\newcommand{\cei}{\hyperref[ref:cei]{[CEI]}}
+\newcommand{\eht}{\hyperref[ref:eht]{[EHT]}}
+\newcommand{\gp}{\hyperref[ref:gp]{[GP]}}
+\newcommand{\hatcher}{\hyperref[ref:hatcher]{[H]}}
+\newcommand{\rordam}{\hyperref[ref:rordam]{[R]}}
+\newcommand{\tv}{\hyperref[ref:tv]{[TV]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Product subgroups in multiplier $K$-theory\newline
+at constant tracial scale\newline
+\large Finite coefficients, common bundle cores, and noncontinuous scale}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+For every sequence of integers $m_n\geq2$, we construct a full
+hereditary algebra $B$ in a simple unital diagonal AH algebra
+with cube spectra such that
+$\prod_{n\geq1}\Z/m_n$ embeds in $K_0(\M(B))$.
+The algebra $B$ is simple, separable, nuclear, stably finite,
+and of stable rank one. It has $K_0(B)=\Q$, $K_1(B)=0$,
+and constant finite tracial scale, but its scale is not
+continuous and it has no projection approximate identity.
+Choosing $m_n=n+1$ gives
+$K_*(B;\Z/n)=0$ and $K_1(\M(B);\Z/n)\ne0$ for every $n\geq2$.
+We first prove the order-two case using the complexified
+tautological line over $\R P^2$. Projective-unitary line bundles
+give arbitrary finite orders. Supersoft infima make the tracial
+rank constant while preserving the multiplier torsion.
+A nested system of common bundle cores then makes the
+block-diagonal product homomorphism injective.
+A separate Chern-class argument proves that no integer
+amplification of the local capped baseline meets its matching
+compact bound. Thus these examples do not produce a
+noncanonical Jiang--Su Cuntz-semigroup morphism.
+The product subgroup has no nonzero divisible subgroup,
+and no quotient by finite-support classes is asserted.
+\end{abstract}
+
+
+\section{Statement and conventions}
+
+For a tracial state $\tau$ on a unital algebra $A$, write
+$d_\tau$ for its lower semicontinuous dimension function on $\Cu(A)$,
+and write $\widehat x(\tau)=d_\tau(x)$.
+All traces are normalized at $1_A$.
+When $V(A)=\Q_+$, let $q_s$ denote the compact projection class of
+normalized rank $s\in\Q_+$, and put
+\[
+ \beta_t=\sup_{s\in\Q,\,0\leq s<t}q_s\qquad(t>0).
+\]
+The supremum can be taken over any increasing rational sequence
+converging to $t$. The symbol $\sigma_t$ will denote the supersoft
+class of constant rank $t$ from \aprt.
+
+\begin{theorem}\hypertarget{thm:product}{}\label{thm:product}
+For every sequence $(m_n)_{n\geq1}$ of integers at least two,
+there are a simple, separable, unital, nuclear, stably finite
+diagonal cube AH algebra $A$ of stable rank one, and a full
+hereditary subalgebra $B\subset A$, such that
+\[
+ V(A)=\Q_+,\qquad K_0(B)=K_0(A)=\Q,\qquad
+ K_1(B)=K_1(A)=0,
+\]
+and
+\[
+ \prod_{n\geq1}\Z/m_n\ \hookrightarrow K_0(\M(B)).
+\]
+The scale of $B$ has constant rank $1/2$ on the normalized
+traces of $A$, but is nonthin and noncontinuous.
+The algebra $B$ has no projection approximate identity.
+Its finite-coefficient K-groups vanish for every coefficient
+order. If $m_n=n+1$, then
+$K_1(\M(B);\Z/n)\ne0$ for every $n\geq2$.
+\end{theorem}
+
+The proof of this theorem is completed in
+Section~\ref{sec:product}. We first give a fully explicit
+order-two construction and analyze its compact-unit limitation.
+
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every integer $N\geq3$, there is a simple, separable, unital,
+nuclear, stably finite diagonal AH algebra $A$ with cube spectra,
+stable rank one, and
+\[
+ V(A)=\Q_+,\qquad K_0(A)=\Q,\qquad K_1(A)=0.
+\]
+Set $t=(N+1)/(2N)$. There are noncompact classes $c_0,c_1\in\Cu(A)$
+with
+\begin{equation}\hypertarget{eq:main-rank}{}\label{eq:main-rank}
+ \widehat c_0=\widehat c_1=t,\qquad
+ \beta_t<c_0\leq[1_A],\qquad 2c_1=2c_0,
+\end{equation}
+and, for every $k\geq0$ and every $m\geq1$,
+\begin{equation}\hypertarget{eq:main-obstructions}{}\label{eq:main-obstructions}
+ c_1+kc_0\not\leq(k+1)c_0,
+ \qquad mc_0\not\leq q_{mt}.
+\end{equation}
+The class $c_0$ does not have thin boundary.
+If $W$ represents $c_0$ and $B=\K_A(W)$, then $B$ can be realized
+as a hereditary subalgebra of $A$. It has the same simplicity,
+separability, nuclearity, stable finiteness, and stable rank one
+properties, and
+\begin{equation}\hypertarget{eq:main-k}{}\label{eq:main-k}
+ K_0(B)=\Q,\quad K_1(B)=0,\quad
+ \Z/2\hookrightarrow K_0(\M(B)).
+\end{equation}
+Its tracial scale, measured using the normalized traces of $A$, is
+the constant $t$. It has neither continuous scale nor a projection
+approximate identity. Moreover,
+\begin{equation}\hypertarget{eq:main-coeff}{}\label{eq:main-coeff}
+ K_*(B;\Z/n)=0\quad(n\geq2),\qquad
+ K_1(\M(B);\Z/2)\ne0.
+\end{equation}
+The algebra $A$ fails strict comparison and is not $\J$-stable.
+\end{theorem}
+
+Thin boundary means $x\ll x+z$ for every nonzero $z\in\Cu(A)$,
+as in \tv, Definition~6.3.
+Constant tracial scale is a statement about the numerical function
+$\widehat c_0$. Continuous scale is the stronger tail-comparison
+condition recalled in Section~\ref{sec:nonthin}; the theorem separates
+them.
+
+The bundle identity, elementary Chern-class calculation, Hilbert-module
+realization of $\Cu$, and supersoft machinery are standard ingredients.
+The assertions proved here concern their combination in the specified
+diagonal system. In particular, the paper does not claim a second
+unit-preserving map $\Cu(\J)\to\Cu(A)$ in \gp, Problem~16.3.
+
+\section{The cube system and surviving point traces}
+
+Let $X_0=[0,1]^6$, and fix $N\geq3$. For $i\geq1$, set
+\[
+ n_i=i(i+2),\qquad
+ C_i=\prod_{j=1}^i n_j,\qquad
+ Q_i=\prod_{j=1}^i(n_j+1),
+ \qquad C_0=Q_0=1.
+\]
+Then
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ Q_i=((i+1)!)^2,\qquad
+ \theta_i:=C_i/Q_i=\frac{i+2}{2(i+1)},\qquad
+ \theta:=\lim_i\theta_i=\frac12.
+\end{equation}
+Put $X_i=X_0^{C_i}$, $r_i=NQ_i$, and
+$A_i=M_{r_i}(C(X_i))$. Using $X_i=X_{i-1}^{n_i}$,
+define
+\[
+ \phi_{i-1,i}(a)=\operatorname{diag}
+ \bigl(a\circ\pi_1,\ldots,a\circ\pi_{n_i},a(\xi_i)\bigr),
+\]
+where the $\pi_j$ are the independent coordinate projections and
+$\xi_i\in X_{i-1}$ is a point to be chosen.
+
+Choose a smooth embedded copy $Y$ of $\R P^2$ in a small ball in the
+interior of $X_0$. Such an embedding can be obtained from
+$[v]\mapsto vv^{\mathsf T}-\tfrac13 1$ in the five-dimensional space
+of traceless symmetric real $3\times3$ matrices, followed by scaling
+and translation. All seed coordinates of every $\xi_i$ are chosen
+in $X_0\setminus Y$. This dense-set restriction is compatible with
+simplicity. Indeed, enumerate countable bases of all the $X_j$.
+At successive later stages choose $\xi_i$ so that a coordinate image
+meets the next prescribed basic open set. For every nonzero positive
+$a\in A_j$, some later image then has a nonzero constant block at
+every fiber, and is full in that homogeneous algebra. The standard
+ideal argument proves that
+\[
+ A=\varinjlim(A_i,\phi_{i-1,i})
+\]
+is simple. Each connecting map is injective because it contains
+coordinate maps.
+
+The algebra is separable and nuclear. Tracial states exist by compactness
+of the finite-stage trace spaces; simplicity makes every such trace
+faithful, so $A$ is stably finite. Stable rank one follows from
+\eht, Theorem~4.1. Contractibility of the cubes and lifting of
+projections to a finite stage give
+\begin{equation}\hypertarget{eq:v}{}\label{eq:v}
+ V(A)=\bigcup_i r_i^{-1}\N_0=\Q_+,
+ \qquad K_0(A)=\Q,\qquad K_1(A)=0.
+\end{equation}
+In particular, projections in the limit are classified by their
+normalized rank.
+
+The composite $\phi_{0,i}$ has exactly $C_i$ independent coordinate
+branches and $Q_i-C_i$ constant branches. Let $\Lambda_i$ be the
+multiset of points in $X_0$ in those constant branches and put
+\[
+ \nu_i=Q_i^{-1}\sum_{x\in\Lambda_i}\delta_x.
+\]
+Every old constant branch is replicated $n_{i+1}+1$ times at the
+next step, so its normalized mass is unchanged. New constant branches
+add a positive measure. Therefore
+\begin{equation}\hypertarget{eq:nu}{}\label{eq:nu}
+ \nu_i\uparrow\nu,\qquad
+ \nu(X_0)=1-\theta,\qquad
+ \|\nu-\nu_i\|=\theta_i-\theta.
+\end{equation}
+Every point in every $\Lambda_i$ lies outside $Y$.
+For any continuous nonnegative $f$ on $X_0$,
+\begin{equation}\hypertarget{eq:smallband}{}\label{eq:smallband}
+ \nu(\{0<f\leq\eps\})\longrightarrow0
+ \quad\text{as }\eps\downarrow0.
+\end{equation}
+This follows from continuity from above of a finite measure, since
+the indicated sets decrease to the empty set.
+
+\begin{lemma}\hypertarget{lem:surviving}{}\label{lem:surviving}
+For every $x\in X_0$, there is a tracial state on $A$ whose
+restriction to $A_0$ is integration against $\theta\delta_x+\nu$,
+with normalized matrix trace. More generally, for a fixed stage $i$
+and $x\in X_i$, there is a limit trace whose stage-$i$ measure has
+an atom of mass
+\[
+ \eta_i=\theta/\theta_i
+\]
+at $x$. Consequently, if $v$ is a positive matrix field from stage
+$i$ whose limit class satisfies $\widehat{[v]}\leq M$, then
+\begin{equation}\hypertarget{eq:fiberbound}{}\label{eq:fiberbound}
+ \frac{\rank v(x)}{r_i}\leq\frac{M}{\eta_i}
+ \quad(x\in X_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a later stage evaluate at the point whose independent coordinate
+blocks all equal $x$. The restriction to the starting stage is the
+surviving coordinate mass times its point trace, plus the same
+constant-branch measure, independent of $x$. Take a weak-star
+cluster point of the restricted traces on each fixed stage and a
+diagonal subsequence. The compatible limits define a trace on $A$.
+The measure calculation is \eqref{eq:nu}, or its tail version.
+The normalized rank contribution of the atom alone gives
+\eqref{eq:fiberbound}.
+\end{proof}
+
+\section{The tautological line and a tubular congruence}
+
+Let $U$ be a tubular neighborhood of $Y$, with retraction
+$\rho:U\to Y$. Choose a continuous function $f:X_0\to[0,1]$
+with support compactly contained in $U$ and $f^{-1}(1)=Y$.
+Let $L$ be the complexification of the tautological real line over
+$Y=\R P^2$. The projection $p_L([v])$ onto $\C v\subset\C^3$
+embeds it in a trivial rank-three bundle. We use the same notation
+for its pullback to $U$ and its inclusion in $M_N$.
+
+Complex rank-two bundles on a two-dimensional CW complex are classified
+by the first Chern class. Since $2c_1(L)=0$,
+\begin{equation}\hypertarget{eq:doubleline}{}\label{eq:doubleline}
+ L\oplus L\cong\triv^2.
+\end{equation}
+These are the standard low-dimensional classification and Chern-class
+facts; see \hatcher. If $a$ generates
+$H^1(Y;\F_2)$, the mod-two first Chern class of $L$ is
+\begin{equation}\hypertarget{eq:h}{}\label{eq:h}
+ h=a^2\ne0,\qquad h^2=0.
+\end{equation}
+On $Y^C$, field K\"unneth gives $h_1\cdots h_C\ne0$.
+
+Define upper fields
+\begin{equation}\hypertarget{eq:upper}{}\label{eq:upper}
+ a_0=fe_{11},\qquad a_1=fp_L
+\end{equation}
+on $U$, extended by zero. Define lower fields
+\begin{equation}\hypertarget{eq:lower}{}\label{eq:lower}
+ b_0=1_N-f(1_N-e_{11}),\qquad
+ b_1=1_N-f(1_N-p_L)
+\end{equation}
+on $U$, extended by $1_N$ outside $U$.
+All are continuous positive fields in $A_0$.
+Let $x_j=[a_j]$ and $y_j=[b_j]$ denote their limit Cu classes.
+
+\begin{lemma}\hypertarget{lem:bundleidentities}{}\label{lem:bundleidentities}
+In $\Cu(A)$ one has $2x_1=2x_0$ and $2y_1=2y_0$.
+\end{lemma}
+
+\begin{proof}
+For the upper fields, pull the isomorphism
+\eqref{eq:doubleline} to $U$, realize it by a partial isometry,
+and multiply by $f^{1/2}$. Extension by zero implements Cuntz
+equivalence of the doubled fields.
+
+For the lower fields, the doubled range bundles are isomorphic.
+Their complementary bundles have rank $2N-2$ and first Chern class
+zero, so they too are isomorphic over the two-dimensional $Y$.
+Thus there is a unitary $u:Y\to U(2N)$ conjugating
+$p_L\oplus p_L$ to $e_{11}\oplus e_{11}$.
+The unitary $u\oplus u^*$ has an explicit nullhomotopy: with the
+usual scalar block rotation $R_s$, the path
+\[
+ \operatorname{diag}(u,1)R_s
+ \operatorname{diag}(1,u^*)R_s^*,\qquad 0\leq s\leq\pi/2,
+\]
+starts at $u\oplus u^*$ and ends at the identity.
+Use this homotopy and the tubular retraction to extend a unitary
+$V$ over $X_0$, equal to $u\oplus u^*$ on a neighborhood of $Y$
+and equal to the identity off $U$.
+
+Put $B_j=b_j\oplus b_j\oplus1_{2N}$ and $C=VB_1V^*$.
+The fields $C$ and $B_0$ agree near $Y$. Away from a smaller
+neighborhood of $Y$, both have a uniform positive lower spectral
+bound, because $f<1$ there. Define $w=1$ on an agreement
+neighborhood and $w=B_0^{-1/2}C^{1/2}$ on its complement.
+Since the two formulas agree near their common boundary, $w$ is
+continuous and invertible, and $w^*B_0w=C$.
+It follows that
+\[
+ 2y_1+[1_{2N}]=2y_0+[1_{2N}].
+\]
+Compact cancellation in $\Cu(A)$, a consequence of stable rank one,
+gives the second equality.
+\end{proof}
+
+\section{An uncapped multiplier class}
+
+The following elementary calculation records the original torsion
+obstruction and the role of small positive point-evaluation bands.
+
+\begin{proposition}\hypertarget{prop:uppernoncancel}{}\label{prop:uppernoncancel}
+For every integer $k\geq0$,
+\[
+ x_1+kx_0\not\leq(k+1)x_0.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $0<\eps<1$ with
+\[
+ (k+1)\nu(\{0<f\leq\eps\})<\theta.
+\]
+If the comparison held, finite-stage reflection of a fixed positive
+cutoff would give, at some stage $i$,
+\[
+ \bigl(\phi_{0,i}(a_1\oplus a_0^{\oplus k})-\eps\bigr)_+
+ \precsim\phi_{0,i}(a_0^{\oplus(k+1)}).
+\]
+Restrict to $Y^{C_i}\subset X_i$. The left support bundle contains
+$\bigoplus_{j=1}^{C_i}L_j$, with all remaining summands trivial.
+The right support bundle is trivial. Both have constant rank on
+this compact core, with positive spectra bounded away from zero
+on their supports. The rank difference is
+\[
+ d_i=(k+1)\#\{x\in\Lambda_i:0<f(x)\leq\eps\}<C_i,
+\]
+by \eqref{eq:nu}. Projection comparison gives an actual complementary
+bundle $G$ of rank $d_i$. But, modulo two,
+\[
+ c(G)=\prod_{j=1}^{C_i}(1+h_j)^{-1}
+     =\prod_{j=1}^{C_i}(1+h_j),
+ \qquad c_{C_i}(G)=h_1\cdots h_{C_i}\ne0.
+\]
+This contradicts $d_i<C_i$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:multiplier}{}\label{lem:multiplier}
+Let $A$ have stable rank one, and let $v_0,v_1\in\Cu(A)$ satisfy
+$2v_1=2v_0$ and
+$v_1+kv_0\not\leq(k+1)v_0$ for all $k\geq0$.
+If $W$ represents $v_0$ and $D=\K_A(W)$, then
+$K_0(\M(D))$ contains an element of exact order two.
+\end{lemma}
+
+\begin{proof}
+The stable-rank-one Hilbert-module theorem of \cei\ identifies
+equality in $\Cu(A)$ with isomorphism of countably generated
+Hilbert modules. Thus, for a module $W_1$ representing $v_1$,
+\[
+ W_1\oplus W_1\cong W\oplus W.
+\]
+Transporting the first summand gives a projection
+$P\in M_2(\mathcal L_A(W))=M_2(\M(D))$.
+The class $\delta=[P]-[1_{\M(D)}]$ satisfies $2\delta=0$.
+If $\delta=0$, the Grothendieck definition supplies a projection
+$Q\in M_k(\M(D))$ such that the range modules satisfy
+$W_1\oplus V\cong W\oplus V$, where $V=\operatorname{ran}Q$.
+The complement $1_k-Q$ has range $V'$ with
+$V\oplus V'\cong W^{\oplus k}$. Adding $V'$ gives
+$W_1\oplus W^{\oplus k}\cong W^{\oplus(k+1)}$, contrary
+to the assumed comparison obstruction. No noncompact summand or
+multiplier projection was cancelled.
+\end{proof}
+
+Applying Lemma~\ref{lem:multiplier} to $x_0,x_1$ already gives
+a multiplier class of order two. That hereditary algebra has
+nonconstant, discontinuous tracial scale:
+\[
+ \widehat x_0(\tau)=\frac1N\mu_\tau(\{f>0\}).
+\]
+Surviving point traces give distinct values inside and outside
+$\{f>0\}$. For discontinuity, choose points in that open set
+converging to a boundary point outside it and take a weak-star
+cluster point of corresponding surviving traces. Its first-stage
+measure is the limiting point measure, and its scale value drops
+by $\theta/N$. This argument does not assume a continuous choice
+of the surviving traces. The next construction makes the rank
+constant while retaining the multiplier obstruction.
+
+\section{Supersoft normalization and persistent torsion}
+
+We use \aprt, Theorem~3.8 and Theorem~6.12, for distributive
+infima and rank preservation, and Definition~7.3,
+Proposition~7.4(ii), Theorem~8.4, and Corollary~8.5 for supersoft
+classes. Their numbering here refers to the indicated arXiv
+version. In particular,
+\begin{equation}\hypertarget{eq:supersoft}{}\label{eq:supersoft}
+ \widehat{\sigma_s}=s,\qquad
+ \sigma_s+x=\alpha(s\widehat{[1_A]}+\widehat x),\qquad
+ \widehat x\leq(1-\eps)s\ \Longrightarrow\ x\leq\sigma_s.
+\end{equation}
+These statements do not assert that $s\mapsto\sigma_s$ is an
+ambient Cu-morphism in this nonregular algebra.
+
+\begin{lemma}\hypertarget{lem:cap}{}\label{lem:cap}
+If $\widehat x\geq s$ and $\widehat y\geq t$, put
+$T_s(x)=\sigma_s\wedge x$. Then
+\[
+ \widehat{T_s(x)}=s,\qquad
+ T_s(x)+T_t(y)=T_{s+t}(x+y).
+\]
+\end{lemma}
+
+\begin{proof}
+The rank assertion follows from preservation of infima; here one
+rank function is the constant $s$ below $\widehat x$.
+Distribute the sum of the two infima. Its four terms are
+$\sigma_{s+t}$, $\sigma_s+y$, $x+\sigma_t$, and $x+y$.
+The middle terms dominate $\sigma_{s+t}$ by
+\eqref{eq:supersoft}, so they can be removed.
+\end{proof}
+
+Every point-evaluation block of $b_0$ or $b_1$ is invertible,
+whereas each coordinate block has rank at least one. Therefore
+the common minimum tracial rank of $y_0,y_1$ is
+\begin{equation}\hypertarget{eq:t}{}\label{eq:t}
+ t=1-\left(1-\frac1N\right)\theta=\frac{N+1}{2N}.
+\end{equation}
+It is attained at a surviving trace based at a point in $Y$.
+Define
+\[
+ c_j=\sigma_t\wedge y_j\qquad(j=0,1),\qquad
+ t_i=1-\left(1-\frac1N\right)\theta_i.
+\]
+Thus $t_i\uparrow t$, with $t_i<t$. Lemmas~\ref{lem:bundleidentities}
+and \ref{lem:cap} give
+\begin{equation}\hypertarget{eq:capdouble}{}\label{eq:capdouble}
+ \widehat c_0=\widehat c_1=t,\qquad 2c_1=2c_0.
+\end{equation}
+
+The coordinate trivial lines in $\phi_{0,i}(b_0)$, together with
+all its invertible point blocks, give a compact scalar submodule
+of normalized rank $t_i$. Consequently
+\begin{equation}\hypertarget{eq:baseline}{}\label{eq:baseline}
+ \beta_t\leq y_0,\qquad \beta_t\leq c_0.
+\end{equation}
+The second inequality uses $\beta_t\leq\sigma_t$, which follows
+from \eqref{eq:supersoft} and the defining supremum of $\beta_t$.
+
+For each stage $i$, choose a scalar cutoff $f'$ supported in $U$
+and equal to one on $Y$. In each coordinate block of
+$\phi_{0,i}(b_1)$, retain $f'p_L$. In each old point block,
+replace the invertible matrix by $1_N$. Call the resulting field
+$z_i$. Then
+\begin{equation}\hypertarget{eq:zi}{}\label{eq:zi}
+ [z_i]\leq y_1,\qquad \widehat{[z_i]}\leq t_i<t,\qquad
+ [z_i]\leq c_1.
+\end{equation}
+The first comparison holds block by block: $b_1$ is the identity
+on the range of $p_L$, and the point blocks are invertible.
+The last comparison follows from \eqref{eq:supersoft}.
+
+\begin{proposition}\hypertarget{prop:cappednoncancel}{}\label{prop:cappednoncancel}
+For every $k\geq0$,
+$c_1+kc_0\not\leq(k+1)c_0$.
+\end{proposition}
+
+\begin{proof}
+Choose $s\in\Q$ with $0<s<t$ and a stage $i$ at which $q_s$
+is represented, so late that
+\begin{equation}\hypertarget{eq:margin}{}\label{eq:margin}
+ N(\theta_i-\theta)+kN(t-s)<\theta.
+\end{equation}
+By \eqref{eq:baseline}--\eqref{eq:zi},
+$[z_i]+kq_s\leq c_1+kc_0$.
+If the asserted obstruction failed, this class would compare
+with $(k+1)y_0$. Reflect a cutoff with $0<\eps<1$ to a later
+stage $j$, and restrict to $Y^{C_j}$.
+The source support contains all $C_j$ tautological lines,
+$NQ_j(1-\theta_i)$ old trivial point ranks, and $kNsQ_j$
+scalar ranks. The old identity blocks survive every future branch;
+additional point blocks can only increase the source rank.
+The target support is trivial of rank
+$(k+1)(NQ_j-(N-1)C_j)$.
+Thus a complementary bundle would have rank at most
+\[
+ \begin{aligned}
+ Q_j\bigl(N(\theta_i-\theta_j)
+       +kN(t-s)+k(N-1)(\theta-\theta_j)\bigr)
+ &\leq Q_j\bigl(N(\theta_i-\theta)+kN(t-s)\bigr)\\
+ &<\theta Q_j\leq C_j.
+ \end{aligned}
+\]
+Its inverse top Chern class is $h_1\cdots h_{C_j}\ne0$, a
+contradiction. All comparisons on this core are comparisons of
+constant-rank support bundles, as in
+Proposition~\ref{prop:uppernoncancel}.
+\end{proof}
+
+\section{Every multiple of the baseline misses the compact bound}
+
+Choose a second embedded copy $Y'$ of $\R P^2$ in a small ball
+disjoint from $\supp f$. Let $g$ be supported in a tubular
+neighborhood of $Y'$ and equal to one on $Y'$, and let $L'$
+be its tautological complex line. On this neighborhood, $b_0=1_N$.
+At stage $i$, define $z'_i$ using $gp_{L'}$ in the coordinate
+blocks and $1_N$ in every old point block. Exactly as in
+\eqref{eq:zi},
+\begin{equation}\hypertarget{eq:ziprime}{}\label{eq:ziprime}
+ [z'_i]\leq y_0,\qquad
+ \widehat{[z'_i]}\leq t_i<t,\qquad [z'_i]\leq c_0.
+\end{equation}
+
+\begin{proposition}\hypertarget{prop:everymultiple}{}\label{prop:everymultiple}
+For every $m\geq1$, one has $mc_0\not\leq q_{mt}$.
+In particular, $c_0>\beta_t$.
+\end{proposition}
+
+\begin{proof}
+Choose $s<t$ rational and a stage $i$ at which $q_s$ is represented,
+so late that
+\[
+ N(\theta_i-\theta)+(m-1)N(t-s)<\theta.
+\]
+The source $[z'_i]+(m-1)q_s$ lies below $mc_0$.
+If it compared with $q_{mt}$, restrict a fixed-cutoff finite-stage
+comparison to $(Y')^{C_j}$. The source contains $C_j$ independent
+$L'$ summands, at least $NQ_j(1-\theta_i)$ old trivial ranks,
+and $(m-1)NsQ_j$ scalar ranks. The target is trivial of rank
+$mNtQ_j$. The complementary rank is at most
+\[
+ \begin{aligned}
+ Q_j\bigl(N(\theta_i-\theta)+\theta-\theta_j
+                    +(m-1)N(t-s)\bigr)
+ &\leq Q_j\bigl(N(\theta_i-\theta)+(m-1)N(t-s)\bigr)\\
+ &<C_j.
+ \end{aligned}
+\]
+Again the nonzero inverse top Chern class gives a contradiction.
+For $m=1$, combine this with $\beta_t\leq q_t$ and
+\eqref{eq:baseline} to obtain $\beta_t<c_0$.
+\end{proof}
+
+The same $m=1$ witness satisfies
+$\widehat{[z'_i]}\leq t_i<t=\widehat q_t$ but
+$[z'_i]\not\leq q_t$. Thus $A$ fails strict comparison.
+Since simple exact stably finite $\J$-stable algebras have strict
+comparison by \rordam, $A$ is not $\J$-stable.
+
+There is also a direct compact-bound obstruction for $c_1$:
+use $z_i$ instead of $z'_i$ in the $m=1$ proof to obtain
+\begin{equation}\hypertarget{eq:c1bound}{}\label{eq:c1bound}
+ c_1\not\leq q_t.
+\end{equation}
+This alone would not disqualify $c_1$ as a fractional value of a
+Jiang--Su ray, since the compact bound at an equal parameter is
+required only at integer parameters in the source. The stronger
+Proposition~\ref{prop:everymultiple} does disqualify this family.
+Indeed, if a unit-preserving ray had a value $c_1$ at parameter
+$t$, then its value at $2mt$ would be $2mc_0$.
+Choose $m$ so that $2mt$ is an integer. That value would have
+to lie below $q_{2mt}$, contrary to the proposition.
+The same argument applies to $c_0$ itself.
+
+\section{The constant-rank scale is not continuous}\hypertarget{sec:nonthin}{}\label{sec:nonthin}
+
+\begin{proposition}\hypertarget{prop:nonthin}{}\label{prop:nonthin}
+The class $c_0$ does not have thin boundary.
+\end{proposition}
+
+\begin{proof}
+Choose a fixed real number
+\[
+ 0<a<\min\{1-t,\theta/(8N)\},
+ \qquad \delta\in\Q\cap(0,a/8).
+\]
+Suppose that $c_0$ has thin boundary. Then
+$c_0\ll c_0+q_\delta$.
+Cu-continuity for the inductive limit gives a finite-stage positive
+matrix field $v$ whose limit class satisfies
+\[
+ c_0\leq[v]\leq c_0+q_\delta,\qquad
+ \widehat{[v]}\leq t+\delta.
+\]
+Push $v$ to a sufficiently late stage $j$.
+By Lemma~\ref{lem:surviving}, its maximum fiber rank $M_j$
+satisfies
+\[
+ M_j/r_j\leq(t+\delta)/\eta_j<t+a/4,\qquad
+ \eta_j=\theta/\theta_j\longrightarrow1.
+\]
+There is a nonempty open region in $X_j$ on which
+$\phi_{0,j}(b_0)$ is invertible: take all seed coordinates outside
+$\supp f$. Within this region choose a small ball on which $v$
+has constant rank and trivial support bundle. To do so, take a
+point of maximal rank on the open region, use lower
+semicontinuity to make the rank constant on a neighborhood, and
+then shrink to a ball. The support projection is continuous there.
+
+For $j$ large, choose integers $D,r\geq1$ with
+\[
+ D/r_j\longrightarrow a,\qquad r/r_j\longrightarrow t-a/8,
+\]
+so that
+\begin{equation}\hypertarget{eq:dimensions}{}\label{eq:dimensions}
+ r+D\leq r_j,\qquad 3D\leq\dim X_j,\qquad
+ \eta_j(r+D)>M_j,\qquad r/r_j<t.
+\end{equation}
+These simultaneous inequalities follow from the choice of $a$,
+$\dim X_j=6C_j$, $r_j=NQ_j$, and $\eta_j\to1$.
+Embed $Z=(S^2)^D$ in the selected ball using its standard product
+embedding in $\R^{3D}$. Let $L_Z$ be the tensor product of the
+Hopf lines from its factors, and put
+\[
+ E=\triv^{r-1}\oplus L_Z.
+\]
+A classifying map for $L_Z$ can be cellularly approximated into
+$\C P^D$, so $L_Z$ embeds in $\triv^{D+1}$ and $E$ embeds
+in $\triv^{r+D}\subset\triv^{r_j}$.
+Choose a tubular scalar cutoff equal to one on $Z$ and supported
+in the ball, and form the corresponding upper positive field $h$
+with support bundle $E$. Since $b_0$ is invertible there,
+$[h]\leq y_0$. Since $\widehat{[h]}\leq r/r_j<t$,
+\eqref{eq:supersoft} gives $[h]\leq\sigma_t$.
+Therefore $[h]\leq c_0\leq[v]$.
+
+Reflect a cutoff of $h$ with cutoff parameter less than one to a
+later stage. Write $C,Q$ for the numbers of coordinate and total
+branches from stage $j$ to that stage. Then $C/Q\geq\eta_j$.
+On the replicated core $Z^C$, the target support is trivial:
+its coordinate bundles lie in the chosen trivial support
+neighborhood of $v$, and its point blocks are constant.
+Its total rank is at most $M_jQ$.
+The source contains $C$ independent copies of $E$; extra point
+ranks are nonnegative. Hence an actual complementary bundle $G$
+would satisfy
+\[
+ \rank G\leq M_jQ-rC<DC,
+\]
+by \eqref{eq:dimensions}.
+If $h_1,\ldots,h_D$ are the integral degree-two generators on
+one copy of $Z$, then
+\[
+ [c(E)^{-1}]_{2D}
+ =(-1)^D D!\,h_1\cdots h_D\ne0.
+\]
+More explicitly, $c(E)=1+h_1+\cdots+h_D$, and the displayed
+coefficient is the degree-$2D$ term of its inverse.
+On $Z^C$, the product of these top inverse terms is the nonzero
+class $c_{DC}(G)$, since the cohomology is torsion free.
+This contradicts $\rank G<DC$.
+\end{proof}
+
+For completeness, a nonunital $\sigma$-unital simple algebra $D$
+has continuous scale if a normalized positive approximate identity
+$(e_n)$, with $e_{n+1}e_n=e_n$, has the following property:
+for every nonzero $b\in D_+$, all sufficiently late differences
+$e_m-e_n$, $m>n$, are Cuntz below $b$.
+This implies that its scale $v$ has thin boundary.
+Indeed, for nonzero $z\in\Cu(D)$ choose $0\ne[b]\ll z$.
+For a sufficiently late $n$,
+\[
+ v=\sup_m[e_m]\leq[e_n]+[b]\ll v+z.
+\]
+Here $[e_n]\ll v$ follows from normalization of the approximate
+identity. Thus Proposition~\ref{prop:nonthin} rules out continuous
+scale for the hereditary algebra associated to $c_0$.
+No equivalence between continuous numerical rank and continuous
+scale is being used.
+
+\section{Multiplier \texorpdfstring{$K$}{K}-theory and finite coefficients}
+
+Proposition~\ref{prop:everymultiple} and \eqref{eq:c1bound}
+show that $c_0,c_1$ are noncompact:
+a compact class of rank $t$ would be $q_t$ by \eqref{eq:v}.
+The stable-rank-one Hilbert-module description of \cei\ realizes
+$c_0\leq y_0\leq[1_A]$ by a closed Hilbert submodule $W$ of
+$A$. Consequently $B=\K_A(W)$ is a hereditary subalgebra of
+$A$. It is full because $A$ is simple and $W\ne0$.
+Thus $B$ is strongly Morita equivalent to $A$, and has all the
+regularity properties in Theorem~\ref{thm:main} that pass to
+hereditary algebras. In particular, stable finiteness also follows
+from the embedding of its unitization into $A$.
+Morita invariance gives $K_0(B)=\Q$ and $K_1(B)=0$.
+Lemma~\ref{lem:multiplier}, applied to \eqref{eq:capdouble} and
+Proposition~\ref{prop:cappednoncancel}, gives a nonzero class
+$\delta\in K_0(\M(B))$ with $2\delta=0$.
+
+The scale of $B$ is $c_0$, so its normalized tracial rank is
+constant $t$. Nevertheless it has no projection approximate
+identity. Such an increasing approximate identity would have
+scalar compact classes $q_{s_n}$ with $s_n\uparrow t$.
+Since the scale is noncompact, each $s_n<t$, and their Cu
+supremum would be $\beta_t$, contrary to $c_0>\beta_t$.
+The preceding section proves separately that the scale is not
+continuous.
+
+For any $C^*$-algebra $D$, the Bockstein coefficient sequence
+contains
+\[
+ K_i(D)\xrightarrow{\ n\ }K_i(D)
+ \longrightarrow K_i(D;\Z/n)
+ \longrightarrow K_{i-1}(D)\xrightarrow{\ n\ }K_{i-1}(D);
+\]
+see \blackadar\ for coefficient $K$-theory.
+Multiplication by $n$ on $\Q$ is bijective, so this sequence
+proves $K_*(B;\Z/n)=0$ for every $n\geq2$.
+For $D=\M(B)$ and $n=2$, it supplies a surjection
+\[
+ K_1(\M(B);\Z/2)\longrightarrow K_0(\M(B))[2].
+\]
+The target contains $\delta\ne0$. This proves
+\eqref{eq:main-coeff} and completes Theorem~\ref{thm:main}.
+
+\section{Projective-unitary blocks of arbitrary finite order}\hypertarget{sec:pu}{}\label{sec:pu}
+
+The order-two construction has an exact finite-order extension.
+The topological input is stronger than the existence of a torsion
+class in stable $K$-theory.
+
+\begin{lemma}\hypertarget{lem:pu}{}\label{lem:pu}
+Let $m\geq2$, let $Y=PU(m)=U(m)/S^1$, and let $L$ be the line
+associated to the central circle bundle. Then
+$mL\cong\triv^m$ as actual bundles.
+If $p^a$ is the exact $p$-power dividing $m$ and
+$h\in H^2(Y;\F_p)$ is the reduction of $c_1(L)$, then
+$h^d\ne0$ for $0\leq d<p^a$.
+For $0<\ell<m$, there are a prime $p$ and
+$d=p^{v_p(\ell)}<p^{v_p(m)}$ such that
+the inverse Chern series $(1+h)^{-\ell}$ has its first nonzero
+positive coefficient in degree $2d$.
+\end{lemma}
+
+\begin{proof}
+Use the convention $[u,z]=[u\lambda,\lambda^{-1}z]$ for the
+associated line. The map
+\[
+ [u,(z_1,\ldots,z_m)]\longmapsto u(z_1,\ldots,z_m)
+\]
+trivializes $mL$. In particular, $L$ embeds in $\triv^m$.
+
+Here is the precise cohomology input from
+\hyperref[ref:duan]{[D]}, Corollaries~5.4--5.5.
+Writing $\omega=c_1(L)$ up to sign, the subring it generates is
+\[
+ J_m(\omega)=
+ \Z[\omega]/\langle b_{m,k}\omega^k:1\leq k\leq m\rangle,
+ \qquad
+ b_{m,k}=\gcd\left\{\binom m1,\ldots,\binom mk\right\}.
+\]
+Corollary~5.4 identifies the full integral cohomology with the
+$E_3$ page of the maximal-torus spectral sequence, carrying its
+$\omega$ to this Euler class. Under that identification
+$J_m(\omega)=E_3^{*,0}$, so this subring is an additive direct
+summand. The splitting, and not merely the subring description,
+justifies the reduction modulo $p$ used below.
+
+For $k<p^a$,
+\[
+ v_p(b_{m,k})=a-\lfloor\log_p k\rfloor.
+\]
+This is also \hyperref[ref:duan]{[D]}, Lemma~2.1.
+Directly, for $1\leq j<p^a$,
+\[
+ \binom mj=\frac mj\binom{m-1}{j-1},
+\]
+and the second binomial coefficient is nonzero modulo $p$:
+the final $a$ base-$p$ digits of $m-1$ are all $p-1$.
+Taking the minimum valuation for $j\leq k$ gives the formula.
+Thus $\omega^d$, for $1\leq d<p^a$, is a generator of a cyclic
+summand whose order is divisible by $p$, and is not $p$-divisible
+in the full integral cohomology. The coefficient sequence
+injects $H^{2d}(Y;\Z)/p$ into $H^{2d}(Y;\F_p)$, proving
+$h^d\ne0$.
+
+For $\ell<m$, choose $p$ with
+$s=v_p(\ell)<a=v_p(m)$ and write $\ell=p^s u$, $p\nmid u$.
+In characteristic $p$,
+\[
+ (1+h)^{-\ell}=(1+h^{p^s})^{-u}.
+\]
+Its first positive coefficient is $-u h^{p^s}\ne0$.
+\end{proof}
+
+On $Y^C$, the inverse Chern class of the direct sum of $\ell$
+copies of each independent $L_j$ therefore has a nonzero
+component in multidegree $(2d,\ldots,2d)$, namely
+$(-u)^C h_1^d\cdots h_C^d$.
+Field K\"unneth proves nonvanishing even though $Y$ has odd
+cohomology.
+
+We need this block on a core which also retains earlier
+topological factors. The following form records the scope.
+
+\begin{proposition}\hypertarget{prop:generalblock}{}\label{prop:generalblock}
+Work at a stage $i_0$ of the cube system, with matrix size $R$
+and surviving coordinate proportion $\eta>0$. Suppose a compact
+core $K\subset X_{i_0}$ has a neighborhood retraction and is a
+product $PU(m)\times Z$ of finite CW complexes.
+Pull the line in Lemma~\ref{lem:pu} from its $PU(m)$ factor.
+Assume it embeds in $\triv^R$, that
+$m(R-1)\geq\dim K/2$, and that the future point branches
+avoid $K$. Choose a tubular scalar $f$ with $f^{-1}(1)=K$
+whose support leaves an open ball outside it, and define
+$b_0,b_1$ as in \eqref{eq:lower}, using this line.
+Put
+\[
+ t=1-(1-1/R)\eta,\qquad
+ c_j=\sigma_t\wedge[b_j]\quad(j=0,1).
+\]
+Then
+\[
+ \widehat c_0=\widehat c_1=t,\qquad
+ \beta_t\leq c_0,\qquad mc_1=mc_0.
+\]
+For every $0<\ell<m$ and $k\geq0$,
+\[
+ \ell c_1+kc_0\not\leq(\ell+k)c_0.
+\]
+The local multiplier difference has exact order $m$.
+The baseline $c_0$ is nonthin.
+\end{proposition}
+
+\begin{proof}
+The actual trivialization of $mL$ and the stable-range
+cancellation of its complementary bundle give a unitary
+conjugating the $m$-fold support projections on $K$.
+Lemma~\ref{lem:bundleidentities}'s tubular congruence and compact
+cancellation give $m[b_1]=m[b_0]$.
+The rank and cap arguments of Section~5 give the first assertions.
+
+Write $\eta_i\downarrow\eta$ for the coordinate proportions
+from this starting stage to later stages, and $C_i,Q_i$ for
+the corresponding branch counts. Given $\ell,k$, choose $p,d$
+from Lemma~\ref{lem:pu}. Choose $s<t$ rational and a stage
+$i$ representing $q_s$, so late that
+\[
+ \ell R(\eta_i-\eta)+kR(t-s)<d\eta.
+\]
+The upper-line field with all old identity point blocks,
+denoted $z_i$, lies below $c_1$ and has uniform rank
+$1-(1-1/R)\eta_i<t$.
+A comparison
+$\ell[z_i]+kq_s\leq(\ell+k)[b_0]$, after a fixed cutoff
+and restriction to a later $K^{C_j}$ core, would give a
+complement of rank at most
+\[
+ Q_j\bigl(\ell R(\eta_i-\eta)+kR(t-s)\bigr)<dC_j.
+\]
+Freeze all the $Z$ factors. The nonzero inverse Chern component
+from Lemma~\ref{lem:pu} then contradicts this rank bound.
+The multiplier argument of Lemma~\ref{lem:multiplier}, with
+$m$ in place of two, shows that no positive multiple below $m$
+kills the multiplier class. Thus its order is exactly $m$.
+
+The proof of Proposition~\ref{prop:nonthin} applies without
+change to a ball outside $\supp f$. Use a constant
+$0<a<\min\{1-t,\eta/(8R)\}$ and the stage-relative branch
+counts. The sphere product used there is independent of $K$.
+This proves nonthinness.
+\end{proof}
+
+For $K=PU(m)$, all hypotheses can be met in a sufficiently
+large cube and matrix algebra. Thus a separate hereditary
+example exists for every finite cyclic order. The next
+construction puts a whole product of such groups into one
+multiplier algebra.
+
+\section{A product subgroup in a single multiplier}\hypertarget{sec:product}{}\label{sec:product}
+
+\subsection*{Common cores and insertion stages}
+
+Use the matrix sizes and coordinate maps of Section~2 with
+$N=12$. Choose the point evaluations by the rule below.
+The homogeneous comparison estimate in
+\hyperref[ref:smooth]{[Toms09]}, Corollary~5.2, and the
+limit results in \hyperref[ref:brttw]{[BRTTW]},
+Propositions~3.2.3--3.2.4, give
+\begin{equation}\hypertarget{eq:product-radius}{}\label{eq:product-radius}
+ \operatorname{rc}(A)
+ \leq\lim_i\frac{6C_i-1}{2r_i}=\frac18.
+\end{equation}
+In particular, a class of constant normalized rank $1/2$
+is below $[1_A]$.
+
+Fix any sequence $m_n\geq2$. Let $Y_n=PU(m_n)$, let $L_n$
+be its central-circle line, and choose a smooth embedding of
+$Y_n$ in the interior of a cube of dimension $D_n$.
+Choose insertion stages $j_1<j_2<\cdots$ inductively.
+At stage $j_1$, use $D_1$ coordinates for $Y_1$, and leave
+all other coordinates free:
+\[
+ K_1=Y_1\times[0,1]^{F_1},\qquad F_1=6C_{j_1}-D_1.
+\]
+Suppose $K_{n-1}=H_{n-1}\times[0,1]^{F_{n-1}}$ has been
+constructed. At stage $j_n$, its pure coordinate replication is
+\[
+ H_{n-1}^{\,C_{j_n}/C_{j_{n-1}}}
+ \times[0,1]^{\,F_{n-1}C_{j_n}/C_{j_{n-1}}}.
+\]
+Use $D_n$ free coordinates for $Y_n$, retaining every old
+manifold factor, and set
+\begin{equation}\hypertarget{eq:core-recursion}{}\label{eq:core-recursion}
+ \begin{split}
+ H_n&=H_{n-1}^{\,C_{j_n}/C_{j_{n-1}}}\times Y_n,\\
+ F_n&=F_{n-1}C_{j_n}/C_{j_{n-1}}-D_n,\qquad
+ K_n=H_n\times[0,1]^{F_n}.
+ \end{split}
+\end{equation}
+Choose $j_n$ large enough that
+\begin{equation}\hypertarget{eq:free-coordinates}{}\label{eq:free-coordinates}
+ \frac{D_n}{6C_{j_n}}<2^{-n-2}.
+\end{equation}
+Then
+\[
+ \frac{F_n}{6C_{j_n}}
+ =1-\sum_{a\leq n}\frac{D_a}{6C_{j_a}}>\frac12.
+\]
+Thus unused coordinates remain at every step.
+
+These cores satisfy
+$K_n\subset K_a^{\,C_{j_n}/C_{j_a}}$ for $a<n$.
+More strongly, each earlier $Y_a$ is retained as a full
+independent factor, with exactly $C_{j_n}/C_{j_a}$ copies
+inside $K_n$. Fixing all other factors gives a copy of
+$Y_a^{\,C_{j_n}/C_{j_a}}$. This cohomological preservation
+is the reason for using common cores.
+
+Product tubular neighborhoods of the used manifold factors,
+times the unused cube, retract onto $K_n$.
+Choose $f_n$ with $f_n^{-1}(1)=K_n$ and support in such
+a relative neighborhood, depending only on the used coordinates.
+Pull $L_n$ from the new $Y_n$ factor to that neighborhood.
+At each stage, choose the point evaluation outside every
+coordinate pullback of every already inserted core.
+There are only finitely many such closed nowhere dense sets.
+Their dense open complement can meet the next basic-open-set
+requirement for simplicity. Every future point block of the
+corresponding lower fields is therefore invertible.
+
+\subsection*{The blocks and their total scale}
+
+Put $R_n=r_{j_n}$ and
+\[
+ \eta_n=\theta/\theta_{j_n}=\frac{j_n+1}{j_n+2},\qquad
+ t_n=1-(1-1/R_n)\eta_n
+     =\frac1{j_n+2}+\frac{\eta_n}{R_n}.
+\]
+Choose all insertion stages sufficiently late to satisfy
+$R_n\geq m_n$ and
+$m_n(R_n-1)\geq\dim K_n/2$.
+This is compatible with \eqref{eq:free-coordinates};
+indeed, $\dim K_n\leq6C_{j_n}$ while $R_n=12Q_{j_n}$.
+
+Apply Proposition~\ref{prop:generalblock} to the lower fields
+\[
+ b_{0,n}=1_{R_n}-f_n(1_{R_n}-e_{11}),\qquad
+ b_{1,n}=1_{R_n}-f_n(1_{R_n}-p_{L_n}).
+\]
+For
+$c_{a,n}=\sigma_{t_n}\wedge[b_{a,n}]$, it gives
+\begin{equation}\hypertarget{eq:block-data}{}\label{eq:block-data}
+ \widehat c_{0,n}=\widehat c_{1,n}=t_n,\qquad
+ m_nc_{1,n}=m_nc_{0,n},\qquad
+ \beta_{t_n}\leq c_{0,n},
+\end{equation}
+and each $c_{0,n}$ is nonthin.
+
+Set $a_n=m_n^2$. Since $t_n\to0$ as the insertion stage
+tends to infinity, the stages can also satisfy
+\begin{equation}\hypertarget{eq:summable}{}\label{eq:summable}
+ a_nt_n<2^{-n-4}.
+\end{equation}
+Let $S_0=\sum_n a_nt_n<1/16$ and $b=1/2-S_0$.
+Choose modules $W_{a,n}$ representing $c_{a,n}$ and a
+module $V$ representing $\beta_b$, and define
+\begin{equation}\hypertarget{eq:W-product}{}\label{eq:W-product}
+ W=V\oplus\bigoplus_{n\geq1}W_{0,n}^{a_n},\qquad
+ w=[W]=\beta_b+\sum_{n\geq1}a_nc_{0,n}.
+\end{equation}
+All sums are increasing suprema of finite sums. Then
+\begin{equation}\hypertarget{eq:total-scale}{}\label{eq:total-scale}
+ \widehat w=T:=\frac12,\qquad \beta_T\leq w.
+\end{equation}
+By \eqref{eq:product-radius}, $w\leq[1_A]$.
+Thus $B=\K_A(W)$ can be realized as a hereditary subalgebra
+of $A$.
+
+\subsection*{The product homomorphism}
+
+Equation~\eqref{eq:block-data} is an actual module isomorphism
+\begin{equation}\hypertarget{eq:block-isomorphism}{}\label{eq:block-isomorphism}
+ W_{1,n}^{m_n}\cong W_{0,n}^{m_n}.
+\end{equation}
+For $0\leq\ell<m_n$, the module $W_{1,n}^{\ell}$ is therefore
+a complemented submodule of $W_{0,n}^{m_n\ell}$, and hence
+of the $n$th block $W_{0,n}^{a_n}$.
+Let $P_n(\ell)$ project onto such a submodule, and let
+$Q_n(\ell)$ project onto $W_{0,n}^{\ell}$ in the same block.
+
+For $\boldsymbol\ell=(\ell_n)_n$, $0\leq\ell_n<m_n$,
+the block diagonal operators
+\[
+ P(\boldsymbol\ell)=0_V\oplus\bigoplus_nP_n(\ell_n),\qquad
+ Q(\boldsymbol\ell)=0_V\oplus\bigoplus_nQ_n(\ell_n)
+\]
+are adjointable projections on $W$, and so belong to $\M(B)$.
+Their norms are at most one. Define
+\begin{equation}\hypertarget{eq:Delta}{}\label{eq:Delta}
+ \Delta(\boldsymbol\ell)
+ =[P(\boldsymbol\ell)]-[Q(\boldsymbol\ell)]
+ \in K_0(\M(B)).
+\end{equation}
+Isomorphic complemented range modules give equivalent multiplier
+projections, so the choices of realizations do not affect the class.
+
+This map is additive modulo each $m_n$.
+If $\ell_n+\ell'_n=\ell''_n+m_n\varepsilon_n$, with all
+representatives in the standard range and
+$\varepsilon_n\in\{0,1\}$, then
+\eqref{eq:block-isomorphism} gives
+\[
+ W_{1,n}^{\ell_n+\ell'_n}\oplus W_{0,n}^{\ell''_n}
+ \cong
+ W_{1,n}^{\ell''_n}\oplus W_{0,n}^{\ell_n+\ell'_n}.
+\]
+The direct sum of these unitary module maps is unitary.
+It identifies the range modules of
+$P(\boldsymbol\ell)\oplus P(\boldsymbol\ell')\oplus
+Q(\boldsymbol\ell'')$ and
+$P(\boldsymbol\ell'')\oplus Q(\boldsymbol\ell)\oplus
+Q(\boldsymbol\ell')$, proving additivity.
+No uniform bound on $m_n$ is needed: the chosen multiplicity
+$a_n=m_n^2$ realizes every projection in $\M(B)$ itself.
+
+\subsection*{Injectivity}
+
+Take a nonzero sequence and choose $n_0$ with $\ell_{n_0}\ne0$.
+Choose $p$ with
+$s=v_p(\ell_{n_0})<v_p(m_{n_0})$, and put $d=p^s$.
+Lemma~\ref{lem:pu} gives the nonzero inverse Chern coefficient
+in degree $2d$. Define the fixed positive normalized rank cost
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ \kappa=\frac{d\eta_{n_0}}{R_{n_0}}>0.
+\end{equation}
+Suppose that $\Delta(\boldsymbol\ell)=0$.
+As in Lemma~\ref{lem:multiplier}, complementing a finite
+multiplier stabilization gives some finite $k\geq0$ with
+\begin{equation}\hypertarget{eq:product-stabilization}{}\label{eq:product-stabilization}
+ \left(\bigoplus_nW_{1,n}^{\ell_n}\right)\oplus W^k
+ \cong
+ \left(\bigoplus_nW_{0,n}^{\ell_n}\right)\oplus W^k.
+\end{equation}
+Write $S=\sum_n\ell_nt_n<\infty$.
+Choose $M\geq n_0$ such that
+\[
+ S-\sum_{n\leq M}\ell_nt_n<\kappa/4.
+\]
+By \eqref{eq:total-scale}, choose a rational scalar compact
+$q_s\leq kw$ with $s<kT$ and $kT-s<\kappa/4$;
+when $k=0$, take $s=0$.
+
+For $i\geq j_n$, write
+\[
+ \eta_{n,i}
+ =\frac{C_i/C_{j_n}}{Q_i/Q_{j_n}}\downarrow\eta_n.
+\]
+Let $z_{n,i}$ be the upper-line field in the coordinate
+branches of $b_{1,n}$ with every old point block replaced
+by the identity. Then $[z_{n,i}]\leq c_{1,n}$, since its
+uniform rank is $1-(1-1/R_n)\eta_{n,i}<t_n$.
+On any later common core, a cutoff with parameter less than one
+retains all its line summands and all old identity blocks.
+Its normalized rank is at least
+\begin{equation}\hypertarget{eq:source-rank}{}\label{eq:source-rank}
+ t_n-(\eta_{n,i}-\eta_n).
+\end{equation}
+For the finitely many nonzero $\ell_n$ with $n\leq M$,
+choose $i_n$ so late that
+\[
+ \sum_{n\leq M}\ell_n(\eta_{n,i_n}-\eta_n)<\kappa/4.
+\]
+
+A fixed cutoff, with parameters less than one, of
+$\sum_{n\leq M}\ell_n[z_{n,i_n}]+q_s$ is compactly
+contained in the left side of
+\eqref{eq:product-stabilization}, hence in its right side.
+That right side is the increasing supremum of finite sums
+\[
+ \sum_{n\leq L}(\ell_n+ka_n)c_{0,n}+q_{b_L},
+ \qquad b_L\uparrow kb.
+\]
+Thus the cutoff compares with one such finite sum.
+Replace $c_{0,n}$ by $[b_{0,n}]$, lift the comparison to a
+finite stage, and push to an insertion stage $j_J$ with
+$J\geq L,M$ and $j_J\geq i_n$ for every chosen source.
+A further sufficiently small cutoff, if needed for reflection,
+still retains every line and identity block on the core.
+
+Restrict to $K_J$. Every target support bundle is trivial:
+each scalar lower baseline has rank one in its coordinate
+branches and full rank in its point branches.
+Its normalized rank is at most
+\[
+ \sum_{n\leq L}(\ell_n+ka_n)t_n+b_L\leq S+kT.
+\]
+By \eqref{eq:source-rank}, the source normalized rank is at least
+$\sum_{n\leq M}\ell_nt_n-\kappa/4+s$.
+The actual complementary bundle forced by the comparison
+therefore has normalized rank less than $3\kappa/4$.
+
+Freeze every common-core factor except the independent
+$Y_{n_0}$ factors. Their number is
+$C=C_{j_J}/C_{j_{n_0}}$.
+All other source line bundles become trivial on this subcore.
+The source retains $\ell_{n_0}$ copies of each independent
+$L_{n_0}$, so the inverse Chern component in multidegree
+$(2d,\ldots,2d)$ is nonzero.
+The complement must have rank at least $dC$, but
+\[
+ \frac{dC}{r_{j_J}}
+ =\frac{d\eta_{n_0,j_J}}{R_{n_0}}
+ \geq\frac{d\eta_{n_0}}{R_{n_0}}=\kappa,
+\]
+a contradiction. This proves injectivity of $\Delta$.
+
+All comparisons here become support-bundle comparisons on
+the selected compact core. Coordinate cutoffs remain uniformly positive
+there on their line bundles, point blocks are constant
+matrices, and the target ranks are constant. The positive
+spectra on those supports are bounded away from zero.
+No global bundle representative for an arbitrary positive
+Cu class has been assumed.
+
+\subsection*{The hereditary algebra and the absence of divisibility}
+
+The algebra $B$ is full, hence Morita equivalent to $A$.
+Thus $K_0(B)=\Q$, $K_1(B)=0$, and its finite-coefficient
+K-groups vanish. Its tracial scale is the constant $T=1/2$.
+If $w$ were thin, weak cancellation and
+\tv, Lemma~6.10, would make every summand $c_{0,n}$ thin,
+contrary to Proposition~\ref{prop:generalblock}.
+Hence $B$ has noncontinuous scale.
+A projection approximate identity would make $w$ a supremum
+of scalar compact classes tending to $T$, namely $\beta_T$.
+The latter is thin: any nonzero Cu class in this simple cube
+system contains a nonzero scalar compact $q_\delta$, and
+$\beta_T\ll\beta_{T+\delta}\leq\beta_T+q_\delta$.
+Therefore $B$ has no projection approximate identity.
+
+This proves Theorem~\ref{thm:product}.
+For $m_n=n+1$, every finite cyclic order occurs in the
+multiplier group. The Bockstein sequence then gives
+\[
+ K_1(\M(B);\Z/n)\ne0\qquad(n\geq2),
+\]
+although all $K_*(B;\Z/n)$ vanish.
+
+Finally, a product of finite groups has no nonzero divisible
+subgroup, because each coordinate image of a divisible group
+would be a finite divisible group and hence zero.
+The present construction deliberately preserves all local
+cohomology factors and all finite-support classes.
+No quotient by finite-support sequences has been identified
+inside this multiplier group.
+
+
+\section{Scope of the construction}
+
+The example disproves a general passage of finite-coefficient
+acyclicity from a simple, nuclear, stably finite, stable-rank-one
+hereditary algebra to its multiplier algebra, even when the scale
+has constant finite tracial rank. The noncontinuous scale and the
+absence of a projection approximate identity remain explicit.
+No permanence result assuming those stronger hypotheses is
+contradicted here.
+
+The supersoft cap is exactly additive on the relevant pairs by
+Lemma~\ref{lem:cap}; no unperforation or cancellation of integer
+multiples was invoked. It preserves the finite torsion relation,
+and the Chern obstruction proves that the multiplier class does
+not vanish after any finite stabilization. However, constant rank
+and finite torsion do not supply the coherent roots, compact
+integer bounds, mixed unit relations, or ambient way-below
+continuity required for a Jiang--Su Cu-morphism.
+Proposition~\ref{prop:everymultiple} gives an actual obstruction
+to using the local capped family of Sections~5--6, including at fractional
+parameters. The remaining general existence question is left open.
+
+\section*{References}
+
+\paragraph{[APRT]}\hypertarget{ref:aprt}{}\label{ref:aprt}
+Ramon Antoine, Francesc Perera, Leonel Robert, and Hannes Thiel,
+\emph{$C^*$-algebras of stable rank one and their Cuntz semigroups},
+Duke Mathematical Journal \textbf{171} (2022), no.~1, 33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+Numbering follows
+\href{https://arxiv.org/abs/1809.03984v3}{arXiv:1809.03984v3},
+4 December 2024.
+
+\paragraph{[B]}\hypertarget{ref:blackadar}{}\label{ref:blackadar}
+Bruce Blackadar, \emph{$K$-Theory for Operator Algebras},
+second edition, Mathematical Sciences Research Institute Publications,
+vol.~5, Cambridge University Press, 1998.
+\href{https://bruceblackadar.com/Mathematics/book6.pdf}{Author's copy}.
+
+\paragraph{[BRTTW]}\hypertarget{ref:brttw}{}\label{ref:brttw}
+Bruce Blackadar, Leonel Robert, Aaron P.~Tikuisis, Andrew S.~Toms,
+and Wilhelm Winter, \emph{An algebraic approach to the radius of
+comparison}, Transactions of the American Mathematical Society
+\textbf{364} (2012), 3657--3674.
+\href{https://doi.org/10.1090/S0002-9947-2012-05538-3}{doi:10.1090/S0002-9947-2012-05538-3}.
+
+\paragraph{[D]}\hypertarget{ref:duan}{}\label{ref:duan}
+Haibao Duan, \emph{The cohomology of projective unitary groups},
+\href{https://arxiv.org/abs/1710.09222v6}{arXiv:1710.09222v6},
+25 July 2024, especially Lemma~2.1 and Corollaries~5.4--5.5.
+\href{https://arxiv.org/pdf/1710.09222}{Primary manuscript}.
+
+\paragraph{[Toms09]}\hypertarget{ref:smooth}{}\label{ref:smooth}
+Andrew S.~Toms, \emph{Comparison theory and smooth minimal
+$C^*$-dynamics}, Communications in Mathematical Physics
+\textbf{289} (2009), 401--433.
+\href{https://doi.org/10.1007/s00220-008-0665-4}{doi:10.1007/s00220-008-0665-4}.
+\href{https://www.math.purdue.edu/~atoms/smooth.pdf}{Author's copy}.
+
+
+\paragraph{[CEI]}\hypertarget{ref:cei}{}\label{ref:cei}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik \textbf{623}
+(2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[EHT]}\hypertarget{ref:eht}{}\label{ref:eht}
+George A.~Elliott, Toan M.~Ho, and Andrew S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+Journal of Functional Analysis \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{Author's copy}.
+
+\paragraph{[GP]}\hypertarget{ref:gp}{}\label{ref:gp}
+Eusebio Gardella and Francesc Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\paragraph{[H]}\hypertarget{ref:hatcher}{}\label{ref:hatcher}
+Allen Hatcher, \emph{Vector Bundles and $K$-Theory},
+version 2.2, November 2017, Chapters~1--2.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html}{Author's text}.
+
+\paragraph{[R]}\hypertarget{ref:rordam}{}\label{ref:rordam}
+Mikael R\o rdam, \emph{The stable and the real rank of
+$\mathcal Z$-absorbing $C^*$-algebras},
+International Journal of Mathematics \textbf{15} (2004),
+1065--1084.
+\href{https://doi.org/10.1142/S0129167X04002661}{doi:10.1142/S0129167X04002661}.
+\href{https://arxiv.org/abs/math/0408020}{arXiv:math/0408020}.
+
+\paragraph{[TV]}\hypertarget{ref:tv}{}\label{ref:tv}
+Hannes Thiel and Eduard Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Advances in Mathematics \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\href{https://arxiv.org/abs/2101.04522v2}{arXiv:2101.04522v2}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

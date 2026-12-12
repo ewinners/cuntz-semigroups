@@ -1,0 +1,43 @@
+# Build and verification
+
+PDFs are supplied alongside editable sources. Compilation uses XeLaTeX with TeX Live 2026, Noto Serif and Noto Sans, DejaVu Sans Mono, Latin Modern Math and the additional Noto symbol fonts declared in the Unicode sources. The build script uses Python 3.12 and its standard library. Each paper contains its own definitions; included TeX and figures are retained.
+
+Run from the repository root:
+
+```sh
+python3 scripts/test_publication_checks.py
+python3 scripts/check_publication.py
+python3 scripts/build.py --jobs 4
+python3 scripts/check_publication.py --pdfs
+python3 scripts/check_certificates.py --full
+python3 scripts/check_probe_examples.py
+python3 scripts/check_local_eta_protection.py --output build/verification/local-eta-protection.json
+python3 scripts/check_restored_steenrod_counts.py
+python3 scripts/check_mixed_c5_eta.py
+python3 scripts/check_point96_actual_chain.py
+python3 scripts/check_cartan_boundary_inputs.py
+```
+
+The PDF option requires PyMuPDF 1.26.5. The finite suite requires Python 3.12 and Node.js 24. Its wrapper checks thirteen exact input digests and works in a fresh temporary directory. The full physical replay permits a two-gigabyte Node heap. Without `--full`, the command binds physical inputs but does not replay the complete boundary; the three smaller checks still run.
+
+Use `python3 scripts/build.py --only scalar-targets` to build one paper. Multiple `--only` arguments are supported. `--changed` skips only documents whose complete declared input fingerprint and PDF digest match a successful record. TeX runs until references stabilize, with a four-pass cap. Missing glyphs, undefined references, unstable labels and errors fail the build.
+
+The [build catalog](catalog/build.json) binds PDFs to top-level source, included TeX and figures. PDF byte hashes may differ across platforms or engine versions because of metadata; reproducibility is successful compilation of the same source and mathematical content, not bitwise identity across TeX distributions.
+
+`scripts/check_publication.py` verifies result destinations, local links, input digests and source/PDF bindings. It recomputes the complete recursive input set and its fingerprint, requires exact publication-catalog coverage, and rejects duplicate build records and references outside the checkout. The regression tests cover those failure cases, including private relative paths in auxiliary programs/data, numeric link fragments and graphics found through `\graphicspath`. The checker also requires every cataloged missing numerical input to retain a conditional scope and an explicit notice at the affected statement. With `--pdfs`, it opens every PDF and checks cited named destinations. Visual examination is separately sampled and reported; automated parsing is not described as visual reading of every page.
+
+Continuous integration repeats the integrity regression tests, publication checks, the full finite suite, the small spectral-probe examples, the finite local protection calculation, the restored support and coordinate counts, and the finite nonzero-eta certificate from a checkout. A successful workflow is not mathematical verification of the entire collection. The [additional input catalog](verification/inputs.json) distinguishes essential replay inputs from auxiliary material, which is not all claimed to have been rerun. See the [dependency catalog](verification/dependencies.json) and [deferred calculations](docs/DEFERRED_CALCULATIONS.md).
+
+The local protection verifier independently reconstructs the retained finite representative module, the degree-bounded Steenrod resolution rows and the lifted sphere map. It checks stems 10 and 11 through filtration 12 and internal degree 22, with its input digests recorded in the output. It replaces an unavailable auxiliary comparison driver; it does not assert Adams permanence or an uncomputed geometric coefficient. The small spectral-probe examples use a C++17 compiler.
+
+The restored-count verifier binds two supplied coefficient files, checks all 489,184 tuple degrees, reconstructs the 47,700-monomial coefficient support and independently computes six finite coordinate counts. It replaces the missing support-count report. This check does not compute an Adem matrix rank or prove the surrounding geometric statements.
+
+The nonzero-eta verifier reconstructs the finite positive cobar differential from the supplied coproduct and coaction, checks three explicit dual-function certificates against all 350 incoming columns, and reproduces six stated Ext dimensions. It replaces an unavailable auxiliary helper. The original driver filename remains a compatibility entry point to this checker. Both commands write JSON to standard output; they do not overwrite the supplied certificate. Adams permanence and the passage to unitary groups remain separate written arguments.
+
+The [auxiliary reproducibility record](verification/auxiliary-reproduction.json) identifies 11 retained entry points with unavailable inputs in their stated modes. Their code is supplied for inspection, but successful execution is not claimed. Published input digests describe the supplied files; original digests are retained where only paths or metadata were normalized. The thirteen essential finite-certificate payloads are byte-identical to their original versions.
+
+The point-96 checker verifies the boundary of the supplied complete 4,322-term positive two-chain directly, with all actual Steenrod faces. It checks internal degree 198, the 26-term primary target, zero full boundary residual, and zero primary module boundary. This avoids unavailable producer intermediates without claiming to reproduce their construction or prove the geometric application.
+
+The [bounded Cartan verifier](scripts/check_cartan_boundary_inputs.py) makes twelve full mathematical-payload comparisons against retained outputs and checks one newly supplied six-cell calculation. It reconstructs the specified three-variable action from the displayed Cartan/binomial formulas, instead of importing the unavailable historical helper. The 13 jobs cover the multiplicity-four/even-multiplicity rows, specified recipient comparisons, halving calibrations and a normalized bar chain. Timing and explicitly named producer-provenance fields are excluded from output equality; all mathematical fields and input hashes are checked. Run `python3 scripts/check_cartan_boundary_inputs.py`. This is finite algebraic verification, not a proof of geometric realization or Adams permanence.
+
+The [original-producer limitations](verification/producer-limitations.json) distinguish unavailable construction programs or intermediate data from complete final witnesses that are supplied. The point-96 final witness has its direct portable check; three other literal-primary producer commands were not executed, and no new replay of their full numerical conclusions is claimed.

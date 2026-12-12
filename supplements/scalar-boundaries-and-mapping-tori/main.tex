@@ -1,0 +1,1626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\title{Scalar boundaries, coherent symmetries and mapping tori\\Mathematical supplement}
+\author{}
+\date{December 2026}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Editorial introduction}\hypertarget{editorial-introduction}{}\label{editorial-introduction}
+
+These supporting arguments supply the scalar endpoint topology, localization duality, projection-cancellation input and mapping-torus construction used by the historical classification supplements. They retain object-level conclusions separately from prescribed-arrow and automorphism realization. Each complete source is preserved so that a reader need not infer a proof from a later theorem title.
+
+The sources were developed in an AI-assisted research program and retain their stated mathematical assumptions. Internal acceptance is not external peer review. These supplementary proofs are assembled for an independent repository audit; no new mathematical audit was performed during editorial consolidation. The current overview governs the final Section 16 status.
+
+\section{Scalar endpoint topology and kernel maps for arbitrary separable C*-algebras}\hypertarget{result-scalar-endpoint-topology-and-kernel-maps-for-arbitrary-separable-c-algebras}{}\label{result-scalar-endpoint-topology-and-kernel-maps-for-arbitrary-separable-c-algebras}
+
+ Let \(A\) be a nonzero separable C*-algebra, without a unitality, exactness, type I, or stable-rank assumption. This note proves that endpoint equality on the scalar internal hom recovers the relative hull-kernel topology of the entire elementary primitive spectrum. It also identifies the additional discrete-support information retained by the compact elements, classifies all Cu maps between these scalar internal homs by integer kernels, and characterizes endpoint-compatible maps.
+
+The scalar realization theorem is a prior input, presented in \href{../../manuscripts/scalar-targets/main.pdf}{\emph{Order-zero realization for compact-operator targets}} and proved in the included \href{../additional-results/geometric-comparison-methods/main.pdf\#nameddest=result-independent-reconstruction-of-the-inherited-scalar-representation-theorem}{\emph{Scalar representations and the kernel quotient}}. The topological compact-representation monoid is established in \href{../additional-results/rank-kernels-and-realization/main.pdf\#nameddest=result-scalar-bivariant-cu-for-arbitrary-separable-crossed-products}{\emph{Scalar bivariant Cu for arbitrary separable crossed products}}.
+
+The present extension is separate from the earlier unital result noncommutative scalar endpoint congruence and fd spectrum, SHA-256 \seqsplit{92fa8287037bf9b79c0960d79dd34bcf922e59a6ad8c8e5bb0dc9dc46ed7dd56}. In the nonunital case an element of the internal hom need not be determined by its endpoint multiplicities. The proofs below retain this distinction throughout.
+
+\subsection{The elementary spectrum and the actual scalar monoid}\hypertarget{the-elementary-spectrum-and-the-actual-scalar-monoid}{}\label{the-elementary-spectrum-and-the-actual-scalar-monoid}
+
+Put \[
+X_A=\mathcal E(A)
+=\{P\in\operatorname{Prim}(A):A/P\cong\mathcal K(V_P)\},
+\tag{E1}
+\] with its relative hull-kernel topology. The Hilbert spaces \(V_P\) are nonzero and separable. An irreducible image which merely contains compact operators does not qualify. Every \(P\in X_A\) is maximal, so \(X_A\) is \(T_1\), although it need not be Hausdorff or closed in \(\operatorname{Prim}(A)\). It is second countable.
+
+Let \[
+\mathscr D_A=
+\{D\subseteq X_A:D\text{ is closed in }\operatorname{Prim}(A)
+\text{ and is discrete in its subspace topology}\}.
+\tag{E2}
+\] Closedness here is in the full primitive space, not merely in \(X_A\). Every such \(D\) is countable. A subset of a member of \(\mathscr D_A\) is again in \(\mathscr D_A\), as is a finite union of members.
+
+Define the ordered monoid \[
+P_A=\{m:X_A\to\mathbb N_0:
+          \operatorname{supp}(m)\in\mathscr D_A\},
+\tag{E3}
+\] with pointwise addition and order. Values are finite integers, without any uniform bound. The zero function is included. For \(P\in X_A\), write \(e_P\) for its unit-multiplicity function.
+
+Here is the precise representation fact behind (E3). A compact-valued nondegenerate representation of \(A\) has image a \(c_0\)-sum of elementary algebras, with finite multiplicity in each summand. Its support is the full hull of its kernel and hence belongs to \(\mathscr D_A\). Conversely if \(D\in\mathscr D_A\), then \[
+A/\bigcap_{P\in D}P
+\cong\bigoplus_{P\in D}^{c_0}\mathcal K(V_P).
+\tag{E4}
+\] Indeed the singleton ideals in that discrete quotient are precisely its elementary summands; their closed sum has full primitive support. Any finite positive integer multiplicity at each point gives a compact-valued representation. Multiplicities may grow without bound: block norms still tend to zero, and each block is repeated only finitely often.
+
+The inherited ordered scalar theorem therefore gives \[
+\operatorname{Cu}(\operatorname{Cu}(A),\overline{\mathbb N})
+\cong P_A,\qquad
+H_A:=[[\operatorname{Cu}(A),\overline{\mathbb N}]]
+\cong\Lambda_\sigma P_A.
+\tag{E5}
+\] The completion consists of increasing sequences in \(P_A\), modulo mutual cofinal domination. Constant sequences are its compact elements, and every element is an increasing supremum of such compact elements.
+
+Write \[
+\sigma_A:H_A\longrightarrow
+\operatorname{Cu}[\operatorname{Cu}(A),\overline{\mathbb N}]
+\] for the endpoint map, whose codomain consists of generalized Cu morphisms, and define its equality relation by \[
+h\,E_A\,k\quad\Longleftrightarrow\quad
+\sigma_A(h)=\sigma_A(k).
+\tag{E6}
+\] Only the equivalence relation \(E_A\), rather than the full evaluation map, is needed for the topology theorem.
+
+The usual ideal/open-set and quotient/closed-set facts used here can be found in Echterhoff's primary exposition \href{https://arxiv.org/pdf/1006.4975}{Crossed products and the Mackey--Rieffel--Green machine}, Section 2.4. Second countability without a Hausdorff assumption is stated in Williams's author-hosted \href{https://math.dartmouth.edu/~dana/cpcsa/draft3.1.pdf}{Crossed Products of C*-Algebras, draft 3.1}, Appendix H. The representation and completion statements retain the inherited provenance specified above.
+
+\subsection{Atoms, endpoint multiplicities, and localized probes}\hypertarget{atoms-endpoint-multiplicities-and-localized-probes}{}\label{atoms-endpoint-multiplicities-and-localized-probes}
+
+The atoms of the ordered semigroup \(H_A\), meaning its minimal nonzero elements, are exactly the \(e_P\), \(P\in X_A\). To see this, any nonzero \(h=\sup_n c_n\) has a nonzero compact approximant \(c_n\). Its actual representation contains some elementary atom \(e_P\). Conversely every element below \(e_P\) is the supremum of compact elements below \(e_P\), each of which is either zero or \(e_P\).
+
+For \(h\in H_A\), define intrinsically \[
+m_h(P)=\sup\{r\in\mathbb N_0:r e_P\le h\}
+\in\overline{\mathbb N}.
+\tag{E7}
+\] If \(h=\sup_n c_n\), with \(c_n\in P_A\) increasing, compactness of \(r e_P\) gives \[
+m_h(P)=\sup_n c_n(P).
+\tag{E8}
+\] Thus \(m_h\) is independent of the chosen presentation and has countable support.
+
+For \(a\in(A\otimes\mathcal K)_+\), let \[
+r_a(P)=\operatorname{rank}\bigl((\pi_P\otimes\mathrm{id})(a)\bigr)
+\in\overline{\mathbb N}.
+\] The inherited scalar formula and monotone convergence give \[
+\sigma_A(h)([a])=\sum_{P\in X_A}m_h(P)r_a(P).
+\tag{E9}
+\] All sums are nonnegative extended-integer sums, with \(0\cdot\infty=0\). Individual ranks may be infinite, including for \(a\in A_+\).
+
+Every countably supported function \(m:X_A\to\overline{\mathbb N}\) occurs as some \(m_h\). Enumerate its support as \(\{P_1,P_2,\ldots\}\) and use the increasing finite sums \[
+c_n=\sum_{i\le n}\min\{n,m(P_i)\}e_{P_i}.
+\tag{E10}
+\] Finite supports belong to \(\mathscr D_A\), since elementary primitive points are closed. Finite support sets are discrete because \(X_A\) is \(T_1\). Consequently each \(c_n\) is an actual compact element. Formula (E10) does not assert that the entire support is admissible for one actual representation.
+
+We will repeatedly use the following localized positive probe. If \(U\subseteq X_A\) is relatively open and \(P\in U\), choose an ambient open \(O\subseteq\operatorname{Prim}(A)\) with \(O\cap X_A=U\), and let \(J\) be its corresponding ideal. The image of \(J\) in \(A/P\cong\mathcal K(V_P)\) is a nonzero ideal, hence is all of that quotient. Positive lifting therefore gives \[
+a\in J_+,\qquad \pi_P(a)\text{ a rank-one projection}.
+\tag{E11}
+\] At every \(Q\in X_A\setminus U\), one has \(\pi_Q(a)=0\). If a finite set of unwanted elementary points lies in \(U\), remove their closed singletons before applying (E11). This operation uses only the \(T_1\) property.
+
+For later use, the set \[
+U_a=\{P\in X_A:r_a(P)>0\}
+\tag{E12}
+\] is open, even for stabilized \(a\). One may see this directly by writing \(a\) as a positive infinite matrix: its image is nonzero exactly when at least one diagonal coefficient has nonzero image. Thus \(U_a\) is a union of the open nonvanishing sets of those positive coefficients in \(A\).
+
+\subsection{The exact endpoint congruence}\hypertarget{the-exact-endpoint-congruence}{}\label{the-exact-endpoint-congruence}
+
+For any countably supported \(m:X_A\to\overline{\mathbb N}\), define its infinite-mass core \[
+F_m=\left\{P\in X_A:
+   \sum_{Q\in U}m(Q)=\infty
+   \text{ for every relatively open }U\ni P\right\}.
+\tag{E13}
+\] This is closed. Its complement is the union of open sets with finite total mass. In particular \(m(P)<\infty\) for \(P\notin F_m\), and the mass is locally finite on that complement.
+
+\textbf{Theorem E1.} For every \(h\in H_A\), \[
+F_{m_h}=\{P\in X_A:h+e_P\,E_A\,h\}.
+\tag{E14}
+\] For \(h,k\in H_A\), \[
+h\,E_A\,k
+\quad\Longleftrightarrow\quad
+F_{m_h}=F_{m_k}=F
+\ \text{and}\ 
+m_h(P)=m_k(P)\quad(P\in X_A\setminus F).
+\tag{E15}
+\]
+
+\textbf{Proof.} Suppose \(P\in F_{m_h}\). If \(r_a(P)=0\), adding \(e_P\) leaves (E9) unchanged. If \(r_a(P)>0\), the open set \(U_a\) contains \(P\) and has infinite \(m_h\)-mass. Since all its nonzero ranks are at least one, (E9) is already infinite. This proves absorption.
+
+If \(P\notin F_{m_h}\), choose an open neighborhood of finite mass. It meets the occupied support in finitely many points. Remove every one except \(P\), and apply (E11). The resulting \(a\in A_+\) is zero at all other occupied points and has rank one at \(P\). Hence \[
+\sigma_A(h)([a])=m_h(P)<\infty,\qquad
+\sigma_A(h+e_P)([a])=m_h(P)+1.
+\] This proves (E14). It also explains why infinite-dimensional elementary fibers cause no gap: the probe has rank one at the point being measured and vanishes at all other occupied points. No global finite-rank assertion is made.
+
+If \(h\,E_A\,k\), equation (E14) gives equality of their cores. At a point outside that common core, intersect finite-mass neighborhoods for both functions. Remove the finitely many other occupied points from both supports, and use (E11). The two endpoint values are exactly \(m_h(P)\) and \(m_k(P)\), so they agree.
+
+Conversely assume the right side of (E15). For any positive stabilized \(a\), if \(a\) is nonzero at some point of \(F\), the preceding open-set argument makes both endpoint values infinite. If it vanishes at every point of \(F\), the sums in (E9) involve only the common weights on \(X_A\setminus F\). They are therefore equal, including when individual summands or the total sum are infinite. This proves (E15). \(\square\)
+
+\textbf{Theorem E2.} The pair \((H_A,E_A)\) intrinsically recovers the topological space \(X_A\). Its points are the atoms of \(H_A\), and its closed subsets are exactly the absorption sets in (E14).
+
+\textbf{Proof.} Every absorption set is closed by Theorem E1. Conversely let \(F\subseteq X_A\) be closed. Since it is second countable, choose a countable dense subset \(D\subseteq F\). Put infinite multiplicity at each point of \(D\) and zero elsewhere; realize this function by (E10). Every open set meeting \(D\) has infinite mass, so its core is precisely \(\overline D=F\). The empty set is obtained from \(h=0\). Thus every closed subset is recovered. \(\square\)
+
+The theorem does not identify \(h\) with \(m_h\). Its assertion concerns endpoint equality. Distinct elements may have the same multiplicity function and hence the same endpoint.
+
+\subsection{Compact elements recover the additional support family}\hypertarget{compact-elements-recover-the-additional-support-family}{}\label{compact-elements-recover-the-additional-support-family}
+
+For \(c\ll c\) in \(H_A\), its support is intrinsic: \[
+\operatorname{supp}(c)=\{P:e_P\le c\}.
+\tag{E16}
+\] By (E3), these supports are exactly the members of \(\mathscr D_A\). Indeed, for each \(D\in\mathscr D_A\), the function \(1_D\) is an actual compact element. The pair \((H_A,E_A)\) therefore recovers both the relative topology on \(X_A\) and the distinguished family \(\mathscr D_A\), which remembers how discrete subsets sit in the full primitive spectrum.
+
+\textbf{Theorem E3.} For nonzero separable \(A,B\), Cu isomorphisms \[
+\Phi:H_A\longrightarrow H_B
+\quad\text{satisfying}\quad
+h\,E_A\,k\Longleftrightarrow \Phi(h)\,E_B\,\Phi(k)
+\tag{E17}
+\] are in bijection with homeomorphisms \(f:X_A\to X_B\) such that \[
+D\in\mathscr D_A
+\quad\Longleftrightarrow\quad
+f(D)\in\mathscr D_B.
+\tag{E18}
+\] On actual compact representations, the isomorphism is multiplicity pushforward.
+
+\textbf{Proof.} A Cu isomorphism permutes atoms and preserves compact elements. Formula (E7) therefore shows that its action on each compact element is exactly pushforward under its atom permutation. Formula (E16) gives (E18). Endpoint compatibility sends the absorption set of \(h\) to that of \(\Phi(h)\). Since all closed sets are absorption sets, the atom permutation and its inverse preserve closed sets. It is a homeomorphism. Compact approximation makes the entire Cu isomorphism uniquely determined by this permutation.
+
+Conversely (E18) makes pushforward an ordered-monoid isomorphism \(P_A\to P_B\). Applying interval completion gives a Cu isomorphism \(H_A\to H_B\). A homeomorphism carries the core \(F_m\) to the core of the pushforward function. The equality criterion (E15) therefore proves both directions of endpoint compatibility. \(\square\)
+
+\subsection{A bounded-coordinate lemma for all Cu maps}\hypertarget{a-bounded-coordinate-lemma-for-all-cu-maps}{}\label{a-bounded-coordinate-lemma-for-all-cu-maps}
+
+Infinite-support compact elements are not suprema of their finite prefixes in \(H_A\). Nevertheless every Cu map out of \(H_A\) is determined by its atom images. The reason is that arbitrary finite multiplicities on the same admissible support remain admissible.
+
+\textbf{Lemma E4.} Let \(\varphi:P_A\to\mathbb N_0\) be an additive order-preserving map. If \(c\in P_A\) has support \(\{P_1,P_2,\ldots\}\), then \[
+\varphi(c)=\sum_i c(P_i)\varphi(e_{P_i}),
+\tag{E19}
+\] and the sum is finite.
+
+\textbf{Proof.} The finite prefix sums are bounded above by \(c\), so the right side is at most the finite integer \(\varphi(c)\). Put \[
+w(P_i)=i\,c(P_i),
+\] and let \(w\) vanish elsewhere. This lies in \(P_A\), with exactly the same admissible support. Write \(t_n\) for the tail of \(c\) past the first \(n\) points. Then \[
+w\ge(n+1)t_n.
+\tag{E20}
+\] If the increasing integer prefix sums in (E19) stabilized at a value strictly below \(\varphi(c)\), additivity would give \(\varphi(t_n)\ge1\) for every sufficiently large \(n\). Equation (E20) would imply \(\varphi(w)\ge n+1\) for arbitrarily large \(n\), a contradiction. Thus the sum is \(\varphi(c)\). Finite supports are immediate. \(\square\)
+
+The lemma applies to every target coordinate of a Cu map, because a Cu map sends compact elements to compact elements and each coordinate of a compact element is a finite integer.
+
+\subsection{Classification of Cu maps by integer kernels}\hypertarget{classification-of-cu-maps-by-integer-kernels}{}\label{classification-of-cu-maps-by-integer-kernels}
+
+A kernel from \(A\) to \(B\) is an assignment \[
+P\longmapsto\nu_P\in P_B.
+\tag{E21}
+\] Write \(S_P=\operatorname{supp}(\nu_P)\). Call it admissible if, for every \(D\in\mathscr D_A\), \[
+\bigcup_{P\in D}S_P\in\mathscr D_B,
+\qquad
+\#\{P\in D:\nu_P(Q)>0\}<\infty
+\quad(Q\in X_B).
+\tag{E22}
+\] Zero rows are permitted. The second condition ensures finite multiplicity at each target point for any finite-valued input weights; it is not a uniform bound.
+
+\textbf{Theorem E5.} Cu morphisms \(\Phi:H_A\to H_B\) are in bijection with admissible kernels, with \[
+\nu_P=\Phi(e_P),\qquad
+\Phi(c)(Q)=\sum_{P\in X_A}c(P)\nu_P(Q)
+\quad(c\in P_A).
+\tag{E23}
+\] For arbitrary \(h\in H_A\), \[
+m_{\Phi(h)}(Q)
+=\sum_{P\in X_A}m_h(P)\nu_P(Q).
+\tag{E24}
+\]
+
+\textbf{Proof.} Given a Cu map, each \(\Phi(e_P)\) is compact and hence belongs to \(P_B\). For fixed \(Q\), the coordinate map \(c\mapsto\Phi(c)(Q)\) satisfies Lemma E4, giving (E23). Apply this to \(c=1_D\). The support of \(\Phi(1_D)\) is exactly the union in (E22), and its finite coordinate values imply the finiteness condition there. Thus the kernel is admissible.
+
+Conversely let a kernel satisfy (E22). If \(c\) has support \(D\), equation (E23) has finite values, since each target point receives only finitely many nonzero input contributions. Its support is contained in the admissible union in (E22). Hence it defines an element of \(P_B\). Formula (E23) is additive and order preserving. Applying it to an increasing representative sequence defines a well-defined map on interval completions: cofinal domination is preserved. The extension preserves addition and increasing suprema. It also preserves compact containment, because compact approximants are carried to compact elements. This is the required Cu map.
+
+Every element is an increasing supremum of compact elements, so the extension is unique. Applying (E23) to an increasing compact approximation and using monotone convergence proves (E24). \(\square\)
+
+This result rules out a possible extra finitely additive contribution on infinite compact supports. Such a contribution would contradict the growing-weight argument (E20).
+
+\subsection{Endpoint compatibility is an open-set condition}\hypertarget{endpoint-compatibility-is-an-open-set-condition}{}\label{endpoint-compatibility-is-an-open-set-condition}
+
+For a relatively open \(U\subseteq X_B\), define the kernel hit set \[
+V_U=\{P\in X_A:S_P\cap U\ne\varnothing\}.
+\tag{E25}
+\]
+
+\textbf{Theorem E6.} A Cu map from Theorem E5 respects endpoint equality, \[
+h\,E_A\,k\ \Longrightarrow\ \Phi(h)\,E_B\,\Phi(k),
+\tag{E26}
+\] if and only if \(V_U\) is open in \(X_A\) for every relatively open \(U\subseteq X_B\).
+
+\textbf{Proof of sufficiency.} Fix a positive stabilized \(b\) over \(B\) and set \[
+g_b(P)=\sigma_B(\nu_P)([b])
+=\sum_Q\nu_P(Q)r_b(Q)\in\overline{\mathbb N}.
+\] Its nonzero set is exactly \(V_{U_b}\), which is open by hypothesis. Equations (E9) and (E24), with nonnegative sums interchanged, give \[
+\sigma_B(\Phi(h))([b])
+=\sum_Pm_h(P)g_b(P).
+\tag{E27}
+\] If \(h\,E_A\,k\), Theorem E1 gives a common core \(F\) and equal weights off it. If \(g_b\) is nonzero somewhere on \(F\), its open nonzero set has infinite mass for both functions; both values in (E27) are infinite. Otherwise \(g_b\) vanishes on \(F\), and the common weights off \(F\) make (E27) equal. This proves (E26).
+
+\textbf{Proof of necessity.} Suppose \(P_0\in V_U\) is not an interior point. Then \(P_0\) lies in the closure of \(X_A\setminus V_U\). Second countability gives a countable subset \(D\subseteq X_A\setminus V_U\) with \(P_0\in\overline D\). Realize infinite multiplicity on \(D\) by (E10), obtaining \(h\). Theorem E1 gives \[
+h+e_{P_0}\,E_A\,h.
+\] Choose \(Q_0\in S_{P_0}\cap U\) and a positive probe \(b\in B_+\) supported in \(U\) with rank one at \(Q_0\). For every \(P\in D\), \(S_P\cap U=\varnothing\), so \(\sigma_B(\Phi(h))([b])=0\). But \(\sigma_B(\nu_{P_0})([b])\ge1\). Thus \(\Phi(h+e_{P_0})\) and \(\Phi(h)\) have different endpoints, contradicting (E26). \(\square\)
+
+In particular, atom-preserving endpoint-compatible Cu maps are exactly the maps induced by continuous functions \(f:X_A\to X_B\) satisfying \[
+D\in\mathscr D_A
+\ \Longrightarrow\
+f(D)\in\mathscr D_B
+\ \text{and}\ 
+D\cap f^{-1}(\{Q\})\text{ is finite for every }Q\in X_B.
+\tag{E28}
+\] Indeed the kernel is \(\nu_P=e_{f(P)}\), and its hit sets are precisely \(f^{-1}(U)\). In the unital setting every admissible support is finite, so (E28) imposes no condition beyond continuity. In the nonunital setting it is essential.
+
+\subsection{The commutative case detects proper maps}\hypertarget{the-commutative-case-detects-proper-maps}{}\label{the-commutative-case-detects-proper-maps}
+
+Let \(A=C_0(X)\), \(B=C_0(Y)\), where \(X,Y\) are nonempty second-countable locally compact Hausdorff spaces. Then \(X_A=X\), \(X_B=Y\), and \(\mathscr D_A,\mathscr D_B\) are their closed discrete subsets.
+
+\textbf{Corollary E7.} Atom-preserving endpoint-compatible Cu maps \(H_{C_0(X)}\to H_{C_0(Y)}\) are in bijection with proper continuous maps \(X\to Y\).
+
+\textbf{Proof.} A proper continuous \(f\) satisfies (E28). If \(K\subseteq Y\) is compact, then \(D\cap f^{-1}(K)\) is finite for every closed discrete \(D\subseteq X\). Thus \(f(D)\) meets compact sets finitely and is closed discrete. The same argument with \(K=\{y\}\) gives finite fibers on \(D\).
+
+Conversely suppose \(f\) is continuous and satisfies (E28), but is not proper. Choose a compact \(K\subseteq Y\) for which \(f^{-1}(K)\) is noncompact. A compact exhaustion of \(X\), with interiors covering \(X\), gives a sequence of distinct points of \(f^{-1}(K)\) escaping every compact subset of \(X\). Their set \(D\) is closed discrete. By (E28), \(f(D)\) is closed discrete and contained in the compact set \(K\), so it is finite. Since \(D\) is infinite, some fiber then meets \(D\) infinitely, contradicting (E28). \(\square\)
+
+This is the expected nonunital distinction from the unital compact-space case, where every continuous map is proper.
+
+\subsection{The dimension mark and the CCR consequence}\hypertarget{the-dimension-mark-and-the-ccr-consequence}{}\label{the-dimension-mark-and-the-ccr-consequence}
+
+For a strictly positive \(a_0\in A_+\), put \(s_A=[a_0]\) and mark \[
+d_A(h)=\sigma_A(h)(s_A).
+\tag{E29}
+\] The image of \(a_0\) is strictly positive in every elementary quotient. Therefore \[
+d_A(e_P)=\dim V_P\in\mathbb N\cup\{\infty\},\qquad
+d_A(h)=\sum_Pm_h(P)\dim V_P.
+\tag{E30}
+\] The finite-dimensional primitive subset is precisely the set of atoms with finite \(d_A\)-value. Mark-preserving isomorphisms in Theorem E3 are exactly the permitted homeomorphisms which also preserve these elementary Hilbert-space dimensions. An admissible kernel map preserves the mark exactly when \[
+\dim V_P=\sum_Q\nu_P(Q)\dim V_Q
+\quad(P\in X_A);
+\tag{E31}
+\] sufficiency follows by nonnegative summation, and necessity by evaluating atoms.
+
+If \(A\) is separable CCR, every irreducible image is exactly the compact operators, so \(X_A=\operatorname{Prim}(A)\). The endpoint-congruence object therefore recovers the entire primitive spectrum and, by hull-kernel duality, the entire closed ideal lattice. This conclusion does not require unitality, a Hausdorff spectrum, or bounded representation dimensions.
+
+For two separable CCR algebras, homeomorphisms of their primitive spaces automatically preserve the families of closed discrete subsets. Theorem E3 consequently says that their endpoint-congruence objects are isomorphic exactly when their primitive spaces are homeomorphic; the mark additionally records the fiber dimensions. This is a classification of the scalar object, not of the C*-algebras. For example, continuous-trace algebras can have the same spectrum and fiber dimensions but different bundle data.
+
+\subsection{A concrete obstruction to forgetting the support family}\hypertarget{a-concrete-obstruction-to-forgetting-the-support-family}{}\label{a-concrete-obstruction-to-forgetting-the-support-family}
+
+The extra datum \(\mathscr D_A\) cannot be discarded, even when the elementary relative spectra are discrete and their dimension marks agree.
+
+Let \(F_n=M_{2^n}\), with the standard unital embeddings \(\iota_{n,k}:F_n\to F_k\), and put \[
+A_0=\bigoplus_{n\ge1}^{c_0}F_n.
+\] Inside \(\prod_{k\ge1}F_k\), define \[
+s_n(x)_k=
+\begin{cases}
+0,&k<n,\\
+\iota_{n,k}(x),&k\ge n.
+\end{cases}
+\] Let \(B_0\) be the C*-algebra generated by \(A_0\) and all \(s_n(F_n)\). Equivalently, it is the unital AF limit of \[
+B_N=F_1\oplus\cdots\oplus F_{N-1}\oplus F_N,
+\] where the last summand \(x\) maps to the two summands \(x\) and \(\iota_{N,N+1}(x)\), and the earlier summands stay fixed. The product unit belongs to \(s_1(F_1)\).
+
+The coordinate ideal \(A_0\) is an ideal of \(B_0\), and \[
+B_0/A_0\cong F:=\varinjlim(F_n,\iota_{n,n+1}),
+\tag{E32}
+\] the infinite-dimensional simple UHF algebra. Indeed \(s_n(x)-s_{n+1}(\iota_{n,n+1}(x))\) is supported only at coordinate \(n\), while the quotient norm of \(s_n(x)\) is \(\|x\|\). This identifies the quotient isometrically with the stated inductive limit.
+
+The coordinate central projections in \(A_0\) show that any irreducible representation of \(B_0\) not annihilating \(A_0\) is one of its coordinate representations \(B_0\to F_n\). Every other irreducible representation factors through \(F\). Since \(F\) is simple, infinite-dimensional and unital, its primitive quotient is not elementary. Consequently \[
+X_{A_0}=X_{B_0}=\mathbb N
+\] as discrete relative spaces, with the same dimensions \(2^n\).
+
+For \(A_0\), every subset of \(\mathbb N\) belongs to \(\mathscr D_{A_0}\), since its full primitive space is discrete. For \(B_0\), only finite subsets belong to \(\mathscr D_{B_0}\): its full primitive space is quasi-compact because \(B_0\) is unital, and a closed discrete quasi-compact subspace is finite. Equivalently, every compact-valued representation of a unital algebra has finite-dimensional essential representation space.
+
+Thus \(P_{A_0}\) contains the compact element \(c=1_{\mathbb N}\), whose support is every atom. No compact element of \(H_{B_0}\) has infinite atom support. A Cu isomorphism would preserve atoms and compactness, so \[
+H_{A_0}\not\cong H_{B_0}.
+\tag{E33}
+\] The marked relative elementary spectra are identical, but the scalar internal homs differ.
+
+There is also a direct endpoint illustration. In \(H_{A_0}\), the constant compact element \(1_{\mathbb N}\) differs from the supremum of its finite prefixes, because no finite prefix dominates it. Both have the same multiplicity function and hence the same endpoint. In \(H_{B_0}\), the monoid has only finite supports, so its completion is the ordinary countably supported multiset Cu-semigroup on \(\mathbb N\), and endpoint equality is equality. This gives a concrete reason to retain the interval completion throughout the general theory.
+
+\subsection{Precise outcome}\hypertarget{precise-outcome}{}\label{precise-outcome}
+
+For arbitrary separable coefficients, endpoint equality recovers the topology of the elementary primitive spectrum, and the scalar Cu object additionally recovers the family of elementary supports closed discrete in the full primitive spectrum. Together these give the exact isomorphism classification in Theorem E3. Arbitrary Cu maps are the admissible integer kernels of Theorem E5, and endpoint compatibility is exactly the open-hit condition of Theorem E6. The positive rank-one probes, the growing-weight lemma, and the finite-prefix realization are what permit infinite-dimensional elementary quotients and nonunital sources without replacing the scalar internal hom by a naive multiset completion.
+
+\section{Full scalar Gelfand duality through pointed external unitization}\hypertarget{result-full-scalar-gelfand-duality-through-pointed-external-unitization}{}\label{result-full-scalar-gelfand-duality-through-pointed-external-unitization}
+
+ This note uses arbitrary separable scalar endpoint topology and kernel maps, exact SHA-256 \seqsplit{669448b5ab0a5151f4bf82fffe80827b9eb8bbcc7434c8c74fbc97c41c8962d5}, independently accepted in cancellation / independent audit arbitrary separable scalar kernels, SHA-256 \seqsplit{af37f56bcac5f1def9dcaee723bb6460a7d59aff01134238650ef4423e1ef75c}. The scalar representation theorem is inherited; the endpoint and integer-kernel extension has the separate attribution in that manuscript.
+
+The theorem below recovers all morphisms in commutative Gelfand duality, including degenerate homomorphisms, by retaining the distinguished atom of the external unitization. It uses endpoint equality as a relation, rather than requiring the full rank-evaluation map. The standard commutative Gelfand theorem is recorded, for example, in Echterhoff's primary exposition \href{https://arxiv.org/pdf/1006.4975}{Crossed products and the Mackey--Rieffel--Green machine}, Section 2.3.
+
+\subsection{Notation from the endpoint theorem}\hypertarget{notation-from-the-endpoint-theorem}{}\label{notation-from-the-endpoint-theorem}
+
+For a separable C*-algebra \(A\), put \[
+H_A=[[\operatorname{Cu}(A),\overline{\mathbb N}]],
+\qquad
+h\,E_A\,k\Longleftrightarrow\sigma_A(h)=\sigma_A(k).
+\tag{G1}
+\] Its atoms are the elementary primitive points \[
+X_A=\{P\in\operatorname{Prim}(A):A/P\cong\mathcal K(V_P)\}.
+\] The endpoint theorem recovers their relative topology from atom absorption. Compact elements recover the additional family \[
+\mathscr D_A
+=\{D\subseteq X_A:D\text{ is closed discrete in full }
+                           \operatorname{Prim}(A)\}.
+\tag{G2}
+\] For a strictly positive class \(s_A\), write \[
+d_A(h)=\sigma_A(h)(s_A).
+\tag{G3}
+\] Its value at an elementary atom is \(\dim V_P\), allowing infinity.
+
+For unital commutative \(A=C(X)\), \(X\) is compact metrizable, the actual scalar monoid has only finite supports, and \[
+H_{C(X)}=\mathcal M(X),
+\tag{G4}
+\] the Cu-semigroup of countably supported \(\overline{\mathbb N}\)-valued multisets. The endpoint theorem says that atom-preserving, endpoint-compatible Cu maps \(\mathcal M(X)\to\mathcal M(Y)\) are exactly continuous maps \(X\to Y\), acting by pushforward. Here atom-preserving means that every atom is sent to an atom, not to zero.
+
+\subsection{Pointed external unitization gives full Gelfand duality}\hypertarget{pointed-external-unitization-gives-full-gelfand-duality}{}\label{pointed-external-unitization-gives-full-gelfand-duality}
+
+Use the external unitization \(A^+\) even when \(A\) already has a unit. Thus its underlying vector space is \(A\oplus\mathbb C\), with \[
+(a,\lambda)(b,\mu)=(ab+\lambda b+\mu a,\lambda\mu),
+\] and its distinguished quotient character is \[
+\chi_\infty(a,\lambda)=\lambda.
+\tag{G5}
+\] For unital \(A\), this external unitization is isomorphic to \(A\oplus\mathbb C\) as a C*-algebra by \((a,\lambda)\mapsto(a+\lambda1_A,\lambda)\). This convention makes unitization functorial for arbitrary, possibly degenerate homomorphisms.
+
+If \(A=C_0(X)\), then \[
+A^+\cong C(X^+),
+\] where \(X^+\) is the one-point compactification. When \(X\) is already compact, the added point is isolated; when \(X=\varnothing\), \(X^+\) is a singleton. The distinguished character in (G5) is the atom at infinity.
+
+Define the pointed scalar object \[
+\mathcal T(A)=(H_{A^+},E_{A^+},e_\infty).
+\tag{G6}
+\] A morphism between such pointed objects is a Cu map that preserves endpoint equality, sends every atom to an atom, and sends the distinguished atom to the distinguished atom.
+
+\textbf{Theorem G1.} For separable commutative C*-algebras \(A,B\), including the zero algebra, precomposition gives a natural bijection \[
+\operatorname{Hom}_{C^*}(A,B)
+\cong
+\operatorname{Hom}_{\mathrm{pointed\ scalar}}
+       \bigl(\mathcal T(B),\mathcal T(A)\bigr).
+\tag{G7}
+\] No nondegeneracy or unitality condition is imposed on the homomorphisms on the left. In particular, the pointed scalar object is a complete contravariant invariant of the commutative C*-algebra and all its morphisms.
+
+\textbf{Proof.} Any \(*\)-homomorphism \(\varphi:A\to B\) has the unital extension \[
+\varphi^+:A^+\longrightarrow B^+,\qquad
+(a,\lambda)\longmapsto(\varphi(a),\lambda).
+\] Precomposition with \(\operatorname{Cu}(\varphi^+)\) gives a Cu map \(H_{B^+}\to H_{A^+}\). Endpoint equality is preserved under precomposition. Because \(\varphi^+\) is unital and commutative, composition of any character of \(B^+\) with \(\varphi^+\) is a character of \(A^+\); thus every atom goes to an atom. Formula (G5) shows that infinity goes to infinity.
+
+Conversely write \(A=C_0(X)\), \(B=C_0(Y)\). The unital endpoint theorem applied to a pointed scalar morphism gives a unique continuous map \[
+f:Y^+\longrightarrow X^+,\qquad f(\infty)=\infty.
+\] Pullback is a unital homomorphism \(C(X^+)\to C(Y^+)\). Since \(f\) fixes infinity, functions vanishing at infinity pull back to functions vanishing at infinity. Therefore it restricts to a homomorphism \[
+C_0(X)\longrightarrow C_0(Y).
+\] Its scalar map agrees with the original map on every atom, and hence on every element, since finite sums of atoms are compact approximants in (G4). Uniqueness and compatibility with composition follow at once. \(\square\)
+
+The reconstructed compact pointed space is \(X^+\) with its distinguished point. Removing that point recovers the original locally compact space. Thus the theorem includes object reconstruction and arrow reconstruction rather than only a correspondence between isomorphism classes.
+
+The nondegenerate case can be read directly from the ununitized scalar objects: atom-preserving endpoint-compatible maps \(H_{C_0(X)}\to H_{C_0(Y)}\) are exactly proper continuous maps \(X\to Y\), by Corollary E7 of the endpoint manuscript. Pointed unitization is what permits the full degenerate category as well.
+
+\subsection{Why allowing zero atom images alone is insufficient}\hypertarget{why-allowing-zero-atom-images-alone-is-insufficient}{}\label{why-allowing-zero-atom-images-alone-is-insufficient}
+
+The following small example prevents an overstatement of Theorem G1. Let \(X=[0,1]\) and let \(Y\) be one point. Define a kernel on the atoms by \[
+\nu_x=
+\begin{cases}
+e_Y,&x>0,\\
+0,&x=0.
+\end{cases}
+\tag{G8}
+\] All admissible supports in compact \(X\) are finite, so this kernel defines a Cu map \[
+H_{C([0,1])}\longrightarrow H_{\mathbb C}.
+\] It preserves endpoint equality: the only nontrivial support-hit set is \((0,1]\), which is open in the relative topology of \([0,1]\).
+
+Nevertheless it is not induced by any homomorphism \(\mathbb C\to C([0,1])\). Such a homomorphism is determined by a continuous projection-valued function, which must be constantly zero or constantly one on the connected interval. Formula (G8) would require the discontinuous characteristic function of \((0,1]\).
+
+The corresponding attempted extension on one-point compactifications sends \(0\) to infinity and every \(x>0\) to the point of \(Y\). It is discontinuous at \(0\), since \(Y^+\) is discrete. Thus pointed unitization detects exactly the missing continuity in this example. Endpoint-compatible atom-or-zero maps on the ununitized objects form a larger class than arbitrary commutative \(*\)-homomorphisms.
+
+\subsection{Scope}\hypertarget{scope}{}\label{scope}
+
+The data are the scalar Cu-semigroup of the external unitization, its endpoint-equality relation, and the distinguished infinity atom. The arrows are exactly atom-preserving, endpoint-compatible Cu maps fixing that atom. This recovers the entire separable commutative C*-category contravariantly, including zero and degenerate maps. The endpoint relation alone does not turn every atom-or-zero map on the ununitized object into a C*-homomorphism, as (G8) demonstrates.
+
+\section{Every coherent-tail automorphism is implemented by unitaries on individual stages}\hypertarget{result-every-coherent-tail-automorphism-is-implemented-by-unitaries-on-individual-stages}{}\label{result-every-coherent-tail-automorphism-is-implemented-by-unitaries-on-individual-stages}
+
+\textbf{10 November 2026. Complete proof .} This strengthens the previously computed sphere and surface realization obstructions to every coherent-tail algebra with compact metrizable boundary. It does not require a rank-only description of the quotient Cu semigroup.
+
+Let \(K\) be nonempty compact metrizable, let \(\mathbf x=(x_n)\) be tail-dense, and put \[
+B=B(K,\mathbf x)=\varinjlim_j B_j,\qquad
+B_j=\left(\bigoplus_{n<j}M_{2^n}\right)\oplus C(K,M_{2^j}),
+\] with the specified head extraction and dyadic tail amplification maps. The maps are unital and injective, so each \(B_j\) is identified with its image in \(B\). Let \(\pi_n:B\to M_{2^n}\) be the coordinate quotient. These quotients are jointly faithful. The coordinate ideals are central direct summands, with units \(e_n\in B\), and there is a central unital inclusion \[
+j_K:C(K)\longrightarrow B,\qquad
+\pi_n(j_K(f))=f(x_n)1_{2^n}.
+\] Write \(u_j=1-\sum_{n<j}e_n\) for the central unit of the stage-\(j\) tail corner.
+
+The inputs are the general head-rigidity theorem in \href{../additional-results/coherent-tail-full-cu/main.pdf\#nameddest=result-scaled-cu-automorphisms-of-coherent-tails-and-general-conjugate-bundle-obstructions}{\emph{Scaled Cu automorphisms of coherent tails and general conjugate-bundle obstructions}} and the theorem \href{../additional-results/coherent-tail-full-cu/main.pdf\#nameddest=result-ordered-k-theory-and-compact-cu-of-all-coherent-tails}{\emph{Ordered K-theory and compact Cu of all coherent tails}}. Their projection-cancellation input applies over arbitrary compact Hausdorff bases.
+
+\subsection{Main statements}\hypertarget{main-statements}{}\label{main-statements}
+
+\textbf{Theorem A.} Suppose \(\phi:B\to B\) is a complex-linear *-homomorphism such that, for each \(n\), there is a unitary \(w_n\in M_{2^n}\) with \[
+\pi_n\circ\phi=\operatorname{Ad}(w_n)\circ\pi_n.
+\tag{A1}
+\] Then \(\phi\) is unital and injective. For every \(j\), a unitary \(v_j\in B\) satisfies \[
+\phi(a)=v_jav_j^*\qquad(a\in B_j).
+\tag{A2}
+\] In particular \(\phi\) is approximately inner and \[
+\operatorname{Cu}(\phi)=\mathrm{id}_{\operatorname{Cu}(B)}.
+\tag{A3}
+\]
+
+\textbf{Theorem B.} Every complex-linear automorphism of \(B\) satisfies (A1), and hence (A2)--(A3). More generally, if a complex-linear *-homomorphism \(B\to B\) induces a unit-preserving Cu automorphism, then that Cu automorphism is the identity.
+
+Under the canonical identification \(\operatorname{Cu}(B\otimes\mathcal K)\cong\operatorname{Cu}(B)\), a unit-preserving Cu automorphism has a complex-linear *-homomorphism lift \(B\to B\otimes\mathcal K\) if and only if it is the identity. Consequently, for every compact metrizable boundary, \[
+\boxed{
+\operatorname{image}\left(
+\operatorname{Aut}(B)\longrightarrow
+\operatorname{Aut}_{\mathrm{Cu}}(\operatorname{Cu}(B),[1])
+\right)=\{\mathrm{id}\}.
+}
+\tag{A4}
+\] The stronger homomorphism statement has the same image. It applies to abstract Cu automorphisms that may act on nonprojection classes while fixing all compact data; no bundle-detection hypothesis is needed.
+
+\subsection{Two algebraic consequences of the compact-sector computation}\hypertarget{two-algebraic-consequences-of-the-compact-sector-computation}{}\label{two-algebraic-consequences-of-the-compact-sector-computation}
+
+The ordered-K theorem identifies \[
+K_0(B)\cong
+\left\{(g,(a_n)):
+g\in K^0(K)\otimes L,\ a_n\in\mathbb Z,\
+a_n=2^n\operatorname{rank}(g)(x_n)\text{ eventually}
+\right\},
+\quad L=\mathbb Z[1/2].
+\tag{A5}
+\] Multiplication by \(2\) is injective on \(K^0(K)\otimes L\), because it is actually invertible there. It is injective on every integer head coordinate. Therefore multiplication by every \(2^j\) is injective on \(K_0(B)\): \[
+2^j g=2^j h\Longrightarrow g=h.
+\tag{A6}
+\] Odd torsion in the localized topological group is allowed; only the stated dyadic torsion is excluded.
+
+The same compact-sector theorem proves \[
+V(B)\longrightarrow K_0(B)\quad\text{is injective}.
+\tag{A7}
+\] Thus two projections over \(B\) with equal K0 class are Murray--von Neumann equivalent. If those projections already belong to \(B\), the equivalence can be implemented in \(B\) itself. Indeed, place both in the same first matrix corner of \(B\otimes\mathcal K\). A partial isometry between them is supported on that corner on both sides and consequently has only its first matrix entry nonzero.
+
+More generally, if \(p,q\le u\) for a projection \(u\in B\), a partial isometry \(z\in B\) with \(z^*z=p\), \(zz^*=q\) lies in \(uBu\), since \(z=qzp=uzu\). We will use these facts inside the central tail corner.
+
+\subsection{Coordinate agreement fixes the center and head units exactly}\hypertarget{coordinate-agreement-fixes-the-center-and-head-units-exactly}{}\label{coordinate-agreement-fixes-the-center-and-head-units-exactly}
+
+Assume (A1). At every coordinate, \[
+\pi_n(\phi(1))=1_{2^n}.
+\] Joint faithfulness gives \(\phi(1)=1\). If \(\phi(a)=0\), (A1) gives \(\pi_n(a)=0\) for all \(n\), hence \(a=0\). In fact the faithful direct-sum representation also gives \[
+\|\phi(a)\|=\sup_n\|\pi_n(\phi(a))\|
+=\sup_n\|\pi_n(a)\|=\|a\|.
+\]
+
+For \(f\in C(K)\), scalarity of its coordinate values gives \[
+\pi_n(\phi(j_K(f)))
+=w_n f(x_n)1_{2^n}w_n^*
+=\pi_n(j_K(f)).
+\] Joint faithfulness yields \[
+\phi(j_K(f))=j_K(f).
+\tag{A8}
+\] Likewise the coordinate values of \(e_n\) are the identity at coordinate \(n\) and zero at every other coordinate. Equation (A1) therefore gives \[
+\phi(e_n)=e_n,\qquad \phi(u_j)=u_j.
+\tag{A9}
+\] These are equalities of elements. No assumption that \(\phi\) is surjective was used.
+
+\subsection{Exact unitary implementation on one tail stage}\hypertarget{exact-unitary-implementation-on-one-tail-stage}{}\label{exact-unitary-implementation-on-one-tail-stage}
+
+Fix \(j\), put \(N=2^j\), and let \((f_{kl})_{1\le k,l\le N}\) be the constant matrix units of the tail summand \(C(K,M_N)\subseteq B_j\), with unit \(u_j\). Their images \((\phi(f_{kl}))\) are matrix units in \(u_jBu_j\), also with unit \(u_j\). Additivity in K0 gives \[
+N[\phi(f_{11})]=[u_j]=N[f_{11}].
+\] Dyadic injectivity (A6) gives equality of the two individual K0 classes. By (A7), choose \(z_j\in u_jBu_j\) such that \[
+z_j^*z_j=f_{11},\qquad
+z_jz_j^*=\phi(f_{11}).
+\tag{A10}
+\]
+
+Define \[
+t_j=\sum_{k=1}^{N}\phi(f_{k1})\,z_j\,f_{1k}.
+\tag{A11}
+\] The matrix-unit identities and (A10) give \[
+t_j^*t_j
+=\sum_{k=1}^{N}f_{k1}z_j^*\phi(f_{11})z_j f_{1k}
+=\sum_{k=1}^{N}f_{kk}
+=u_j,
+\] and similarly \(t_jt_j^*=u_j\). Thus \(t_j\) is a unitary in the tail corner. Direct multiplication also gives \[
+t_j f_{ab}t_j^*=\phi(f_{ab})\qquad(1\le a,b\le N).
+\tag{A12}
+\]
+
+Every element of the tail summand has the form \[
+\sum_{a,b} j_K(h_{ab})f_{ab},
+\qquad h_{ab}\in C(K).
+\tag{A13}
+\] At earlier heads, multiplication by \(u_j\) makes this expression zero; on the stage tail it is the prescribed matrix-valued function. Since \(j_K(C(K))\) is central in \(B\), \(t_j\) commutes with each \(j_K(h_{ab})\). Equations (A8) and (A12) therefore show that \(\operatorname{Ad}(t_j)\) and \(\phi\) agree on the entire tail summand, including its continuous coefficients.
+
+For each \(n<j\), identify the coordinate ideal \(e_nB\) with \(M_{2^n}\). Equation (A9) makes it invariant under \(\phi\), and (A1) says the restriction is its specified inner automorphism. Choose an implementing unitary \(s_n\in e_nB\). The finite orthogonal sum \[
+v_j=t_j+\sum_{n<j}s_n
+\tag{A14}
+\] is a unitary in \(B\), because the central summand units add to \(1\). It implements \(\phi\) on both parts of \(B_j\). This proves (A2).
+
+The argument used cancellation only after establishing equality of the individual rank-\(1/N\) K0 classes. Neither equality of ranks alone over \(K\), nor arbitrary division in the integer head coordinates, was assumed.
+
+\subsection{Approximate innerness and equality of full Cu maps}\hypertarget{approximate-innerness-and-equality-of-full-cu-maps}{}\label{approximate-innerness-and-equality-of-full-cu-maps}
+
+The stage subalgebras are nested and have dense union. Given \(a\in B\) and \(\varepsilon>0\), choose \(b\in B_i\) with \(\|a-b\|<\varepsilon\). For every \(j\ge i\), (A2) gives \[
+\|\phi(a)-v_jav_j^*\|
+\le \|\phi(a-b)\|+\|v_j(b-a)v_j^*\|
+<2\varepsilon.
+\tag{A15}
+\] Thus the entire sequence \(\operatorname{Ad}(v_j)\) converges pointwise in norm to \(\phi\).
+
+Approximate unitary equivalence of *-homomorphisms gives equality of their induced Cu maps. Here it can be checked directly. The same convergence holds in every finite matrix amplification. For a positive element in the stabilization, first approximate it by a positive element in a finite external matrix corner and then use (A15). Norm perturbation and functional calculus imply that each positive spectral cut of \(\phi(a)\) is Cuntz below \(a\), and each cut of \(a\) is Cuntz below \(\phi(a)\), because the intermediate conjugates have the same Cuntz class as \(a\). Supremum over cuts gives \([\phi(a)]=[a]\) for every stabilization-positive element. Hence (A3) holds for all Cu classes, including those not represented at any finite stage.
+
+In particular every actual automorphism acts identically on topological K-theory and every bounded trace. The assertion about the full Cu map follows from norm approximation, so no rank-only fiber model is being substituted for full Cu. Approximate innerness by itself does not assert triviality of an ordinary non-Hausdorff algebraic K1 rotation map; that issue requires the distinct determinant analysis in the research program.
+
+\subsection{Why every actual automorphism has coordinate agreement}\hypertarget{why-every-actual-automorphism-has-coordinate-agreement}{}\label{why-every-actual-automorphism-has-coordinate-agreement}
+
+The only finite-dimensional irreducible quotient representations of \(B\) are the coordinate quotients \(M_{2^n}\). To see the exclusion of others, the essential head ideal is \(I=c_0-\bigoplus_nM_{2^n}\), and \(B/I=C(K)\otimes\mathcal Q_2\) has no nonzero finite-dimensional representation. A finite-dimensional irreducible representation nonzero on \(I\) restricts nontrivially to one of its matrix summands and is its corresponding coordinate quotient. If it vanished on \(I\), it would factor through the quotient, which is impossible.
+
+An actual automorphism permutes irreducible quotients and preserves their matrix dimensions. The dimensions \(2^n\) are pairwise different. Thus it fixes every coordinate kernel, induces an automorphism of each \(M_{2^n}\), and each such automorphism is inner. This gives (A1) and proves the first assertion of Theorem B.
+
+This direct argument for actual automorphisms uses the known finite-dimensional quotients and does not require first reconstructing the whole primitive topology from Cu.
+
+\subsection{Every lift of a marked Cu automorphism has coordinate agreement}\hypertarget{every-lift-of-a-marked-cu-automorphism-has-coordinate-agreement}{}\label{every-lift-of-a-marked-cu-automorphism-has-coordinate-agreement}
+
+Let \(\Gamma\) be an automorphism of \(\operatorname{Cu}(B)\) fixing \([1]\), and suppose \(\operatorname{Cu}(\phi)=\Gamma\) for a complex-linear *-homomorphism \(\phi:B\to B\). The accepted general head-rigidity theorem gives \[
+\operatorname{Cu}(\pi_n)\circ\Gamma
+=\operatorname{Cu}(\pi_n)\qquad(n\ge1).
+\tag{A16}
+\] It also fixes all ideals, but the rank equality (A16) suffices here.
+
+For \(a\in\ker\pi_n\), apply (A16) to \(a^*a\). The positive matrix \(\pi_n(\phi(a^*a))\) has rank zero and is therefore zero. It follows that \(\pi_n(\phi(a))=0\), so \(\phi\) preserves each coordinate kernel and induces an endomorphism \(\bar\phi_n\) of the equal matrix quotient. The image \(\pi_n(\phi(1))\) is a projection of rank \(2^n\), hence the identity. Joint faithfulness gives \(\phi(1)=1\); in particular every \(\bar\phi_n\) is unital. A unital endomorphism of a full matrix algebra is an automorphism, and it is inner. This establishes (A1). Theorem A now gives \[
+\Gamma=\operatorname{Cu}(\phi)=\mathrm{id}.
+\tag{A17}
+\] Conversely the identity Cu automorphism is induced by the identity *-homomorphism.
+
+\subsection{Stabilized targets}\hypertarget{stabilized-targets}{}\label{stabilized-targets}
+
+Suppose \(\psi:B\to B\otimes\mathcal K\) induces a unit-preserving Cu automorphism after the canonical stability identification. Write \(P=\psi(1)\) and \(e=1_B\otimes e_{11}\). Then \[
+[P]=[e]\quad\text{in }\operatorname{Cu}(B\otimes\mathcal K).
+\] Projection Cuntz subequivalence supplies a partial isometry from \(P\) into \(e\). The complementary projection in \(e\) has rank zero in every stabilized finite-dimensional head, since the original head ranks of \(P\) and \(e\) agree. The stabilized head family is jointly faithful, so the complement is zero. Thus a partial isometry \(w\in B\otimes\mathcal K\) satisfies \[
+w^*w=P,\qquad ww^*=e.
+\tag{A18}
+\]
+
+The map \[
+a\longmapsto w\psi(a)w^*
+\] is a unital *-homomorphism into \(e(B\otimes\mathcal K)e\cong B\). It induces the same Cu map under the canonical target identification: for every positive \(\psi(a)\) in the \(P\)-corner, the elements \(\psi(a)\) and \(w\psi(a)w^*\) are Cuntz equivalent by the usual \(x^*x\), \(xx^*\) comparison. Equation (A17) applies and makes the Cu automorphism the identity. The canonical corner embedding supplies the converse realization.
+
+\subsection{Consequences and precise boundaries}\hypertarget{consequences-and-precise-boundaries}{}\label{consequences-and-precise-boundaries}
+
+For a sphere or any closed orientable surface, the previously computed abstract group \(C_2\times\mathbb Z\) has only its identity realized by complex-linear homomorphisms into either target. The same conclusion applies to every nontrivial group supplied by a more general compact boundary, even if a particular nonidentity element fixes all quotient projection classes. Existence and structure of those abstract groups remain separate computations.
+
+Every algebra automorphism is a point-norm limit of inner automorphisms, with the stronger exact implementation on each prescribed stage. The theorem does not say that one unitary implements it globally. It also does not classify all endomorphisms of \(B\), prove automatic realization of arbitrary Cu morphisms, or extend to general inductive systems without the distinct head labels, central coefficient functions, dyadic torsion control and projection cancellation used above.
+
+The matrix-unit intertwining argument is elementary. The Cuntz cutdown and projection-subequivalence inputs are Gardella--Perera, \href{https://ems.press/content/serial-article-files/52386}{*The modern theory of Cuntz semigroups of C*-algebras*}, Lemma 2.5, Lemma 2.8, and Proposition 4.3. The specific torsion-free-at-two and cancellation conclusions are proved in the exact project manuscripts identified at the start, not asserted as universal properties of ordered K0 or Cu.
+
+\section{A faithful integral dual for localized Chern groups and nonrealizable Kasparov symmetries}\hypertarget{result-a-faithful-integral-dual-for-localized-chern-groups-and-nonrealizable-kasparov-symmetries}{}\label{result-a-faithful-integral-dual-for-localized-chern-groups-and-nonrealizable-kasparov-symmetries}
+
+Date: 10 November 2026. Status: exact scope-corrected proof . This version preserves the original algebraic and coherent proofs and makes the canonical projection-monoid hypothesis in the broader Cu-to-KK corollary explicit. The original version \seqsplit{a133bde132e5c1b6de6b252a0e362dd0765c7a8318906f2115f51bfa57a26c89} remains preserved. This manuscript extends the explicit p-adic calculation to every \(\mathbb Z[1/2]\)-module and applies it to coherent-tail algebras. It also records the canonical graded KK recovery available when both K1 groups vanish. It does not identify general KK classes with raw Cu morphisms or apply finite-perfect duality to arbitrary compact spaces.
+
+Put \[
+ L=\mathbb Z[1/2],\qquad
+ D_2=\mathbb Z_2/\mathbb Z,
+ \tag{D1}
+\] where the integers embed diagonally in the additive group of 2-adic integers. All Hom, Ext and Kasparov groups in this paper are regarded as abstract abelian groups. The 2-adic topology is used only to prove convergence of an explicit series in \(\mathbb Z_2\).
+
+\subsection{The algebraic theorem}\hypertarget{the-algebraic-theorem}{}\label{the-algebraic-theorem}
+
+\textbf{Theorem D1.} For every \(L\)-module \(H\), there is a natural isomorphism \[
+ \boxed{\operatorname{Ext}^1_{\mathbb Z}(H,\mathbb Z)
+       \cong \operatorname{Hom}_L(H,D_2).}
+ \tag{D2}
+\] The \(L\)-module \(D_2\) is an injective cogenerator. Consequently the contravariant functor in (D2) is faithful on the category of \(L\)-modules: if \(f,g:H\to J\) differ, their pullbacks on \(\operatorname{Ext}^1_{\mathbb Z}(J,\mathbb Z)\) differ.
+
+There is no countability or torsion-freeness hypothesis in Theorem D1. The C*-algebraic applications below use countable groups because their algebras are separable.
+
+\paragraph{\texorpdfstring{The localized structure and divisibility of \(D_2\)}{The localized structure and divisibility of D\_2}}\hypertarget{the-localized-structure-and-divisibility-of-d_2}{}\label{the-localized-structure-and-divisibility-of-d_2}
+
+Multiplication by two on \(D_2\) is bijective. To prove surjectivity, for \(a\in\mathbb Z_2\) choose an integer \(n\) with \(a+n\equiv0\pmod2\). Then \((a+n)/2\in\mathbb Z_2\), and its class doubles to \(a+\mathbb Z\). For injectivity, if \(2a\in\mathbb Z\), write \(2a=n\). An integer which is divisible by two in \(\mathbb Z_2\) is even, so \(a=n/2\in\mathbb Z\). Thus there is a unique \(L\)-module structure on \(D_2\) extending its additive structure.
+
+Multiplication by every odd positive integer is onto \(\mathbb Z_2\), since that integer is a 2-adic unit. It is therefore onto \(D_2\). Together with the preceding argument this proves that \(D_2\) is a divisible abelian group, and also a divisible module over the principal ideal domain \(L\).
+
+Every additive homomorphism between \(L\)-modules is \(L\)-linear. Indeed, applying it to \(2^k(2^{-k}x)=x\) and using unique division by two in the target forces preservation of multiplication by \(2^{-k}\); integer linearity then proves the assertion.
+
+\paragraph{Vanishing with 2-adic integral coefficients}\hypertarget{vanishing-with-2-adic-integral-coefficients}{}\label{vanishing-with-2-adic-integral-coefficients}
+
+For any \(L\)-module \(H\), \[
+ \operatorname{Hom}_{\mathbb Z}(H,\mathbb Z_2)=0.
+ \tag{D3}
+\] Every \(h\in H\) is divisible by every power of two. Its image would lie in \(\bigcap_{n\ge0}2^n\mathbb Z_2=\{0\}\).
+
+We next show \[
+ \operatorname{Ext}^1_{\mathbb Z}(L,\mathbb Z_2)=0.
+ \tag{D4}
+\] Use the free abelian resolution of \(L\) with generators \(e_n\), \(n\ge0\), and relators \(e_n-2e_{n+1}\). The differential from the free relator group is injective by its largest nonzero coordinate, and its cokernel is \(L\) under \(e_n\mapsto2^{-n}\). Applying Hom into \(\mathbb Z_2\) gives \[
+ \delta:\prod_{n\ge0}\mathbb Z_2\longrightarrow
+              \prod_{n\ge0}\mathbb Z_2,\qquad
+ \delta(a)_n=a_n-2a_{n+1}.
+\] For any \(b=(b_n)\), the formula \[
+ a_n=\sum_{k=0}^\infty 2^k b_{n+k}
+ \tag{D5}
+\] defines a 2-adic integer. Each summand has 2-adic valuation at least \(k\), so the series converges. Subtracting twice the analogous series for \(a_{n+1}\) gives \(\delta(a)_n=b_n\). Thus \(\delta\) is onto and (D4) follows.
+
+If \(F\) is a free \(L\)-module, it is an abelian direct sum of copies of \(L\). Taking the direct sum of the preceding free abelian resolutions and applying Hom computes Ext by the product of their dual differentials. Each coordinate is onto by (D5), so \[
+ \operatorname{Ext}^1_{\mathbb Z}(F,\mathbb Z_2)=0.
+ \tag{D6}
+\] Choose any free \(L\)-module surjection \(F\to H\), with kernel \(K\). The kernel is an \(L\)-module, so (D3) applies to it. The long exact sequence for \(0\to K\to F\to H\to0\) contains \[
+ \operatorname{Hom}_{\mathbb Z}(K,\mathbb Z_2)
+ \longrightarrow \operatorname{Ext}^1_{\mathbb Z}(H,\mathbb Z_2)
+ \longrightarrow \operatorname{Ext}^1_{\mathbb Z}(F,\mathbb Z_2).
+\] Both outer groups vanish. Hence \[
+ \operatorname{Ext}^1_{\mathbb Z}(H,\mathbb Z_2)=0
+ \quad\text{for every }L\text{-module }H.
+ \tag{D7}
+\] No assertion that \(\mathbb Z_2\) is an injective abelian group has been made; it is not divisible by two. The vanishing is specific to localized source modules.
+
+\paragraph{The natural connecting isomorphism}\hypertarget{the-natural-connecting-isomorphism}{}\label{the-natural-connecting-isomorphism}
+
+Apply \(\operatorname{Hom}_{\mathbb Z}(H,-)\) to \[
+ 0\longrightarrow\mathbb Z
+ \longrightarrow\mathbb Z_2
+ \longrightarrow D_2
+ \longrightarrow0.
+ \tag{D8}
+\] Equations (D3) and (D7) show that the connecting map is an isomorphism \[
+ \partial_H:\operatorname{Hom}_{\mathbb Z}(H,D_2)
+       \xrightarrow{\ \cong\ }
+       \operatorname{Ext}^1_{\mathbb Z}(H,\mathbb Z).
+ \tag{D9}
+\] Every Hom on the left is \(L\)-linear, as already proved. Taking the inverse of (D9) gives (D2). The connecting map is natural for every source homomorphism. Explicitly, \(\partial_H(\chi)\) is the pullback of the fixed extension (D8) along \(\chi:H\to D_2\). This also fixes the sign convention used below.
+
+\paragraph{Injectivity and the cogenerator property}\hypertarget{injectivity-and-the-cogenerator-property}{}\label{injectivity-and-the-cogenerator-property}
+
+A divisible module over \(L\) is injective. Here is a direct extension argument in the present case. Suppose a homomorphism is defined on a submodule \(M_0\subseteq M\) with values in \(D_2\), and choose \(x\in M\setminus M_0\). The ideal \[
+ I=\{r\in L:rx\in M_0\}
+\] is principal. If \(I=0\), choose any image for \(x\). If \(I=aL\ne0\), divisibility gives \(d\in D_2\) with \(ad\) equal to the prescribed image of \(ax\). The formula \[
+ m+rx\longmapsto f(m)+rd
+\] is well defined on \(M_0+Lx\), because every relation has its coefficient in \(aL\). A maximal-extension argument therefore extends the map to all of \(M\). This proves injectivity without changing from \(L\)-linear to unrelated abelian maps.
+
+It remains to separate a nonzero element \(x\) of any \(L\)-module \(M\). Its cyclic submodule has the form \(L/I\). If \(I=nL\ne0\) is proper, its generator can be chosen to be a positive odd integer \(n>1\). The class \(1/n+\mathbb Z\) belongs to \(D_2\) and has exact order \(n\); it embeds \(L/nL\) into \(D_2\).
+
+If \(I=0\), choose \(a\in\mathbb Z_2\setminus\mathbb Q\). Such an element exists because \(\mathbb Z_2\) is uncountable and \(\mathbb Q\) is countable. Sending \(1\in L\) to \(a+\mathbb Z\) gives an injective \(L\)-map: a nonzero localized multiple could vanish only if an integer multiple of \(a\) were an integer, contradicting \(a\notin\mathbb Q\).
+
+In either case an injective map on \(Lx\) separates \(x\), and injectivity of \(D_2\) extends it to \(M\). Thus \(D_2\) is a cogenerator. If \(f-g:H\to J\) is nonzero, choose \(x\) with \((f-g)x\ne0\), and choose \(\chi:J\to D_2\) not vanishing there. Then \(\chi\circ f\ne\chi\circ g\). Via naturality of (D9), this proves faithfulness and completes Theorem D1.
+
+\subsection{Canonical graded KK recovery when K1 vanishes}\hypertarget{canonical-graded-kk-recovery-when-k1-vanishes}{}\label{canonical-graded-kk-recovery-when-k1-vanishes}
+
+The ordinary Rosenberg--Schochet UCT gives, for separable bootstrap \(A\) and separable \(B\) with \[
+ K_1(A)=K_1(B)=0,
+\] canonical isomorphisms \[
+ KK^0(A,B)\cong\operatorname{Hom}_{\mathbb Z}(K_0(A),K_0(B)),
+ \qquad
+ KK^1(A,B)\cong\operatorname{Ext}^1_{\mathbb Z}(K_0(A),K_0(B)).
+ \tag{D10}
+\] In each parity one of the adjacent terms of the UCT short exact sequence is zero, so no choice of splitting occurs.
+
+The primary source is Rosenberg--Schochet's ordinary UCT, also described on printed page 3 of their memoir \url{https://www.math.umd.edu/~jmr/RSMemoir.pdf}. Theorem 9.2 at the trivial group yields the short exact sequence, and Remark 9.4 on printed page 71 explicitly gives naturality under arbitrary Kasparov elements in both variables. The latter scope is needed for equivalences which have no homomorphism representatives.
+
+These identifications also determine all products in the \(\mathbb Z/2\)-graded KK category on these objects. Even products are composition of Hom maps. A product of an even map and an odd class is the natural pullback or pushforward on Ext, with the variance fixed by its source and target. A product of two odd classes is zero. To check the last assertion without choosing a UCT splitting, an odd class induces zero on K-theory because both objects have only even K-theory. Its composite with another odd class has zero K0 map. The even isomorphism in (D10) is injective, so the composite is zero.
+
+Thus the ordinary graded morphism category on this class is canonically recovered from the abelian K0 groups with Hom, Ext and their natural operations. This is a statement about the graded homotopy category and its binary composition; it does not identify higher coherent enhancements or Toda operations from these data.
+
+For unital algebras in this class, assume explicitly that the canonical map \(V(A)\to\operatorname{Cu}(A)_{\mathrm c}\) is an isomorphism of monoids for every object under discussion. Under this hypothesis, \(K_0(A)\) is the Grothendieck group of the compact Cu monoid. Mere representation of compact Cu elements by projections, without injectivity of this canonical map, is insufficient for this deduction. Therefore the compact part of full Cu recovers the graded groups (D10) and their binary composition. In particular, every ordinary Cu morphism between two such objects gives a unique even KK class through its induced K0 homomorphism, and these classes compose functorially. This is a map from the stated Cu morphisms to KK; it supplies no reverse assignment of arbitrary KK classes to Cu morphisms.
+
+The coherent algebras below satisfy the stated canonical monoid-isomorphism condition and the UCT. Their RFD head representations give a faithful tracial state, or one may use the accepted exact compact-Cu computation directly. Nothing in (D10) asserts this recovery for arbitrary algebras with nonzero K1 or for nonunital projectionless algebras whose K0 is not the Grothendieck group of their compact Cu part.
+
+\subsection{The general coherent-tail theorem}\hypertarget{the-general-coherent-tail-theorem}{}\label{the-general-coherent-tail-theorem}
+
+Let \(X\) be nonempty compact connected metrizable, and assume \[
+ K_1(C(X))\otimes_{\mathbb Z}L=0.
+ \tag{D11}
+\] Let \[
+ H=\widetilde K_0(C(X))\otimes_{\mathbb Z}L.
+ \tag{D12}
+\] The reduced group is the kernel of rank. Since \(X\) is connected, evaluation at any point gives that same rank map, and the constant unit splits it. Thus (D12) does not require a choice of a special point.
+
+Choose a tail-dense sequence \(\mathbf x\) and form the usual coherent algebra \(B=B(X,\mathbf x)\), with head \(n\) of size \(2^n\), starting at \(n=1\). Its accepted K-theory model gives \[
+ K_0(B)=
+ \left\{((r,h),(a_n)):
+     r\in L,\ h\in H,\ a_n\in\mathbb Z,\
+     a_n=2^nr\text{ eventually}\right\},
+ \qquad K_1(B)=0.
+ \tag{D13}
+\] Define \(w_j\) to have \(r=2^{-j}\), \(h=0\), heads zero before \(j\), and head \(n\ge j\) equal to \(2^{n-j}\). The free-basis proof in the p-adic companion uses only the eventual rank relation, so applies without change: \[
+ \boxed{K_0(B)=\bigoplus_{j\ge1}\mathbb Zw_j\oplus H,
+              \qquad [1_B]=2w_1.}
+ \tag{D14}
+\] For completeness, the rank-one head generator is \(h_j=w_j-2w_{j+1}\). Successive head coordinates prove independence. Subtracting \((2^Jr)w_J\) at a late coherence index leaves only finitely many such head generators, proving spanning.
+
+The group \(H\) is an \(L\)-module, so it is uniquely two-divisible and has no two-primary torsion. It may have odd torsion and need not be torsion-free.
+
+\textbf{Theorem D2.} Under (D11), \[
+ \boxed{
+ KK^0(B,\mathbb C)\cong\prod_{j\ge1}\mathbb Z,\qquad
+ KK^1(B,\mathbb C)\cong\operatorname{Hom}_L(H,D_2).
+ }
+ \tag{D15}
+\] For every \(\theta\in\operatorname{Aut}_L(H)\), the K0 map \[
+ \Theta_\theta=\operatorname{id}_{\bigoplus_j\mathbb Zw_j}\oplus\theta
+ \tag{D16}
+\] determines a unique KK-equivalence \(\kappa_\theta\in KK^0(B,B)\). It preserves the ordered K0 group, the unit, all head classes, and the K0 trace pairing. If \(\theta\ne\operatorname{id}\), no complex-linear C*-homomorphism \(B\to B\), or \(B\to B\otimes\mathcal K\) with the standard unit-corner mark, has K0 action (D16). No ungraded proper correspondence with that unit-preserving action represents \(\kappa_\theta\).
+
+Precomposition by \(\kappa_\theta\) acts identically on the even group in (D15), and on the odd group it is \[
+ \chi\longmapsto\chi\circ\theta.
+ \tag{D17}
+\] This odd action detects every \(\theta\) faithfully.
+
+\paragraph{Proof of the groups and the KK equivalence}\hypertarget{proof-of-the-groups-and-the-kk-equivalence}{}\label{proof-of-the-groups-and-the-kk-equivalence}
+
+The algebra \(B\) is separable, nuclear and bootstrap by its displayed commutative matrix stages and inductive limit. Hence (D10) applies. Since \(\operatorname{Hom}_{\mathbb Z}(H,\mathbb Z)=0\), Hom out of (D14) is exactly the product in (D15). Ext out of the free summand vanishes, and Theorem D1 identifies the remaining term. This proves (D15).
+
+Both self K1 groups vanish, so the even UCT map is an isomorphism onto \(\operatorname{End}(K_0(B))\). It supplies the unique class with K0 map (D16). The class for \(\theta^{-1}\) is its inverse, because the two products have identity K0 maps and the even UCT map is injective.
+
+The ordered K0 assertion follows from the accepted all-boundary cone: a nonzero quotient class over connected \(X\), after dyadic UHF stabilization, is positive exactly when its rank is positive; a rank-zero positive class is zero. In the coherent algebra one also requires nonnegative head coordinates. Formula (D16) changes neither rank nor heads, so preserves the cone in both directions. It fixes \(2w_1\) and every \(h_j\). Every trace pairing is determined by the same fiber ranks and head coordinates, so it is fixed as well. This uses the established ordered-K and trace model; it does not claim that every such \(\Theta_\theta\) automatically extends to full Cu for an arbitrary higher-dimensional \(X\).
+
+\paragraph{The no-homomorphism argument depends only on K0}\hypertarget{the-no-homomorphism-argument-depends-only-on-k0}{}\label{the-no-homomorphism-argument-depends-only-on-k0}
+
+Suppose \(\phi:B\to B\otimes\mathcal K\) has K0 map \(\Theta_\theta\). The accepted injectivity of \(V(B)\to K_0(B)\) makes \(\phi(1)\) equivalent to the standard unit projection. Transporting the range corner by that partial isometry reduces to a unital homomorphism \(B\to B\) with the same K0 action.
+
+Let \(z_n\) be the central unit of head \(n\). Its class is \(2^nh_n\). The prescribed K0 map fixes it, so in head \(m\) the projection \(\phi(z_n)\) has rank \(2^n\delta_{mn}\). It is therefore the identity at head \(n\) and zero at every other head. Joint faithfulness of the heads gives \(\phi(z_n)=z_n\). Each head representation of \(\phi\) is consequently an inner conjugate of the original quotient map.
+
+The central \(C(X)\) has scalar values at every head. Those inner conjugations fix these values, so faithfulness makes \(\phi\) fix \(C(X)\) pointwise. The stage-\(j\) tail unit \[
+ u_j=1-\sum_{n<j}z_n
+\] is fixed. For its constant matrix units, \[
+ 2^j[\phi(f_{11})]=[u_j]=2^j[f_{11}].
+\] There is no two-primary torsion in (D14). Thus the two rank-one matrix-unit projections have the same K0 class, and cancellation supplies a partial isometry \(v\) between them within the tail corner. The element \[
+ W_j=\sum_{a=1}^{2^j}\phi(f_{a1})\,v\,f_{1a}
+\] is a unitary of that corner implementing every matrix unit. It commutes with the fixed center and therefore implements the entire stage tail. Combining it with the finitely many earlier head unitaries implements \(\phi\) on the whole stage.
+
+The increasing stage union is dense, so \(\phi\) is approximately inner and has identity K0 action. Hence \(\theta=\operatorname{id}\). The same proof applies to a homomorphism directly into \(B\); no surjectivity or Cu-isomorphism premise was used.
+
+For an ungraded proper correspondence \((E,\rho)\), \(\rho(1)\) is a compact projection on its Hilbert module. Its range \(F\) has compact identity and is finite projective; a finite positive frame operator close to the identity gives the standard projection realization. The orthogonal complement has zero left action and is degenerate. The prescribed unit K0 class says \([F]=[1]\), or the standard unit-corner class in the stable target. Cancellation identifies \(F\) with that unit module. Transport of the left action yields the excluded unital homomorphism. General graded Kasparov cycles are not excluded and do represent the KK-equivalences.
+
+\paragraph{The action and its variance}\hypertarget{the-action-and-its-variance}{}\label{the-action-and-its-variance}
+
+Naturality of (D10) for Kasparov elements, followed by naturality of the connecting isomorphism (D9), gives (D17). Faithfulness is precisely the cogenerator conclusion of Theorem D1. On the even group, every map to \(\mathbb Z\) kills \(H\), and the free rank group is fixed, so the action is the identity.
+
+For nonabelian automorphism groups the variance must be retained. If the group law is ordinary composition \(\theta\psi=\theta\circ\psi\), then \[
+ (\chi\triangleleft\theta)\triangleleft\psi
+   =\chi\circ\theta\circ\psi
+   =\chi\triangleleft(\theta\psi).
+\] Thus (D17) is naturally a right action. A left action is obtained by using \(\chi\mapsto\chi\circ\theta^{-1}\). In the Kasparov product convention \[
+ (\kappa_\theta\otimes_B\kappa_\psi)_*
+     =\Theta_\psi\circ\Theta_\theta,
+\] so \[
+ \kappa_\theta\otimes_B\kappa_\psi
+      =\kappa_{\psi\circ\theta}.
+ \tag{D18}
+\] This is the usual correspondence between Kasparov product order and categorical composition, not an extra sign or inverse in (D17).
+
+\subsection{Full Cu applications and explicit groups}\hypertarget{full-cu-applications-and-explicit-groups}{}\label{full-cu-applications-and-explicit-groups}
+
+If \(X\) also has covering dimension at most two and \[
+ \check H^2(C;\mathbb Z)\otimes L=0
+ \quad\text{for every proper closed }C\subsetneq X,
+ \tag{D19}
+\] the accepted full model identifies \[
+ H=\check H^2(X;\mathbb Z)\otimes L
+\] and gives \[
+ \operatorname{Aut}_{\mathrm{Cu}}
+       (\operatorname{Cu}(B),[1])
+       =\operatorname{Aut}_L(H).
+ \tag{D20}
+\] Under (D11), Theorem D2 therefore applies to every full marked-Cu automorphism, not merely to a chosen subgroup. Each has a unique K0-compatible KK-equivalence, every nonidentity one has no homomorphism or ungraded proper-correspondence representative, and odd K-homology detects them all faithfully.
+
+For an odd prime \(p\), the \(p\)-primary torsion subgroup of \(D_2\) is naturally \[
+ \mathbb Z[1/p]/\mathbb Z\subseteq \mathbb Z_2/\mathbb Z,
+\] since odd denominators are 2-adic units. Every homomorphism from \(P_p=C_{p^\infty}\) lands in that subgroup. Thus \[
+ \operatorname{Hom}_L(P_p,D_2)
+ =\operatorname{End}(P_p)=\mathbb Z_p,
+\] recovering the earlier p-adic calculation and its unit action.
+
+For \(H=L^r\), \[
+ KK^1(B,\mathbb C)=D_2^r,
+ \qquad \operatorname{Aut}_L(H)=GL_r(L).
+ \tag{D21}
+\] Writing a functional as a row vector, the right action is row-vector multiplication by the matrix. For \(r\ge2\), this gives a faithful nonabelian action on odd K-homology, while every even scalar K-homology class is fixed.
+
+For \(H=L^{(\mathbb N)}\), \[
+ KK^1(B,\mathbb C)=D_2^{\mathbb N}.
+ \tag{D22}
+\] The exact automorphism group of the direct-sum module consists of invertible column-finite matrices with column-finite inverses. Its right action on the product (D22) is well defined because the formula for each output coordinate is a finite sum. It contains every basis permutation and therefore a copy of every countable group. The inverse sphere-bouquet construction supplies bases with these groups; its own exact proof and audit status must be checked separately before promoting a newly written realization manuscript.
+
+The scalar coefficient \(\mathbb C\) in (D15) matters. If \(H\) is free over \(L\), then \(\operatorname{Ext}^1_{\mathbb Z}(H,L)=0\), so the corresponding odd group with coefficient \(\mathcal Q_2\) is zero. Its even group has the extra term \(\operatorname{Hom}_L(H,L)\). The faithful scalar-coefficient odd detection above is not an assertion that odd K-homology with every coefficient has the same detection property.
+
+\subsection{A mixed free--Prüfer calculation}\hypertarget{a-mixed-freepruxfcfer-calculation}{}\label{a-mixed-freepruxfcfer-calculation}
+
+Suppose a base satisfying (D11) and (D19) has \[
+ H=L\oplus P_p,\qquad p\text{ odd}.
+\] The following algebraic calculation is conditional only on that specified realization; it does not itself construct the base.
+
+Every automorphism of \(H\) has the form \[
+ \theta_{a,b,u}(r,h)=(ar,\ br+uh),
+ \qquad
+ a\in L^\times,\ b\in P_p,\ u\in\mathbb Z_p^\times.
+ \tag{D23}
+\] Indeed Hom from the torsion summand to \(L\) is zero; the torsion subgroup is characteristic; the quotient map must be a unit of \(L\); and \(\operatorname{Hom}_L(L,P_p)=P_p\). Conversely each displayed triangular map is invertible.
+
+The translation subgroup \((r,h)\mapsto(r,h+br)\) is \(P_p\), and conjugation by the diagonal element \((a,u)\) sends \(b\) to \(ua^{-1}b\). Hence \[
+ \operatorname{Aut}_L(H)
+ \cong P_p\rtimes\bigl(L^\times\times\mathbb Z_p^\times\bigr)
+ \tag{D24}
+\] with that action.
+
+Now \[
+ \operatorname{Hom}_L(H,D_2)=D_2\oplus\mathbb Z_p.
+\] If \(\iota_p:P_p\hookrightarrow D_2\) is the natural odd-primary inclusion, a functional \((s,t)\) is \[
+ (r,h)\longmapsto rs+\iota_p(th).
+\] Its right pullback by (D23) is \[
+ (s,t)\triangleleft(a,b,u)
+   =\bigl(as+\iota_p(tb),\ ut\bigr).
+ \tag{D25}
+\] The formula detects the translation parameter as well as both diagonal parameters. It is compatible with the contravariant law already recorded. It is not a p-adic-only scalar multiplication rule once the automorphism group becomes nonabelian.
+
+\subsection{Dependencies and precise conclusion}\hypertarget{dependencies-and-precise-conclusion}{}\label{dependencies-and-precise-conclusion}
+
+The coherent K0, ordered cone, compact-Cu cancellation and projection scale are from the accepted all-boundary paper ordered k theory and compact cu of all coherent tails display corrected, SHA-256 \seqsplit{02c17e2a98e60725229a9db77068eed7dc23e6c5c712e7fa9c9785338cc5919d}. The exact head-and-stage mechanism is consistent with all coherent tail automorphisms are approximately inner, SHA-256 \seqsplit{8200e818718574ba8ebcf14ef186b3afa1894392b4960ff61584f0b717237117}, but the K0-only proof is supplied above rather than inferred from a stronger Cu premise.
+
+The earlier p-adic source has SHA-256 \seqsplit{23d977de6ffe5738e10df749efe44cfc131dd40cabee59b70ad16e7a4c5917ea}, with independent audit \seqsplit{de063ff82b006a11a63bf066ef09e167dc764caa219580783b7f456c863679b3}. The full two-dimensional Cu model is the accepted source \seqsplit{67517be42111a7f241a10e866699860c7a7d36eed0cd5b2966cc22d1a3be9993}, with independent audit \seqsplit{605c11613a91b0077e1ba71a7c61c31e669ed6a55f4e152bdb9e31cd49caa2b9}.
+
+The new proof gives the natural faithful dual (D2), the complete scalar-coefficient calculation for every coherent boundary satisfying (D11), and the general nonrealizable KK symmetry with its correct nonabelian variance. The special K1-zero recovery (D10) explains exactly which graded KK information can be recovered from compact Cu in this restricted class. It neither makes bare Cu a universal bivariant theory nor reverses the known obstruction to descending raw Cu maps through homotopy.
+
+\section{UHF projection cancellation over arbitrary compact bases}\hypertarget{result-uhf-projection-cancellation-over-arbitrary-compact-bases}{}\label{result-uhf-projection-cancellation-over-arbitrary-compact-bases}
+
+\textbf{10 November 2026. Complete proof draft .} This addendum proves projection cancellation for \(C(K)\otimes U\), where \(K\) is any compact Hausdorff space and \(U\) is an infinite-dimensional UHF algebra. The proof uses a finite-dimensional parameter space for a single stable bundle equivalence, so it does not impose a dimension bound on \(K\), or a stable-rank-one hypothesis on the tensor product.
+
+For the coherent-tail automorphism program, it makes the localized K-theory condition in \texttt{scaled cu automorphisms of coherent tails and general bundle obstructions}, SHA-256 \texttt{fda9e10917f01b4ac3557657f8e6a1d7778cb42f9905cb09d42fa0a2527f6fd3}, necessary as well as sufficient for its stated central projection obstruction. That manuscript is preserved unchanged; the sharpening is proved here.
+
+\subsection{A stable bundle equality becomes an actual equality after amplification}\hypertarget{a-stable-bundle-equality-becomes-an-actual-equality-after-amplification}{}\label{a-stable-bundle-equality-becomes-an-actual-equality-after-amplification}
+
+\textbf{Theorem U1.} Let \(K\) be compact Hausdorff, and let \(E,F\to K\) be finite-rank complex vector bundles with equal classes in \(K^0(K)\). There is an integer \(M\) such that
+
+\[
+E^{\oplus m}\cong F^{\oplus m}
+\qquad\text{for every integer }m\geq M.
+\tag{U1}
+\]
+
+The integer depends on the finite bundle and stable-equivalence data; no uniform bound in terms of \(\dim K\) is asserted. In particular, sufficiently large dyadic amplification gives an isomorphism.
+
+Equality in the Grothendieck group gives a vector bundle \(H\) such that \(E\oplus H\cong F\oplus H\). Over a compact Hausdorff space, \(H\) has a finite-rank complement in a trivial bundle. Adding that complement gives
+
+\[
+E\oplus\mathbf1^h\cong F\oplus\mathbf1^h
+\tag{U2}
+\]
+
+for some fixed \(h\). We can increase \(h\) by one and assume \(h\geq1\). Both \(E\) and \(F\) embed in the same finite trivial bundle \(\mathbf1^N\), after enlarging \(N\). Choose Hermitian metrics and projections \(p,q\in M_N(C(K))\) representing them. Polar normalization turns the isomorphism in (U2) into a continuous unitary bundle isomorphism, represented by a partial isometry
+
+\[
+v\in M_{N+h}(C(K)),\qquad
+v^*v=p\oplus1_h,\qquad vv^*=q\oplus1_h.
+\tag{U3}
+\]
+
+The existence of finite complements and finite embeddings over a compact Hausdorff base is recorded in Hatcher, \href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{*Vector Bundles and K-Theory*}, Proposition 1.4. Variable rank causes no problem: its finitely many level sets are clopen, and finite embeddings and padding can be chosen uniformly over that finite decomposition.
+
+\subsection{A finite-dimensional universal space for the recorded equality}\hypertarget{a-finite-dimensional-universal-space-for-the-recorded-equality}{}\label{a-finite-dimensional-universal-space-for-the-recorded-equality}
+
+Equality of ranks follows from (U2). Let
+
+\[
+K_k=\{x\in K:\operatorname{rank}p(x)=\operatorname{rank}q(x)=k\},
+\qquad 0\leq k\leq N.
+\]
+
+These sets form a finite clopen partition. On \(K_0\), both bundles vanish, so (U1) holds automatically. Fix \(k>0\) with \(K_k\ne\varnothing\).
+
+Let \(Z_k\) be the space of triples \((p_0,q_0,v_0)\) consisting of rank-\(k\) orthogonal projections in \(M_N(\mathbb C)\) and a matrix \(v_0\in M_{N+h}(\mathbb C)\) satisfying
+
+\[
+v_0^*v_0=p_0\oplus1_h,\qquad
+v_0v_0^*=q_0\oplus1_h.
+\tag{U4}
+\]
+
+The map forgetting \(v_0\) is a smooth fiber bundle
+
+\[
+U(k+h)\longrightarrow Z_k
+\longrightarrow \operatorname{Gr}_k(\mathbb C^N)
+                   \times\operatorname{Gr}_k(\mathbb C^N).
+\tag{U5}
+\]
+
+To see the local triviality explicitly, choose local orthonormal frames for the two tautological rank-\(k\) bundles, append the fixed standard \(h\)-frame, and write the unitary map between the resulting \((k+h)\)-dimensional spaces in those frames. Its coordinate is an arbitrary element of \(U(k+h)\). On overlaps the coordinate changes by left and right multiplication by smooth unitary matrices. This also verifies the smooth structure directly.
+
+The space is compact: the two projection coordinates range over compact Grassmannians, and (U4) is a closed condition on a bounded matrix coordinate. It is a compact smooth manifold of dimension
+
+\[
+D_k=4k(N-k)+(k+h)^2.
+\tag{U6}
+\]
+
+It consequently has the homotopy type of a finite CW complex of dimension at most \(D_k\). A primary reference is Milnor, \href{https://luis.impa.br/aulas/topdif/Milnor_MorseTheory.pdf}{*Morse Theory*}, Theorem 3.5 and Corollary 6.7; for a compact manifold a Morse function has finitely many critical points, and their indices are bounded by the manifold dimension. Only this finite CW homotopy type is required below.
+
+Let \(\mathcal E_k,\mathcal F_k\) be the universal bundles defined by the two projection coordinates on \(Z_k\). The coordinate \(v_0\) gives the actual universal stable equivalence
+
+\[
+\mathcal E_k\oplus\mathbf1^h
+\cong\mathcal F_k\oplus\mathbf1^h.
+\tag{U7}
+\]
+
+The recorded data in (U3) give a continuous map
+
+\[
+\omega_k:K_k\to Z_k,
+\qquad x\longmapsto(p(x),q(x),v(x)),
+\tag{U8}
+\]
+
+whose pullbacks of these universal bundles are exactly \(E|_{K_k}\) and \(F|_{K_k}\). Thus the bundles and their stable equivalence have been transferred to one fixed finite-dimensional space, although the original \(K_k\) can have infinite dimension or be nonmetrizable.
+
+\subsection{The finite-dimensional cancellation step, with a proof}\hypertarget{the-finite-dimensional-cancellation-step-with-a-proof}{}\label{the-finite-dimensional-cancellation-step-with-a-proof}
+
+We use the following elementary stable-range fact. If \(W\) is a finite CW complex of dimension \(d\), if \(A,B\to W\) have equal rank \(r\), and
+
+\[
+A\oplus\mathbf1^s\cong B\oplus\mathbf1^s,
+\qquad 2r\geq d,
+\tag{U9}
+\]
+
+then \(A\cong B\). The strict inequality \(2r>d\) would also suffice for all applications here.
+
+For completeness, make the stable isomorphism unitary and identify both sides with the bundle \(A\oplus\mathbf1^s\). The standard trivial \(s\)-frame and the inverse image of the standard \(s\)-frame on \(B\oplus\mathbf1^s\) are two sections of the bundle of orthonormal \(s\)-frames. Its fiber is
+
+\[
+V_s(\mathbb C^{r+s}),
+\]
+
+which is \(2r\)-connected. This connectivity follows inductively by forgetting the first frame vector: the base is the sphere \(S^{2(r+s)-1}\), and the fiber is \(V_{s-1}(\mathbb C^{r+s-1})\); the case \(s=1\) is the sphere \(S^{2r+1}\).
+
+Obstruction theory for sections on \((W\times[0,1],W\times\{0,1\})\) now provides a homotopy between the two frames. The relevant relative cells have dimension at most \(d+1\), so the required homotopy groups of the fiber have degree at most \(d\leq2r\), and all vanish. Taking the orthogonal complements along this homotopy gives a vector bundle on \(W\times[0,1]\) restricting at the two ends to \(A\) and \(B\). Those end restrictions are isomorphic by homotopy invariance of vector bundles, as in Hatcher's Theorem 1.6. This proves (U9). If \(s=0\), the claimed cancellation is already the given isomorphism.
+
+The same conclusion holds over a compact space of finite CW homotopy type with the indicated dimension bound: pull back to the finite complex, apply the argument, and pull back by a homotopy inverse. Homotopy invariance identifies the resulting bundles with the original ones.
+
+Apply this to the amplified universal equivalence (U7). Its two remaining bundles have rank \(mk\), and its trivial padding has rank \(mh\). Whenever
+
+\[
+2mk>D_k,
+\tag{U10}
+\]
+
+we obtain \(\mathcal E_k^{\oplus m}\cong\mathcal F_k^{\oplus m}\). Pulling back along \(\omega_k\) gives the desired isomorphism on \(K_k\). A single \(M\) can make (U10) hold for every nonempty positive-rank stratum and every \(m\geq M\). The zero-rank stratum was already settled. Combining the isomorphisms over the finite clopen partition proves Theorem U1.
+
+The dimension in this argument is the dimension of the fixed parameter space containing the recorded projections and stable isomorphism. It does not increase when \(m\) increases. That is the point that permits amplification to overcome arbitrary dimension of the original compact base.
+
+\subsection{Projection cancellation after any infinite UHF tensor product}\hypertarget{projection-cancellation-after-any-infinite-uhf-tensor-product}{}\label{projection-cancellation-after-any-infinite-uhf-tensor-product}
+
+\textbf{Theorem U2.} Let \(K\) be compact Hausdorff and let \(U\) be an infinite-dimensional UHF algebra. Then the canonical map
+
+\[
+V(C(K)\otimes U)\longrightarrow K_0(C(K)\otimes U)
+\tag{U11}
+\]
+
+is injective. Consequently the projection monoid is cancellative.
+
+\textbf{Proof.} Choose an increasing UHF presentation \(U=\varinjlim M_{d_j}\), with \(d_j\mid d_{j+1}\) and \(d_j\to\infty\). Projections over \(C(K)\otimes U\) are represented, up to Murray--von Neumann equivalence, at a finite coefficient stage. This is the standard continuity of the projection monoid, recorded in Blackadar's \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}, paragraph 5.2.4.
+
+Suppose two projection classes have the same K0 image. Represent them at a common stage. Equality in the group direct limit is witnessed at a later finite stage, so the corresponding finite-rank bundles \(E,F\) over \(K\) have equal classes in \(K^0(K)\) there. Theorem U1 supplies \(M\) such that their \(m\)-fold direct sums are isomorphic for every \(m\geq M\). The amplification multiplicities from this fixed stage to later UHF stages tend to infinity. At a sufficiently late stage one of these multiplicities is at least \(M\), and the two projection images are therefore Murray--von Neumann equivalent. Their original limit classes are equal. This proves injectivity. If \(a+c=b+c\) in the projection monoid, equality in its Grothendieck group and injectivity imply \(a=b\). \(\square\)
+
+The theorem is independent of stable rank one. The proof treats finite projection data and stable equivalences only. It makes no assertion that invertible elements are dense in \(C(K)\otimes U\), or that all Cuntz classes are determined by pointwise ranks.
+
+\subsection{The exact dyadic bundle criterion}\hypertarget{the-exact-dyadic-bundle-criterion}{}\label{the-exact-dyadic-bundle-criterion}
+
+Specialize to \(U=\mathcal Q_2\). K0 continuity gives
+
+\[
+K_0(C(K)\otimes\mathcal Q_2)
+=K^0(K)\otimes\mathbb Z[1/2].
+\tag{U12}
+\]
+
+\textbf{Corollary U3.} For any two finite-rank complex bundles \(E,F\to K\), the following conditions are equivalent:
+
+\[
+\begin{aligned}
+ &[E]\otimes1=[F]\otimes1\\
+\Longleftrightarrow\quad &2^j([E]-[F])=0\text{ for some }j\\
+\Longleftrightarrow\quad &E^{\oplus2^\ell}\cong F^{\oplus2^\ell}\text{ for some }\ell\\
+\Longleftrightarrow\quad &[E\otimes\mathcal Q_2]=[F\otimes\mathcal Q_2]
+\text{ in }V(C(K)\otimes\mathcal Q_2).
+\end{aligned}
+\tag{U13}
+\]
+
+The first equivalence is the elementary localization criterion. If \(2^j([E]-[F])=0\), apply Theorem U1 to \(E^{\oplus2^j}\) and \(F^{\oplus2^j}\), and choose a sufficiently large dyadic multiplicity. This proves the next implication. The converse follows by taking K0 classes. The final equivalence is projection-monoid continuity, or Theorem U2 and (U12).
+
+For these bundles the last equality is also equivalent to equality of the corresponding Cu classes. To verify the only extra point without a stable-rank assumption, a Cuntz subequivalence of projections gives a partial isometry onto a subprojection. In every fiber, the UHF trace of the two bundle projections is the same whenever they are Cuntz equivalent. It is finite on these finite-matrix projections. Faithfulness of that trace makes the complementary projection vanish in the fiber. The family of fiber evaluations is faithful, so the complementary projection vanishes globally. This converts Cu equivalence into Murray--von Neumann equivalence. This argument also works for a nonmetrizable compact base; it does not require a single full-support probability measure.
+
+Take \(F=\overline E\). Negating the equivalent conditions gives the exact obstruction:
+
+\[
+([\overline E]-[E])\otimes1\ne0
+\quad\Longleftrightarrow\quad
+E^{\oplus2^j}\not\cong\overline E^{\oplus2^j}
+\text{ for every }j\geq0
+\quad\Longleftrightarrow\quad
+[E\otimes\mathcal Q_2]\ne[\overline E\otimes\mathcal Q_2]
+\text{ in Cu}.
+\tag{U14}
+\]
+
+Thus conditions (G8), (G9), and (G11) in the fixed automorphism-group manuscript describe the same central projection obstruction. Its K-theoretic test is necessary as well as sufficient, even for an infinite-dimensional compact metrizable boundary. More precisely, existence of a conjugate bundle moved in the localized K0 group is equivalent to existence of a central projection moved by that conjugation Cu automorphism.
+
+This does not make the condition necessary for every possible nontrivial action of conjugation on nonprojection Cu classes, or for every possible failure of homomorphism realization. The conclusion is exact for the bundle-projection obstruction under discussion.
+
+\subsection{Scope and provenance}\hypertarget{scope-and-provenance}{}\label{scope-and-provenance}
+
+The proof combines standard finite bundle complements, the stable-range Stiefel argument, projection-monoid continuity, and a finite-dimensional space of the actual stable-equivalence data. The finite-parameter reduction is given explicitly, so no theorem about arbitrary compact metrizable inverse limits of polyhedra is needed and no dimension bound is transferred incorrectly from the original space.
+
+The primary sources directly checked are Hatcher's Proposition 1.4 and Theorem 1.6 for complements and homotopy invariance, Milnor's Theorem 3.5 and Corollary 6.7 for finite CW homotopy type of a compact smooth manifold, and Blackadar's paragraph 5.2.4 with Section 5.3 for continuity and K0. The Stiefel connectivity and cancellation step are proved above. No priority claim is made for UHF projection cancellation as a general statement; the purpose is to supply a complete proof with exactly the unrestricted compact-base scope required here.
+
+\section{The full Cuntz semigroup of mapping tori with arbitrary monodromy}\hypertarget{result-the-full-cuntz-semigroup-of-mapping-tori-with-arbitrary-monodromy}{}\label{result-the-full-cuntz-semigroup-of-mapping-tori-with-arbitrary-monodromy}
+
+\textbf{10 November 2026. Complete proof draft for independent audit.} This manuscript extends the accepted rational-gauge mapping-torus calculation to arbitrary monodromy on the fiber Cuntz semigroup and on both integral K-groups. It retains the entire projection extension, proves its positive cone and range, and gives every operation of the full Cuntz semigroup. The result is a synthesis and extension of the explicitly cited interval, pullback, cancellation and absorption theorems; those published or preprint inputs are credited below. No classification theorem for the resulting nonsimple algebras is asserted.
+
+\subsection{Hypotheses, notation and the complete answer}\hypertarget{hypotheses-notation-and-the-complete-answer}{}\label{hypotheses-notation-and-the-complete-answer}
+
+Throughout, \(A\) is a separable, unital, simple, nuclear, finite, \(\mathcal Z\)-stable C*-algebra with \(T(A)\ne\varnothing\). Let \(\alpha\in\operatorname{Aut}(A)\) be arbitrary. Set \[
+ B=M_\alpha(A)
+ :=\{a\in C([0,1],A):a(1)=\alpha(a(0))\},\qquad
+ S=\operatorname{Cu}(A),\qquad \sigma=\operatorname{Cu}(\alpha).
+ \tag{M1}
+\] The finite simple \(\mathcal Z\)-stable hypothesis implies stable rank one for \(A\). Consequently \(S\) is weakly cancellative and its compact elements are the projection classes. We identify \(S_c=V(A)\) with \(K_0(A)^+\). Write \(\alpha_i=K_i(\alpha)\).
+
+The mapping torus is viewed as the section algebra of the locally trivial \(A\)-bundle over \(\mathbb T\) with clutching \(\alpha\). A lower-semicontinuous section of its Cu bundle is, equivalently, a function \[
+ f\in \mathcal L_\alpha
+ :=\{f\in\operatorname{Lsc}([0,1],S): f(1)=\sigma(f(0))\}.
+ \tag{M2}
+\] Here lower semicontinuity means that \(\{t:c\ll f(t)\}\) is open for every \(c\in S\), with the relative topology at the interval endpoints. The endpoint equation is exactly what makes the two one-sided conditions a lower-semicontinuity condition in a local trivialization around the glued circle point. Order, addition and increasing suprema in \(\mathcal L_\alpha\) are pointwise.
+
+For a compact \(c\in S_c\) fixed by \(\sigma\), let \(\kappa_c\) denote the constant section with value \(c\). Define \[
+ \mathcal N_\alpha
+ :=\mathcal L_\alpha
+   \setminus\{\kappa_c:c\in S_c,\ \sigma(c)=c\}.
+ \tag{M3}
+\] In particular, the zero section is excluded from \(\mathcal N_\alpha\).
+
+Retain the actual group and evaluation map \[
+ E_\alpha=K_0(B),\qquad
+ r_\alpha=K_0(\operatorname{ev}_0):
+ E_\alpha\longrightarrow H_\alpha:=\ker(1-\alpha_0).
+ \tag{M4}
+\] Put \(C_\alpha=\operatorname{coker}(1-\alpha_1)\). With the Bott orientation chosen so that the boundary map is \(1-\alpha_*\), there is an exact sequence \[
+ 0\longrightarrow C_\alpha\xrightarrow{\iota_\alpha}
+ E_\alpha\xrightarrow{r_\alpha}H_\alpha\longrightarrow0.
+ \tag{M5}
+\] The extension and the distinguished element \(u_\alpha=[1_B]\) are part of the answer. In general no splitting is selected or assumed.
+
+\textbf{Theorem M.} Under these hypotheses the map \(V(B)\to E_\alpha\) is injective, and its range is \[
+ P_\alpha
+ =\{0\}\ \cup\
+ \{g\in E_\alpha:r_\alpha(g)\in K_0(A)^+\setminus\{0\}\}.
+ \tag{M6}
+\] There is a canonical isomorphism in the category Cu \[
+ \operatorname{Cu}(B)\ \cong\ P_\alpha\sqcup\mathcal N_\alpha.
+ \tag{M7}
+\] The first summand is exactly the compact part, and the scale is the compact element \(u_\alpha\).
+
+Addition on \(P_\alpha\) is group addition in \(E_\alpha\). Addition involving a nonprojection is \[
+ g+f=\kappa_{r_\alpha(g)}+f,\qquad
+ f+h=(t\mapsto f(t)+h(t)),
+ \tag{M8}
+\] where \(g\in P_\alpha\) and \(f,h\in\mathcal N_\alpha\); the convention \(r_\alpha(0)=0\) is understood. These results lie in \(\mathcal N_\alpha\). The compact order is \[
+ g\le h
+ \iff h-g\in P_\alpha
+ \iff
+ \bigl[g=h\bigr]\ \text{or}\
+ \bigl[r_\alpha(h-g)\in K_0(A)^+\setminus\{0\}\bigr].
+ \tag{M9}
+\] The order on \(\mathcal N_\alpha\), and both mixed orders, are precisely fiberwise order: \[
+ \begin{split}
+ f\le h&\iff f(t)\le h(t)\quad\text{for all }t,\\
+ g\le f&\iff r_\alpha(g)\le f(t)\quad\text{for all }t,\\
+ f\le g&\iff f(t)\le r_\alpha(g)\quad\text{for all }t.
+ \end{split}
+ \tag{M10}
+\] Thus compact classes with identical fiber class can be distinct and incomparable, although every comparison involving a nonprojection is decided by the fiber sections.
+
+For an increasing sequence \((x_n)\) in the model, let \(\widehat x_n\) denote its fiber section and put \(f=\sup_n\widehat x_n\) pointwise. If \(f\in\mathcal N_\alpha\), its supremum is \(f\). If \(f=\kappa_c\) for an invariant compact \(c\), the sequence is eventually a single constant compact class in \(P_\alpha\), and that class is its supremum. This includes \(c=0\).
+
+If either endpoint of a compact-containment comparison is compact, then \[
+ x\ll y\iff x\le y
+ \qquad\text{whenever }x\in P_\alpha
+ \text{ or }y\in P_\alpha.
+ \tag{M11}
+\] For \(f,g\in\mathcal N_\alpha\), compact containment is given by the following finite local criterion: \[
+ f\ll g
+ \iff
+ \begin{gathered}
+ \text{there are finitely many trivializing open arcs }U_i
+ \text{ covering }\mathbb T\\
+ \text{and }a'_i,a_i\in S\text{ such that }
+ f(z)\le a'_i\ll a_i\le g(z)
+ \quad(z\in U_i).
+ \end{gathered}
+ \tag{M12}
+\] Each inequality is interpreted in that arc's chosen trivialization. The buffers \(a'_i,a_i\) need not be compact. This matters for fibers such as \(\mathcal Z\), where compact elements are not sufficiently dense to provide all such buffers.
+
+No UCT hypothesis is used in Theorem M. The UCT does not, by itself, permit replacing the marked extension (M5) by a canonically split product.
+
+\subsection{Regularity and projection fullness in the section algebra}\hypertarget{regularity-and-projection-fullness-in-the-section-algebra}{}\label{regularity-and-projection-fullness-in-the-section-algebra}
+
+The algebra \(B\) is separable and nuclear: it is the extension \[
+ 0\longrightarrow C_0((0,1),A)
+ \longrightarrow B\xrightarrow{\operatorname{ev}_0}A
+ \longrightarrow0.
+ \tag{M13}
+\] The endpoint map is surjective, since any \(a\in A\) has a continuous path from \(a\) to \(\alpha(a)\). Hirshberg--Rørdam--Winter, Proposition 4.9, applies to the pullback of \(C([0,1],A)\) and \(A\) over \(A\oplus A\): the interval endpoint map is surjective, and both input algebras absorb \(\mathcal Z\). Therefore \(B\) is \(\mathcal Z\)-stable. Equivalently, their Theorem 4.6 applies to this locally trivial field over the one-dimensional compact base. Neither argument requires a homotopy of \(\alpha\) to the identity.
+
+Fix a faithful tracial state \(\tau_A\) on \(A\), which exists because every tracial state on the simple \(A\) is faithful. Then \[
+ \tau_B(b)=\int_0^1\tau_A(b(t))\,dt
+ \tag{M14}
+\] is a faithful tracial state on \(B\). No \(\alpha\)-invariance of \(\tau_A\) is needed: the values at the two endpoints do not affect this integral. Faithfulness follows because a nonzero positive continuous section is nonzero on an open interval and \(\tau_A\) is faithful there. This argument works after matrix amplification. In particular, a nonzero projection cannot have zero K0 class.
+
+A nonzero projection \(P\in M_n(B)\) is nonzero in every fiber. Indeed, in local trivializations the norm of a projection is either zero or one, so its nonzero locus is clopen; \(\mathbb T\) is connected. Each nonzero fiber projection is full because \(A\) is simple. Fiberwise fullness implies global fullness here. To see this directly, near a point choose finitely many fiber elements whose conjugates of \(P\) have an invertible sum, extend those elements locally, shrink the neighborhood so invertibility persists, and multiply by scalar cutoffs. A finite partition of unity produces a globally invertible positive element in the ideal of \(P\).
+
+We use Jiang's *Nonstable K-theory for Z-stable C*-algebras*, Theorem 1(a), for cancellation of full projections, and Theorem 1(b), for comparison of full projections under strict inequality at every normalized quasitrace. This is explicitly a primary preprint input. It is also the input used by ADPS in their untwisted circle theorem. Nuclearity of \(B\) and its matrix algebras ensures that their bounded quasitraces are traces.
+
+It follows from Theorem 1(a) that nonzero projections in matrices over \(B\) with the same K0 class are equivalent. The faithful trace handles the zero case. Hence \(V(B)\to K_0(B)\) is injective.
+
+For projections, Cuntz subequivalence is Murray--von Neumann subequivalence. If two projections here are Cuntz equivalent, a subequivalence from the first into the second has a complementary projection with zero faithful trace; that complement is zero. Thus projection classes in Cu are exactly the Murray--von Neumann classes used in \(V(B)\), and no extra identification occurs when passing to Cu.
+
+\subsection{The exact projection cone, including every clutching lift}\hypertarget{the-exact-projection-cone-including-every-clutching-lift}{}\label{the-exact-projection-cone-including-every-clutching-lift}
+
+The six-term sequence of (M13), together with the usual endpoint difference for the path extension, gives (M5). More explicitly, apply the path extension over \(A\oplus A\) to the graph map \(a\mapsto(a,\alpha(a))\). The boundary maps are \(1-\alpha_i\), up to the common choice of Bott sign; their kernels, images and cokernels are unaffected by reversing that sign. This also gives \[
+ 0\longrightarrow \operatorname{coker}(1-\alpha_0)
+ \longrightarrow K_1(B)
+ \longrightarrow \ker(1-\alpha_1)
+ \longrightarrow0.
+ \tag{M15}
+\]
+
+If \(P\ne0\) is a global projection, then \(P(0)\ne0\), so \(r_\alpha[P]\) is a nonzero positive class. This proves one inclusion in (M6). The other inclusion requires a positivity proof for every lift, not just for one specially constructed clutching.
+
+Let \(g=[P]-[Q]\in K_0(B)\) satisfy \[
+ r_\alpha(g)=[q]\in K_0(A)^+\setminus\{0\},
+ \tag{M16}
+\] where \(q\) is a nonzero projection in a matrix algebra over \(A\). We use unnormalized matrix traces throughout this argument. Since continuous paths of projections have a constant K0 class, in every local trivialization and at every base point \(z\) one has \[
+ [P(z)]=[Q(z)]+[q]\quad\text{in }K_0(A).
+ \tag{M17}
+\] At the clutching point, this remains true because \([q]\) is fixed by \(\alpha_0\). Stable-rank-one cancellation in \(A\) turns (M17) into Murray--von Neumann equivalence after zero padding. Near each \(z\), continuity of the projections and the standard local unitary equivalence of sufficiently close projections extend that equivalence to a continuous local partial isometry \[
+ P|_U\sim (Q|_U)\oplus q
+ \quad\text{in matrices over the trivialized arc }U.
+ \tag{M18}
+\]
+
+Fullness of \(q\) gives an integer \(N\) with \[
+ [1_A]\le N[q]\quad\text{in }V(A).
+ \tag{M19}
+\] For example, choose a finite column \(v\) with entries in the appropriate \(q\)-corner for which \(v^*v\) is invertible, and replace it by \(v(v^*v)^{-1/2}\). This gives an isometry from \(1_A\) into a finite direct sum of copies of \(q\). The same \(N\) can be used in every chart in (M18).
+
+Choose finitely many arcs \(U_i\) as in (M18) and a scalar partition of unity \(\chi_i\) with supports contained in those arcs. If \(\tau\) is any normalized trace on \(B\), the localized partial isometries \(\chi_i^{1/2}v_i\), extended by zero, give \[
+ \tau(\chi_iP)-\tau(\chi_iQ)=\tau(\chi_i q).
+ \tag{M20}
+\] Here the local section \(\chi_i q\) is interpreted in its chart and extended by zero; its stabilized matrix trace is well defined. Localizing the isometry from (M19) in the same way gives \[
+ \tau(\chi_i1_B)\le N\,\tau(\chi_i q).
+ \tag{M21}
+\] Summing proves the uniform bound \[
+ \tau(P)-\tau(Q)\ge \frac1N\,\tau(1_B)=\frac1N
+ \qquad(\tau\in T(B)).
+ \tag{M22}
+\] After a common matrix amplification and normalization, the bound is divided by the matrix size and remains strictly positive. This proves the needed inequality for every trace, including traces whose fiber components vary over the base. It uses neither a unique-trace hypothesis nor a trace-disintegration theorem.
+
+If \(Q=0\), positivity is immediate. Otherwise \(P\) and \(Q\) are nonzero full projections, and Jiang's Theorem 1(b) gives \(Q\precsim P\). The complementary projection represents \(g\). It is nonzero, since its fiber class is \([q]\). This proves (M6) and hence the exact compact order (M9).
+
+For any \(0\ne c\in K_0(A)^+\cap H_\alpha\), the set \[
+ r_\alpha^{-1}(c)\subseteq P_\alpha
+ \tag{M23}
+\] is consequently a nonempty torsor for \(C_\alpha\). Its elements are all realized by actual global projections in matrices, and distinct elements of this torsor are incomparable. A choice of one lift identifies that single fiber with \(C_\alpha\), but such identifications need not be additive as \(c\) varies. The extension (M5) avoids imposing an unjustified global choice.
+
+\subsection{A compact subtraction lemma in the fiber Cuntz semigroup}\hypertarget{a-compact-subtraction-lemma-in-the-fiber-cuntz-semigroup}{}\label{a-compact-subtraction-lemma-in-the-fiber-cuntz-semigroup}
+
+The following elementary observation is what permits an exact mixed-order formula with arbitrary fiber Cu data.
+
+\textbf{Lemma M1.} Let \(S\) be a weakly cancellative Cu-semigroup satisfying (O5), and let \(c\in S\) be compact. For every \(x\ge c\), there is a unique element denoted \(x-c\) such that \[
+ c+(x-c)=x.
+ \tag{M24}
+\] The map \(x\mapsto x-c\), defined on the upper set \(\{x:c\le x\}\), preserves order and increasing suprema. If \(f\) is a lower-semicontinuous \(S\)-valued function and \(c\le f(t)\) everywhere, then \(t\mapsto f(t)-c\) is lower semicontinuous.
+
+\textbf{Proof.} Apply (O5) to \(c\ll c\le x\). Its two inequalities coincide and give (M24). Weak cancellation implies cancellation of a compact summand for ordinary order: if \(c+x\le c+y\), then for each \(x'\ll x\) one has \(c+x'\ll c+x\le c+y\), so weak cancellation gives \(x'\ll y\), and then \(x\le y\). This proves uniqueness and order preservation. If \(x_n\) is increasing and \(c\le x_n\), write \(x_n=c+h_n\). Then the \(h_n\) increase and \[
+ \sup_nx_n=c+\sup_nh_n,
+\] so uniqueness proves preservation of suprema.
+
+For lower semicontinuity, let \(h'\ll f(t_0)-c\). The compactness of \(c\) and (O3) give \(c+h'\ll f(t_0)\). On a neighborhood of \(t_0\), lower semicontinuity gives \(c+h'\ll f(t)=c+(f(t)-c)\). Weak cancellation gives \(h'\ll f(t)-c\) there. This is the required local condition. \(\square\)
+
+For \(S=\operatorname{Cu}(A)\), the hypotheses are standard: (O5) holds for every C*-algebra Cuntz semigroup, and weak cancellation follows from stable rank one. The precise forms are recalled in Antoine--Perera--Robert--Thiel, Section 2.5, with Rørdam--Winter's Theorem 4.3 as the original cancellation theorem. The subtraction is not asserted for a noncompact summand.
+
+If \(c\) is fixed by \(\sigma\) and \(f\in\mathcal L_\alpha\) dominates \(c\), uniqueness gives \[
+ f(1)-c=\sigma(f(0)-c).
+ \tag{M25}
+\] Thus the complement in Lemma M1 is again a twisted section.
+
+\subsection{Range of twisted sections and the spectral-gap boundary}\hypertarget{range-of-twisted-sections-and-the-spectral-gap-boundary}{}\label{range-of-twisted-sections-and-the-spectral-gap-boundary}
+
+Let \[
+ \Phi:\operatorname{Cu}(B)\longrightarrow\mathcal L_\alpha,
+ \qquad
+ \Phi([a])(t)=[a(t)].
+ \tag{M26}
+\] The interval theorem of ADPS, Theorem 2.6, identifies \[
+ \operatorname{Cu}(C([0,1],A))
+ \cong\operatorname{Lsc}([0,1],S).
+ \tag{M27}
+\] In particular the interval algebra's fiber map is an order embedding. Apply APS, Theorem 3.3, to the pullback of the endpoint map \(C([0,1],A)\to A\oplus A\) and the graph map \(a\mapsto(a,\alpha(a))\). That theorem gives surjectivity onto the pullback of the Cu semigroups. Under (M27), this pullback is exactly (M2). Hence \(\Phi\) is surjective. The \(K_1\)-vanishing assumptions attached to other theorems in APS are not hypotheses of its Theorem 3.3.
+
+We next prove that \(\Phi\) sends precisely the projection classes to the constant invariant compact sections. One direction is immediate: a norm-continuous projection path has a constant Murray--von Neumann class on the interval, and its endpoint equation makes that class invariant.
+
+For the other direction, suppose \(a\in (B\otimes\mathcal K)_+\) has constant fiber class \(c=[p]\in S_c\). At each point \(z_0\), compactness of \(c\) gives \(\varepsilon_{z_0}>0\) such that \[
+ c\le[(a(z_0)-2\varepsilon_{z_0})_+].
+ \tag{M28}
+\] In a sufficiently small trivializing neighborhood, norm perturbation gives \[
+ c\le[(a(z)-\varepsilon_{z_0})_+]\le[a(z)]=c.
+ \tag{M29}
+\] Let \(\tau_A\otimes\operatorname{Tr}\) be the faithful stabilized trace in that chart. The dimension functions of \(a(z)\) and its cutoff in (M29) are equal to the finite number \((\tau_A\otimes\operatorname{Tr})(p)\). If \(a(z)\) had a spectral point in \((0,\varepsilon_{z_0})\), a nonzero nonnegative continuous bump supported in that interval would give a nonzero positive element \(b\), orthogonal to \((a(z)-\varepsilon_{z_0})_+\), with \[
+ [(a(z)-\varepsilon_{z_0})_+]+[b]\le[a(z)].
+ \tag{M30}
+\] Additivity of the dimension function and faithfulness would give a strict increase above that finite number, a contradiction. Therefore \(a(z)\) has no spectrum in \((0,\varepsilon_{z_0})\) on the entire neighborhood. A finite cover gives a single \(\varepsilon>0\) with \[
+ \sigma(a(z))\cap(0,\varepsilon)=\varnothing
+ \quad\text{for every }z.
+ \tag{M31}
+\] Functional calculus now gives the continuous global support projection of \(a\), with the correct twisted endpoints. It is Cuntz equivalent to \(a\).
+
+For completeness, compact elements of \(\operatorname{Cu}(B)\) are exactly projection classes. If \([a]\ll[a]\), choose \(\varepsilon>0\) with \([a]\le[(a-\varepsilon)_+]\). Every fiber cutoff has finite trace dimension: approximate \(a\) uniformly by a finite matrix corner and use norm comparison. The two fiber dimension functions are equal, so the same orthogonal-bump argument gives the uniform gap (M31). The support is a projection. Conversely, every projection class is compact. This proof uses only a faithful finite trace in each local fiber, and does not assume stable rank one for \(B\).
+
+Thus \(\mathcal N_\alpha\) is exactly the range of the nonprojection classes, and no nonprojection has a constant compact fiber section.
+
+\subsection{The analytic comparison input and its monodromy scope}\hypertarget{the-analytic-comparison-input-and-its-monodromy-scope}{}\label{the-analytic-comparison-input-and-its-monodromy-scope}
+
+We use the following previously proved analytic lemma.
+
+\textbf{Lemma M2.} If \(A\) is separable, simple and has stable rank one, \(\alpha\) is any automorphism, and \(a,b\in(M_\alpha(A)\otimes\mathcal K)_+\), then \[
+ [a]\notin V(M_\alpha(A)),
+ \qquad
+ [a(t)]\le[b(t)]\ \text{for every }t
+ \quad\Longrightarrow\quad [a]\le[b].
+ \tag{M32}
+\]
+
+The complete proof is Lemma R2 of this project's fixed manuscript *Rational gauge crossed products: full Cu and parameter classification*, SHA-256 \seqsplit{82bd4201e1347221a710b4760e9bda788c20b76925aa7ee70b12a219bbbc617c}. That lemma was stated and proved for arbitrary \(\alpha\), and independently audited at that scope. Its inputs are ADPS Theorem 2.6, Proposition 2.2 and Lemma 3.1, together with the explicitly proved square-root alignment lemma R1.
+
+We record why its scope includes nontrivial \(\alpha_*\). If \(b\) vanishes in a fiber, cut the circle there, compare on the interval, and multiply the comparator by a scalar cutoff vanishing at both endpoints. Otherwise all target hereditary fibers are full. Global nonprojectivity of \(a\) supplies arbitrarily small positive spectral values near some cut point. The endpoint comparator is chosen near one end and its \(\alpha\)-image near the other. An interval comparator with exact cutdown Gram element is aligned to those endpoint comparators at two interior points. The small-spectrum correction in ADPS Lemma 3.1 changes the K1 class of one aligning unitary with norm error tending to zero. The two corrected unitaries then have equal K1 classes in the full hereditary interval fibers, so ADPS Proposition 2.2 supplies a connecting unitary over the interval. A scalar partition joins this interval comparator to the already twisted endpoint comparator.
+
+The connecting unitary is needed on the cut interval only; it is not required to satisfy a twisted endpoint equation. The final comparator obtains its endpoint equation from the separate endpoint piece. Accordingly, neither \(K_1(\alpha)=\mathrm{id}\) nor a path from \(\alpha\) to the identity occurs in the proof. The same argument handles global nonprojectivity even when each individual fiber happens to have a projection class.
+
+The alignment in that proof has a \(9\sqrt\eta\) modulus for Gram error \(\eta\), with a direct proof; it does not use the incorrect linear numerical modulus printed in APS Lemma 1.4. This provenance matters because an arbitrarily small error, rather than an exact equality of arbitrary aligning unitaries, is needed for (M32).
+
+\subsection{Identification of the full order and addition}\hypertarget{identification-of-the-full-order-and-addition}{}\label{identification-of-the-full-order-and-addition}
+
+By Lemma M2, nonprojection classes with the same fiber section are equal, and every comparison with a nonprojection source is pointwise. Surjectivity and the spectral-gap boundary therefore identify the nonprojection part with \(\mathcal N_\alpha\).
+
+Consider a compact \(g=[P]\) and a nonprojection section \(f\) such that \(c=r_\alpha(g)\le f(t)\) at every point. Lemma M1 gives \[
+ h(t)=f(t)-c,\qquad
+ c+h(t)=f(t),
+ \qquad h\in\mathcal L_\alpha.
+ \tag{M33}
+\] If \(h\) were a constant compact section, so would \(f\) be. Thus \(h\in\mathcal N_\alpha\). Range supplies a nonprojection \(z\in\operatorname{Cu}(B)\) with \(\Phi(z)=h\). The sum \(g+z\) has section \(f\), so it is nonprojective by the spectral-gap boundary. Applying Lemma M2 in both directions shows \[
+ g+z=f.
+ \tag{M34}
+\] In particular \(g\le f\). Necessity follows by evaluation. This establishes the previously missing compact-source direction in (M10).
+
+We verify that addition involving a nonprojection cannot become compact. If \(x+y\) has constant compact fiber section \(c\), then in each fiber \[
+ \widehat x(t)+\widehat y(t)=c\ll c.
+ \tag{M35}
+\] Weak cancellation in \(S\) shows that both summands are compact. By lower semicontinuity, near a given \(t_0\) both values dominate their values at \(t_0\). Then \[
+ \widehat x(t)+\widehat y(t_0)
+ \le\widehat x(t)+\widehat y(t)
+ =c
+ =\widehat x(t_0)+\widehat y(t_0).
+ \tag{M36}
+\] Cancel the compact \(\widehat y(t_0)\) to obtain \(\widehat x(t)\le\widehat x(t_0)\). Both inequalities are equalities. Thus each summand is locally constant and compact-valued on the interval, hence constant; its endpoint equation makes that constant invariant. By the spectral-gap boundary both global summands are projections. This proves that \(\mathcal N_\alpha\) is absorbing under addition by any class, and establishes (M8).
+
+Compact order is the algebraic projection order. With the injectivity of \(V(B)\to E_\alpha\) and cone (M6), this is exactly (M9). We have now proved that the bijection (M7) preserves and reflects order and addition.
+
+\subsection{Suprema and the explicit compact-containment formula}\hypertarget{suprema-and-the-explicit-compact-containment-formula}{}\label{suprema-and-the-explicit-compact-containment-formula}
+
+Let \(x_n\) increase and let \(f=\sup_n\widehat x_n\). Evaluation commutes with increasing suprema, so the actual supremum has section \(f\). If \(f\in\mathcal N_\alpha\), uniqueness proves the stated formula. Suppose \(f=\kappa_c\), with \(c\) invariant and compact. At each point \(z\), compactness gives an index \(n_z\) with \[
+ c\le\widehat x_{n_z}(z).
+ \tag{M37}
+\] Since \(c\ll c\le\widehat x_{n_z}(z)\), lower semicontinuity preserves this inequality on a neighborhood. A finite cover and an upper bound on the finitely many indices give \(c\le\widehat x_N(z)\) at every point. As \(\widehat x_N\le f\), equality holds. The spectral-gap boundary says \(x_N\) is a projection class.
+
+For \(n\ge N\), both \(x_N\) and \(x_n\) are projection classes with equal fiber class \(c\), and \(x_N\le x_n\). Their projection complement has zero class in each fiber and hence is zero. Thus \(x_n=x_N\) for all \(n\ge N\), proving the exceptional compact-supremum rule. An order isomorphism preserving suprema automatically preserves \(\ll\); nevertheless we prove the concrete formula (M12).
+
+Formula (M11) is valid in every Cu-semigroup: if \(x\) is compact and \(x\le y\), then \(x\ll y\); if \(y\) is compact and \(x\le y\), then \(x\ll y\).
+
+For necessity in (M12), represent \(g=[b]\) and assume \(f\ll g\). Choose \(\varepsilon>0\) with \[
+ f\le[(b-\varepsilon)_+].
+ \tag{M38}
+\] At a point \(z_i\), choose a local trivialization and a neighborhood on which \(\|b(z)-b(z_i)\|<\varepsilon/8\). Standard cutoff comparison gives \[
+ [(b(z)-\varepsilon)_+]
+ \le[(b(z_i)-\varepsilon/2)_+]
+ \ll[(b(z_i)-\varepsilon/4)_+]
+ \le[b(z)].
+ \tag{M39}
+\] For the first inequality, one may first compare with the cutoff of \(b(z_i)\) at \(7\varepsilon/8\) and then use monotonicity; for the last inequality, \(\varepsilon/4\) is larger than the perturbation norm. The middle relation is the standard strict-cutoff compact containment. Taking these two central classes for \(a'_i,a_i\) and extracting a finite cover proves necessity.
+
+Conversely, suppose a finite cover and buffers as in (M12) are given. Let \((z_n)\) increase in \(\operatorname{Cu}(B)\), with \(g\le\sup_nz_n\). Fix \(z\in U_i\), and choose \[
+ a'_i\ll b_i\ll a_i.
+ \tag{M40}
+\] Since \(a_i\le g(z)\le\sup_n\widehat z_n(z)\), there is \(n_z\) with \(b_i\le\widehat z_{n_z}(z)\). Then \(a'_i\ll\widehat z_{n_z}(z)\), and lower semicontinuity gives a neighborhood of \(z\) inside \(U_i\) on which \(a'_i\le\widehat z_{n_z}\). On that neighborhood \(f\le a'_i\le\widehat z_{n_z}\). Compactness produces a common index \(N\) valid on the whole circle. Thus \(f\le\widehat z_N\) pointwise. Since the source is nonprojective, Lemma M2 gives \(f\le z_N\) globally. This proves \(f\ll g\), and completes Theorem M.
+
+\subsection{Exact consequences for the gluing obstruction}\hypertarget{exact-consequences-for-the-gluing-obstruction}{}\label{exact-consequences-for-the-gluing-obstruction}
+
+For every invariant nonzero fiber projection class \(c\), the global projection fiber is the torsor (M23). It is a singleton exactly when \[
+ \operatorname{coker}(1-\alpha_1)=0.
+ \tag{M41}
+\] If this cokernel is nonzero, the fiber map \(\Phi\) is not injective. Conversely, if it is zero, (M5) and (M6) make it injective on compacts, and the full model makes it injective everywhere. Therefore \[
+ \Phi\text{ is an isomorphism }
+ \operatorname{Cu}(B)\cong\mathcal L_\alpha
+ \iff \operatorname{coker}(1-\alpha_1)=0.
+ \tag{M42}
+\] For the forward implication there is always a nonzero invariant compact class, namely \([1_A]\), so a nonzero cokernel necessarily gives a collision. For the reverse implication, compact-to-compact pointwise comparison also lifts: the fiber difference is either nonzero positive, or zero, in which case injectivity of \(r_\alpha\) makes the two compact classes equal. The order and supremum arguments above then give the Cu isomorphism.
+
+If \(P,Q\) are distinct projections with the same invariant fiber class, then \[
+ [P]+z=[Q]+z
+ \quad\text{for every nonprojection }z\in\operatorname{Cu}(B).
+ \tag{M43}
+\] This follows from (M8) and uniqueness of the nonprojection section class. It does not imply that the projection semigroup fails cancellation; \(V(B)\) is cancellative. Instead, it locates exactly where passing from compact to noncompact addition loses the clutching label.
+
+For compact classes \(g,h\) with the same fiber class, their difference lies in \(\iota_\alpha C_\alpha\), and \[
+ ng=nh
+ \iff n(g-h)=0\text{ in }\iota_\alpha C_\alpha.
+ \tag{M44}
+\] Thus torsion in the boundary coinvariants is visible as exact equality of multiples of distinct compact classes, while their ordinary projection cancellation remains valid.
+
+The theorem retains nontrivial action on projection labels as well. Only the invariant cone \(K_0(A)^+\cap\ker(1-\alpha_0)\) can occur as a global projection fiber. Every other feature of \(\sigma\), including its action on soft elements and the trace simplex, remains in the twisted section condition (M2). There is no reduction of (M2) to untwisted functions unless that Cu action is actually trivial or an explicit bundle trivialization is supplied.
+
+If \(H_\alpha\) happens to be a free abelian group, (M5) splits as a sequence of groups because free groups are projective. Such a splitting is noncanonical; its compatibility with the distinguished unit must still be recorded. In the general case the model keeps \(E_\alpha,r_\alpha,u_\alpha\) themselves. Merely writing down \(\alpha_0,\alpha_1\), their kernels and cokernels does not authorize erasing the extension class.
+
+\subsection{An explicit obstruction invisible to the fiber Cu action}\hypertarget{an-explicit-obstruction-invisible-to-the-fiber-cu-action}{}\label{an-explicit-obstruction-invisible-to-the-fiber-cu-action}
+
+Let \(0<\theta<1\) be irrational and let \(A_\theta\) be generated by \(U,V\) with \[
+ VU=e^{2\pi i\theta}UV.
+ \tag{M45}
+\] Consider the flip \[
+ \alpha(U)=U^*,\qquad \alpha(V)=V^*.
+ \tag{M46}
+\] The images satisfy the same relation, and the resulting automorphism has order two. The irrational rotation algebra is simple, unital, nuclear and uniquely traced; its Elliott--Evans AT model has real rank zero. It is \(\mathcal Z\)-stable, for example by the bounded-topological-dimension AH absorption theorem of Toms--Winter, Corollary 3.1. Thus it satisfies the hypotheses of Theorem M without tensoring by a UHF algebra.
+
+In the standard K-theory coordinates, \[
+ K_0(A_\theta)=\mathbb Z^2,\qquad
+ \tau_*(a,b)=a+b\theta,\qquad
+ [1]=(1,0),\qquad
+ K_1(A_\theta)=\mathbb Z[U]\oplus\mathbb Z[V].
+ \tag{M47}
+\] These are the Pimsner--Voiculescu and Rieffel calculations. The K1 basis also follows directly from the PV sequence for \(C(\mathbb T)\rtimes_\theta\mathbb Z\): the base-circle unitary supplies one generator, while the implementing unitary maps to a generator of \(K_0(C(\mathbb T))\). Since the unique trace is fixed by every automorphism and its K0 pairing is injective, \(\alpha_0=\mathrm{id}\). Equation (M46) gives \[
+ \alpha_1=-I_{\mathbb Z^2}.
+ \tag{M48}
+\]
+
+Moreover \[
+ \operatorname{Cu}(\alpha)=\mathrm{id}_{\operatorname{Cu}(A_\theta)}.
+ \tag{M49}
+\] Indeed, \(\alpha_0=\mathrm{id}\) and projection cancellation imply that every projection class is fixed. Real rank zero makes every positive Cuntz class the increasing supremum of projection classes in its hereditary algebra, and Cu maps preserve such suprema. This proves (M49) without inferring the action on K1 from Cu.
+
+Let \(B_{\mathrm{fl}}=M_\alpha(A_\theta)\) and \(B_{\mathrm{id}}=C(\mathbb T,A_\theta)\). The compact extensions give \[
+ \begin{split}
+ K_0(B_{\mathrm{fl}})
+   &\cong\mathbb Z^2\oplus(\mathbb Z/2)^2,\\
+ K_0(B_{\mathrm{id}})
+   &\cong\mathbb Z^2\oplus\mathbb Z^2.
+ \end{split}
+ \tag{M50}
+\] In the first line, freeness of the quotient \(\mathbb Z^2\) permits a group splitting, which can be chosen to send \((1,0)\) to the global unit. In the second, the constant inclusion supplies the usual splitting. In both cases the projection cone is zero together with the elements whose first coordinates satisfy \(a+b\theta>0\). The nonprojection sector in both is the identical object \[
+ \operatorname{Lsc}(\mathbb T,\operatorname{Cu}(A_\theta))
+ \setminus\{\text{constant compact sections}\}.
+ \tag{M51}
+\] The two full Cuntz semigroups are nevertheless nonisomorphic, even without a scale: \[
+ \operatorname{Cu}(B_{\mathrm{fl}})
+ \not\cong \operatorname{Cu}(B_{\mathrm{id}}).
+ \tag{M52}
+\] A Cu isomorphism would identify their compact monoids and then their Grothendieck groups, contradicting the torsion difference in (M50). In particular, the fiber pair \((\operatorname{Cu}(A),\operatorname{Cu}(\alpha))\) alone cannot recover the full mapping-torus Cuntz semigroup.
+
+The invariant fiber class \([1_{A_\theta}]\) has exactly four global projection lifts in \(B_{\mathrm{fl}}\), up to stable Murray--von Neumann equivalence. They are pairwise incomparable; their doubles are all \(2[1_{B_{\mathrm{fl}}}]\) after choosing the unit as the reference lift. The corresponding fiber in \(B_{\mathrm{id}}\) is a \(\mathbb Z^2\)-torsor. Every nonprojection summand identifies all lifts inside either fixed fiber as in (M43). The second exact sequence gives, additionally, \[
+ K_1(B_{\mathrm{fl}})\cong\mathbb Z^2,\qquad
+ K_1(B_{\mathrm{id}})\cong\mathbb Z^4.
+ \tag{M53}
+\] The crossed product by the finite flip group is a different algebra from this mapping torus. The AF theorems for that finite-group crossed product are not used to identify either algebra in (M50).
+
+\subsection{Why the base-circle hypothesis remains substantive}\hypertarget{why-the-base-circle-hypothesis-remains-substantive}{}\label{why-the-base-circle-hypothesis-remains-substantive}
+
+The preceding proof treats arbitrary automorphism clutching on one circle. It does not establish fiberwise comparison for every one-dimensional base. ADPS Remark 3.9 gives a precise obstruction on a circle with an attached interval.
+
+Take two inequivalent, fiberwise equivalent full projections on the circle, available whenever the identity-clutching group \(K_1(A)\) is nonzero. At the attachment point choose equivalent endpoint representatives. Extend the first along the attached interval by a scalar multiple which decreases to zero at the free endpoint, and extend the second by a constant projection. The first global positive section is not a projection class and is fiberwise dominated by the second. A global Cuntz comparison would restrict to a comparison of the two inequivalent equal-fiber projections on the circle, which is impossible. The small spectrum on the attached interval cannot remove a clutching obstruction on a different closed cycle. This explains the exact geometric use of the cut-circle argument in Lemma M2.
+
+\subsection{Source record and acceptance boundaries}\hypertarget{source-record-and-acceptance-boundaries}{}\label{source-record-and-acceptance-boundaries}
+
+The interval and hereditary-unitary inputs are Antoine--Dadarlat--Perera--Santiago, *Recovering the Elliott invariant from the Cuntz semigroup*, \url{https://www.math.purdue.edu/~mdd/Webpapers/cucircle.pdf}, Theorem 2.6, Proposition 2.2 and Lemma 3.1. Their Theorems 3.7--3.8 supply the untwisted precedent, and their Remark 3.9 supplies the stated larger-base obstruction. The proof here preserves their attribution and adds the explicit arbitrary-clutching adaptation already proved in the fixed rational manuscript, followed by compact subtraction, the full projection extension cone, and the monodromy-sensitive assembly.
+
+The pullback range theorem is Antoine--Perera--Santiago, *Pullbacks, C(X)-algebras, and their Cuntz semigroup*, \url{https://arxiv.org/pdf/1101.4776} Theorem 3.3. Its Section 4 mapping-torus example assumes vanishing K1 in all fiber ideals; the present theorem keeps the projection gluing obstruction instead of importing that stronger pointwise conclusion when K1 is nonzero.
+
+Absorption is Hirshberg--Rørdam--Winter, *C0(X)-algebras, stability and strongly self-absorbing C*-algebras*, \url{https://arxiv.org/pdf/math/0610344} Proposition 4.9 or Theorem 4.6. Full-projection comparison and cancellation are Jiang, *Nonstable K-theory for Z-stable C*-algebras*, \url{https://arxiv.org/pdf/math/9707228} Theorem 1(a)--(b), a preprint input. Stable rank one in the finite simple fiber is Rørdam, *The stable and the real rank of Z-absorbing C*-algebras*, \url{https://arxiv.org/abs/math/0408020} Theorem 6.7.
+
+The replacement of bounded quasitraces by traces uses Haagerup, *Quasitraces on exact C*-algebras are traces*, \url{https://arxiv.org/abs/1403.7653}. Nuclearity of the section algebra is more than the exactness required there.
+
+Weak cancellation and its compact-summand form are verified in Antoine--Perera--Robert--Thiel, *C*-algebras of stable rank one and their Cuntz semigroups*, \url{https://arxiv.org/html/1809.03984v3} Section 2.5, with original input Rørdam--Winter, *The Jiang--Su algebra revisited*, \url{https://arxiv.org/pdf/0801.2259} Theorem 4.3. The short complement proof (M24)--(M25) is written out here so that no implicit lower-semicontinuity property of subtraction is assumed.
+
+For the example, Elliott--Evans, *The structure of the irrational rotation C*-algebra*, Annals of Mathematics 138 (1993), 477--501, \url{https://annals.math.princeton.edu/1993/138-3/p01} gives the AT structure. Toms--Winter, *Z-Stable ASH Algebras*, Canadian Journal of Mathematics 60 (2008), 703--720, \url{https://www.math.purdue.edu/~atoms/zash.pdf}, Corollary 3.1, gives the absorption needed here. The action is also recorded explicitly in Echterhoff--Lück--Phillips--Walters, \url{https://arxiv.org/pdf/math/0609784} equations (0.1)--(0.2); its proof surrounding the K0 basis in Section 4 records the trace isomorphism \(K_0(A_\theta)\cong\mathbb Z+\theta\mathbb Z\) and attributes it to Pimsner--Voiculescu, *Exact sequences for K-groups and Ext-groups of certain cross-product C*-algebras*, Journal of Operator Theory 4 (1980), 93--118, together with Rieffel's projective-module work.
+
+The original Pimsner--Voiculescu paper is available at \url{https://www.theta.ro/jot/archive/1980-004-001/1980-004-001-005.pdf}. Its six-term sequence, irrational-rotation discussion and Appendix supply respectively the generator computation, injectivity of the trace pairing, and its range \(\mathbb Z+\theta\mathbb Z\). These classical inputs are not claimed as new computations here.
+
+The complete theorem is the explicit marked Cu model (M5)--(M12). Its use in a crossed-product computation still requires a separately proved realization of that crossed product as the stated mapping torus. The theorem does not assert that every crossed product has such a model, that its monodromy is Cu-trivial, or that the resulting K0 extension always splits.
+
+\section{Recovering ordinary determinant rotations from crossed Cu and the PV boundary}\hypertarget{result-recovering-ordinary-determinant-rotations-from-crossed-cu-and-the-pv-boundary}{}\label{result-recovering-ordinary-determinant-rotations-from-crossed-cu-and-the-pv-boundary}
+
+\textbf{10 November 2026. Complete core proof .} This note connects the ordinary algebraic-K1 obstruction in Question 16.8 with the crossed-product problem in Question 16.10. For the dyadic gauge family, all ordinary determinant rotations are recoverable from the crossed product's unit-marked Cu data together with its Pimsner--Voiculescu boundary map. The construction works for every real parameter, including rational parameters; simplicity of the iterated crossed product is not needed for this recovery theorem.
+
+The trace/boundary identity used below is Exel's published theorem. The Bernoulli-shift algebra and its gauge action are also established constructions, explicitly treated in Carrión--Gabe--Schafhauser--Tikuisis--White, Example 9.11. The deductions here assemble those inputs with the already proved ordinary determinant formulas and the compact part of Cu. No novelty is claimed for the underlying gauge example or for Exel's identity.
+
+\subsection{The coefficient algebra and the missing ordinary rotation}\hypertarget{the-coefficient-algebra-and-the-missing-ordinary-rotation}{}\label{the-coefficient-algebra-and-the-missing-ordinary-rotation}
+
+Let \[
+D=\bigotimes_{j\in\mathbb Z}\mathcal Z,\qquad
+B=D\rtimes_\sigma\mathbb Z,
+\] where \(\sigma\) is the bilateral shift and \(u\in B\) is its implementing unitary. The standard facts needed here are \[
+B\ \text{is unital, simple, separable, nuclear, \(\mathcal Z\)-stable and UCT},
+\qquad T(B)=\{\tau_B\},
+\] \[
+K_0(B)=\mathbb Z[1_B],\qquad K_1(B)=\mathbb Z[u].
+\tag{P1}
+\] A direct source for this exact algebra, these properties and these K-groups is \href{https://faculty.tcu.edu/jcarrion/pdf/CGSTW23.pdf}{Carrión--Gabe--Schafhauser--Tikuisis--White, *Classifying *-homomorphisms I*, Example 9.11}, pp.98--99 of the retrieved author version. In particular the trace on \(K_0(B)\) has range \(\mathbb Z\).
+
+For \(t\in\mathbb R\), define \[
+\alpha_t|_D=\operatorname{id},\qquad
+\alpha_t(u)=e^{2\pi it}u.
+\] This is the usual gauge automorphism. Put \[
+C=B\otimes\mathcal Q_2,\qquad
+L=\mathbb Z[1/2],\qquad
+\beta_t=\alpha_t\otimes\operatorname{id}_{\mathcal Q_2}.
+\tag{P2}
+\] Then \(C\) has unique trace \(\tau_C\), and \[
+K_0(C)=L,\quad [1_C]=1,\qquad K_1(C)=L,\qquad
+\tau_{C*}(K_0(C))=L.
+\tag{P3}
+\] These identifications use the increasing full matrix stages of \(\mathcal Q_2\), with normalized rank and K1 coordinates.
+
+The accepted program manuscript ordinary determinant recovery and dense pairing gauge proves that all \(\operatorname{Cu}(\beta_t)\) are the identity, as are the full forced-unitization Cu maps, the topological K maps, and the Hausdorffized algebraic-K1 maps. For the ordinary unitary determinant extension \[
+0\longrightarrow\mathbb R/L
+\overset{\iota}{\longrightarrow}K_1^{\mathrm{alg},u}(C)
+\overset{\pi}{\longrightarrow}L
+\longrightarrow0,
+\] the action is instead \[
+(\beta_t)_*(x)=x+\iota(R_t(\pi(x))),
+\qquad
+R_t(r)=tr+L.
+\tag{P4}
+\] This formulation does not choose a splitting. The corresponding general-linear map has the same rotation on its unitary part and fixes its additional affine-trace summand.
+
+Every homomorphism \(L\to\mathbb R/L\) is some \(R_t\). Indeed multiplication by two on \(\mathbb R/L\) is bijective, so a homomorphism is uniquely determined by its value at one, and every coset \(t+L\) defines the displayed map. Thus recovering \(R_t\) recovers the entire possible ordinary map ambiguity for this family.
+
+\subsection{The iterated crossed product and the sign convention}\hypertarget{the-iterated-crossed-product-and-the-sign-convention}{}\label{the-iterated-crossed-product-and-the-sign-convention}
+
+Define \[
+E'_t=B\rtimes_{\alpha_t}\mathbb Z,\qquad
+E_t=C\rtimes_{\beta_t}\mathbb Z.
+\tag{P5}
+\] Write \(v\) for the second implementing unitary, so \[
+vuv^*=e^{2\pi it}u.
+\] The action is trivial on the UHF factor, giving \[
+E_t\cong E'_t\otimes\mathcal Q_2.
+\tag{P6}
+\] One may verify (P6) on the finite full matrix subalgebras of the UHF factor and pass to the limit; equivalently it follows from the usual tensor-product identification for this amenable crossed product.
+
+The normalized canonical trace is \[
+\widetilde\tau_t=\tau_C\circ\mathbb E_C
+\quad\text{on }E_t,
+\] and similarly \(\widetilde\tau'_t\) on \(E'_t\). The expectation is faithful because \(\mathbb Z\) is amenable and the reduced and full crossed products agree. Since the coefficient trace is faithful, these crossed-product traces are faithful. Consequently \(E'_t\) and \(E_t\) are stably finite for every \(t\). They are separable and nuclear.
+
+We use the PV boundary orientation appearing in Exel's Theorem V.12: \[
+\partial'_t:K_0(E'_t)\longrightarrow K_1(B),\qquad
+\partial_t:K_0(E_t)\longrightarrow K_1(C).
+\tag{P7}
+\] For this orientation, Exel defines the multiplicative rotation of a fixed K1 class \([w]\) using \(\det_\tau(\alpha(w^*)w)\). It is therefore the negative of the additive ordinary-rotation convention in (P4). This sign is retained below.
+
+More precisely, for an integral unital traced algebra \((A,\tau)\), meaning \(\tau_*(K_0(A))\subseteq\mathbb Z\), and a trace-preserving automorphism \(\alpha\), Exel proves \[
+\exp\bigl(2\pi i\,\widetilde\tau_*(z)\bigr)
+=\det_\tau(\alpha(w^*)w),
+\qquad [w]=\partial z.
+\tag{P8}
+\] See \href{https://msp.org/pjm/1987/127-1/pjm-v127-n1-p03-s.pdf}{Exel, *Rotation numbers for automorphisms of C* algebras*, Theorem V.12}, together with Definition IV.1. The same convention and identity are recorded in \href{https://arxiv.org/pdf/1308.4775}{Hua--Lin, *Rotation algebras and Exel trace formula*, Theorem 3.3}. The original theorem is applied to \(B\), whose pairing is integral; it is not incorrectly applied directly to the dense-period algebra \(C\).
+
+\subsection{Complete K-groups and trace pairing for all real parameters}\hypertarget{complete-k-groups-and-trace-pairing-for-all-real-parameters}{}\label{complete-k-groups-and-trace-pairing-for-all-real-parameters}
+
+\textbf{Theorem P1.} For every \(t\in\mathbb R\), one can identify \[
+K_0(E_t)=L^2,\qquad K_1(E_t)=L^2,
+\tag{P9}
+\] so that the coefficient inclusion \(i_t:C\to E_t\), the unit, the trace pairing, and the boundary map on K0 are \[
+(i_t)_{*0}(a)=(a,0),\qquad [1_{E_t}]=(1,0),
+\tag{P10}
+\] \[
+\widetilde\tau_{t*}(a,b)=a+tb,\qquad
+\partial_t(a,b)=-b.
+\tag{P11}
+\] In particular the exact trace period group is \[
+\widetilde\tau_{t*}(K_0(E_t))=L+tL.
+\tag{P12}
+\] Every tracial state of \(E_t\), whether or not unique, has this same K0 pairing.
+
+\textbf{Proof.} The path \(s\mapsto\alpha_{st}\) joins the identity to \(\alpha_t\) through automorphisms in the point-norm topology. Hence \((\alpha_t)_{*i}=\operatorname{id}\) for \(i=0,1\). The PV exact sequence and (P1) give short exact sequences \[
+0\longrightarrow\mathbb Z
+\longrightarrow K_i(E'_t)
+\longrightarrow\mathbb Z
+\longrightarrow0.
+\tag{P13}
+\] They split as abelian groups because the quotient is free. Thus both K-groups are \(\mathbb Z^2\). In degree zero the injected generator is the actual unit.
+
+For \(z\in K_0(E'_t)\) with \(\partial'_t(z)=k[u]\), use \(w=u^k\) in (P8). Since \[
+\alpha_t((u^k)^*)u^k=e^{-2\pi itk}1,
+\] the defining exponential property of the determinant gives \[
+\widetilde\tau'_{t*}(z)+tk\in\mathbb Z.
+\tag{P14}
+\] Choose \(z_0\) with \(\partial'_t(z_0)=-[u]\). Equation (P14) says \(\widetilde\tau'_{t*}(z_0)-t\) is an integer, say \(m\). Replacing \(z_0\) by \(g_t=z_0-m[1]\) gives \[
+\partial'_t(g_t)=-[u],\qquad
+\widetilde\tau'_{t*}(g_t)=t.
+\] The pair \([1],g_t\) is a basis of \(K_0(E'_t)\) by (P13). This proves the integral-coordinate versions of (P10)--(P11), with no irrationality assumption and no need to assume that \(g_t\) is represented by a positive projection.
+
+Tensoring (P13) and the displayed basis with the increasing dyadic matrix system gives (P9)--(P11). Naturality of the PV sequence identifies its localized boundary with \(\partial_t\). The map \(K_1(B)\to K_1(C)\) sends \([u]\) to \(1\in L\), consistently with the normalized coordinates. This proves (P12).
+
+Finally every tracial state of \(E_t\) restricts to the unique normalized trace on \(C\). Two traces on a crossed product by \(\mathbb Z\) which agree on the coefficient algebra agree on its crossed-product K0 group; this is the published trace-pairing lemma recorded as Hua--Lin Lemma 3.4 (attributed there to Exel's soft-torus paper). Applying it to any trace and \(\widetilde\tau_t\) proves the last assertion. \(\square\)
+
+The theorem specifies the K-groups and pairing for rational parameters but does not assert the simple-algebra positive cone in that case. For irrational parameters the stronger order and full-Cu calculations are established separately.
+
+\subsection{Recovery from crossed Cu plus the boundary map}\hypertarget{recovery-from-crossed-cu-plus-the-boundary-map}{}\label{recovery-from-crossed-cu-plus-the-boundary-map}
+
+For a unital separable stably finite algebra, Brown--Ciuperca's spectral-gap theorem identifies its compact Cu elements with its projection monoid. The same paper's compact-module equivalence, or a faithful-trace partial-isometry argument in the present case, identifies their equivalence with Murray--von Neumann equivalence. Thus \[
+K_0(E_t)=\operatorname{Gr}(\operatorname{Cu}(E_t)_{\mathrm c}).
+\tag{P15}
+\] The unit-marked Cu semigroup also supplies the normalized functionals. Since \(E_t\) is nuclear, these correspond to normalized traces rather than additional nontracial quasitraces. The last part of Theorem P1 says that all of them have the same values on the compact part. Therefore the homomorphism \[
+\ell_t:K_0(E_t)\longrightarrow\mathbb R
+\] obtained by evaluating a normalized Cu functional on projections and extending to differences is intrinsic to the unit-marked Cu semigroup. It equals \(\widetilde\tau_{t*}\). In particular no choice of a trace when \(E_t\) is not simple affects this homomorphism.
+
+The coefficient period group \[
+P_C=\tau_{C*}(K_0(C))=L
+\] is likewise recovered from the coefficient's unit-marked compact Cu data and unique normalized functional. The Cu map of the coefficient inclusion gives its induced K0 map.
+
+\textbf{Theorem P2.} The marked data \[
+(\operatorname{Cu}(C),[1_C])
+\overset{\operatorname{Cu}(i_t)}{\longrightarrow}
+(\operatorname{Cu}(E_t),[1_{E_t}]),
+\qquad
+\partial_t:\operatorname{Gr}(\operatorname{Cu}(E_t)_{\mathrm c})
+\longrightarrow K_1(C)=L
+\tag{P16}
+\] recover the exact ordinary determinant rotation \(R_t:L\to\mathbb R/L\). The reconstruction is \[
+R_t(r)=-\ell_t(z)+P_C
+\quad\text{for any }z\text{ with }\partial_t(z)=r.
+\tag{P17}
+\]
+
+\textbf{Proof.} Surjectivity of \(\partial_t\) follows from the PV sequence because \((\beta_t)_{*1}=\operatorname{id}\). If \(z,z'\) are two lifts, exactness puts \(z-z'\) in \((i_t)_{*0}(K_0(C))\). Their \(\ell_t\)-values differ by an element of \(P_C\), so (P17) is independent of the lift. Choosing lifts of two elements and adding them proves additivity.
+
+In the coordinates of Theorem P1, a lift of \(r\) has \(b=-r\). Hence \[
+-\ell_t(a,-r)+L=-a+tr+L=tr+L=R_t(r).
+\] This verifies the reconstruction for every real parameter. The canonical ordinary unitary action is then recovered by (P4), and the ordinary general-linear action by the already proved determinant/polar description. \(\square\)
+
+The boundary map in (P16) is extra marked structure. It is not asserted to be determined by the two coefficient and crossed-product Cu objects alone, or by the Cu inclusion. The formula recovers the full group of possible rotations in this family, but it is not a claim that arbitrary crossed-product algebraic K1 can be reconstructed from Cu without a PV marking.
+
+\subsection{What this adds to the research program}\hypertarget{what-this-adds-to-the-research-program}{}\label{what-this-adds-to-the-research-program}
+
+The original coefficient Cu maps cannot distinguish any of the \(\beta_t\), even with the already specified unitization and Hausdorffized enhancements. The crossed trace pairing detects the larger period group \(L+tL\), while the marked boundary specifies which K1 direction generated its new periods. Quotienting by the original period group then recovers the exact ordinary rotation, with the sign in (P17) fixed by Exel's convention.
+
+This provides a positive recovery theorem alongside the earlier negative coefficient-functor theorem. It separates loss of information under coefficient Cu from the information available after taking a crossed product and recording its connecting map. The irrational crossed-product Cu classification and the precise ambiguity when the boundary mark is omitted are handled in the companion calculation; they are not assumed in the proof of P1 or P2.
+
+\subsection{Provenance and dependency boundary}\hypertarget{provenance-and-dependency-boundary}{}\label{provenance-and-dependency-boundary}
+
+The classical inputs are the Bernoulli-shift/gauge example cited above, the Pimsner--Voiculescu exact sequence and its naturality, Exel's integral trace/rotation identity, and Brown--Ciuperca's compactness/projection theorem. The full ordinary determinant extension and its dyadic rotation formula are accepted dependencies from the program's 16.8 manuscripts. The added deductions are their combination into the all-parameter formulas (P9)--(P12) and the Cu-plus-boundary reconstruction (P17). Neither a general full-Cu formula for rational \(E_t\) nor a classification of the underlying actions is claimed here.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

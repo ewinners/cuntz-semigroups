@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Map}{\operatorname{Map}}
+\title{Three independent localized unitary torsion fields\\
+\large One free target coordinate, secondary coherence, and radial reflection}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\begin{center}
+{\Large Three independent localized unitary torsion fields\par}
+\vspace{0.5em}
+{\normalsize One free target coordinate, secondary coherence, and radial reflection\par}
+\vspace{1em}
+December 2026
+\end{center}
+\vspace{0.5em}
+
+\begin{abstract}
+Let $E=\eta_5^\perp$ be the nontrivial rank-two complex bundle on $S^6$,
+with its specified one-line trivialization. We prove that three independently
+localized copies of $E$ and their trivial rank-two counterparts compare in
+both directions after adding exactly one free target coordinate. The upper
+bounds are actual embeddings of the uncut Hilbert modules, and the lower
+bounds survive every common free stabilization. The six orders of applying
+the one-line trivializations produce a secondary coherence class in
+$\pi_{19}U(7)$. Relative pair-path choices do not change it, because
+$\pi_4^S=0$; degree-two naturality makes it an element of order at most two.
+\^Oguchi's classical calculation places every such element in the image of
+$\pi_{19}U(5)$, where it can be absorbed without moving the surviving source
+frame at a support corner. This yields $1\le q_C^\pm\le\lceil C/3\rceil$ for
+$C$ independent copies. We also prove exact order reflection from standard
+sphere tubes to compact cones, and show that all ordered radial cutoffs and
+common free ranks leave these finite comparison costs unchanged. The exact
+costs for $C\ge4$ are not resolved by these arguments.
+\end{abstract}
+
+
+
+\section{The three-field theorem}
+
+Choose a based unit-vector representative
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+v=\eta_5:S^6\longrightarrow S^5\subset\C^3,
+\qquad v(*)=(0,0,1),\qquad E=v^\perp.
+\end{equation}
+Here $\eta_n:S^{n+1}\to S^n$ denotes the suspended Hopf class.
+The specified isometry
+\begin{equation}\hypertarget{eq:sigma}{}\label{eq:sigma}
+\sigma:E\oplus\C\longrightarrow\C^3,
+\qquad \sigma(e,z)=e+zv,
+\end{equation}
+trivializes $E\oplus\thb^1$. Kervaire's Lemma~I.4 identifies $E$ as the
+nontrivial rank-two bundle in this construction \cite[p.~164]{Kervaire}.
+Its stable complex K-theory class is trivial.
+
+On $CS^6$, with radial coordinate $r\in[0,1]$, define the positive fields
+$a=rp_E$ and $b=r1_2$. A standard round-tube realization uses a round $S^6$
+inside a cube, a radial scalar $h$ vanishing off its tube and equal to one
+at the core, and the fields $hp_E,h1_2$, extended by zero. For the order
+reflection statements we additionally choose $h$ nondecreasing on the
+inward segment from the center to the core. Independent fields are pulled
+back from different factors of a product. Every $\thb^L$ below is the
+\emph{global} free module on that product.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For three independent copies of \eqref{eq:seed}, localized on compact
+cones or standard round tubes, and every integer $L\ge0$, each comparison
+\begin{align}
+\sum_{i=1}^3[a_i]+[\thb^L]
+&\le \sum_{i=1}^3[b_i]+[\thb^{L+q}],\hypertarget{eq:forward}{}\label{eq:forward}\\
+\sum_{i=1}^3[b_i]+[\thb^L]
+&\le \sum_{i=1}^3[a_i]+[\thb^{L+q}]\hypertarget{eq:reverse}{}\label{eq:reverse}
+\end{align}
+holds exactly when the integer $q\ge0$ satisfies $q\ge1$.
+At $q=1$ both comparisons arise from isometric embeddings of the
+\emph{uncut} Hilbert modules.
+\end{theorem}
+
+For $C$ independent copies let $q_C^+(L)$ and $q_C^-(L)$ be the least
+extra target ranks in the two directions. We shall prove
+\begin{equation}\hypertarget{eq:bounds}{}\label{eq:bounds}
+1\le q_C^\pm(L)\le\left\lceil\frac C3\right\rceil,
+\qquad q_1^\pm(L)=q_2^\pm(L)=q_3^\pm(L)=1.
+\end{equation}
+We also prove that these numbers are independent of $L$, of the chosen
+standard tube or cone realization, and of coordinatewise ordered radial
+cutoffs. These assertions concern a concrete family; they do not compute
+the full Cuntz semigroup of the ambient cube or an AH limit.
+
+\section{The ordered-pair homotopy}
+
+We include the pair argument needed in the secondary construction. It
+uses the last-column fibration
+\[
+U(n-1)\longrightarrow U(n)\longrightarrow S^{2n-1}.
+\]
+Kervaire's Lemma~I.5 gives, for last-column projection
+$q:U(2k)\to S^{4k-1}$,
+\begin{equation}\hypertarget{eq:kervaire}{}\label{eq:kervaire}
+q_*\bigl(\partial\eta_{4k+1}\bigr)
+ =\eta_{4k-1}\eta_{4k}.
+\end{equation}
+Consequently the join $\eta_5*\eta_5:S^{13}\to S^{11}$ lifts to $U(6)$.
+Its rank-five hyperplane complement $V$ is actually trivial: homotopy
+lifting changes a lift of its homotopy class to a lift of the chosen map,
+and the first five columns give a frame. These are classical inputs,
+not new homotopy-group computations \cite{Kervaire,Toda}.
+
+Let $E_1,E_2$ be the two pullbacks on $S^6\times S^6$ and set
+$F_{12}=E_1\oplus E_2\oplus\C$. Split each output of $\sigma_i$ as
+$\C^2\oplus\C$. Define $P_{12}:F_{12}\to\C^5$ by
+\[
+\sigma_1(e_1,z)=(u_1,s_1),\qquad
+\sigma_2(e_2,s_1)=(u_2,t),\qquad P_{12}(e_1,e_2,z)=(u_1,u_2,t).
+\]
+Define $P_{21}$ in the opposite order, retaining the same final block
+order. Both are full isometric trivializations.
+
+\begin{lemma}\hypertarget{lem:pair}{}\label{lem:pair}
+The maps $P_{12}$ and $P_{21}$ are homotopic through full isometric
+trivializations. The homotopy may be chosen constant on
+$S^6\vee S^6\subset S^6\times S^6$.
+\end{lemma}
+
+\begin{proof}
+On the join use the unit vector
+$v_\theta=(\cos\theta\,v_1,\sin\theta\,v_2)$,
+$0\le\theta\le\pi/2$, and choose a global isometric frame
+$\Psi:V\to\thb^5$ as above. Over the \emph{fixed product} and parameter
+interval, the formula
+\begin{equation}\hypertarget{eq:W}{}\label{eq:W}
+W_\theta(e_1,e_2,z)
+ =(e_1-\sin\theta\,zv_1,\ e_2+\cos\theta\,zv_2)
+\end{equation}
+is a unitary map from $F_{12}$ onto $v_\theta^\perp$.
+At $\theta=0$, canonically trivialize
+$E_1\oplus\C^3$ by splitting the second vector as $(u_2,s_2)$,
+applying $\sigma_1$ to $(e_1,s_2)$, and retaining $u_2$.
+Call this map $T_1$; it depends only on the first sphere variable and
+$T_1W_0=P_{21}$. At $\theta=\pi/2$, the symmetric map $T_2$ satisfies
+$T_2W_{\pi/2}=P_{12}S$, where $S$ negates the scalar input line.
+Thus the path $\Psi W_\theta$ has endpoints
+\[
+G_1(x_1)P_{21},\qquad G_2(x_2)P_{12}S,
+\]
+with $G_i:S^6\to U(5)$. Since $6<10$ and the stable even unitary groups
+vanish, $\pi_6U(5)=0$. Both $G_i$ are null-homotopic, while $S$ is
+connected to the identity through complex phases. This proves the
+absolute homotopy.
+
+At a based sphere variable, $\sigma_i$ is the identity. Hence
+$P_{21}P_{12}^{-1}$ is the identity on the wedge and factors through
+$S^{12}$. The quotient $S^6\times S^6\to S^{12}$ induces an injection
+on homotopy classes into $U(5)$: adjoint into $BU(5)$ and use the
+one-suspension splitting of a product. Its absolute null-homotopy
+therefore implies that its smash class is zero. A null-homotopy of that
+class gives the asserted relative homotopy.
+\end{proof}
+
+For later support checks, $P_{21}(e_1,0,0)$ has zero second target block
+and is independent of $x_2$. Also
+\begin{equation}\hypertarget{eq:inverseendpoint}{}\label{eq:inverseendpoint}
+P_{12}^{-1}(u_1,0,0)=(e_1,0,z),
+\qquad(e_1,z)=\sigma_1^{-1}(u_1,0),
+\end{equation}
+which is independent of $x_2$. The symmetric statements hold at the
+other endpoint. An endpoint-constant pair homotopy, evaluated using the
+ratio of the two radial variables, gives the two-field one-coordinate
+embeddings: use increasing radius order in the forward direction and
+decreasing order before inversion in the reverse direction. The exact
+endpoint formulas and the norm-one estimate prove continuity across
+support boundaries. This also proves the $C=2$ upper bound in
+\eqref{eq:bounds} without invoking a separate manuscript.
+
+\section{A canonical secondary class}
+
+Put $K=(S^6)^3$, $F=E_1\oplus E_2\oplus E_3\oplus\C$, and $N=7$.
+For $ijk\in\mathfrak S_3$, let
+\[
+P_{ijk}:F\longrightarrow
+B_1\oplus B_2\oplus B_3\oplus\C=\C^7,
+\qquad B_i=\C^2,
+\]
+apply $\sigma_i,\sigma_j,\sigma_k$ successively through the same scalar
+buffer. Choose relative pair homotopies $H_{ij}$ as in
+Lemma~\ref{lem:pair}. They give the six-edge loop
+\begin{equation}\hypertarget{eq:hexagon}{}\label{eq:hexagon}
+123\longrightarrow213\longrightarrow231\longrightarrow321
+\longrightarrow312\longrightarrow132\longrightarrow123
+\end{equation}
+of full trivializations. The edges are $H_{12}$ before $\sigma_3$,
+$H_{13}$ after $\sigma_2$, $H_{23}$ before $\sigma_1$, and their reverse
+occurrences after $\sigma_3$, before $\sigma_2$, and after $\sigma_1$,
+respectively. Divide on the right by $P_{123}$ to obtain a based loop
+$\omega$ in $\Map(K,U(7))$.
+
+\begin{lemma}\hypertarget{lem:top}{}\label{lem:top}
+The absolute loop class $\omega$ is the image of a unique class
+\[
+\kappa\in\pi_{19}U(7).
+\]
+\end{lemma}
+
+\begin{proof}
+The loop is constant at the product basepoint. On a fat-wedge face,
+one $\sigma_i$ is the identity, its pair paths are constant, and the
+remaining pair path occurs in both orientations. The resulting
+backtracking contraction agrees with those on all intersections.
+Thus the adjoint map $\Sigma K\to U(7)$ is null on the suspension of
+the fat wedge $T$.
+
+The standard natural suspension splitting of a product is compatible
+with its fat-wedge filtration. In particular the quotient
+$\Sigma K\to\Sigma(K/T)=S^{19}$ has a right homotopy inverse, while
+$\Sigma T$ is the wedge of the proper suspended smash factors.
+The cofibration exact sequence gives existence of $\kappa$, and the
+right inverse makes the induced map on homotopy classes injective.
+Therefore $\kappa$ is unique. No choice of the fat-wedge contraction
+changes it. We use only the classical suspension splitting
+\cite{Hatcher,Whitehead}.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:independence}{}\label{lem:independence}
+The class $\kappa$ is independent of all choices of the relative pair
+homotopies $H_{ij}$.
+\end{lemma}
+
+\begin{proof}
+Two choices for one pair differ by a target-unitary loop based at the
+identity and constant on the wedge. Its class lies in $\pi_{13}U(5)$.
+The fibration $U(4)\to U(5)\to S^9$ and the stable-range equality
+\[
+\pi_{13}S^9=\pi_4^S=0
+\]
+show that $\pi_{13}U(4)\to\pi_{13}U(5)$ is surjective
+\cite{Toda}. Thus the variation can be represented, relatively to
+all based faces, by a loop acting only on $B_i\oplus B_j$ and fixing
+the scalar buffer.
+
+The pair path occurs twice in \eqref{eq:hexagon}, with opposite
+orientations, once before and once after the remaining $\sigma_k$.
+For a buffer-fixing variation, these become literally the same
+postcomposition gauge on $B_i\oplus B_j$ in the final target. In the
+before occurrence the gauge commutes with $\sigma_k$, which acts only
+on $E_k$ and the buffer; in the after occurrence it is already that
+gauge. Their based-loop classes cancel. More explicitly, if $P(s)$
+connects the two relevant full trivializations, the square
+$\alpha(t)P(s)$ identifies the two postcomposition loops under
+basepoint transport. This supplies the required identification rather
+than presupposing it. The two orientations are inverse, so $\omega$
+and its unique top class remain unchanged. Repeat for each pair.
+The argument is integral, including odd-primary indeterminacy.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:two}{}\label{prop:two}
+The secondary class satisfies $2\kappa=0$ integrally.
+\end{proposition}
+
+\begin{proof}
+The construction is natural under based precomposition in any sphere
+variable: pull back the specified $\sigma_i$ and the pair homotopies.
+On the unique top smash factor a degree-$a$ self-map in one variable
+multiplies $\kappa$ by $a$.
+
+It is also invariant under a based homotopy of any unit-vector seed.
+Indeed, the ordered difference
+$D_{ij}(t)=P_{ji}(t)P_{ij}(t)^{-1}$ is directly a continuous family of
+maps to the fixed target group, constant on the wedge. An initial
+null-homotopy extends along this family by concatenating the parameter
+path with that null-homotopy. Thus relative pair paths can be transported
+continuously. Dividing the six-edge family by $P_{123}(t)$ gives an
+actual homotopy in $\Map(K,U(7))$, and
+Lemma~\ref{lem:independence} removes any dependence on the transport
+choices. No global unitary lift of a nontrivial seed is required.
+
+Precompose the first sphere variable by a based degree-two map.
+Since $\eta_5$ has order two, the resulting first seed is based-null-
+homotopic. Naturality gives $2\kappa$. Homotopy invariance reduces it
+to the constant-seed case. There $\sigma_1$ is the identity and its
+pair paths may be constant, leaving $H_{23}$ followed by its reverse.
+Its class is zero, proving the assertion.
+\end{proof}
+
+\section{The inactive complement absorbs the obstruction}
+
+The only unstable group computation needed is classical.
+\^Oguchi's Theorem~7.2 gives
+\begin{equation}\hypertarget{eq:groups}{}\label{eq:groups}
+\pi_{19}U(7)_{(2)}=\Z/8\{u\}.
+\end{equation}
+His Theorem~6.6 gives $\pi_{19}U(5)_{(2)}=\Z/2\{w\}$.
+The successive doubling relations in Lemmas~6.10(2) and 7.1(2) imply
+\begin{equation}\hypertarget{eq:image}{}\label{eq:image}
+w\longmapsto4u
+\quad\text{under }U(5)\longrightarrow U(7).
+\end{equation}
+The original statements are on printed pages 96, 98 and 100
+\cite{Oguchi}. They concern the two-primary components. Compact-Lie
+group homotopy groups are finitely generated here, so $w$ can be
+chosen as an actual integral order-two torsion element.
+Proposition~\ref{prop:two} removes every odd-primary component of
+$\kappa$; equations \eqref{eq:groups}--\eqref{eq:image} therefore give
+\begin{equation}\hypertarget{eq:absorbed}{}\label{eq:absorbed}
+\kappa\in\operatorname{im}\bigl(\pi_{19}U(5)\to\pi_{19}U(7)\bigr).
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:gauge}{}\label{lem:gauge}
+For either comparison direction, a top class in the image in
+\eqref{eq:absorbed} can be inserted at a radial support corner without
+changing any surviving source frame.
+\end{lemma}
+
+\begin{proof}
+Normalize the three nonnegative radial coordinates by their sum,
+away from their common zero, to obtain a closed triangle.
+Its six order chambers carry $P_{ijk}$, and thin wall collars carry
+the pair homotopies. Reparametrize every path to be constant near its
+ends. A small central disk is left unfilled; its boundary is
+\eqref{eq:hexagon}.
+
+For the forward map use increasing radial order and apply the full
+trivialization to $(e_1,e_2,e_3,0)$. Near the vertex where only the
+$k$-th radius survives, that coordinate is processed last. Throughout
+this region its image is exactly $\sigma_k(e_k,0)$: both earlier
+inputs and their initial buffer are zero on this source block.
+The orthogonal complement of this image in the full target has rank
+five and is trivial, with frame given by the two inactive $B$ blocks
+and the unit vector $v_k$ in $B_k\oplus\C$.
+
+Choose a top-cell representative of the desired class in
+$\pi_{19}U(5)$, regarded as a loop of gauges of this complement over
+$K$. Its image is the ordinary inclusion-induced top class. To see
+this despite the variable complementary frame, support the
+representative in a small ball inside the top product cell. The
+complementary frame is homotopic to a constant frame on that
+contractible ball, and the gauge is the identity outside it.
+
+Place the loop in a narrow sector approaching the chosen triangle
+vertex, strictly between its two adjacent open edges. The two small
+radii may, for example, have ratio between $1/2$ and $2$, while the
+surviving radius exceeds both by a fixed factor. The loop parameter
+is the sector angle, and the gauge is the identity on both sides.
+The two small radii are positive off the tip and both vanish at the
+tip. The gauge fixes the surviving frame \emph{throughout} the sector.
+Transport its outer arc to the central disk by a thin ribbon: the
+loop is constant in the ribbon's long coordinate and is the identity
+on its sides. All radii are positive along the ribbon, so arbitrary
+full target gauges are allowed there. This changes the central loop
+by the prescribed top class; it does not assert an impossible filling
+of a nontrivial loop inside the vertex sector.
+
+For the reverse map use decreasing radial order and invert the full
+trivializations on $(u_1,u_2,u_3,0)$. In the corresponding vertex
+sector the surviving frame is exactly $\sigma_k^{-1}(u_k,0)$.
+Its unused complement is
+\[
+E_i\oplus E_j\oplus\C\sigma_k^{-1}(0,1).
+\]
+The two inactive $\sigma$ operations trivialize this rank-five bundle.
+It therefore supports the same gauge construction. The supporting-ball
+argument again identifies its top inclusion with $U(5)\to U(7)$.
+Inversion and reversal of the chamber order preserve the property of
+being an order-two top class in this image.
+
+At the sector tip the two inactive source sections vanish, while the
+remaining frame is fixed. Norm preservation gives continuity of the
+actual module map there, even though unused full-unitary columns need
+not have limits in collapsed angular variables. The gauge is the
+identity on the adjacent open edges, so their support conditions are
+unchanged. This proves the lemma in both directions.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:gauge} to insert the negative of $\kappa$. The
+central loop now has zero top class and zero lower components by
+Lemma~\ref{lem:top}; fill the central disk through full trivializations.
+
+On a forward support edge, the inactive factor is processed first.
+Its input and the initial buffer are zero, so it contributes zero to
+its target block and no dependence on its collapsed angular variable.
+The surviving pair is handled by its prescribed homotopy. At a vertex
+the same statement holds for the two inactive inputs. For the reverse
+map the inactive factors are processed last before inversion, hence
+first in the inverse; formula \eqref{eq:inverseendpoint} gives the
+same exact independence and zero-block property.
+
+Near any support face, every other term comes from a source section
+whose norm tends to zero. All maps are isometric, so the corresponding
+images tend to zero. At the common cone vertex all nonglobal source
+sections vanish. These facts prove continuity and membership in the
+correct target support ideals. For tubes use the normal scalars $h_i$
+in place of the cone radii; the same argument applies. Finally append
+the identity on $\thb^L$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:seedlower}{}\label{lem:seedlower}
+For rank-$m$ bundles $G,H$ on a sphere, localized with the same cone
+or round-tube scalar $h$, and every $L\ge0$,
+\[
+[hp_G]+[\thb^L]\le[hp_H]+[\thb^L]
+\quad\Longrightarrow\quad G\cong H.
+\]
+\end{lemma}
+
+\begin{proof}
+Retain a positive radial cutoff of the nonglobal source and all $L$
+free columns. This module is compactly contained in the original
+source, so Cuntz comparison supplies an actual isometric embedding
+into the target module \cite{CEI}. Follow the free source columns
+along an inward radial cylinder from a zero normal value to the core.
+They form a continuous orthonormal frame in the fixed full bundle
+$H\oplus\thb^L$, with range projection $P(s)$. At the zero endpoint
+the nonglobal target is zero, so the frame fills the entire free
+$L$-dimensional part and its orthogonal complement is literally $H$.
+A continuous projection path has isomorphic complements at its ends,
+by local unitary conjugation of nearby projections. At the core the
+source cutoff gives a rank-$m$ copy of $G$ in that complement, hence an
+isomorphism $G\cong H$.
+\end{proof}
+
+To finish Theorem~\ref{thm:main}, restrict a zero-excess comparison
+to a slice on which the other two cones are at their vertices, or
+the other two tubes are outside their supports. Lemma~\ref{lem:seedlower}
+would trivialize $E$, a contradiction. The one-factor upper bound is
+\eqref{eq:sigma}, in either direction, and the pair upper bound was
+proved after Lemma~\ref{lem:pair}.
+
+\section{Exact reflection from tubes and ordered radial cuts}
+
+The next elementary permanence fact is useful for preserving all
+comparison data in the chosen localization. Its isomorphism case
+is also a consequence of sequential splitting:
+Barlak--Szab\'o, Theorem~2.8(V), proves that sequentially split maps
+induce Cuntz-order embeddings \cite{BS}. If $\phi_n$ are isomorphisms
+converging point-norm to $\phi$, the map
+$b\mapsto[(\phi_n^{-1}(b))]$ into the sequence algebra is an
+approximate left inverse. We give the direct proof needed here and
+make no novelty claim for that general principle.
+
+\begin{lemma}\hypertarget{lem:closed}{}\label{lem:closed}
+Let $\phi_n:A\to B$ be $*$-homomorphisms converging point-norm to $\phi$. If every
+$\Cu(\phi_n)$ reflects order, then $\Cu(\phi)$ reflects order.
+It also reflects ambient compact containment.
+\end{lemma}
+
+\begin{proof}
+Stabilize. Suppose $\phi(a)\precsim\phi(b)$ and fix $\eps>0$.
+Choose one comparison witness $v$ such that
+$\|\phi(a)-v\phi(b)v^*\|<\eps/2$. For all sufficiently large $n$,
+\[
+\|\phi_n(a)-v\phi_n(b)v^*\|
+\le\|\phi_n(a)-\phi(a)\|+\eps/2
+ +\|v\|^2\|\phi_n(b)-\phi(b)\|<\eps.
+\]
+Thus $\phi_n((a-\eps)_+)\precsim\phi_n(b)$ and reflection gives
+$(a-\eps)_+\precsim b$. Let $\eps\downarrow0$.
+If $\Cu(\phi)(x)\ll\Cu(\phi)(y)$, write $y=\sup y_j$ with
+$y_j\ll y_{j+1}$. Some $j$ has
+$\Cu(\phi)(x)\le\Cu(\phi)(y_j)$, hence $x\le y_j\ll y$.
+\end{proof}
+
+A uniform limit of homeomorphisms of compact spaces therefore induces
+a Cu-order embedding by pullback. This remains true after tensoring
+with any fixed C*-algebra, and for finite products.
+
+\begin{proposition}\hypertarget{prop:tube}{}\label{prop:tube}
+Let $Q_i:X_i\to CS^{n_i}$ be standard round-tube maps
+$Q_i(x)=(h_i(x),\operatorname{angular}(x))$, with the cone vertex
+used where $h_i=0$. Suppose $h_i$ is nondecreasing from zero to one
+on its enclosed core ball. Then the product pullback
+\[
+\Cu\bigl(C(\textstyle\prod_i CS^{n_i})\otimes D\bigr)
+\longrightarrow
+\Cu\bigl(C(\textstyle\prod_i X_i)\otimes D\bigr)
+\]
+reflects order and compact containment for every fixed C*-algebra $D$.
+\end{proposition}
+
+\begin{proof}
+Restrict each cube to its enclosed closed ball and normalize its radius
+to $r\in[0,1]$. There the map is $(r,\omega)\mapsto(h_i(r),\omega)$.
+The functions
+\[
+h_{i,j}(r)=(1-1/j)h_i(r)+r/j
+\]
+are strictly increasing, fix the endpoints, and converge uniformly to
+$h_i$. They induce radial homeomorphisms from the ball onto its compact
+cone. Their finite products and their pullbacks with coefficients
+converge in norm on each element. Lemma~\ref{lem:closed} reflects the
+restricted comparison, and therefore also the original comparison.
+\end{proof}
+
+The inward monotonicity is an actual hypothesis, not a replacement
+for it by mere surjectivity of a normal function. The proposition
+applies to arbitrary pulled-back positive fields.
+
+For a finite family of compact spaces $Y_i$, let $r_i$ be the radial
+coordinates on $X=\prod_i CY_i$. Choose arbitrary stabilized positive
+fields $c_i,d_i$ on $Y_i$ and put
+\begin{equation}\hypertarget{eq:cuts}{}\label{eq:cuts}
+A_e=\bigoplus_i(r_i-e_i)_+c_i,
+\qquad B_t=\bigoplus_i(r_i-t_i)_+d_i.
+\end{equation}
+
+\begin{proposition}\hypertarget{prop:ordered}{}\label{prop:ordered}
+If $0\le t_i\le e_i<1$ for all $i$, then, for global free ranks $L,D$,
+\begin{equation}\hypertarget{eq:ordered}{}\label{eq:ordered}
+[A_e]+[\thb^L]\le[B_t]+[\thb^D]
+\quad\Longleftrightarrow\quad
+[A_0]+[\thb^L]\le[B_0]+[\thb^D].
+\end{equation}
+For spherical $Y_i$ the same equivalence holds in standard round tubes.
+\end{proposition}
+
+\begin{proof}
+First let $t_i=0$. If the left comparison holds, fix $0<\delta<1$.
+For each $e_i>0$ choose an endpoint-preserving radial homeomorphism
+$f_i$ with $f_i(\delta)=e_i$. Pullback changes that source summand to a
+positive weight with the same support as $(r_i-\delta)_+c_i$.
+When $e_i=0$, the unchanged source dominates its $\delta$ cutoff.
+The uncut target has the same range module under every such radial
+homeomorphism, while global units are fixed. Hence
+$[A_\delta]+[\thb^L]\le[B_0]+[\thb^D]$.
+Let $\delta\downarrow0$. The converse is source restriction.
+
+Here we used the elementary equality $[fc]=[gc]$ for central
+nonnegative $f,g$ with the same cozero set. For example,
+$f g/(g+1/n)c$ converges uniformly to $fc$ and is obtained from $gc$
+by a scalar multiplier; the reverse comparison is symmetric.
+
+For general $t_i$, use the radial collapse
+$f_i(r)=(r-t_i)_+/(1-t_i)$ and
+$s_i=(e_i-t_i)/(1-t_i)$. Each collapse is a uniform limit of radial
+homeomorphisms, so its product pullback reflects order. It sends
+$B_0$ to $B_t$ and $A_s$ to $A_e$, up to harmless positive constant
+factors on individual summands. Apply the first paragraph.
+Proposition~\ref{prop:tube} gives the tube statement.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:conefree}{}\label{lem:conefree}
+Let $Z$ be compact, $\alpha,\beta\in(C(Z)\otimes\mathcal K)_+$,
+and write $r$ for the coordinate on $CZ$. Then
+\begin{equation}\hypertarget{eq:conefree}{}\label{eq:conefree}
+[r\alpha]+[\thb^L]\le[r\beta]+[\thb^D]
+\quad\Longleftrightarrow\quad
+D\ge L\ \text{ and }\ [\alpha]\le[\beta]+(D-L)[1_{C(Z)}].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Evaluation at the cone vertex gives $D\ge L$. For necessity retain a
+compact product cutoff $(r-\eps)_+(\alpha-\eps)_+$ of the nonglobal
+source and all its free columns. The Hilbert-module formulation of
+comparison gives an isometric embedding of this compactly contained
+source into $\HH_{r\beta}\oplus\thb^D$ \cite{CEI}.
+The free source frame, viewed along $r$, is norm-continuous in the fixed
+Hilbert $C(Z)$-module $M=\HH_\beta\oplus C(Z)^D$. Its range projections
+form a norm-continuous compact projection path $P(r)$ in
+$\mathcal L(M)$. At the cone vertex the frame is one constant complex
+$L$-frame, so $(1-P(0))M\cong\HH_\beta\oplus C(Z)^{D-L}$.
+
+Local unitary conjugation of projections at distance less than one,
+and a finite subdivision, identify the endpoint complements. At the
+core the complement contains $\HH_{(\alpha-\eps)_+}$. Thus
+$[(\alpha-\eps)_+]\le[\beta]+(D-L)[1]$, and letting $\eps$ decrease
+gives necessity.
+
+Conversely, each compact cutoff of $\alpha$ embeds in
+$\HH_\beta\oplus C(Z)^{D-L}$ under the base comparison. Apply such
+an embedding pointwise to radial sections vanishing near the vertex.
+Norm preservation makes the images extend continuously by zero there;
+they lie in $\HH_{r\beta}\oplus\thb^{D-L}$. Append the identity on
+the common free source and take the supremum of these product cutoffs.
+No stable-rank or cancellation hypothesis is used.
+\end{proof}
+
+The product of compact cones is itself a cone, with global radius
+$\rho=\max_i r_i$ and compact link $Z=\{\max_i r_i=1\}$, retaining
+the individual angular collapses. The uncut fields in \eqref{eq:cuts}
+have the forms $\rho\alpha$ and $\rho\beta$, where
+$\alpha=\bigoplus_i\lambda_i c_i$, $\beta=\bigoplus_i\lambda_i d_i$
+and $\lambda_i=r_i/\rho$. These link fields are continuous even at
+$\lambda_i=0$, by their vanishing scalar factors. Lemma~\ref{lem:conefree}
+and Propositions~\ref{prop:tube}--\ref{prop:ordered} prove the following.
+
+\begin{corollary}\hypertarget{cor:invariance}{}\label{cor:invariance}
+For the scalar-valued homogeneous external families \eqref{eq:cuts}
+with $0\le t_i\le e_i<1$, the minimum extra target rank after a common
+free rank is independent of that common rank and of all the ordered
+thresholds. It is also identical in the compact-cone and standard
+round-tube realizations. In particular $q_C^\pm(L)=q_C^\pm(0)$ for every
+$C$, whether or not its exact value is known.
+\end{corollary}
+
+The coefficient-algebra generality of Proposition~\ref{prop:tube}
+is not asserted for this cancellation corollary: the proof of
+Lemma~\ref{lem:conefree} uses a scalar cone vertex.
+Nor does \eqref{eq:ordered} assert invariance of compact containment
+when thresholds move; strict radial separation can change that relation.
+
+\section{Several factors and the remaining coherence problem}
+
+Group $C$ independent copies into triples. Theorem~\ref{thm:main}
+costs one target coordinate for each triple, and a remainder of size
+one or two costs one by Section~2. Direct sum gives \eqref{eq:bounds};
+restriction to a single coordinate and Lemma~\ref{lem:seedlower}
+give its lower bound. No shared source buffer is reused in this estimate.
+If one coordinate carries multiplicity $\nu\ge2$, then
+$E^{\oplus\nu}$ is stably trivial and its clutching degree is
+$5<4\nu$. It is therefore actually trivial in the unitary stable range.
+This eliminates that coordinate from either comparison cost.
+
+The common-free-independent sequences are subadditive:
+\[
+q_{C+D}^\pm\le q_C^\pm+q_D^\pm.
+\]
+Consequently their asymptotic slopes exist and satisfy
+\begin{equation}\hypertarget{eq:slopes}{}\label{eq:slopes}
+\lambda_\pm:=\lim_{C\to\infty}\frac{q_C^\pm}{C}
+ =\inf_{C\ge1}\frac{q_C^\pm}{C}\in[0,1/3].
+\end{equation}
+This is a bound, not an evaluation of the slopes. No equality between
+the two slopes is asserted.
+
+For four or more coordinates, the radial order diagram has higher
+cells. The preceding proof removes the three-coordinate secondary
+class, but does not supply coherent fillings of all those higher cells.
+One must also distinguish an obstruction to a chosen full-trivialization
+construction from a necessary obstruction for arbitrary Cuntz comparison.
+Source cutoffs and unused complements give additional freedom.
+
+A tempting shortcut would add common free source coordinates, kill a
+finite class in a larger unitary group, and fill there. Such a filler
+may mix those source columns and depend on angular variables and radial
+ratios. The source columns remain nonzero at the common cone vertex,
+so their images must converge to a single constant free frame there.
+Identity on the boundary of the radial simplex does not ensure that
+condition. Corollary~\ref{cor:invariance} reflects a genuine comparison;
+it cannot repair this missing vertex continuity.
+
+\section{Attribution and scope}
+
+The unitary and stable-stem computations, suspension splitting, and
+clutching constructions are classical. Relative products and intrinsic
+joins have a substantial history \cite{James}; this paper does not claim
+those mechanisms as new. The Hilbert-module interpretation is due to
+Coward--Elliott--Ivanescu \cite{CEI}, and relative gluing phenomena in
+commutative Cuntz comparison are explicit in Robert--Tikuisis
+\cite[Section~6.1]{RT}. The general reflection principle used for radial
+localization is also covered by Barlak--Szab\'o \cite{BS}.
+
+The contribution proved here is the support-compatible three-field
+comparison, obtained by showing that its secondary class is
+choice-independent and two-torsion, then absorbing it in actual unused
+rank-five directions. The exact ordered-radial reduction preserves this
+comparison and its remaining higher-coordinate frontier in standard
+tube models. A bounded literature check did not locate an identical
+three-field formula; no exhaustive priority claim is made. The full
+Cuntz-semigroup computations motivating the construction are not resolved by these arguments.
+
+\begin{thebibliography}{99}
+\bibitem{BS} S.~Barlak and G.~Szab\'o,
+Sequentially split $*$-homomorphisms between C*-algebras,
+\emph{Int. J. Math.} \textbf{27} (2016), article 1650105, 48 pp.;
+\href{https://arxiv.org/abs/1510.04555}{arXiv:1510.04555}.
+\bibitem{CEI} K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for C*-algebras,
+\emph{J. Reine Angew. Math.} \textbf{623} (2008), 161--193;
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002;
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{author's text}.
+\bibitem{James} I.~M.~James, Products between homotopy groups,
+\emph{Compositio Math.} \textbf{23} (1971), 329--345;
+\href{https://www.numdam.org/item/CM_1971__23_3_329_0.pdf}{original article}.
+\bibitem{Kervaire} M.~A.~Kervaire,
+Some nonstable homotopy groups of Lie groups,
+\emph{Illinois J. Math.} \textbf{4} (1960), 161--169,
+especially Lemmas I.4--I.6, p.~164;
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/kervnon.pdf}{institutional PDF}.
+\bibitem{Oguchi} K.~\^Oguchi,
+Generators of 2-primary components of homotopy groups of spheres,
+unitary groups and symplectic groups,
+\emph{J. Fac. Sci. Univ. Tokyo Sect. I} \textbf{11} (1964), 65--111;
+\href{https://doi.org/10.15083/00039896}{original article}.
+\bibitem{RT} L.~Robert and A.~Tikuisis,
+Hilbert C*-modules over a commutative C*-algebra,
+\emph{Proc. Lond. Math. Soc.} \textbf{102} (2011), 229--256;
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+\bibitem{Toda} H.~Toda, \emph{Composition Methods in Homotopy Groups
+of Spheres}, Annals of Mathematics Studies 49, Princeton University
+Press, 1962.
+\bibitem{Whitehead} G.~W.~Whitehead, \emph{Elements of Homotopy Theory},
+Graduate Texts in Mathematics 61, Springer, 1978.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

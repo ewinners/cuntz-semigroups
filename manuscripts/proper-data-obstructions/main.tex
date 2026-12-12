@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Proper coefficient equivalence and the information lost by crossed-product Cu}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Proper coefficient bundles, genuine equivariant KK equivalence and canonical reduced Cu can agree for continuum many actions on one universal UHF algebra while full unmarked crossed-product Cu varies with an arbitrary prime set. A second family varies the full and reduced outputs simultaneously at one outer action. We give the vacuum-quotient and lamp-shift constructions, retain the distinction between finite proper tests and one global coherent comparison, and state the positive descent criteria that hold under amenability and the required trace compatibility.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Agreement on every finite subgroup is weaker than agreement of one coherent bundle over the entire universal proper space. Genuine equivariant KK equivalence is another, distinct strengthening. This paper keeps those levels separate and constructs examples that survive the strongest stated inputs. The full crossed product sees a vacuum representation that disappears under reduction. The reduced product is controlled by an independent central-sequence construction, so the two completions can carry different comparison information even when their K-theory is tied together by equivariant KK.
+
+The principal example is based on a generalized Bernoulli action of a fixed finitely generated Haagerup group on the universal UHF algebra. A spectral cutoff in the full representation produces an elementary ideal subquotient. Tensoring by a chosen UHF algebra changes the intrinsic prime-divisibility set of full Cu, while the canonical reduced Cu remains fixed. The final positive statements explain exactly which trace-index compatibility allows an actual descended proper comparison to preserve order.
+
+\section{Levels of coefficient information}\hypertarget{levels-of-coefficient-information}{}\label{levels-of-coefficient-information}
+
+For a countable discrete group \(G\), a universal proper \(G\)-space has contractible fixed sets for finite subgroups and empty fixed sets for infinite subgroups. A proper coefficient bundle comparison is one comparison over the entire space, compatible on all restrictions. Comparisons chosen independently over finite-dimensional subspaces do not provide such an object. The supplementary homology volume preserves the derived-limit gluing obstruction and the transfinite torsion constructions.
+
+The notation \(KK^G\) means genuine equivariant Kasparov theory. Finite-subgroup weak equivalence is promoted to genuine equivalence only where a stated Dirac theorem permits it. Full and reduced descent are treated separately. A K-theory isomorphism is not asserted to classify a nonnuclear crossed algebra or its Cu.
+
+In the principal continuum theorem, canonical reduced Cu has compact group \(\mathbb Q\oplus\mathbb Q^{(\mathbb N)}\), ordered strictly by the first coordinate away from zero, with unit \((1,0)\), and soft part \((0,\infty]\). The set of primes acting surjectively on full Cu is an arbitrary prescribed prime set. A separate specialization gives an actual isomorphism of reduced algebras.
+
+\section{Continuum many full crossed product Cu on the universal UHF algebra}\hypertarget{result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra}{}\label{result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra}
+
+For every countable nonamenable discrete group G there are continuum many actions on the universal UHF algebra Q with the same marked Cu action and individually conjugate strict Rokhlin restrictions to every finite subgroup. The unmarked Cu-semigroups of their full crossed products are pairwise nonisomorphic. Each subset of the primes occurs as exactly the set of primes p for which multiplication by p on the output Cu is onto. This includes nonamenable infinite finitely generated torsion groups. The test holds the completion fixed, strengthening the fixed-coefficient comparison of \href{../../supplements/dynamics-full-and-reduced/main.pdf\#nameddest=result-full-and-reduced-crossed-product-cu-for-outer-actions}{\emph{Full and reduced crossed product Cu for outer actions}}.
+
+\subsection{The coefficient action}\hypertarget{the-coefficient-action}{}\label{the-coefficient-action}
+
+For each finite subgroup H≤G and each j≥2 take a separate copy of G/H. Give every site in that copy the matrix algebra on V=\(ℂ^{j!}\)⊗ℓ²(H). Use the H-representation 1⊗\(λ_{H}\), which fixes the unit vector ξ given by any chosen first-factor unit vector times the normalized constant function. Form the infinite tensor product A over all sites, copies and subgroups. It is separable and has universal UHF supernatural number since factors divisible by j! occur for every j. Countability of G ensures countably many finite subgroups. Fix a section s:G/H→G with s(H)=e. For x∈G/H, the action of g transports the matrix at x to gx by conjugating with the representation of s(gx)⁻¹gs(x)∈H. The cocycle identity gives an honest action α. Because each local reference vector is fixed, the product vector state is G-invariant.
+
+For finite L≤G, each copy of G/L has one distinguished site eL fixed by L with the displayed regular matrix action. The projections onto the ℓ²(L) coordinates give a permuted partition of unity, and taking j outside any finite prefix gives arbitrarily central towers. More precisely the trivial factors \(M_{j!}\) at these sites split off as a tensor product carrying the trivial L-action. Their product is Q. This exact equivariant split applies separately to every L.
+
+For a set P of primes let \(U_{P}\) be the UHF algebra of supernatural type \(∏_{p∈P}\)p∞, with \(U_{empty}\)=ℂ. Transport α⊗id on A⊗\(U_{P}\) to Q along a unital isomorphism. The resulting actions all induce the identity on marked Cu because unital UHF automorphisms fix all projection ranks and the algebraic Cu is generated by these compact classes under increasing suprema. Their L-restrictions are conjugate: the trivial Q tensor factor just exhibited absorbs \(U_{P}\) by a unital isomorphism. This conclusion concerns the restrictions individually.
+
+\subsection{A rank one projection in a representation of the full product}\hypertarget{a-rank-one-projection-in-a-representation-of-the-full-product}{}\label{a-rank-one-projection-in-a-representation-of-the-full-product}
+
+On the incomplete tensor product Hilbert space for the reference vectors, let Ω be the vacuum, let π be the product representation, and let U implement the action by permuting sites with the prescribed unitary transports. The orthogonal complement of Ω decomposes over finite nonempty support sets S of excitations in the spaces ξₓ⊥. The stabilizer of S is finite: its action on S has finite image and its kernel is contained in the finite stabilizer of any one site of S. The direct sum over the G-orbit of S is induced from a finite-dimensional representation of this finite stabilizer. Every such representation embeds into finitely many copies of the finite regular representation. Induction puts its orbit representation inside multiples of \(λ_{G}\). The entire vacuum complement is therefore contained in a multiple of the regular representation.
+
+Since amenability is preserved under directed unions, some finitely generated subgroup of G is nonamenable. By Kesten's criterion choose a finite symmetric generating random walk on that subgroup with regular norm strictly below 1; adding holding probability if desired preserves the gap. The restriction of \(λ_{G}\) to this subgroup is a multiple of its regular representation. The walk acts as 1 on Ω and has spectrum bounded away from 1 on its orthogonal complement. There is consequently a continuous nonnegative function of the self-adjoint walk, with value 1 at 1 and zero on the remainder of the spectrum in this representation, giving the rank-one vacuum projection e. Applying that function first to the walk in B=A\(⋊_{full}\) G gives a positive lift a of e in the covariant quotient. Since π(A)Ω is dense, the operators π(A)eπ(A) generate all compact operators in that quotient. This construction requires a spectral gap only in the stated representation. No property (T) hypothesis is needed. \href{https://doi.org/10.1090/S0002-9947-1959-0109367-6}{Kesten's criterion}.
+
+\subsection{Computing divisibility for each prime}\hypertarget{computing-divisibility-for-each-prime}{}\label{computing-divisibility-for-each-prime}
+
+Write \(B_{P}\)=(A⊗\(U_{P}\))\(⋊_{full}\) G≅B⊗\(U_{P}\). This follows from the universal covariant representations for the maximal tensor product, then nuclearity of \(U_{P}\). If p∈P, \(B_{P}\) absorbs the UHF algebra \(M_{p∞}\). Writing this tensor product as the inductive limit under tensoring by \(1_{p}\) identifies its Cu with the sequential Cu colimit of multiplication by p after matrix stability. Multiplication by p has inverse the map to the next stage on this colimit, and in particular is onto.
+
+Suppose p is outside P and p y={[}a⊗1{]} in Cu(\(B_{P}\)). Apply the concrete representation tensored with id into B(Hilbert space)⊗\(U_{P}\). Its value satisfies p y′={[}e⊗1{]}, and y′≤p y′ places y′ in the Cu ideal corresponding to 𝒦⊗\(U_{P}\). The ideal includes order-isomorphically onto its image, so the equality holds in Cu(𝒦⊗\(U_{P}\)). For P empty that semigroup is the extended natural numbers, in which 1 has no p-divisor. For nonempty P, the projection class of e⊗1 is compact of rank 1. In the UHF Cu a soft class stays soft after multiplication by p.~A compact divisor would be a projection of trace 1/p, outside the dimension group ℤ{[}P⁻¹{]}. Both possibilities fail. Thus the class {[}a⊗1{]} has no p-divisor. This argument uses the compact nature of the represented projection. A numerical rank obstruction alone would allow a soft class of size 1/p.~\href{https://doi.org/10.4171/EMSS/84}{Projection and soft classes, Gardella and Perera, Theorem 9.7}.
+
+An isomorphism of unmarked Cu-semigroups preserves surjectivity of multiplication by each prime. Distinct P therefore give distinct full outputs even when all input finite-subgroup actions are supplied up to individual conjugacy. For a property (T) torsion example the lift can be the Kazhdan projection itself, so the obstruction already occurs on a compact class. Ershov's infinite finitely generated residually finite torsion property (T) examples suffice; the general argument needs no residual finiteness. \href{https://m-ershov.github.io/Research/gosha_revised4.pdf}{Ershov}.
+
+\subsection{Scope and independent challenge}\hypertarget{scope-and-independent-challenge}{}\label{scope-and-independent-challenge}
+
+This full-product representation does not factor through the reduced product: its vacuum contains the trivial group representation while the regular norm of the selected walk is smaller than 1. This is exactly where the full test stops. \href{../magnetic-traces/main.pdf\#nameddest=result-crossed-product-reconstruction-from-localized-k-homology}{\emph{Crossed product reconstruction from localized K homology}} gives a positive result for the amenable torsion class under its coefficient hypotheses. The fixed reduced-completion problem for nonamenable torsion groups remains open in this argument.
+
+\section{Every strict finite-Rokhlin Q action has the same unbounded proper algebra bundle}\hypertarget{result-every-strict-finite-rokhlin-q-action-has-the-same-unbounded-proper-algebra-bundle}{}\label{result-every-strict-finite-rokhlin-q-action-has-the-same-unbounded-proper-algebra-bundle}
+
+Let Γ be any countable discrete group. Any two actions α,β on the universal UHF algebra Q whose restrictions to each finite subgroup have the strict Rokhlin property are actually conjugate as unital equivariant algebra bundles over the entire universal proper Γ-space. Over any proper Γ-CW complex a continuous field of actual conjugating fibre isomorphisms exists; any two choices are Γ-equivariantly homotopic through such fields. Compatible prescribed data extend from a Γ-subcomplex. There is no bound on the dimension of the proper complex. This implies that unbounded coherent unital proper-bundle data adds no distinguishing power at all for this class of actions. It concerns proper conjugacy and allows genuine globally equivariant invariants to differ.
+
+\subsection{Contracting the finite isotropy isomorphism spaces}\hypertarget{contracting-the-finite-isotropy-isomorphism-spaces}{}\label{contracting-the-finite-isotropy-isomorphism-spaces}
+
+For a finite H the strict Rokhlin H-actions on Q are conjugate to a single model. Use the infinite tensor product of regular M\textsubscript{\ensuremath{|H|}} sites with the regular conjugation action, tensored with a trivially acted-on copy of Q. Its remote regular sites give strict Rokhlin projections and its underlying algebra is Q. Every automorphism of Q induces the identity on scaled ordered K₀ and is approximately inner. The finite-group Rokhlin uniqueness theorem therefore gives actual action conjugacy to the model. For H trivial the model is simply Q. \href{https://arxiv.org/abs/1501.05560}{Gardella and Santiago, Theorem 3.4} · \href{../../supplements/dynamics-scalar-phases-and-traces/main.pdf\#nameddest=result-exact-full-crossed-product-boundary-on-the-universal-uhf-algebra}{\emph{Exact full crossed product boundary on the universal UHF algebra}}.
+
+Write the model D as an infinite tensor string of finite matrix sites with H action. Each occurring site type repeats infinitely often: use one regular type and trivially acted-on prime matrices for the universal factor. There is a point-norm continuous path \(ψ_{t}\):D→D⊗D of equivariant unital homomorphisms with endpoints the two tensor inclusions and with every interior map an isomorphism. To construct it, choose at t=1/2 a type-preserving bijection of the source sites onto both target strings. Progressively match the first n source sites to their designated positions in the first target string as t tends to zero. Each new correction is a finite swap of sites of the same type, disjoint from all sites already fixed. The implementing finite-dimensional flip commutes with the diagonal H action and has a path from the identity in that fixed matrix algebra, for example by functional calculus on the selfadjoint flip. Interpolating each correction by inner automorphisms gives a continuous path of isomorphisms which is eventually the first inclusion on every finite head. Perform the same construction from the midpoint toward the second inclusion at t=1. The tensor norm approximation by finite heads gives the two endpoint limits on every element.
+
+For k∈\(Aut_{H}\)(D) set \(K_{t}\)(k)=\(ψ_{t}\)⁻¹(k⊗id)\(ψ_{t}\) on the open interval. Set K₀(k)=k and K₁(k)=id. This contracts the equivariant automorphism group and fixes id throughout. Joint continuity at zero follows by comparing (k⊗id)\(ψ_{t}\)(a) with \(ψ_{t}\)(k(a)), using the endpoint first inclusion and continuity of k(a); if k varies, first replace k(a) by its value at the limiting automorphism, with its norm error unchanged. At one both terms converge to 1⊗a, uniformly in k in the first one because k fixes the second factor. At interior points inversion is continuous for the point-norm topology on isomorphisms. This proof supplies the contraction and uses no assertion that stabilizer automorphism groups inherit contractibility from a larger group.
+
+Give Y=Iso₁(Q,Q) the action g·u=\(β_{g}\) u \(α_{g}\)⁻¹, with its point-norm topology. For each finite H, \(Y^{H}\) is nonempty by the finite action conjugacy and is a torsor for the contractible group \(Aut_{H}\)(Q,α\textbar H). Thus every \(Y^{H}\) is contractible. On each equivariant cell Γ/H×Dᵏ of any proper Γ-CW complex the extension of a prescribed map of its boundary into Y is the ordinary extension of a sphere map into \(Y^{H}\). Induction, including arbitrary dimensions and the weak CW topology, supplies a Γ-map into Y extending every prescribed section on a subcomplex. Applying the same extension to products with a disk or interval yields homotopy uniqueness and compatible parameter extensions. Fibrewise evaluation gives the claimed actual field isomorphism. Where the base is locally compact it acts on the C₀-section algebras; inverse continuity follows by applying the isometry norm identity to a fixed section value.
+
+\subsection{The precise full-product boundary}\hypertarget{the-precise-full-product-boundary}{}\label{the-precise-full-product-boundary}
+
+For every countable nonamenable Γ use the \textbf{continuum} of strict finite-Rokhlin strongly outer Q-actions in \hyperref[result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra]{Continuum many full crossed product Cu on the universal UHF algebra}. Their full crossed products have pairwise nonisomorphic unmarked Cu. The present theorem gives actual equivariant unital bundle conjugacy on all of the proper base between every pair, and even uniqueness up to proper field homotopy. This includes every nonamenable countable torsion group. Combined with \href{../../supplements/dynamics-scalar-phases-and-traces/main.pdf\#nameddest=result-exact-full-crossed-product-boundary-on-the-universal-uhf-algebra}{\emph{Exact full crossed product boundary on the universal UHF algebra}}, the group boundary for universal full-Cu recovery on Q is exactly the same even after supplying the whole proper-bundle isomorphism class: among all actions with strict finite restrictions, Γ must be amenable and every nonidentity normal subgroup must contain nonidentity torsion. With pointwise strong outerness also required, the condition is exactly amenability. For weakly outer examples in the negative amenable case the proper theorem applies just as above, while full and reduced then coincide. In the positive case the explicit original computation applies to the same actions. \hyperref[result-the-free-chern-character-test-for-positive-descent-with-arbitrary-amenable-torsion]{The free Chern character test for positive descent with arbitrary amenable torsion}.
+
+For a different strength of input, every countable nonamenable Γ also has a pair sharing a genuine global \(KK^{Γ}\) equivalence whose actual global representative is properly homotopic to unital field isomorphisms, yet with different unmarked full crossed Cu. Choose Section \ref{result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra}'s baseline induced-tensor action α on Q and α′=α⊗\(id_{𝒵}\) on Q⊗𝒵≅Q. The inclusion i:a↦a⊗1 is a genuine equivariant KK-equivalence: inflate the KK-inverse of the unital ℂ→𝒵 between trivially acted-on coefficients, then externally tensor by \(1_{Q}\). In Section \ref{result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra}'s vacuum representation the full crossed algebra has an elementary ideal in a quotient. The full crossed algebra of α′ is the tensor product of that full algebra with 𝒵, since 𝒵 is nuclear with trivial action. Its every ideal subquotient absorbs 𝒵 and cannot be elementary. This distinction is intrinsic to unmarked Cu: ideals and their quotients are recovered from it, and the elementary subquotient has semigroup ℕ∪\{∞\}, which is not almost divisible, whereas the 𝒵-stable subquotients have almost divisible Cu. No property (T), exactness of Γ or Baum--Connes hypothesis is involved.
+
+To obtain the properly specified homotopy, the following relative lemma is useful. Let i be any equivariant unital homomorphism and let \(Y_{i}\) consist of continuous unital-homomorphism paths from i at t=0 which are isomorphisms at every t\textgreater0. If for each finite H one H-equivariant such path σ exists, then (\(Y_{i}\))\ensuremath{^{H}} is contractible: send f to \(k_{t}\)=\(σ_{t}\)⁻¹\(f_{t}\) for t\textgreater0 and put k₀=id. The norm identity ‖\(k_{t}\)(a)−a‖=‖\(f_{t}\)(a)−\(σ_{t}\)(a)‖ proves endpoint continuity, and the same identity for two paths gives the compact-open homeomorphism to the path space in \(Aut_{H}\)(A) based at id. Time rescaling contracts it. The equivariant cell argument now supplies a Γ-equivariant family of such paths over the whole proper complex. For the canonical Q→Q⊗𝒵 above, at each finite H use the model with its trivial Q factor. The inclusion of that factor into Q⊗𝒵 is the point-norm endpoint of a continuous path of unital isomorphisms. Indeed fix a unital isomorphism Q→Q⊗𝒵≅Q. Successively conjugate it to agree exactly with the canonical inclusion on larger full matrix heads, using equality of the rational unit-scaled multiplicities. Successive unitaries can be connected while preserving the previous head since the head's relative commutant is UHF and its unitary group is connected. Tensor this path with the other model factors. This verifies the finite hypothesis and keeps the global original representative i throughout the proper homotopy at t=0.
+
+The continuum part uses the actual proper fields and does not claim all its global \(KK^{Γ}\) classes agree. The genuine \(KK^{Γ}\) statement uses the specified pair. For general nonamenable Γ this argument does not decide whether the two reduced crossed products have equal ordinary Cu. A fixed finitely generated construction with actual equality of the reduced outputs is supplied by the later full/reduced comparison theorem.
+
+\section{The same proper bundle and reduced algebra on fixed Q give different full Cu even at genuine equivariant KK}\hypertarget{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar}{}\label{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar}
+
+On one fixed finitely generated discrete group G and the universal UHF algebra Q there are two pointwise strongly outer actions α and α′ with strict Rokhlin restrictions at every finite subgroup, including a nontrivial finite subgroup. They admit an actual unital G-equivariant algebra-bundle isomorphism over the entire unbounded universal proper model and an independent genuine global unital KKᴳ equivalence. The canonical map of reduced crossed products is approximately unitarily equivalent to an isomorphism. Their full crossed products have different abstract unmarked ordinary Cu. On the same two full algebras active external tensoring in bivariant Cu changes from reflecting every comparison to identifying the fixed incomparable maps of \href{../active-tensor-reflection/main.pdf\#nameddest=result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}{\emph{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy}}. This separates full from reduced recovery even after strengthening the proper data from all bounded tests to one coherent bundle equivalence. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-full-divisibility-and-reduced-transfinite-height-on-the-same-strongly-outer-torsion-actions}{\emph{Full divisibility and reduced transfinite height on the same strongly outer torsion actions}} \href{../active-tensor-reflection/main.pdf\#nameddest=result-exact-active-bivariant-comparison-dichotomy-for-every-unital-af-coefficient}{\emph{Exact active bivariant comparison dichotomy for every unital AF coefficient}}
+
+Take H=F₂×(F₂≀ℤ), where the wreath product uses the restricted direct sum of copies of F₂ indexed by ℤ and the shift. Put G=H×C₂. On I=ℤ×F₂×F₂ the first, or core, F₂ acts by left translation on the second coordinate in every row. The lamp at k acts on the third coordinate in row k by left translation and fixes every other row. The integer shift translates the row number, keeping the two group coordinate labels unchanged. These operations form the stated H-action. Use the coefficient A=(M₂⊗Q)\ensuremath{^{⊗I}}≅Q. Let H permute its sites, and let C₂ act in the M₂ coordinate at every site by conjugation by the left regular two-dimensional permutation. This commutes with the H action.
+
+H is torsion-free: a nonzero shift has infinite order, and every nonidentity element of the lamp sum with zero shift has a nonidentity component in a torsion-free group. Hence every finite subgroup of G lies in C₂. Its nontrivial restriction has strict Rokhlin projections in any sufficiently remote single M₂ site, namely the two diagonal coordinate projections permuted by the regular unitary. Every nonidentity element of H moves infinitely many sites. In the tracial von Neumann representation choose fixed nontrivial trace-zero unitaries at an escaping sequence of moved sites in the Q rows, which C₂ fixes. These are central sequences but their images differ from them by a nonvanishing trace-two norm. An inner automorphism in the tracial closure would act trivially on such sequences. For the central C₂ element use the remote regular matrix rows themselves. This proves pointwise strong outerness including products with the central involution.
+
+Write B=A⋊ₘₐₓG. Use the pure incomplete tensor representation of the coefficient with a common reference vector at all sites, choosing the invariant unit vector in each regular two-dimensional factor and a pure product reference for each Q. The action has vacuum-preserving implementers and so defines a representation of B. Restricted to the core F₂, the orthogonal complement of the vacuum is a sum of regular multiples. Indeed the incomplete tensor Hilbert space is the direct sum of sectors indexed by finite nonempty excitation supports together with the vacuum sector. The stabilizer of a finite nonempty support under core translations is trivial, because a nonidentity core element would have a positive power fixing a site. The Hilbert-space representation over a free orbit is a multiple of the left regular representation. A self-adjoint simple symmetric random walk on F₂ has norm strictly less than one on the regular representation; its vacuum eigenvalue is one. A continuous cutoff between these spectra therefore yields exactly the rank-one vacuum projection in the image of B. The coefficient representation is irreducible, so the image contains 𝒦 of this Hilbert space, as an ideal. Thus the full crossed product has an elementary ideal subquotient.
+
+Write R=A⋊ᵣG. The copies of \(C^{*}\)r(F₂) from distinct lamps jointly give the minimal infinite tensor product inside R. Choose the same unital copy of 𝒵 within each lamp algebra by Thiel--Winter. This yields a shift-equivariant unital inclusion of the bilateral tensor power \(𝒵^{⊗ℤ}\). The Bernoulli ℤ action on this power absorbs the trivial action on 𝒵 equivariantly by Gardella--Lupini's amenable Bernoulli theorem. In particular it has a unital 𝒵 homomorphism into the shift-fixed central sequence algebra. One way to see the latter implication is to use an infinite trivial tensor-𝒵 tail in the absorbing presentation; its central sequences also commute asymptotically with any cocycle implementing the conjugacy. \href{https://doi.org/10.1090/S0002-9947-2014-06013-3}{Thiel--Winter, Proposition 4.2} \href{https://doi.org/10.1016/j.aim.2021.107931}{Gardella--Lupini}
+
+Represent this map by bounded unital completely positive maps asymptotically multiplicative, which is possible by nuclearity of 𝒵. For each finite stage of a diagonal sequence approximate the finitely many required outputs in the bilateral tensor power by finite-interval tensors. Translate the entire map far enough that these approximants avoid all rows occurring in the prescribed coefficient elements and lamp group elements. The translated outputs have the same asymptotic shift invariance, since translations commute with the shift. The core group and C₂ commute exactly with every lamp group unitary. Coefficient elements supported off those lamp rows commute with them as well, and finite coefficient tensors and finite group words are dense generators. The translated maps consequently define a unital 𝒵→R∞∩R′. The standard absorption criterion for the strongly self-absorbing algebra 𝒵 gives R≅R⊗𝒵, with the canonical inclusion approximately unitarily equivalent to an isomorphism. \href{https://arxiv.org/abs/math/0502211}{Toms--Winter}
+
+Now let α′=α⊗\(id_{𝒵}\) and choose a unital isomorphism A⊗𝒵≅Q to put it on the identical coefficient. Its strong outerness persists: an implementing unitary in the tracial tensor factor would commute with the passive factor and hence lie in the original tracial algebra. Its finite towers can be taken from α. The canonical inclusion j:A→A⊗𝒵 is a genuine unit-preserving KKᴳ equivalence. The unit map ℂ→𝒵 is invertible in ordinary KK by UCT and its unit K-theory; inflate this equivalence with trivial G-action and exterior-tensor by the identity of A. This gives a two-sided inverse without any assembly assumption.
+
+The two actions are even isomorphic as unital equivariant coefficient bundles over all of Eproper G. Use EH with trivial C₂ action as a proper model; its fixed-point condition holds for all finite subgroups and its stabilizers are C₂. Decompose A as the tensor of the M₂-site coefficient and the Q-site coefficient. On the latter C₂ acts trivially. Over EH the H-equivariant Q-site bundle descends to the associated locally trivial Q bundle over BH. Choose a numerable principal model EH→BH. The point-norm automorphism group of the unital Q is contractible, so the descended bundle is trivial. In this same trivialization its inclusion into the version tensored with 𝒵 is the constant inclusion Q→Q⊗𝒵, approximately unitarily equivalent to a constant unital isomorphism. Pull back to EH and tensor the unchanged M₂-site bundle. This supplies one unital G-equivariant bundle isomorphism across the entire model and its compatibility on all restricted proper bases. Finite subgroups therefore also give actual coefficient conjugacies. \hyperref[result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra]{Continuum many full crossed product Cu on the universal UHF algebra}
+
+Because 𝒵 is nuclear and passive, both the full and the reduced products for α′ are the corresponding products for α tensored minimally with 𝒵. Reduced inclusion is the isomorphic comparison already proved. On the full side B⊗𝒵 is 𝒵-stable, as are all its ideals and quotients. Its subquotients have almost-divisible Cu, hence none can have Cu isomorphic to ℕ∪\{∞\} with its usual order and addition: almost divisibility already fails there at the compact integer one. By contrast the elementary subquotient of B has exactly this Cu, and ideals and ideal quotients are intrinsic in the abstract Cu semigroup. Thus Cu(B) and Cu(B⊗𝒵) are not isomorphic, even unmarked. The genuine KKᴳ comparison consequently preserves full crossed K-theory but cannot induce a Cu equivalence. \href{https://arxiv.org/abs/math/0408020}{Rørdam on 𝒵-stable order}
+
+Finally \(id_{B}\) as an active bivariant coefficient reflects every one-sided comparison by the elementary compression of \href{../active-tensor-reflection/main.pdf\#nameddest=result-exact-active-bivariant-comparison-dichotomy-for-every-unital-af-coefficient}{\emph{Exact active bivariant comparison dichotomy for every unital AF coefficient}}. Both R and B⊗𝒵 are unital separable 𝒵-stable, so tensoring their active identities identifies the fixed incomparable β,γ of \href{../active-tensor-reflection/main.pdf\#nameddest=result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}{\emph{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy}}. The same-action comparison between full and reduced therefore already switches the global bivariant comparison behavior. The pair α,α′ improves this to a full ordinary Cu difference at fixed coefficient, proper bundle and reduced algebra.
+
+\section{Continuum many full Cu at the identical entire proper bundle, genuine equivariant KK and canonical reduced Cu}\hypertarget{result-continuum-many-full-cu-at-the-identical-entire-proper-bundle-genuine-equivariant-kk-and-canonical-re}{}\label{result-continuum-many-full-cu-at-the-identical-entire-proper-bundle-genuine-equivariant-kk-and-canonical-re}
+
+On the single finitely generated group and fixed coefficient of Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar}, a continuum of strictly finite-Rokhlin, pointwise strongly outer Q-actions share an actual unital algebra-bundle comparison over the entire universal proper base, genuine unit-preserving global equivariant KK equivalences, and identical canonical unit-marked reduced Cu. Their full unmarked Cu-semigroups are pairwise nonisomorphic. Every subset P of the primes is realized as the exact set of primes for which multiplication is onto full Cu. The common reduced Cu has compact projection classes with group ℚ⊕ℚ⁽ℕ⁾ ordered by its first rational coordinate, together with one positive extended real ray of soft classes. \hyperref[result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar]{The same proper bundle and reduced algebra on fixed Q give different full Cu even at genuine equivariant KK} \hyperref[result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra]{Continuum many full crossed product Cu on the universal UHF algebra}
+
+Retain G=(F₂×(F₂≀ℤ))×C₂ and the Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} generalized Bernoulli action α on A=(M₂⊗Q)\ensuremath{^{⊗I}}≅Q, with its pure covariant vacuum and the two-dimensional regular action of C₂. For P⊆primes put \(U_{P}\)=⊗ₚ∈P Mₚ∞ and \(U_{empty}\)=ℂ. Transport α⊗\(id_{U_P}\) back to Q. All finite subgroups lie in C₂. Their strict regular row towers and the strong-outerness tests of Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} persist. For every finite subgroup the Q-site tensor factor is literally trivial under that subgroup. Reordering it shows the canonical inclusion \(j_{P}\):A→A⊗\(U_{P}\) is KK-invertible upon restriction there, since the trivial-factor inclusion Q→Q⊗\(U_{P}\) induces the unit-preserving rational K-theory isomorphism. The separate associated-bundle argument of Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} gives actual unital proper-bundle isomorphism compared with any P; now use a unital Q⊗\(U_{P}\)≅Q on the trivialized factor. \hyperref[result-every-strict-finite-rokhlin-q-action-has-the-same-unbounded-proper-algebra-bundle]{Every strict finite-Rokhlin Q action has the same unbounded proper algebra bundle}
+
+The group G has the Haagerup property. Both F₂ and ℤ have it, standard wreath products preserve it by Cornulier--Stalder--Valette, and finite direct products preserve it. Thus the strong Dirac theorem of Higson--Kasparov applies. In the Meyer--Nest formulation, a morphism invertible upon restriction to every compact subgroup is already genuinely invertible in KKᴳ for this group: its weakly contractible cone vanishes since the Dirac morphism is invertible. Consequently the actual unital \(j_{P}\) is a genuine invertible equivariant KK class. In particular both full and reduced descent give K-theory isomorphisms, canonically for these inclusions. \href{https://arxiv.org/abs/0905.3960}{Cornulier--Stalder--Valette, Theorem 1.1} \href{https://doi.org/10.1007/s002220000118}{Higson--Kasparov, Theorems 8.5--8.6} \href{https://arxiv.org/abs/math/0312292}{Meyer--Nest}
+
+Let B=A⋊ₘₐₓG. The full product for P is B⊗\(U_{P}\) because \(U_{P}\) is nuclear and carries the trivial action. If p∈P then p multiplication on Cu is invertible by UHF absorption and continuity for the matrix-amplification inductive limit. If p∉P, the positive random-walk cutoff a∈B of Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} is represented by the rank-one vacuum projection e in a covariant quotient containing all compacts. If {[}a⊗1{]} had a p-divisor, its image would be a p-divisor of {[}e⊗1{]}. Every positive divisor is below its multiple, hence lies in the corresponding compact-operator tensor ideal. In Cu(𝒦⊗\(U_{P}\)) this compact projection has trace one and no compact divisor since 1/p∉ℤ{[}P⁻¹{]}. A positive soft class has soft p-multiple, so cannot give a divisor. For P empty the ideal has Cu=ℕ∪\{∞\} and the conclusion is immediate. This is the unmarked intrinsic prime test and does not require the full lift a itself to be a projection. \hyperref[result-continuum-many-full-crossed-product-cu-on-the-universal-uhf-algebra]{Continuum many full crossed product Cu on the universal UHF algebra}
+
+Let R=A⋊ᵣG. This algebra is simple by pointwise outerness on the simple coefficient. Every trace is the canonical trace. Indeed each off-identity coefficient of a tracial extension gives, by the tracial Cauchy--Schwarz inequality, an intertwining vector in the factor L²-space; its polar decomposition would implement that automorphism in the unique tracial closure if the vector were nonzero. Pointwise strong outerness excludes it. G is exact by permanence under direct sums, the extension by ℤ and direct products, since free groups are exact. Hence R is exact, and its normalized quasitraces are traces. Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} gives 𝒵-stability. All these regularity conclusions persist for R⊗\(U_{P}\). Standard simple, stably finite 𝒵-stable Cu theory now describes compact classes by their ordered K₀ positive cone and soft classes by the lower semicontinuous affine positive sizes. The latter are the single positive extended real ray; all values are already realized from Q. Strict comparison and stable rank one hold. The unital inclusion R→R⊗\(U_{P}\) induces the K₀ isomorphism just proved and preserves the unique scalar trace. Its Cu map is consequently an isomorphism on the entire unit-marked ordered semigroup. No abstract classification of these nonnuclear algebras by K-theory is used.
+
+To identify this common ordered group, first cross A by C₂. It is the universal UHF Q again. On finite product matrix heads C₂ acts by an inner regular-multiplicity representation, and their crossings are \(M_{d}\)⊕\(M_{d}\). Passing through a fresh regular two-dimensional site mixes the two K₀ coordinates equally and annihilates the difference. Additional arbitrary factorial dimensions appear cofinally from the trivial Q factors. Therefore the AF limit has one rational ordered dimension group with its unit, hence is Q. Since C₂ is central, the original reduced product is the reduced H-crossing of this AF coefficient, H=F₂×(F₂≀ℤ). H is torsion-free and Haagerup. On every finite free H-CW complex inclusion of scalar coefficients is a rational K-equivalence by cell induction, since on a free orbit it is just ℤ→ℚ in even degree. Passing to the direct limit and using coefficient assembly identifies \(K_{*}\)(R) rationally with K-homology of BH with rational coefficients. Integrally \(K_{*}\)(R) is already uniquely divisible: \(j_{P}\) for all primes identifies it with its rational localization, canonically. The scalar trace on assembled classes is the usual index by Atiyah's L²-index theorem, or by trace-preserving inclusion of the scalar reduced group algebra. Under rational homological Chern character this is the degree-zero augmentation.
+
+For clarity compute the homology directly. The normal lamp sum K=\(⊕_{i∈ℤ}\) F₂ has rational Hₙ described by finitely supported vectors on the n-element subsets of ℤ with one of two labels at each selected site. This follows from the directed union of finite products and Künneth for the two-loop bouquets. Translation acts with free orbits for n\textgreater0; in degree zero it is the identity. The Wang sequence for K⋊ℤ gives H₁=ℚ³. In each degree n≥2 the coinvariants have countably infinite dimension from the translation classes of labeled supports and the preceding positive-degree invariants vanish. Tensoring with the additional core F₂ gives H₁(H)=ℚ⁵, H₀=ℚ, and countably infinite rational dimension in each degree n≥2. Thus the direct sum of the positive even homology groups is ℚ⁽ℕ⁾. The degree-zero generator is the unit by the scalar free-orbit map.
+
+Explicitly the nonzero compact classes are (r,v) with rational r\textgreater0 and arbitrary v∈ℚ⁽ℕ⁾. Include zero and mark (1,0). Projection order is the strict positive cone just given; at equal trace two compact classes compare only when equal. Soft classes are (0,∞{]} with usual addition and order. A compact class of trace r lies below a soft size t exactly when r\textless t, while a soft size t lies below that compact class exactly when t≤r. Adding a nonzero soft class to a compact class adds its trace to the size. In particular even supplying this complete reduced semigroup and the same genuine global equivariant KK input leaves the full prime subset completely arbitrary.
+
+Section \ref{result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar} separately gives an actual reduced algebra isomorphism for the pair involving passive 𝒵. The broader continuum theorem identifies the canonical reduced Cu and both crossed K-theories without asserting isomorphism of the reduced algebras for arbitrary P.
+
+\section{Both crossed completions vary on fixed Q at the identical outer action and whole proper bundle}\hypertarget{result-both-crossed-completions-vary-on-fixed-q-at-the-identical-outer-action-and-whole-proper-bundle}{}\label{result-both-crossed-completions-vary-on-fixed-q-at-the-identical-outer-action-and-whole-proper-bundle}
+
+On one finitely generated nonamenable group with a nontrivial finite subgroup, continuum many actions on the fixed universal UHF algebra Q have the identical map into Out(Q), identical actions on the norm central sequence algebra, conjugate bundles over the entire proper classifying space, and equivalent pointed global equivariant KK objects. Their unmarked ordinary crossed-product Cu semigroups are pairwise distinct for full completion and also pairwise distinct for reduced completion. This complements Section \ref{result-continuum-many-full-cu-at-the-identical-entire-proper-bundle-genuine-equivariant-kk-and-canonical-re}, where the full output varied at one common reduced output. \href{../abelian-inner-actions/main.pdf\#nameddest=result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}{\emph{Exact fixed central-inner-kernel range on Q and O₂ for one two-generator Hall group}} · \hyperref[result-continuum-many-full-cu-at-the-identical-entire-proper-bundle-genuine-equivariant-kk-and-canonical-re]{Continuum many full Cu at the identical entire proper bundle, genuine equivariant KK and canonical reduced Cu} · \hyperref[result-every-strict-finite-rokhlin-q-action-has-the-same-unbounded-proper-algebra-bundle]{Every strict finite-Rokhlin Q action has the same unbounded proper algebra bundle}.
+
+\subsection{Fixed actions and comparison data}\hypertarget{fixed-actions-and-comparison-data}{}\label{fixed-actions-and-comparison-data}
+
+Use \href{../abelian-inner-actions/main.pdf\#nameddest=result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}{\emph{Exact fixed central-inner-kernel range on Q and O₂ for one two-generator Hall group}}'s two-generated torsion-free amenable Hall group H with centre ℚ. For each set P of primes it gives an action \(α_{P}\) on Q whose crossed product \(E_{P}\) is separable, unital and nuclear with primitive space \(X_{P}\) the compact Pontryagin dual of ℤ{[}P⁻¹{]}. These actions agree in Out(Q) elementwise and are homotopic through actions on Q. Fix Γ=H×𝔽₂×C₂. Let the free group act trivially. Let C₂ act on a separate fixed UHF factor Q by an infinite product of conjugations with its regular representation, using a further trivial Q factor if required. Put \(α_{P}\) on the original tensor factor. Use the same unital identification Q⊗Q≅Q for every P. Every finite subgroup lies in C₂, whose regular action supplies strict Rokhlin projections in a remote matrix factor. All these restrictions and their comparisons are literally identical. Pointwise inner changes induce the identical Out map and the same action on the norm central sequence algebra.
+
+Proper conjugacy follows from the unbounded bundle theorem on Q. There is also an actual homotopy of Γ-actions joining any two choices by \href{../abelian-inner-actions/main.pdf\#nameddest=result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}{\emph{Exact fixed central-inner-kernel range on Q and O₂ for one two-generator Hall group}}. At each finite subgroup it is constant throughout, so each endpoint evaluation from the interval coefficient with this action is an equivariant homotopy equivalence on restriction to that subgroup. The product Γ is Haagerup, since the Hall factor is countable amenable, the free group is Haagerup, and the third group is finite. Higson--Kasparov and the Meyer--Nest Dirac criterion turn each such weak KK equivalence into a genuine equivariant KK equivalence. Both evaluations preserve units. \hyperref[result-the-same-proper-bundle-and-reduced-algebra-on-fixed-q-give-different-full-cu-even-at-genuine-equivar]{The same proper bundle and reduced algebra on fixed Q give different full Cu even at genuine equivariant KK}.
+
+\subsection{Full and reduced fibres}\hypertarget{full-and-reduced-fibres}{}\label{full-and-reduced-fibres}
+
+Write U for the finite regular crossed UHF factor. It is simple, unital and nuclear: strict towers give an outer finite action on a simple algebra, and amenability identifies the completions. The two crossed products for Γ factor respectively as \(E_{P}\)⊗U⊗\(C^{*}\)(𝔽₂) and \(E_{P}\)⊗U⊗\(C^{*}\)ᵣ(𝔽₂). The two nuclear factors guarantee equality of maximal and minimal tensor products here. By \href{../abelian-inner-actions/main.pdf\#nameddest=result-exact-fixed-central-inner-kernel-range-on-q-and-o2-for-one-two-generator-hall-group}{\emph{Exact fixed central-inner-kernel range on Q and O₂ for one two-generator Hall group}}, \(E_{P}\) has compact Hausdorff primitive spectrum \(X_{P}\). Its canonical unital central C(\(X_{P}\)) gives fibres at x equal to the simple nonzero quotients at the primitive points. Indeed the ideals containing the central fibre ideal correspond to the closed hull \{x\}, and the fibre is semisimple. Tensoring with U retains simplicity and nuclearity of those quotient fibres.
+
+For either group-algebra factor T, the fibre at x of the displayed tensor product is (\(E_{P}\))\ensuremath{_{x}}⊗U⊗T. One can compute the quotient in the maximal product, which is right exact for ideals, and then use nuclearity on both the algebra and quotient sides. This avoids an exactness hypothesis on T. For full T, Choi constructed a faithful irreducible representation of \(C^{*}\)(𝔽₂). For reduced T, simplicity gives a faithful irreducible representation. The tensor product of faithful irreducible representations of (\(E_{P}\))\ensuremath{_{x}}⊗U and T is faithful for the spatial norm and irreducible by the commuting-factor double commutant test. Thus every fibre is primitive and has scalar centre in both completions. \href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}{Choi's paper on \(C^{*}\)(𝔽₂)}.
+
+\subsection{Reading the base from unmarked Cu}\hypertarget{reading-the-base-from-unmarked-cu}{}\label{reading-the-base-from-unmarked-cu}
+
+A central z in either total unital algebra restricts to a scalar \(λ_{x}\) in every fibre. For fixed x the fibre-norm function y↦‖\(z_{y}\)−\(λ_{x1}\)‖ is upper semicontinuous and zero at x. Hence x↦\(λ_{x}\) is continuous. The fibres separate elements, so the centre is exactly the canonical C(\(X_{P}\)). The complete regularization of the primitive space is its spectrum by Dauns--Hofmann for unital algebras. The lattice of Cu ideals is the algebra ideal lattice, and for the separable algebras here prime ideals recover primitive points and their hull-kernel topology. An unmarked Cu isomorphism would therefore give a homeomorphism between the spaces \(X_{P}\). Their first integral Čech cohomology groups are ℤ{[}P⁻¹{]}, by the inverse-limit-of-circles description and continuity of Čech cohomology. The primes acting surjectively on each group recover P. This proves pairwise distinct outputs separately for both completions. The full and reduced fibre algebras themselves have different primitive structure; the specific argument uses the same recovered base in both.
+
+\section{Integral reconstruction for strongly outer actions on the universal UHF algebra}\hypertarget{result-integral-reconstruction-for-strongly-outer-actions-on-the-universal-uhf-algebra}{}\label{result-integral-reconstruction-for-strongly-outer-actions-on-the-universal-uhf-algebra}
+
+For every countable amenable discrete group Γ, let α and β be pointwise strongly outer actions on the universal UHF algebra Q. Then the unmarked Cuntz semigroups of their crossed products are isomorphic exactly when their abstract integral K₀ groups are isomorphic. Whenever these conditions hold, a unit-preserving Cu isomorphism exists. In particular an unpointed equivalence of the two coefficients in representable equivariant KK over the whole universal proper Γ-space forces the same unit-marked crossed Cu. This applies to the first Grigorchuk group on the original fixed coefficient. Both crossed completions agree here. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-arbitrary-transfinite-ulm-heights-with-equivalent-restrictions-over-every-finite-proper-dimension}{\emph{Arbitrary transfinite Ulm heights with equivalent restrictions over every finite proper dimension}} · \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-exact-gluing-criterion-and-continuum-nonabelian-derived-limit-obstructions}{\emph{Exact gluing criterion and continuum nonabelian derived-limit obstructions}}.
+
+\subsection{Integral K₀ and the rational trace summand}\hypertarget{integral-kux2080-and-the-rational-trace-summand}{}\label{integral-kux2080-and-the-rational-trace-summand}
+
+Write B=Q⋊ᵣΓ. Simplicity follows from pointwise outerness on the simple coefficient. The unique trace on Q extends to the canonical trace τ on B. For any tracial extension, the Fourier coefficient at g is implemented by a bounded intertwiner in the finite GNS factor after the tracial Cauchy--Schwarz argument (equivalently use the trace-preserving expectation from the GNS algebra of the extension onto the factor of Q). A nonzero intertwiner for a factor automorphism makes it inner by polar decomposition. Strong outerness therefore forces every nonidentity Fourier coefficient to vanish. Amenability gives nuclearity, exactness and equality of the full and reduced completions. Equivariant Jiang--Su absorption on Q follows from Szabó's finite-extremal-trace theorem for amenable groups. The crossed product is consequently simple, unital, finite and Jiang--Su stable. \href{https://arxiv.org/abs/1904.10897}{Szabó}.
+
+The established project input is the rational trace conclusion in \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}} on the trivially Q-amplified action. Its hypotheses hold here by coefficient assembly for countable amenable groups. The included coefficient and the action are genuinely the original ones in constructing B⊗Q≅(Q⊗Q)\(⋊_{α⊗id}\)Γ. The normalized trace of B⊗Q takes rational values on its integral K₀ by \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}}. More explicitly, the rational projection onto the identity conjugacy sector is the regular-character projection on proper orbits. The complementary sectors pair to zero with the canonical trace. The scalar unit ℂ→Q induces a rational equivalence on the free coefficient spectrum, where the trace is the ordinary index. The inclusion b↦b⊗1 preserves the normalized trace exactly, hence the original pairing takes values in ℚ as well. This implication uses no injectivity assertion about the inclusion on K₀. This is the only point at which the rational trace result is used. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}} · \href{https://doi.org/10.1007/s002220000118}{Higson and Kasparov}.
+
+The coefficient inclusion gives s:ℚ=K₀(Q)→K₀(B), with \(τ_{*}\)s(q)=q and s(1)={[}\(1_{B}\){]}. Therefore K₀(B) is the internal direct sum s(ℚ)⊕N, where N=ker \(τ_{*}\). Torsion of the original K₀ is retained in N. Strict comparison, projection cancellation and faithfulness of τ imply that the positive cone is zero together with all (q,z) having q\textgreater0. Indeed a difference of projections of strictly positive trace is represented by a projection by comparison. A positive class of zero trace must itself be zero. Stable rank one and stable finiteness identify compact Cu classes with projection classes. The soft classes have sizes in (0,∞{]}, all realized already inside Q. Their order and addition are the usual ones. For compact x and soft r one has x≤r iff \(τ_{*}\)(x)\textless r, and r≤x iff r≤\(τ_{*}\)(x). Addition of x to r gives the soft value \(τ_{*}\)(x)+r. These are the finite regular semigroup formulas. \href{https://doi.org/10.4171/EMSS/84}{Gardella and Perera, Theorem 9.7}.
+
+\subsection{Removing the trace and unit markings from the input}\hypertarget{removing-the-trace-and-unit-markings-from-the-input}{}\label{removing-the-trace-and-unit-markings-from-the-input}
+
+If ℚ⊕N and ℚ⊕N′ are isomorphic as abelian groups, then N and N′ are isomorphic. To see this, let D(V) denote the maximal divisible subgroup. It is a characteristic direct summand of V by injectivity, and D(ℚ⊕N)=ℚ⊕D(N). The quotient by the divisible subgroup is N/D(N). An isomorphism identifies these reduced quotients and identifies the two divisible subgroups. In the classification of divisible groups, deleting one ℚ summand preserves the equality of all Prüfer multiplicities and gives equal remaining rational ranks, whether these ranks are finite or infinite. Thus D(N)≅D(N′), and splitting the divisible summands gives N≅N′. In particular the conclusion asserts existence of a trace-preserving isomorphism, without assuming an arbitrarily supplied abstract K₀ isomorphism preserves the trace.
+
+Choose an isomorphism N→N′. With the identity on the rational coordinate this preserves the unit, trace, positive cone and all mixed comparisons in the preceding description. It therefore gives the desired unit-marked Cu isomorphism. Conversely any unmarked Cu isomorphism identifies the compact-element monoids and hence their group completions, which are the original integral K₀ groups.
+
+\subsection{Consequences for proper comparisons}\hypertarget{consequences-for-proper-comparisons}{}\label{consequences-for-proper-comparisons}
+
+A proper-space KK equivalence gives an isomorphism of the proper topological K-homology groups with these coefficients. Integral Baum--Connes with coefficients for amenable Γ gives an isomorphism of the original integral crossed K₀ groups. Equivalently, amenable Γ satisfies the strong Baum--Connes theorem and localization lifts the equivalence to equivariant KK before descent. No unit condition on the proper equivalence enters this implication. The inequalities among the Ulm heights in \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-arbitrary-transfinite-ulm-heights-with-equivalent-restrictions-over-every-finite-proper-dimension}{\emph{Arbitrary transfinite Ulm heights with equivalent restrictions over every finite proper dimension}} thus rule out a global unpointed equivalence even when equivalences exist at each finite dimension. On this fixed strongly outer Grigorchuk class the converse test for the output requires only the integral degree-zero assembly group. It does not require recovery of the proper coefficient from that group. \href{https://arxiv.org/abs/math/0312292}{Meyer and Nest, Theorem 7.1}.
+
+The same abstract K₀ criterion applies to the reduced product for an exact group with rational coefficient assembly and the \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}} trace conclusion, whenever the reduced products are simple, uniquely tracial and Jiang--Su stable with pointwise strongly outer actions on Q. To deduce it from a proper equivalence by assembly one needs integral degree-zero assembly, or a separate argument identifying the integral crossed group. Rational assembly alone does not see the Ulm filtration. Full products in the nonamenable case require their own argument. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-independent-full-and-reduced-crossed-invariants-with-isomorphic-proper-coefficient-bundles}{\emph{Independent full and reduced crossed invariants with isomorphic proper coefficient bundles}} exhibits a separate reason to keep the factor-outerness hypothesis when using a full proper coefficient comparison for reduced outputs. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-independent-full-and-reduced-crossed-invariants-with-isomorphic-proper-coefficient-bundles}{\emph{Independent full and reduced crossed invariants with isomorphic proper coefficient bundles}}.
+
+The proof uses the previously archived \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}} sector computation; its general rational trace assertion has that dependency. The following direct argument supplies a second proof of this step on the original group.
+
+\subsection{A finite-index proof on the original group}\hypertarget{a-finite-index-proof-on-the-original-group}{}\label{a-finite-index-proof-on-the-original-group}
+
+There is a direct proof of the trace step for the first Grigorchuk group which uses finite tree quotients and retains the denominators for UHF coefficients other than Q. Let S be a set of primes, let A be the unital UHF algebra with K₀(A)=R=ℤ{[}S⁻¹{]} in the normalized trace, and let Γ act on A. Fix an integral proper coefficient K-homology cycle carried by a Γ-finite proper Γ-CW subcomplex X. Suppose a finite quotient of Γ is injective on each of the finitely many isotropy groups of its cells. With H its normal kernel and n={[}Γ:H{]}, the canonical trace on the assembled class lies in n⁻¹R. For the first Grigorchuk group the quotient can always be chosen to have 2-power order, since its faithful representation on the rooted binary tree separates each finite list of nonidentity elements at a finite level, and the automorphism group of the finite binary tree is a 2-group. Thus on this group the entire normalized canonical trace range is contained in ℤ{[}S⁻¹,1/2{]} and equals ℤ{[}S⁻¹{]} when 2∈S. No finite-subgroup tower assumption is used.
+
+Indeed H acts freely on X by injectivity on stabilizers and normality. Restriction of the cycle to H is still cocompact. The finite-index transfer on the analytic side represents \(B_{Γ}\)=A⋊ᵣΓ by its left multiplication on the free right \(B_{H}\)-module of rank n.~Using coset representatives \(t_{i}\), the diagonal matrix entries of b are \(E_{H}\)(\(u_{t_i}\)∗ b \(u_{t_i}\)), where \(E_{H}\) keeps the Fourier terms in H. Consequently the ordinary unnormalized matrix trace followed by \(τ_{H}\) takes the value n\(τ_{Γ}\)(b), first on Fourier polynomials and then on projection differences. Compatibility with restriction before assembly can be seen by applying naturality to the equivariant diagonal map A→C(Γ/H)⊗A and then Green imprimitivity. At the coset eH the induced-coefficient cycle is the restriction of the original cycle to H. In crossed products the same coset construction is exactly the displayed n-by-n matrix representation. \href{https://ems.press/journals/dm/articles/8965031}{Chabert and Echterhoff on induction and assembly}.
+
+On the free H-space X the scalar unit ℂ→A induces an isomorphism in equivariant K-homology with coefficients after tensoring both groups with R. On every free orbit this is the isomorphism \(K_{*}\)(ℂ)⊗R→\(K_{*}\)(A)⊗R in both degrees. Relative suspension, cellular induction and flatness of localization prove it on X. Apply its inverse to the restricted integral class tensored with 1. The resulting scalar class on X with R coefficients assembles with trace in R by Atiyah's L² index theorem on free cycles, extended R-linearly. Naturality for the unit and preservation of the normalized trace identify this as the original restricted index. Division by n proves the claim. Integral assembly for amenable Γ covers the entire crossed group. The coefficient inclusion supplies all of R as trace values. This argument proves the main theorem for Grigorchuk's group independently of \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-coefficient-k-theory-from-cyclic-centralizer-actions-and-the-rational-trace-projection}{\emph{Proper coefficient K-theory from cyclic centralizer actions and the rational trace projection}}. \href{https://numdam.org/item/AST_1976__32-33__43_0/}{Atiyah} · \href{https://doi.org/10.1007/s002220000118}{Higson and Kasparov}.
+
+\section{Exact positivity criterion for specified proper correspondences on UHF actions}\hypertarget{result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions}{}\label{result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions}
+
+Let Γ be a countable torsion-free amenable group with finite CW classifying space X and let A be the infinite-type UHF algebra with K₀(A)=R=ℤ{[}S⁻¹{]} and unit 1. For pointwise strongly outer actions α,β on A, fix a particular even invertible coefficient correspondence over the universal proper space. This choice determines a unit z in K⁰(X) ⊗ R. Its actual descended K₀ map on the crossed products extends to an isomorphism of their Cuntz semigroups exactly when the rational Chern character of z is a positive constant. The extension preserves the unit exactly when that constant is 1. This criterion permits torsion in z and detects the nonpositive torus line. For a countable CW classifying space one can test the given correspondence on every finite connected subcomplex by the same criterion. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-a-proper-torus-line-acts-nonpositively-on-the-crossed-k-group}{Torus-line calculation} · \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-reconstruction-on-uhf-coefficients-from-the-proper-comparison-or-the-unit-marked-group}{Integral UHF comparison}
+
+\subsection{Identification of the supplied correspondence}\hypertarget{identification-of-the-supplied-correspondence}{}\label{identification-of-the-supplied-correspondence}
+
+Since Γ is torsion-free, its free universal space E is a universal proper space. The action bundle E \(×_{Γ}\) A → X has unital structure group Aut(A) with the point-norm topology. Aut(A) is contractible for the unital strongly self-absorbing A. A CW base is paracompact, so the numerable principal bundle and its associated unital A-bundle are trivial. Two unital trivializations differ by a continuous map X → Aut(A) and are homotopic by contractibility. The scalar map into the fibres is preserved by every one of these choices; no equivariant trivialization of the point action on A is asserted. Morita equivalence of E ⋊ Γ with its quotient groupoid X identifies the proper morphisms with \(KK_{X}\)(C(X) ⊗ A,C(X) ⊗ A) in these trivializations. \href{https://www.math.purdue.edu/~mdd/Webpapers/spectra-arXiv.pdf}{Dadarlat--Pennig, Theorem 2.3} · \href{https://arxiv.org/abs/0710.1410}{Emerson--Meyer}
+
+For compact X restriction of a C(X)-linear cycle to the constant A factor identifies this last group with KK(A,C(X) ⊗ A): conversely multiply the constant left A-action by central functions. By the UCT, evaluation on {[}\(1_{A}\){]} identifies this with K₀(C(X) ⊗ A)=K⁰(X) ⊗ R. Indeed Hom(R,M) ≅ M for an R-module M via evaluation at 1. For the possible extension term express R as a direct limit of copies of ℤ by multiplications by \(s_{j}\) with primes in S. Then Ext¹(R,M) is the first derived inverse limit of M under those multiplications, which vanishes as these maps are bijective. Apply this to M=K¹(X) ⊗ R. Matrix-stage continuity gives the displayed K-groups, and K₁(A)=0.
+
+Under this identification the Kasparov product becomes ring multiplication. On integral vector-bundle generators the correspondence is tensoring the module by the bundle and the product is tensor product of bundles. These generators and their R-multiples exhaust the abelian group; multiplication by primes in S is invertible on the morphism object. Product additivity and the uniqueness of divisions extend the formula to R. The resulting ring is K⁰(X) ⊗ R and invertibility is precisely being its ring unit. Thus z is determined without choosing an orientation, basis or coordinate system. Write λ ∈ \(R^{×}\) for its rank, constant since X is connected. The global proper scalar-unit class corresponds to 1 in this description. Preserving that global class imposes z=1, which is stronger than preserving the unit of the crossed algebra.
+
+\subsection{What descent does to compact order}\hypertarget{what-descent-does-to-compact-order}{}\label{what-descent-does-to-compact-order}
+
+The canonical scalar unital inclusion gives an identification of the topological coefficient K-homology with \(K_{*}\)(X) ⊗ R on free cells. Multiplication by each s ∈ S is bijective on the coefficient group at a free orbit and then on finite free cell pairs by exactness. The scalar map extends to the localized domain, is an isomorphism on free cells and hence an isomorphism on X. Assembly for Γ is an isomorphism and, since Γ is amenable, full and reduced completions coincide. Under these scalar identifications the actual crossed K₀ map is y ↦ z ∩ y (cap product). For a vector bundle, composition of the proper correspondence with the geometric cycle tensors its coefficient by the pullback of that bundle. Naturality of assembly and additivity extend the identity to the localized virtual class. The scalar trivializations preserve the same unit maps on both sides. Equivalently amenability makes proper localization fully faithful, so the ordinary equivariant lift descends with that same action. On the point cycle z has precisely rank λ, hence the crossed unit maps to λ times the crossed unit. \href{https://arxiv.org/abs/math/0312292}{Meyer--Nest} · \href{https://doi.org/10.1007/s002220000118}{Higson--Kasparov}
+
+The unique normalized crossed trace has pairing I(y), the pushforward of the K-homology class to a point extended R-linearly. On scalar free assembly this is the ordinary index by the flat line-module index theorem, so it holds on every localized class. In these simple stably finite exact Jiang--Su-stable algebras the compact cone consists of zero and the differences with strictly positive trace; cancellation identifies it with projection classes. These hypotheses come from the strongly outer amenable actions on the monotracial UHF algebra. \href{https://arxiv.org/abs/math/0306171}{Schick} · \href{https://arxiv.org/abs/1904.10897}{Szabó}
+
+If ch(z)=λ in rational even cohomology, then I(z ∩ y)=λ I(y) for all y, including torsion, which is annihilated by both trace homomorphisms. When λ\textgreater0 the map preserves and reflects the ordered compact cone. Sending each soft rank t∈(0,∞{]} to λt extends the map to Cu, since soft addition and both mixed comparison relations depend only on these ranks. The invertible correspondence supplies the inverse on the compact part, and its rank is 1/λ. The crossed unit is fixed precisely for λ=1. A negative rank already sends the positive crossed unit to negative trace. \href{https://doi.org/10.4171/EMSS/84}{Gardella--Perera, Section 9}
+
+Suppose instead that z−λ has a nonzero rational Chern character. The rational index pairing of K⁰(X) with K₀(X) is nondegenerate on a finite CW space. This follows equally from the rational Chern isomorphisms or the ordinary UCT applied to C(X). Choose an integral K-homology class y detecting z−λ after clearing denominators. Subtract I(y) times the point cycle; the new y has I(y)=0 and I(z ∩ y)≠0 because z−λ has rank zero. For I₀ the point class, each I₀+n y has original trace 1 and represents a positive compact class. Taking an integer n of the appropriate sign with sufficiently large absolute value makes its image have trace λ+n I(z ∩ y)\textless0. No Cu morphism can induce that compact map. This also shows why checking the crossed unit and all individual orbits does not settle the question for a specified correspondence.
+
+\subsection{Finite tests on an unbounded classifying space}\hypertarget{finite-tests-on-an-unbounded-classifying-space}{}\label{finite-tests-on-an-unbounded-classifying-space}
+
+For a countable CW model X take an increasing exhaustion by finite connected subcomplexes containing a common vertex. For a supplied proper equivalence take its pullback to each subcomplex, using the universal cover restricted there and the same unital field trivializations. The preceding compact-base computation gives compatible units \(z_{n}\) ∈ K⁰(\(X_{n}\)) ⊗ R of the same rank λ. Each K-homology cycle on X is obtained from some such finite subcomplex. Its transformed trace is I(\(z_{n}\) ∩ \(y_{n}\)) by the cap formula and assembly naturality. Thus positive constant rational Chern character on every stage is sufficient. If a stage has a higher rational component, the finite-stage index test gives a cycle with source trace 1 and strictly negative target trace also after assembly on X. Its relevant image cannot vanish, as the computed target trace is nonzero. This proves necessity. No surjectivity or injectivity assertion for the map from global proper classes to the inverse limit of finite-stage comparisons is required. In particular a correspondence invisible on all finite tests acts as the identity on these compactly supported assembled K classes if its stage actions are the identity.
+
+\section{The free Chern character test for positive descent with arbitrary amenable torsion}\hypertarget{result-the-free-chern-character-test-for-positive-descent-with-arbitrary-amenable-torsion}{}\label{result-the-free-chern-character-test-for-positive-descent-with-arbitrary-amenable-torsion}
+
+Let Γ be any countable discrete amenable group and let α,β be pointwise strongly outer actions on the same infinite-type UHF algebra A, with K₀(A)=R=ℤ{[}S⁻¹{]}. A globally unit-preserving invertible proper equivariant KK correspondence induces a unit-preserving crossed Cu isomorphism with precisely its specified descended compact K₀ map. This holds even when Γ has torsion, the orders of finite quotients are not invertible in R, and the integral crossed trace range might exceed R. The proof gives an exact test for an arbitrary supplied unpointed proper equivalence. Restrict it to the classifying space for \textbf{free} actions and evaluate the rational Chern character on every finite connected stage of BΓ. Positive descent is equivalent to a common positive constant λ on those stages. The resulting Cu isomorphism multiplies every soft rank by λ, and it preserves the crossed unit exactly if λ=1. \hyperref[result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions]{Exact positivity criterion for specified proper correspondences on UHF actions} · \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-reconstruction-on-uhf-coefficients-from-the-proper-comparison-or-the-unit-marked-group}{UHF object comparison} · \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-the-complete-obstruction-to-positive-descent-for-globally-pointed-proper-af-comparisons}{Higher-rank AF limitation}
+
+\subsection{The two proper spaces}\hypertarget{the-two-proper-spaces}{}\label{the-two-proper-spaces}
+
+Write \(E_{f}\) for the universal free space and \(E_{p}\) for the classifying space for proper actions. There is a Γ-map σ:\(E_{f}\)→\(E_{p}\) unique up to equivariant homotopy. Let x be the specified even invertible proper correspondence over \(E_{p}\) from (A,α) to (A,β). Amenability and the Higson--Kasparov theorem make the Dirac morphism invertible, so x has a genuine \(KK^{Γ}\) lift with inverse; write f for its descended map on crossed K₀. Both products are simple, exact, uniquely tracial, stably finite and Jiang--Su stable. Their projection order is determined by strict positivity of the unique trace, and their soft ranks form (0,∞{]}. The normalized trace is the coefficient monotrace followed by the canonical Fourier expectation. \href{https://arxiv.org/abs/math/0312292}{Meyer--Nest} · \href{https://doi.org/10.1007/s002220000118}{Higson--Kasparov} · \href{https://arxiv.org/abs/1904.10897}{Szabó}
+
+On \(E_{f}\) identify the associated unital coefficient bundles on BΓ up to homotopy by the contractibility of Aut(A). For a finite connected subcomplex \(X_{n}\) of a pointed CW exhaustion, Section \ref{result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions} assigns a unit \(z_{n}\) ∈ K⁰(\(X_{n}\)) ⊗ R to the restriction of σ∗x. All \(z_{n}\) have the same rank λ ∈ \(R^{×}\), determined by KK(A,A) at the trivial subgroup. Their product on a compactly supported free scalar cycle is cap product by \(z_{n}\). This statement only uses a finite complex at a time and the scalar unital inclusion. In particular a global equality of scalar-unit maps on \(E_{p}\) restricts to the same equality on each \(X_{n}\), where evaluation on {[}\(1_{A}\){]} identifies the full morphism group with K⁰(\(X_{n}\)) ⊗ R. Thus global unit preservation implies \(z_{n}\)=1 on every stage. A condition solely on the integral crossed unit does not imply these equalities. \hyperref[result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions]{Exact positivity criterion for specified proper correspondences on UHF actions}
+
+\subsection{Why the canonical trace uses only the free restriction}\hypertarget{why-the-canonical-trace-uses-only-the-free-restriction}{}\label{why-the-canonical-trace-uses-only-the-free-restriction}
+
+Use real-coefficient equivariant KK as in Antonini--Azzali--Skandalis. Denote by t the central idempotent in \(KK^{Γ}_{ℝ}\)(ℂ,ℂ) associated to the regular group trace. Their Theorem 5.4 identifies the entire real-coefficient free equivariant K-homology \(K^{Γ}_{*,ℝ}\)(\(E_{f}\);A) via \(σ_{*}\) with the t-summand of proper topological coefficient K-theory. Their Proposition 3.3 identifies the descended idempotent on the reduced crossed product B with its reduced diagonal coaction, followed by a trace-preserving representation of \(C^{*}_{r}\)Γ into a finite factor N. On Fourier monomials its formula is \(au_{g}\) ↦ \(au_{g}\) ⊗ \(λ_{g}\). Equivariance of assembly with multiplication by t is the compatibility used to define their localized assembly map. \href{https://arxiv.org/pdf/1807.05892}{Antonini--Azzali--Skandalis, Sections 3 and 5}
+
+For the canonical crossed trace T, the product trace T ⊗ \(tr_{N}\) on these images agrees with T. At g=e both sides are the coefficient trace; at g≠e both sides vanish. Consequently pairing with T is unchanged by applying the descended idempotent on real K-theory. Indeed for a projection represented over an additional finite factor M the same identity holds with \(tr_{M}\) on that tensor slot. Evaluating at a common trace-preserving target factor is compatible with the definition of real KK. No identification of the whole real analytic K-group with the ordinary K-group tensored by ℝ is needed.
+
+Given an integral crossed class c, integral coefficient assembly supplies a proper topological class y representing it. Pass to real-coefficient theory and apply t. By the preceding trace identity \(T_{*}\)(c) is the pairing of the assembly of t y. Theorem 5.4 writes this last topological class as \(σ_{*}\) v for a free real-coefficient cycle v. The centrality of t and assembly naturality imply the identical reduction for \(T′_{*}\)f(c), with v transformed by the restriction σ∗x. The hypothesis here gives an integral topological representative for c; no independent surjectivity statement for every real analytic class is being used.
+
+On free cells the entire real-coefficient group comes from ordinary scalar K-homology tensored by ℝ via the unit map. At one free orbit the target is the direct limit of ordinary \(K_{*}\)(A ⊗ M) over finite factors M representing real coefficients. K₀(M)=ℝ by dimension and K₁(M)=0. The UHF matrix limit gives K₀(A ⊗ M)=ℝ with the same unit and K₁=0. Hence the normalized scalar map is an isomorphism at the free orbit. Relative-cell exactness gives the isomorphism on each finite free CW pair, then on compactly supported cycles by direct limit. A representative on a finite stage is therefore a real linear combination of scalar cycles. On these the trace after assembly is the ordinary index extended real-linearly, by the real scalar extension of the Atiyah or flat Mishchenko index calculation. Thus a rank-only rational character ch(\(z_{n}\))=λ gives \(T′_{*}\)f(c)=λ \(T_{*}\)(c) for every original integral class c.~\href{https://arxiv.org/abs/math/0306171}{Schick, flat trace index}
+
+\subsection{Necessity and the unit}\hypertarget{necessity-and-the-unit}{}\label{necessity-and-the-unit}
+
+If some ch(\(z_{n}\)) has a nonzero component in positive degree, use the rational index pairing on \(X_{n}\) to find an integral free K-homology class y with zero ordinary index but I(\(z_{n}\) ∩ y)≠0, as in Section \ref{result-exact-positivity-criterion-for-specified-proper-correspondences-on-uhf-actions}. Push the free scalar cycle to proper assembly and then into the crossed group. Its source trace is zero and its transformed trace is I(\(z_{n}\) ∩ y), by compatibility of \(σ_{*}\) and the proper correspondence. In particular this test survives any possible global relation. Adding a signed integer multiple of this class to the unit makes the target trace negative while the source trace stays 1. Thus the given f cannot be positive. A negative rank fails already on the crossed unit. If the character is a positive constant, strict order and cancellation give the ordered compact isomorphism; multiplying soft ranks by that same positive λ extends it through the additions and mixed comparisons. The inverse correspondence has scale λ⁻¹. Coefficient inclusion naturality maps {[}\(1_{B}\){]} to the image of λ ∈ R under the coefficient inclusion in B′; this equals its unit if and only if λ=1, as seen by its normalized trace.
+
+\subsection{Finite-quotient verification for the Grigorchuk group}\hypertarget{finite-quotient-verification-for-the-grigorchuk-group}{}\label{finite-quotient-verification-for-the-grigorchuk-group}
+
+There is a separate argument for residually finite Γ that requires no real-coefficient projector. Represent an integral assembled class on a proper Γ-finite support Y. Choose a finite-index normal subgroup H missing the nontrivial elements of representatives of the finitely many stabilizer types; H acts freely on Y. The finite-index transfer to \(M_{[Γ:H]}\)(A ⋊ H) restricts the topological class and correspondence, and multiplies each normalized canonical trace value by {[}Γ:H{]} when evaluated with the unnormalized matrix trace. To compute the restricted morphism on Y, use the H-equivariant map Y→EH→\(E_{f}\). It exists because Y is H-free; no Γ-equivariance of Y→\(E_{f}\) is required. Composing with \(E_{f}\)→\(E_{p}\) gives the same classifying pullback as the original Y→\(E_{p}\) by equivariant homotopy uniqueness. The compact quotient Y/H therefore uses a finite stage of BΓ for the free Chern test (after cellular approximation as needed). Scalarization on the free H-support and the flat-index formula show that both transferred traces differ by precisely λ. Cancelling the common real factor {[}Γ:H{]} yields the asserted identity without divisibility assumptions on R. This verifies sufficiency independently on the original residual-2 Grigorchuk group. The free-cycle necessity is the same as above.
+
+The distinction is visible already for ℤ². A degree-one torus line fixes the descended crossed unit but fails the higher Chern test. For the UHF coefficient a global proper-unit mark prevents this obstruction. The rank-two AF example instead fixes even the global proper unit and still has nonpositive descent. \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-a-proper-torus-line-acts-nonpositively-on-the-crossed-k-group}{Torus line} · \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-the-complete-obstruction-to-positive-descent-for-globally-pointed-proper-af-comparisons}{Complete higher-rank AF obstruction}
+
+\section{Whole-proper identity with positive reduced descent and nonpositive full descent at one strongly outer UHF action}\hypertarget{result-whole-proper-identity-with-positive-reduced-descent-and-nonpositive-full-descent-at-one-strongly-out}{}\label{result-whole-proper-identity-with-positive-reduced-descent-and-nonpositive-full-descent-at-one-strongly-out}
+
+There exist a finitely generated group Γ with torsion, a pointwise strongly outer action on the universal UHF algebra A with strict Rokhlin restrictions on its finite subgroups, and an involution Θ in genuine \(KK^{Γ}\)(A,A) with the following properties. Its restriction to the whole universal proper space is the identity, hence even the global proper coefficient unit is fixed. Its reduced crossed-product K-theory action is the identity in both degrees and is realized on K₀ by the identity Cu map. Its full crossed-product K₀ action fixes the unit but takes a nonzero positive projection class to its negative, which is not positive. Thus no Cu map realizing that full compact action on projections exists.
+
+\subsection{The fixed group and action}\hypertarget{the-fixed-group-and-action}{}\label{the-fixed-group-and-action}
+
+Let Λ be a torsion-free cocompact lattice in Sp(k,1) for any k≥2 and Γ=Λ×C₂. Such lattices are finitely generated residually finite linear groups, have property (T) and are word hyperbolic through their cocompact action on quaternionic hyperbolic space. A torsion-free finite-index subgroup of a uniform lattice suffices, by Selberg's lemma. Γ is again word hyperbolic. Choose a nested sequence of finite-index normal subgroups Nₙ of Λ with trivial intersection and write Fₙ=Λ/Nₙ.
+
+On the tensor product of M\textsubscript{\ensuremath{|Fₙ|}} let Λ act sitewise by conjugation with its left regular finite quotient representations. On separate M₂ tensor sites take the regular C₂ action, inflated to Γ. Add a trivially acted-on universal UHF factor to obtain exactly the fixed coefficient A≅Q. For each nonidentity g in Λ, the image of g is nontrivial on all sufficiently late sites. On each cyclic orbit of its regular permutation choose alternate basis coordinates, omitting the last on an odd cycle. The diagonal projection e on these coordinates satisfies ‖g(e)−e‖₂²=2⌊o/2⌋/o≥2/3 for order o≥2. Late site projections are central in trace 2-norm. If the trace extension of this automorphism were inner, approximating its implementing unitary in 2-norm by local tensors would force those displacements to converge to zero. This argument also covers a nontrivial C₂ component paired with such g. For a pure nonidentity C₂ element the M₂ sites give the same argument. Thus the action is pointwise strongly outer. C₂ is the only nontrivial finite subgroup of Γ. The late diagonal half projections in its regular M₂ sites are exactly permuted, sum to one and commute asymptotically with every coefficient, giving strict Rokhlin towers.
+
+\subsection{A stably finite full representation containing the Kazhdan projection}\hypertarget{a-stably-finite-full-representation-containing-the-kazhdan-projection}{}\label{a-stably-finite-full-representation-containing-the-kazhdan-projection}
+
+At each regular site use the normalized constant vector as reference vector. Choose arbitrary unit reference vectors on trivial sites. Represent A on the incomplete infinite tensor product of the finite-dimensional defining Hilbert spaces. The sitewise group operators preserve each reference vector, giving an honest representation U of Γ and a covariant full integrated representation π. For a numbering of all sites let Pₙ project to the tensor product of their first n defining spaces and the fixed tail vacuum. These projections have finite rank, increase strongly to one and commute with every \(U_{g}\). They commute with each local matrix once its sites have occurred. The resulting unital represented algebra π(A⋊maxΓ) is quasidiagonal and hence stably finite.
+
+Let p be the image in A⋊maxΓ of the Kazhdan projection for Λ, using the subgroup canonical unitaries. In π it projects to the Λ-invariant vectors and is nonzero on the product vacuum. It is killed by the regular quotient since the left regular representation of Γ restricts to a sum of left regular representations of the infinite group Λ. Consequently {[}p{]} has a nonzero positive image in the K₀ of a stably finite algebra. Its negative cannot be positive there. Indeed if −{[}π(p){]}={[}q{]}, for some matrix projection s one would have s⊕π(p)⊕q equivalent to s. This would make a matrix projection infinite. The argument requires neither a nonzero bounded trace on π(p) nor a finite-rank Kazhdan image. In this strongly outer example any normalized tracial state of the full crossed product already factors through reduced, so positivity of the full kernel projection requires a different test.
+
+\subsection{The specified equivariant KK involution}\hypertarget{the-specified-equivariant-kk-involution}{}\label{the-specified-equivariant-kk-involution}
+
+Use the Kasparov Dirac and dual Dirac for the proper action on the nonpositively curved symmetric space, or the Kasparov--Skandalis proper factorization for the word-hyperbolic group. With coefficient A, write \(γ_{A}\)=\(η_{A}\)⊗\(D_{A}\)∈\(KK^{Γ}\)(A,A), factored through a proper Γ-algebra with the coefficient tensored in. The γ-class is idempotent and pulls to exactly the identity in representable KK over the full universal proper space. Therefore Θ=2\(γ_{A}\)−\(1_{A}\) is a genuine involution, with global proper restriction equal to the identity. Naturality for the orbit of the trivial subgroup fixes the crossed unit in both descents. \href{https://annals.math.princeton.edu/2003/158-1/p03}{Kasparov--Skandalis}
+
+Reduced coefficient assembly is onto for Γ by Lafforgue's theorem. On its image the reduced descent of \(γ_{A}\) is the identity. This proves jᵣ(Θ)\ensuremath{_{∗}}=id on both reduced K groups. We identify its compact K₀ action with that of the identity Cu automorphism. No equality of the whole reduced bivariant KK classes is required for this statement. \href{https://ems.press/journals/jncg/articles/3925}{Lafforgue}
+
+In the full descent, apply jmax(\(η_{A}\))\ensuremath{_{∗}} to {[}p{]}. The image maps to zero in the reduced crossed product of the proper middle algebra by naturality, since p itself maps to zero under the original regular quotient. Full and reduced crossed products of the proper middle algebra have isomorphic K-theory (indeed coincide for a proper algebra over a proper transformation groupoid). Thus the intermediate class vanishes. It follows that jmax(\(γ_{A}\))\ensuremath{_{∗}}{[}p{]}=0 and jmax(Θ)\ensuremath{_{∗}}{[}p{]}=−{[}p{]}. The stably finite representation proves that the image is not positive. These are two lifts of the same whole-proper correspondence, namely Θ and 1, whose reduced compact actions agree and whose full compact actions do not.
+
+The earlier \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-full-divisibility-and-reduced-transfinite-height-on-the-same-strongly-outer-torsion-actions}{\emph{Full divisibility and reduced transfinite height on the same strongly outer torsion actions}} varies the full and reduced algebraic invariants across actions. Here the coefficient, the action, the group and the crossed products are fixed, and the sole choice being tested is the genuine lift of one proper identity.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Harry Kesten, \emph{Symmetric random walks on groups}, Trans. Amer. Math. Soc. 92 (1959), 336--354. \url{https://doi.org/10.1090/S0002-9947-1959-0109367-6}.
+
+\bibitem{input2} Eusebio Gardella and Francesc Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surv. Math. Sci. 13 (2026), 133--214. \url{https://doi.org/10.4171/EMSS/84}.
+
+\bibitem{input3} Mikhail Ershov, \emph{Golod--Shafarevich groups with property (T) and Kac--Moody groups}, Duke Math. J. 145 (2008), 309--339. \url{https://m-ershov.github.io/Research/gosha_revised4.pdf}.
+
+\bibitem{input4} Eusebio Gardella and Luis Santiago, \emph{Equivariant $*$-homomorphisms, Rokhlin constraints and equivariant UHF-absorption}, J. Funct. Anal. 270 (2016), no. 7, 2543--2590; cited version arXiv:1501.05560v2. \url{https://arxiv.org/abs/1501.05560v2}.
+
+\bibitem{input5} Hannes Thiel and Wilhelm Winter, \emph{The generator problem for $\mathcal Z$-stable $C^*$-algebras}, Trans. Amer. Math. Soc. 366 (2014), 2327--2343. Proposition 4.2. \url{https://doi.org/10.1090/S0002-9947-2014-06013-3}.
+
+\bibitem{input6} Eusebio Gardella and Martino Lupini, \emph{Group amenability and actions on $\mathcal Z$-stable $C^*$-algebras}, Adv. Math. 389 (2021), 107931. \url{https://doi.org/10.1016/j.aim.2021.107931}.
+
+\bibitem{input7} Andrew S. Toms and Wilhelm Winter, \emph{Strongly self-absorbing $C^*$-algebras}, arXiv:math/0502211v2 (2005). \url{https://arxiv.org/abs/math/0502211v2}.
+
+\bibitem{input8} Mikael Rordam, \emph{The stable and the real rank of $\mathcal Z$-absorbing $C^*$-algebras}, International J. Math., 15, No. 10 (2004), 1065-1084; cited version arXiv:math/0408020v2. \url{https://arxiv.org/abs/math/0408020v2}.
+
+\bibitem{input9} Yves Cornulier, Yves Stalder, and Alain Valette, \emph{Proper actions of wreath products and generalizations}, Trans. Amer. Math. Soc. 364 (2012), 3159-3184; cited version arXiv:0905.3960v2. \url{https://arxiv.org/abs/0905.3960v2}.
+
+\bibitem{input10} Nigel Higson and Gennadi Kasparov, \emph{$E$-theory and $KK$-theory for groups which act properly and isometrically on Hilbert space}, Invent. Math. 144 (2001), 23--74. \url{https://doi.org/10.1007/s002220000118}.
+
+\bibitem{input11} Ralf Meyer and Ryszard Nest, \emph{The Baum-Connes Conjecture via Localisation of Categories}, Topology, vol. 45 (2006), pp. 209-259; cited version arXiv:math/0312292v3. \url{https://arxiv.org/abs/math/0312292v3}.
+
+\bibitem{input12} Man-Duen Choi, \emph{The full $C^*$-algebra of the free group on two generators}, Pacific J. Math. 87 (1980), 41--48. \url{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}.
+
+\bibitem{input13} Gabor Szabo, \emph{Equivariant property (SI) revisited}, Analysis \& PDE 14 (2021) 1199-1232; cited version arXiv:1904.10897v4. \url{https://arxiv.org/abs/1904.10897v4}.
+
+\bibitem{input14} Jérôme Chabert and Siegfried Echterhoff, \emph{Permanence properties of the Baum--Connes conjecture}, Doc. Math. 6 (2001), 127--183. \url{https://doi.org/10.4171/dm/100}.
+
+\bibitem{input15} Michael F. Atiyah, \emph{Elliptic operators, discrete groups and von Neumann algebras}, Astérisque 32--33 (1976), 43--72. \url{https://numdam.org/item/AST_1976__32-33__43_0/}.
+
+\bibitem{input16} Marius Dadarlat and Ulrich Pennig, \emph{A Dixmier--Douady theory for strongly self-absorbing $C^*$-algebras}, J. Reine Angew. Math. 718 (2016), 153--181. Theorem 2.3. \url{https://doi.org/10.1515/crelle-2014-0044}.
+
+\bibitem{input17} Heath Emerson and Ralf Meyer, \emph{Equivariant representable K-theory}, J. Topol. 2 (2009), pp. 123-156; cited version arXiv:0710.1410v2. \url{https://arxiv.org/abs/0710.1410v2}.
+
+\bibitem{input18} Thomas Schick, \emph{$L^2$-index, KK-theory, and connections}, New York J. Math. 11 (2005), 387--443 (electronic).; cited version arXiv:math/0306171v4. \url{https://arxiv.org/abs/math/0306171v4}.
+
+\bibitem{input19} Paolo Antonini, Sara Azzali, and Georges Skandalis, \emph{The Baum--Connes conjecture localised at the unit element of a discrete group}, arXiv:1807.05892v2 (2018). \url{https://arxiv.org/abs/1807.05892v2}.
+
+\bibitem{input20} Gennadi Kasparov and Georges Skandalis, \emph{Groups acting properly on bolic spaces and the Novikov conjecture}, Ann. of Math. 158 (2003), 165--206. \url{https://doi.org/10.4007/annals.2003.158.165}.
+
+\bibitem{input21} Vincent Lafforgue, \emph{La conjecture de Baum--Connes à coefficients pour les groupes hyperboliques}, J. Noncommut. Geom. 6 (2012), 1--197. \url{https://doi.org/10.4171/jncg/89}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

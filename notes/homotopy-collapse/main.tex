@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Homotopy invariance and the full bivariant Cuntz category}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The coordinate order-zero map into a cone gives a bivariant cylinder from zero to every arrow. We prove that a natural transformation from the full bivariant Cuntz functor to a homotopy-invariant pointed functor is zero,\allowbreak{} without assuming additivity. The same construction gives an explicit simplicial contraction. The result identifies a precise obstruction to obtaining homotopy-invariant index information from the unrestricted category.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Homotopy-invariant theories such as Kasparov theory permit cone contractions,\allowbreak{} whereas the full bivariant Cuntz category contains noncompact arrows with prescribed nonzero endpoints. The coordinate function on a cone connects these facts. We give the construction at the level of complete abstract arrows and use it to distinguish an unrestricted natural comparison from a comparison that retains compact,\allowbreak{} relative or marked data.
+
+\section{Homotopy invariance collapses the full bivariant Cuntz category}\hypertarget{result-homotopy-invariance-collapses-the-full-bivariant-cuntz-category}{}\label{result-homotopy-invariance-collapses-the-full-bivariant-cuntz-category}
+
+For an arbitrary Cu-semigroup S and a C*-algebra B put E(S,\allowbreak{}B)=\allowbreak{}⟦S,\allowbreak{}Cu(B)⟧. The two endpoint maps from E(S,\allowbreak{}C({[}0,\allowbreak{}1{]},\allowbreak{}B)) onto E(S,\allowbreak{}B) jointly realize every ordered pair of arrows. The whole simplicial set with n-simplices E(S,\allowbreak{}C(Δⁿ,\allowbreak{}B)) has a natural pointed contraction. These assertions concern arbitrary abstract arrows,\allowbreak{} including arrows for which no order-zero map S→\allowbreak{}B is available.
+
+\subsection{A split evaluation and its two endpoint values}\hypertarget{a-split-evaluation-and-its-two-endpoint-values}{}\label{a-split-evaluation-and-its-two-endpoint-values}
+
+For D any C*-algebra,\allowbreak{} multiplication by the coordinate gives a completely positive contractive order-zero map \(σ_{D}\):D→\allowbreak{}C({[}0,\allowbreak{}1{]},\allowbreak{}D),\allowbreak{} with \(σ_{D}\)(d)(t)=\allowbreak{}td. It also takes values in the ideal C₀((0,\allowbreak{}1{]},\allowbreak{}D). Write \(w_{D}\) for the induced abstract APT arrow. At an interior cutoff ε,\allowbreak{} its generalized Cu morphism sends a positive matrix a to the class of the field (t−ε)₊a. Evaluation at zero sends every stage to zero. Evaluation at one sends every stage to the class of (1−ε)a,\allowbreak{} which equals {[}a{]}. Consequently {[}Cu(ev₀){]}∘\(w_{D}\)=\allowbreak{}0 and {[}Cu(ev₁){]}∘\(w_{D}\)=\allowbreak{}1\textsubscript{\ensuremath{\mathrm{Cu}}}(D) as full bivariant arrows. This computation is at the path level and includes the compact identity,\allowbreak{} independently of how far \(w_{D}\) itself is from compact. For a homomorphism f:D→\allowbreak{}D′ the two ways of composing w with f agree,\allowbreak{} since the positive fields at every cutoff agree after applying f.~\href{https://arxiv.org/abs/1702.01588v2}{Antoine--Perera--Thiel, Abstract bivariant Cuntz semigroups, Theorem~6.3 and Definition~6.4} · \href{https://www.uni-muenster.de/FB10/mjm/vol\_2/mjm\_vol\_2\_14.pdf}{Winter--Zacharias on order-zero functional calculus}.
+
+For any α∈\allowbreak{}E(S,\allowbreak{}B),\allowbreak{} \(w_{B}\)∘α therefore restricts to zero and α at the two endpoints. Reflecting the parameter gives a family from α to zero. Adding a reflected family for α and an ordinary family for β gives an arrow with endpoint values (α,\allowbreak{}β). The same formula with restriction to the ideal cone exhibits evaluation C₀((0,\allowbreak{}1{]},\allowbreak{}B)→\allowbreak{}B as a split epimorphism in the category with all abstract bivariant arrows. Its splitting is represented by the displayed honest order-zero map. Even that evaluation from a contractible C*-algebra is homotopic through homomorphisms to the zero map.
+
+\subsection{What a natural transformation to or from a homotopy-invariant functor can retain}\hypertarget{what-a-natural-transformation-to-or-from-a-homotopy-invariant-functor-can-retain}{}\label{what-a-natural-transformation-to-or-from-a-homotopy-invariant-functor-can-retain}
+
+Fix S and let F be a covariant set-valued functor on C*-algebras identifying homotopic homomorphisms. For any natural transformation η from E(S,\allowbreak{}−) to F,\allowbreak{} \(η_{B}\)(α)=\allowbreak{}\(η_{B}\)(0) for every α. Indeed apply naturality to \(w_{B}\)∘α and to both homotopic evaluations. Their E-images are zero and α,\allowbreak{} while their F-images are the same function. No assumption on addition,\allowbreak{} preservation of zero,\allowbreak{} stability,\allowbreak{} exactness or reduction of F is required. The same proof works in the category of unital algebras and unital homomorphisms,\allowbreak{} because both evaluations of the unital cylinder are unital.
+
+Conversely,\allowbreak{} fix an abstract target T. For any homotopy-invariant contravariant set-valued functor H and any source-natural transformation η from H to A↦\allowbreak{}⟦Cu(A),\allowbreak{}T⟧,\allowbreak{} every value \(η_{A}\)(h) is zero. Write x=\allowbreak{}\(η_{A}\)(h). The two homotopic evaluations C({[}0,\allowbreak{}1{]},\allowbreak{}A)→\allowbreak{}A pull h back to the same element,\allowbreak{} so naturality gives x∘{[}Cu(ev₀){]}=\allowbreak{}x∘{[}Cu(ev₁){]}. Precomposing this equality with \(w_{A}\) yields 0=\allowbreak{}x. Again no assumptions on H beyond the stated homotopy invariance and naturality are used. It suffices in either direction for the relevant category to contain the cylinders and their evaluations. The interpolating order-zero map only acts inside the bivariant Cuntz category.
+
+In particular any pointed natural transformation from the full abstract bivariant Cuntz theory to KK is zero,\allowbreak{} and likewise in the reverse direction. Target naturality alone suffices for the first direction and source naturality alone for the second. This is stronger than failure of a single proposed formula or the existence of a counterexample with a scalar target. It covers K-homology,\allowbreak{} E-theory and other homotopy-invariant bivariant theories wherever the corresponding variables and cylinders lie in their domain. Index formulas on restricted categories,\allowbreak{} coefficient markings or auxiliary cycles have to be checked against these specific naturality hypotheses. The result is consistent with the objectwise coefficient computations of \href{../../supplements/finite-kasparov-models/main.pdf\#nameddest=result-coefficient-comparison-with-integral-kl-and-kk}{\emph{Coefficient comparison with integral KL and KK}}.
+
+There is a categorical formulation without a distinguished zero in the receiving category. Suppose a functor from the category having C*-algebras as objects and abstract APT arrows as morphisms identifies homotopic concrete homomorphisms. Its image identifies both evaluations,\allowbreak{} so composing with \(w_{B}\) identifies the identity of B with its zero endomorphism. Hence all parallel arrows have the same image. The zero arrows between any two objects become mutually inverse isomorphisms. The image category is equivalent to the terminal category. This is a statement about a quotient that imposes homotopy invariance while retaining all bivariant compositions.
+
+\subsection{A contraction in every simplicial degree}\hypertarget{a-contraction-in-every-simplicial-degree}{}\label{a-contraction-in-every-simplicial-degree}
+
+For a compact parameter space X and α∈\allowbreak{}E(S,\allowbreak{}C(X,\allowbreak{}B)),\allowbreak{} form \(K_{X}\)(α)=\allowbreak{}\(w_{C(X,B)}\)∘α in E(S,\allowbreak{}C(X×{[}0,\allowbreak{}1{]},\allowbreak{}B)). Pullback by any continuous map of compact parameter spaces commutes with K,\allowbreak{} by the cutoff calculation. Restriction to t=\allowbreak{}0 gives zero,\allowbreak{} restriction to t=\allowbreak{}1 gives α,\allowbreak{} and \(K_{X}\)(0)=\allowbreak{}0. Taking X to be a sphere gives fillings over its cone as well. In fact \(σ_{C(X,B)}\) vanishes at t=\allowbreak{}0,\allowbreak{} so it already takes values in the subalgebra of cylinder functions constant on the collapsed tip. For a family which restricts to zero at a chosen basepoint,\allowbreak{} all values along its radial basepoint line are zero as a bivariant family,\allowbreak{} by naturality.
+
+For precision put \(X_{n}\)=\allowbreak{}E(S,\allowbreak{}C(Δⁿ,\allowbreak{}B)) with simplicial pullbacks. For an n-simplex θ in the simplicial interval,\allowbreak{} namely an order-preserving θ:\{0,\allowbreak{}\ldots,\allowbreak{}n\}→\allowbreak{}\{0,\allowbreak{}1\},\allowbreak{} put \(t_{θ}\)(u)=\allowbreak{}\(∑_{θ(i)=1}\)\(u_{i}\) in barycentric coordinates. Map (α,\allowbreak{}θ) to the pullback of \(K_{Δ^{n}}\)(α) by u↦\allowbreak{}(u,\allowbreak{}\(t_{θ}\)(u)). For any simplicial operator the affine maps of simplices take barycentric coordinate sums to the prescribed sums,\allowbreak{} so this is a simplicial homotopy \(X_{•}\)×Δ{[}1{]}→\allowbreak{}\(X_{•}\). Its endpoints are the zero and identity maps,\allowbreak{} and it fixes the zero simplex in each degree. Thus the simplicial set and its geometric realization are contractible. In particular the usual geometric realization of these coefficient families cannot recover a nonzero homotopy or K-homology group.
+
+The interpolation can leave the compact-arrow subcategory. For D=\allowbreak{}ℂ a compact \(w_{D}\) would give a Cu-morphism whose value on the compact unit is a compact class in Cu(C({[}0,\allowbreak{}1{]})) with endpoint ranks zero and one. Compact classes here are projections with finite locally constant rank,\allowbreak{} making this impossible. Thus allowing noncompact abstract arrows,\allowbreak{} as the original Question 16.11 does,\allowbreak{} matters even for scalar coefficients. The same contraction applies to the concrete order-zero theory WW: composition with σ and evaluation agrees with ordinary composition there. \href{https://personal.unizar.es/jbosa/pub/bcs.pdf}{Bosa--Tornetta--Zacharias on the concrete bivariant product}.
+
+\begin{thebibliography}{99}
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel, \emph{Abstract bivariant Cuntz semigroups},
+International Mathematics Research Notices 2020, no.~17, 5342--5386.
+\url{https://doi.org/10.1093/imrn/rny143}.
+The theorem numbers used here are those of \url{https://arxiv.org/abs/1702.01588v2}.
+
+\bibitem{APTII}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups II}, preprint, version of 4 December 2024.
+\url{https://arxiv.org/abs/1811.08689v2}.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+Journal of Functional Analysis 277 (2019), 1061--1111.
+\url{https://doi.org/10.1016/j.jfa.2019.05.002}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\usepackage{calc,graphicx,fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+\allowdisplaybreaks
+\providecommand{\Cu}{\operatorname{Cu}}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Ext}{\operatorname{Ext}}
+\providecommand{\Tor}{\operatorname{Tor}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\id}{\operatorname{id}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\K}{\mathcal{K}}
+\providecommand{\llbracket}{\lbrack\!\lbrack}
+\providecommand{\rrbracket}{\rbrack\!\rbrack}
+\providecommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
+\DeclareRobustCommand{\safeseqsplit}[1]{\seqsplit{#1}}
+
+\title{Complementary dynamical quotient computations\\Supplementary mathematical sources}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Scope and conventions}\hypertarget{editorial-scope}{}\label{editorial-scope}
+
+The complete arguments in this supplement preserve a distinct historical mathematical contribution, including useful constructions, counterexamples and conditional reductions. Assumptions and unresolved boundaries remain attached to each source.
+
+\section{A dynamical quotient that loses almost algebraic order}\hypertarget{result-a-dynamical-quotient-that-loses-almost-algebraic-order}{}\label{result-a-dynamical-quotient-that-loses-almost-algebraic-order}
+
+\textbf{Status (2026-11-06 11:10 UTC).} The abstract computation, source axioms, and C*-realization have passed independent root and author audits. This note preserves the complete argument before manuscript preparation. The C*-action is a \(\mathbb Z\)-action whose action on \(\mathrm{Cu}(A)\) has period two; no order-two lift on \(A\) is claimed.
+
+\subsubsection{The source semigroup}\hypertarget{the-source-semigroup}{}\label{the-source-semigroup}
+
+Put \[
+P=\{0\}\cup\{(m,n)\in\mathbb Z^2:m,n\geq1\},\qquad
+D=\{0\}\cup(0,\infty]^2.
+\] The addition on \(P\) is ordinary addition, and its algebraic order is \(p\leq q\) precisely when \(p=q\), \(p=0\), or both coordinates of \(q-p\) are positive. Let \(S=P\sqcup D\), with the two zeros identified. Vectors in \(P\) are called compact; vectors in \(D\setminus\{0\}\) are called soft, even when they have integer coordinates. Write \(\widehat x\) for the numerical vector of an element.
+
+The soft order is coordinatewise. A sum with a nonzero soft summand is soft and has the sum of the numerical vectors. For \(p\in P\setminus\{0\}\) and \(d\in D\setminus\{0\}\), set \[
+d\leq p\Longleftrightarrow d_i\leq p_i\ (i=1,2),\qquad
+p\leq d\Longleftrightarrow p_i<d_i\ (i=1,2).
+\] Zero is least. The flip \(\sigma(x_1,x_2)=(x_2,x_1)\) preserves both types and acts by an order-two automorphism.
+
+An increasing sequence which is eventually equal to a compact element has that element as supremum. Every other nonzero increasing sequence has the soft element with coordinatewise numerical supremum as supremum. To see why this is an upper bound, a compact term which is not the eventual supremum is followed by an element with both coordinates strictly greater; an increasing sequence of distinct compact elements has both coordinates tending to infinity. This also proves the least-upper-bound assertion.
+
+For a compact target \(p\), \[
+x\ll p\Longleftrightarrow x\leq p.
+\] For a nonzero soft target \(d\), \[
+x\ll d\Longleftrightarrow \widehat x_i<d_i\text{ and }\widehat x_i<\infty
+\quad(i=1,2),
+\] with the usual separate convention that \(0\ll d\). Necessity follows from finite soft coordinate approximants; sufficiency follows by simultaneously obtaining the two strict coordinate inequalities in an increasing approximating sequence. Every soft element has a rapidly increasing sequence of positive finite soft approximants. These formulas prove (O1) and (O2). They prove (O3), since a soft target summand supplies strict margins in both coordinates; if the target sum is compact then every target summand is compact. They prove (O4) by numerical continuity, with the only tag issue being an eventually compact sum. In that case both summand sequences are compact eventually, and bounded integer coordinates make each one eventually constant. Thus \(S\) is a Cu-semigroup.
+
+The positive finite rational soft pairs together with \(P\) give a countable basis. Every nonzero element has both coordinates positive. If \(x'\ll x\) and \(a\ne0\), an integer \(N\) with \(\widehat{x'}_i<N\widehat a_i\) gives \(x'\leq Na\). Hence \(S\) is simple. Numerical scaling and the type rules show that \(nx\leq ny\) implies \(x\leq y\); thus \(S\) is unperforated. Likewise \(x+y\ll x\) forces \(y=0\), so \(S\) is stably finite.
+
+The canonical \(\mathrm{Cu}(\mathcal Z)\)-action is explicit: a compact scalar \(n\) acts by repeated addition, and a positive soft scalar \(r\in(0,\infty]\) sends a nonzero \(x\) to the soft element with numerical vector \(r\widehat x\). Zero acts by zero. The formulas respect addition, order, and increasing suprema. Joint compact containment follows from the displayed description: either a soft scalar or a soft source target supplies the strict finite margins; a compact product target uses order. In particular the source is almost unperforated and almost divisible.
+
+\subsubsection{Source (O5), (O6), and weak cancellation}\hypertarget{source-o5-o6-and-weak-cancellation}{}\label{source-o5-o6-and-weak-cancellation}
+
+We use the modern version of (O5): if \(x+y\leq z\), \(x'\ll x\), and \(y'\ll y\), there is \(c\) with \[
+x'+c\leq z\leq x+c,\qquad y'\ll c.
+\]
+
+If \(x=0\), take \(c=z\). If \(x=p\) and \(z=q\) are compact, take the exact compact difference \(c=q-p\) (or zero). The comparison \(p+y\leq q\) implies \(y\leq c\), and compactness of \(c\) implies \(y'\ll c\). If \(x=p\) is compact and \(z\) is soft, take the soft coordinate difference \(c_i=z_i-p_i>0\). Then \(p+c=z\). A compact \(y\) has \(y_i<c_i\), and a soft \(y\) has \(y_i\leq c_i\), with the needed strict finite margins for \(y'\).
+
+Suppose \(x\) is soft. The coordinates of \(x'\) are finite and strictly smaller than those of \(x\). Choose soft \(c\) coordinate by coordinate. If \(z_i<\infty\), put \[
+c_i=z_i-x_i+\epsilon_i,\qquad 0<\epsilon_i<x_i-\widehat{x'}_i.
+\] Here \(x_i<\infty\). If \(z_i=\infty>x_i\), take \(c_i=\infty\). If \(x_i=z_i=\infty\), choose a finite \(c_i>\widehat{y'}_i\). Then \(x'+c\leq z\leq x+c\) and \(y'\ll c\). If \(z\) is compact, the first inequality has strict numerical margins and the second has the strict numerical margins required to compare a compact element with a soft element. This proves (O5).
+
+For (O6), suppose \(x'\ll x\leq y+z\). We seek \(v\leq x,y\) and \(w\leq x,z\) with \(x'\leq v+w\). A zero summand is immediate. If \(x=y+z\) is a compact equality, take \(v=y,w=z\). For any other comparison with compact \(x\), one has \(\widehat x_i<\widehat y_i+\widehat z_i\) for both coordinates. Choose positive finite \(v_i\leq\min(\widehat x_i,\widehat y_i)\) and \(w_i\leq\min(\widehat x_i,\widehat z_i)\) with \(v_i+w_i>\widehat x_i\); this is possible because both \(y,z\) have strictly positive coordinates. The corresponding soft elements suffice. If \(x\) is soft, \(x'\) is finite and strictly below it, and the sum of the two coordinate minima is at least \(\widehat x_i\); choose the same soft vectors with sum strictly greater than \(\widehat{x'}_i\). Thus (O6) holds.
+
+For weak cancellation, suppose \(x+z\ll y+z\). If the target is compact, \(y,z\) are compact and cancellation of the numerical inequality and its type information gives \(x\leq y\), hence \(x\ll y\). If the target is soft, the premise says that both coordinates of \(x+z\) are finite and strictly below the corresponding coordinates of \(y+z\). Consequently \(z\) is finite, and numerical cancellation gives finite strict inequalities \(\widehat x_i<\widehat y_i\). These imply \(x\ll y\), regardless of the type of \(y\).
+
+\subsubsection{The full quotient}\hypertarget{the-full-quotient}{}\label{the-full-quotient}
+
+Let \(C\) have zero, compact symbols \[
+A_n\ (n\geq2),\qquad B_n\ (n\geq4),
+\] and a soft copy \((0,\infty]\). Put \(|A_n|=|B_n|=n\) and \(|t_{\mathrm s}|=t\). Distinct compact symbols at different ranks are ordered by rank; the two compact symbols \(A_n,B_n\) at the same rank are incomparable. Soft elements have their usual numerical order, and \[
+t_{\mathrm s}\leq c_n\Longleftrightarrow t\leq n,\qquad
+c_n\leq t_{\mathrm s}\Longleftrightarrow n<t.
+\] Every sum of two nonzero compact symbols of ranks \(n,m\) is \(B_{n+m}\). A sum with a nonzero soft summand is soft with the sum of the ranks.
+
+The supremum of an increasing sequence is its eventual compact value when such a value exists, and otherwise is the soft numerical supremum. Every compact symbol is compact, \[
+x\ll c\Longleftrightarrow x\leq c,\qquad
+x\ll t_{\mathrm s}\Longleftrightarrow |x|<t,\ |x|<\infty
+\] for nonzero \(x\), and zero is compactly contained in every element. These rules directly prove (O1)--(O4), just as above; the discreteness of compact ranks and incomparability at equal ranks give the only tag checks. Thus \(C\) is a Cu-semigroup.
+
+The compact additive orbit monoid of \(P\) under the flip has exactly these symbols. The boundary pairs \((1,n-1)\) and \((n-1,1)\) form \(A_n\). They are atoms, so a nontrivial additive context cannot enter an orbit-congruence move involving one of them. Every interior pair \(a,b\geq2\) of sum \(n\) belongs to \(B_n\): for \(a\geq3,b\geq2\), \[
+(a,b)=(2,1)+(a-2,b-1)
+\sim(1,2)+(a-2,b-1)=(a-1,b+1).
+\] Iteration reaches \((2,n-2)\). An elementary orbit relation with nonzero context has both resulting coordinates at least two, so it cannot change interior type to boundary type. Numerical sum is invariant. Addition of any two nonzero elements is interior, proving the compact addition rule.
+
+Define \(\pi:S\to C\) by the compact orbit symbol and \[
+\pi(d_1,d_2)=(d_1+d_2)_{\mathrm s}
+\] on soft elements. The preceding formulas show that it is an invariant Cu-morphism. In particular, a sequence whose image stabilizes at a compact symbol is already eventually a compact sequence of fixed numerical sum, hence is itself eventually constant. Thus \(\pi\) preserves suprema. Strict coordinate margins give preservation of \(\ll\).
+
+Let \(q:S\to S/C_2\) denote the raw dynamical quotient. Every soft element is raw-equivalent to its balanced average: \[
+d=\tfrac12d+\tfrac12d
+\sim\tfrac12d+\tfrac12\sigma(d)
+=\left(\tfrac{d_1+d_2}{2},\tfrac{d_1+d_2}{2}\right)_{\mathrm s}.
+\] If either coordinate is infinite, the balanced result is \((\infty,\infty)_{\mathrm s}\). Hence soft quotient elements and their order depend only on the total rank.
+
+A compact source of rank \(n\) lies below a soft quotient element of rank \(t>n\): choose \(\delta>0\) with \((1+\delta)n<t\), use the source comparison \(p\leq((1+\delta)p)_{\mathrm s}\), and balance. A soft element of rank \(t\leq m\) lies below the image of a compact \(p\) of rank \(m\), because the soft numerical copy \(\rho(p)\) lies below \(p\) and balances to rank \(m\). Compact symbols of ranks \(n<m\) therefore compare through an intermediate soft rank. Same-rank compact symbols are identified precisely as calculated in the orbit monoid, and different symbols cannot acquire an order relation because the invariant map \(\pi\) separates them. Thus the raw quotient has exactly the displayed order and addition of \(C\).
+
+The raw auxiliary relation agrees with the displayed \(\ll\) on \(C\). One implication follows from the invariant Cu-map \(\pi\). For a compact target \(q(p)\), every element below it is auxiliary-below it because \(p\ll p\). For a soft target \(q(d)\), if \(|x|<|d|\) and \(|x|<\infty\), choose \(d'\ll d\) with \(|x|<|d'|\). The already established order gives \(x\leq q(d')\), and \(q(d')\prec q(d)\). This proves the reverse implication. Consequently \[
+S/C_2\ \cong\ C\ \cong\gamma(S/C_2)
+\] as Cu-semigroups, with no unpublished completeness theorem needed.
+
+\subsubsection{Explicit failures}\hypertarget{explicit-failures}{}\label{explicit-failures}
+
+Almost algebraic order already fails in its original three-variable form. One has \(A_2\leq A_3\) and \(A_2\ll A_2\). A complement satisfying \(A_2+c\leq A_3\leq A_2+c\) would give \(A_2+c=A_3\). No nonzero compact remainder has rank one, and adding a nonzero soft remainder makes the sum soft. Thus no such \(c\) exists.
+
+Weak cancellation fails because \[
+A_4+A_2=B_6=B_4+A_2,
+\] the common value is compact, and \(A_4,B_4\) are incomparable. Unperforation fails because \[
+2A_4=B_8=2B_4
+\] without either order relation between \(A_4\) and \(B_4\).
+
+The quotient still admits the explicit \(\mathrm{Cu}(\mathcal Z)\)-action obtained by numerical soft scaling, so it remains almost unperforated and almost divisible. The example does not confuse unperforation with almost unperforation.
+
+Since every C*-algebraic Cuntz semigroup satisfies almost algebraic order, \(C\) is not \(\mathrm{Cu}(B)\) for any C*-algebra \(B\).
+
+\subsubsection{\texorpdfstring{Realization by a simple \(\mathcal Z\)-stable C*-algebra}{Realization by a simple \textbackslash mathcal Z-stable C*-algebra}}\hypertarget{realization-by-a-simple-mathcal-z-stable-c-algebra}{}\label{realization-by-a-simple-mathcal-z-stable-c-algebra}
+
+Take \[
+G_0=\mathbb Z^2,\quad G_0^+=P,\quad u=(1,1),\quad G_1=0,\quad T=[0,1],
+\] with pairing \(\rho(t)(m,n)=(1-t)m+tn\). This is a countable simple unperforated ordered group with order unit. Its normalized positive states are precisely these convex combinations of the coordinate evaluations, so \(\rho:T\to S_u(G_0)\) is an affine homeomorphism.
+
+Elliott--Gong--Lin--Niu, *On the classification of simple amenable C*-algebras with finite decomposition rank, II*, J. Noncommut. Geom. \textbf{19} (2025), 73--104, DOI \textbf{10.4171/JNCG/560}, Theorem 2.8, printed p.~76, realizes this invariant by a unital simple separable amenable \(\mathcal Z\)-stable UCT algebra \(A\). Their Definition 2.6 specifies the class \(\mathcal N_1\); the theorem imposes weak unperforation and simplicity on \(G_0\), not the Riesz interpolation property. The nonempty trace space makes \(A\) stably finite. Rørdam's Theorem 6.7 in *The stable and the real rank of \(\mathcal Z\)-absorbing C*-algebras*, Int. J. Math. \textbf{15} (2004), 1065--1084, gives stable rank one. Consequently cancellation identifies \(V(A)\) with \(G_0^+=P\).
+
+Elliott--Robert--Santiago, *The cone of lower semicontinuous traces on a C*-algebra*, Amer. J. Math. \textbf{133} (2011), 969--1005, Corollary 6.8, identifies the full stabilized Cuntz semigroup of a simple finite \(\mathcal Z\)-stable algebra naturally with its projection part and functional soft part. Brown--Perera--Toms, *The Cuntz semigroup, the Elliott conjecture, and dimension functions on C*-algebras*, J. Reine Angew. Math. \textbf{621} (2008), 191--211, Theorem 5.5 and Corollary 5.7, provide the normalized affine formulation and bounded affine realization. On the interval trace simplex every lower semicontinuous strictly positive affine function is determined by its two endpoint values in \((0,\infty]\), with \(0\cdot\infty=0\); every such function is an increasing supremum of finite strictly positive affine functions. Hence the full soft part is \(D\), and the natural mixed order and addition are exactly those of \(S\). Therefore \(\mathrm{Cu}(A)\cong S\).
+
+The invariant map swapping the two \(G_0\) coordinates and sending \(t\) to \(1-t\) preserves the pairing and the order unit. Elliott--Gong--Lin--Niu Theorem 2.7 explicitly lifts every invariant isomorphism, so it lifts to an automorphism \(\alpha\in\operatorname{Aut}(A)\). Naturality of the Cuntz-semigroup description implies that \(\mathrm{Cu}(\alpha)\) is the flip on \(S\). Its square is the identity on \(\mathrm{Cu}(A)\); the square of \(\alpha\) itself need not be the identity.
+
+For the action of \(\mathbb Z\) generated by \(\alpha\), the orbit relations on \(\mathrm{Cu}(A)\) are exactly those of the abstract \(C_2\)-action. Thus \[
+\mathrm{Cu}(A)/\mathbb Z
+\cong\gamma\!\left(\mathrm{Cu}(A)/\mathbb Z\right)
+\cong C.
+\] This is a minimal action at the ideal level, since \(A\) is simple. Its dynamical Cuntz semigroup is not the Cuntz semigroup of any C*-algebra.
+
+\subsubsection{Primary sources and novelty scope}\hypertarget{primary-sources-and-novelty-scope}{}\label{primary-sources-and-novelty-scope}
+
+The dynamical quotient used here is the raw W-quotient and its Cu-completion of Bosa--Perera--Wu--Zacharias, *Dynamical Cuntz semigroups and ideal-free quotients of Cuntz semigroups*, Linear Algebra Appl. \textbf{725} (2025), 248--308, DOI 10.1016/j.laa.2025.07.006. The relevant universal and finite-chain conventions are Sections 8--10, especially 8.3, 8.6, and 10.2. No claim is made about ordinary ideal quotients, which are different constructions.
+
+Primary PDF URLs: EGLN: \url{https://ems.press/content/serial-article-files/49955?nt=1} ERS: \url{https://arxiv.org/pdf/0805.3122} BPT: \url{https://arxiv.org/pdf/math/0609182} Rørdam: \url{https://web.math.ku.dk/~rordam/manus/Z-absorbing.pdf} BPWZ: \url{https://eprints.gla.ac.uk/359618/1/359618.pdf}
+
+The exact source statements were read directly. Targeted searches for dynamical Cuntz quotients with failure of (O5), cancellation, and unperforation did not identify this example. This is evidence for a new explicit computation and counterexample, not a categorical assertion of priority. The realization and standard \(\mathrm{Cu}(A)\) description are established results and must be credited as above.
+
+\section{Canonical dynamical fibers for the projective-head families}\hypertarget{result-canonical-dynamical-fibers-for-the-projective-head-families}{}\label{result-canonical-dynamical-fibers-for-the-projective-head-families}
+
+\textbf{Scope.} All projective-head canonical dynamical comparison fibers and finite multiplicity counts, with matrix-head normalization and completed interval maps; not included by the head-rank theorem alone.
+
+\textbf{Status, 6 November 2026.} A direct computed corollary of the frozen finite-permutation quotient theorem (papers35/36) and paper44 revision2. This note does not alter those manuscripts or add a numbered paper. It makes explicit that all source dynamical fibers can be recovered in the projective-head extension, with the correct matrix-head normalization.
+
+\subsubsection{Setup and the common source quotient}\hypertarget{setup-and-the-common-source-quotient}{}\label{setup-and-the-common-source-quotient}
+
+Let G be a finite faithful permutation group on the tensor positions of the source constructed in paper44, let Omega be the binary words, and let V=G\textbackslash(\ensuremath{\Omega}) be its orbit set. Write \(d_{v}\)=\textbar v\textbar{} and let m be the common matrix-head size. Tensoring the permutation action with the adjoint of any projective representation on \(M_{m}\) does not change the induced action on the source Cu.
+
+In source rank coordinates the source is \[
+S_\Omega=(\{0\}\cup\mathbb Z_{>0}^{\Omega})_{\rm c}
+\sqcup(\{0\}\cup(0,\infty]^\Omega)_{\rm s},
+\] with common zero. The normalized source dimension function is rank divided by m. The action is exactly the permutation of Omega.
+
+For an integer orbit-sum vector R with \(R_{v}\)\textgreater=\(d_{v}\), let \(L_{R}\) consist of the G-orbits of positive integer vectors x with these orbit sums and at least one coordinate equal to one, together with one interior label when \(R_{v}\)\textgreater=\(2d_{v}\) for every v. The complete raw source quotient is \(H_{G}\): its nonzero compact labels at rank R are \(L_{R}\), and its nonzero soft ranks are (0,infinity{]}\ensuremath{^{V}}. Distinct compact labels compare precisely when every orbit rank strictly increases. Soft order is coordinatewise; soft-to-compact order is non-strict numerical comparison, and compact-to-soft order is strict numerical comparison. Two nonzero compact labels add to the interior label at the sum rank. A nonzero mixed sum is soft.
+
+These are the actual raw quotient relations, not merely the orbit equivalence relation of individual elements. The finite-coordinate transport and auxiliary-relation proofs are in paper36, Section 6, and are independent of m and of the projective head. In particular the quotient is already Cu-complete.
+
+\subsubsection{Every canonical comparison fiber}\hypertarget{every-canonical-comparison-fiber}{}\label{every-canonical-comparison-fiber}
+
+Fix a projective head with multiplier omega. Use paper44's orbit matrix P and projective stabilizer dimensions e\textsubscript{\(\chi\)}. Its full crossed-product Cu has compact group \(Z^{J}\), trace matrix M, and inclusion map \[
+J(R)_{o,\chi}=e_\chi(P^{-1}R)_o,
+\qquad
+(MJ(R))_v=\frac{R_v}{m d_v}.
+\tag{1}
+\] The actual canonical dynamical map kappa is \[
+\kappa(c)=J(R)\quad(c\in L_R),\qquad
+\kappa(R_{\rm s})=
+\left(\frac{R_v}{m d_v}\right)_{\rm s}.
+\tag{2}
+\] Thus its soft part is a bijection. Its nonzero compact range is exactly \[
+\{J(R): R\in\mathbb Z^V,\ R_v\geq d_v\text{ for every }v\},
+\tag{3}
+\] and the fiber over J(R) is exactly \(L_{R}\). Every other compact target has empty fiber. No fiber mixes compact and soft elements.
+
+Indeed (1) makes J injective. The compact formula is the specified-map K-theory computation in paper44; restriction of normalized traces proves the numerical soft formula. To verify the image type for this map, write a positive soft source vector x as the supremum of \(x_{k}\)=(1-1/k)min(x,k), for k\textgreater=2. For any y' way below kappa(x), preservation of suprema gives y'\textless=kappa\((x_k)\) for some k. Since k \(x_{k}\)\textless=(k-1)x, one has k y'\textless=(k-1)kappa(x). Thus kappa(x) is soft by its defining compact-containment inequalities. A nonzero compact target class cannot be soft: applying the inequality to the class itself contradicts any of its finite strictly positive projection traces. This proves the image type and excludes mixed fibers. Every admissible R is realized by a positive integer vector, so (3) has no additional condition.
+
+For a nontrivial faithful action, kappa is neither injective nor surjective. A coordinate orbit of size at least two permits the all-two interior vector and an atomic vector obtained by replacing entries (2,2) by (1,3). They define different labels at the same R and hence have the same image.
+
+For nonsurjectivity, use the all-a word corner, whose stabilizer is the whole G. A minimal projection in a projective block has normalized trace \[
+\frac{e_\chi}{m|G|}
+\] at every extreme trace. Since the dimensions satisfy sum\textsubscript{\(\chi\)} \(e_\chi^2\)=\textbar G\textbar, every e\textsubscript{\(\chi\)}\textless=sqrt(\textbar G\textbar)\textless\textbar G\textbar{} when G is nontrivial. This trace is strictly less than 1/m. Every nonzero compact class in (3) has every trace coordinate at least 1/m, so the displayed actual projection is omitted. This argument works for arbitrary head size; using only the usual averaging projection would not give the same comparison if m were large.
+
+All compact fibers are finite. Their sizes are unbounded: keep the fixed all-zero word coordinate equal to one, so every representative is atomic, and increase the sum on one nontrivial coordinate orbit of size l. There are binomial(R-1,l-1) positive compositions on that orbit, while each G-orbit has at most \textbar G\textbar{} representatives.
+
+In particular all projective-head systems in a common-source family have IDENTICAL finite fiber cardinalities, even though their crossed-product compact groups and omitted projection sets differ.
+
+\subsubsection{Exact finite counting formula}\hypertarget{exact-finite-counting-formula}{}\label{exact-finite-counting-formula}
+
+For g in G let c range over its cycles on Omega, with v(c) the containing coordinate orbit. The common fiber size is \[
+|L_R|=[z^R]\frac1{|G|}\sum_{g\in G}
+\left(
+\prod_c\frac{z_{v(c)}^{|c|}}{1-z_{v(c)}^{|c|}}
+-
+\prod_c\frac{z_{v(c)}^{2|c|}}{1-z_{v(c)}^{|c|}}
+\right)
++\mathbf 1_{\{R_v\geq2d_v\;\forall v\}}.
+\tag{4}
+\] The first product counts positive vectors fixed by g, the second those all of whose entries are at least two. Their difference counts fixed atomic vectors. Burnside averaging and the unique interior label prove (4). This is the already proved paper36 formula, included here to make the projective-head fiber description numerically explicit.
+
+\subsubsection{Completed interval maps}\hypertarget{completed-interval-maps}{}\label{completed-interval-maps}
+
+The interval completion theorem in paper35 gives \[
+\gamma(\operatorname{Lsc}(I,S_\Omega)/G)
+\cong\operatorname{Lsc}(I,H_G).
+\] For the actual coefficient algebra A and crossed product E in paper44, the APS interval theorem applies to both: each is simple, has stable rank one and K1=0. Hence their interval Cu-semigroups are the corresponding Lsc models. The completed comparison is pointwise application of (2).
+
+Its range consists exactly of lower-semicontinuous target functions whose compact values belong to (3). There is no restriction on soft values. To construct a lift, choose once one label in \(L_{R}\) for each admissible R, use it at every point with target value J(R), and use the unique soft inverse elsewhere. The strict-rank order rules show lower semicontinuity. More generally every lift is obtained by an arbitrary locally constant choice \[
+\ell_R:\{t:g(t)=J(R)\}\longrightarrow L_R
+\] on each compact level set, with its relative topology, and the same unique soft inverse.
+
+For necessity, if a chosen compact label occurs at a point, compact containment makes its upper set open. Restricted to the same target compact level, no distinct label dominates it, so the choice is locally constant. For sufficiency, target lower semicontinuity already gives a neighborhood where its compact value is dominated. Within the equal-value level the local constancy preserves the label; all larger compact or soft values dominate every label of the original rank. At soft points, finite strict numerical approximants and target lower semicontinuity suffice. This proves both directions without assuming continuity of arbitrary source representatives.
+
+The distinction from the raw interval source remains essential. Choose a nontrivial coordinate orbit of size l\textgreater=2. Let P be the label of the all-one vector and let Q have orbit sum l+1 on this orbit and twice the orbit size on every other orbit. The H\textsubscript{\(G\)}-valued step h(0)=P and h(t)=Q for t\textgreater0 is lower semicontinuous, since all orbit sums strictly increase. Its image under kappa is pointwise in the coefficient-inclusion range, but has no global Lsc\((I,S_Omega)\) source lift. At zero, any lift has all coordinates one. Compact persistence would force every coordinate to be at least two near zero unless the source value stayed identical. Positive points have orbit sum l+1\textless2l on the chosen orbit and a different image, so this is impossible. The projective head changes none of these source-level inequalities.
+
+\subsubsection{Attribution and limitations}\hypertarget{attribution-and-limitations}{}\label{attribution-and-limitations}
+
+The quotient model, Burnside count and interval gluing are the already proved finite-permutation results. The present corollary applies their full source-fiber information to the new projective stabilizer matrices, retaining the normalization 1/m and the actual omitted projections. It supplies no general crossed-product reconstruction from the induced Cu-action and makes no novelty claim for the abstract failure of injectivity or surjectivity.
+
+\subsubsection{Root verification}\hypertarget{root-audit}{}\label{root-audit}
+
+Root read this complete corollary and independently passed its arithmetic, compact and soft order, finite fibers, and completed interval gluing. Root requested that image softness be justified explicitly for the present map rather than left as an unqualified general assertion. The preceding rank-vector approximation and finite projection-trace argument supplies that proof. The final mathematical claims are unchanged.
+
+
+
+\section{Crossed-product scalar bivariant Cu: finite orbits and amenability}\hypertarget{result-crossed-product-scalar-bivariant-cu-finite-orbits-and-amenability}{}\label{result-crossed-product-scalar-bivariant-cu-finite-orbits-and-amenability}
+
+\textbf{Scope.} Finite-orbit criterion for scalar bivariant Cu of full crossed products and the extra amenability condition for reduced products, crediting the published finite-orbit representation mechanism.
+
+The deduction uses the inherited and published inputs specified below. This note gives an exact property of crossed products which is determined by the induced Cu action and the acting group. It does not reconstruct the whole crossed-product Cu-semigroup from that action.
+
+The representation input is already proved in the retained research, in \href{../../../manuscripts/scalar-targets/main.pdf}{\emph{Order-zero realization for compact-operator targets Scalar bivariant geometry for general separable sources}}. Its arbitrary-separable-source theorem identifies actual scalar Cu morphisms with compact-range representations and the scalar internal hom with the corresponding interval completion. The unital specialization and the scalar-separation vanishing theorem are also reconstructed in \href{../rank-kernels-and-realization/main.pdf\#nameddest=result-representation-moduli-and-exact-bivariant-vanishing}{\emph{Representation moduli and exact bivariant vanishing}}. These are inherited results, not new claims of this note.
+
+\subsubsection{The exact dynamical criterion}\hypertarget{the-exact-dynamical-criterion}{}\label{the-exact-dynamical-criterion}
+
+Let A be a nonzero separable unital C*-algebra, G a countable discrete group, and α:G\ensuremath{\text{\symbolfont\char"2192}}Aut(A) an action. Put
+
+\[
+S=\operatorname{Cu}(A),\qquad
+\mathcal H_A=[[S,\overline{\mathbb N}]],
+\qquad X_A=\operatorname{At}(\mathcal H_A),
+\tag{1}
+\]
+
+where At means the minimal nonzero elements. The inherited scalar theorem identifies \(X_{A}\) with the unitary equivalence classes of finite-dimensional irreducible representations of A. The action induced by Cu(α) on the internal hom permutes these atoms. Equivalently it acts on representation classes by precomposition with \(α_{g^{-1}}\).
+
+Write \(C_{f}\)=A\ensuremath{\text{\symbolfont\char"22CA}}\ensuremath{_{α}}G for the full crossed product and \(C_{r}\)=A\ensuremath{\text{\symbolfont\char"22CA}}\ensuremath{_{α,r}}G for the reduced crossed product. Then
+
+\[
+\boxed{\begin{gathered}
+[[\operatorname{Cu}(C_f),\overline{\mathbb N}]]\ne0
+\\ \iff X_A\text{ has a finite }G\text{-orbit}.
+\end{gathered}}
+\tag{2}
+\]
+
+For the reduced crossed product the exact criterion is
+
+\[
+\boxed{\begin{gathered}
+[[\operatorname{Cu}(C_r),\overline{\mathbb N}]]\ne0
+\\ \iff G\text{ is amenable and }X_A\text{ has a finite }G\text{-orbit}.
+\end{gathered}}
+\tag{3}
+\]
+
+No nuclearity, exactness, stable rank, simplicity, or residual finite-dimensionality of A is assumed. The existence of one finite orbit is enough; no density or separation by finite orbits is required.
+
+\subsubsection{The scalar representation input}\hypertarget{the-scalar-representation-input}{}\label{the-scalar-representation-input}
+
+For a separable unital C*-algebra C, every interior stage of a path from Cu(C) to N-bar is an actual Cu morphism. Its compact unit has finite value. The inherited compact-range representation theorem therefore identifies that stage with a finite-dimensional representation of C. A nonzero path has a nonzero stage. Conversely a finite-dimensional representation gives a nonzero constant path. Hence
+
+\[
+[[\operatorname{Cu}(C),\overline{\mathbb N}]]\ne0
+\iff C\text{ has a nonzero finite-dimensional representation}.
+\tag{4}
+\]
+
+Actual scalar maps form the free commutative monoid on finite-dimensional irreducible representation classes. Their interval completion is the countably supported extended-integer multiset semigroup on that set. In particular its atoms are precisely the individual irreducibles and are intrinsic. Naturality under automorphisms gives the identification used in (1).
+
+\subsubsection{Necessity of a finite orbit}\hypertarget{necessity-of-a-finite-orbit}{}\label{necessity-of-a-finite-orbit}
+
+A nonzero finite-dimensional representation of either crossed product can be compressed to its essential finite-dimensional Hilbert space, where it is unital. Its restriction π to A and the images \(U_{g}\) of the canonical group unitaries form a finite-dimensional covariant pair:
+
+\[
+U_g\pi(a)U_g^*=\pi(\alpha_g(a)).
+\tag{5}
+\]
+
+The representation π is a finite sum of irreducibles, since its image is a finite-dimensional C*-algebra. Equation (5) permutes the finite set of its irreducible constituents. Each constituent therefore has finite G-orbit. This proves the finite-orbit necessity in both (2) and (3).
+
+\subsubsection{A finite orbit supplies a genuine covariant representation}\hypertarget{a-finite-orbit-supplies-a-genuine-covariant-representation}{}\label{a-finite-orbit-supplies-a-genuine-covariant-representation}
+
+Let O be a finite orbit of irreducible finite-dimensional representation classes, with common dimension d and distinct maximal kernels \(P_{1}\),\ldots,\(P_{k}\). They have a common dimension because an automorphism preserves the quotient matrix algebra. Their intersection
+
+\[
+I=\bigcap_{j=1}^k P_j
+\]
+
+is G-invariant. The C*-algebra Chinese remainder theorem gives the surjective quotient map
+
+\[
+q:A\longrightarrow Q=A/I\cong\bigoplus_{j=1}^k M_d.
+\tag{6}
+\]
+
+Indeed distinct maximal ideals are comaximal, and finite intersections of these ideals give the usual direct-sum quotient. The action descends to an action β on Q which permutes the summands and acts by matrix automorphisms within them.
+
+Give Q the faithful invariant trace
+
+\[
+t_Q=\frac1k\sum_{j=1}^k\operatorname{tr}_d.
+\tag{7}
+\]
+
+On the finite-dimensional Hilbert space L²\((Q,t_Q)\), let \(L_{b}\) be left multiplication by b and let \(V_{g}\) be the linear operator b\ensuremath{\text{\symbolfont\char"21A6}}\(β_{g}\)(b). Invariance of \(t_{Q}\) makes \(V_{g}\) unitary, and the action identity gives \(V_gV_h\)=\(V_{gh}\). Direct calculation yields
+
+\[
+V_gL_{q(a)}V_g^*=L_{q(\alpha_g(a))}.
+\tag{8}
+\]
+
+Thus (L\ensuremath{\text{\symbolfont\char"2218}}q,V) is a genuine finite-dimensional covariant representation of (A,G,α), of dimension kd². It integrates to a nonzero unital representation of \(C_{f}\).~This proves sufficiency in (2).
+
+The construction does not assert that an individual irreducible in O has a genuine unitary implementation by its stabilizer. Such an implementation may have a projective cocycle. Left multiplication on Q and the action on its Hilbert space produce an honest representation without discarding that obstruction. The more detailed projective-representation construction is a published antecedent in Shulman--Skalski, \href{https://arxiv.org/pdf/2305.12122}{Lemma 3.10, Proposition 3.11 and Lemma 3.12}. The finite-orbit representation mechanism is credited to that literature; the present formulation combines it with the inherited bivariant Cu calculation.
+
+\subsubsection{Why the reduced case forces amenability}\hypertarget{why-the-reduced-case-forces-amenability}{}\label{why-the-reduced-case-forces-amenability}
+
+Because A is nonzero and unital, the reduced crossed product contains a canonical unital copy of C*\ensuremath{_{r}}(G). In a faithful regular representation of the crossed product the canonical group unitaries act as a multiple of the left regular representation, which proves injectivity of this copy. A nonzero finite-dimensional representation of \(C_{r}\) restricts to a unital finite-dimensional representation
+
+\[
+\rho:C_r^*(G)\longrightarrow M_n.
+\tag{9}
+\]
+
+The implication from (9) to amenability is standard; for an explicit argument, represent C*\ensuremath{_{r}}(G) on \ensuremath{\ell}²(G) and extend ρ to a unital completely positive map Ψ:B(\ensuremath{\ell}²(G))\ensuremath{\text{\symbolfont\char"2192}}\(M_{n}\) by Arveson extension. Every \(λ_{g}\) lies in its multiplicative domain, because Ψ agrees with a homomorphism on the group algebra. Thus
+
+\[
+\operatorname{tr}_n\Psi(\lambda_gT\lambda_g^*)
+=\operatorname{tr}_n\bigl(\rho(\lambda_g)\Psi(T)\rho(\lambda_g)^*\bigr)
+=\operatorname{tr}_n\Psi(T).
+\tag{10}
+\]
+
+Restrict the state \(\operatorname{tr}_{n}\)\ensuremath{\text{\symbolfont\char"2218}}Ψ to the diagonal \ensuremath{\ell}\textsuperscript{\ensuremath{\text{\symbolfont\char"221E}}}(G) inside B(\ensuremath{\ell}²(G)). Conjugation by \(λ_{g}\) is left translation there, so (10) gives an invariant mean. Hence G is amenable.
+
+This established implication is explicitly recalled in Grigorchuk--Musat--Rørdam, \href{https://ems.press/content/serial-article-files/43460?nt=1}{*Just-infinite C*-algebras*, Section 6}. The invariant-mean mechanism is also consistent with Brown's \href{https://arxiv.org/pdf/math/0304009}{*Invariant Means and Finite Representation Theory of C*-algebras*}, Section 4.1. No exactness of G or A is needed.
+
+Conversely, for an amenable discrete group the canonical full-to-reduced crossed-product map is an isomorphism for every action. The finite-dimensional representation furnished by (6)--(8) then gives one of \(C_{r}\). Together with (4) and the finite-orbit necessity, this proves (3).
+
+\subsubsection{Every target separated by compact-range representations}\hypertarget{every-target-separated-by-compact-range-representations}{}\label{every-target-separated-by-compact-range-representations}
+
+Let B be a nonzero separable C*-algebra with a family of representations B\ensuremath{\text{\symbolfont\char"2192}}K\((H_i)\) which jointly detect positive elements. Equivalently for the present argument, their rank Cu maps jointly separate zero in Cu(B). This includes all CCR targets and all residually finite-dimensional targets.
+
+The inherited scalar-separation theorem gives, for every separable unital C,
+
+\[
+[[\operatorname{Cu}(C),\operatorname{Cu}(B)]]=0
+\iff C\text{ has no finite-dimensional representation}.
+\tag{11}
+\]
+
+For the forward direction of the useful contrapositive, take an irreducible finite-dimensional quotient C\ensuremath{\text{\symbolfont\char"2192}}\(M_{d}\) and its scalar rank morphism r. Precomposition gives an order embedding
+
+\[
+\operatorname{Cu}(B)
+\cong[[\overline{\mathbb N},\operatorname{Cu}(B)]]
+\longrightarrow[[\operatorname{Cu}(C),\operatorname{Cu}(B)]].
+\tag{12}
+\]
+
+To reflect path comparison, lift a rank-one projection in \(M_{d}\) to a positive contraction a in C. For 0\textless ε\textless1, the classes {[}(a\ensuremath{\text{\symbolfont\char"2212}}ε)\ensuremath{_{+}}{]}\ensuremath{\text{\symbolfont\char"226A}}{[}a{]} both have r-value one. Testing any precomposed path comparison on this pair recovers the original comparison. If C has no finite-dimensional representation, composing every interior bivariant path stage with every zero-separating scalar target map gives a zero actual scalar map by the scalar-stage observation; separation then makes that whole path zero. This proves (11) directly from the inherited results.
+
+Consequently the criteria (2) and (3) hold unchanged with N-bar replaced by Cu(B). In every nonzero case the whole target Cu-semigroup embeds as in (12), not merely one nonzero class. This assertion does not compute the rest of the internal hom.
+
+\subsubsection{Amenability and the subgroup pattern}\hypertarget{amenability-and-the-subgroup-pattern}{}\label{amenability-and-the-subgroup-pattern}
+
+Taking A=C with the trivial action gives the exact scalar test
+
+\[
+[[\operatorname{Cu}(C_r^*(G)),\overline{\mathbb N}]]\ne0
+\iff G\text{ is amenable}.
+\tag{13}
+\]
+
+For the full group algebra the trivial character always gives a nonzero class. For every nonamenable countable discrete G, the full and reduced group algebras therefore have different scalar bivariant Cu objects. The same vanishing/nonvanishing distinction holds for every nonzero B in (11).
+
+For the fixed action α, define the family of detectable subgroups
+
+\[
+\mathfrak D_\alpha
+=\{H\le G:H\text{ is amenable and some }x\in X_A
+\text{ has finite }H\text{-orbit}\}.
+\tag{14}
+\]
+
+Equation (3), applied to every subgroup, identifies this family with the subgroups for which the reduced crossed product has nonzero scalar internal hom. It is invariant under conjugation and closed under taking subgroups. It is also closed under finite-index overgroups: amenability passes to a finite extension, and a finite union of translates of a finite H-orbit is a finite K-orbit when {[}K:H{]}\textless\ensuremath{\text{\symbolfont\char"221E}}. In particular the nonvanishing test is unchanged across a finite-index inclusion. In the full case the analogous family is obtained by dropping amenability.
+
+This gives a subgroup-level pattern determined by the induced action on the atoms of the scalar internal hom. It is compatible in scope with the separately constructed Mackey systems, without asserting that their nonzero elements or transfer maps are completely described by (14).
+
+\subsubsection{Necessary boundaries and attribution}\hypertarget{necessary-boundaries-and-attribution}{}\label{necessary-boundaries-and-attribution}
+
+Unitality matters. For a countable discrete group acting on \(c_{0}\)(G) by translation,
+
+\[
+c_0(G)\rtimes_rG\cong\mathcal K(\ell^2(G)).
+\tag{15}
+\]
+
+Indeed the operators M\textsubscript{\(\delta_s\)}\(\lambda_g\) supply the matrix units of finite-support matrices, whose norm closure is the compacts. The crossed product has a nonzero scalar Cu map for every G, including nonamenable groups; an infinite translation orbit is not finite. In the nonunital setting a scalar map may come from an infinite-dimensional compact-range representation, so (4) no longer reduces its existence to finite-dimensional representations. This explains both failures and prevents extending (3) beyond its premise.
+
+For unital A with no finite-dimensional representations, all the objects in (2) and (3) vanish for every action and every G. In the commutative unital case, finite-dimensional irreducibles are point evaluations, so the conditions become existence of a finite orbit in the compact spectrum, with the additional amenability condition in the reduced case.
+
+Shulman--Skalski's stronger published RFD theory characterizes when finite-dimensional representations separate the whole crossed product, involving dense finite orbits and a group separation condition. This note needs only existence of one nonzero scalar bivariant class and imposes neither of those stronger conditions. Its contribution to this continuation is the exact abstract-Cu-action formulation, its full/reduced distinction, its extension to all scalar-separated targets, and the subgroup pattern. It is not a priority claim for the representation-theoretic finite-orbit mechanism or the standard amenability obstruction.
+
+\section{Raw dynamical quotients for the Toms and first-type Villadsen targets}\hypertarget{result-raw-dynamical-quotients-for-the-toms-and-first-type-villadsen-targets}{}\label{result-raw-dynamical-quotients-for-the-toms-and-first-type-villadsen-targets}
+
+This note checks the application of the completed thin-soft dynamical theorem to the actual targets of Problems 16.1--16.2. It records a consequence of results already proved in the cumulative program; it is not a second claim of priority for the general thin-soft theorem.
+
+\subsubsection{The concrete conclusion}\hypertarget{the-concrete-conclusion}{}\label{the-concrete-conclusion}
+
+Let \[
+A=\varinjlim(M_{r_i}(C(X_i)),\phi_{i,j})
+\] be one of the simple, unital, infinite-dimensional ordinary first-type coordinate-and-point systems covered by the inherited two-colour paper. In particular, this includes the stipulated Toms cube algebra and the usual simple nonregular first-type Villadsen algebras with finite-CW seed. For every group \(G\) and every action by Cu-automorphisms, \[
+\alpha:G\longrightarrow\operatorname{Aut}(\operatorname{Cu}(A)),
+\] the raw BPWZ quotient is already complete: \[
+\operatorname{Cu}(A)/G
+\ \cong\
+\gamma(\operatorname{Cu}(A)/G).
+\] For a \(C^*\)-algebraic action, the right side is the BPWZ dynamical Cuntz semigroup \(\operatorname{Cu}_G(A)\). No restriction on the cardinality or amenability of \(G\), no outerness condition, and no Rokhlin condition is needed. The action need not preserve the displayed inductive-limit decomposition.
+
+The conclusion therefore covers every automorphism-induced raw quotient of the stated Toms/first-type targets. It also covers abstract Cu actions not known to lift to automorphisms of \(A\).
+
+\subsubsection{Hypothesis verification}\hypertarget{hypothesis-verification}{}\label{hypothesis-verification}
+
+The inherited source is
+
+\href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+
+Its main hypotheses are ordinary untwisted diagonal full-matrix maps, \(M_{i,j}=r_j/r_i\to\infty\) for each fixed \(i\), and the scalar-point property: every nonzero finite-stage positive element eventually has a nonzero constant eigenvalue block. Proposition 8.1 in that source's current section numbering proves the scalar-point property for the standard simple whole-coordinate-and-point systems, allowing repeated coordinates. The label is prop:point, which is safer than relying on an earlier compiled theorem number.
+
+The proof is elementary. A nonzero scalar function supported in a prescribed nonempty proper open subset is full in the simple limit. A finite-stage image is therefore full at a sufficiently late stage. If every constant branch missed its support, all independent whole-coordinate variables could be set at a common zero, making that image zero at a fiber. This contradicts fullness. The nonzero constant block contains a nonzero scalar projection in its hereditary subalgebra.
+
+The soft-part theorem, label thm:soft, proves \[
+\dim(\operatorname{Cu}(A)_{\mathrm{soft}})=0.
+\] Its argument was reread for this application. A soft refinement target admits an additive nonzero buffer; the scalar-point property puts a small scalar projection inside that buffer. The two-colour construction's transition row fits into this projection, while its orthogonal strong row remains below the original cutoff. Combining the rows gives one-colour refinement. Applying the additive largest-soft-predecessor map gives the intrinsic soft-part dimension-zero statement. This uses the norm-controlled hereditary transport and narrow-band commutator estimate proved earlier in the same source; neither step assumes strict comparison.
+
+Finite-CW and nonregularity hypotheses are needed there for the exact full-semigroup dimension-one conclusion, not for this upper bound on the soft part. Thus the application extends to any simple nonelementary ordinary diagonal system satisfying the displayed growth and scalar-point hypotheses and the stable-rank-one conclusion used below. No extension to multiplicity spaces with nontrivial bundle twists is asserted.
+
+The remaining hypotheses of the dynamical theorem hold for \(S=\operatorname{Cu}(A)\). Separability makes \(S\) countably based. Simplicity and infinite dimensionality give the simple nonelementary setting. Cuntz semigroups satisfy (O5) and (O6). The ordinary simple unital diagonal AH algebra has stable rank one by Elliott--Ho--Toms, and therefore \(S\) is weakly cancellative.
+
+Primary stable-rank source: G. A. Elliott, T. M. Ho, and A. S. Toms, *A class of simple \(C^*\)-algebras with stable rank one*, J. Funct. Anal. 256 (2009), 307--322, Theorem 4.1, DOI 10.1016/j.jfa.2008.08.001. Author-hosted published PDF directly inspected: \url{https://www.math.purdue.edu/~atoms/classsr1.pdf} .
+
+Now apply the theorem in
+
+\href{../../dynamical-examples/thin-soft-dynamical-completeness/main.pdf}{\emph{Completeness of dynamical Cuntz quotients with zero-dimensional soft part}}.
+
+It assumes exactly countable basis, simplicity, nonelementarity, weak cancellation, (O5), (O6), and zero-dimensional soft part. Its proof uses all thin elements, so the interval model is canonical and equivariant for the given arbitrary action. There is no need to choose a countable basis invariant under an uncountable group. Its compact/soft transfer theorem handles the compact projection classes, so no projectionless assumption is missing.
+
+\subsubsection{What remains uncomputed}\hypertarget{what-remains-uncomputed}{}\label{what-remains-uncomputed}
+
+Completeness means that every increasing sequence in the raw quotient has the correct supremum and that the prescribed quotient auxiliary relation is the Cu way-below relation. It does not identify all quotient elements by explicit numerical data. The thin monoid's orbit order still depends on the given action and on the incompletely evaluated thin order of \(\operatorname{Cu}(A)\).
+
+It also does not identify this quotient with \(\operatorname{Cu}(A\rtimes G)\). The inherited product-type UHF examples already rule out such a reconstruction from the bare induced action: their induced Cu actions are identical while their crossed-product Cu semigroups differ. The raw quotient and its completion coincide in those examples as well, so completeness cannot restore the lost representation-multiplicity information.
+
+Primary quotient source: J. Bosa, F. Perera, J. Wu, and J. Zacharias, *The dynamical Cuntz semigroup and ideal-free quotients of Cuntz semigroups*, Linear Algebra Appl. 725 (2025), 248--308, §§8.2--8.3 and 9.9--9.10. Published PDF directly inspected: \url{https://eprints.gla.ac.uk/359618/1/359618.pdf}. Their raw quotient includes additive orbit moves and closure under left approximation; it is not merely the set of group orbits.
+
+The genuinely remaining completeness question is therefore outside the proved thin-soft and algebraic classes: does every action on a general nonalgebraic (O5) Cu-semigroup have complete raw quotient, or can one find a counterexample satisfying the additional axioms of a \(C^*\)-algebraic Cuntz semigroup? The new missing-supremum example fails (O5), so it does not answer this narrower question.
+
+\section{Razak-stabilized crossed products: a canonical quotient isomorphism}\hypertarget{result-razak-stabilized-crossed-products-a-canonical-quotient-isomorphism}{}\label{result-razak-stabilized-crossed-products-a-canonical-quotient-isomorphism}
+
+Complete proposed proof; independent root audit requested. This is a separate C*-algebraic application of the frozen minimal real-function-cone computation, not a claim that all dynamical quotients coincide with crossed-product Cuntz semigroups.
+
+\subsubsection{Statement}\hypertarget{statement}{}\label{statement}
+
+Let \(G\) be a countable discrete exact group acting freely and minimally on a nonempty compact metrizable space \(X\). Let \(\mathcal W\) be the Razak--Jacelon algebra and let \(G\) act on \(C(X)\otimes\mathcal W\) through the first tensor factor. Put \[
+K=M_G(X),\qquad
+B=C(X)\rtimes_rG.
+\] Then the canonical map induced by inclusion into the reduced crossed product is an isomorphism \[
+\boxed{
+\Cu(C(X)\otimes\mathcal W)/G
+\ \xrightarrow{\ \cong\ }\
+\Cu\big((C(X)\otimes\mathcal W)\rtimes_rG\big).
+}
+\tag{1}
+\] The quotient on the left is the raw BPWZ quotient; it is already complete.
+
+If \(K\ne\varnothing\), both sides are canonically \[
+D(K)=\{0\}\sqcup\operatorname{LAff}(K)_{++}.
+\tag{2}
+\] The map from \(\Cu(C(X)\otimes\mathcal W)\cong\operatorname{Lsc}(X,[0,\infty])\) is integration \(f\mapsto(\mu\mapsto\int f\,d\mu)\). If \(K=\varnothing\), both sides are \(\{0,\infty\}\).
+
+No covering-dimension, mean-dimension, small-boundary, or almost-finiteness hypothesis is imposed. Exactness of the group is used to ensure exactness of \(B\), so its quasitraces are traces. In particular the theorem applies to free minimal actions of countable amenable groups, but the statement also allows exact nonamenable groups.
+
+The result combines previously published realification and crossed-product facts with the explicit raw quotient already established in \href{../../dynamical-examples/minimal-real-function-quotients/main.pdf}{\emph{Minimal actions on real function cones: dynamical Cuntz quotients}}. No novelty is claimed for the general calculation \(\Cu(A\otimes\mathcal W)\) for simple exact \(A\), the trace description of a free crossed product, or the corresponding dimension-function comparison.
+
+\subsubsection{Primary inputs and exact source locations}\hypertarget{primary-inputs-and-exact-source-locations}{}\label{primary-inputs-and-exact-source-locations}
+
+Robert, The cone of functionals on the Cuntz semigroup, Math. Scand. 113 (2013), 161--186, Theorem 5.1.2: \[
+\Cu(A\otimes\mathcal W)\cong\Cu(A)_{\mathbb R}
+\] for every C*-algebra \(A\). His notation \(\mathcal R\) is identified with the Razak--Jacelon algebra in the paragraph before the theorem. Primary PDF \url{https://arxiv.org/pdf/1102.1451}, printed page 17. The realification is the increasing-supremum closure of nonnegative rational combinations of the evaluation functions on \(F(\Cu(A))\), by Section 3.1. The isomorphism is natural, as is also apparent from the proof using the inclusion \(\mathcal R\subset\mathcal Q\) and the rank-functional maps.
+
+Elliott--Robert--Santiago, The cone of lower semicontinuous traces on a C*-algebra, Amer. J. Math. 133 (2011), 969--1005, Theorem 4.4 identifies functionals on \(\Cu(A)\) with lower semicontinuous 2-quasitraces. Primary PDF \url{https://arxiv.org/pdf/0805.3122v2}.
+
+Haagerup, Quasitraces on exact C*-algebras are traces, C. R. Math. Rep.~Acad. Sci. Canada 36 (2014), 67--92, Theorem 5.11, gives linearity of normalized 2-quasitraces on a unital exact C*-algebra. Primary PDF \url{https://arxiv.org/pdf/1403.7653}.
+
+The Cuntz--Pedersen positive affine realization statement is given explicitly as Proposition 2.1 of Samuel Evington, Traces on the uniform tracial completion of Z-stable C*-algebras, J. London Math. Soc. 111 (2025), no. 6, e70207, DOI 10.1112/jlms.70207. For every unital \(A\) and strictly positive \(h\in\operatorname{Aff}(T(A))\), there is \(a\in A_+\) with \(\tau(a)=h(\tau)\) for all \(\tau\). The proposition is stated for arbitrary unital \(A\), with no Z-stability assumption. It is credited there to Cuntz and Pedersen and references precise proofs. Primary text \url{https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70207}, Section 2.1.
+
+Archbold--Spielberg, Topologically free actions and ideals in discrete C*-dynamical systems, Proc. Edinburgh Math. Soc. 37, 119--124, Corollary on printed page 122, proves that a minimal topologically free action has simple reduced crossed product. Primary PDF \url{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EE64FF2620AF46DA4774C15C1D5EB0BA/S0013091500018733a.pdf/topologically/_free/_actions/_and/_ideals/_in/_discrete/_cdynamical/_systems.pdf}. DOI 10.1017/S0013091500018733. The PDF header says 1993; bibliographic databases often use 1994. Use the publisher's definitive issue metadata before a formal reference list.
+
+Kirchberg--Wassermann, Permanence properties of C*-exact groups, Doc. Math. 4 (1999), 513--558, introduction, defines exact groups by exactness of the reduced crossed-product functor. Primary PDF \url{https://emis.de/ft/10117}; DOI 10.4171/DM/67. The short argument below derives the needed permanence of algebra exactness directly from this definition.
+
+ABP Lemma 5.3 provides increasing strictly positive continuous affine approximants on metrizable Choquet simplexes. The source and prior independent audit are recorded in minimal function cone computation.
+
+BPWZ Theorem 11.11 already gives an order embedding on soft elements under dynamical strict comparison. The present application gives surjectivity and a complete explicit model, using the separate realification and trace calculation below. The proof here does not need to invoke their general quasitrace extension argument: every relevant finite quasitrace is an actual trace.
+
+\subsubsection{\texorpdfstring{Simple unital exact algebras after tensoring with \(\mathcal W\)}{Simple unital exact algebras after tensoring with \textbackslash mathcal W}}\hypertarget{simple-unital-exact-algebras-after-tensoring-with-mathcal-w}{}\label{simple-unital-exact-algebras-after-tensoring-with-mathcal-w}
+
+\textbf{Lemma.} Let \(A\ne0\) be a separable simple unital exact C*-algebra, and let \(K_A=T(A)\). Then \[
+\Cu(A\otimes\mathcal W)\cong
+\begin{cases}
+D(K_A),&K_A\ne\varnothing,\\
+\{0,\infty\},&K_A=\varnothing.
+\end{cases}
+\tag{3}
+\] When \(K_A\ne\varnothing\), the map is the rank function \[
+[a]\longmapsto
+\big(\tau\longmapsto d_{\tau\otimes\tau_{\mathcal W}}(a)\big),
+\tag{4}
+\] where the unique trace of \(\mathcal W\) is normalized to have norm one.
+
+\textbf{Proof.} Put \(S=\Cu(A)\) and \(e=[1_A]\). Its functionals have a particularly simple description. If \(\lambda(e)=0\), then \(\lambda=0\), because \(\infty e\) is the largest element of \(S\). If \(0<\lambda(e)<\infty\), normalization and ERS give a normalized 2-quasitrace; Haagerup gives a tracial state. If \(\lambda(e)=\infty\), then \(\lambda(x)=\infty\) for every nonzero \(x\): simplicity implies \(\infty x\) is largest, and compactness of \(e\) gives \(e\le nx\) for some \(n\). Thus \(F(S)\) consists of the zero functional, scalar multiples of dimension functions of tracial states, and the functional \(\lambda_\infty\) which is infinity on every nonzero element.
+
+Assume first that \(K_A\ne\varnothing\). Every tracial state on a simple algebra is faithful. Hence every nonzero rank function \(\widehat{x}|_{K_A}\) is strictly positive. Each member of \(S_{\mathbb R}\) is an increasing supremum of rational rank functions, so its restriction is either zero or a strictly positive lower semicontinuous affine function on \(K_A\). This restriction preserves and reflects order: its values at the finite nonzero functionals determine those evaluations by scaling, and its value at \(\lambda_\infty\) is zero for the zero element and infinity otherwise.
+
+It remains to establish surjectivity. For \(a\in A_+\) and an integer \(M\ge\|a\|\), consider \[
+s_n=
+2^{-n}\sum_{k=1}^{M2^n}
+\widehat{[(a-k2^{-n})_+]}.
+\tag{5}
+\] These elements belong to \(S_{\mathbb R}\). The scalar functions \[
+x\longmapsto
+2^{-n}\sum_{k=1}^{M2^n}1_{\{x>k2^{-n}\}}
+\] increase to \(x\) on \([0,M]\). Spectral integration against a trace therefore gives \[
+s_n(\tau)\uparrow \tau(a)
+\quad(\tau\in K_A).
+\tag{6}
+\] The same monotonicity holds at the zero and infinite functionals. For \(a\ne0\), the values at \(\lambda_\infty\) are eventually infinity. Thus the function \(\tau\mapsto\tau(a)\), with the corresponding zero and infinite values at the other functionals, is in \(S_{\mathbb R}\).
+
+Every \(b\in\operatorname{Aff}(K_A)_{++}\) equals \(\tau\mapsto\tau(a)\) for some \(a\in A_+\), by positive affine realization. Consequently all strictly positive continuous affine functions belong to the restriction image of \(S_{\mathbb R}\). If \(h\in\operatorname{LAff}(K_A)_{++}\), choose \(b_n\in\operatorname{Aff}(K_A)_{++}\) with \(b_n<b_{n+1}\) and \(\sup_n b_n=h\). Lift \(b_1\) and the strictly positive increments \(b_n-b_{n-1}\) to the realification and take increasing partial sums. Their supremum represents \(h\). This proves \[
+S_{\mathbb R}\cong D(K_A).
+\]
+
+If \(K_A=\varnothing\), the only functionals are zero and \(\lambda_\infty\). Every nonzero evaluation function has the same two values; thus the realification consists of zero and one nonzero idempotent. Robert's theorem gives (3).
+
+The identification with (4) is the natural rank identification in Robert's theorem. It can also be checked on elements \(a\otimes e_{\mathcal W}\), where \(e_{\mathcal W}\) is strictly positive: its dimension under the norm-one trace is one, so the tensor rank is \(d_\tau(a)\). Robert's proof, through UHF stabilization and Lemma 5.1.5, reduces the realification identification to these tensor classes and their rational combinations and increasing suprema. This confirms compatibility with inclusions, which will be used below. \(\square\)
+
+This proof derives the familiar simple exact formula from the realification theorem and positive affine realization. It does not require a classification theorem or finite nuclear dimension.
+
+\subsubsection{Crossed-product facts with proofs of the elementary parts}\hypertarget{crossed-product-facts-with-proofs-of-the-elementary-parts}{}\label{crossed-product-facts-with-proofs-of-the-elementary-parts}
+
+The algebra \(B=C(X)\rtimes_rG\) is separable, unital, and simple. Separability and unitality are immediate. Simplicity follows from free minimality and the Archbold--Spielberg corollary.
+
+It is exact. Here is a direct verification from group exactness. For any short exact sequence \(0\to J\to D\to D/J\to0\), exactness of \(C(X)\) gives \[
+0\to C(X)\otimes J\to C(X)\otimes D
+ \to C(X)\otimes(D/J)\to0.
+\] Equip this sequence with the action on the first factor. Exactness of \(G\) preserves it under the reduced crossed-product functor. For a factor with trivial action, \[
+(C(X)\otimes D)\rtimes_rG
+ \cong (C(X)\rtimes_rG)\otimes D.
+\tag{7}
+\] This follows directly by comparing the regular representations on the corresponding tensor-product Hilbert spaces; no exactness of \(D\) is needed. Thus the resulting sequence is precisely the sequence testing exactness of \(B\).
+
+Restriction gives an affine homeomorphism \[
+T(B)\cong M_G(X)=K.
+\tag{8}
+\] Indeed, a tracial state restricts to an invariant probability measure on \(C(X)\). Conversely, an invariant probability \(\mu\) defines a trace \(\tau_\mu=\mu\circ E\), where \(E:B\to C(X)\) is the canonical conditional expectation; the trace identity is checked on finite Fourier sums using invariance.
+
+For uniqueness, fix \(g\ne e\). Freeness allows a finite open cover \(U_i\) of \(X\) with \(U_i\cap gU_i=\varnothing\). Choose nonnegative continuous \(h_i\), supported in \(U_i\), such that \(\sum_i h_i^2=1\). For any trace \(\tau\) and \(f\in C(X)\), \[
+\begin{aligned}
+\tau(fu_g)
+ &=\sum_i\tau(h_i^2fu_g)
+ =\sum_i\tau(h_ifu_gh_i)\\
+ &=\sum_i\tau(h_if\,\alpha_g(h_i)u_g)=0,
+\end{aligned}
+\tag{9}
+\] because the two supporting sets are disjoint. Thus every trace vanishes on nontrivial Fourier coefficients and is determined by its restriction to \(C(X)\). Continuity and compactness give the affine homeomorphism (8).
+
+Applying (7) to \(D=\mathcal W\) gives the canonical isomorphism \[
+(C(X)\otimes\mathcal W)\rtimes_rG
+ \cong B\otimes\mathcal W.
+\tag{10}
+\]
+
+\subsubsection{Identification of the canonical quotient map}\hypertarget{identification-of-the-canonical-quotient-map}{}\label{identification-of-the-canonical-quotient-map}
+
+The frozen minimal real-function-cone theorem gives the left side of (1), with the complete raw quotient: \[
+\Cu(C(X)\otimes\mathcal W)/G
+\cong D(K)
+\] when \(K\ne\varnothing\), and the binary quotient otherwise. The underlying concrete realization \[
+\Cu(C(X)\otimes\mathcal W)
+\cong\operatorname{Lsc}(X,[0,\infty])
+\] follows from Robert's theorem and the commutative rank realization.
+
+By (3), (8), and (10), the right side of (1) has the same model. To identify the maps, take a positive element \(a\in C(X)\otimes\mathcal W\otimes\mathcal K\), and let \[
+f_a(x)=d_{\tau_{\mathcal W}}(a(x)).
+\] For \(\mu\in K\), functional calculus and monotone convergence give \[
+d_{\tau_\mu\otimes\tau_{\mathcal W}}(a)
+ =\int_X d_{\tau_{\mathcal W}}(a(x))\,d\mu(x)
+ =\int_X f_a\,d\mu.
+\tag{11}
+\] For a positive contraction one may use the increasing powers \(a^{1/n}\); the traces on the stabilization are treated by their usual lower semicontinuous extension, and monotone convergence applies to the nonnegative fiberwise values.
+
+The inclusion into the crossed product is invariant on the Cuntz semigroup, because covariance is implemented by multiplier unitaries. It therefore factors through the completed dynamical quotient. Equation (11) identifies the factored map with the identity on the model \(D(K)\), proving (1) in the nonempty case. If \(K=\varnothing\), both sides are binary; the inclusion is injective as a C*-homomorphism, so it takes a nonzero positive element to a nonzero element, and its Cuntz class is nonzero. Thus the induced map is again the unique isomorphism.
+
+\subsubsection{A conditional noncommutative variant}\hypertarget{a-conditional-noncommutative-variant}{}\label{a-conditional-noncommutative-variant}
+
+The same reasoning applies to a separable simple unital exact \(A\) with an action of a countable exact group, provided \(A\rtimes_rG\) is simple and the restriction map \[
+T(A\rtimes_rG)\longrightarrow T(A)^G
+\tag{12}
+\] is an affine homeomorphism. After letting \(G\) act trivially on \(\mathcal W\), \[
+\Cu(A\otimes\mathcal W)/G
+\cong
+\Cu((A\rtimes_rG)\otimes\mathcal W).
+\tag{13}
+\] The pure-soft affine theorem computes the source as \(D(T(A)^G)\) when this simplex is nonempty, and as the binary semigroup otherwise; (3) and (12) compute the target. The normalized scale is preserved by the action induced from unital automorphisms of \(A\).
+
+Condition (12) is a genuine hypothesis here. This note does not claim it for all outer actions on arbitrary simple algebras. In the commutative free case, (9) proves the required trace uniqueness directly, while the source is computed by the minimal function-cone theorem.
+
+\subsubsection{Status and next checks}\hypertarget{status-and-next-checks}{}\label{status-and-next-checks}
+
+The proof is complete subject to independent audit of the natural rank identification (4) and its compatibility with (11). Each substantive external input has been read in its primary source, and the elementary exactness and trace-correspondence steps are supplied above. The canonical order embedding is closely related to the published BPWZ soft-embedding theorem; the raw completeness and surjectivity are obtained from the previously completed explicit quotient calculation and the known realification range.
+
+This result concerns the W-stabilized crossed product. It says nothing by itself about the unstabilized \(\Cu(C(X)\rtimes_rG)\), whose compact and nonsoft data can be substantially richer.
+
+\section{Arbitrary actions: the complete soft core and the nonminimal frontier}\hypertarget{result-arbitrary-actions-the-complete-soft-core-and-the-nonminimal-frontier}{}\label{result-arbitrary-actions-the-complete-soft-core-and-the-nonminimal-frontier}
+
+\textbf{Scope.} Direct scalar-action descent and rank retraction for arbitrary actions on Jiang--Su semimodules; identifies represented soft core and does not claim general nonminimal raw completeness.
+
+\textbf{Status (6 November 2026).} Mathematical proof recorded for future use; no new standalone theorem of categorical novelty is claimed. The completed dynamical quotient of a semimodule over a solid Cu-semiring should inherit its module structure by the standard tensor-product/colimit formalism. The argument below gives a direct proof and identifies exactly which completion points already have source representatives. It does not settle raw completeness for all nonminimal actions.
+
+\subsubsection{Setup and previously proved input}\hypertarget{setup-and-previously-proved-input}{}\label{setup-and-previously-proved-input}
+
+Let \(S\) satisfy the original almost algebraic order axiom and admit \(\mathrm{Cu}(\mathcal Z)\)-multiplication. Let an arbitrary group \(G\) act by Cu-automorphisms. No minimality is assumed. Put \(\rho(s)=1_{\mathrm s}s\), \(T=\rho(S)\), \(Q=\gamma(S/G)\), and let \(q:S\to Q\) be the canonical map.
+
+The soft core \(T\), with its intrinsic Cu structure, is a realified Cu-semigroup satisfying original almost algebraic order; its inclusion in \(S\) is a Cu-morphism. Every Cu-automorphism commutes with the canonical scalar action, hence preserves \(T\). These facts follow from Antoine--Perera--Thiel, arXiv:1410.0483v3, Sections 7.1 and 7.3, as detailed in our audited paper \href{../../dynamical-examples/minimal-jiang-su-raw-quotients/main.pdf}{\emph{Minimal actions on Jiang--Su semimodules and raw dynamical completeness}}.
+
+Our separately proved realified raw-completeness theorem applies without minimality: \[
+D=T/G=\gamma(T/G)\cong L(F(S)^G).
+\] Here \(F(T)\cong F(S)\) by restriction, with inverse \(\lambda\mapsto\lambda\rho\). The equality \(\lambda(\rho s)=\lambda(s)\) follows from \[
+\rho s\leq s\leq(1+\epsilon)\rho s,\qquad\epsilon>0.
+\] The inclusion \(T\to S\) induces a Cu-morphism \(\iota:D\to Q\). It is an order embedding: if \(\iota(d)\leq\iota(e)\), all functionals on \(Q\) give the corresponding inequality; the functional identification \(F(Q)\cong F(S)^G\) and the realified model of \(D\) imply \(d\leq e\). The same argument plus rapidly increasing approximation proves reflection of compact containment. Thus \(D\) is a Cu-subsemigroup of \(Q\).
+
+The inputs here are BPWZ's quotient/functionals formalism, Robert's realification theory, and the complete paired-witness proof in our realified paper. They must not be replaced by unproved cancellation in an ordinary group quotient.
+
+\subsubsection{The rank retraction on the completed quotient}\hypertarget{the-rank-retraction-on-the-completed-quotient}{}\label{the-rank-retraction-on-the-completed-quotient}
+
+For \(s\in S\), let \(r(s)\in D\) be the image of \(\rho s\). Suppose \[
+x=\sup_n q(s_n)
+\] is a rapidly increasing approximation by source images, as provided by Cu-completion. The \(s_n\) need not form an increasing sequence in \(S\), but the inequalities of their images imply \[
+r(s_n)\leq r(s_{n+1})
+\] because all invariant functionals compare them and \(D=L(F(S)^G)\). Define \[
+R(x)=\sup_n r(s_n)\quad\text{in }D.
+\] Every invariant functional takes the same value on \(R(x)\) and \(x\). Since the functionals determine order on \(D\), the definition is independent of the approximation. The same reasoning proves that \(R\) preserves order, addition, zero, and increasing suprema. It satisfies \[
+R\iota=\mathrm{id}_D,\qquad Rq=r,
+\qquad \iota R(x)\leq x\leq(1+\epsilon)\iota R(x)
+\quad(\epsilon>0).
+\] The final inequalities hold on source images and pass to their suprema. The map \(R\) generally does not preserve \(\ll\): even the identity action on \(\mathrm{Cu}(\mathcal Z)\) sends the compact unit to the noncompact soft unit.
+
+\subsubsection{Direct descent of the scalar action}\hypertarget{direct-descent-of-the-scalar-action}{}\label{direct-descent-of-the-scalar-action}
+
+Define a \(\mathrm{Cu}(\mathcal Z)\)-action on \(Q\) by repeated addition for compact scalars and \[
+t_{\mathrm s}\cdot x=\iota(tR(x))
+\] for positive soft scalars \(t\), with zero acting as zero. The module laws hold on source images by the source action and extend by increasing suprema. For example, a compact-plus-soft scalar addition is justified by approximating \(x\) by \(q(s_n)\) and using \[
+nq(s_n)+\iota(t r(s_n))
+=q(ns_n+t_{\mathrm s}s_n)
+=\iota((n+t)r(s_n)).
+\] Passing to the supremum proves the law for arbitrary \(x\); it is not a cancellation argument. Scalar order also follows either from the source formulas and suprema or directly from the two-sided rank inequalities above.
+
+To check joint compact containment, suppose \(\alpha'\ll\alpha\) in the scalar semiring and \(x'\ll x\) in \(Q\). The density of source images and rapid source approximation give \(u'\ll u\) in \(S\) with \[
+x'\leq q(u')\ll q(u)\leq x.
+\] Then source bimorphism continuity gives \[
+\alpha'x'\leq q(\alpha'u')\ll q(\alpha u)\leq\alpha x.
+\] The construction respects increasing suprema separately, so this is indeed a Cu-bimorphism. Its softification is exactly \(\iota R\).
+
+By the standard Cu(\(\mathcal Z\))-module characterization of soft elements (APT, Proposition 7.3.16 in the specified preprint numbering), the soft part of \(Q\) is therefore exactly \(\iota(D)\). Since \(D=T/G\) is raw-complete, every soft element of \(Q\) is \(q(t)\) for an actual \(t\in T\subseteq S\).
+
+Every compact element of \(Q\) also has a source representative, without any additional hypothesis: if a compact \(x\) is written as \(\sup_n q(s_n)\), then \(x\leq q(s_n)\leq x\) for some \(n\), hence \(x=q(s_n)\).
+
+\textbf{Consequence.} For every action on an original-(O5) Cu(\(\mathcal Z\))-semimodule, any missing raw-completion point is simultaneously \textbf{noncompact and nonsoft}. Both the full soft part and every compact element are already represented in the source.
+
+\subsubsection{Why this does not settle the nonminimal case}\hypertarget{why-this-does-not-settle-the-nonminimal-case}{}\label{why-this-does-not-settle-the-nonminimal-case}
+
+Without minimality, a noncompact element need not be soft. For the trivial action on \[
+S=\mathrm{Cu}(\mathcal Z)\oplus\mathrm{Cu}(\mathcal Z),
+\] the element \((1_{\mathrm c},1_{\mathrm s})\) is noncompact and differs from its softification. Therefore the key minimal-action lemma that every noncompact source element has a soft quotient image cannot extend verbatim.
+
+More locally, in \(\operatorname{Lsc}([0,1],\mathrm{Cu}(\mathcal Z))\), an element which is compact-unit-valued on \((0,1]\) and zero at \(0\) illustrates how compact values can live on a noncompact support. Such behavior is not captured by a global decomposition into one compact element plus one soft element. A proof for nonminimal actions must respect invariant ideals and support-local compact data.
+
+It is also not formal that completeness of an ideal and the corresponding quotient forces completeness of an arbitrary W-object. No such extension argument has been proved here. Attempts to construct incomplete abstract cone extensions did not establish the source Cu or almost-algebraic-order axioms and therefore yielded no valid counterexample.
+
+The explicit strict-positive-\(\mathbb Z^2\) flip example in finite quotient regularity counterexample shows a separate boundary: even for a minimal action on a very regular source, the complete quotient can lose original (O5). Consequently one cannot attempt a general nonminimal proof by assuming that quotient almost algebraic order is available merely because the quotient remains a Cu(\(\mathcal Z\))-module.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

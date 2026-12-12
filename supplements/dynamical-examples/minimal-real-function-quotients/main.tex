@@ -1,0 +1,627 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\LAff}{\operatorname{LAff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\W}{\mathcal W}
+\newcommand{\K}{\mathcal K}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Minimal actions on real function cones: dynamical Cuntz quotients}}
+\title{Minimal actions on real function cones:\\
+dynamical Cuntz quotients}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a minimal action of an arbitrary group on a nonempty compact
+metrizable space \(X\), we compute the raw dynamical quotient of
+\(\Lsc(X,[0,\infty])\).
+When invariant probability measures exist, integration identifies
+this quotient with the strictly positive lower semicontinuous
+affine functions on their simplex, together with zero.
+When no invariant probability exists, the quotient has two elements.
+In both cases the raw quotient is already a Cuntz semigroup.
+We give the exact compact-containment relation and a direct
+construction of representatives by increasing sums of positive
+continuous functions.
+The proof combines the published functional correspondence for
+dynamical quotients, comparison of soft elements, and positive
+affine realization.
+Robert's realification theorem identifies the source cone with
+\(\Cu(C(X)\otimes\W)\), where \(\W\) is the Razak--Jacelon algebra.
+No amenability or dimension restriction is imposed.
+\end{abstract}
+
+\section{The computation}
+
+Let \(X\) be a nonempty compact metrizable space and let a group
+\(G\) act on \(X\) by homeomorphisms.
+The induced action on
+\[
+S_X=\Lsc(X,[0,\infty])
+\]
+is \(gf=f\circ g^{-1}\). The order, addition and increasing
+suprema on \(S_X\) are pointwise.
+This is the usual real function \(\Cu\)-semigroup.
+For a compact convex set \(K\), write
+\[
+D(K)=\{0\}\sqcup\LAff(K)_{++},
+\]
+where \(\LAff(K)_{++}\) consists of the lower semicontinuous
+affine functions \(K\to(0,\infty]\).
+The zero is the zero function, and addition and order are
+pointwise. We write \(\Aff(K)_{++}\) for the finite-valued,
+continuous, strictly positive affine functions.
+
+The \emph{raw dynamical quotient} \(S_X/G\) is the
+\(\mathrm W\)-quotient of Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}, before applying their
+\(\Cu\)-completion functor \(\gamma\).
+Thus this quotient incorporates the additive and approximation
+relations; it is not merely the set of orbits.
+Let \(M_G(X)\) denote the invariant Borel probability measures.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Suppose \(G\curvearrowright X\) is minimal.
+If \(K=M_G(X)\ne\varnothing\), integration induces
+isomorphisms of \(\Cu\)-semigroups
+\[
+\boxed{
+ S_X/G\ \cong\ \gamma(S_X/G)\ \cong\ D(K),
+ \qquad
+ [f]\longmapsto
+ \left(\mu\longmapsto\int_X f\,d\mu\right).
+}
+\]
+Increasing suprema on \(D(K)\) are pointwise.
+For nonzero \(h,k\in D(K)\), its way-below relation is
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+ h\ll k
+ \quad\Longleftrightarrow\quad
+ h\le a<k\text{ pointwise for some }a\in\Aff(K)_{++}.
+\end{equation}
+Also \(0\ll k\) for every \(k\).
+In particular, \(D(K)\) has no nonzero compact elements.
+
+If \(M_G(X)=\varnothing\), then
+\[
+ S_X/G\ \cong\ \gamma(S_X/G)\ \cong\ \{0,\infty\},
+ \qquad \infty+\infty=\infty.
+\]
+The nonzero element in this latter case is compact.
+\end{theorem}
+
+The theorem gives the elements, equality, addition, order,
+increasing suprema and compact containment of the quotient.
+For a uniquely ergodic minimal action it reduces to
+\(S_X/G\cong[0,\infty]\), with quotient map integration
+against the unique invariant probability.
+There is no countability requirement on \(G\), and no
+amenability, freeness, small-boundary or covering-dimension
+hypothesis.
+
+The proof uses established general results rather than a new
+comparison theorem.
+The functional correspondence is
+\cite[Proposition 11.2]{BPWZ}, and the decisive soft comparison
+theorem is \cite[Theorem 5.3.12]{APT}.
+Positive affine realization belongs to the equivariant
+Cuntz--Pedersen framework; compare
+\cite[Section 3]{KKP}.
+We include the precise Banach-space version needed below,
+and use \cite[Lemma 5.3]{ABP} for increasing affine
+approximation. The contribution is the explicit raw-quotient
+computation and the accompanying completeness argument.
+We make no priority claim for the separate realization
+or comparison ingredients.
+
+\section{Division and comparison by functionals}
+
+Set
+\[
+P=S_X/G,\qquad T=\gamma(P),\qquad
+j:P\longrightarrow T,\qquad q:S_X\longrightarrow T.
+\]
+By \cite[Theorem 9.3 and Paragraph 10.2]{BPWZ}, \(j\)
+reflects order and the prescribed auxiliary relation,
+\(q\) is a \(\Cu\)-morphism, and every element of \(T\)
+is a supremum of a rapidly increasing sequence from
+\(q(S_X)\).
+Consequently, surjectivity of \(q\) identifies the raw
+quotient with \(T\), including its auxiliary relation.
+
+\begin{lemma}\hypertarget{lem:soft}{}\label{lem:soft}
+The semigroup \(T\) is unperforated and every element of
+\(T\) is soft.
+\end{lemma}
+
+\begin{proof}
+For \(n\ge1\), scalar division \(f\mapsto f/n\) is a
+\(\Cu\)-automorphism of \(S_X\) commuting with the action.
+The universal property induces a \(\Cu\)-automorphism
+\(D_n:T\to T\) with \(D_nq(f)=q(f/n)\).
+The identities \(nD_n=\id=D_nn\) hold on \(q(S_X)\),
+and hence on all of \(T\) by rapid density and preservation
+of suprema. Thus \(nx\le ny\) implies \(x\le y\).
+
+For \(f\in S_X\), put
+\[
+ f_n=(1-1/n)\min(f,n)\qquad(n\ge2).
+\]
+These increase to \(f\). If \(x'\ll q(f)\), then
+\(x'\le q(f_n)\) for some \(n\).
+Choose \(m\) with \((m+1)(1-1/n)\le m\).
+It follows that
+\[
+ (m+1)x'\le(m+1)q(f_n)\le m q(f),
+\]
+which is softness of \(q(f)\).
+
+For general \(t\in T\), choose
+\(t=\sup_kq(f_k)\) with \(q(f_k)\ll q(f_{k+1})\).
+Given \(t'\ll t\), there is \(k\) with
+\(t'\le q(f_k)\ll q(f_{k+1})\).
+Softness of the latter element gives
+\((m+1)t'\le m q(f_{k+1})\le mt\) for some \(m\).
+\end{proof}
+
+An unperforated positively ordered monoid is almost
+unperforated. Theorem 5.3.12 of \cite{APT} therefore gives
+\begin{equation}\hypertarget{eq:functional-order}{}\label{eq:functional-order}
+ x\le y
+ \quad\Longleftrightarrow\quad
+ \lambda(x)\le\lambda(y)\text{ for every }\lambda\in F(T).
+\end{equation}
+The cited theorem requires almost unperforation and
+softness of the left element.
+It does not require (O5); see also
+\cite[Remark 5.3.13]{APT}.
+
+\begin{lemma}\hypertarget{lem:functionals}{}\label{lem:functionals}
+If the action is minimal, every invariant functional on
+\(S_X\) is either zero, integration against a nonzero finite
+invariant positive measure, or the functional
+\[
+ \ell_\infty(f)=
+ \begin{cases}0,&f=0,\\ \infty,&f\ne0.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\ell\) be such a functional.
+If \(\ell(1)=0\), then \(\ell=0\), since
+\(f=\sup_n\min(f,n)\) and \(\min(f,n)\le n1\).
+
+Suppose \(0<\ell(1)<\infty\).
+The restriction to \(C(X,\R)_+\) is positively homogeneous:
+additivity first gives rational homogeneity, and monotonicity
+extends it to positive real scalars.
+Extending by differences yields a bounded positive linear
+functional on \(C(X,\R)\).
+By the Riesz representation theorem it is integration
+against a finite positive measure \(\nu\), which is invariant.
+Every \(f\in S_X\) is an increasing supremum of nonnegative
+continuous functions. Preservation of these suprema and
+monotone convergence show that \(\ell(f)=\int f\,d\nu\).
+
+Suppose \(\ell(1)=\infty\), and let \(f\ne0\).
+Choose a positive rational \(\varepsilon\) with
+\(U=\{f>\varepsilon\}\ne\varnothing\).
+Minimality and compactness provide \(g_1,\ldots,g_r\)
+with \(\bigcup_i g_iU=X\). Thus
+\(\varepsilon1\le\sum_i g_if\), and
+\[
+ \infty=\varepsilon\ell(1)\le r\ell(f).
+\]
+Hence \(\ell(f)=\infty\).
+Conversely, \(\ell_\infty\) is an invariant functional,
+as are integrals against finite invariant measures.
+\end{proof}
+
+By \cite[Proposition 11.2]{BPWZ}, restriction along \(q\)
+gives a bijection
+\begin{equation}\hypertarget{eq:restriction}{}\label{eq:restriction}
+ F(T)\ \cong\ F(S_X)^G.
+\end{equation}
+In particular, the extension of \(\ell_\infty\) proves
+that \(q(f)\ne0\) whenever \(f\ne0\).
+It is infinite on every nonzero element of \(T\),
+because such an element has a nonzero member of
+\(q(S_X)\) below it.
+
+If \(M_G(X)=\varnothing\), Lemma \ref{lem:functionals}
+and \eqref{eq:functional-order} identify every two nonzero
+elements of \(T\). Since \(q(1)\ne0\), \(T\) is the
+two-element semigroup and \(q\) is surjective.
+This proves the empty-measure case of the theorem.
+
+Assume henceforth that \(K=M_G(X)\ne\varnothing\).
+Every \(\mu\in K\) has full support, since its support is
+a nonempty closed invariant set.
+Let \(\lambda_\mu\in F(T)\) be the extension of integration.
+The map
+\begin{equation}\hypertarget{eq:Phi}{}\label{eq:Phi}
+ \Phi:T\longrightarrow D(K),\qquad
+ \Phi(t)(\mu)=\lambda_\mu(t)
+\end{equation}
+reflects order by
+\eqref{eq:functional-order} and \eqref{eq:restriction}.
+Its values are indeed in \(D(K)\).
+To see this, write \(t=\sup q(f_k)\) with a rapid image
+sequence. Each function \(\mu\mapsto\int f_k\,d\mu\)
+is lower semicontinuous and affine, by continuous
+approximation and monotone convergence.
+Their pointwise increasing supremum has the same properties.
+For nonzero \(t\), some nonzero \(q(f_k)\) lies below it,
+so full support makes \(\Phi(t)\) strictly positive.
+
+\section{The simplex and positive affine realization}
+
+The set \(K\) is compact metrizable in the weak-star topology.
+It is a Choquet simplex even for the possibly uncountable
+group considered here.
+Indeed, \(\operatorname{Homeo}(X)\), with uniform convergence
+of maps and inverses, is second countable.
+Choose a countable dense subset of the image of \(G\),
+and let \(H\) be the subgroup generated by corresponding
+elements of \(G\).
+Continuity of pushforward under uniform convergence gives
+\[
+ M_H(X)=M_G(X).
+\]
+The usual ergodic-decomposition theorem for countable group
+actions then gives the simplex assertion; see
+\cite[Section 2]{KKP}.
+This reduction also preserves orbit closures.
+It is used for affine approximation, not as a restriction
+on the original dynamical quotient.
+
+\begin{lemma}\hypertarget{lem:affine}{}\label{lem:affine}
+The map
+\[
+ R:C(X,\R)\longrightarrow\Aff(K),\qquad
+ Rf(\mu)=\int_Xf\,d\mu,
+\]
+is onto. If \(a\in\Aff(K)_{++}\), there is
+\(v\in C(X,(0,\infty))\) such that \(Rv=a\).
+\end{lemma}
+
+\begin{proof}
+Let \(E=C(X,\R)\) and
+\[
+ B=\overline{\operatorname{span}}\{f-gf:f\in E,\ g\in G\},
+\]
+where the closure is in uniform norm.
+The annihilator \(B^\perp\subset E^*\) consists precisely of
+the invariant finite signed measures.
+Their Jordan parts remain invariant, since pushforward by
+a homeomorphism preserves Jordan decomposition.
+The quotient-norm formula therefore gives
+\begin{align}
+ \|f+B\|_{E/B}
+ &=\sup_{\substack{\nu\in B^\perp\\\|\nu\|\le1}}
+       \left|\int_Xf\,d\nu\right|\notag\\
+ &=\sup_{\mu\in K}\left|\int_Xf\,d\mu\right|.\hypertarget{eq:norm}{}\label{eq:norm}
+\end{align}
+For the second equality, write \(\nu=\nu^+-\nu^-\),
+normalize either nonzero Jordan part to an element of \(K\),
+and use \(\nu^+(X)+\nu^-(X)\le1\).
+The reverse inequality follows by taking \(\nu=\mu\).
+It also follows that \(\ker R=B\).
+Thus the range of \(R\) is closed in \(\Aff(K)\).
+
+We recall the short affine Stone--Weierstrass argument
+for density. Suppose a bounded linear functional on
+\(\Aff(K)\) annihilates \(R(E)\).
+Extend it to \(C(K,\R)\) and represent it by a finite
+signed measure \(\rho\).
+Constants belong to \(R(E)\), so the two Jordan parts of
+\(\rho\) have equal mass.
+If this mass is nonzero, form their barycenters
+\(\mu_+,\mu_-\in K\).
+Annihilation of \(R(E)\) gives
+\(\int f\,d\mu_+=\int f\,d\mu_-\) for every \(f\in E\),
+so \(\mu_+=\mu_-\).
+The barycenter identity for continuous affine functions
+then shows that the original functional was zero.
+Hahn--Banach proves density, and closedness proves
+surjectivity.
+
+Let \(a\in\Aff(K)_{++}\) and choose \(f\) with \(Rf=a\).
+If \(f+B\) were disjoint from the open positive cone
+\(E_{++}=C(X,(0,\infty))\), separation of this affine
+subspace and open convex cone would give a nonzero bounded
+linear functional \(\psi\) on \(E\), vanishing on \(B\),
+nonnegative on \(E_+\), and satisfying \(\psi(f)\le0\).
+The zero separating level follows from positive scaling
+of the cone and the presence of arbitrarily small
+positive constants.
+But \(\psi\) is a nonzero finite positive invariant measure.
+After normalization, it gives \(\mu\in K\), and
+\[
+ 0\ge\psi(f)=\psi(1)a(\mu)>0,
+\]
+a contradiction.
+Thus some \(v\in f+B\) is strictly positive, as required.
+\end{proof}
+
+This lemma is a version of known positive affine realization.
+The equivariant Cuntz--Pedersen mechanism is developed in
+\cite[Section 3]{KKP}, particularly Lemma 3.5 and the proof
+of Theorem 3.7.
+The latter theorem is formulated for a Bauer extreme
+boundary, but its proof first treats a strictly positive
+continuous affine function on the invariant simplex.
+The proof above records the version needed here without
+a Bauer assumption.
+No cancellation in an algebraic orbit monoid is inferred
+from the vector-space quotient \(E/B\).
+
+\section{Increasing lifts and compact containment}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Only the nonempty-measure case remains.
+Given \(h\in\LAff(K)_{++}\),
+\cite[Lemma 5.3]{ABP} provides
+\(a_n\in\Aff(K)_{++}\) such that
+\[
+ a_n<a_{n+1}\quad\text{pointwise},\qquad
+ h=\sup_na_n.
+\]
+Each difference \(a_n-a_{n-1}\), for \(n\ge2\), is
+continuous and strictly positive.
+By Lemma \ref{lem:affine}, choose positive continuous
+functions \(v_n\) on \(X\) with
+\[
+ Rv_1=a_1,\qquad Rv_n=a_n-a_{n-1}\quad(n\ge2).
+\]
+The functions \(f_n=\sum_{i=1}^nv_i\) increase pointwise,
+and their supremum \(f\) is lower semicontinuous.
+Monotone convergence gives
+\[
+ \int_Xf\,d\mu=\sup_na_n(\mu)=h(\mu)
+ \qquad(\mu\in K).
+\]
+Thus \(\Phi(q(S_X))=D(K)\).
+
+Since \(\Phi\) reflects order, it is injective.
+For any \(t\in T\), apply the preceding construction to
+\(\Phi(t)\) to obtain \(f\) with
+\(\Phi(q(f))=\Phi(t)\); the zero case uses \(f=0\).
+Then \(q(f)=t\). This proves surjectivity of \(q\), so the
+raw quotient is already \(T\).
+It also proves that \(\Phi\) is an ordered monoid
+isomorphism onto \(D(K)\).
+
+Increasing suprema on \(D(K)\) are pointwise.
+Consequently the order isomorphism preserves suprema,
+and transports the intrinsic way-below relation.
+To compute that relation, approximate nonzero \(k\) by
+strictly increasing continuous affine functions as above.
+If \(h\ll k\), then \(h\le a_n<k\) for one approximant.
+Conversely suppose \(h\le a<k\), with \(a\) continuous,
+and \(k\le\sup_j k_j\) for an increasing sequence in
+\(D(K)\).
+The open sets \(\{\mu:a(\mu)<k_j(\mu)\}\) cover compact
+\(K\); one index covers all of \(K\).
+Hence \(h\le k_j\), proving \eqref{eq:waybelow}.
+The assertions about zero and compact elements follow.
+\end{proof}
+
+The proof also explains why a potential shortcut is
+insufficient. Separation from the coboundary subspace
+computes positivity in a vector-space quotient; it does
+not by itself remove a common summand in an algebraic
+orbit comparison.
+Here order is established independently through softness
+and \cite[Theorem 5.3.12]{APT}.
+The separation argument is used only to construct positive
+representatives.
+
+\section{Razak--Jacelon realizations}
+
+The real function cone has a concrete C*-algebra realization.
+We give the details to specify that no dimension restriction
+is being suppressed.
+
+\begin{proposition}\hypertarget{prop:realization}{}\label{prop:realization}
+For every second countable locally compact Hausdorff
+space \(Y\), there is a natural \(\Cu\)-isomorphism
+\[
+ \Cu(C_0(Y)\otimes\W)
+ \cong\Lsc(Y,[0,\infty]).
+\]
+It is equivariant for actions through homeomorphisms of \(Y\).
+\end{proposition}
+
+\begin{proof}
+Robert's realification theorem gives
+\[
+ \Cu(A\otimes\W)\cong\Cu(A)_{\R}
+ \qquad\text{for every }A;
+\]
+see \cite[Theorem 5.1.2]{Robert}.
+His notation \(\mathcal R\) denotes the same
+Razak--Jacelon algebra.
+We identify the realification of \(S=\Cu(C_0(Y))\).
+
+For \(a\in C_0(Y,\K)_+\), put
+\(r_a(y)=\rank(a(y))\in\overline{\N}\).
+The trace--functional correspondence
+\cite[Proposition 4.2 and Theorem 4.4]{ERS}
+shows that all functionals on \(S\) are integration of
+these rank functions against positive, possibly extended,
+measures.
+The non-densely-finite traces are included.
+More explicitly, a trace whose ideal of finiteness is
+\(C_0(U)\) is a Radon integral on \(U\), extended to infinity
+outside that ideal; see the paragraph preceding
+\cite[Proposition 3.10]{ERS}.
+Its dimension functional on \(a\) is the rank integral on
+\(U\) if \(a\) vanishes off \(U\), and is infinite otherwise.
+Thus pointwise comparison of rank functions determines
+comparison against every functional.
+The converse is detected by point evaluations.
+
+By definition, \(S_{\R}\) is the increasing-supremum
+closure of nonnegative rational combinations of the
+evaluation functions \(\widehat{[a]}\) on \(F(S)\).
+The preceding integral formula identifies each such
+element with a lower semicontinuous real-valued rank
+function on \(Y\).
+Monotone convergence, including the ideal-of-finiteness
+description, shows that this identification is injective
+and reflects order.
+
+Every lower semicontinuous
+\(r:Y\to\overline{\N}\) occurs as a rank function.
+For \(U_k=\{r\ge k\}\), choose
+\(a_k\in C_0(Y)_+\) positive exactly on \(U_k\) and with
+\(\|a_k\|\le2^{-k}\).
+The cozero functions exist by second countability and
+local compactness.
+Then
+\[
+ a=\operatorname{diag}(a_1,a_2,\ldots)
+ \in C_0(Y,\K)_+
+\]
+has rank \(r\).
+Finally, for \(h\in\Lsc(Y,[0,\infty])\), define
+\[
+ r_n=\sum_{k=1}^{n2^n}1_{\{h>k2^{-n}\}},
+ \qquad h_n=2^{-n}r_n.
+\]
+These rational multiples of integer rank functions
+increase pointwise to \(h\).
+Hence all of \(\Lsc(Y,[0,\infty])\) occurs in \(S_{\R}\).
+
+The resulting ordered monoid isomorphism preserves
+increasing suprema, and is therefore a \(\Cu\)-isomorphism.
+All rank and integral constructions are natural for
+homeomorphisms, proving the equivariance assertion.
+\end{proof}
+
+This realization is a consequence of published
+realification theory, not a new C*-algebra classification
+result. In particular, the theorem can be restated for
+the following concrete dynamical systems.
+
+\begin{corollary}
+Let \(G\curvearrowright X\) satisfy the hypotheses of
+Theorem \ref{thm:main}, and act on \(C(X)\otimes\W\)
+through the first tensor factor.
+Then the raw quotient of its Cuntz semigroup is complete.
+If \(K=M_G(X)\ne\varnothing\), it is
+\[
+ \Cu(C(X)\otimes\W)/G\cong D(K);
+\]
+if \(K=\varnothing\), it is \(\{0,\infty\}\).
+\end{corollary}
+
+\section{Scope}
+
+The real scalar structure is essential in this proof.
+It supplies division in the completion and makes every
+element soft, permitting functional comparison.
+The result does not compute the integer-valued type
+semigroup or establish comparison of open sets.
+Likewise, no general identification with
+\(\Cu((C(X)\otimes\W)\rtimes G)\) is made here.
+An identification with a crossed-product Cuntz semigroup
+requires an additional argument about that C*-algebra.
+
+The present proof computes the specified real function cones
+under minimality, including their exact semigroup structure.
+The general nonalgebraic (O5) setting has a different outcome:
+the interval tensor-flip construction in \cite{IntervalCompletion}
+gives an incomplete raw quotient for an outer involution on
+a unital separable nuclear stably finite Jiang--Su stable
+$C^*$-algebra. That example does not satisfy the hypotheses
+of the real-function-cone theorem proved here.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{ABP}
+R.~Antoine, J.~Bosa and F.~Perera,
+\emph{Completions of monoids with applications to the Cuntz
+semigroup}, Internat. J. Math. \textbf{22} (2011), 837--861.
+\href{https://doi.org/10.1142/S0129167X11007057}
+{doi:10.1142/S0129167X11007057}.
+
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Tensor products and regularity properties of Cuntz
+semigroups}, Mem. Amer. Math. Soc. \textbf{251} (2018),
+no.~1199.
+\href{https://doi.org/10.1090/memo/1199}
+{doi:10.1090/memo/1199}.
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients
+of Cuntz semigroups}, Linear Algebra Appl. \textbf{725}
+(2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a
+C*-algebra}, Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}
+{doi:10.1353/ajm.2011.0027}.
+
+\bibitem{KKP}
+D.~Kerr, G.~Kopsacheilis and S.~Petrakos,
+\emph{Bauer simplices and the small boundary property},
+J. Funct. Anal. (2025), article 110619.
+\href{https://doi.org/10.1016/j.jfa.2024.110619}
+{doi:10.1016/j.jfa.2024.110619}.
+The cited numbering agrees with
+\href{https://arxiv.org/abs/2404.04634v2}{arXiv:2404.04634v2}.
+
+\bibitem{Robert}
+L.~Robert, \emph{The cone of functionals on the Cuntz
+semigroup}, Math. Scand. \textbf{113} (2013), 161--186.
+\href{https://doi.org/10.7146/math.scand.a-15568}
+{doi:10.7146/math.scand.a-15568}.
+
+
+\bibitem{IntervalCompletion}
+\emph{Completing a pointwise tensor-flip Cuntz quotient},
+companion manuscript in this collection.
+\href{../interval-flip-dynamical-completion/main.pdf\#nameddest=thm:main}{The completed interval quotient and the missing raw supremum}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

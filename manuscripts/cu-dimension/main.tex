@@ -1,0 +1,1066 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras},pdfsubject={Two-colour refinement, exact almost divisibility, and the nonregular finite-CW first-type class}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Her}{\operatorname{Her}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\RR}{\operatorname{RR}}
+\newcommand{\triv}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Covering dimension one for the Cuntz semigroups\\of Toms and Villadsen algebras\\
+\large Two-colour refinement and exact almost divisibility}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a two-colour refinement theorem for the Cuntz semigroup of an
+ordinary diagonal homogeneous limit with growing multiplicities and
+the scalar-point property. Its full Cuntz covering dimension is at most
+one, while its soft subsemigroup has dimension zero. For simple unital
+systems the full dimension is zero precisely in real rank zero.
+In ordinary first-type systems with compact Hausdorff seed this is
+equivalent to the seed being zero-dimensional or every total surviving
+coordinate fraction vanishing. Otherwise the dimension is one,
+including the positive-coordinate Toms cube systems. The proof separates
+a row of orthogonal spectral pieces from narrow transition bands paid
+for by small scalar projections. Total coordinate multiplicity in the
+dimension criterion is distinguished from the number of independent
+coordinates used in geometric comparison obstructions.
+\end{abstract}
+
+\section{Statement and hypotheses}
+
+Let
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ A=\varinjlim(A_i,\phi_{i,j}),\qquad
+ A_i=M_{r_i}(C(X_i)),
+\end{equation}
+where each $X_i$ is compact metrizable.  Assume the connecting maps are
+unital, injective and diagonal: after the fixed block identifications,
+\[
+ \phi_{i,j}(f)=\operatorname{diag}
+ (f\circ\lambda_1,\ldots,f\circ\lambda_{M_{i,j}}),
+ \qquad M_{i,j}=r_j/r_i.
+\]
+The eigenvalue maps are ordinary continuous maps; there are no bundle
+twists in the multiplicity spaces.  We require
+\begin{equation}\hypertarget{eq:growth}{}\label{eq:growth}
+ M_{i,j}\longrightarrow\infty\quad(j\to\infty)
+ \quad\text{for every fixed }i.
+\end{equation}
+
+We also impose a precise point-evaluation condition.  For every nonzero
+$a\in M_n(A_i)_+$, there is a later stage at which one constant eigenvalue
+block of $\phi_{i,j}(a)$ is nonzero.  We call this the
+\emph{scalar-point property}.  Such a block contains a nonzero constant
+finite-rank projection in its hereditary subalgebra.  The property is
+verified for the usual simple first-type coordinate-and-point systems
+in Proposition~\ref{prop:point}.  It is not being assumed automatically
+for arbitrary systems with unrestricted diagonal eigenvalue maps.
+
+We use covering dimension in the sense of Thiel--Vilalta
+\hyperref[ref:TV]{[TV]}, Definition~3.1.  Thus $\dim S\leq1$ means
+that every finite test
+\begin{equation}\hypertarget{eq:dimension-test}{}\label{eq:dimension-test}
+ x'\ll x\ll y_1+\cdots+y_m
+\end{equation}
+admits $z_{j,0},z_{j,1}\in S$ satisfying
+\begin{equation}\hypertarget{eq:dimension-goal}{}\label{eq:dimension-goal}
+ z_{j,k}\ll y_j,\qquad
+ x'\ll\sum_{j,k}z_{j,k},\qquad
+ \sum_jz_{j,k}\ll x\quad(k=0,1).
+\end{equation}
+
+\begin{theorem}\hypertarget{thm:upper}{}\label{thm:upper}
+An inductive limit satisfying~\eqref{eq:system},
+\eqref{eq:growth} and the scalar-point property has
+\[
+ \dim\Cu(A)\leq1.
+\]
+\end{theorem}
+
+
+\begin{lemma}[Stable rank under the scalar-point hypothesis]\hypertarget{lem:scalar-point-sr1}{}\label{lem:scalar-point-sr1}
+Let a simple unital diagonal limit have compact metrizable stage spectra,
+injective ordinary diagonal maps, growing fixed-stage multiplicities,
+and the scalar-point property: every nonzero positive stage element
+eventually has a nonzero constant eigenvalue block. Then the limit has
+stable rank one, without a connectedness hypothesis on the spectra.
+\end{lemma}
+\begin{proof}
+Fix a stage element $a$ and $\varepsilon>0$. An invertible $a$ remains
+invertible. Otherwise choose a point $x_0$ where $a(x_0)$ is singular
+and an open neighborhood $U$ on which
+$\|a(x)-a(x_0)\|<\varepsilon/3$. A scalar bump supported in $U$
+and the scalar-point property provide a later constant eigenvalue
+block $a(z)$ with $z\in U$. Replacing that block by $a(x_0)$ changes
+the norm by less than $\varepsilon/3$. Constant left and right
+unitaries put it into a form with a literal zero row and column.
+Thus the image is close, up to those unitaries, to
+$d=\operatorname{diag}(0,b)$, where $b$ has size $r_j-1$.
+
+Choose a later multiplicity $Q=r_l/r_j>r_j-1$. After a permutation,
+the image of $d$ has a zero block of size $Q$ and residual diagonal
+blocks of size at most $r_j-1$. For any such matrix
+$D=\operatorname{diag}(0_K,B_1,\ldots,B_t)$, a cyclic row permutation
+$P$ moving rows $K+1,K+2,\ldots$ to the front makes $PD$ strictly
+upper triangular. Indeed an entry in a residual block has new row
+$r-K$ and column $c$ with $c-(r-K)\ge1$, since the block size is
+at most $K$. Hence $PD$ is nilpotent and $PD+\delta1$ is invertible
+for every nonzero scalar $\delta$. Equivalently $D+\delta P^*$ is
+invertible and tends to $D$. Take $|\delta|<\varepsilon/3$ and undo
+the unitaries and permutations. Invertibles are dense in the limit.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:dichotomy}{}\label{cor:dichotomy}
+Suppose, in addition, that $A$ is simple.  Then
+\[
+ \dim\Cu(A)=
+ \begin{cases}
+ 0,&\RR(A)=0,\\
+ 1,&\RR(A)\ne0.
+ \end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+Lemma~\ref{lem:scalar-point-sr1} gives stable rank one under the
+stated scalar-point and multiplicity hypotheses, without imposing
+connectedness on the spectra.
+Thiel--Vilalta~\hyperref[ref:TV]{[TV]}, Theorem~5.7, says that for
+a unital algebra of stable rank one, $\dim\Cu(A)=0$ exactly when
+$\RR(A)=0$.  Apply Theorem~\ref{thm:upper}.
+\end{proof}
+
+The upper bound uses neither stable rank one nor a positive surviving
+coordinate fraction.  The relevant structure is diagonal amplification
+together with small scalar projections in hereditary subalgebras.
+Section~\ref{sec:cubes} verifies the lower bound for the nonregular cube
+systems and for every simple infinite-dimensional non-$\mathcal Z$-stable
+first-type algebra with a finite-CW seed.
+
+\section{Norm-controlled hereditary transport}
+
+We first record a perturbation fact that keeps the nonzero functional
+calculus while moving a positive element into an exact hereditary
+subalgebra.  This will prevent small spectral bands from being lost
+during the refinement construction.
+
+\begin{lemma}\hypertarget{lem:transport}{}\label{lem:transport}
+For each $L>0$ there is a modulus $\omega_L(\nu)\to0$ as
+$\nu\downarrow0$ with the following property.  In any C*-algebra, let
+$B\geq0$, $\|B\|\leq L$, $T=T^*$ and $\|T-B\|<\nu$.  Put
+$D=(T-2\nu)_+$.  There is an element $x$ such that
+\begin{equation}\hypertarget{eq:transport}{}\label{eq:transport}
+ x^*x=D,\qquad C:=xx^*\in\Her(B),\qquad
+ \|C-B\|\leq\omega_L(\nu).
+\end{equation}
+For every positive continuous scalar function $f$ with $f(0)=0$,
+$[f(C)]=[f(D)]$ in the Cuntz semigroup.
+\end{lemma}
+
+\begin{proof}
+Set $c=B^{1/2}D^{1/2}$, and take its polar decomposition $c=v|c|$
+in the bidual.  Since $B\geq T-\nu$, functional calculus gives
+\begin{equation}\hypertarget{eq:polar-domination}{}\label{eq:polar-domination}
+ |c|^2=D^{1/2}BD^{1/2}
+ \geq D^{1/2}(T-\nu)D^{1/2}
+ =D^2+\nu D\geq\nu D.
+\end{equation}
+The support projections of $|c|$ and $D$ therefore agree.
+
+The element $x=vD^{1/2}$ belongs to the original algebra.  To verify
+this, choose continuous cutoffs $e_\delta$ equal to zero on
+$[0,\delta]$ and one on $[2\delta,\infty)$.  Then
+$ve_\delta(|c|)D^{1/2}$ belongs to the algebra, and
+\eqref{eq:polar-domination} gives
+\[
+ \|(1-e_\delta(|c|))D^{1/2}\|^2
+ \leq\nu^{-1}
+ \|(1-e_\delta(|c|))|c|^2(1-e_\delta(|c|))\|
+ \leq4\delta^2/\nu.
+\]
+These elements converge to $x$.  They lie in the closed right ideal
+generated by $B^{1/2}$, so $xx^*\in\Her(B)$, while $x^*x=D$.
+
+It remains to obtain uniform norm control.  We have
+$\|D-B\|\leq3\nu$.  On norm-bounded sets, it follows that
+$c-D\to0$ and $|c|-D\to0$ uniformly.  The polar-root map
+\[
+ F(c)=v|c|^{1/2}
+\]
+is uniformly norm-continuous on bounded sets.  Indeed,
+\[
+ F_\delta(c)=c(|c|+\delta)^{-1/2}
+\]
+is uniformly continuous there by continuous functional calculus, and
+$\|F_\delta(c)-F(c)\|\leq\sqrt\delta$ uniformly.  Hence
+\[
+ \|x-D^{1/2}\|
+ \leq\|D^{1/2}-|c|^{1/2}\|+\|F(c)-F(D)\|
+ \longrightarrow0
+\]
+uniformly as $\nu\to0$.  This proves the norm estimate in
+\eqref{eq:transport}.  Finally, the two square products of $x$ have
+equivalent positive functional-calculus classes for every function
+vanishing at zero.  Equivalently, use $C=vDv^*$ and spectral-cutoff
+approximation inside the support of $D$.
+\end{proof}
+
+\section{A commutator perturbation with small spectral bands}
+
+The next lemma is independent of the dimension of the underlying space.
+Its fixed generator bound, rather than a bound on fibre rank alone,
+will allow the transition pieces to fit inside one scalar projection.
+
+\begin{lemma}\hypertarget{lem:bands}{}\label{lem:bands}
+Let $T_0=\operatorname{diag}(t_1,\ldots,t_M)$ be a continuous
+selfadjoint matrix field with blocks of size $r$.  For every norm
+tolerance there is a selfadjoint perturbation $T$ within that tolerance
+and a number $w_0>0$ such that
+\begin{equation}\hypertarget{eq:band-comparison}{}\label{eq:band-comparison}
+ [g(T)]\leq[\triv_r]
+\end{equation}
+for every positive continuous function $g$ supported in an interval of
+radius $w_0$.  The interval centre is arbitrary, and $\triv_r$ is the
+constant rank-$r$ projection in a stabilization of the same matrix
+field algebra.
+\end{lemma}
+
+\begin{proof}
+The case $M=1$ is immediate, so suppose $M\geq2$.  Choose distinct real
+numbers $\lambda_1,\ldots,\lambda_M$, and set
+\[
+ H=\operatorname{diag}(\lambda_1\triv_r,\ldots,\lambda_M\triv_r),
+ \qquad S=(\triv_r,\ldots,\triv_r)^T.
+\]
+Retain the diagonal of $T_0$ and put
+\begin{equation}\hypertarget{eq:off-diagonal}{}\label{eq:off-diagonal}
+ T_{jk}=\frac{i\kappa}{\lambda_j-\lambda_k}\triv_r
+ \qquad(j\ne k).
+\end{equation}
+This defines a selfadjoint field.  Choosing $\kappa>0$ sufficiently
+small makes the perturbation as small as required.  There is an exact
+identity
+\begin{equation}\hypertarget{eq:commutator}{}\label{eq:commutator}
+ -i[H,T]=\kappa(SS^*-\triv_{Mr}).
+\end{equation}
+
+At a point of the base space, let $P$ be the spectral projection of
+$T$ onto an interval of radius $w$ centred at $\mu$.  Since $P$ commutes
+with $T$,
+\[
+ \|P[H,T]P\|
+ =\|[PHP,P(T-\mu)P]\|
+ \leq2w\|H\|.
+\]
+Choose $w_0<\kappa/(4\|H\|)$.  Equation~\eqref{eq:commutator}
+then yields $PSS^*P\geq\tfrac12P$ for each such interval of radius
+$w_0$.  Multiplying by $g(T)$ on both sides gives the continuous-field
+inequality
+\[
+ g(T)SS^*g(T)\geq\tfrac12g(T)^2.
+\]
+No continuity of the spectral projection $P$ is needed here.  With
+$z=S^*g(T)$, it follows that
+\[
+ [g(T)]=[g(T)^2]\leq[z^*z]=[zz^*]\leq[\triv_r].
+\]
+The last comparison takes place in the fixed rank-$r$ matrix corner.
+\end{proof}
+
+The permitted width can shrink with $M$ and with the prescribed
+perturbation tolerance.  A Cu refinement concerns a fixed finite test,
+so no uniform lower bound on this width is required.
+
+We call a projection class \emph{scalar} if it is represented by a
+constant finite-rank projection at a stage.  Its normalized rank is its
+matrix rank divided by the corresponding $r_i$.  Such classes are
+ordered by normalized rank: a comparison is realized by constant
+projections at a common later stage.
+
+\begin{lemma}\hypertarget{lem:regularization}{}\label{lem:regularization}
+Let $B\in M_n(A)_+$, let $p$ be a nonzero scalar projection class, and
+let $\rho,\mu>0$.  There are $C\in\Her(B)_+$ and $0<w<\mu/4$ with
+\begin{equation}\hypertarget{eq:regularization}{}\label{eq:regularization}
+ \|C-B\|<\rho,\qquad [f(C)]\leq p
+\end{equation}
+for every positive continuous function $f$ supported in
+$(\mu-2w,\mu+2w)$.
+\end{lemma}
+
+\begin{proof}
+Choose $\nu>0$ small enough that Lemma~\ref{lem:transport} gives norm
+error less than $\rho$ under a fixed bound for $\|B\|$.  Approximate
+$B$ within $\nu/2$ by a positive element $b\in M_n(A_i)$.  At a
+sufficiently late stage $j$, its image is block diagonal with block
+size $nr_i$.  By~\eqref{eq:growth}, we can choose $j$ such that the
+constant rank-$nr_i$ projection at stage $j$ is below $p$: its normalized
+rank is $nr_i/r_j$, which tends to zero for fixed $i$.
+
+Apply Lemma~\ref{lem:bands} to this image with norm error less than
+$\nu/2$.  The resulting selfadjoint $T$ satisfies $\|T-B\|<\nu$.
+Transport $(T-2\nu)_+$ to $C\in\Her(B)$ by
+Lemma~\ref{lem:transport}.  Choose $w<\mu/4$ with $2w$ smaller than
+the permitted band radius for $T$.  If $f$ is as stated, then
+$t\mapsto f((t-2\nu)_+)$ is supported in the interval of radius $2w$
+centred at $\mu+2\nu$.  Lemma~\ref{lem:bands} and transport of
+functional calculus give~\eqref{eq:regularization}.
+\end{proof}
+
+Each application of Lemma~\ref{lem:regularization} may use a fresh
+stage and a later amplification.  Previously constructed elements will
+not be perturbed in the argument below.
+
+\section{Preparing a finite cover}
+
+We now prove Theorem~\ref{thm:upper}.  Fix a test
+\eqref{eq:dimension-test}.  If $x'=0$, all refinement elements can be
+zero, so assume $x'\ne0$.
+
+Continuity of the Cuntz semigroup for inductive limits
+\hyperref[ref:CEI]{[CEI]} gives a positive contraction $a$ in a finite
+matrix algebra over a stage such that
+\begin{equation}\hypertarget{eq:source}{}\label{eq:source}
+ x'\ll[a]\ll x.
+\end{equation}
+To spell out the compact case as well, first choose two intermediate
+way-below elements between $x'$ and $x$.  An inductive-limit stage
+element can be chosen above the first and below the second, and a
+spectral cutoff gives a finite-matrix representative.  If $x$ is
+compact, the same compact-containment interpolation applies; it does
+not require $x$ to be soft or a strict order inequality $[a]<x$.
+Choose $0<\epsilon<1$ such that
+\begin{equation}\hypertarget{eq:strict-cutoff}{}\label{eq:strict-cutoff}
+ x'\ll[(a-\epsilon)_+].
+\end{equation}
+Indeed, first dominate $x'$ by one cutoff of $a$, then use a slightly
+smaller cutoff to obtain the strict compact containment.
+
+Choose $y'_j\ll y_j$ with $[a]\leq\sum_jy'_j$, and represent $y'_j$
+by positive elements $b_j$.  For every prescribed $\eta>0$, there are
+positive elements $a_1,\ldots,a_m\in\Her(a)\subseteq M_n(A)$ with
+\begin{equation}\hypertarget{eq:cover-approx}{}\label{eq:cover-approx}
+ \left\|a-\sum_ja_j\right\|<\eta,
+ \qquad [a_j]\leq y'_j.
+\end{equation}
+Here is a direct construction that preserves the individual chart
+comparisons.  Cuntz comparison with $\operatorname{diag}(b_j)$ gives
+$a\approx\sum_jr_j^*b_jr_j$.  Taking the right-hand corners of the
+witnesses makes the summands lie in the fixed matrix algebra containing
+$a$.  Compress each summand on both sides by a continuous approximate-unit
+cutoff $e(a)$, with $e(0)=0$, chosen so that $e(a)ae(a)$ is close to
+$a$.  The resulting summands lie in $\Her(a)$, are still Cuntz below
+their respective $b_j$, and satisfy~\eqref{eq:cover-approx}.
+
+The scalar-point property gives a nonzero scalar projection class
+$q\leq[a]$.  Choose a nonzero scalar projection class $p$ sufficiently
+small that
+\begin{equation}\hypertarget{eq:buffer}{}\label{eq:buffer}
+ mp\leq q.
+\end{equation}
+Such a choice exists because the matrix sizes tend to infinity.
+The two classes are fixed before the iteration starts.
+
+\section{Two refinement rows}
+
+Choose $\eta,\mu,\rho>0$ so that
+\begin{equation}\hypertarget{eq:parameters}{}\label{eq:parameters}
+ \eta+m(5\mu/4+\rho)<\epsilon^2/16,
+\end{equation}
+and arrange~\eqref{eq:cover-approx} for this $\eta$.  Set $R_0=1$ in
+$M_n(A)$.  At step $j$, put
+\[
+ B_j=R_{j-1}a_jR_{j-1}^*.
+\]
+Apply Lemma~\ref{lem:regularization} to obtain
+\[
+ C_j\in\Her(B_j)_+,
+ \qquad\|C_j-B_j\|<\rho,
+ \qquad0<w_j<\mu/4,
+\]
+such that every positive bump supported in $\mu\pm2w_j$ has class
+at most $p$.
+
+Choose a continuous contraction $g_j$ equal to zero on
+$[0,\mu-w_j]$ and one on $[\mu+w_j,\infty)$.  Choose a continuous
+contraction $h_j$ equal to one on $[\mu-w_j,\mu+w_j]$ and supported
+in $(\mu-2w_j,\mu+2w_j)$.  Define
+\begin{equation}\hypertarget{eq:iteration}{}\label{eq:iteration}
+ s_j=(C_j-\mu-w_j)_+,
+ \qquad v_j=h_j(C_j),
+ \qquad R_j=(1-g_j(C_j))R_{j-1}.
+\end{equation}
+The operators $R_j$ are contractions.  Since $C_j\in\Her(B_j)$,
+\begin{equation}\hypertarget{eq:chart}{}\label{eq:chart}
+ [s_j],[v_j]\leq[C_j]\leq[B_j]\leq[a_j]\leq y'_j\ll y_j.
+\end{equation}
+Also $[v_j]\leq p$, whence
+\begin{equation}\hypertarget{eq:band-row}{}\label{eq:band-row}
+ \sum_j[v_j]\leq mp\leq q\leq[a]\ll x.
+\end{equation}
+
+The strong pieces $s_j$ are pairwise orthogonal.  First,
+$s_j(1-g_j(C_j))=0$, so $s_jR_j=0$.  If an earlier $s_l$ annihilates
+$R_{j-1}$, it annihilates $B_j$ and therefore all of $\Her(B_j)$,
+including $C_j$.  It is consequently orthogonal to $s_j$, and
+\[
+ s_lR_j=s_l(1-g_j(C_j))R_{j-1}=s_lR_{j-1}=0.
+\]
+This proves the induction.
+
+Every $C_j$ lies in $\Her(a)$.  Indeed, $R_j$ lies in the relative
+unitization $C^*(\Her(a),1)$, the elements $a_j$ lie in $\Her(a)$,
+and $C_j\in\Her(B_j)$.  The orthogonal strong pieces therefore give
+\begin{equation}\hypertarget{eq:strong-row}{}\label{eq:strong-row}
+ \sum_j[s_j]=\left[\sum_js_j\right]\leq[a]\ll x.
+\end{equation}
+The two row bounds are now proved.  Notice that no later operation
+changes an earlier transition band; its comparison with $p$ remains
+exactly the one obtained when it was constructed.
+
+\section{Coverage and completion of the upper bound}
+
+At step $j$,
+\begin{align*}
+ \|R_ja_jR_j^*\|
+ &=\|(1-g_j(C_j))B_j(1-g_j(C_j))\|\\
+ &\leq\|(1-g_j(C_j))C_j(1-g_j(C_j))\|+\rho\\
+ &\leq\mu+w_j+\rho<5\mu/4+\rho.
+\end{align*}
+Each later step is a left contraction and preserves this estimate.
+Using~\eqref{eq:cover-approx} and~\eqref{eq:parameters}, we obtain
+\begin{equation}\hypertarget{eq:residual}{}\label{eq:residual}
+ \|R_m aR_m^*\|
+ \leq\eta+\sum_j\|R_m a_jR_m^*\|
+ <\epsilon^2/16.
+\end{equation}
+
+Set
+\begin{equation}\hypertarget{eq:telescoping}{}\label{eq:telescoping}
+ z=(1-R_m)a^{1/2}
+ =\sum_{j=1}^m g_j(C_j)R_{j-1}a^{1/2}.
+\end{equation}
+The second equality follows from
+$R_{j-1}-R_j=g_j(C_j)R_{j-1}$.  Equation~\eqref{eq:residual} gives
+$\|z-a^{1/2}\|<\epsilon/4$.  Since $\|a\|\leq1$ and $\epsilon<1$,
+\[
+ \|z^*z-a\|
+ \leq(\|z\|+1)\|z-a^{1/2}\|
+ <(2+\epsilon/4)\epsilon/4<\epsilon.
+\]
+The norm-cutoff comparison lemma implies
+$(a-\epsilon)_+\precsim z^*z$.
+
+The factorization in~\eqref{eq:telescoping} through the row
+$(g_1(C_1),\ldots,g_m(C_m))$ yields
+\[
+ [z^*z]\leq\sum_j[g_j(C_j)].
+\]
+For each $j$, the support of $g_j$ is contained in the union of the
+supports of $t\mapsto(t-\mu-w_j)_+$ and $h_j$.  Scalar functional
+calculus, followed by the usual comparison of a sum with a direct sum,
+gives
+\[
+ [g_j(C_j)]\leq[s_j]+[v_j].
+\]
+Together with~\eqref{eq:strict-cutoff}, this proves
+\begin{equation}\hypertarget{eq:coverage}{}\label{eq:coverage}
+ x'\ll[(a-\epsilon)_+]\leq\sum_j([s_j]+[v_j]).
+\end{equation}
+
+Take $z_{j,0}=[s_j]$ and $z_{j,1}=[v_j]$.
+Equations~\eqref{eq:chart}, \eqref{eq:band-row},
+\eqref{eq:strong-row} and~\eqref{eq:coverage} are precisely
+\eqref{eq:dimension-goal}.  This proves Theorem~\ref{thm:upper}.
+
+\section{Dimension zero for the soft part}\hypertarget{sec:soft}{}\label{sec:soft}
+
+When the middle element of a refinement test is soft, its unused positive
+part absorbs the entire transition row.  The result is a stronger
+one-colour statement.
+
+\begin{theorem}\hypertarget{thm:soft}{}\label{thm:soft}
+Suppose $A$ is simple and satisfies the hypotheses of
+Theorem~\ref{thm:upper}.  Put $S=\Cu(A)$.  If
+$x'\ll x\ll\sum_jy_j$ and $x$ is soft, there are elements $z_j\in S$
+such that
+\[
+ z_j\ll y_j,\qquad x'\ll\sum_jz_j\ll x.
+\]
+Moreover, the Cu-semigroup $S_{\mathrm{soft}}$ of soft elements,
+including zero, satisfies
+\[
+ \dim S_{\mathrm{soft}}=0.
+\]
+\end{theorem}
+
+\begin{proof}
+We first note that every nonzero element $t\in S$ dominates a nonzero
+scalar projection class.  Indeed, inductive-limit approximation supplies
+a nonzero finite-stage positive class below $t$, and the scalar-point
+property applies to that class.
+
+Repeat the preparation in Section~4, choosing $a$ with
+$x'\ll[a]\ll x$.  In a simple stably finite Cuntz semigroup, softness
+means precisely that every $b\ll x$ admits a nonzero $t$ with
+$b+t\ll x$; see \hyperref[ref:TV]{[TV]}, Paragraph~6.1.  Hence there
+is a nonzero scalar projection class $q$ such that
+\begin{equation}\hypertarget{eq:soft-buffer}{}\label{eq:soft-buffer}
+ [a]+q\ll x.
+\end{equation}
+Choose $p$ with $mp\leq q$ and perform the same iteration as in
+Sections~5--6.  Here $q$ need not be below $[a]$; only the transition
+row estimate changes.  Define
+\[
+ z_j=[g_j(C_j)].
+\]
+Each $z_j\leq[C_j]\leq[a_j]\leq y'_j\ll y_j$, the coverage proof
+gives $x'\ll\sum_jz_j$, and
+\[
+ \sum_jz_j\leq\sum_j[s_j]+\sum_j[v_j]
+ \leq[a]+q\ll x.
+\]
+This proves the ambient one-colour statement.
+
+The algebra is separable, simple and infinite dimensional, and has stable
+rank one by Lemma~\ref{lem:scalar-point-sr1}.  The soft-part results in
+\hyperref[ref:TV]{[TV]}, Proposition~3.16, therefore apply.  They give
+an additive order-preserving map
+\[
+ \sigma:S\longrightarrow S_{\mathrm{soft}},\qquad
+ \sigma(v)=\max\{w\in S_{\mathrm{soft}}:w\leq v\},
+\]
+which preserves increasing suprema, and a Cu inclusion of
+$S_{\mathrm{soft}}$ into $S$.  The intrinsic and ambient way-below
+relations agree on $S_{\mathrm{soft}}$: one implication is part of
+that inclusion, and the other follows because increasing suprema in
+the soft part are also ambient suprema.
+
+Now start with a dimension test entirely in $S_{\mathrm{soft}}$.
+Choose a soft $x''$ with $x'\ll x''\ll x$ and apply the ambient
+one-colour statement to $x''\ll x\ll\sum_jy_j$.  It gives $z_j$
+with $x''\leq\sum_jz_j$.  Applying $\sigma$ yields
+\[
+ x''=\sigma(x'')\leq\sum_j\sigma(z_j).
+\]
+Thus $x'\ll\sum_j\sigma(z_j)$.  Also
+$\sigma(z_j)\leq z_j\ll y_j$ and
+$\sum_j\sigma(z_j)\leq\sum_jz_j\ll x$.
+These are the zero-dimensional refinement conditions in
+$S_{\mathrm{soft}}$.
+\end{proof}
+
+The standard consequences of zero-dimensionality sharpen the structural
+conclusion.  By \hyperref[ref:TV]{[TV]}, Theorem~7.8 and
+Proposition~7.13, the soft part has a sup-dense set of elements with thin
+boundary and is almost divisible.  Here thin boundary means
+$v\ll v+t$ for every nonzero soft $t$; the almost-divisibility assertion
+means that for $v'\ll v$ and $n\geq1$ there is a soft $w$ with
+$nw\leq v$ and $v'\leq(n+1)w$.  The soft part is countably based,
+simple, nonelementary and weakly cancellative and satisfies (O5) and
+(O6), as required by those results.  None of these conclusions identifies
+the order on its thin-boundary elements or supplies a full Cu model.
+Thinness here also agrees with ambient thinness: every nonzero ambient
+element dominates a nonzero scalar projection and hence a nonzero soft
+element.
+
+\begin{corollary}\hypertarget{cor:almost-divisible}{}\label{cor:almost-divisible}
+Under the simple unital hypotheses of Theorem~\ref{thm:soft}, the whole
+semigroup $S=\Cu(A)$ is almost divisible in the following exact sense:
+for every $x\in S$ and integer $n\geq1$ there is $y\in S$ such that
+\[
+ ny\leq x\leq(n+1)y.
+\]
+\end{corollary}
+
+\begin{proof}
+We first strengthen the usual cutoff version of almost divisibility in
+an algebraic model.  By \hyperref[ref:TV]{[TV]}, Theorem~7.8, there is
+a countably based, simple, algebraic, weakly cancellative Cu-semigroup
+$T=\Cu(M)$ satisfying (O5) and (O6), with
+$T_{\mathrm{soft}}\cong S_{\mathrm{soft}}$.  Its compact monoid $M$
+is algebraically ordered.  It is nonelementary and zero-dimensional,
+so Proposition~7.13 of the same paper gives ordinary almost divisibility.
+
+For any $z\in T$, write $z=\sup_i p_i$ with increasing compact $p_i$
+and $p_0=0$.  Algebraic order in $M$ gives compact increments $d_i$
+such that $p_i=p_{i-1}+d_i$.  Applying almost divisibility to
+$d_i\ll d_i$ and then using compactness of $d_i$ and algebraicity
+of $T$, choose a compact $v_i$ with
+\[
+ nv_i\leq d_i\leq(n+1)v_i.
+\]
+For $d_i=0$, take $v_i=0$.  The element $v=\sup_j\sum_{i=1}^jv_i$
+then satisfies $nv\leq z\leq(n+1)v$.  If $z$ is soft, applying the
+additive largest-soft-predecessor map to these inequalities gives the
+same exact inequalities with a soft divisor.  Transporting through
+$T_{\mathrm{soft}}\cong S_{\mathrm{soft}}$ proves the assertion for
+every soft $x$.  This step establishes exact divisibility bounds; it
+does not pass from the cutoff version by an unproved compatible choice
+of divisors.
+
+It remains to treat a nonzero compact $p=x$; the zero case is immediate.
+Write $s=\sigma(p)$ for its nonzero largest soft predecessor.
+Put $k=n(n+2)$.  The exact soft case just proved supplies a nonzero
+soft $w\in S$ satisfying
+\begin{equation}\hypertarget{eq:compact-divide}{}\label{eq:compact-divide}
+ kw\leq s\leq(k+1)w.
+\end{equation}
+
+For every nonzero soft $w$, one has $p\leq s+w$.  To see this directly,
+choose a nonzero scalar compact $q\leq p,w$.  Compact subtraction gives
+a compact complement $p-q$.  If $q_0$ is a smaller nonzero scalar
+compact, its nonzero soft predecessor $\sigma(q_0)$ satisfies
+$(p-q)+\sigma(q_0)\leq p$.  This is soft, and hence is at most $s$.
+Therefore $p-q\leq s$ and $p\leq s+q\leq s+w$.
+
+Finally set $y=(n+2)w$.  Equation~\eqref{eq:compact-divide} gives
+\[
+ ny=kw\leq s\leq p,
+ \qquad
+ p\leq s+w\leq(k+2)w\leq(n+1)(n+2)w=(n+1)y.
+\]
+This proves the required exact inequalities for the compact case too.
+\end{proof}
+
+\section{First-type systems and exact dimension}\hypertarget{sec:cubes}{}\label{sec:cubes}
+
+\begin{proposition}\hypertarget{prop:point}{}\label{prop:point}
+A simple unital first-type system with full matrix blocks over powers
+of a fixed compact seed, and with coordinate projections and point
+evaluations as eigenvalue maps, has the scalar-point property.  Here the
+coordinate maps from $X_j$ to $X_i$ are projections onto whole $X_i$
+factors in a product presentation $X_j=X_i^{c_{i,j}}$; repetitions of
+these projections are allowed.
+\end{proposition}
+
+\begin{proof}
+Let $a\in M_n(A_i)_+$ be nonzero.  Choose a nonempty open set
+$U\subseteq X_i$ on which $a$ is nonzero and a nonzero scalar function
+$f\geq0$ supported in $U$.  If $X_i$ has more than one point, take $U$
+proper, so $f$ vanishes at some point $y$.
+
+By simplicity, the image of $f\triv_{r_i}$ is full in $A$.  A finite
+sum of its conjugates approximates the unit within norm less than one.
+Approximating those conjugating elements at a common stage shows that
+$\phi_{i,j}(f\triv_{r_i})$ is full at some finite stage $j$.
+
+If no constant eigenvalue map of $\phi_{i,j}$ took a value where
+$f>0$, all constant blocks would vanish.  Evaluate the coordinate
+blocks at the point having every old coordinate equal to $y$.
+Every coordinate block would also vanish, contradicting fullness.
+Thus a constant eigenvalue block evaluates $a$ at a point where it is
+nonzero.  Its support contains a constant rank-one projection in the
+hereditary subalgebra of the image of $a$.  If $X_i$ is a point, every
+eigenvalue map into it is already constant, so the conclusion is
+immediate.
+\end{proof}
+
+For an infinite-dimensional simple system of this form, the matrix
+sizes are unbounded.  Otherwise the stages, and hence the limit, would
+be uniformly subhomogeneous; a simple unital subhomogeneous algebra
+is a full matrix algebra.  Since the unital multiplicities make the
+sizes nondecreasing, unboundedness gives~\eqref{eq:growth}.  Thus
+Corollary~\ref{cor:dichotomy} applies to these ordinary first-type
+systems.  Its exact general criterion is real rank zero.  For the
+non-$\mathcal Z$-stable finite-CW class, this criterion always gives
+dimension one, as proved below.
+
+For the cube systems, fix positive integers $n_i$, $i\geq2$, and put
+\[
+ C_1=Q_1=1,\qquad C_i=\prod_{h=2}^i n_h,\qquad
+ Q_i=\prod_{h=2}^i(n_h+h),\qquad r_i=4Q_i.
+\]
+Take $X_i=[0,1]^{6C_i}$ and $A_i=M_{r_i}(C(X_i))$.  The map into
+stage $i$ has the $n_i$ independent coordinate projections, each once,
+and $i$ point evaluations.  Choose the points so the limit is simple,
+as in Toms~\hyperref[ref:Toms]{[Toms]}, Section~3, and suppose
+\begin{equation}\hypertarget{eq:positive-tail}{}\label{eq:positive-tail}
+ \theta:=\lim_i C_i/Q_i>0.
+\end{equation}
+
+\begin{theorem}\hypertarget{thm:cube}{}\label{thm:cube}
+For every such positive-coordinate-tail cube system,
+\[
+ \boxed{\dim\Cu(A)=1.}
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm:upper} and
+Proposition~\ref{prop:point}.  We verify that $A$ cannot have real
+rank zero.
+
+Every finite-stage projection has constant rank because the cubes are
+connected.  Every projection in the limit stabilization is equivalent
+to a projection from a finite stage, by norm approximation and a
+spectral cutoff.  Therefore all tracial states of $A$ agree on every
+projection.
+
+There are nevertheless distinct tracial states.  Fix $i$.  For $j\geq i$,
+let $c_{i,j}=C_j/C_i$, $M_{i,j}=Q_j/Q_i$, and
+$\eta_{i,j}=c_{i,j}/M_{i,j}$.  Let $\nu_{i,j}$ be the normalized
+counting measure of the constant eigenvalue maps, assigning each mass
+$M_{i,j}^{-1}$.  These measures increase to a finite measure $\nu_i$,
+and
+\[
+ \eta_{i,j}\longrightarrow\eta_i=\theta Q_i/C_i>0,
+ \qquad\|\nu_i-\nu_{i,j}\|=\eta_{i,j}-\eta_i\longrightarrow0.
+\]
+Evaluation at the point of $X_j=X_i^{c_{i,j}}$ whose coordinates all
+equal $y\in X_i$ restricts to the stage-$i$ probability measure
+$\eta_{i,j}\delta_y+\nu_{i,j}$.
+
+Take a compactness cluster point of the finite coherent tuples of
+trace restrictions as $j\to\infty$.  It gives a compatible trace on
+the limit whose stage-$i$ measure is
+\[
+ \eta_i\delta_y+\nu_i.
+\]
+Different choices of $y$ yield different restrictions, since
+$\eta_i>0$.  Hence $A$ has at least two traces.
+
+If $A$ had real rank zero, finite-spectrum selfadjoint elements would
+be norm dense.  Agreement of traces on all projections would then
+force agreement on every selfadjoint element, a contradiction.
+Thus $\RR(A)\ne0$, and Corollary~\ref{cor:dichotomy} gives the
+claimed lower bound.
+\end{proof}
+
+The same trace obstruction works with disconnected seed spaces,
+repeated coordinate projections and unused coordinates.  The
+nonregularity obstruction to real rank zero is already part of
+Toms--Winter~\hyperref[ref:TW]{[TW]}, Theorem~3.4 and
+Proposition~7.1.  The following direct argument also identifies
+two traces with identical projection values.
+
+\begin{lemma}\hypertarget{lem:projection-blind-traces}{}\label{lem:projection-blind-traces}
+Consider an injective ordinary coordinate-and-point system as in
+Proposition~\ref{prop:point}.  Suppose that for some stage $i$ the
+space $X_i$ has two distinct points in one connected component and
+\[
+ \eta_i:=\lim_{j\to\infty}\frac{N_{i,j}}{M_{i,j}}>0,
+\]
+where $N_{i,j}$ counts distinct coordinate eigenvalue maps and
+$M_{i,j}$ counts all eigenvalue maps with multiplicity.
+Then the limit has distinct tracial states $\tau_0,\tau_1$ satisfying
+\[
+ (\tau_0\otimes\operatorname{Tr})(p)
+ =(\tau_1\otimes\operatorname{Tr})(p)
+ \qquad(p\text{ a projection in }A\otimes\mathcal K).
+\]
+Consequently $\RR(A)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Choose distinct points $x_0,x_1$ in one connected component of
+$X_i$, and a continuous function $f:X_i\to[0,1]$ with
+$f(x_0)=0$ and $f(x_1)=1$.  Regard $a=f\triv_{r_i}$ as an
+element of $A_i\subseteq A$.
+
+For $j\geq i$, use the product decomposition
+$X_j=X_i^{c_{i,j}}$.  Define $y_{0,j},y_{1,j}\in X_j$ by
+setting every active old coordinate equal to $x_0$ and $x_1$,
+respectively; set every unused coordinate equal to the same
+fixed point in both tuples.  The two tuples belong to one
+connected component of $X_j$.  Let $K_{i,j}$ be the number of
+coordinate eigenvalue maps counted with multiplicity.  The
+normalized fibre traces $t_{0,j},t_{1,j}$ at these points satisfy
+\begin{equation}\hypertarget{eq:trace-separation}{}\label{eq:trace-separation}
+ t_{1,j}(\phi_{i,j}(a))-t_{0,j}(\phi_{i,j}(a))
+ =\frac{K_{i,j}}{M_{i,j}}
+ \geq\frac{N_{i,j}}{M_{i,j}}.
+\end{equation}
+Indeed, every coordinate block contributes the difference one,
+and every point-evaluation block contributes zero.  Repetitions
+are included in $K_{i,j}$.
+
+Extend each $t_{\ell,j}$ to a state on $A$, and take a common
+weak-* convergent subsequence of the pairs.  Such a subsequence
+exists because the state space of the separable unital algebra
+$A$ is compact metrizable.  The limit states $\tau_0,\tau_1$
+are tracial: for every fixed earlier stage their restrictions
+are eventually traces, and the union of the stages is dense.
+Equation~\eqref{eq:trace-separation} yields
+\[
+ \tau_1(a)-\tau_0(a)\geq\eta_i>0.
+\]
+
+If $q$ is a projection in a matrix algebra over an earlier
+stage, its image at stage $j$ has locally constant fibre rank.
+The ranks at $y_{0,j}$ and $y_{1,j}$ therefore agree.  Passing
+to the common subsequence gives equal values of the amplified
+limit traces on $q$.  Every projection in $A\otimes\mathcal K$
+is equivalent to one from a matrix algebra over some finite
+stage: approximate it in norm, apply a spectral cutoff, and
+use equivalence of sufficiently close projections.  Hence
+$\tau_0$ and $\tau_1$ agree on all projections in the
+stabilization.  Real rank zero would make finite-spectrum
+selfadjoint elements norm dense and force these traces to
+coincide, contradicting their different values on $a$.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:all-first-type}{}\label{cor:all-first-type}
+Let $A$ be a simple infinite-dimensional Villadsen algebra of the
+first type admitting a standard decomposition with a finite-CW
+seed.  If $A$ is not $\mathcal Z$-stable, then
+\[
+ \boxed{\dim\Cu(A)=1.}
+\]
+This includes disconnected seeds, repeated coordinate eigenvalue
+maps and unused coordinates.  Its soft Cuntz subsemigroup has
+dimension zero, and its full Cuntz semigroup satisfies the exact
+almost-divisibility inequalities of
+Corollary~\ref{cor:almost-divisible}.
+\end{corollary}
+
+\begin{proof}
+Fix a standard first-type decomposition in the sense of
+\hyperref[ref:TW]{[TW]}, Definition~3.2.  By its Theorem~3.4,
+$A$ fails strict comparison.  Lemma~5.1 of that paper gives
+\[
+ \lim_{i\to\infty}\eta_i
+ =\lim_{i\to\infty}\lim_{j\to\infty}
+   \frac{N_{i,j}}{M_{i,j}}=1.
+\]
+After discarding finitely many stages, every map contains a
+coordinate eigenvalue map and is injective.  The seed has positive
+dimension: a zero-dimensional finite-CW seed gives an AF limit,
+which in the simple infinite-dimensional unital case is
+$\mathcal Z$-stable.  A positive-dimensional cell supplies two
+distinct points in one connected component of a sufficiently
+late $X_i$ with $\eta_i>0$.
+
+Proposition~\ref{prop:point} and unbounded matrix sizes give the
+scalar-point property and~\eqref{eq:growth}.  Thus
+Theorem~\ref{thm:upper} applies, as do the soft-dimension and
+exact almost-divisibility results.  Lemma~\ref{lem:projection-blind-traces}
+gives $\RR(A)\ne0$, so Corollary~\ref{cor:dichotomy} gives the
+required lower bound.  Alternatively, the same real-rank
+conclusion follows directly from the final assertion of
+\hyperref[ref:TW]{[TW]}, Theorem~3.4.
+\end{proof}
+
+
+\section{The coordinate criterion for compact Hausdorff seeds}
+An ordinary first-type system has whole-matrix stages
+$M_{r_i}(C(X^{k_i}))$ and coordinate projections onto disjoint whole
+blocks, repeated if desired, together with ordinary point evaluations.
+There are no twisted multiplicity bundles. Let $M_{ij}=r_j/r_i$
+count all eigenvalue paths and $C_{ij}$ count coordinate paths with
+multiplicity. Put $\gamma_i=\lim_j C_{ij}/M_{ij}$.
+
+\begin{theorem}\hypertarget{thm:hausdorff-dimension}{}\label{thm:hausdorff-dimension}
+Let the ordinary first-type limit be simple, unital and
+infinite-dimensional, with compact Hausdorff seed $X$. Then
+\[
+\dim\Cu(A)=0
+\quad\Longleftrightarrow\quad
+\bigl(X\text{ is zero-dimensional}\bigr)
+\text{ or }\bigl(\gamma_i=0\text{ for all }i\bigr).
+\]
+In every other case $\dim\Cu(A)=1$.
+\end{theorem}
+\begin{proof}
+If infinitely many bonds have only point evaluations, every old
+element eventually passes through a constant matrix algebra and
+the limit is UHF. Otherwise pass to an injective coordinate tail.
+The sizes grow without bound: bounded sizes would force eventual
+multiplicity one, and a simple injective-coordinate limit of this
+form is a matrix algebra. A nonzero bump on a proper open subset
+of a nonsingleton stage must eventually be met by a constant path.
+Otherwise all variable blocks can be put at a zero of the bump,
+contradicting simplicity. Thus the scalar-point property holds.
+
+Any countable set of elements is approximated in a subsystem
+obtained from a compact metrizable quotient $Y$ of $X$: include
+countably many one-coordinate functions approximating their matrix
+entries and take the joint compact image. Coordinate projections
+and evaluations descend to $Y$, and the subsystem embeds
+isometrically because the quotient maps on finite powers are
+onto. Its scalar-point property follows by pulling back bumps;
+the subsystem is simple and its multiplicities grow. The
+stable-rank lemma and the two-colour theorem therefore apply.
+These subsystems locally approximate $A$. Stable rank one follows
+by approximation, and the local approximation theorem for Cuntz
+covering dimension in Thiel--Vilalta II gives dimension at most
+one. No assertion that a quotient of a zero-dimensional compactum
+is zero-dimensional is used.
+
+Suppose $\gamma_i>0$ and $X$ is not zero-dimensional. A compact
+Hausdorff totally disconnected space is zero-dimensional, so a
+connected component of $X$ contains distinct points $x,y$.
+At each later stage take normalized evaluation traces at the
+all-$x$ and all-$y$ tuples. A common subnet of their restrictions
+to every earlier stage gives two compatible limit traces.
+A scalar function separating the two tuples at stage $i$ has
+trace difference $\gamma_i$. Point blocks cancel. On each stage
+the two tuples lie in a single connected component; a continuous
+projection has equal ranks at them. The two limit traces thus
+agree on every projection, including those in the limit by
+projection lifting and perturbation, but disagree on a scalar
+field. Real rank zero would force equality by finite-spectrum
+approximation. Hence real rank is nonzero, and the stable-rank-one
+zero-dimension criterion gives dimension one.
+
+If $X$ is zero-dimensional, finite clopen partitions approximate
+each stage by finite-dimensional matrix algebras, giving real
+rank zero in the limit. Finally assume every $\gamma_i=0$.
+For a finite set and nonzero positive $h$, choose a common stage
+$k$ carrying a constant rank-one projection $e$ with $[e]\le[h]$
+in the limit. The scalar-point property extracts this projection
+from a surviving cutoff. At stage $j$ the point-block projection
+commutes with the approximants and compresses them into a constant
+finite-dimensional algebra. Its complementary coordinate block
+has rank $r_kC_{kj}$, whereas the image of $e$ has rank $M_{kj}$.
+Choose $j$ with $r_kC_{kj}<M_{kj}$. The constant projections give
+the required subequivalence to $h$. This is tracial-rank-zero
+approximation on each separable hull. Lin's real-rank-zero
+consequence and local density give real rank zero in $A$.
+The zero-dimensional Cuntz criterion completes the proof.
+\end{proof}
+
+The count $C_{ij}$ in this theorem includes repeated coordinate
+paths. A radius or Chern obstruction that instead uses the count
+of distinct coordinate factors is a separate result with a
+separate normalization. Without simplicity, the identity system
+$C(X)$ shows why the dimension-one conclusion cannot be asserted
+for the whole syntactic class of first-type diagrams.
+
+The additional references used here are H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups II},
+\href{https://arxiv.org/abs/2103.13062}{arXiv:2103.13062}, Theorem 3.8;
+and H.~Lin, the tracial-rank-zero real-rank consequence in
+\href{https://doi.org/10.1112/plms/83.1.199}{doi:10.1112/plms/83.1.199}.
+The component and vanishing-total-tail arguments are preserved
+from the compact-Hausdorff extension proved in the final section.
+
+\section{Scope of the calculation}
+
+Theorem~\ref{thm:cube} and Corollary~\ref{cor:all-first-type}
+compute the covering dimension of the Cuntz semigroups of the
+specified Toms systems and of every simple infinite-dimensional
+non-$\mathcal Z$-stable first-type algebra with a finite-CW seed.
+The argument is a direct coloured-refinement
+proof: it does not infer the upper bound from a homogeneous-stage
+dimension, a rank-only retract, or comparison of normalized ranks.
+It uses actual embeddings of the spectral-band modules into fixed
+trivial bundles, with the block size fixed before the later
+amplification.
+
+\begin{corollary}\hypertarget{cor:not-pure}{}\label{cor:not-pure}
+There exists a simple, separable, unital, nuclear C*-algebra whose Cuntz
+semigroup satisfies $ny\leq x\leq(n+1)y$ for a suitable $y$ for every
+$x$ and every integer $n\geq1$, but which is not pure.
+\end{corollary}
+
+\begin{proof}
+Take the algebra constructed in \hyperref[ref:Toms]{[Toms]},
+Theorem~1.1 and Section~3.  Its ordinary coordinate-and-point system
+satisfies the hypotheses of Corollary~\ref{cor:almost-divisible}.
+Its Cuntz semigroup is not almost unperforated, by
+\hyperref[ref:Toms]{[Toms]}, Corollary~1.1 and its proof.
+Thus it fails strict comparison and is not pure, whereas
+Corollary~\ref{cor:almost-divisible} proves the stated exact
+almost-divisibility inequalities.
+\end{proof}
+
+Schafhauser--Tikuisis--White~\hyperref[ref:STW]{[STW]},
+Problem~XXVII(2), asks whether a unital simple separable, optionally
+nuclear algebra with almost-divisible Cuntz semigroup must be pure.
+Corollary~\ref{cor:not-pure} gives a negative answer, including the
+nuclear case.  Their definition on page~27 of arXiv version~2 is the
+exact inequality used above, not just the cutoff form with $x'\ll x$.
+The compact-increment argument in Corollary~\ref{cor:almost-divisible}
+is the step that provides this stronger conclusion.  The first-type
+scope remains the explicit ordinary coordinate-and-point class verified
+in Proposition~\ref{prop:point}.
+
+The theorem leaves the full ordered semigroup undescribed.  It also
+does not assert strict comparison, almost unperforation, or uniqueness
+of unital morphisms from $\Cu(\mathcal Z)$.  Those conclusions do not
+follow from the two refinement rows constructed here.  The gluing and
+bundle obstructions in positive-element comparison remain present
+even though the covering dimension is one.
+
+\clearpage
+
+\section*{Scope and variants}
+The scalar-point proof of stable rank one covers disconnected spectra, beyond the connected-stage scope of the Elliott--Ho--Toms argument. We distinguish the finite-CW, compact-metrizable and
+compact-Hausdorff variants; their full statements remain in the
+supplementary notes and the result index. The compact-Hausdorff extension
+and its total-coordinate criterion are stated and proved in the final
+mathematical section of this edition; the two-colour argument is retained
+with its original separable hypotheses.
+
+
+
+\section*{References}
+
+\noindent\textbf{[CEI]}\hypertarget{ref:CEI}{}\label{ref:CEI}
+K.~T.~Coward, G.~A.~Elliott and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J.~Reine Angew.~Math. \textbf{623} (2008), 161--193.
+\url{https://arxiv.org/abs/0705.0341}.
+
+\medskip\noindent\textbf{[EHT]}\hypertarget{ref:EHT}{}\label{ref:EHT}
+G.~A.~Elliott, T.~M.~Ho and A.~S.~Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J.~Funct.~Anal. \textbf{256} (2009), 307--322, Theorem~4.1.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\url{https://www.math.purdue.edu/~atoms/classsr1.pdf}.
+
+\medskip\noindent\textbf{[Toms]}\hypertarget{ref:Toms}{}\label{ref:Toms}
+A.~S.~Toms, \emph{On the classification problem for nuclear C*-algebras},
+Ann.~of Math. (2) \textbf{167} (2008), 1029--1044, Section~3.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\medskip\noindent\textbf{[TV]}\hypertarget{ref:TV}{}\label{ref:TV}
+H.~Thiel and E.~Vilalta, \emph{Covering dimension of Cuntz semigroups},
+Adv.~Math. \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\url{https://arxiv.org/abs/2101.04522}.
+
+\medskip\noindent\textbf{[TW]}\hypertarget{ref:TW}{}\label{ref:TW}
+A.~S.~Toms and W.~Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J.~Funct.~Anal. \textbf{256} (2009), 1311--1340,
+Definition~3.2, Theorem~3.4, Lemma~5.1 and Proposition~7.1.
+\url{https://www.math.purdue.edu/~atoms/vill1.pdf}.
+
+\medskip\noindent\textbf{[STW]}\hypertarget{ref:STW}{}\label{ref:STW}
+C.~Schafhauser, A.~Tikuisis and S.~White,
+\emph{Nuclear C*-algebras: 99 problems}.
+\newline arXiv:2506.10902v2, submitted 8 May 2026; manuscript dated
+11 May 2026.  Section~9, page~27 and Problem~XXVII(2), page~31.
+\url{https://arxiv.org/abs/2506.10902}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

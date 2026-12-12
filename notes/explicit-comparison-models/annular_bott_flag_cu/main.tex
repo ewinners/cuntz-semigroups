@@ -1,0 +1,834 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\title{A computed Cuntz subsemigroup from finite Bott bundle filtrations}
+\author{}
+\date{December 2026}
+\setlength{\emergencystretch}{3em}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute a nontrivial Cu subsemigroup of independent-coordinate
+diagonal limits over cubes. The finite data consist of scalar
+projections and Bott bundles over an even sphere, each with its own
+radial spectral cutoff. Exact comparison is determined by finitely
+many prefix ranks and integral Bott indices, together with the
+limiting distribution of constant eigenvalue maps. Compatible
+embeddings are constructed by a canonical-complement induction,
+so the comparison formula contains no unresolved bundle-embedding
+cost. We also compute ambient compact containment, including the
+extra states created by delaying target cutoffs. The finite family
+is closed under addition and spectral cutoffs. Its rapid-sequence
+completion therefore gives a faithful, explicit Cu subobject, with
+equality, order, addition, compact containment, and increasing
+suprema all specified. Two traces agree on the computed subsemigroup
+and differ on an explicit scalar positive field, proving that
+it is proper. The full Cuntz-semigroup computation for a
+Toms or Villadsen algebra remains outside this result.
+\end{abstract}
+
+
+
+\section{System, geometry, and finite data}
+
+We use Cuntz comparison of positive elements in stabilized
+$C^*$-algebras, its Hilbert-module formulation, and continuity
+under sequential inductive limits \cite{CEI}. An isometric
+Hilbert-module embedding implies Cuntz comparison. For projection
+classes, comparison is equivalent to embedding the associated
+vector bundles. We never assume that comparison of arbitrary
+finite-stage modules is equivalent to a module embedding.
+
+Fix a stage $i$ of a unital diagonal system
+\[
+ A=\varinjlim\bigl(M_{r_j}(C(X_j)),\phi_j\bigr),
+\]
+where the $X_j$ are cubes. Write $r=r_i$. Suppose that every
+composite from stage $i$ to stage $j$ has $M_j$ eigenvalue maps,
+of which $C_j$ are independent whole-$X_i$ coordinate projections,
+each occurring once, and the rest are constant. Thus $r_j=rM_j$.
+Assume injectivity, simplicity of $A$, $r_j\to\infty$, and
+\begin{equation}\hypertarget{eq:flag-eta}{}\label{eq:flag-eta}
+ \eta=\lim_{j\to\infty}C_j/M_j>0.
+\end{equation}
+Independence means that all $C_j$ coordinate values can be
+prescribed simultaneously. Repeated use of the same coordinate
+is not covered by this hypothesis.
+
+Let $\Lambda_j$ be the multiset of values of the constant
+eigenvalue maps and put
+\[
+ \mu_j=\frac1{M_j}\sum_{z\in\Lambda_j}\delta_z.
+\]
+An already constant branch keeps its normalized total weight
+under later composition, and new constant branches only add
+mass. Hence
+\begin{equation}\hypertarget{eq:flag-mu}{}\label{eq:flag-mu}
+ \mu_j\uparrow\mu,\qquad
+ \mu(X_i)=1-\eta,\qquad
+ \|\mu-\mu_j\|=C_j/M_j-\eta\longrightarrow0.
+\end{equation}
+In particular, integrals of bounded Borel functions converge.
+The measure $\mu$ has full support. To see this, choose a
+nonzero positive scalar function supported in a prescribed
+nonempty proper open set. Simplicity makes its limit image
+full. Compactness of the unit and finite-stage reflection
+then make its image nonzero at every fiber at some later
+stage. If no constant eigenvalue had met its support,
+independence would allow all coordinate values to be placed
+outside that support, producing a zero fiber. This is a
+contradiction.
+
+Let
+\[
+ G=\bigcup_jr_j^{-1}\Z,\qquad u=[1_A].
+\]
+For $q\in G_+$, $qu$ means the actual scalar projection class.
+The group $G$ is dense because $r_j\to\infty$.
+
+Choose $d\ge1$ with $2d+1\le\dim X_i$. Embed
+$Y=S^{2d}$ in an interior ball of $X_i$, with a trivial
+normal tubular neighborhood
+\[
+ W\cong Y\times B^{\dim X_i-2d}.
+\]
+Let $h:X_i\to[0,1]$ depend only on normal radius in $W$,
+equal one near its zero section and zero outside a smaller
+tube. Require that every $t\in(0,1)$ occur on a parallel
+copy of $Y$, and every band $\{a<h<b\}$, for
+$0\le a<b\le1$, contain a nonempty open set. Such a
+radial function is immediate. Write $U_e=\{h>e\}$.
+
+For an admissible pair $(m,k)$, where $m\ge1$ and $k\in\Z$
+with $k\ne0$ implying $m\ge d$, let $E_k^m$ be the
+rank-$m$ bundle of Bott index $k$ over $Y$. For $k=0$
+take the trivial bundle. Stable clutching gives existence
+and uniqueness at rank at least $d$ \cite{Hatcher}.
+If $z$ is a fixed generator of $H^{2d}(Y;\Z)$, then
+\begin{equation}\hypertarget{eq:flag-chern}{}\label{eq:flag-chern}
+ c(E_k^m)=1+\epsilon_d(d-1)!\,kz,
+ \qquad \epsilon_d\in\{1,-1\}.
+\end{equation}
+The sign will not matter.
+
+A finite profile $S$ is a finite collection of triples
+\[
+ (e_\alpha,m_\alpha,k_\alpha),
+ \qquad 0\le e_\alpha<1,
+\]
+with admissible $(m_\alpha,k_\alpha)$.
+Triples at the same cutoff are combined by adding their
+ranks and indices. We use this normalized presentation,
+with distinct cutoffs, and allow the empty profile
+$\varnothing$.
+
+Pull each bundle back to $W$, realize it by a projection
+$P_\alpha$ in a finite trivial bundle, and extend the
+positive field
+\[
+ a_S=\bigoplus_\alpha(h-e_\alpha)_+P_\alpha
+\]
+by zero outside $W$. Its limit Cuntz class is denoted $x_S$.
+The choice of bundle projection does not affect this class.
+Set
+\begin{equation}\hypertarget{eq:flag-point-mass}{}\label{eq:flag-point-mass}
+ p_S=\sum_\alpha m_\alpha\,\mu(U_{e_\alpha}),\qquad
+ Z(S,q)=x_S+qu\quad(q\in G_+).
+\end{equation}
+The empty profile has $a_\varnothing=0$ and
+$p_\varnothing=0$.
+
+If $\delta>0$, let $S^\delta$ be obtained by replacing
+every $e_\alpha$ by $e_\alpha+\delta$ and discarding
+levels at least one. Then
+\begin{equation}\hypertarget{eq:flag-cutoff}{}\label{eq:flag-cutoff}
+ (a_S-\delta)_+=a_{S^\delta}.
+\end{equation}
+For nonempty $S$ and sufficiently small $\delta>0$,
+\begin{equation}\hypertarget{eq:flag-loss}{}\label{eq:flag-loss}
+ L_S(\delta):=p_S-p_{S^\delta}>0,\qquad
+ L_S(\delta)\longrightarrow0\quad(\delta\downarrow0).
+\end{equation}
+Positivity follows from full support of $\mu$ on a band
+above any cutoff of $S$; convergence follows from continuity
+from below of $\mu(U_{e+\delta})$.
+
+\section{A finite comparison rule with compatible embeddings}
+
+The elementary bundle calculation needed below is exact.
+
+\begin{lemma}\hypertarget{lem:flag-bundles}{}\label{lem:flag-bundles}
+Finite direct sums of the bundles just defined satisfy
+\[
+ E_k^m\oplus E_l^n\cong E_{k+l}^{m+n},
+\]
+where the right side uses the same canonical convention.
+Furthermore,
+\[
+ E_k^m\hookrightarrow E_l^n\oplus\thb^q
+ \quad\Longleftrightarrow\quad
+ q\ge\max\{0,m-n+d\,\mathbf 1_{k\ne l}\}.
+\]
+The zero bundle is allowed with rank and index zero.
+\end{lemma}
+
+\begin{proof}
+If the total rank is at least $d$, stable clutching
+classifies bundles of that rank by their Bott index.
+If the total rank is below $d$, every summand in question
+has index zero and is trivial. This proves the direct-sum
+identity.
+
+A bundle complement for an embedding has rank $n+q-m$
+and stable index $l-k$. If $k\ne l$, its degree-$2d$
+Chern class is nonzero by \eqref{eq:flag-chern}; its rank
+must therefore be at least $d$. The ordinary rank
+inequality is also necessary. Conversely, when the
+displayed inequalities hold, choose as complement the
+canonical bundle of rank $n+q-m$ and index $l-k$.
+It exists, including when the index is zero and the
+rank is small. The direct-sum identity gives the
+required decomposition of the target.
+\end{proof}
+
+For a profile $S$, define its cumulative rank and index by
+\[
+ R_S^{\le}(t)=\sum_{e_\alpha\le t}m_\alpha,\qquad
+ K_S^{\le}(t)=\sum_{e_\alpha\le t}k_\alpha.
+\]
+The notation $R_S^{<},K_S^{<}$ has the analogous meaning.
+For two rank-index pairs put
+\begin{equation}\hypertarget{eq:flag-local-cost}{}\label{eq:flag-local-cost}
+ D((m,k),(n,l))=\max\{0,m-n+d\,\mathbf 1_{k\ne l}\}.
+\end{equation}
+Let $\mathcal L(S,T)$ be the finite union of the cutoff
+levels in $S$ and $T$. Define
+\begin{align}
+ C(S,T)
+ &=\max\left(
+ \{0\}\cup
+ \left\{
+ D\bigl((R_S^\le(t),K_S^\le(t)),
+        (R_T^\le(t),K_T^\le(t))\bigr):
+ t\in\mathcal L(S,T)
+ \right\}\right),                                      \hypertarget{eq:flag-cost}{}\label{eq:flag-cost}\\
+ C^+(S,T)
+ &=\max\left(
+ \{C(S,T)\}\cup
+ \left\{
+ D\bigl((R_S^\le(t),K_S^\le(t)),
+        (R_T^<(t),K_T^<(t))\bigr):
+ t\in\mathcal L(S,T)
+ \right\}\right).                                      \hypertarget{eq:flag-lag-cost}{}\label{eq:flag-lag-cost}
+\end{align}
+These are nonnegative integers, evaluated by a finite list
+of rank and index operations.
+
+\begin{theorem}[Exact finite padding]\hypertarget{thm:flag-finite}{}\label{thm:flag-finite}
+The least integer $q\ge0$ such that
+\[
+ [a_S]\le[a_T]+[\thb^q]
+ \quad\text{in }\Cu(C(X_i))
+\]
+is $C(S,T)$. At this value an actual isometric
+Hilbert-module embedding exists.
+Moreover,
+\begin{equation}\hypertarget{eq:flag-shift-cost}{}\label{eq:flag-shift-cost}
+ C(S,T^\delta)=C^+(S,T)
+\end{equation}
+for all sufficiently small $\delta>0$.
+\end{theorem}
+
+\begin{proof}
+For necessity, choose a normal radius at which $h$ lies
+strictly between two consecutive cutoff levels. Restriction
+to the corresponding parallel sphere turns the source
+and target modules into their cumulative direct-sum
+bundles. Lemma~\ref{lem:flag-bundles} gives the corresponding
+term in \eqref{eq:flag-cost}. Every listed state occurs on
+such a sphere, including the final state above the largest
+cutoff. The initial empty state supplies the value zero.
+
+For sufficiency, order the levels as
+$t_1<\cdots<t_N$ and let $E_l,F_l$ be the cumulative
+source and target bundles just after $t_l$.
+Write their ranks and indices as
+$(r_l,k_l)$ and $(s_l,l_l)$.
+Set $E_0=F_0=0$. Fix $q=C(S,T)$.
+For every $l$, choose the canonical bundle
+\[
+ Q_l=E_{\,l_l-k_l}^{\,s_l+q-r_l};
+ \qquad Q_0=\thb^q.
+\]
+The cost inequalities ensure its existence.
+
+We construct compatible decompositions
+\begin{equation}\hypertarget{eq:flag-compatible}{}\label{eq:flag-compatible}
+ F_l\oplus\thb^q\cong E_l\oplus Q_l
+\end{equation}
+whose embeddings of $E_l$ restrict to the preceding
+embedding of $E_{l-1}$.
+Assume the decomposition at $l-1$ is constructed, and
+write
+$E_l=E_{l-1}\oplus\Delta E_l$ and
+$F_l=F_{l-1}\oplus\Delta F_l$.
+The bundles
+\[
+ Q_{l-1}\oplus\Delta F_l
+ \quad\text{and}\quad
+ \Delta E_l\oplus Q_l
+\]
+have the same rank and the same stable index.
+If their common rank is at least $d$, stable clutching
+makes them isomorphic. If it is below $d$, each of their
+canonical summands has index zero and is trivial, so
+they are again isomorphic. Use such an isomorphism on
+the orthogonal complement of the already embedded
+$E_{l-1}$. This gives \eqref{eq:flag-compatible} while
+leaving that embedding unchanged. This induction is
+the compatibility step; separate existence of the
+prefix embeddings would not suffice.
+
+On the radial stratum immediately above $t_l$, use the
+resulting embedding $E_l\to F_l\oplus\thb^q$.
+Across a cutoff, all previously present source vectors
+have exactly the same image by compatibility. The new
+source components have norms tending to zero at their
+birth level; since the fiber embeddings have norm one,
+their images extend continuously by zero. Target
+components that are born at that level therefore
+receive continuous sections vanishing at the boundary.
+The same argument extends the map by zero outside the
+source tube. Thus these bundle embeddings define an
+isometric map of the full section modules into the
+target module plus the global free module of rank $q$.
+This proves sufficiency.
+
+Finally choose $\delta$ smaller than all positive
+distances between distinct cutoff levels and smaller
+than the distance of every target level from one.
+The only new states caused by replacing target levels
+$t$ by $t+\delta$ occur just after a tied level:
+the source blocks at $t$ are present, while the
+target blocks at $t$ have not yet appeared.
+Their costs are exactly the additional terms in
+\eqref{eq:flag-lag-cost}. All original states persist.
+This proves \eqref{eq:flag-shift-cost}.
+\end{proof}
+
+\begin{remark}
+The compatibility induction uses only canonical stable
+Bott bundles. It does not assert that arbitrary unstable
+bundles on $S^{2d}$ satisfy the same rule. Small-rank
+bundles of stable index zero are taken to be trivial
+throughout; this convention is used essentially when
+the common rank in the induction is below $d$.
+\end{remark}
+
+\section{Exact comparison in the diagonal limit}
+
+For two finite data pairs $(S,q)$ and $(T,q')$ write
+\begin{equation}\hypertarget{eq:flag-budget}{}\label{eq:flag-budget}
+ B(S,q;T,q')=(q'-q)r+p_T-p_S.
+\end{equation}
+
+\begin{theorem}[Order and ambient compact containment]
+\hypertarget{thm:flag-limit}{}\label{thm:flag-limit}
+If $S\ne\varnothing$, then
+\begin{equation}\hypertarget{eq:flag-order}{}\label{eq:flag-order}
+ Z(S,q)\le Z(T,q')
+ \quad\Longleftrightarrow\quad
+ B(S,q;T,q')\ge\eta C(S,T).
+\end{equation}
+If $S=\varnothing$ and $T\ne\varnothing$, then
+\begin{equation}\hypertarget{eq:flag-scalar-order}{}\label{eq:flag-scalar-order}
+ qu\le Z(T,q')
+ \quad\Longleftrightarrow\quad
+ (q'-q)r+p_T>0.
+\end{equation}
+For two empty profiles, comparison is $q\le q'$.
+
+If $T\ne\varnothing$, then for any $S$,
+\begin{equation}\hypertarget{eq:flag-waybelow}{}\label{eq:flag-waybelow}
+ Z(S,q)\ll Z(T,q')
+ \quad\Longleftrightarrow\quad
+ B(S,q;T,q')>\eta C^+(S,T).
+\end{equation}
+If $T=\varnothing$, compact containment is equivalent
+to ordinary comparison, since $q'u$ is compact.
+All compact-containment assertions are in the ambient
+semigroup $\Cu(A)$.
+\end{theorem}
+
+\begin{proof}
+We first prove the lower bound in \eqref{eq:flag-order}.
+Fix a small $\eps>0$. The class
+$x_{S^\eps}+qu$ is compactly contained in $x_S+qu$.
+Continuity of $\Cu$ and finite-stage reflection therefore
+give, at a sufficiently late stage $j$, comparison of
+the image of this source with the image of the uncut
+target, after a harmless further source cutoff.
+Equivalently, one may start with $\eps/2$ and reflect
+the further cutoff $\eps$.
+Take $j$ large enough that $qr_j$ and $q'r_j$ are integers.
+
+Let $B_{S^\eps,j}$ and $B_{T,j}$ be the total ranks of
+the constant-eigenvalue blocks. Then
+\[
+ \frac{B_{S^\eps,j}}{M_j}\longrightarrow p_{S^\eps},
+ \qquad
+ \frac{B_{T,j}}{M_j}\longrightarrow p_T
+\]
+by \eqref{eq:flag-mu}.
+Choose a prefix state in \eqref{eq:flag-cost} and a
+normal value strictly inside the corresponding interval.
+Choose $\eps$ small enough that the source cutoff does
+not change that state. Independence lets us restrict
+all $C_j$ coordinate factors to parallel spheres with
+this same normal value.
+
+Suppose the resulting source and target prefix bundles
+have ranks $m,n$ and indices $k,l$.
+The restricted comparison is now a comparison of
+projection classes. Its complement has rank
+\begin{equation}\hypertarget{eq:flag-product-complement}{}\label{eq:flag-product-complement}
+ R_j=(n-m)C_j+
+       B_{T,j}-B_{S^\eps,j}+(q'-q)r_j.
+\end{equation}
+It must have nonnegative rank. If $k\ne l$, its
+total Chern class on $(S^{2d})^{C_j}$ has component
+in index $dC_j$ equal to
+\[
+ \bigl(\epsilon_d(d-1)!(l-k)\bigr)^{C_j}
+ z_1z_2\cdots z_{C_j}\ne0.
+\]
+Indeed the virtual complement is the external direct
+sum of the $C_j$ target-minus-source Bott classes,
+plus a trivial virtual bundle, and $z_s^2=0$.
+Thus $R_j\ge dC_j$.
+The separate restriction with every coordinate outside
+the tube gives the nonnegative constant-rank budget.
+Divide these inequalities by $M_j$, let $j\to\infty$,
+and then let $\eps\downarrow0$. The result is every
+term of
+\[
+ B(S,q;T,q')\ge\eta C(S,T).
+\]
+Only finitely many states occur, so one may preserve a
+maximizing state with one sufficiently small cutoff.
+
+Conversely assume this budget inequality and fix
+$\eps>0$ sufficiently small that $S^\eps$ is nonempty.
+Its point-evaluation loss is strictly positive:
+\[
+ (q'-q)r+p_T-p_{S^\eps}
+  =B(S,q;T,q')+L_S(\eps)
+  >\eta C(S,T).
+\]
+Hence, at a sufficiently late stage,
+\begin{equation}\hypertarget{eq:flag-stage-padding}{}\label{eq:flag-stage-padding}
+ B_{T,j}+q'r_j
+ \ \ge\
+ B_{S^\eps,j}+qr_j+C(S,T)C_j.
+\end{equation}
+The source coordinate field is a cutoff of $a_S$.
+Theorem~\ref{thm:flag-finite} embeds it into its
+corresponding target coordinate field plus
+$C(S,T)$ free lines. Allocate these free lines from
+the constant and scalar target blocks using
+\eqref{eq:flag-stage-padding}. The remaining constant
+source blocks embed in the remaining free target
+space. This is a finite-stage comparison.
+Taking the supremum over $\eps\downarrow0$ proves
+\eqref{eq:flag-order}. The strict source cutoff loss
+is what establishes equality at the numerical endpoint.
+
+For \eqref{eq:flag-scalar-order}, suppose first that
+$qu\le x_T+q'u$. Since $qu$ is compact, there is
+$\delta>0$ such that
+\[
+ qu\le x_{T^\delta}+q'u.
+\]
+Reflect comparison and place all coordinate values
+outside the tube. This gives
+$(q'-q)r+p_{T^\delta}\ge0$.
+If $T^\delta$ is nonempty, its proper cutoff loss
+makes $(q'-q)r+p_T>0$; if it is empty, use
+$p_T>0$ instead. Conversely, if this last expression
+is positive, the target constant blocks and scalar
+projection alone have enough rank to contain $qu$
+at a sufficiently late stage. This proves
+\eqref{eq:flag-scalar-order}, including $q=0$.
+The comparison of scalar projections follows from
+their stage ranks and any normalized trace.
+
+For compact containment, the sequence
+\[
+ x_{T^\delta}+q'u,\qquad\delta\downarrow0,
+\]
+is rapidly increasing along any strictly decreasing
+sequence of positive cutoffs, and has supremum
+$x_T+q'u$. Therefore
+\[
+ Z(S,q)\ll Z(T,q')
+ \quad\Longleftrightarrow\quad
+ Z(S,q)\le Z(T^\delta,q')
+ \text{ for some }\delta>0.
+\]
+Here the reverse implication uses a still smaller
+cutoff to witness compact containment.
+For small $\delta$, \eqref{eq:flag-shift-cost} gives
+$C(S,T^\delta)=C^+(S,T)$, while
+$p_{T^\delta}<p_T$ and $p_{T^\delta}\uparrow p_T$.
+If $S$ is nonempty, applying \eqref{eq:flag-order}
+to the right side yields exactly the strict inequality
+\eqref{eq:flag-waybelow}.
+If $S$ is empty, note that $C^+(\varnothing,T)=0$:
+a nonzero cumulative target index already requires
+cumulative rank at least $d$. Compactness of $qu$
+and \eqref{eq:flag-scalar-order} give the same formula.
+Finally any element below the compact projection
+$q'u$ is way below it.
+\end{proof}
+
+\begin{corollary}[Faithful finite data]\hypertarget{cor:flag-faithful}{}\label{cor:flag-faithful}
+The assignment $(S,q)\mapsto Z(S,q)$ is injective on
+normalized profiles. Addition merges the two finite
+profiles, adding ranks and indices at coincident
+levels, and adds their scalar parameters.
+\end{corollary}
+
+\begin{proof}
+The addition assertion follows from
+Lemma~\ref{lem:flag-bundles}.
+For two nonempty profiles, comparison in both directions
+forces their two opposite budgets to be zero and forces
+$C(S,T)=C(T,S)=0$. The rank terms make their cumulative
+ranks equal at every level. At those equal ranks, any
+difference of cumulative Bott indices would contribute
+$d>0$ to one of the costs. Thus their cumulative indices
+also agree. Normalization and positivity of the rank
+at every listed level imply $S=T$, and then the budget
+gives $q=q'$.
+A nonempty-profile element cannot equal a scalar
+projection: scalar-to-profile comparison requires a
+strictly positive budget, while the reverse comparison
+requires its negative to be nonnegative. Scalar
+projections are distinguished by their ranks.
+\end{proof}
+
+\section{An explicit Cu completion}
+
+Let $\mathcal F$ be the countable set of normalized
+finite profiles with \emph{rational} cutoff levels,
+together with a scalar $q\in G_+$.
+Equip it with the order $\le_{\mathcal F}$ prescribed
+by Theorem~\ref{thm:flag-limit}, and let
+$\triangleleft$ be the relation prescribed there
+for ambient compact containment. All of its tests
+are finite comparisons of the integers
+\eqref{eq:flag-cost}--\eqref{eq:flag-lag-cost} and the
+real budget \eqref{eq:flag-budget}.
+The only system-specific scalar inputs are
+$\eta$, $G$, and the radial masses
+$\mu(\{h>e\})$ at rational $e$.
+Those masses are explicitly given by the increasing
+constant-eigenvalue series \eqref{eq:flag-mu}.
+No comparison of vector bundles remains as an input.
+
+A rapid data sequence is a sequence
+$z_1,z_2,\ldots$ in $\mathcal F$ with
+$z_n\triangleleft z_{n+1}$. Put
+\begin{equation}\hypertarget{eq:flag-path-order}{}\label{eq:flag-path-order}
+ (z_n)\preceq(w_n)
+ \quad\Longleftrightarrow\quad
+ \forall n\ \exists m\quad z_n\le_{\mathcal F}w_m.
+\end{equation}
+Identify two sequences when each is below the other,
+and denote the resulting ordered set by
+$\widehat{\mathcal F}$.
+
+\begin{theorem}[Computed Cu subobject]\hypertarget{thm:flag-completion}{}\label{thm:flag-completion}
+The map
+\begin{equation}\hypertarget{eq:flag-completion-map}{}\label{eq:flag-completion-map}
+ \widehat{\mathcal F}\longrightarrow\Cu(A),
+ \qquad
+ [(S_n,q_n)]\longmapsto\sup_n Z(S_n,q_n),
+\end{equation}
+is an isomorphism onto a Cu subsemigroup of $\Cu(A)$,
+with the ambient compact-containment relation.
+Its image is the smallest Cu subsemigroup containing
+all the finite data classes.
+Equality and order are exactly
+\eqref{eq:flag-path-order} and its symmetric version.
+Addition is termwise addition of data sequences.
+
+For rapid representatives $(z_n)$ and $(w_n)$,
+\begin{equation}\hypertarget{eq:flag-completed-waybelow}{}\label{eq:flag-completed-waybelow}
+ [(z_n)]\ll[(w_n)]
+ \quad\Longleftrightarrow\quad
+ \exists m\ \forall n\quad z_n\le_{\mathcal F}w_m.
+\end{equation}
+Increasing suprema are given by the diagonal construction
+in the proof. The resulting Cu subsemigroup contains
+the fields with arbitrary real cutoff levels as well.
+It is a proper Cu subsemigroup.
+\end{theorem}
+
+\begin{proof}
+Every finite datum has a rapid approximation inside
+$\mathcal F$: keep its scalar projection fixed and
+increase all its rational cutoff levels by positive
+rational numbers decreasing strictly to zero.
+Equation~\eqref{eq:flag-cutoff} gives compact
+containment between successive approximants and
+recovers the datum as their supremum.
+For an empty profile use the constant sequence
+of the compact scalar projection.
+Thus finite data themselves have well-defined images
+in the completion.
+
+Suppose the ambient supremum of $(z_n)$ is below
+that of $(w_n)$. Since
+$Z(z_n)\ll Z(z_{n+1})\le\sup_k Z(z_k)$,
+each $Z(z_n)$ is way below $\sup_k Z(w_k)$.
+It is therefore below one $Z(w_m)$.
+The exact finite comparison theorem gives
+$z_n\le_{\mathcal F}w_m$.
+This proves \eqref{eq:flag-path-order} from ambient
+comparison. Its converse is immediate.
+Hence \eqref{eq:flag-completion-map} is well defined
+and an order embedding.
+
+Termwise addition of rapid sequences is rapid by the
+ambient Cu axiom for addition and compact containment.
+The image of the termwise sum is the sum of the
+images by the ambient supremum-addition axiom.
+The exact finite formulas show this is the stated
+operation on data.
+
+We give an explicit diagonal construction for increasing
+suprema. Suppose $X^1\le X^2\le\cdots$ in the image,
+and represent $X^k$ by a rapid sequence
+$(z^k_n)_{n\ge1}$.
+Inductively choose $n_k$ so large that
+\[
+ z^{k-1}_{n_{k-1}}\triangleleft z^k_{n_k}
+\]
+when $k>1$, and so that
+\[
+ z^j_l\triangleleft z^k_{n_k}
+ \qquad(1\le j,l\le k).
+\]
+These are finitely many explicit tests. A suitable
+$n_k$ exists: each of the listed elements is way
+below $X^k$, since it is way below its own
+sequence's supremum and that supremum is at most
+$X^k$. Domination at one stage followed by one further
+rapid stage makes all the comparisons compact.
+Then $(z^k_{n_k})_k$ is rapid and its ambient supremum
+is $\sup_k X^k$. The diagonal majorizes every
+$z^j_l$ eventually, while each diagonal term is
+below $X^k$. This proves both inequalities and
+shows that the image is closed under all increasing
+sequential suprema.
+
+If $X\ll Y$ in the ambient semigroup and
+$Y=\sup_m Z(w_m)$, then $X\le Z(w_m)$ for some $m$.
+Conversely, $X\le Z(w_m)$ gives
+$X\ll Z(w_{m+1})\le Y$.
+Using the order-embedding result to express
+$X\le Z(w_m)$ yields
+\eqref{eq:flag-completed-waybelow}.
+For comparison with a finite datum, its own rapid
+cutoff approximants show that the same finite
+inequalities are valid: if $Z(z_n)\le Z(w_m)$
+for every $n$ with this fixed $m$, then
+$Z(z_n)\ll Z(z_{n+1})\le Z(w_m)$, so
+$Z(z_n)$ lies below a cutoff approximation of $w_m$.
+
+The intrinsic and ambient compact-containment relations
+coincide. Ambient compact containment implies intrinsic
+compact containment because increasing suprema in the
+image are ambient suprema. Conversely, apply intrinsic
+compact containment to a rapid representative of its
+target; domination by a finite stage yields ambient
+compact containment as above.
+The Cu axioms now follow from those of $\Cu(A)$
+and the rapid approximations just constructed.
+Minimality follows because any Cu subsemigroup
+containing the finite data must contain their
+increasing suprema.
+
+Finally approximate every real cutoff of a finite
+profile from above by strictly decreasing rational
+cutoffs. Choose them so that, at successive steps,
+each source support is compactly contained in its
+corresponding larger target support.
+The resulting finite data form a rapid sequence,
+and functional calculus, or direct comparison with
+common spectral cutoffs, identifies its supremum
+with the original real-cutoff field.
+\end{proof}
+
+\begin{proposition}[Properness]\hypertarget{prop:flag-proper}{}\label{prop:flag-proper}
+The Cu subsemigroup in Theorem~\ref{thm:flag-completion}
+is strictly smaller than $\Cu(A)$.
+\end{proposition}
+
+\begin{proof}
+For each $y\in Y$, choose a point of $X_j$ at which
+every independent whole-$X_i$ coordinate equals $y$,
+with $y$ viewed on the zero section where $h=1$.
+Normalized matrix trace after evaluation at this point
+is a trace on $A_j$. Extend it to a state of $A$;
+the extension need not be a trace. Any weak-star
+cluster point of these states as $j\to\infty$ is
+tracial, since the states are eventually tracial
+on every fixed stage. Call one such trace $\tau_y$.
+Its restriction to $A_i$ is
+\[
+ \tau_y|_{A_i}
+   =\left(\mu+\eta\delta_y\right)\otimes\operatorname{tr}_r
+\]
+by \eqref{eq:flag-mu}, where $\operatorname{tr}_r$
+is normalized matrix trace.
+
+All cutoff levels of a finite profile are less than
+one. Hence its rank at every point of the core $Y$
+is its total rank $M_S=\sum_\alpha m_\alpha$.
+The induced Cu functional therefore has value
+\[
+ d_{\tau_y}(Z(S,q))
+   =q+\frac{p_S+\eta M_S}{r},
+\]
+independent of $y$. These equalities persist under
+increasing suprema, so any two of the traces
+$\tau_y$ agree as Cu functionals on the completed
+subsemigroup.
+
+Choose distinct $y_0,y_1\in Y$ and a continuous
+nonnegative scalar function $g$ on $X_i$ with
+$g(y_0)=0<g(y_1)$. Regard $g$ as a positive field
+in one matrix corner of $A_i$. For its limit class,
+\[
+ d_{\tau_{y_1}}([g])-d_{\tau_{y_0}}([g])=\eta/r>0.
+\]
+Thus $[g]$ does not belong to the completed
+subsemigroup, proving properness.
+\end{proof}
+
+\section{Scope and an elementary example}
+
+For $d=1$, take a rank-one Bott bundle of index $1$
+at cutoff $0$, and one of index $-1$ at cutoff $1/2$.
+Let $S$ be this two-level profile and let $T$ have
+the same two ranks and cutoffs but both indices zero.
+The total bundles are trivial of rank two, and
+$p_S=p_T$. Nevertheless,
+\[
+ C(S,T)=C(T,S)=1,
+\]
+because the outer radial stratum retains the first
+Bott index. Thus $x_S$ and $x_T$ are incomparable.
+The initial tied cutoff gives
+\[
+ C^+(S,T)=C^+(T,S)=2.
+\]
+Accordingly, scalar displacement $(q'-q)r\ge\eta$
+is sufficient and necessary for the indicated
+one-way ordinary comparison, whereas ambient compact
+containment requires $(q'-q)r>2\eta$.
+This explicitly distinguishes radial topology,
+ordinary comparison, and compact containment.
+
+The calculation is more than an ordered family with
+unevaluated geometric costs: its finite embedding
+problem is solved, its family is closed under
+addition and spectral cutoffs, and its completion
+has explicit formulas for all Cu operations.
+The completion step itself is standard; the content
+is the evaluated prefix cost and the compatible
+canonical-complement construction.
+
+It is nevertheless a bounded part of the full
+Gardella--Perera Problems 16.1--16.2.
+The fields use one fixed embedded sphere, one radial
+function, and only canonical stable Bott bundles.
+Arbitrary supports, unstable small-rank bundles,
+interacting rank drops along the sphere, and arbitrary
+finite-stage positive elements are not included.
+Nothing proved here identifies this Cu subobject
+with all of $\Cu(A)$. Earlier annular constructions
+give fixed-profile ordered monoids, and
+Robert--Tikuisis \cite{RT} provide general
+rank-ordered bundle methods; our explicit
+compatibility proof addresses this restricted
+multilevel family. Cano--Toms \cite{CT} distinguish
+their rank-spine results from the full invariant.
+We make no priority claim for Bott periodicity,
+Chern-class obstructions, or Cu completion.
+
+\begin{thebibliography}{99}
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{CT}
+A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint, 28 October 2026.
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and K-Theory},
+version 2.2, November 2017, Sections 1.2, 2.2, and 3.1.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author's text}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert $C^*$-modules over a commutative $C^*$-algebra},
+Proc. London Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

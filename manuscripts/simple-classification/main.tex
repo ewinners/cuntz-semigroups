@@ -1,0 +1,919 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rc}{rc}
+\DeclareMathOperator{\Gr}{Gr}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title{Classification beyond $\mathcal Z$-stability:\\a precise answer to the finite interpretation of Question 16.9}
+\author{}
+\date{December 2026}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+The unscaled pair $(\mathrm{Cu},K_1)$ does not classify the unital class referred to in Gardella--Perera Question 16.9: $\mathcal O_2$ and $\mathcal O_3$ collide, and the finite case also requires a marked unit. For the unit-marked finite interpretation we combine the regular UCT branch with specified positive-radius cube-profile corners, circle-seed systems and sparse repeated-coordinate line corners. We retain the prior fixed-seed theorem of Elliott--Li--Niu and prove the stated additional corner and cross-family recognition steps. The hypotheses on seeds, schedules and units delimit the result; no classification of all Villadsen algebras is asserted.
+\end{abstract}
+
+\section{The invariant and the intended comparison class}
+
+For a unital $C^*$-algebra $A$ set
+\[
+ I(A)=(\Cu(A),[1_A],K_1(A)).
+\]
+An isomorphism of these invariants consists of a Cu-isomorphism
+taking $[1_A]$ to $[1_B]$, together with a group isomorphism
+$K_1(A)\to K_1(B)$. The marked unit is essential.
+
+Let $\mathscr C$ be the class of simple, separable, unital,
+nuclear, stably finite, $\J$-stable $C^*$-algebras satisfying
+the UCT. On this class the scaled Cuntz semigroup determines
+ordered $K_0$, the trace simplex, and their pairing. Together
+with $K_1$, these form the Elliott invariant. Thus the
+classification theorem and the Cuntz-semigroup structure
+theorem give
+\begin{equation}\hypertarget{eq:classical}{}\label{eq:classical}
+ A,B\in\mathscr C:
+ \qquad A\cong B\quad\Longleftrightarrow\quad I(A)\cong I(B).
+\end{equation}
+These ingredients are explained in
+\cite[Theorem~9.3, Theorem~9.7, and Remark~9.8]{GP}.
+
+The surrounding discussion of Question~16.9 concerns this
+finite setting and asks for an enlargement beyond
+$\J$-stability. The displayed reference to Theorem~9.3
+also admits a literal interpretation involving purely
+infinite algebras. Section~\ref{sec:literal} treats that
+interpretation separately.
+
+\section{The existing Villadsen classification}
+
+Fix $X=[0,1]^d$, with $1\le d<\infty$. We specify the
+subclass of the construction in \cite[Section~2]{ELN} that
+will be used. Choose positive integers $p,n_0,c_i,k_i$ and
+positive multiplicities $s_{i,1},\ldots,s_{i,c_i}$. Put
+\[
+ n_i=\sum_{j=1}^{c_i}s_{i,j},\qquad
+ C_0=1,\quad C_i=\prod_{j=1}^i c_j,\qquad
+ N_i=n_0\prod_{j=1}^i(n_j+k_j),\quad N_0=n_0.
+\]
+The $i$th building block is
+$A_i=M_{N_{i-1}}(C(X^{pC_{i-1}}))$. The map to $A_{i+1}$
+is diagonal: it contains each of the $c_i$ coordinate
+projections $X^{pC_i}\to X^{pC_{i-1}}$, with multiplicity
+$s_{i,j}$, and evaluation at $k_i$ points of
+$X^{pC_{i-1}}$. Impose the density condition from
+\cite[Section~2]{ELN}: for each stage, the union of the
+coordinate images of all later evaluation points is dense
+in that stage's spectrum. This ensures simplicity.
+Finally require
+\begin{equation}\hypertarget{eq:gamma}{}\label{eq:gamma}
+ \gamma=\lim_{i\to\infty}
+       \frac{C_i}{\prod_{j=1}^i(n_j+k_j)}>0.
+\end{equation}
+Since $n_i\ge c_i$, this implies
+$\prod_i n_i/(n_i+k_i)>0$, and therefore also the
+small-point-evaluation hypothesis (2.2) of \cite{ELN}.
+Thus none of that construction's hypotheses is omitted.
+
+Let $\mathscr V_X^+$ consist of the limits of these systems.
+The cube $X$, and each $X^p$, is connected, metrizable,
+finite-dimensional, solid, and $K$-contractible in the sense
+of \cite{ELN}. The radius formula of
+\cite[Theorem~3.4]{ELN} gives
+\begin{equation}\hypertarget{eq:radius-formula}{}\label{eq:radius-formula}
+ \rc(A)=\frac{p\,d}{2n_0}\,\gamma\in(0,\infty).
+\end{equation}
+Consequently this is exactly the positive-radius subclass
+of the indicated fixed-seed family. In particular, the
+radius is finite, and the initial matrix size $n_0$ is part
+of its normalization.
+
+For explicit nonemptiness, take $p=n_0=1$,
+$c_i=n_i=2^{i+1}$, $s_{i,j}=1$, and $k_i=1$.
+Then $\gamma=\prod_{i\ge1}2^{i+1}/(2^{i+1}+1)>0$.
+One can arrange the density condition with the single
+evaluation point at each stage: enumerate the countable
+bases of all earlier spectra, assign each basic open set
+to a distinct sufficiently late stage, and choose that
+stage's evaluation point so that a coordinate projection
+lands in the prescribed open set. All those coordinate
+projections are surjective. This supplies a member of
+$\mathscr V_X^+$ for every chosen cube.
+
+These are simple, separable, unital, nuclear AH algebras
+satisfying the UCT. Their trace spaces are nonempty:
+the inverse system of nonempty compact tracial state
+spaces has a compatible family, by the finite intersection
+property. A tracial state on a simple unital algebra is
+faithful, and its matrix amplifications show stable
+finiteness.
+
+\begin{theorem}[Elliott--Li--Niu]\hypertarget{thm:eln}{}\label{thm:eln}
+If $A,B\in\mathscr V_X^+$, then $A\cong B$ if and only if
+their ordered $K_0$-groups with marked order units are
+isomorphic and $\rc(A)=\rc(B)$.
+\end{theorem}
+
+This is \cite[Theorem~1.2]{ELN}, equivalently the
+positive-radius case of its published Corollary~7.8
+(Corollary~7.9 in the fourth arXiv version).
+The fixed cube and its finite Cartesian powers, with
+arbitrary positive coordinate multiplicities, are within
+the stated hypotheses. This theorem is the substantive
+classification input in this note; its intertwining
+argument is due to those authors.
+
+\begin{proposition}[Recovery of the comparison invariant]
+\hypertarget{prop:recovery}{}\label{prop:recovery}
+For a simple unital stably finite $C^*$-algebra $A$, the
+scaled Cuntz semigroup determines its ordered $K_0$-group
+with unit and its usual radius of comparison. In particular,
+this holds for every member of $\mathscr C$ or
+$\mathscr V_X^+$.
+\end{proposition}
+\begin{proof}
+Write $S=\Cu(A)$ and $e=[1_A]$. Stable finiteness identifies
+the compact submonoid $S_c$ with the projection monoid
+$V(A)$; see \cite[Remarks~3.5 and~4.13]{GP}. Thus
+$\Gr(S_c)$ is $K_0(A)$, the image of $S_c$ is its positive
+cone, and $e$ supplies the order unit.
+
+For the radius, use the intrinsic definition of
+\cite[Definition~3.2.2]{BRTTW}. A functional on $S$ is an
+additive, order-preserving map $S\to[0,\infty]$ that
+vanishes at zero and preserves increasing suprema.
+Let $r(S,e)$ be the infimum of all $r>0$ for which,
+for every $x,y\in S$,
+\begin{equation}\hypertarget{eq:intrinsic-radius}{}\label{eq:intrinsic-radius}
+ \bigl(\lambda(x)+r\lambda(e)\le\lambda(y)
+       \text{ for every }\lambda\in F(S)\bigr)
+       \quad\Longrightarrow\quad x\le y.
+\end{equation}
+The infimum of the empty set is $\infty$. This definition
+uses all extended-valued functionals and a non-strict
+inequality; it is not a change in the convention for
+the usual radius. Precisely,
+\cite[Proposition~3.2.3]{BRTTW} proves
+\[
+ r(\Cu(A),[1_A])=\rc(A)
+\]
+whenever all quotients of $A$ are stably finite. That
+hypothesis holds here because $A$ is simple and stably
+finite. The usual radius is defined by strict inequalities
+$d_\tau(a)+r<d_\tau(b)$ for normalized $2$-quasitraces
+and $a,b\in M_\infty(A)_+$. For the nuclear algebras at
+hand, quasitraces are traces, so it is exactly the
+normalization in \cite[Definition~3.1]{ELN}.
+
+If $\alpha:(S,e)\to(T,f)$ is a scaled Cu-isomorphism,
+composition with $\alpha$ bijects $F(T)$ and $F(S)$
+and preserves every inequality in
+\eqref{eq:intrinsic-radius}. Hence $r(S,e)=r(T,f)$.
+Together with the preceding equality this proves radius
+recovery. No stable-rank-one hypothesis is needed here.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:V}{}\label{cor:V}
+The scaled Cuntz semigroup alone classifies
+$\mathscr V_X^+$. In particular, $I$ classifies that class.
+\end{corollary}
+\begin{proof}
+An isomorphism of scaled Cuntz semigroups supplies the
+ordered, unit-preserving $K_0$-isomorphism and equality of
+comparison radii required by Theorem~\ref{thm:eln}.
+The reverse implication follows from functoriality.
+\end{proof}
+
+\section{A strict enlargement of the finite class}
+
+To combine classification theorems, it is necessary to rule
+out two algebras in different branches having the same
+invariant. That point is supplied by comparison itself.
+
+\begin{theorem}\hypertarget{thm:union}{}\label{thm:union}
+The invariant $I$ classifies
+\[
+ \mathscr D_X=\mathscr C\cup\mathscr V_X^+.
+\]
+This class strictly contains $\mathscr C$ and consists
+of simple, separable, unital, nuclear, stably finite
+UCT $C^*$-algebras.
+\end{theorem}
+\begin{proof}
+Every member of $\mathscr C$ has almost unperforated
+Cuntz semigroup and strict comparison by
+\cite[Theorem~8.4 and Section~8]{GP}, and hence comparison
+radius zero. For simple unital stably finite algebras,
+radius zero is equivalent to almost unperforation, by
+\cite[Propositions~3.2.3 and~3.2.4(ii)]{BRTTW}.
+Thus a member of $\mathscr V_X^+$, which has positive
+comparison radius, has Cuntz semigroup that is not
+almost unperforated.
+
+Almost unperforation is a property of the ordered semigroup:
+\[
+ (n+1)a\le nb\quad\Longrightarrow\quad a\le b
+ \qquad(n\ge1).
+\]
+It is therefore preserved by Cu-isomorphisms. An
+isomorphism $I(A)\cong I(B)$ with $A,B\in\mathscr D_X$
+forces both algebras to belong to the same branch.
+Equation~\eqref{eq:classical} handles the classical
+branch, and Corollary~\ref{cor:V} handles the
+Villadsen branch. This proves classification on the union.
+
+The Villadsen branch is nonempty and contains no
+$\J$-stable algebra, because $\J$-stability would
+force radius zero. Thus the inclusion is strict.
+The stated structural properties hold for
+$\mathscr C$ by definition and for the Villadsen
+branch because its algebras are the simple AH limits
+in \cite{ELN}; such limits are nuclear and satisfy
+the UCT, and their traces give stable finiteness.
+\end{proof}
+
+This proves an existential enlargement, which is exactly
+what the finite version of Question~16.9 asks for. It
+does not assert that $I$ classifies every simple nuclear
+algebra, or every Villadsen algebra with arbitrary seed
+space.
+
+There is also a more recent enlargement within the
+Villadsen direction. Elliott--Niu
+\cite[Theorem~1.1]{EN} classify fixed-seed AF-Villadsen
+algebras satisfying their rapid dimension growth
+condition directly by $(\Cu(A),[1_A])$. The seed is
+a $K$-contractible solid space of finite positive
+dimension. Their condition (2.2) requires the stage
+dimension-ratio functions to converge uniformly to a
+strictly positive continuous affine function on the
+state space of ordered $K_0$; that comparison-radius
+function replaces a single scalar radius. Its maximum
+is the ordinary radius by \cite[Corollary~3.6]{EN},
+so these radii are positive. Restricting
+their family to simple algebras and repeating the same
+separation argument again gives a class strictly
+extending $\mathscr C$. Nonemptiness already follows
+from the one-vertex-per-level construction above, whose
+dimension-ratio functions converge to a positive
+constant. The published
+Elliott--Li--Niu theorem already suffices for
+Theorem~\ref{thm:union}; this later preprint is not
+needed to obtain the affirmative answer.
+
+\section{The literal readings that fail}\hypertarget{sec:literal}{}\label{sec:literal}
+
+\begin{proposition}\hypertarget{prop:scale}{}\label{prop:scale}
+Without the marked unit, the pair $(\Cu(A),K_1(A))$
+does not classify even the unital finite
+$\J$-stable class.
+\end{proposition}
+\begin{proof}
+Take $A=\J$ and $B=M_2(\J)$. Matrix stability gives
+$\Cu(A)\cong\Cu(B)$, and $K_1(A)=K_1(B)=0$.
+Their ordered $K_0$-groups are both $\Z$, but the
+unit classes correspond respectively to $1$ and $2$.
+There is no ordered group automorphism of $\Z$
+taking $1$ to $2$. Thus the unital algebras are
+not isomorphic. The Jiang--Su invariants are recalled
+in \cite[Section~7]{GP}.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:purely-infinite}{}\label{prop:purely-infinite}
+Even retaining the unit, $(\Cu(A),[1_A],K_1(A))$
+does not classify the entire class in the survey's
+Theorem~9.3.
+\end{proposition}
+\begin{proof}
+The Cuntz algebras $\mathcal O_2$ and $\mathcal O_3$
+are simple, separable, unital, nuclear, purely infinite,
+$\J$-stable UCT algebras. Both have Cuntz semigroup
+$\{0,\infty\}$ and unit class $\infty$; this collapse
+of the semigroup in the simple purely infinite case
+is explained in \cite[Remark~9.8]{GP}. Both have
+$K_1=0$, while
+\[
+ K_0(\mathcal O_2)=0,\qquad
+ K_0(\mathcal O_3)=\Z/2\Z,
+\]
+by the Cuntz-algebra $K$-theory computation
+\cite{Cuntz}. Hence they are not isomorphic.
+\end{proof}
+
+Consequently a class containing all of Theorem~9.3
+cannot be classified by that pair alone. The positive
+answer above addresses the finite context explicitly
+used in the paragraph preceding Question~16.9, with
+the unit included. These qualifications are
+mathematical requirements of the invariant, rather
+than additional classification hypotheses inserted
+to claim a broader theorem.
+
+\section{Classification does not compute the full semigroup}
+
+Theorems~\ref{thm:eln} and \ref{thm:union} do not
+solve Problems~16.1 or 16.2. They identify algebras
+once specified invariant data agree; they do not
+describe every element of their Cuntz semigroups or
+all the comparisons among those elements.
+Knowing that a smaller invariant classifies an
+algebra does not supply an explicit model for a
+larger invariant. Indeed, the introduction to
+\cite{EN} separately emphasizes the interest of
+computing the full Villadsen Cuntz semigroup.
+The distinction is retained in this resolution note.
+
+\section{From a fixed-seed theorem to a single finite marked class}\hypertarget{from-a-fixed-seed-theorem-to-a-single-finite-marked-class}{}\label{from-a-fixed-seed-theorem-to-a-single-finite-marked-class}
+
+The preceding fixed-seed enlargement is an expository consequence of the Elliott--Li--Niu theorem. The subsequent results retain its attribution and address the additional cross-family issue. The invariant is always \((\mathrm{Cu}(A),[1_A],K_1(A))\) on the finite unital branch. The literal unscaled pair has the elementary obstructions already established above.
+
+The proof proceeds from full corners, through circle-seed schedules and a specified sparse-repetition construction, to recognition of their union. Comparison radius, perforation of ordered \(K_0\), divisibility of the unit and normalized congruence thresholds distinguish the branches or identify their compatible overlaps. No conclusion for all Villadsen algebras is inferred from these specified families.
+
+\section{Full corners and scale}\hypertarget{full-corners-and-scale}{}\label{full-corners-and-scale}
+
+\textbf{Research continuation, 9 November 2026.} This note derives a full-corner and Morita version of Elliott--Niu's fixed-seed classification theorem. The new bridge is elementary: a sufficiently large matrix amplification of a full corner belongs literally to the original normalized source class after one initial stage is prepended. Projection cancellation then removes that amplification. The note does not assume an unpublished extension of the source's intertwining theorem to arbitrary initial rank vectors.
+
+The published/preprint inputs are Elliott--Niu's comparison-function and classification theorems, the established stable-rank-one theorem for simple diagonal limits, and the standard full-corner/stable-isomorphism results. The arbitrary prescribed ordered-K₀ range input is the companion theorem \href{../af-villadsen-range/main.pdf}{AF--Villadsen range theorem}. The finite-base trace input is the companion theorem \href{../../supplements/additional-results/dimension-and-real-rank/main.pdf\#nameddest=result-trace-fibers-over-the-total-af-algebra-and-the-finite-base-elliott-invariant}{Trace fibers over the AF algebra and the finite-base Elliott invariant}. The deductions in this note should be credited as such; no literature-wide priority claim is made.
+
+\subsection{The class and its invariant}\hypertarget{the-class-and-its-invariant}{}\label{the-class-and-its-invariant}
+
+Fix an integer d\ensuremath{\text{\symbolfont\char"2265}}1 and the cube X={[}0,1{]}ᵈ. Let \(\mathcal V_X\) be the simple unital AF--Villadsen systems of Elliott--Niu with that seed, subject to their uniform strictly positive comparison hypothesis (2.2) and their finite-vertex evaluation-tail condition (2.6). We retain both conditions explicitly. Their stages have the form
+
+\[
+A_n=\bigoplus_{i=1}^{s_n}
+M_{v_n(i)}\bigl(C(X^{u_n(i)})\bigr),
+\quad
+u_{n+1}=M_nu_n,
+\quad v_{n+1}=N_nv_n,
+\quad N_n=M_n+E_n,
+\tag{C1}
+\]
+
+with u₁=v₁. The coordinate maps use disjoint coordinate blocks. The matrix Eₙ records point evaluations. Write \(\mathcal W_X\) for all nonzero projection corners
+
+\[
+p(A\otimes\mathcal K)p,
+\qquad A\in\mathcal V_X,
+\quad 0\ne p=p^2=p^*\in A\otimes\mathcal K.
+\tag{C2}
+\]
+
+Every such projection is full. The class consists of simple separable unital nuclear stably finite algebras of stable rank one, with K₁=0 and a non-elementary countable simple dimension group as ordered K₀.
+
+For a simple dimension group G with an order unit u, put \(\Delta_u=S_u(G)\), and let \(C(G)\) be its cone of positive real-valued group homomorphisms, including zero. Every nonzero λ\ensuremath{\text{\symbolfont\char"2208}}C(G) has λ(u)\textgreater0. A strictly positive continuous affine function ρ on Δᵤ has the canonical homogeneous extension
+
+\[
+R(0)=0,
+\qquad
+R(\lambda)=\lambda(u)
+\rho\!\left(\frac{\lambda}{\lambda(u)}\right).
+\tag{C3}
+\]
+
+This extension is additive and positively homogeneous, and it is continuous for the usual cone topology. Its restriction to any other order-unit base is again strictly positive, continuous, and affine.
+
+For A\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal V_X\), let \(R_{A}\) be the homogeneous extension of Elliott--Niu's comparison function. For a corner C=p(A\ensuremath{\text{\symbolfont\char"2297}}K)p, transport \(R_{A}\) through the canonical ordered-K₀ isomorphism. Equivalently, \(R_{C}\) is the smallest continuous homogeneous affine function of the ordered-K₀ trace variable having the source's strict-comparison implication. This intrinsic description makes the definition independent of the chosen presentation or ambient algebra.
+
+If g={[}p{]} and τ is normalized by the old unit, the new normalized profile satisfies the precise change-of-unit formula
+
+\[
+\rho_C\!\left(\frac{\tau}{\tau(g)}\right)
+=\frac{\rho_A(\tau)}{\tau(g)}.
+\tag{C4}
+\]
+
+The expression on the right is not generally affine in the old normalized variable τ. It becomes affine on the new base \(S_g(G)\), as (C3) requires. This distinction avoids treating a projective change of trace normalization as an affine one.
+
+\subsection{A full corner has a diagonal tail with controlled ratios}\hypertarget{a-full-corner-has-a-diagonal-tail-with-controlled-ratios}{}\label{a-full-corner-has-a-diagonal-tail-with-controlled-ratios}
+
+\textbf{Lemma C1.} A corner C in (C2) can be presented by a tail of ordinary diagonal maps
+
+\[
+C_n=\bigoplus_i M_{w_n(i)}\bigl(C(X^{u_n(i)})\bigr),
+\qquad
+w_{n+1}=N_nw_n,
+\qquad u_{n+1}=M_nu_n,
+\tag{C5}
+\]
+
+with every wₙ(i)\textgreater0. The coordinate and evaluation multiplicities are the same as in a tail of (C1). Its finite comparison functions converge uniformly to the profile (C4), and its finite-vertex evaluation tails tend uniformly to zero.
+
+\textbf{Proof.} Any projection in A\ensuremath{\text{\symbolfont\char"2297}}K is Murray--von Neumann equivalent to the image of a projection in a finite matrix amplification of one stage. This follows by approximating the projection sufficiently closely and applying the spectral cutoff at 1/2, then using equivalence of projections at distance less than one.
+
+Every complex vector bundle on a cube is trivial. The stage projection and its complement are therefore trivial over each summand, so one unitary conjugation makes it a constant projection in each summand. Images of that unitary, followed by constant permutation matrices, give compatible later conjugations. Hence the resulting corner maps remain ordinary diagonal maps with precisely the original coordinate and point-evaluation multiplicities.
+
+After moving farther out, the projection has positive constant rank in every target block. Indeed, its image is full in the simple limit; approximate the unit by a finite sum xpy and move that approximation to one late stage with error less than one. A summand in which the image projection vanished would make that approximation have distance at least one from the unit. Thus one can begin with w₁(i)\textgreater0 throughout.
+
+At this retained stage there are constants 0\textless α\ensuremath{\text{\symbolfont\char"2264}}β\textless\ensuremath{\text{\symbolfont\char"221E}} such that
+
+\[
+\alpha v_1\le w_1\le\beta v_1.
+\]
+
+Positivity of every total incidence matrix propagates this to
+
+\[
+\alpha v_n\le w_n\le\beta v_n
+\qquad(n\ge1).
+\tag{C6}
+\]
+
+Write \(E_{n,l}=N_{n,l}-M_{n,l}\) for the evaluation part of a composite. Then
+
+\[
+\frac{(E_{n,l}w_n)_j}{(N_{n,l}w_n)_j}
+\le\frac{\beta}{\alpha}
+\frac{(E_{n,l}v_n)_j}{(N_{n,l}v_n)_j}.
+\tag{C7}
+\]
+
+The original finite-vertex hypothesis therefore implies the same hypothesis for the corner. The class g={[}p{]} is represented at every stage by wₙ. In the old normalization its affine evaluation is bounded below by α. Dividing the original finite comparison functions by that fixed strictly positive evaluation yields the finite corner functions \((d/2)u_n(i)/w_n(i)\). Under the corresponding change of state-space base they converge uniformly to (C4). Their limiting function is strictly positive. \ensuremath{\square}
+
+The normalized source definition u₁=v₁ is generally false for this tail. Thus Lemma C1 alone does not put the corner in \(\mathcal V_X\). The following exact initial-stage construction supplies the missing step.
+
+\subsection{The amplification and initial-stage bridge}\hypertarget{the-amplification-and-initial-stage-bridge}{}\label{the-amplification-and-initial-stage-bridge}
+
+\textbf{Lemma C2.} For every C\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_X\), all sufficiently large integer amplifications Mₘ(C) belong to \(\mathcal V_X\).
+
+\textbf{Proof.} Use the tail (C5). Choose an integer m such that
+
+\[
+m w_1(i)>u_1(i)
+\quad\text{for every }i.
+\tag{C8}
+\]
+
+Prepend the finite direct sum
+
+\[
+D_0=\bigoplus_{i=1}^{s_1}C(X).
+\]
+
+It has coordinate vector and matrix-size vector both equal to (1,\ldots,1). Define its map to
+
+\[
+D_1=M_m(C_1)
+=\bigoplus_i M_{m w_1(i)}\bigl(C(X^{u_1(i)})\bigr)
+\]
+
+using the diagonal coordinate multiplicity matrix
+
+\[
+M_0=\operatorname{diag}(u_1(1),\ldots,u_1(s_1))
+\]
+
+and the diagonal total multiplicity matrix
+
+\[
+N_0=\operatorname{diag}(m w_1(1),\ldots,m w_1(s_1)).
+\tag{C9}
+\]
+
+The coordinate copies are the individual coordinate projections \(X^{u_{1}(i)}\)\ensuremath{\text{\symbolfont\char"2192}}X. Their supporting coordinates are disjoint and exhaust the entire target coordinate set. Supply N₀\ensuremath{\text{\symbolfont\char"2212}}M₀ by point evaluations in X. Since d\ensuremath{\text{\symbolfont\char"2265}}1, X contains as many distinct points as each required finite cardinality. Off-diagonal multiplicities are zero.
+
+After D₁ use the original amplified tail. Up to fixed matrix permutations these maps have exactly the multiplicities Nₙ, Mₙ, Eₙ from (C5). The new sequence therefore meets the original equality of initial vectors and every specified coordinate-partition rule. Prepending one stage changes no inductive limit.
+
+The finite comparison profile of the tail is the corner profile divided by m, under the usual change from the unit g to mg. Lemma C1 proves uniform convergence and the finite-vertex tail condition. Both are unaffected by one finite initial stage. The limit is simple because it is Mₘ(C). Thus the new sequence is literally an object of the published source class \(\mathcal V_X\), as asserted. \ensuremath{\square}
+
+This proof also shows why arbitrarily enlarging the seed or appealing to a generalized initial-vector classification theorem is unnecessary. The seed remains exactly X, and the source theorem is applied only after its original normalization has been restored.
+
+\subsection{Cancellation of a common matrix amplification}\hypertarget{cancellation-of-a-common-matrix-amplification}{}\label{cancellation-of-a-common-matrix-amplification}
+
+\textbf{Lemma C3.} Suppose C and D are unital C*-algebras with cancellation of projections and torsion-free K₀(D). If Mₘ(C)\ensuremath{\text{\symbolfont\char"2245}}Mₘ(D) for the same positive integer m, then C\ensuremath{\text{\symbolfont\char"2245}}D.
+
+\textbf{Proof.} Let Ψ:Mₘ(C)\ensuremath{\text{\symbolfont\char"2192}}Mₘ(D) be a unital isomorphism, put e=e₁₁\ensuremath{\text{\symbolfont\char"2297}}\(1_{C}\), and let f=e₁₁\ensuremath{\text{\symbolfont\char"2297}}\(1_{D}\). In K₀(Mₘ(D)),
+
+\[
+m[\Psi(e)]=[1_{M_m(D)}]=m[f].
+\]
+
+Torsion freeness gives {[}Ψ(e){]}={[}f{]}. Cancellation identifies the two projections up to Murray--von Neumann equivalence. A partial isometry between them identifies their corners; these are C and D. If equivalence is initially expressed after stabilization, the implementing partial isometry belongs to the original rectangular corner, so the same corner isomorphism results. \ensuremath{\square}
+
+For \(\mathcal W_X\), cancellation follows from stable rank one and torsion freeness from its dimension-group K₀. The argument uses the K₀ map actually induced by Ψ, so no lifting of a prescribed arbitrary Cu isomorphism is being assumed.
+
+\subsection{Unital and stable classification}\hypertarget{unital-and-stable-classification}{}\label{unital-and-stable-classification}
+
+\textbf{Theorem C4.} For C,D\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_X\), unital isomorphism is equivalent to an ordered-group isomorphism
+
+\[
+\Phi:(K_0(C),K_0(C)^+,[1_C])
+\longrightarrow(K_0(D),K_0(D)^+,[1_D])
+\]
+
+satisfying
+
+\[
+R_D(\lambda)=R_C(\lambda\circ\Phi)
+\qquad(\lambda\in C(K_0(D))).
+\tag{C10}
+\]
+
+Equivalently, scaled Cu is a complete invariant for \(\mathcal W_X\).
+
+\textbf{Proof.} The intrinsic comparison property makes (C10) necessary. For sufficiency, choose the same large m such that both Mₘ(C) and Mₘ(D) belong to \(\mathcal V_X\), using Lemma C2. Their unit classes are m{[}\(1_{C}\){]} and m{[}\(1_{D}\){]}, and their homogeneous comparison functions under stable K₀ identification are still \(R_{C}\) and \(R_{D}\). Thus Φ gives an isomorphism of the exact scaled ordered-K₀/profile invariants appearing in Elliott--Niu Theorem 4.3. That theorem gives Mₘ(C)\ensuremath{\text{\symbolfont\char"2245}}Mₘ(D). Lemma C3 yields C\ensuremath{\text{\symbolfont\char"2245}}D.
+
+If scaled Cu is isomorphic, it recovers the ordered K₀ and the intrinsic comparison function; alternatively use the local-radius recovery below. The reverse implication is automatic from algebra isomorphism. \ensuremath{\square}
+
+\textbf{Theorem C5.} For C,D\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_X\), the following statements are equivalent: C and D are stably isomorphic; they are strongly Morita equivalent; their unscaled Cu semigroups are isomorphic; and their unscaled ordered-K₀ groups admit an isomorphism satisfying (C10). No unit condition is imposed in this last statement.
+
+\textbf{Proof.} Stable isomorphism implies unscaled Cu isomorphism. Such an isomorphism recovers ordered K₀ from compact elements and preserves the homogeneous comparison profile, as justified independently by (C13) below. Hence it implies the ordered-group condition.
+
+Conversely, suppose Φ satisfies (C10), and let g=Φ({[}\(1_{C}\){]}). Choose a projection p in D\ensuremath{\text{\symbolfont\char"2297}}K representing g. It is nonzero and full. The corner E=p(D\ensuremath{\text{\symbolfont\char"2297}}K)p belongs to \(\mathcal W_X\): corners of corners remain corners of the same stabilization. Its unit class is g, and its homogeneous comparison function is \(R_{D}\) under the canonical ordered-K₀ identification. Theorem C4 gives C\ensuremath{\text{\symbolfont\char"2245}}E. A full corner in a sigma-unital stabilization is stably isomorphic to D, so C and D are stably isomorphic. Brown--Green--Rieffel identifies stable isomorphism with strong Morita equivalence for these sigma-unital algebras. \ensuremath{\square}
+
+This proves classification of the stable closures of \(\mathcal V_X\) and \(\mathcal W_X\) by \textbf{unscaled} Cu. It does not assert that unscaled Cu determines the original unit in a general unital member.
+
+\subsection{Local corner radii recover the entire homogeneous profile}\hypertarget{local-corner-radii-recover-the-entire-homogeneous-profile}{}\label{local-corner-radii-recover-the-entire-homogeneous-profile}
+
+For g\ensuremath{\text{\symbolfont\char"2208}}G⁺\{0\}, choose a projection of that class and define
+
+\[
+\ell_A(g)=\operatorname{rc}\bigl(p_g(A\otimes\mathcal K)p_g\bigr).
+\]
+
+Cancellation makes this independent of the chosen projection. This is the local-radius function introduced by Hirshberg--Phillips. Elliott--Niu Corollary 3.6 and the full-corner trace normalization give
+
+\[
+\ell_A(g)
+=\max_{\tau\in\Delta_u}
+\frac{\rho_A(\tau)}{\tau(g)}.
+\tag{C11}
+\]
+
+The function ℓ is intrinsic to unscaled Cu: for the compact element g it is the infimum of the scalar comparison constants when functionals are normalized at g. Cu supplies the order, addition, and all those functionals, so it supplies this definition without an original unit marker.
+
+Here is a useful converse that makes the invariant particularly explicit. For every non-elementary simple dimension group G, its evaluation image is uniformly dense in Aff(Δᵤ). To verify this directly, use a simple infinite-dimensional AF realization. A continuous affine function is uniformly approximable by a real finite-stage rank vector. Pass to a later stage where every matrix block is large, using the incidence-growth lemma in \href{../af-villadsen-range/main.pdf}{AF--Villadsen range theorem}, and round each real normalized vertex value to an integer rank divided by the target matrix size. The rounding error tends uniformly to zero. If the target function is strictly positive, choose the approximation strictly positive and use eventual finite-stage positivity before rounding; the resulting group element lies in G⁺\{0\}.
+
+Choose positive gₙ with \(\widehat{g_n}\to\rho_A\) uniformly. Since \(\min\rho_A>0\), equation (C11) gives
+
+\[
+\ell_A(g_n)\longrightarrow1.
+\tag{C12}
+\]
+
+Every term \(\ell_A(g)\lambda(g)\) dominates \(R_{A}\)(λ). Approximating by gₙ shows that equality is achieved as an infimum:
+
+\[
+\boxed{
+R_A(\lambda)
+=\inf_{g\in G^+\setminus\{0\}}
+\ell_A(g)\lambda(g).
+}
+\tag{C13}
+\]
+
+Thus the complete unital invariant may equally be written (G,G⁺,u,ℓ), and the complete stable invariant as (G,G⁺,ℓ). Formula (C13) is especially useful because it avoids treating a homogeneous profile as extra information not already available from all projection-corner radii.
+
+\subsection{Full range after taking corners}\hypertarget{full-range-after-taking-corners}{}\label{full-range-after-taking-corners}
+
+\textbf{Theorem C6.} Fix any cube dimension d\ensuremath{\text{\symbolfont\char"2265}}1. For every non-elementary countable simple scaled dimension group (G,G⁺,u) and every strictly positive continuous affine function ρ on Δᵤ, there is C\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_{[0,1]^d}\) with exactly that scaled ordered K₀ and comparison profile. There is no upper bound on maxρ in this corner-closed class. K₁(C)=0 and rc(C)=maxρ.
+
+\textbf{Proof.} Extend ρ to R as in (C3). Choose an integer m with m\ensuremath{\text{\symbolfont\char"2265}}2 and \(m>2\max\rho/d\). Regard G instead as scaled by mu. On \(\Delta_{mu}\), the restriction of R is the function corresponding to ρ/m; in particular its maximum is less than d/2.
+
+Theorem RG in \href{../af-villadsen-range/main.pdf}{AF--Villadsen range theorem} produces B\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal V_X\) with scaled ordered group (G,G⁺,mu) and homogeneous profile R. The positive class u is at most mu, so it is represented by a projection p\ensuremath{\text{\symbolfont\char"2264}}\(1_{B}\). For completeness, represent u and (m\ensuremath{\text{\symbolfont\char"2212}}1)u by projections in a stabilization; their sum has the class of \(1_{B}\), and cancellation identifies that sum with \(1_{B}\), producing the required subprojection. Set C=pBp. Its scaled group is (G,G⁺,u), and (C4) identifies its normalized profile with ρ. Equation (C11) at the unit gives its scalar radius. \ensuremath{\square}
+
+Conversely every C\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_X\) has these invariant properties, by Lemma C1 and the corresponding properties of its ambient source algebra. Theorem C4 therefore gives the exact unital invariant range and uniqueness for this fixed-seed corner closure. Theorem C5 gives the corresponding unscaled range up to ordered-group/profile isomorphism.
+
+The upper bound ρ\textless d/2 in the normalized source class reflects its initial equality u₁=v₁. It is not an intrinsic restriction on the comparison profile of a full corner. The corner theorem removes this presentation-dependent bound while preserving the cube seed in the amplification bridge.
+
+\subsection{Joining all finite-dimensional cube seeds}\hypertarget{joining-all-finite-dimensional-cube-seeds}{}\label{joining-all-finite-dimensional-cube-seeds}
+
+\textbf{Theorem C7.} Up to isomorphism, the full-corner classes \(\mathcal W_{[0,1]^d}\) are the same for every positive integer d.~Consequently Theorems C4--C6 classify the union of all the original cube-seed classes \(\mathcal V_{[0,1]^d}\), as well as their full projection corners and stable closures. The ordered-K₀/profile invariant does not require the cube dimension as an additional label.
+
+\textbf{Proof.} First let A have seed X={[}0,1{]}ᵈ. The literal identity
+
+\[
+C\bigl(([0,1]^d)^{u_n(i)}\bigr)
+=C\bigl([0,1]^{d u_n(i)}\bigr)
+\]
+
+reinterprets its diagonal system as an interval-seed tail with coordinate vectors d uₙ and the same matrix vectors vₙ. The coordinate and evaluation incidence matrices do not change; every original block of cube coordinates becomes a disjoint block of interval coordinates. The comparison ratio is also unchanged, because \((1/2)(d u_n(i))/v_n(i)=(d/2)u_n(i)/v_n(i)\).
+
+For m\textgreater d, the initial-stage construction in Lemma C2 puts Mₘ(A) literally in \(\mathcal V_{[0,1]}\). The algebra A is its full first matrix corner, so A belongs to \(\mathcal W_{[0,1]}\). The same holds for every full corner of A\ensuremath{\text{\symbolfont\char"2297}}K. Therefore \(\mathcal W_{[0,1]^d}\subseteq\mathcal W_{[0,1]}\) up to isomorphism.
+
+Conversely, take C\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_{[0,1]}\). By Theorem C6, its scaled ordered group and positive comparison profile are realized by some D\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal W_{[0,1]^d}\). The inclusion just proved puts D in \(\mathcal W_{[0,1]}\) as well. Theorem C4 inside that one interval-seed class gives C\ensuremath{\text{\symbolfont\char"2245}}D. This proves the reverse inclusion. The argument uses an actual common classified class; it does not infer uniqueness between unrelated seed classes merely from equality of their invariant ranges. \ensuremath{\square}
+
+For two original cube-seed algebras one can also argue directly: choose a common amplification larger than both cube dimensions, prepend the interval-seed stage to each, apply the original interval-seed classification theorem, and cancel the common matrix amplification by Lemma C3.
+
+\subsection{Explicit stable moduli with a finite state simplex}\hypertarget{explicit-stable-moduli-with-a-finite-state-simplex}{}\label{explicit-stable-moduli-with-a-finite-state-simplex}
+
+Let
+
+\[
+G_k=\mathbb Q^k,
+\qquad
+G_k^+=\{0\}\cup\{(q_1,\ldots,q_k):q_i>0\ \forall i\},
+\qquad u=(1,\ldots,1).
+\]
+
+Theorem C6 realizes every vector a=(a₁,\ldots,\(a_{k}\)) of strictly positive real numbers as the vertex values of a comparison profile. Denote a realization by \(C_{a}\). Theorem C4 gives uniqueness of its isomorphism class within \(\mathcal W_X\).
+
+Every order automorphism of \(G_{k}\) is a rational invertible matrix preserving the strict positive orthant in both directions. Its real extension preserves the closed positive orthant, so it permutes its extreme rays. Therefore it has the form
+
+\[
+\Phi=\operatorname{diag}(q_1,\ldots,q_k)P_\sigma,
+\qquad q_i\in\mathbb Q_{>0}.
+\tag{C14}
+\]
+
+Preserving u forces all \(q_{i}\)=1. Since the homogeneous profile is \(R_a(\lambda_t)=\sum_i a_i t_i\), condition (C10) becomes b=Φa. Consequently
+
+\[
+C_a\cong C_b
+\quad\Longleftrightarrow\quad
+\{a_1,\ldots,a_k\}=\{b_1,\ldots,b_k\}
+\quad\text{as multisets},
+\tag{C15}
+\]
+
+while
+
+\[
+C_a\otimes\mathcal K\cong C_b\otimes\mathcal K
+\quad\Longleftrightarrow\quad
+b_i=q_i a_{\sigma(i)}
+\text{ for some }q_i\in\mathbb Q_{>0},\ \sigma\in S_k.
+\tag{C16}
+\]
+
+Thus stable classes are the unordered multisets of positive-real rational rays. The local-radius function has the elementary expression
+
+\[
+\ell_{C_a}(g)=\max_i\frac{a_i}{g_i}
+\qquad(g_i\in\mathbb Q_{>0}).
+\tag{C17}
+\]
+
+For an explicit common-Elliott/common-radius family, fix 0\textless r\textless d/2 and use the original RG realizations \(A_{s}\)\ensuremath{\text{\symbolfont\char"2208}}\(\mathcal V_X\) with a=(s,r), 0\textless s\textless r. Their full Elliott invariants agree by the two-Poulsen-fiber trace theorem, and rc(\(A_{s}\))=r. Equations (C15)--(C16) give the exact refinement
+
+\[
+A_s\cong A_t\iff s=t,
+\qquad
+A_s\otimes\mathcal K\cong A_t\otimes\mathcal K
+\iff t/s\in\mathbb Q_{>0}.
+\tag{C18}
+\]
+
+For the possible permutation in (C16), swapping the two coordinates requires both t/r and r/s to be rational; this also implies t/s rational. The identity permutation proves the converse. Choosing one representative from each rational ray gives continuum many pairwise non-Morita-equivalent algebras with one full Elliott invariant and one scalar radius r. Hirshberg--Phillips already proved the common-Elliott/common-radius phenomenon; (C18) is the precise stable classification deduction for the present full-range family.
+
+The common full Elliott invariant in fact extends to all positive vectors a for this fixed \(G_{k}\) and u, without the upper bound d/2. Choose m with Mₘ(\(C_{a}\)) in the original class. Its normalized trace diagram is the join of k Poulsen simplexes over \(S_{mu}(G_k)\), by the finite-base trace theorem. The affine trace-state correspondence \(T(C_a)\to T(M_m(C_a))\) divides the unnormalized K₀ pairing by m. Returning to the unit u multiplies that pairing by m, restoring precisely the usual evaluation on \(G_{k}\) with the same join weights. Thus the full Elliott invariant of \(C_{a}\) depends only on k and the fixed scaled group, while its unital and stable classes are still given by (C15)--(C16).
+
+One also obtains an exact restriction on self-isomorphic corners. If p has positive rational class g and \(p(C_a\otimes\mathcal K)p\cong C_a\), then and only then
+
+\[
+g_i=\frac{a_i}{a_{\sigma(i)}}
+\in\mathbb Q_{>0}
+\quad\text{for some }\sigma\in S_k.
+\tag{C19}
+\]
+
+Indeed the relevant order automorphism must carry u to g and preserve the homogeneous profile. If all pairwise distinct ratios a\_i/a\_j are irrational, (C19) forces g=u. This is a statement about which full projection corners are isomorphic to the original algebra. It does not say that an arbitrary unscaled Cu invariant has a preferred unit: M₂(\(C_{a}\)) has the same unscaled Cu and a different unit class.
+
+\subsection{Primary sources and the exact boundary of the deduction}\hypertarget{primary-sources-and-the-exact-boundary-of-the-deduction}{}\label{primary-sources-and-the-exact-boundary-of-the-deduction}
+
+Elliott--Niu, \href{https://arxiv.org/html/2510.13695v2}{*Remarks on Villadsen algebras, II: A generalized construction and the comparison radius function*, arXiv:2510.13695v2}, Section 2.2 specifies u₁=v₁, the disjoint coordinate maps, and finite point-evaluation sets. Conditions (2.2) and (2.6) are retained throughout this note. Theorem 3.1 gives the intrinsic profile, Corollary 3.6 gives all projection-corner radii, and Theorem 4.3 classifies the original normalized fixed-seed class. The version cited here is arXiv:2510.13695v2, submitted on 4 December 2025; its displayed manuscript date is 5 December 2025. These source theorems are credited rather than presented as new results here.
+
+Elliott--Ho--Toms, \href{https://arxiv.org/pdf/math/0703393}{*A class of simple C*-algebras with stable rank one*, arXiv:math/0703393}, Theorem 4.1, supplies stable rank one for the ordinary simple unital diagonal systems. The full-corner permanence of stable rank one, projection cancellation, and torsion-free dimension-group K₀ are the usual C*-algebraic facts used in Lemma C3.
+
+Brown--Green--Rieffel, \href{https://msp.org/pjm/1977/71-2/pjm-v71-n2-p06-s.pdf}{*Stable isomorphism and strong Morita equivalence of C*-algebras*, Pacific J. Math. 71 (1977), 349--363}, supplies the sigma-unital equivalence used in Theorem C5. Hirshberg--Phillips, \href{https://arxiv.org/pdf/2312.11203}{*Simple AH algebras with the same Elliott invariant and radius of comparison*, arXiv:2312.11203v2}, published in J. Funct. Anal. 290 (2026), 111272, introduces the local-radius invariant and proves its common-Elliott/common-radius examples.
+
+The full-corner classification proved here stays within finite-dimensional cube seeds and the uniform positive-tail construction; Theorem C7 joins those cube dimensions explicitly. It does not classify arbitrary non-Z-stable simple nuclear algebras, profiles vanishing at some states, discontinuous profiles, or arbitrary mixed seeds. The stable conclusion does resolve the scale issue for this exact corner closure: unscaled Cu classifies stable isomorphism, while a unit marker is still required for unital isomorphism.
+
+\section{Ordered K₀ classification of circle seed Villadsen limits}\hypertarget{result-ordered-k0-classification-of-circle-seed-villadsen-limits}{}\label{result-ordered-k0-classification-of-circle-seed-villadsen-limits}
+
+Let A be a simple unital limit of matrices over tori. At stage i the base is the dᵢ-dimensional torus and the matrix size is mᵢ. Each connecting map is diagonal with nᵢ disjoint coordinate projections, each used once, and kᵢ point evaluations. Thus dᵢ₊₁=nᵢdᵢ and mᵢ₊₁=(nᵢ+kᵢ)mᵢ. Assume the positive-radius regime of Elliott--Li--Niu and unbounded coordinate counts, with kᵢ positive cofinally. Arbitrary positive initial d₁ and m₁ are allowed. Within this family the scaled ordered K₀ group classifies the algebra up to isomorphism. This removes the common-coordinate-schedule hypothesis of the earlier fixed-seed theorem for these torus systems. No assertion of realizing an arbitrary invariant morphism is needed.
+
+\subsection{The numbers encoded in the order}\hypertarget{the-numbers-encoded-in-the-order}{}\label{the-numbers-encoded-in-the-order}
+
+Put ℓ=lim dᵢ/mᵢ\textgreater0, D=lcmᵢ dᵢ and M=lcmᵢ mᵢ, where the last two are supernatural numbers. The usual radius is ℓ/2 by Elliott--Li--Niu, Theorem 3.4. Write e={[}1{]}. Every projection on a connected stage has constant rank. Every order-unit state on stage K₀ is rank divided by mᵢ. Indeed for a reduced class y all integer multiples have geometric representatives after adding the same rank bound, depending on the dimension of this fixed torus, by stable range for complex bundles. Hence every state annihilates y. The limit has the unique order-unit state λ with range H=\ensuremath{\text{\symbolfont\char"22C3}}ᵢ(1/mᵢ)ℤ. No uniqueness of the tracial state of A is assumed. K₀ is torsion-free since all stage groups are. For r in H there is a unique rational multiple re of e, defined by clearing denominators and represented by a trivial bundle at an appropriate stage.
+
+For y in ker λ define F(y) as the infimum of r in H for which re+y is positive. Define Θ(y) as the eventual value of F(t! y) for positive integers t. We prove this eventual value exists. Represent y at stage i by a rank-zero class on Tᵈ with d=dᵢ. Let j be the largest l such that the integral cohomology-valued polynomial \(c_{l}\)(sy) is not identically zero as a polynomial in s. Set j=0 if all vanish. At j=0 the class y vanishes since the rational Chern character is injective here and K⁰ of a torus is torsion-free.
+
+\subsection{Rank realization on a torus}\hypertarget{rank-realization-on-a-torus}{}\label{rank-realization-on-a-torus}
+
+For a fixed d and j\ensuremath{\text{\symbolfont\char"2265}}1 consider the Chern-class map BU(j)\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"220F}}ₗ₌₁ʲ K(ℤ,2l). It is a rational homotopy equivalence. Its homotopy fibre is simply connected because c₁ is an isomorphism on π₂, and its relevant homotopy groups are finite by finite generation. There is a single integer N(d,j) such that composing any map from Tᵈ to the product with coordinatewise multiplication by N on Tᵈ lifts through BU(j) up to homotopy. At each Moore--Postnikov stage the obstruction lies in positive-degree cohomology of Tᵈ with coefficients in a fixed finite group. All coefficient systems are constant. Precomposing the previous lifts by multiplication by the exponent of that group kills the obstruction, since the induced map in degree a is multiplication by that exponent to the power a. There are only finitely many steps through dimension d.~Their product is a uniform N.
+
+Consequently every tuple \(v_{l}\) divisible by \(N^{(2l)}\) in \(H^{(2l)}\)(Tᵈ,ℤ) is a rank-j Chern tuple. Apply the lifting statement to the divided tuple. The identity c(sy)=c(y)\ensuremath{^{s}} writes each positive-degree coefficient as a finite integral combination of binomial coefficients in s with zero constant term. When s is sufficiently divisible, the required divisibilities hold. Each higher \(c_{l}\)(sy) for l\textgreater j vanishes identically, and \(c_{j}\)(sy) is nonzero for all sufficiently large s. The resulting bundle E has rank j and {[}E{]}\ensuremath{\text{\symbolfont\char"2212}}j=sy by rational Chern-character injectivity on the torsion-free group K⁰(Tᵈ). These conclusions hold for all sufficiently large factorials s.
+
+\subsection{Exact order threshold}\hypertarget{exact-order-threshold}{}\label{exact-order-threshold}
+
+At any later stage k there are b=dₖ/dᵢ pairwise disjoint coordinate blocks. Evaluations of a reduced class are zero. The image of sy is represented after adding rank bj by the direct sum of the b coordinate pullbacks of E. Its (bj)-th Chern class is the external product of b copies of the nonzero \(c_{j}\)(E), nonzero by integral Künneth and freeness. Thus no rank smaller than bj represents that reduced class. If re+sy is positive in the limit, positivity occurs at a common later finite stage with rmₖ an integer, so rmₖ\ensuremath{\text{\symbolfont\char"2265}}bj. Conversely every later stage achieves the rank bj, giving positivity at r=bj/mₖ. Taking the infimum gives Θ(y)=ℓj/dᵢ. In general the infimum need not be attained.
+
+For each sufficiently late stage pull a line bundle of Chern number one back from the first T² and subtract 1. Its polynomial index is j=1. Conversely every threshold has the form just proved. Therefore the additive group generated by Θ(y)/ℓ is \ensuremath{\text{\symbolfont\char"22C3}}ᵢ (1/dᵢ)ℤ, recovering D. To recover ℓ from the order alone, at stage d take the line bundle with c₁ the sum of the products of consecutive pairs of degree-one circle generators. Its \ensuremath{\text{\symbolfont\char"230A}}d/2\ensuremath{\text{\symbolfont\char"230B}}-th power is nonzero, giving j=\ensuremath{\text{\symbolfont\char"230A}}d/2\ensuremath{\text{\symbolfont\char"230B}}, and every j is at most \ensuremath{\text{\symbolfont\char"230A}}d/2\ensuremath{\text{\symbolfont\char"230B}}. It follows that sup Θ=ℓ/2. The order has now recovered M, D and ℓ without using any trace normalization from outside the ordered group.
+
+\subsection{Common comparison system}\hypertarget{common-comparison-system}{}\label{common-comparison-system}
+
+Two systems with common M, D and ℓ have cofinal alternating subsequences of their stages for which the previous d and m divide the next, and the next d/m is strictly smaller. Indeed the two divisibilities hold arbitrarily far out by equality of the supernatural numbers. The strict decrease is available since the ratios converge to ℓ from above. Between these selected stages use d′/d disjoint coordinate projections and m′/m\ensuremath{\text{\symbolfont\char"2212}}d′/d point evaluations. The latter number is positive. Choose evaluations to meet all basic opens at earlier stages after coordinate pullback. There are countably many requirements and a coordinate projection chain is onto, so one can serve each at a subsequent stage. This makes the new limit simple.
+
+Each parity telescope has exactly the coordinate projections with multiplicity one and the total multiplicities of the corresponding original telescope, up to permutations. The starting matrix sizes and the finite powers of S¹ agree for the pair being compared. Composites may repeat evaluation points. If a presentation with distinct points is required, replace each finite multiset by arbitrarily near distinct points in the corresponding torus. This can be done on increasing finite dense test sets including the images of all earlier test sets under both systems, with summable error. Identity maps on the building blocks give the usual approximate intertwining and preserve the limit isomorphism class. Simplicity of a system with these coordinate maps forces the tail evaluations to meet every earlier nonempty open set, since without such an evaluation a diagonal point tuple can avoid a function supported in that open set. Elliott--Li--Niu, Theorem 6.1, applied at each parity identifies both original limits with the new limit. Their matrix starting sizes can equally be treated by factoring out the common finite amplification. Necessity of equality of the recovered invariants follows from functoriality. This proves the theorem.
+
+\subsection{Enlarging the classification class}\hypertarget{enlarging-the-classification-class}{}\label{enlarging-the-classification-class}
+
+Every such torus limit has nonzero torsion-free K₁. A coordinate section inserting fixed basepoints in the other blocks left-inverts the K¹ map, where all evaluations vanish. The K¹ groups of the tori are free. The previous positive-radius cube-corner family has K₁=0, and the finite regular branch has radius zero. These two invariant tests separate the new objects from both previous branches. The union is classified by (Cu,{[}1{]},K₁). The old literal unscaled and purely infinite counterexamples still apply to the unrestricted survey formulation.
+
+One can already see why the coordinate multiplicities matter at constant radius and constant trace range. For p=2 or 3 set nᵢ=\(p^{a}\)ᵢ and start with d=m=1. With h=d/m\textgreater1/2 choose aᵢ so large that a multiple tᵢ of (i+1)! lies strictly between 2nᵢh/(h+1/2) and 2nᵢh. Put kᵢ=tᵢ\ensuremath{\text{\symbolfont\char"2212}}nᵢ and choose dense tail evaluations. The ratios stay above 1/2 and their excess decreases by a factor greater than two. Both examples have radius 1/4 and H=ℚ, while the new threshold group is ℤ{[}1/2{]} or ℤ{[}1/3{]}. Their scaled ordered K₀ groups differ.
+
+\section{Classification of sparse repeated coordinate Villadsen algebras and their line bundle corners}\hypertarget{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}{}\label{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}
+
+For a fixed prime p there is a family of simple unital torus Villadsen algebras Aₛ indexed by subsets S of the positive integers. The algebras Aₛ and Aₜ are isomorphic exactly when S and T differ at finitely many indices. A specified rank-one line projection at the first stage defines a full corner Bₛ. These corners are isomorphic exactly when S=T. The scaled ordered K₀ group classifies both families separately. All members of either family have the same coordinate and matrix supernatural numbers, limiting coordinate-to-matrix ratio, radius of comparison, trace simplex and abstract K-groups. The constructions allow arbitrary evaluation points subject to simplicity. They extend 16.9 to systems whose repeated coordinate multiplicities vary at infinitely many stages.
+
+\subsection{The diagonal systems}\hypertarget{the-diagonal-systems}{}\label{the-diagonal-systems}
+
+Start at M₂(C(\ensuremath{\text{\symbolfont\char"1D54B}}²)), with coordinate number d₁=2 and matrix size m₁=2. Fix a common increasing sequence of integers cᵢ\ensuremath{\text{\symbolfont\char"2265}}4, to be chosen below, and tᵢ=cᵢ+p+1. Stage i has base \ensuremath{\text{\symbolfont\char"1D54B}}\ensuremath{^{d_{i}}} and matrix size mᵢ, with dᵢ₊₁=cᵢdᵢ and mᵢ₊₁=tᵢmᵢ. For i outside S use cᵢ disjoint coordinate projections, each of multiplicity one. For i in S use p copies of the first coordinate projection and one of each remaining coordinate projection. Fill the tᵢ diagonal slots with point evaluations. At least two evaluations are available at every step. Choose them so that every earlier nonempty basic open set is eventually met along a coordinate pullback, giving a simple unital limit.
+
+Take cᵢ growing fast enough that \ensuremath{\text{\symbolfont\char"2211}}ᵢ 1/cᵢ\textless\ensuremath{\text{\symbolfont\char"221E}}. The common ratio ℓ=lim dᵢ/mᵢ is strictly positive. The trace range is H=\ensuremath{\text{\symbolfont\char"22C3}}ᵢmᵢ⁻¹ℤ. The reduced stage K⁰ inclusions and stage K¹ inclusions split as abelian group maps. Indeed a coordinate block with multiplicity one is always available. The associated basepoint section kills all other reduced classes. The stage groups are finite-rank free and their ranks grow without bound. Thus K₀(Aₛ) is abstractly H\ensuremath{\text{\symbolfont\char"2295}}L with L free abelian of countably infinite rank, and K₁(Aₛ) is free abelian of countably infinite rank. Normalized projection traces depend only on rank. The trace simplex is Poulsen by Elliott--Li--Niu, Theorem 4.5, since the disjoint coordinate counts are unbounded and the coordinate fractions have positive products. Their Theorem 3.4 gives the common radius of comparison ℓ/2 for the circle seed, equivalently the initially grouped torus seed. \href{https://arxiv.org/pdf/2209.10649}{Elliott, Li and Niu}.
+
+Let L₀ be a line bundle on \ensuremath{\text{\symbolfont\char"1D54B}}² whose first Chern number is one. Its direct sum with its dual is trivial of rank two, so it defines a projection P in the initial matrix algebra. Set Bₛ=P Aₛ P. The projection is full and has trace 1/2 at every normalized trace of Aₛ. Normalized traces on Bₛ are the restrictions of twice those on Aₛ, and both algebras have the same stabilized Cu semigroup. The radius computed with the corner unit is accordingly 2rc(Aₛ)=ℓ. K-theory is unchanged under the full-corner identification. The scalar trace pairing and the class of the primitive reduced unit summand also agree up to abstract group isomorphism across all the corners.
+
+\subsection{The order invariant for congruence classes}\hypertarget{the-order-invariant-for-congruence-classes}{}\label{the-order-invariant-for-congruence-classes}
+
+For an ambient algebra let λ be its unique normalized order-unit state on K₀. For x\ensuremath{\text{\symbolfont\char"2208}}ker λ let F(x) be the infimum of r\ensuremath{\text{\symbolfont\char"2208}}H such that re+x is positive, where e={[}1{]}. Define Θ(x) to be the eventual F(t!x). If x is represented at stage i, let j(x) be the highest l for which cₗ(ax) is a nonzero rational-cohomology polynomial in the integer a, using j=0 for x=0. The factorial rank realization of \hyperref[result-ordered-k0-classification-of-circle-seed-villadsen-limits]{Section~\ref*{result-ordered-k0-classification-of-circle-seed-villadsen-limits}} supplies a rank-j bundle representing t!x after adding j, for all sufficiently large t. The identity below persists when paths have arbitrary positive integer weights. \hyperref[result-ordered-k0-classification-of-circle-seed-villadsen-limits]{Ordered K₀ classification of circle seed Villadsen limits} · \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}}.
+
+\[
+\Theta(x)=\ell\,j(x)/d_i,\qquad
+\Delta_p(x)=\inf_{z\in\ker\lambda}\Theta(x+pz).
+\]
+
+Here is the uniformity needed for weighted paths. At a later stage a path of weight w contributes the pullback of wt!x. For the fixed x the factorial proof applies to every sufficiently divisible positive multiple a, once a exceeds the largest positive integer root of cⱼ(ax). Taking t! divisible enough therefore works for all w\ensuremath{\text{\symbolfont\char"2265}}1 at every later stage. One rank-j bundle suffices for each distinct coordinate block, independent of w. The external product of the nonzero top Chern classes on those blocks is nonzero over ℚ, so the least attainable rank is precisely b j, where b=dₖ/dᵢ. Taking the infimum of the normalized ranks proves the formula. Equivalently j on the image of x is b j(x), as also follows by taking the product of the nonzero polynomials cⱼ(awx) on the disjoint blocks.
+
+Define an invariant of an individual congruence class before taking the limit. For x\ensuremath{\text{\symbolfont\char"2208}}K̃⁰(\ensuremath{\text{\symbolfont\char"1D54B}}ᵈ) and b\ensuremath{\text{\symbolfont\char"2265}}1 let \(a_{b}\)(x) be the minimum of j(v) over all v\ensuremath{\text{\symbolfont\char"2208}}K̃⁰((\ensuremath{\text{\symbolfont\char"1D54B}}ᵈ)ᵇ) congruent modulo p to the sum of the b coordinate pullbacks of x. The nonempty set has an integer minimum. For two disjoint products, Chern polynomials of a sum multiply, so j(v\ensuremath{\text{\symbolfont\char"2295}}w)\ensuremath{\text{\symbolfont\char"2264}}j(v)+j(w) on the product. This proves \(a_{b+c}\)(x)\ensuremath{\text{\symbolfont\char"2264}}\(a_{b}\)(x)+\(a_{c}\)(x). Fekete's lemma gives the finite limit Rₚ(x)=\(lim_{b}\) \(a_{b}\)(x)/b. This number depends solely on the finite torus, its class x, and p.~Let \ensuremath{\text{\symbolfont\char"1D53D}} be the subfield of ℝ generated by ℚ and all these Rₚ(x), taking every positive integer dimension d and every reduced integral class. The field is countable since these are countably many finitely generated stage lattices. Its definition is independent of every chosen cᵢ and S.
+
+From stage i to stage k let b=dₖ/dᵢ and let b′ count paths of weight one. Every other path weight is divisible by p, and the unweighted paths have multiplicity exactly one. The finite-stage minimum of j among representatives of the image of x modulo p is \(a_{b′}\)(x). Indeed one can ignore every inactive factor by pulling a representative back from the b′ active blocks, and restriction along a section inserting fixed basepoints into all inactive factors gives the reverse inequality. Every correction z in the limit occurs at a finite stage. The minima after multiplication by ℓ/dₖ decrease with k, because pushing a congruent representative one step forward preserves its Θ. Hence their limit equals Δₚ(x). Since b′ tends to infinity and b′/b tends to νᵢ(S), the formula is
+
+\[
+\nu_i(S)=\prod_{j\ge i,\,j\in S}(1-c_j^{-1}),\qquad
+\Delta_p(x)=\frac{\ell}{d_i}\,\nu_i(S)R_p(x).
+\]
+
+For y={[}L₀{]}\ensuremath{\text{\symbolfont\char"2212}}1 on the first torus, Rₚ(y)=1. On b copies c₁ is the standard alternating form with b unimodular two-dimensional blocks. Any integral representative of its mod-p class has rational rank at least 2b. Its b-th exterior power is nonzero over ℚ. The leading coefficient of \(c_{b}\)(av) as a polynomial in a is c₁(v)\textsuperscript{\ensuremath{b}}/b!, giving j(v)\ensuremath{\text{\symbolfont\char"2265}}b. Equality is attained by the original sum, since each summand is pulled back from a two-dimensional torus. In particular Δₚ(y)=ℓν₁(S)/d₁. The ratios νᵢ(S)/ν₁(S) are always rational nonzero numbers. We have proved an exact identity of real vector spaces, with scalar field \ensuremath{\text{\symbolfont\char"1D53D}}, from the scaled ordered K₀ group.
+
+\[
+\operatorname{span}_{\mathbb F}\{\Delta_p(x):x\in\ker\lambda\}
+=\ell\,\nu_1(S)\,\mathbb F\subset\mathbb R.
+\]
+
+\subsection{Choosing the common coordinate numbers}\hypertarget{choosing-the-common-coordinate-numbers}{}\label{choosing-the-common-coordinate-numbers}
+
+The identity already gives continuum many ambient isomorphism classes for cᵢ=\(2^{2^{i+2}}\). Indeed S\ensuremath{\text{\symbolfont\char"21A6}}ν₁(S) is injective because each logarithmic factor dominates the sum of all later ones, while each multiplicative orbit under the nonzero elements of \ensuremath{\text{\symbolfont\char"1D53D}} is countable. A further common choice of cᵢ makes the invariant exactly detect equality modulo a finite set. This choice is existential and uses the countable set of finite-torus numbers Rₚ(x).
+
+Enumerate the positive elements of \ensuremath{\text{\symbolfont\char"1D53D}} as f₁,f₂,\ldots{} . Put uᵢ=\ensuremath{\text{\symbolfont\char"2212}}log(1\ensuremath{\text{\symbolfont\char"2212}}1/cᵢ)\textgreater0. After c₁,\ldots,cₙ have been chosen, let Pₙ be the finite set of all sums \ensuremath{\text{\symbolfont\char"2211}}\textsubscript{i\ensuremath{\text{\symbolfont\char"2264}}n} εᵢuᵢ with εᵢ\ensuremath{\text{\symbolfont\char"2208}}\{\ensuremath{\text{\symbolfont\char"2212}}1,0,1\}. Among all positive numbers \textbar z\ensuremath{\text{\symbolfont\char"2212}}log fⱼ\textbar{} for z\ensuremath{\text{\symbolfont\char"2208}}Pₙ and j\ensuremath{\text{\symbolfont\char"2264}}n take the minimum ηₙ, with ηₙ=1 if none occur. Choose cₙ₊₁ so large that uₙ₊₁\textless min(uₙ,ηₙ)/4. Continuing this construction ensures \ensuremath{\text{\symbolfont\char"2211}}\ensuremath{_{i> n}}uᵢ\textless min(uₙ,ηₙ)/2. In particular the product ν₁(S) determines S by the first differing index. No effectiveness assertion about computing an enumeration or gaps is needed.
+
+If log(ν₁(S)/ν₁(T))=log fⱼ, then for each n\ensuremath{\text{\symbolfont\char"2265}}j its partial signed sum must equal log fⱼ. A distinct prefix differs by at least ηₙ, and the tail is too small to close that distance. Consecutive partial sums are consequently identical from n=j onward, so S and T differ only finitely often. The converse follows because each finite factor 1\ensuremath{\text{\symbolfont\char"2212}}1/cᵢ is rational. Thus equality of the \ensuremath{\text{\symbolfont\char"1D53D}}-lines above is equivalent to finite symmetric difference.
+
+\subsection{Ambient isomorphism and corner isomorphism}\hypertarget{ambient-isomorphism-and-corner-isomorphism}{}\label{ambient-isomorphism-and-corner-isomorphism}
+
+A unital isomorphism of the ambient algebras preserves the scaled order and hence their \ensuremath{\text{\symbolfont\char"1D53D}}-lines. Conversely if S and T differ only finitely often, discard the differing initial maps. The remaining presentations have the same matrices, base powers, coordinate multiplicities and evaluation counts. Elliott--Li--Niu's fixed-coordinate comparison identifies their limits independently of the allowed evaluation choices. This proves Aₛ\ensuremath{\text{\symbolfont\char"2245}}Aₜ exactly for finite symmetric difference.
+
+For the corner, the scalar subgroup H is characteristic in the unscaled additive K₀ group of the ambient algebra. Each nonzero h\ensuremath{\text{\symbolfont\char"2208}}H is divisible in that group by arbitrarily large positive integers, by moving its denominator to arbitrarily late stages. A nonzero element of the reduced free direct summand has a fixed nonzero integer coordinate and fails this test. In the full-corner group use its normalized order-unit state λ′ and select the unique f\ensuremath{\text{\symbolfont\char"2208}}H with λ′(f)=λ′({[}P{]})=1. In ambient coordinates f is the flat rank-one class on the initial torus, and y={[}P{]}\ensuremath{\text{\symbolfont\char"2212}}f.~These descriptions recover f and y from the scaled corner group. To compute F and Θ there, use f as the flat order unit and take infima over h\ensuremath{\text{\symbolfont\char"2208}}H with h+z positive, measured by λ′(h). This merely rescales every threshold by the same positive constant. In particular the corner recovers
+
+\[
+\frac{\Delta_p(y)}{\Theta(y)}=\nu_1(S).
+\]
+
+This number distinguishes every S, including finite changes. If S=T the ELN construction compares arbitrary evaluation sequences. Its cross maps in the proof of Lemma 4.8, pp.~14--16, have the original weighted coordinate part and only evaluation summands differ. They carry the K₀ class of P to its class at the corresponding stage. The unitary perturbations in Theorem 6.1 preserve this. Since simple diagonal AH algebras have stable rank one, equal projection classes yield equivalent projections in the stabilization, and their unital corners are isomorphic. This proves Bₛ\ensuremath{\text{\symbolfont\char"2245}}Bₜ exactly when S=T. Discarding initial maps in the ambient algebra forgets their effect on a distinguished projection, which accounts for the difference between the two equivalence relations. \href{https://arxiv.org/pdf/2209.10649}{Elliott, Li and Niu, Lemma 4.8, Theorem 6.1 and proof of Corollary 7.9}.
+
+\subsection{Arbitrary multiplicity on one exceptional coordinate at each stage}\hypertarget{arbitrary-multiplicity-on-one-exceptional-coordinate-at-each-stage}{}\label{arbitrary-multiplicity-on-one-exceptional-coordinate-at-each-stage}
+
+Fix positive integer bounds Wᵢ, which may grow arbitrarily fast. Choose common cᵢ and tᵢ=cᵢ+Wᵢ+1 with \ensuremath{\text{\symbolfont\char"2211}}ᵢ(Wᵢ+1)/cᵢ\textless\ensuremath{\text{\symbolfont\char"221E}} and \ensuremath{\text{\symbolfont\char"2211}}\ensuremath{_{j> i}}1/cⱼ\textless1/(4cᵢ) for every i. Such counts exist by recursively enlarging cᵢ, for example ensuring cᵢ\ensuremath{\text{\symbolfont\char"2265}}2ⁱ(Wᵢ+1) and cᵢ₊₁\ensuremath{\text{\symbolfont\char"2265}}16cᵢ. At i let the first coordinate have any multiplicity wᵢ between 1 and Wᵢ, independently of all other choices. Use each remaining coordinate once and fill with evaluations as above. The unital full corners defined by the same initial line bundle are isomorphic exactly when their entire sequences of integers wᵢ agree. No preassigned list of prime divisors is needed.
+
+Define \(Δ_{N}\)(y)=\(\operatorname{inf}_{z}\) Θ(y+Nz) for N=pᵃ, and let Zⱼ be independent Bernoulli random variables taking 1 with probability 1/cⱼ. For a uniformly chosen coordinate path, Zⱼ indicates that the exceptional coordinate was selected. The total number of selected exceptions is almost surely finite since \ensuremath{\text{\symbolfont\char"2211}}1/cⱼ\textless\ensuremath{\text{\symbolfont\char"221E}}. The line corner recovers the following probability for every prime power.
+
+\[
+\frac{\Delta_{p^a}(y)}{\Theta(y)}
+=\Pr\!\left(\sum_{j\ge1} Z_jv_p(w_j)<a\right).
+\]
+
+At finite stage k the alternating matrix of c₁ is block-diagonal with blocks t\ensuremath{\text{\symbolfont\char"22C5}}{[}{[}0,1{]},{[}\ensuremath{\text{\symbolfont\char"2212}}1,0{]}{]}, one for each path of weight t. Over the local principal ideal ring ℤ/pᵃ its image needs two generators for each t indivisible by pᵃ and zero generators for the others. Indeed each nonzero ideal (t) has a one-dimensional quotient (t)/p(t). The reduction of any rank-r integral matrix has an image generated by at most r elements, by integer Smith normal form. Thus any lift in the congruence class has rational first Chern rank at least twice the surviving count, and generic Chern index at least that count. Conversely cancel in integral K-theory all terms whose weights are divisible by pᵃ. The remaining class is the sum of the surviving weighted two-dimensional Bott classes and has generic Chern index exactly their count. The same finite-stage infimum argument and convergence of probabilities give the formula.
+
+For fixed p the cumulative probabilities determine the law of the sum of valuations and hence its probability-generating series. Suppose two schedules differ at a p-adic valuation, and choose the first index i with unequal valuations. Each common prefix factor has positive constant coefficient and can be canceled in the formal power series ring ℝ{[}{[}t{]}{]}. On the remaining schedules the two single-step laws at i differ by precisely 1/cᵢ on some singleton of positive valuation. Adding all later terms changes the mass of any event by at most the probability of a later exceptional selection, bounded by \ensuremath{\text{\symbolfont\char"2211}}\ensuremath{_{j> i}}1/cⱼ. The two tails therefore cannot have the same law. Matching all prime powers gives identical vₚ(wᵢ) for every i,p, and hence identical integers wᵢ. The fixed-coordinate comparison carries the line corner to its counterpart when the integer sequences agree.
+
+\subsection{Stable classification of full corners over any seed in \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}}}\hypertarget{stable-classification-of-full-corners-over-any-seed-in-the-source-result-c006}{}\label{stable-classification-of-full-corners-over-any-seed-in-the-source-result-c006}
+
+Fix any connected compact metrizable seed covered by \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}}, including infinite-dimensional seeds of finite positive rational cohomological height. Unscaled Cu classifies arbitrary full projection corners of its multiplicity-one algebras up to stable isomorphism. Full-corner Morita equivalence identifies their stabilized Cu semigroups with the corresponding ambient ones. Compact elements give the projection monoids in these stably finite diagonal AH algebras and Grothendieck completion gives ordered K₀. In G=K₀/Tor with its image cone, the positive flat elements are intrinsically the positive v for which there exist positive n-th roots for arbitrarily large integers n.~Flat classes have these roots by moving to later matrix denominators.
+
+For the converse write v=h+x, where h is scalar and x is a nonzero rational reduced class represented at stage i. Write j for its highest generic rational Chern index. For all sufficiently large n one has cⱼ(x/n)\ensuremath{\text{\symbolfont\char"2260}}0 rationally, because a nonzero polynomial has only finitely many roots. Higher Chern indices vanish identically. If n u=v in G with u positive, represent u by a genuine vector bundle at a later stage k and move further until the equality holds modulo stage torsion. Rationally its total Chern class is the product of the pullbacks of c(x/n) on the b=dₖ/dᵢ coordinate blocks. The top \(c_{bj}\) is nonzero by rational Künneth. Thus λ(v)/n=rank(u)/mₖ\ensuremath{\text{\symbolfont\char"2265}}ℓj/dᵢ\textgreater0, impossible for arbitrarily large n.~Together with negatives, the positive test recovers exactly H. No finiteness or reducedness of the stage abelian groups is required. An unscaled order isomorphism therefore matches nonzero positive flat elements modulo torsion. Multiplying corresponding actual classes by the order of their torsion discrepancy makes them equal already in actual K₀.
+
+Realize these two classes by flat projections at suitable finite stages, using stabilization as needed. Their unital corners are again multiplicity-one diagonal limits over powers of the original seed, with matrix sizes rescaled by a fixed positive rational factor on each side. The scaled ordered groups of these flat corners are isomorphic by construction. \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}} gives their unital isomorphism, and fullness gives stable isomorphism of the original corners. This includes arbitrary initial unit bundles at the stable-isomorphism level. The unital comparison proved above for sparse repeats uses its specified line corner. \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}}.
+
+\subsection{Scope and verification}\hypertarget{scope-and-verification}{}\label{scope-and-verification}
+
+\section{One enlarged simple classification theorem and the exact repair of the purely infinite branch}\hypertarget{result-one-enlarged-simple-classification-theorem-and-the-exact-repair-of-the-purely-infinite-branch}{}\label{result-one-enlarged-simple-classification-theorem-and-the-exact-repair-of-the-purely-infinite-branch}
+
+The literal pair (Cu(A),K₁(A)) cannot classify a class of unital simple nuclear algebras containing every algebra in Gardella--Perera Theorem 9.3. There is, however, a single enlarged class on which the unit-marked pair suffices throughout its finite part. Its infinite part consists of all unital UCT Kirchberg algebras; the exact additional object information there is pointed K₀. The theorem below checks comparisons across families, including the overlap between infinitely many possible coordinate presentations. This completes the cross-family step required by the \href{main.pdf}{16.9 proof shelf}.
+
+\subsection{One enlarged finite class}\hypertarget{one-enlarged-finite-class}{}\label{one-enlarged-finite-class}
+
+Let the regular branch consist of all simple separable unital nuclear finite Jiang--Su stable UCT algebras. Retain the previously checked branch of full projection corners of simple cube-seed AF--Villadsen algebras with uniformly convergent strictly positive continuous comparison profile. Adjoin all of the positive coordinate-to-matrix ratio circle-seed multiplicity-one ambient algebras in \hyperref[result-ordered-k0-classification-of-circle-seed-villadsen-limits]{Section~\ref*{result-ordered-k0-classification-of-circle-seed-villadsen-limits}}, with arbitrary coordinate schedules. A higher torus at the initial stage can be treated as a power of the circle. Finally adjoin, for one fixed prime p and the common recursively chosen schedule in \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Section~\ref*{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}}, every ambient algebra \(A_{S}\) and the distinguished line corner \(B_{S}\) of that binary repetition construction. This is one class of unital finite simple nuclear algebras, classified as objects by (Cu(A),{[}\(1_{A}\){]},K₁(A)). \href{main.pdf}{Regular and cube inputs} · \hyperref[result-ordered-k0-classification-of-circle-seed-villadsen-limits]{Ordered K₀ classification of circle seed Villadsen limits} · \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Classification of sparse repeated coordinate Villadsen algebras and their line bundle corners}.
+
+The compact part of Cu gives the ordered K₀ group in these stably finite unital examples, including its distinguished unit. The regular branch has weakly unperforated ordered K₀ and radius zero. The cube branch has unperforated ordered K₀, since its contractible building spaces give an ordered dimension group and full corners preserve that order. Its radius is strictly positive. All of the torus ambient and line-corner examples have perforated K₀. Indeed a nonzero reduced Bott class has a positive generic factorial rank threshold; choose a small positive scalar rank below the threshold. The resulting class fails positivity, but some positive multiple is positive by the stable range for vector bundles on its finite stage of representation. This gives strict perforation in the ordered group and persists under the full-corner group identification. The finite regular, cube and torus cases are consequently recognizable from the invariant. \href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{General factorial threshold proof} · \href{https://arxiv.org/abs/2510.13695}{Elliott--Niu, AF--Villadsen comparison radius}.
+
+The no-repeat and sparse-repeat ambient units belong to the distinguished scalar rank subgroup. They admit positive roots of arbitrarily large integer orders, by increasing the stage denominator. The first line-corner unit has a nonzero reduced component in the direct free summand of K₀. That summand is free because a multiplicity-one block splits the reduced maps. A nonzero component has bounded possible divisors. This separates the line corners from both ambient families without adding an external branch label. In the line-corner family, the invariant distinguishes S exactly by \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Section~\ref*{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}}.
+
+For comparisons between two ambient families, let ℓ=2rc(A), where rc is normalized by the actual unit. This is the circle-seed dimension-to-rank ratio for all these ambient presentations. Use \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Section~\ref*{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}}'s countable field F generated by the numbers Rₚ(x) from all finite torus stages, and its intrinsic congruence thresholds Δₚ(x) on rank-zero classes. For a no-repeat presentation, Δₚ(x)=(ℓ/dᵢ)Rₚ(x) by the same subadditivity proof: all paths survive reduction modulo p.~The F-linear span of Δₚ(x)/ℓ in ℝ is therefore contained in F and equals F, since a primitive Bott class on two coordinates gives 1/dᵢ. For the binary sparse-repeat family this span is ν₁(S)F, with ν₁(S)=\ensuremath{\text{\symbolfont\char"220F}}\textsubscript{j\ensuremath{\text{\symbolfont\char"2208}}S}(1\ensuremath{\text{\symbolfont\char"2212}}1/cⱼ). Equality with the no-repeat span requires ν₁(S)\ensuremath{\text{\symbolfont\char"2208}}F. The common choice of cⱼ in \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Section~\ref*{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}} makes this equivalent to finiteness of S. A finite S gives an actual no-repeat presentation after deletion of an initial segment, so this overlap is covered by \hyperref[result-ordered-k0-classification-of-circle-seed-villadsen-limits]{Section~\ref*{result-ordered-k0-classification-of-circle-seed-villadsen-limits}}. On the sparse ambient family itself, equality occurs exactly for finite symmetric difference of S and T. These arguments complete all cross-family comparisons. The enlarged class is strict: even the simplest positive-ratio torus examples have nonzero K₁ and perforated K₀, and the sparse construction supplies continuum many isomorphism types with identical listed scalar invariants. \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Classification of sparse repeated coordinate Villadsen algebras and their line bundle corners}.
+
+\href{../../supplements/villadsen-classification.pdf\#nameddest=result-ordered-k0-classification-for-villadsen-limits-over-fixed-seeds-of-finite-rational-cohomological-hei}{\emph{Ordered K₀ classification for Villadsen limits over fixed seeds of finite rational cohomological height}} separately allows any fixed connected compact metrizable seed of finite positive rational cohomological height, including infinite-dimensional seeds of finite height. \hyperref[result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners]{Section~\ref*{result-classification-of-sparse-repeated-coordinate-villadsen-algebras-and-their-line-bundle-corners}} separately classifies a family of full line corners with one arbitrarily weighted coordinate and all remaining coordinates of multiplicity one, under its explicit lacunarity and summability hypotheses. These statements do not implicitly assert a classification across arbitrary unrelated seeds or schedules outside their hypotheses.
+
+\subsection{Literal impossibility and the purely infinite repair}\hypertarget{literal-impossibility-and-the-purely-infinite-repair}{}\label{literal-impossibility-and-the-purely-infinite-repair}
+
+Theorem 9.3 includes the unital UCT Kirchberg algebras. Both \ensuremath{\text{\symbolfont\char"1D4AA}}₂ and \ensuremath{\text{\symbolfont\char"1D4AA}}₃ have Cu=\{0,\ensuremath{\text{\symbolfont\char"221E}}\}, unit class \ensuremath{\text{\symbolfont\char"221E}} and K₁=0. Their K₀ groups are respectively 0 and ℤ/2ℤ. Even in the finite case unscaled Cu and K₁ agree for \ensuremath{\text{\symbolfont\char"1D4B5}} and M₂(\ensuremath{\text{\symbolfont\char"1D4B5}}), though their ordered K₀ groups carry different unit classes. This proves the literal impossibility before any new algebra is adjoined. More precisely for fixed countable K₁, the isomorphism types of unital UCT Kirchberg algebras with these data are exactly the isomorphism types of countable pointed K₀ groups, by the Kirchberg--Phillips classification and range theorems. Thus the missing group and distinguished element on this branch have an exact description. \href{https://doi.org/10.4171/EMSS/84}{Gardella--Perera, Theorem 9.3 and Question 16.9} · \href{https://doi.org/10.4171/dm/75}{Phillips, A classification theorem for nuclear purely infinite simple C*-algebras} · \href{https://arxiv.org/pdf/2307.06480}{CGSTW, range of the invariant}.
+
+Adjoin all these Kirchberg algebras to the enlarged finite class, using the same unit-marked Cu and K₁ throughout and retaining pointed K₀ only on the intrinsically recognized branch Cu=\{0,\ensuremath{\text{\symbolfont\char"221E}}\}. This gives a single corrected classification theorem whose domain strictly contains every algebra in the original Theorem 9.3. The extra pointed group can itself be read from a coefficient Cu diagram. Form S²A=C₀(ℝ²)\ensuremath{\text{\symbolfont\char"2297}}A, the forced-unitization scalar quotient (S²A)⁺\ensuremath{\text{\symbolfont\char"2192}}ℂ, and the arrow (S²ℂ)⁺\ensuremath{\text{\symbolfont\char"2192}}(S²A)⁺ induced by the original unital scalar inclusion ℂ\ensuremath{\text{\symbolfont\char"2192}}A. The forced unitization is stably finite even if A is infinite: the defect projection of a matrix isometry has zero scalar quotient and is a continuous projection in the double suspension vanishing at infinity, hence zero by connectedness. Thus its compact Cu classes give its projection monoid, and group completion followed by the kernel of the scalar quotient gives K₀(S²A)=K₀(A) by Bott periodicity. The image of the oriented scalar Bott generator is {[}\(1_{A}\){]}. This use of the original scalar inclusion is distinct from the splitting of the forced-unitization quotient. \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-ordinary-k1-for-stable-targets-and-full-projection-corners}{Compact-class argument for suspensions}.
+
+For 16.8 the same two-element Cu case has a complete object calculation without a nuclearity or UCT assumption on a nonzero separable algebra realizing it. Its ideal lattice makes the algebra simple; every nonzero positive class is properly infinite, so it is purely infinite simple. Zhang's dichotomy makes it either stable or unital infinite simple. The de la Harpe--Skandalis perfectness theorem then identifies both ordinary algebraic K₁ groups canonically with topological K₁. Every countable abelian group occurs here by the stable Kirchberg range theorem. Every induced map into such a target is its topological K₁ map after projection from the source. In the two-probe construction F(\{0,\ensuremath{\text{\symbolfont\char"221E}}\})=0 directly, since every Cu probe α equals α+α. This illustrates the distinction between a canonical identification given K₁ and recovery of K₁ from bare Cu. \href{https://www.numdam.org/article/AIF_1984__34_4_169_0.pdf}{De la Harpe--Skandalis, §7} · \href{https://web.math.ku.dk/~rordam/manus/japan3.pdf}{Zhang's dichotomy}.
+
+\subsection{An additional rationally acyclic branch}\hypertarget{an-additional-rationally-acyclic-branch}{}\label{an-additional-rationally-acyclic-branch}
+
+The \href{../../supplements/villadsen-classification.pdf\#nameddest=result-supplement-on-ordered-k0-classification-for-rationally-acyclic-moore-space-seeds}{\emph{supplement on ordered K₀ classification for rationally acyclic Moore space seeds}} also joins the finite union for any one prescribed rule D=f(n,M,ℓ) there. The seed is the mapping cone of the degree-n circle map, for n\ensuremath{\text{\symbolfont\char"2265}}2. A nonzero reduced torsion projection difference survives all coordinate inclusions; n is the exact exponent of the K₀ torsion. The torsion line and its products yield strict perforation even though all reduced rational cohomology vanishes. This distinguishes the branch from the regular and cube branches by its ordered group, and from the fixed circle-seed ambient and corner branches by nonzero K₀ torsion. The supplement recovers n, the matrix supernatural number M, and the limiting ratio ℓ from scaled ordered K₀ and applies the stated rule to identify D. This addition does not assume D recoverable without such a rule.
+
+\section*{AI assistance and attribution}
+AI systems assisted with mathematical research, source checking and exposition.
+The arguments and their stated limitations are supplied here and in the referenced supplements.
+Established classification and determinant theorems retain their attributions.
+This manuscript makes no claim of external peer review or complete formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{ELN}
+G.~A.~Elliott, C.~G.~Li, and Z.~Niu,
+\emph{Remarks on Villadsen algebras},
+J. Funct. Anal. 287 (2024), article 110547.
+\href{https://doi.org/10.1016/j.jfa.2024.110547}{doi:10.1016/j.jfa.2024.110547}.
+Theorem~1.2 is also Corollary~7.8 in the published article
+and Corollary~7.9 in
+\url{https://arxiv.org/abs/2209.10649v4}.
+The detailed construction and radius-formula references
+use the numbering of that arXiv version.
+
+\bibitem{EN}
+G.~A.~Elliott and Z.~Niu,
+\emph{Remarks on Villadsen algebras, II: A generalized
+construction and the comparison radius function},
+preprint, \url{https://arxiv.org/abs/2510.13695v2} (2025).
+
+\bibitem{BRTTW}
+B.~Blackadar, L.~Robert, A.~P.~Tikuisis, A.~S.~Toms, and W.~Winter,
+\emph{An algebraic approach to the radius of comparison},
+Trans. Amer. Math. Soc. 364 (2012), 3657--3674.
+\href{https://doi.org/10.1090/S0002-9947-2012-05538-3}{doi:10.1090/S0002-9947-2012-05538-3}.
+Preprint: \url{https://arxiv.org/abs/1008.4024}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. 13 (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{Cuntz}
+J.~Cuntz, \emph{$K$-theory for certain $C^*$-algebras},
+Ann. of Math. (2) 113 (1981), 181--197.
+
+\bibitem{EHT}
+G.~A.~Elliott, T.~M.~Ho, and A.~S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one}.
+\href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393},
+Theorem~4.1.
+
+\bibitem{BGR}
+L.~G.~Brown, P.~Green, and M.~A.~Rieffel,
+\emph{Stable isomorphism and strong Morita equivalence of $C^*$-algebras},
+Pacific J. Math. \textbf{71} (1977), 349--363.
+\url{https://msp.org/pjm/1977/71-2/pjm-v71-n2-p06-s.pdf}.
+
+\bibitem{HP}
+I.~Hirshberg and N.~C.~Phillips,
+\emph{Simple AH algebras with the same Elliott invariant and radius of comparison}.
+\href{https://arxiv.org/abs/2312.11203}{arXiv:2312.11203}.
+The local-radius invariant and the common-invariant phenomenon are due to these authors.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

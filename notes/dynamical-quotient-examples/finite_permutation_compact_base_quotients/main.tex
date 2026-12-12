@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.12em}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\JS}{\mathcal Z}
+\newcommand{\sft}{\mathrm s}
+\newcommand{\cpt}{\mathrm c}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf1}
+\hypersetup{pdftitle={Finite permutation actions and Cuntz quotients over compact bases}}
+\title{Finite permutation actions and Cuntz quotients\\over compact bases}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+We compute the dynamical quotient of the strict compact--soft
+semigroup with finitely many coordinates under every abstract
+group action. Its compact labels are finite permutation orbits
+of additive atoms, together with one interior label at each
+admissible rank. Over a finite-dimensional compact metrizable
+base, the completion of the pointwise raw quotient is the
+semigroup of lower semicontinuous functions into this explicit
+fiber quotient. Raw order and the raw auxiliary relation are
+exactly the restricted order and way-below relation. The proof
+uses a partition-of-unity interpolation with controlled compact
+type, localized compact orbit moves, and simultaneous positive
+transport. The raw quotient is complete exactly when the
+effective action is trivial or the base is finite. We give an
+exact criterion for which integer multiples of a compact step
+are represented. For every $m\ge2$, an actual pointwise outer
+cyclic action on a Jiang--Su stable interval algebra realizes
+a missing element whose positive integer multiples are
+represented exactly from $m$ onward.
+\end{abstract}
+
+
+
+\section{Statement and notation}
+For $n\ge1$, put
+\[
+ S_n=(\{0\}\cup\Z_{>0}^{\,n})_{\cpt}
+       \sqcup(\{0\}\cup(0,\infty]^{\,n})_{\sft},
+\]
+with common zero. Addition is coordinate addition, and a sum
+with a nonzero soft summand is soft. Soft order is coordinatewise.
+For positive compact vectors $p,q$ and a positive soft vector $d$,
+\begin{equation}\hypertarget{eq:Sorder}{}\label{eq:Sorder}
+ p\le q\iff p=q\text{ or }p<q,\qquad
+ d_{\sft}\le p\iff d\le p,\qquad
+ p\le d_{\sft}\iff p<d.
+\end{equation}
+Strict vector inequalities mean strict inequality in every
+coordinate. These rules define a countably based $\Cu$-semigroup.
+A compact target has way-below equal to order below it; below a
+soft target, a nonzero element is way below exactly when its
+numerical vector is finite and strictly smaller coordinatewise.
+An increasing sequence with a compact supremum eventually
+attains it; otherwise its supremum is the soft coordinate
+supremum. Infinitely many strict compact steps force every
+coordinate to infinity. Finite rational soft vectors give the
+remaining rapidly increasing approximants, and these formulas
+verify preservation of suprema and way-below by addition.
+
+Let a group $G$ act on $S_n$ by $\Cu$-automorphisms.
+Proposition~\ref{prop:aut} shows that its effective image is a
+finite permutation group $\Gamma\le\mathfrak S_n$. Write
+\[
+ \mathcal O_1,\ldots,\mathcal O_k,\qquad m_j=|\mathcal O_j|,
+ \qquad r(x)_j=\sum_{i\in\mathcal O_j}x_i
+\]
+for its coordinate orbits, their sizes, and the orbit-sum map.
+The original group may be infinite. Replacing it by $\Gamma$
+does not change the raw quotient: the defining translates
+are identical, and every $\Gamma$-element has a preimage in $G$.
+
+We use the raw dynamical $\mathrm W$-quotient of
+Bosa--Perera--Wu--Zacharias \cite[Paragraph 8.2]{BPWZ}, and write
+$\gamma(S/G)$ for its completion. The raw preorder is additive,
+contains the original order and all orbit equalities, and obeys
+\begin{equation}\hypertarget{eq:rawclosure}{}\label{eq:rawclosure}
+ \bigl(\forall a'\ll a,\ a'\le_G b\bigr)\ \Longrightarrow\ a\le_G b.
+\end{equation}
+This approximation-closure rule does not assert existence of
+arbitrary increasing suprema in the raw quotient.
+
+The explicit fiber semigroup $H_\Gamma$ is defined in
+Section~\ref{sec:fiber}. Its soft part is
+$\{0\}\cup(0,\infty]^k$ and its compact label sets are finite
+at each integer rank. Write $\pi:S_n\to H_\Gamma$ for its
+quotient map. Throughout the main theorem, $X$ is a finite-dimensional
+compact metrizable space and $R=\Lsc(X,S_n)$. The semigroups
+$\Lsc(X,S_n)$ and $\Lsc(X,H_\Gamma)$ belong to $\Cu$ by
+\cite[Theorem 5.15]{APS}.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every group action on $S_n$, the fiber raw quotient is complete:
+\[
+ S_n/G\cong H_\Gamma\cong\gamma(S_n/G).
+\]
+For the pointwise action on $R$ and its raw quotient map $q$,
+\[
+ q(f)\le q(g)\iff
+ \pi(f(t))\le\pi(g(t))\quad(t\in X),
+ \qquad f,g\in R,
+\]
+and
+\[
+ q(f)\prec q(g)\iff
+ \pi\circ f\ll\pi\circ g\quad\hbox{in }\Lsc(X,H_\Gamma).
+\]
+The natural map therefore induces a $\Cu$-isomorphism
+\begin{equation}\hypertarget{eq:completion}{}\label{eq:completion}
+ \gamma\bigl(\Lsc(X,S_n)/G\bigr)\cong\Lsc(X,H_\Gamma).
+\end{equation}
+The raw quotient is complete if and only if $\Gamma$ is trivial
+or $X$ is finite. Otherwise it has an increasing sequence
+with no least upper bound.
+\end{theorem}
+
+The Cu structure and local way-below criterion come from
+Antoine--Perera--Santiago \cite[Section 5]{APS}; the comparisons
+below require actual global orbit decompositions. Pointwise
+fiber comparison alone does not provide them. A general
+tensor-product interchange is also unavailable: for example
+\cite[Proposition 6.4.4]{APT} shows that
+$\Cu(\mathcal Z)\otimes_{\Cu}\Lsc([0,1],\overline{\N})$ can fail
+(O5), unlike the corresponding interval algebra's Cuntz
+semigroup. We give the smoothing, localization, transport,
+and raw closure arguments directly.
+
+\section{Automorphisms and the full fiber quotient}\hypertarget{sec:fiber}{}\label{sec:fiber}
+\begin{proposition}\hypertarget{prop:aut}{}\label{prop:aut}
+Every $\Cu$-automorphism of $S_n$ is a coordinate permutation:
+$\Aut_{\Cu}(S_n)=\mathfrak S_n$.
+\end{proposition}
+\begin{proof}
+An automorphism preserves the compact monoid
+$V_n=\{0\}\cup\Z_{>0}^n$. Its Grothendieck group is $\Z^n$,
+since every integer vector is the difference of two positive
+integer vectors. The induced matrix $A\in\mathrm{GL}_n(\Z)$
+and its inverse preserve strictly positive rational vectors,
+and hence the closed positive real orthant. They permute its
+extreme rays, so $A$ is a positive monomial matrix. Integrality
+of $A,A^{-1}$ forces every nonzero entry to be one.
+
+Undo this permutation. All compact vectors are now fixed.
+For nonzero compact $p$, its softification $p_{\sft}$ is
+intrinsically the largest noncompact element below $p$,
+so it is fixed. Every positive rational soft vector has an
+integer multiple of this form. Soft roots are unique: a root
+of a soft vector cannot be compact, and coordinate division
+is unique. Thus all positive rational soft vectors are fixed.
+Every positive extended vector is an increasing supremum of
+such rational vectors, proving the assertion.
+\end{proof}
+
+Call a positive integer vector \emph{atomic} if some coordinate
+is one, and \emph{interior} if every coordinate is at least two.
+These are exactly the additive atoms and the nonzero
+decomposable elements of $V_n$.
+
+\begin{definition}\hypertarget{def:H}{}\label{def:H}
+The nonzero soft elements of $H_\Gamma$ are $(0,\infty]^k$.
+At an integer rank $r$ with $r_j\ge m_j$, compact labels are
+the $\Gamma$-orbits of atomic positive integer vectors with
+orbit sums $r$, together with one interior label if
+$r_j\ge2m_j$ for all $j$.
+
+Distinct compact labels compare exactly when all rank
+coordinates strictly increase. Soft order is coordinate order.
+Soft-to-compact comparison is non-strict rank comparison;
+compact-to-soft comparison is strict rank comparison.
+The sum of two nonzero compact labels is the interior label
+at the sum rank. Mixed sums are soft rank sums. Zero is common.
+\end{definition}
+
+There are finitely many labels at each rank, since there are
+only finitely many positive compositions of every orbit sum.
+Thus this is a finite combinatorial model, not an uncomputed
+additive orbit congruence.
+
+\begin{lemma}\hypertarget{lem:compact}{}\label{lem:compact}
+The ordinary additive orbit monoid of $V_n$ has exactly these
+compact labels and the stated addition.
+\end{lemma}
+\begin{proof}
+A contextual move $v+w\mapsto gv+w$ with both terms nonzero
+starts and ends in the interior. An atom therefore undergoes
+only whole-vector orbit moves. This gives the atomic labels
+and prevents identification of atoms with interior vectors.
+
+If $x$ is interior, $i,j$ lie in one orbit and $x_i\ge3$,
+choose $g$ with $g(i)=j$. Both summands in
+\[
+ x=(\one+e_i)+(x-\one-e_i)
+\]
+are positive integer vectors. Since $g\one=\one$, the move gives
+\[
+ x\sim g(\one+e_i)+(x-\one-e_i)=x-e_i+e_j.
+\]
+Fix an anchor in each orbit. Transfer all excess units from
+nonanchor coordinates to the anchor until the nonanchors
+equal two. This terminates at a vector determined by the orbit
+sums, so every interior rank has one label. A sum of two
+positive vectors is interior, proving the addition rule.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:fiber}{}\label{prop:fiber}
+The stated rules make $H_\Gamma$ a countably based
+$\Cu$-semigroup. The map $\pi$ sends compact vectors to their
+labels and soft vectors to their orbit sums, and gives
+\[
+ S_n/\Gamma\cong H_\Gamma\cong\gamma(S_n/\Gamma).
+\]
+Below compact targets, way-below equals order. Below a soft
+target, a nonzero element is way below exactly when its rank
+is finite and strictly smaller in all coordinates.
+\end{proposition}
+\begin{proof}
+An increasing compact sequence either stabilizes or has all
+integer ranks tending to infinity. An increasing sequence with
+a compact supremum attains it; all other suprema are soft
+coordinate suprema. The least-upper-bound assertion follows
+directly from the order rules. Finite strictly smaller rational
+vectors approximate soft vectors. These observations prove the
+way-below formulas and (O1)--(O4), including compatibility with
+addition. Compact labels and rational soft vectors give a
+countable basis.
+
+The displayed $\pi$ is additive and order preserving; the
+supremum and way-below formulas show it is a $\Cu$-morphism.
+It is invariant, so it excludes any additional raw relations.
+Conversely, split a soft vector into $|\Gamma|$ equal pieces
+and translate by all elements of $\Gamma$. The resulting vector
+is constant on $\mathcal O_j$ with value $r_j/m_j$. This realizes
+all soft equalities and comparisons, including infinite
+coordinates. Soft-to-compact comparison factors through the
+compact vector's softification. For compact-to-soft comparison
+with a strict rank gap, first enlarge the compact vector
+slightly to $(1+\epsilon)p$ softly, then use soft comparison.
+Two distinct compact labels with strictly ordered ranks compare
+through a finite soft rank between them. Compact equalities
+were proved in Lemma~\ref{lem:compact}. This proves the raw order.
+
+For the auxiliary relation, a compact representative is way
+below itself. Given a finite strict rank margin below a soft
+representative $y$, choose a finite vector $y'\ll y$ whose
+orbit sums still strictly exceed the smaller rank. Coordinate
+approximation supplies such $y'$ even with infinite coordinates
+in $y$. Raw comparison factors through
+$\pi(y')\prec\pi(y)$. The reverse implication follows from the
+induced $\mathrm W$-morphism to $H_\Gamma$.
+\end{proof}
+
+Choose one canonical vector in every atomic orbit. For interior
+labels, choose the anchor vector in Lemma~\ref{lem:compact}.
+Equal compact labels then have identical representatives.
+\section{Convex interpolation with controlled compact type}
+For either $M=S_n$ or $M=H_\Gamma$, use its numerical rank
+map $r$ into a finite orthant, with $r(0)=0$. For $S_n$
+this means the original $n$ coordinates, not the orbit
+sums. A function into $S_n$ is \emph{nice} if its numerical
+map is finite and continuous. It is \emph{canonical} if its
+nonzero compact values are the chosen representatives.
+A nice source function has finitely many compact values,
+since its numerical range is bounded and compact vectors
+have integer coordinates.
+
+\begin{lemma}\hypertarget{lem:convex}{}\label{lem:convex}
+Let $M$ be either model, and let $f_0\ll f$ in $\Lsc(X,M)$.
+There exists $u$ with $f_0\le u\ll f$ whose numerical map
+is finite and continuous. Only finitely many nonzero compact
+values occur. Moreover, the closures of the loci of distinct
+nonzero compact values of $u$ are pairwise disjoint.
+\end{lemma}
+\begin{proof}
+By \cite[Proposition 5.5]{APS}, there is a finite open cover
+$U_i$ and elements $c_i\in M$ with
+\[
+ f_0(s)\le c_i\ll f(s)\qquad(s\in U_i).
+\]
+Every nonzero $c_i$ has finite rank. Shrink the finite cover
+and choose a continuous partition of unity $\lambda_i$
+with closed supports contained in $U_i$. Put
+\[
+ z(t)=\sum_i\lambda_i(t)r(c_i).
+\]
+This is continuous and finite; its coordinates are either
+all positive or all zero.
+
+Define $u(t)=p$ compact precisely when $f_0(t)=p$ is
+nonzero compact and every active $c_i$, meaning
+$\lambda_i(t)>0$, equals $p$. Otherwise take the soft
+vector $z(t)$, with zero vector interpreted as common zero.
+If $f_0(t)=p$ is compact, each active $c_i$ either equals
+$p$ or has rank strictly larger in every coordinate.
+Thus the rule either retains $p$ or gives a soft vector
+strictly above its rank. If $f_0(t)$ is soft, all active
+ranks dominate it non-strictly. Hence $f_0\le u$.
+Similarly $u\le f$: numerical convex combinations stay
+below the rank of $f$, and a retained compact $u$ is one
+of the $c_i$.
+
+For LSC at a compact value $u(t)=p$, compact persistence
+of $f_0$ gives a neighborhood where $f_0(s)\ge p$.
+Every active $c_i$ there dominates $p$. If all active
+$c_i=p$, then $f_0(s)=p$ and $u(s)=p$ is retained.
+Otherwise $z(s)>r(p)$ in every coordinate, and $u(s)$,
+whether soft or a larger compact value, dominates $p$.
+At a soft value, every way-below test has finite rank
+strictly smaller in every coordinate. Continuity of $z$
+keeps that strict margin nearby regardless of type.
+The zero case is automatic.
+
+To prove $u\ll f$, fix $t$ and consider the indices whose
+closed supports contain $t$. Each corresponding $c_i$
+is way below $f(t)$. A single $d_t\ll f(t)$ dominates
+these finitely many elements. Choose a neighborhood
+avoiding all other closed supports and satisfying
+$d_t\ll f(s)$ there. All active $c_i$ then lie below
+$d_t$, so their numerical average, with the stated
+compact-type rule, also lies below $d_t$.
+The local criterion \cite[Proposition 5.5]{APS} proves
+$u\ll f$.
+
+Each compact value of $u$ is one of the finite $c_i$.
+Write $C_p=\{t:u(t)=p\}$ and $K_p=\overline{C_p}$.
+If $t\in K_p$ and $\lambda_i(t)>0$, this weight stays
+positive near $t$. At nearby points of $C_p$ the
+definition forces $c_i=p$, hence $c_i=p$ identically.
+At least one weight is positive at $t$.
+Thus $t$ cannot also lie in $K_q$ for $q\ne p$.
+The finitely many $K_p$ are pairwise disjoint.
+\end{proof}
+
+\begin{corollary}\hypertarget{lem:nicedense}{}\label{lem:nicedense}
+For $f_0\ll f$ in $R$, there is a nice $u$ with
+$f_0\le u\ll f$. Every source function is an increasing
+supremum of a rapidly increasing sequence of nice functions.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:convex} to $S_n$. To obtain a rapid
+sequence, take a rapidly increasing original approximation
+to $f$. At each stage choose a later original term that
+compactly dominates both the previous nice term and the
+next prescribed test, and then interpolate a new nice
+term below $f$. This gives a rapidly increasing cofinal
+nice sequence.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:Hsmooth}{}\label{lem:Hsmooth}
+For $h_0\ll h$ in $\Lsc(X,H_\Gamma)$, there is a canonical
+nice source function $F$ with
+\[
+ h_0\le\Phi(F)\ll h,\qquad \Phi(F)=\pi\circ F.
+\]
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:convex} with $M=H_\Gamma$ to obtain
+$u$ and its continuous finite rank map $z$.
+For every nonzero compact value $p$, its compact locus
+$C_p$ has closure $K_p$, and these finitely many compact
+sets are pairwise disjoint. By continuity,
+$z=r(p)$ on $K_p$, so $K_p$ lies in the open positive
+support $O$ of $z$.
+
+Choose pairwise disjoint open neighborhoods of the
+$K_p$ with closures in $O$, and continuous bumps
+$\chi_p$ supported in those neighborhoods, equal to
+one on smaller open neighborhoods of $K_p$.
+For a canonical representative $\widetilde p$ put
+\[
+ \theta_{p,i}=\frac{\widetilde p_i}{r(p)_j}
+ \quad(i\in\mathcal O_j).
+\]
+Start on each orbit with the balanced probability
+vector $1/m_j$, and interpolate by $\chi_p$ to
+$\theta_p$. The supports are disjoint, so this
+defines a continuous positive orbitwise probability
+vector $\theta(t)$ on $O$, equal to $\theta_p$
+near $K_p$.
+
+Set $F(t)=\widetilde p$ compact on $C_p$, use the
+soft vector
+\[
+ F_i(t)=z_j(t)\theta_i(t)\qquad(i\in\mathcal O_j)
+\]
+at the other points of $O$, and use zero outside
+$O$. Its numerical map is finite and continuous.
+At $C_p$ the formula agrees with $\widetilde p$;
+at a boundary of $O$, the inequality
+$0\le F_i\le z_j$ gives continuity to zero.
+
+At a point of $C_p$, restrict to a neighborhood
+where $\theta=\theta_p$ that is disjoint from all
+other $K_q$, and where the original lower function
+$h_0$ is at least $p$. The latter is possible
+because the compact-type rule required $h_0(t)=p$.
+Every active local bound $c_i$ dominates $p$.
+If all equal $p$, then $u=p$ and $F=\widetilde p$.
+Otherwise $z>r(p)$ strictly in every orbit coordinate.
+No other compact locus meets this neighborhood, so
+$F$ is soft there, and fixed proportions give
+$F_i>\widetilde p_i$ in every source coordinate.
+This proves compact persistence. Numerical
+continuity proves LSC at soft and zero points.
+Thus $F$ is canonical nice and $\Phi(F)=u$,
+which gives the required inequalities.
+\end{proof}
+
+\section{Localizing compact orbit relations}
+\begin{lemma}\hypertarget{lem:canonical}{}\label{lem:canonical}
+Every nice $f\in R$ is raw-equivalent to a canonical nice
+function with its pointwise $H_\Gamma$-image unchanged.
+\end{lemma}
+\begin{proof}
+Fix a nonzero compact value $p$. A continuous bump obtained from
+$\|\widehat f-p\|_\infty$ equals one below distance $1/4$
+and zero above distance $1/3$. Distinct integer vectors are
+at distance at least one. Thus the bump $\lambda$ is locally
+one at $p$ and locally zero at every other compact value.
+
+A whole-vector orbit move is localized by splitting a soft
+vector $x$ as $\lambda x+(1-\lambda)x$, with scalar zero
+interpreted as zero. At compact $p$ use $p,0$; at other compact
+values $q$ use $0,q$. The summands are LSC; translating the
+first by $g$ changes $p$ to $gp$ and leaves the others fixed.
+
+For a contextual move $p=v+w\mapsto gv+w$, split nearby soft
+vectors by
+\[
+ a_i=\lambda(v_i/p_i)x_i,\qquad
+ b_i=(1-\lambda v_i/p_i)x_i,\qquad 1\le i\le n.
+\]
+At $\lambda=0$ use $a=0,b=x$; at compact $p$ use $v,w$;
+at other compact values use $0,q$. Since $0<v_i/p_i<1$,
+every nonzero soft summand has all coordinates positive.
+Near $p$, source LSC gives $f(t)\ge p$ and the bump is one.
+A soft value there has every coordinate strictly above $p$,
+so its split vectors are strictly above $v,w$. This proves
+LSC at the new compact lower bounds. At other compact points
+nothing changes locally; numerical continuity proves LSC
+at soft and zero points. Hence $f=a+b\sim ga+b$ is a genuine
+global raw relation with continuous numerical map.
+
+There are finitely many compact values. Whole-vector moves
+orient the atoms. Unit transfers toward the chosen anchors
+reduce interior nonanchor excess and terminate. Coincident
+regions merge with the same label, and already canonical
+values are not selected for a noncanonical move. These
+finite decreasing paths canonicalize every compact value.
+Each move preserves the pointwise fiber quotient.
+\end{proof}
+
+\section{A correction that preserves compact lower bounds}
+
+\begin{lemma}\hypertarget{lem:minorant}{}\label{lem:minorant}
+Let $b_0\in R$ be nice. Let $O\subset X$ be open, with $b_0$
+soft and nonzero on $O$. Suppose $d:X\to[0,\infty)$ is
+continuous with positivity set $O$, and the closure of every
+compact-value set of $b_0$ is disjoint from $O$.
+There is a continuous $e:X\to[0,\infty)$, positive exactly
+on $O$ and bounded by $d/4$, such that
+\[
+ b(t)=
+ \begin{cases}
+  (\widehat b_0(t)-e(t)\one)_{\sft},&t\in O,\\
+  b_0(t),&t\notin O
+ \end{cases}
+\]
+is LSC and has strictly positive displayed coordinates.
+\end{lemma}
+
+\begin{proof}
+There are finitely many compact values $p$. Put
+\[
+ C_p=\{t:b_0(t)=p_{\cpt}\},\qquad
+ U_p=\{t:p\ll b_0(t)\}.
+\]
+The set $U_p$ is open and contains $C_p$. Define
+\[
+ V_p=\{t:\dist(t,C_p)<\tfrac12\dist(t,X\setminus U_p)\},
+\]
+using a fixed positive constant for distance to the empty
+set if necessary. Then $C_p\subset V_p$ and
+\[
+ \overline{V_p}\cap O\subset U_p.
+\]
+Indeed, a point of the left side outside $U_p$ would have
+zero distance to $C_p$, contrary to
+$\overline{C_p}\cap O=\varnothing$.
+On $\overline{V_p}\cap O$ the continuous function
+\[
+ m_p(t)=\tfrac12\min_i(\widehat b_{0,i}(t)-p_i)
+\]
+is strictly positive. Give this bound the value $+\infty$
+on $O\setminus\overline{V_p}$; it is positive and LSC on $O$.
+Take the minimum of these finitely many bounds, $d/4$, and
+one quarter of the smallest coordinate of $b_0$.
+A positive continuous minorant on the metric space $O$
+exists by a locally finite partition of unity.
+Choose $e$ below it and extend $e$ by zero outside $O$.
+The bound $e\le d/4$ makes the extension continuous.
+
+At a compact point with value $p$, work in $V_p\subset U_p$.
+Subtraction on $O$ leaves every coordinate strictly above
+$p$; outside $O$ the original compact lower bound persists.
+At soft points, continuity of the numerical vector and
+finite strict-coordinate tests give LSC. At zero it is
+automatic.
+\end{proof}
+
+
+\section{Simultaneous positive transport}
+\begin{lemma}\hypertarget{lem:nicecomparison}{}\label{lem:nicecomparison}
+If $f,g$ are canonical nice functions and
+$\pi\circ f\le\pi\circ g$ pointwise, then $q(f)\le q(g)$.
+\end{lemma}
+\begin{proof}
+On the support of $f$ put
+\[
+ \eta=\tfrac12\min\left\{1,
+ \max\left(0,\min_{1\le j\le k}(r_g(j)/r_f(j)-1)\right)\right\}.
+\]
+Let $F=f$ where $\eta=0$, replace it by
+$((1+\eta)\widehat f)_{\sft}$ where $\eta>0$, and set $F=0$
+off the support. Then $f\le F$, $r_F\le r_g$, and $F$ is nice
+and LSC. Soft replacement strictly enlarges every compact
+lower bound; continuity at zero follows from
+$\widehat F\le\tfrac32\widehat f$.
+Whenever $F$ is nonzero compact, its rank inequality is not
+strict in every orbit. The fiber order forces $g$ to have
+the same compact label. Canonical representatives give
+\begin{equation}\hypertarget{eq:commoncompact}{}\label{eq:commoncompact}
+ F(t)=g(t)\quad\hbox{whenever }F(t)\text{ is nonzero compact}.
+\end{equation}
+
+Put $s_i=(F_i-g_i)_+$, $d_i=(g_i-F_i)_+$.
+For an orbit $\mathcal O$ let
+$S_{\mathcal O}=\sum_{i\in\mathcal O}s_i$ and
+$D_{\mathcal O}=\sum_{i\in\mathcal O}d_i$.
+Then $S_{\mathcal O}\le D_{\mathcal O}$.
+For $i,j\in\mathcal O$ set
+\[
+ t_{ij}=
+ \begin{cases}s_id_j/D_{\mathcal O},&D_{\mathcal O}>0,\\
+ 0,&D_{\mathcal O}=0.
+ \end{cases}
+\]
+This is continuous at $D_{\mathcal O}=0$, since
+$0\le t_{ij}\le s_i\le D_{\mathcal O}$. Moreover
+\begin{equation}\hypertarget{eq:flow}{}\label{eq:flow}
+ \sum_jt_{ij}=s_i,\qquad \sum_it_{ij}\le d_j .
+\end{equation}
+Fix $g_{ij}\in\Gamma$ with $g_{ij}(i)=j$. Diagonal pairs
+have zero flow and may be omitted.
+
+Let $T=\sum_{i,j}t_{ij}$ and $O=\{T>0\}$.
+The function $F$ is nonzero soft on $O$ by
+\eqref{eq:commoncompact}. Define $b_0$ numerically by
+\[
+ \widehat b_0=(\min(F_i,g_i))_{i=1}^n.
+\]
+At common compact $F=g=p$ take $b_0=p$; otherwise take
+the soft vector, or zero where $F=0$.
+This is nice and LSC. Indeed, near a common compact lower
+bound $p$ we have $F,g\ge p$. If $F$ is compact it equals
+$g$. If $F$ is soft, every coordinate strictly exceeds $p$.
+The possibility $g=p$ compact contradicts $r_F\le r_g$;
+every other $g\ge p$ has all coordinates strictly above
+$p$. Hence the coordinatewise minimum remains strictly
+above $p$. Every compact-value set of $b_0$ lies in the
+closed set $\{T=0\}$.
+
+Apply Lemma~\ref{lem:minorant} with $d=T$ to obtain
+continuous $e$ positive exactly on $O$, with $e\le T/4$,
+and LSC $b=b_0-e\one$ on $O$, unchanged outside.
+Define
+\[
+ e_{ij}=\begin{cases}e\,t_{ij}/T,&T>0,\\0,&T=0.\end{cases}
+\]
+It is continuous through $T=0$, and positive precisely
+where $t_{ij}>0$. Let $a_{ij}$ be the soft vector
+$t_{ij}e_i+e_{ij}\one$ there and zero elsewhere.
+Every nonzero vector has all coordinates positive, so
+numerical continuity makes it a global LSC function.
+Since $\sum_{i,j}e_{ij}=e$, equation \eqref{eq:flow} gives
+the exact equality
+\[
+ F=b+\sum_{i,j}a_{ij},
+\]
+including types: off $O$ all $a_{ij}$ vanish and $b=F$.
+
+Permutations fix $\one$, so
+$g_{ij}a_{ij}=t_{ij}e_j+e_{ij}\one$.
+The translated sum has coordinate
+\[
+ \min(F_j,g_j)+\sum_it_{ij}\le g_j.
+\]
+On $O$ it is soft, so comparison holds even when $g$ is
+compact. Outside $O$ it is $F\le g$, with equality when
+$F$ is compact. Consequently
+\[
+ q(f)\le q(F)
+ =q\left(b+\sum a_{ij}\right)
+ =q\left(b+\sum g_{ij}a_{ij}\right)\le q(g).
+\]
+All decompositions are global, and no cancellation is used.
+\end{proof}
+
+\section{Raw comparison and the completion}
+
+\begin{proposition}\hypertarget{prop:raworder}{}\label{prop:raworder}
+The two raw order and auxiliary equivalences in
+Theorem~\ref{thm:main} hold for arbitrary $f,g\in R$.
+\end{proposition}
+
+\begin{proof}
+Let $\Phi(f)=\pi\circ f$. The map
+$\Phi:R\to\Lsc(X,H_\Gamma)$ is an invariant $\Cu$-morphism by
+\cite[Lemma 5.16]{APS}, so it gives the forward implications.
+Suppose $\Phi(f)\le\Phi(g)$ and fix $f_0\ll f$.
+Choose a nice $u$ with $f_0\le u\ll f$.
+Then $\Phi(u)\ll\Phi(f)\le\Phi(g)$.
+A rapidly increasing nice approximation to $g$ has some
+term $v\ll g$ with $\Phi(u)\le\Phi(v)$.
+Canonicalize $u,v$ using Lemma~\ref{lem:canonical}, and apply
+Lemma~\ref{lem:nicecomparison}. It follows that
+\[
+ q(f_0)\le q(u)=q(u^{\mathrm{can}})
+ \le q(v^{\mathrm{can}})=q(v)\le q(g).
+\]
+This holds for every $f_0\ll f$.
+The defining raw closure rule \eqref{eq:rawclosure} gives
+$q(f)\le q(g)$. No raw supremum has been used.
+
+If $\Phi(f)\ll\Phi(g)$, take a rapidly increasing source
+approximation $g_n\ll g$. Since
+$\Phi(g_n)\uparrow\Phi(g)$, some $n$ satisfies
+$\Phi(f)\le\Phi(g_n)$.
+The order result gives $q(f)\le q(g_n)\prec q(g)$,
+which is the reverse auxiliary implication.
+\end{proof}
+
+
+\begin{proof}[Proof of the completion assertion in
+Theorem~\ref{thm:main}]
+The invariant map $\Phi$ induces
+\[
+ \overline\Phi:\gamma(R/\Gamma)\longrightarrow\Lsc(X,H_\Gamma).
+\]
+It is an order embedding.
+Indeed, suppose $\overline\Phi(x)\le\overline\Phi(y)$.
+For $x'\ll x$, choose a raw-image element
+$\eta(q(f))$ with $x'\le\eta(q(f))\ll x$, where $\eta$
+is the completion map. Write $y$ as an increasing
+supremum of raw-image elements $\eta(q(g_n))$.
+Compact containment gives some $n$ with
+$\Phi(f)\le\Phi(g_n)$.
+Proposition~\ref{prop:raworder} gives
+$x'\le\eta(q(f))\le\eta(q(g_n))\le y$.
+Letting $x'\uparrow x$ proves $x\le y$.
+
+The image of this Cu order embedding is closed under
+increasing suprema, because an increasing sequence in the
+image has increasing preimages. Lemma~\ref{lem:Hsmooth}
+places between every $h_0\ll h$ a canonical nice source
+image $u$ with $h_0\le u\ll h$. A Cu diagonal construction
+therefore gives a rapidly increasing sequence of such
+image elements with supremum $h$. Hence every element
+of $\Lsc(X,H_\Gamma)$ is in the image, proving
+\eqref{eq:completion}.
+\end{proof}
+
+
+\section{Exact multiplicities and raw incompleteness}
+Here an element is \emph{represented} if it lies in $\Phi(R)$,
+equivalently in the image of the raw quotient.
+
+\begin{theorem}\hypertarget{thm:steps}{}\label{thm:steps}
+Fix a nonisolated point $x_0\in X$. Let $P<Q$ be distinct nonzero compact labels of $H_\Gamma$,
+put $\Delta_j=r(Q)_j-r(P)_j>0$, and set
+\[
+ h(x_0)=P,\qquad h(x)=Q\quad(x\ne x_0).
+\]
+For each integer $a\ge2$, the element $ah$ is represented
+if and only if
+\[
+ a\Delta_j\ge m_j\quad(1\le j\le k).
+\]
+For $a=1$, it is represented exactly when the finite
+representative sets of $P,Q$ contain $p,q$ with $p_i<q_i$
+for every coordinate.
+\end{theorem}
+\begin{proof}
+Suppose $f$ represents $ah$. Its value at $x_0$ is compact
+with orbit sums $a\,r(P)_j$. Source LSC and compactness
+force $f(x)\ge f(x_0)$ on a neighborhood of $x_0$.
+Choose $x\ne x_0$ there, using nonisolation. Such a value
+is compact with rank $a\,r(Q)$, so it differs from $f(x_0)$.
+Every integer coordinate must increase by at least one.
+Summing on an orbit gives $a\Delta_j\ge m_j$.
+This also proves the representative criterion for $a=1$;
+conversely any such pair defines an LSC source step.
+
+For $a\ge2$, both labels $aP,aQ$ are interior. Choose
+an interior $p$ with orbit sums $a\,r(P)_j$. Add one
+to every coordinate, then distribute the nonnegative
+$a\Delta_j-m_j$ remaining units on each orbit.
+The resulting interior $q$ strictly dominates $p$ and
+has orbit sums $a\,r(Q)_j$. Their labels are $aP,aQ$,
+so their source step represents $ah$.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:threshold}{}\label{cor:threshold}
+If $X$ is infinite, an orbit of size $m\ge2$ produces a noncompact, nonsoft
+completion element $h$ whose positive integer multiples
+are represented exactly for $a\ge m$. The raw quotient
+has an increasing sequence with no least upper bound.
+For every $a\ge m$, the represented element $ah$ has no
+represented $a$-th root.
+\end{corollary}
+\begin{proof}
+Choose a nonisolated $x_0\in X$, which exists because $X$
+is infinite and compact. Take $p=\one$. On the chosen orbit let $q$ have one
+coordinate two and all others one; on all other orbits
+let every coordinate be two. Set $P=\pi(p),Q=\pi(q)$.
+All orbit ranks strictly increase. The fiber of $P$
+is the singleton $p$, while every representative of
+the atomic label $Q$ has a coordinate one. Thus the
+step $h$ is not represented. Its rank gap is one on
+the chosen orbit and $m_j$ on every other orbit.
+Theorem~\ref{thm:steps} gives exactly the threshold
+$a\ge m$.
+
+To construct an explicit raw increasing sequence,
+interpolate ranks linearly from $r(P)$ to $r(Q)$
+on $0\le\lambda\le1$. In each orbit use continuous
+positive proportions equal to $p$'s on $[0,1/3]$,
+equal to $q$'s on $[2/3,1]$, and linear between.
+Set $w(0)=p$ compact, use the corresponding soft
+vectors for $0<\lambda\le1$, and set $w(\lambda)=q$
+compact for $\lambda>1$. Near zero every coordinate
+strictly exceeds one, and at one the soft vector
+is the softification of $q$. Thus $w$ is LSC and
+numerically continuous. The nice functions
+$f_a(x)=w(a\,\dist(x,x_0))$ have increasing images with supremum
+$h$; Proposition~\ref{prop:raworder} makes their raw
+classes increasing.
+
+For $\epsilon>0$, let $k_\epsilon$ be the balanced
+soft source step with orbitwise coordinates
+$(1+\epsilon)r(P)_j/m_j$ at $x_0$ and
+$(1+\epsilon)r(Q)_j/m_j$ elsewhere.
+It is LSC and its image dominates all $\Phi(f_a)$,
+so $q(k_\epsilon)$ is an actual raw upper bound.
+A raw least upper bound $q(f)$ would satisfy
+\[
+ h(t)\le\Phi(f)(t)\le(1+\epsilon)r(h(t))_{\sft}
+ \quad\text{for every }\epsilon>0.
+\]
+This forces $\Phi(f)(t)=h(t)$: a soft element at
+rank at most the compact rank cannot dominate
+the compact label, and another compact label
+at equal rank cannot dominate it either.
+This contradicts nonrepresentation.
+
+The approximants never attain $h$, so it is
+noncompact. Evaluation at $x_0$ sends it to $P$,
+which is not soft since $(l+1)P\le lP$ fails
+for every $l$. Cu-morphisms preserve softness,
+so $h$ is not soft.
+
+Finally, suppose a source class $y$ satisfied $ay=ah$
+for some $a\ge m$. Evaluating shows that a representative
+of $y$ is compact everywhere, with orbit ranks $r(P)$
+at $x_0$ and $r(Q)$ elsewhere. The first rank forces
+the all-ones vector at $x_0$. On the selected orbit,
+the positive-point rank is $m+1$, so every positive
+integer representative has a coordinate one.
+Compact persistence near $x_0$ is impossible.
+Thus no such raw root exists.
+\end{proof}
+
+For trivial effective action the raw quotient is the
+original Cu-semigroup. If $X$ is finite, it is discrete:
+choose a representative separately at each point to lift
+every $H_\Gamma$-valued function. The raw order and
+auxiliary identifications then make the raw quotient
+$H_\Gamma^X$, already in Cu. This includes empty $X$.
+If $X$ is infinite and the effective action is nontrivial,
+Corollary~\ref{cor:threshold} gives genuine failure of
+the increasing-supremum axiom. This completes
+Theorem~\ref{thm:main}.
+
+The zero multiple is always represented. For a general
+two-level step the only additional issue at multiplicity
+one is the finite representative check; from multiplicity
+two onward the numerical criterion is complete.
+
+\section{Actual cyclic actions with every threshold}
+The higher-dimensional theorem above concerns abstract
+LSC semigroups. We use the interval identification only
+for the following C*-algebraic realization.
+
+\begin{theorem}\hypertarget{thm:cyclic}{}\label{thm:cyclic}
+For every integer $m\ge2$, there is a unital separable
+nuclear stably finite Jiang--Su stable C*-algebra $A_m$
+with a pointwise outer action of $C_m$ such that its
+completed dynamical Cuntz semigroup has a noncompact,
+nonsoft element $h$ whose positive integer multiples
+are represented in the raw quotient exactly for
+integers at least $m$. Its completed dynamical quotient
+is explicitly the model in Theorem~\ref{thm:main} over
+$[0,1]$, with $n=2^m$ and the cyclic permutation of
+binary words of length $m$.
+\end{theorem}
+\begin{proof}
+The range theorem \cite[Theorem 2.8]{EGLN} gives a
+unital simple separable nuclear finite Jiang--Su stable
+algebra $A_{00}$ with
+\[
+ (K_0,K_0^+,[1])=(\Z^2,\{0\}\cup\Z_{>0}^2,(1,1)),
+ \qquad K_1=0,
+\]
+and the two-vertex trace simplex with its coordinate
+pairing. The range algebra is an inductive limit of
+subhomogeneous algebras, so it lies in the class
+covered by Schochet's K\"unneth theorem.
+Put
+\[
+ B_m=A_{00}^{\otimes m}\otimes\mathcal Z,
+ \qquad A_m=C([0,1],B_m),
+\]
+and let $\beta$ be literal cyclic rotation of the
+$m$ equal tensor factors, fixing the last factor.
+It has order $m$. All algebras here are unital,
+separable, nuclear, stably finite and Jiang--Su stable.
+
+Schochet's natural torsion-free K\"unneth theorem
+\cite[Theorem 2.14]{Schochet} gives
+$K_0(B_m)=\Z^{2^m}$ and $K_1(B_m)=0$.
+The basis is indexed by binary words and the unit
+has every coordinate one. The final Jiang--Su factor
+preserves this invariant \cite{JS}.
+
+There are exactly $2^m$ extreme traces, the product
+traces. Here is an elementary verification of the
+finite-simplex step. If $\tau_0,\tau_1$ are the two
+extreme traces of $A_{00}$, then for a trace $\mu$
+on $A_{00}\otimes D$ and $b\ge0$ the tracial functional
+$a\mapsto\mu(a\otimes b)$ uniquely has the form
+$\tau_0(a)\lambda_0(b)+\tau_1(a)\lambda_1(b)$ with
+nonnegative coefficients. Uniqueness makes each
+$\lambda_i$ linear and positive; traciality of $\mu$
+makes it tracial. Iterating this decomposition gives
+exactly the product trace cone. The uniquely tracial
+last factor adds no vertices. The natural pairing
+is the coordinate pairing.
+
+Strict comparison and stable rank one
+\cite[Corollary 4.10 and Theorem 6.7]{Rordam} give
+\[
+ K_0(B_m)^+=\{0\}\cup\Z_{>0}^{\,2^m}.
+\]
+For the nontrivial inclusion, write a class with
+strictly positive trace values as $[p]-[q]$;
+strict comparison embeds $q$ into $p$, producing
+a projection in that class. Conversely every
+nonzero projection has strictly positive values
+at all faithful traces. Cancellation identifies
+the projection monoid with this cone. The full
+compact--soft description
+\cite[Corollary 6.8]{ERS} therefore gives
+$\Cu(B_m)=S_{2^m}$, naturally for the action.
+
+Cyclic rotation permutes the binary-word basis.
+Each nonidentity power moves a word with exactly
+one distinguished coordinate, so it acts
+nontrivially on $K_0$ and cannot be inner.
+The action is pointwise outer on $B_m$, and also
+on $A_m$: an inner implementer on the interval
+would evaluate to an inner implementer in a fiber.
+
+Since $B_m$ is simple, has stable rank one, and
+has $K_1=0$, every ideal has zero $K_1$.
+The natural interval theorem
+\cite[Corollary 2.7]{APS} gives
+\[
+ \Cu(A_m)\cong\Lsc([0,1],S_{2^m}),
+\]
+equivariantly for this pointwise action.
+The words with one distinguished coordinate form
+an orbit of size $m$. Corollary~\ref{cor:threshold}
+gives the claimed exact threshold, while
+Theorem~\ref{thm:main} computes the entire completion.
+\end{proof}
+
+No identification of $\Cu(C(X,B_m))$ with
+$\Lsc(X,\Cu(B_m))$ in higher dimensions is asserted.
+The abstract theorem also does not classify
+base-moving automorphisms, or claim that arbitrary
+Cu quotients commute with LSC functions.
+Its finite coordinate description of compact
+classes and its positive transport are explicit
+hypotheses of the proof.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{APS}
+R. Antoine, F. Perera and L. Santiago,
+\emph{Pullbacks, $C(X)$-algebras, and their Cuntz semigroup},
+J. Funct. Anal. \textbf{260} (2011), 2844--2880.
+\href{https://doi.org/10.1016/j.jfa.2011.02.016}{doi:10.1016/j.jfa.2011.02.016}.
+\bibitem{APT}
+R. Antoine, F. Perera and H. Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no. 1199.
+Numbered citations refer to
+\href{https://arxiv.org/abs/1410.0483v3}{arXiv:1410.0483v3}.
+\bibitem{BPWZ}
+J. Bosa, F. Perera, J. Wu and J. Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}.
+\bibitem{EGLN}
+G. A. Elliott, G. Gong, H. Lin and Z. Niu,
+\emph{On the classification of simple amenable C*-algebras
+with finite decomposition rank, II},
+J. Noncommut. Geom. \textbf{19} (2025), 73--104.
+\href{https://doi.org/10.4171/JNCG/560}{doi:10.4171/JNCG/560}.
+\bibitem{ERS}
+G. A. Elliott, L. Robert and L. Santiago,
+\emph{The cone of lower semicontinuous traces on a C*-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}{doi:10.1353/ajm.2011.0027}.
+\bibitem{JS}
+X. Jiang and H. Su,
+\emph{On a simple unital projectionless C*-algebra},
+Amer. J. Math. \textbf{121} (1999), 359--413.
+\href{https://doi.org/10.1353/ajm.1999.0012}{doi:10.1353/ajm.1999.0012}.
+\bibitem{Rordam}
+M. R{\o}rdam,
+\emph{The stable and the real rank of $\mathcal Z$-absorbing C*-algebras},
+Internat. J. Math. \textbf{15} (2004), 1065--1084.
+\href{https://doi.org/10.1142/S0129167X04002661}{doi:10.1142/S0129167X04002661}.
+\bibitem{Schochet}
+C. Schochet,
+\emph{Topological methods for C*-algebras II: Geometric resolutions
+and the K\"unneth formula},
+Pacific J. Math. \textbf{98} (1982), 443--458.
+\href{https://msp.org/pjm/1982/98-2/pjm-v98-n2-p15-s.pdf}{Publisher PDF}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

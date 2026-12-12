@@ -1,0 +1,2094 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\usepackage{calc,graphicx,fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+\allowdisplaybreaks
+\providecommand{\Cu}{\operatorname{Cu}}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Ext}{\operatorname{Ext}}
+\providecommand{\Tor}{\operatorname{Tor}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\id}{\operatorname{id}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\K}{\mathcal{K}}
+\providecommand{\llbracket}{\lbrack\!\lbrack}
+\providecommand{\rrbracket}{\rbrack\!\rbrack}
+\providecommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
+\DeclareRobustCommand{\safeseqsplit}[1]{\seqsplit{#1}}
+
+\title{Thin classes, scalar gauges and multiplier constructions\\Supplementary mathematical sources}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Scope and conventions}\hypertarget{editorial-scope}{}\label{editorial-scope}
+
+The complete arguments in this supplement preserve a distinct historical mathematical contribution, including useful constructions, counterexamples and conditional reductions. Assumptions and unresolved boundaries remain attached to each source.
+
+\section{A genuine CP example with a coefficient obstruction to thin-shell transport}\hypertarget{result-a-genuine-cp-example-with-a-coefficient-obstruction-to-thin-shell-transport}{}\label{result-a-genuine-cp-example-with-a-coefficient-obstruction-to-thin-shell-transport}
+
+This note tests the proposed passage from a cutoff correspondence to a correspondence into the lower shell. Scalar rank cancellation is insufficient. The obstruction can occur in actual symmetric CP approximations of a known UCT Kirchberg algebra, with normalized incoming maps given by faithful conditional expectations and homomorphic sections.
+
+The example concerns very thin shells whose widths are comparable to one step of the permutative depth weight. It does \textbf{not} satisfy the regime \(\delta\ll\eta^2\) used in the controlled spectral and flag theorems. It therefore does not rule out a favourable construction at wider admissible buffers. The obstruction is inside the actual finite colour algebra; arbitrary ambient purely infinite partial isometries are not being excluded.
+
+\subsubsection{The finite coefficient issue}\hypertarget{the-finite-coefficient-issue}{}\label{the-finite-coefficient-issue}
+
+Consider \(G=M_6\), and put \[
+f=e_{11}+e_{22},\qquad g=1.
+\] Let \(c\) be the first coordinate projection of \(\mathbb C^2\). Define representations \[
+\pi(c)=e_{11}\in fGf,\qquad
+\rho(c)=e_{11}+e_{22}+e_{33}\in gGg.
+\] The three partial isometries \[
+R_i=e_{i,1}+e_{i+3,2}\qquad(1\le i\le3)
+\] satisfy \[
+R_i^*R_j=\delta_{ij}f,\qquad
+\sum_iR_iR_i^*=g,\qquad
+\rho(c)R_i=R_i\pi(c).                                  \tag{1}
+\] Thus the cutoff correspondence is exact, including the coefficient.
+
+Scalar ranks give \(2[f]=[g-f]\). Nevertheless two copies of this coefficient representation cannot be transported into \(g-f\). Indeed \[
+(g-f)\rho(c)(g-f)=e_{33}
+\] has rank one, whereas two copies of \(\pi(c)\) have rank two.
+
+There is a uniform approximate version. Suppose \(W_1,W_2\in(g-f)Gf\) satisfy \[
+W_i^*W_j=\delta_{ij}f.
+\] Let \(P=\pi(c)\), \(Q=(g-f)\rho(c)(g-f)\), and \(W=(W_1,W_2)\). The restriction of \(W\) to \(P\oplus P\) is an isometry from a two-dimensional space. Its image cannot lie in the one-dimensional range of \(Q\). Hence \[
+\|(1-Q)W(P\oplus P)\|=1,
+\] which implies \[
+\max_{i=1,2}\|QW_i-W_iP\|\ge\frac1{\sqrt2}.            \tag{2}
+\] The combined row covariance defect has norm at least one.
+
+The representation removed from the target high cut is \(\rho|_f\), which here consists of two copies of the first character. It is not the source representation \(\pi\), which contains one copy of each character. Cancelling one scalar copy of \(f\) is therefore not cancelling one coefficient copy.
+
+For actual finite-dimensional coefficient representations, shell transport does follow under an additional representation inequality. If an exact \(m\)-fold source representation is contained in the target representation on \(g\), and the target representation on \(f\) is dominated by one copy of the source representation, finite-dimensional multiplicity cancellation leaves \(m-1\) copies of the source in the shell \(g-f\). This can be proved separately in every matrix summand and every irreducible coefficient type. In particular it applies when the two coefficient actions agree on \(f\). That is the available situation for the protected matrix core. General coefficient actions \(\mathcal E(a)\) and \(\mathcal E(\lambda(a))\) are not identified in this way.
+
+\subsubsection{Explicit permutative representations}\hypertarget{explicit-permutative-representations}{}\label{explicit-permutative-representations}
+
+Let \[
+A=\mathcal O_2\otimes\mathcal O_3.
+\] This is a known UCT Kirchberg algebra with zero K-theory; in fact it is isomorphic to \(\mathcal O_2\). The tensor product description will be retained to make the construction explicit.
+
+For \(m=2,3\), let \(\Omega_m\) be the countable set of infinite words over \(\{1,\ldots,m\}\) which are eventually equal to \(1\). On \(\ell^2(\Omega_m)\), define \[
+S_i\xi_x=\xi_{ix}.
+\] The prefix ranges partition \(\Omega_m\), so these are a full Cuntz \(m\)-row. They give a nonzero, hence faithful, representation of \(\mathcal O_m\). The spatial tensor product gives a faithful representation \(\varpi\) of \(A\).
+
+For the binary factor, let \(x_*=111\cdots\), and define \[
+\ell_2(x)=\min\{k\ge0:\sigma^k(x)=x_*\}.
+\] The set \(\{\ell_2\le n\}\) has \(2^n\) points. Define the finite-rank positive contraction \[
+q_n^{(2)}\xi_x=
+\max\left\{0,1-\frac{\ell_2(x)}{n+1}\right\}\xi_x.
+                                                               \tag{3}
+\] Its norm-one eigenspace is \(\mathbb C\xi_{x_*}\), and every other eigenvalue is at most \(1-\frac1{n+1}\).
+
+For the ternary factor, put \[
+K_0=\{x_*,y_*\},\qquad y_*=2111\cdots,
+\] \[
+\ell_3(x)=\min\{k\ge0:\sigma^k(x)\in K_0\},
+\qquad H_k=\sigma^{-k}(K_0).
+\] The sets \(H_k\) are nested, because \(\sigma(K_0)\subset K_0\), and \(|H_k|=2\cdot3^k\). For \(N\ge1\), set \[
+q_N^{(3)}\xi_x=
+\max\left\{0,1-\frac{\ell_3(x)}{N+1}\right\}\xi_x.
+                                                               \tag{4}
+\] Its top eigenspace is exactly \(\ell^2(K_0)\), and its next eigenspace is \(\ell^2(H_1\setminus K_0)\).
+
+For either depth function, prefixing a letter changes the depth by at most one. Consequently \[
+\|[q_n^{(2)},S_i]\|\le\frac1{n+1},\qquad
+\|[q_N^{(3)},S_i]\|\le\frac1{N+1}.                    \tag{5}
+\] The same bounds hold for adjoints. Both sequences converge strongly to one. Equations (3)--(5), followed by density of finite word polynomials, give quasicentrality for the corresponding represented Cuntz algebras. No quasidiagonal sequence of finite-rank projections is asserted.
+
+Choose \[
+N_n=(n+1)^3,\qquad \eta_n=\frac1{N_n+1},
+\] and let \[
+q_n=q_n^{(2)}\otimes q_{N_n}^{(3)},\qquad
+P_n=\operatorname{supp}(q_n).
+\] The matrix algebra \[
+F_n=B(P_n(\ell^2(\Omega_2)\otimes\ell^2(\Omega_3)))
+\] has dimension parameter \(2^n(2\cdot3^{N_n})\). Write \[
+E_n^0(a)=P_n\varpi(a)P_n,\qquad e_n=q_n|_{P_n}.
+\] Then \(E_n^0:A\to F_n\) is ucp and \(e_n\) is invertible in \(F_n\).
+
+\subsubsection{The cone model and its faithful expectation normalization}\hypertarget{the-cone-model-and-its-faithful-expectation-normalization}{}\label{the-cone-model-and-its-faithful-expectation-normalization}
+
+Define \[
+\psi_n^0(a)=e_n^{1/2}E_n^0(a)e_n^{1/2}.
+\] These are cpc. Global quasicentrality of \(q_n\) implies \[
+\|\psi_n^0(a)\psi_n^0(b)-\psi_n^0(ab)e_n\|\longrightarrow0,
+\qquad
+\|[e_n,\psi_n^0(a)]\|\longrightarrow0.                \tag{6}
+\] For example, the first difference is the compression of \[
+q_n^{1/2}\varpi(a)[q_n,\varpi(b)]q_n^{1/2}.
+\] Thus the sequence defines a cpc order-zero map \[
+\psi_\infty^0:A\to \prod_nF_n/\bigoplus_nF_n
+\] and an associated homomorphism \[
+\Theta_0:C_0((0,1])\otimes A\to
+               \prod_nF_n/\bigoplus_nF_n.             \tag{7}
+\]
+
+The spectrum of \(e_n\) contains the entire ternary grid \[
+\left\{1-\frac{k}{N_n+1}:0\le k\le N_n\right\},
+\] because the binary factor has a norm-one eigenvector. Therefore the class \([(e_n)]\) has spectrum \([0,1]\), also along every subsequence.
+
+The map (7) is faithful, along every subsequence. Here is a direct ideal argument. Every nonzero ideal of \(C_0((0,1],A)\), with \(A\) simple and unital, contains a nonzero scalar function \(f\otimes1\). Indeed, take a positive section nonzero at some point, use simplicity to make a finite sum of conjugates invertible at that point, retain a small neighbourhood where it is bounded below, and multiply by a scalar bump supported there. Functional calculus then puts a nonzero scalar section in the ideal. The scalar restriction of (7) is functional calculus on a positive contraction with spectrum \([0,1]\), so its kernel contains no such section. This proves faithfulness.
+
+Now apply the incoming-expectation lemma, \href{../cp-colour-constructions-and-obstructions/main.pdf\#nameddest=result-normalized-incoming-maps-can-be-faithful-conditional-expectations}{\emph{Normalized incoming maps can be faithful conditional expectations}}, to \(E_n^0\) on increasing finite packets. Choose the errors \(\epsilon_n\downarrow0\) as small as desired. It gives faithful ucp retractions \[
+E_n:A\to F_n,\qquad E_nj_n=\operatorname{id}_{F_n},
+\] with unital homomorphic sections \(j_n:F_n\to A\), such that \(E_n-E_n^0\) tends pointwise to zero. Require the packet to include the specific coefficient \(a\), its image \(\lambda(a)\), and the ternary generators used below. Define \[
+\psi_n(a)=e_n^{1/2}E_n(a)e_n^{1/2}.                    \tag{8}
+\] The unit \(e_n\) is unchanged exactly, and the sequence in (8) defines exactly the same map (7). Its normalized incoming maps are now faithful expectations with genuine homomorphic sections.
+
+\subsubsection{Positioning as genuine symmetric CP colours}\hypertarget{positioning-as-genuine-symmetric-cp-colours}{}\label{positioning-as-genuine-symmetric-cp-colours}
+
+Put \(D=A\otimes\mathcal O_\infty\), and use the fixed auxiliary \(h,z\) of the symmetric construction: \[
+\sigma(h)=[0,1],\qquad z=z^*=z^{-1},\qquad zhz=1-h.
+\] Let \(\mathcal C\) be the unitization of \(C_0((0,1])\otimes A\).
+
+Embed each \(F_n\) unitally in \(D\), writing the embeddings as \(\iota_n\). The map (7), followed by those embeddings, extends unitally to \[
+\widetilde\Theta:\mathcal C\to D_\infty.
+\] It is injective along every subsequence. The cone is an essential ideal of its unitization, so injectivity on the cone also gives injectivity of the unitized map.
+
+The map is full. If \(x\in\mathcal C_+\) is nonzero, take a positive matrix lift \(x_n\in F_n\) of its image in the matrix quotient. Faithfulness along every subsequence forces \[
+\|x_n\|\longrightarrow\|x\|>0.
+\] For large \(n\), a fixed positive spectral threshold gives a nonzero projection under \(\iota_n(x_n)\). In the simple purely infinite algebra \(D\), it contains a projection equivalent to the unit. Thus there are uniformly bounded \(w_n\in D\) with \[
+w_n^*\iota_n(x_n)w_n=1.
+\] The uniform bound depends only on the chosen threshold. Passing to the quotient proves fullness.
+
+The finite-dimensional commutant \(D\cap\iota_n(F_n)'\) contains a unital \(\mathcal O_2\), because the minimal corner is a \(K_0\)-trivial Kirchberg algebra. Choose such a copy at every coordinate. It gives a unital \(\mathcal O_2\) commuting with \(\widetilde\Theta(\mathcal C)\) in \(D_\infty\). Hence \(\widetilde\Theta\) factors through \[
+\mathcal C\otimes\mathcal O_2.
+\] This proves both its zero KK class and its strong \(\mathcal O_\infty\)-stability. The latter follows from the stable intermediate algebra and composition permanence.
+
+The canonical unital cone map \[
+\widetilde\Gamma:\mathcal C\to D_\infty,\qquad
+f\otimes a\longmapsto a\otimes f(h)
+\] with constant \(D\)-valued sequences is also nuclear, full, and strongly \(\mathcal O_\infty\)-stable. Its KK class is zero because it factors through the KK-contractible algebra \(D\).
+
+Gabe, *Classification of \(\mathcal O_\infty\)-stable C*-algebras*, \url{https://arxiv.org/pdf/1910.06504}, Theorem B, therefore gives unitary equivalence asymptotically, and hence approximately, between these two unital maps. Its target hypothesis is sigma-unitality, not separability; the unital target \(D_\infty\) satisfies it. The strong-stability and composition statements are also directly available in Gabe, \url{https://arxiv.org/pdf/1706.03690}, Proposition 3.18 and Lemma 3.20. These exact primary statements were reopened.
+
+Lift the quotient unitaries to coordinate unitaries on tails by polar decomposition, and diagonalize over an increasing dense packet. This gives actual unital embeddings \[
+\phi_n:F_n\to D
+\] with \[
+\|\phi_n\psi_n(a)-a\otimes h\|\longrightarrow0
+\quad(a\in A).                                         \tag{9}
+\] The incoming maps and their units have not changed in this positioning step.
+
+The two actual outgoing maps are \(\phi_n\) and \(\operatorname{Ad}(1\otimes z)\phi_n\), so they are cpc and order zero and use the same incoming map. Their sum approximates \(a\otimes1\). Standard \(\mathcal O_\infty\)-absorption isomorphisms \(D\to A\), chosen approximately inverse to the first-factor inclusion on growing packets, produce genuine symmetric CP approximations of \(\operatorname{id}_A\).
+
+Thus the matrix data below occur in actual first-colour range algebras, which are exactly the images of the full matrix algebras \(F_n\). There is no universal-source-only assertion.
+
+\subsubsection{The high cuts and the fixed coefficient}\hypertarget{the-high-cuts-and-the-fixed-coefficient}{}\label{the-high-cuts-and-the-fixed-coefficient}
+
+Let \(t_i=1_{\mathcal O_2}\otimes s_i^{(3)}\), \(1\le i\le3\), and define \[
+\lambda(x)=\sum_{i=1}^3 t_i x t_i^*.
+\] Let \[
+a=1_{\mathcal O_2}\otimes s_1^{(3)}s_1^{(3)*}.
+\] In the permutative model, \(a\) detects whether the first ternary symbol is \(1\), and \(\lambda(a)\) detects whether the second ternary symbol is \(1\).
+
+Set \[
+t_n=1-\frac{\eta_n}{2},\qquad
+f_n=\chi_{[t_n,1]}(e_n),\qquad
+g_n=\chi_{[t_n-\eta_n,1]}(e_n).
+\] The binary first gap \(1/(n+1)\) is larger than \(3\eta_n/2\). Therefore \[
+f_n=p_{\rm top}^{(2)}\otimes P_{K_0},\qquad
+g_n=p_{\rm top}^{(2)}\otimes P_{H_1},                  \tag{10}
+\] and their ranks are exactly two and six. Both spectral thresholds tend to one.
+
+Order the six ternary points of \(H_1\) as \[
+x_*,\ y_*,\ 3111\cdots,\ 
+12111\cdots,\ 22111\cdots,\ 32111\cdots.
+\] The source points \(K_0\) are the first two. On those two points, the coefficient \(a\) has values \(1,0\). On the six target points, \(\lambda(a)\) has values \(1,1,1,0,0,0\). Thus the exact compressed coefficient profiles are precisely the \(M_6\) profiles in the opening calculation.
+
+Prefixing by \(i\) maps the two source points bijectively to the \(i\)-th and \((i+3)\)-rd target points. The resulting three actual matrix partial isometries satisfy (1). After replacement of \(E_n^0\) by \(E_n\), they still have the same exact initial and final projections, and their coefficient covariance error is at most \(2\epsilon_n\).
+
+On the other hand, let \(W_{n,1},W_{n,2}\) be any two matrix partial isometries from \(f_n\) with orthogonal ranges in \(g_n-f_n\). Write \[
+P_n^{\rm coeff}=f_nE_n(a)f_n,\qquad
+Q_n^{\rm coeff}=(g_n-f_n)E_n(\lambda(a))(g_n-f_n).
+\] The original matrices in (2) are within \(\epsilon_n\) of these two positive contractions. Consequently \[
+\boxed{\quad
+\max_i
+\|Q_n^{\rm coeff}W_{n,i}-W_{n,i}P_n^{\rm coeff}\|
+\ge\frac1{\sqrt2}-2\epsilon_n.
+\quad}                                                   \tag{11}
+\] This holds for every possible choice of the two shell partial isometries in the finite colour.
+
+Conjugating by the actual supporting-unitary identification between \(j_n(F_n)\) and \(\phi_n(F_n)\) preserves (11). Thus it is exactly an obstruction to the proposed coefficient-preserving finite-colour cancellation, in the notation of the expectation-dilation source.
+
+\subsubsection{The buffer regime is a genuine limitation}\hypertarget{the-buffer-regime-is-a-genuine-limitation}{}\label{the-buffer-regime-is-a-genuine-limitation}
+
+The shell thickness in this example is \(\eta_n=1/(N_n+1)\), one ternary depth step. The input weighted commutator for the ternary shift has size of that order, while the binary depth error has the much larger scale \(1/(n+1)\). The theorem does not assert that the total CP error is \(o(\eta_n^2)\). It does not meet the small-error hypotheses used to construct controlled flag rows at those same two cuts.
+
+The exact finite prefix rows and the coefficient shortage remain valid without those hypotheses. They show that a scalar rank argument, even when supplemented by an actual cutoff correspondence and faithful normalized input, is not enough for arbitrary prescribed shells.
+
+A wider shell can change the coefficient multiplicities. Already including a further ternary level removes the simple rank shortage for this particular diagonal coefficient. Hence (11) must not be presented as a counterexample to shell transport at every admissible width, or as an obstruction to choosing a different Cuntz row adapted to the coefficient packet.
+
+The constructive problem remains to obtain a suitable lower-shell correspondence with the actual finite coefficient packet at a buffer large enough for the controlled estimates. Its source and target coefficient actions must be tracked, rather than identified by their scalar dimensions.
+
+\section{A trace-localized obstruction to a scalar-threshold cone model}\hypertarget{result-a-trace-localized-obstruction-to-a-scalar-threshold-cone-model}{}\label{result-a-trace-localized-obstruction-to-a-scalar-threshold-cone-model}
+
+\textbf{Scope.} Trace-localized positive-tail cube obstruction disproves reconstruction from minimum affine trace and one scalar kernel threshold; retains one fixed thin-group element and exact small-support control.
+
+This is a concrete consequence in the positive-coordinate-tail cube system. It shows that the nonconstant affine directions cannot be reconstructed by comparing their minimum with the scalar one-sided cost of a trace-kernel element.
+
+Use the notation H, M, J, K and nu from \href{../../../notes/torsion-and-multipliers/canonical_multiplier_group/main.pdf\#nameddest=lem:affine-section}{the affine-section lemma in \emph{The abstract multiplier \(K_0\) group}} and \href{../../../notes/explicit-comparison-models/constant_rank_cu_completion/main.pdf\#nameddest=prop:cost}{the one-sided-cost proposition in \emph{A one-sided completion for constant-rank Cuntz classes}}. Thus M is the monoid of soft thin classes, J:Aff(T(A))\ensuremath{\text{\symbolfont\char"2192}}H is the canonical affine section, and
+
+\begin{verbatim}
+nu(k)=inf{r>0:b(r)+k belongs to M}       (k in K).
+\end{verbatim}
+
+We prove that there are k in K and strictly positive finite continuous affine F such that
+
+\begin{verbatim}
+J(F)+k belongs to M,       min F<nu(k).
+\end{verbatim}
+
+In fact the ratio nu(k)/min F can be made arbitrarily large while the lower bound on nu(k) is kept fixed at one chosen stage. This is incompatible with the rule J(F)+k\ensuremath{\text{\symbolfont\char"2208}}M iff min F\textgreater nu(k). It is not a claim that all possible pointwise or nonlinear cost-profile models fail.
+
+\subsubsection{The fixed stage and its limiting point measure}\hypertarget{the-fixed-stage-and-its-limiting-point-measure}{}\label{the-fixed-stage-and-its-limiting-point-measure}
+
+Fix a stage
+
+\begin{verbatim}
+A\_i=M\_\((r_i)\)\((C(X_i))\),       X\_i=[0,1]^\((6C_i)\),       r\_i≥4,
+\end{verbatim}
+
+of the audited Toms cube system. Let \(M_{(i,j)}\) be the total multiplicity of the map from stage i to j, and \(C_{(i,j)}\) the number of independent pure coordinate branches. Each such branch occurs once. Put
+
+\begin{verbatim}
+eta\_i=lim\_(j→infinity) C\_(i,j)/M\_(i,j)>0.
+\end{verbatim}
+
+Then \(r_{j}\)=\(r_{i}\) \(M_{(i,j)}\), and \(C_{(i,j)}\)/\(M_{(i,j)}\) decreases to \(eta_{i}\).
+
+At stage j, collect the constant eigenvalue branches from \(X_{j}\) to \(X_{i}\) into the finite measure
+
+\begin{verbatim}
+mu\_(i,j)=(1/M\_(i,j)) sum\_(constant branches lambda) delta\_(lambda).
+\end{verbatim}
+
+The measure \(mu_{(i,j)}\) is increasing in j. Indeed, once a branch has become constant, every later coordinate or point-evaluation branch repeats it with the full later multiplicity, so its normalized weight remains unchanged; newly constant branches only add positive mass. Its total mass is 1-\(C_{(i,j)}\)/\(M_{(i,j)}\). Hence it increases to a finite atomic Borel measure \(mu_{i}\) of total mass 1-\(eta_{i}\). In particular \(mu_{(i,j)}\)\ensuremath{\text{\symbolfont\char"2264}}\(mu_{i}\) for all j.
+
+For every y in \(X_{i}\) there is a trace \(tau_{y}\) on A whose restriction to \(A_{i}\) has normalized rank functional
+
+\begin{verbatim}
+d\_\((tau_y)\)(a)=r\_i^(-1) [eta\_i rank(a(y))
+                       + integral rank(a(z)) dmu\_i(z)].
+\end{verbatim}
+
+To construct it, at stage j put every active \(X_{i}\) coordinate equal to y and choose arbitrary fixed values on unused coordinates. The normalized fiber trace on \(A_{j}\) restricts to the measure
+
+\begin{verbatim}
+(C\_(i,j)/M\_(i,j)) delta\_y+mu\_(i,j)
+\end{verbatim}
+
+at stage i. Extend it to a state on A. A weak-star cluster point along j is tracial on every fixed earlier stage and hence on A, and has the stated restriction. This uses state extensions, not an unproved surjectivity assertion about restriction of trace spaces.
+
+\subsubsection{A small support with a fixed comparison cost}\hypertarget{a-small-support-with-a-fixed-comparison-cost}{}\label{a-small-support-with-a-fixed-comparison-cost}
+
+Set
+
+\begin{verbatim}
+delta=eta\_i/\((4r_i)\)>0.
+\end{verbatim}
+
+The measure \(mu_{i}\) has at most countably many atoms. Choose a non-atom \(y_{*}\) in the interior of \(X_{i}\). An arbitrarily small Euclidean ball B about \(y_{*}\) has arbitrarily small \(\mu\)\textsubscript{\(i\)}-mass. Choose B with closure in the interior and \(mu_{i}\)(B)\textless eta\_i/8. Later we can impose any smaller positive mass bound instead.
+
+Embed a standard two-sphere Y in B. Choose a tubular open neighborhood U of Y with closure in B and a retraction U\ensuremath{\text{\symbolfont\char"2192}}Y. Let L be the pullback to U of the Hopf line over Y=S². It embeds into the trivial rank-two bundle. Choose a continuous scalar h:\(X_{i}\)\ensuremath{\text{\symbolfont\char"2192}}{[}0,1{]} which is one on Y, is positive exactly on U, and vanishes outside U. With \(p_{L}\) the line projection on U, define positive elements, extended by zero outside U,
+
+\begin{verbatim}
+a\_L=h p\_L,       a\_0=h e\_11.
+\end{verbatim}
+
+They lie in \(A_{i}\) after using a fixed rank-two matrix corner. Their rank functions at every fiber agree. Their rank-retract images agree, and the image of {[}\(a_{L}\){]} under the canonical rank section is {[}\(a_{0}\){]}. The latter is soft: an inside trace and an outside trace have rank values differing by eta\_i/r\_i, whereas every compact class in this cube algebra has constant rank on all traces.
+
+We claim
+
+\begin{verbatim}
+[a\_0] is not below [a\_L]+beta\_delta.
+\end{verbatim}
+
+The proof is the elementary replicated Euler-class obstruction with a uniform cutoff. Since the sets \{0\textless h\ensuremath{\text{\symbolfont\char"2264}}epsilon\} decrease to the empty set as epsilon decreases to zero, choose 0\textless epsilon\textless1/2 such that
+
+\begin{verbatim}
+mu\_i({0<h≤epsilon})<eta\_i/4.
+\end{verbatim}
+
+If the asserted comparison held, compact containment of a smaller source cutoff, followed by \(\beta\)\textsubscript{\(\delta\)}=\(\operatorname{sup}_{(s< delta)}\) su and the Cu inductive-limit comparison property, would give some scalar s in the stage rank group with s\textless delta and some sufficiently late stage j such that the image of \((a_0-epsilon)\)\ensuremath{_{+}} is Cuntz below the direct sum of the image of \(a_{L}\) and a constant projection of rank s \(r_{j}\). One may first use epsilon/2 in the limit and then epsilon for the finite-stage comparison, so that the prescribed cutoff remains fixed.
+
+Restrict to the product core
+
+\begin{verbatim}
+Y^(C\_(i,j)) subset X\_j,
+\end{verbatim}
+
+placing Y in every active old coordinate and fixing unused coordinates. On this core the source support is trivial of rank \(C_{(i,j)}\)+B\textsubscript{\(\epsilon\)}, where B\textsubscript{\(\epsilon\)} counts constant branches at which h\textgreater epsilon. The target support is
+
+\begin{verbatim}
+\(\bigoplus\)\_(v=1)^(C\_(i,j)) L\_v
+   \(\bigoplus\) theta^\((B+s r_j)\),
+\end{verbatim}
+
+where B counts constant branches at which h\textgreater0. All nonzero eigenvalues on this fixed finite-stage core are bounded away from zero, so Cuntz comparison is actual comparison of these support projections and gives a bundle complement Q. Its rank is
+
+\begin{verbatim}
+rank Q=s r\_j+B-B\_epsilon.
+\end{verbatim}
+
+Because the source bundle is trivial, its Chern classes do not change those of the complement. If \(h_{v}\) is the degree-two generator from the v-th sphere, then
+
+\begin{verbatim}
+c\_(C\_(i,j))(Q)=product\_v h\_v≠0
+\end{verbatim}
+
+in integral cohomology. Consequently rank Q\ensuremath{\text{\symbolfont\char"2265}}\(C_{(i,j)}\).
+
+On the other hand,
+
+\begin{verbatim}
+\((B-B_epsilon)\)/r\_j
+   =mu\_(i,j)({0<h≤epsilon})/r\_i
+   <eta\_i/\((4r_i)\),
+\end{verbatim}
+
+and s\textless delta=\(eta_{i}\)/\((4r_i)\). Therefore
+
+\begin{verbatim}
+rank Q/r\_j<eta\_i/\((2r_i)\)
+   <eta\_i/r\_i≤C\_(i,j)/r\_j,
+\end{verbatim}
+
+a contradiction. The estimate includes all point-evaluation blocks and is uniform in the comparison stage. It uses the target's top Chern class, so there is no sign or inverse-Chern ambiguity in this direction of comparison.
+
+\subsubsection{Passing the fixed obstruction to a thin class}\hypertarget{passing-the-fixed-obstruction-to-a-thin-class}{}\label{passing-the-fixed-obstruction-to-a-thin-class}
+
+Choose \(y_{0}\) outside B. The trace \(\tau\)\textsubscript{\((y_0)\)} constructed above satisfies
+
+\begin{verbatim}
+d\_\((tau_(y_0))\)\((a_L)\)=mu\_i(U)/r\_i
+   <eta\_i/\((8r_i)\)=delta/2.
+\end{verbatim}
+
+Choose a rapidly increasing sequence of soft thin classes \(x_{n}\) with supremum {[}\(a_{L}\){]}, and let \(F_{n}\)=hat \(x_{n}\).~Each \(F_{n}\) is finite continuous and strictly positive. The canonical section preserves increasing suprema, so
+
+\begin{verbatim}
+sup\_n j\((F_n)\)=[a\_0].
+\end{verbatim}
+
+If j\((F_n)\)\ensuremath{\text{\symbolfont\char"2264}}x\textsubscript{\(n\)}+\(\beta\)\textsubscript{\(\delta\)} held for every n, taking suprema would contradict the established comparison obstruction. Thus for some n,
+
+\begin{verbatim}
+j\((F_n)\) is not below x\_n+beta\_delta.
+\end{verbatim}
+
+Put F=\(F_{n}\) and k={[}\(x_{n}\){]}-J(F) in H. Then k belongs to K and J(F)+k=\(x_{n}\) belongs to M. Moreover nu(k)\textgreater delta. Indeed, if nu(k)\ensuremath{\text{\symbolfont\char"2264}}delta, then for every epsilon\textgreater0 the element b(delta+epsilon)+k belongs to M. This gives
+
+\begin{verbatim}
+j(F)≤x\_n+beta\_delta+beta\_epsilon.
+\end{verbatim}
+
+Scalar-limit cancellation, or the established closed ambient-order formula for thin classes, gives j(F)\ensuremath{\text{\symbolfont\char"2264}}x\textsubscript{\(n\)}+\(\beta\)\textsubscript{\(\delta\)}, the forbidden comparison.
+
+Finally,
+
+\begin{verbatim}
+min F≤F\((tau_(y_0))\)≤d\_\((tau_(y_0))\)\((a_L)\)<delta/2<nu(k).
+\end{verbatim}
+
+This proves the claimed obstruction. By choosing \(mu_{i}\)(B) arbitrarily small at the start, while keeping the same stage and the same delta, one obtains an arbitrarily large ratio nu(k)/min F.
+
+\subsubsection{Interpretation and exact scope}\hypertarget{interpretation-and-exact-scope}{}\label{interpretation-and-exact-scope}
+
+The scalar kernel cost nu detects a genuine stable bundle obstruction, while the rank of the same positive thin class can be arbitrarily small at a surviving trace outside its supporting ball. Thus the positive cone is sensitive to where the affine rank is available, not only to its minimum and a global scalar cost. This is a direct obstruction to a scalar-threshold or simple additive product model for the full cone.
+
+The proof uses only the independently established thin sup-density, the canonical rank section, positive coordinate tail, the elementary Hopf-line Chern class, and finite-stage reflection of a compact cutoff comparison. It does not use hypothetical cancellation of soft elements other than the established thin-summand cancellation, and it does not infer the obstruction merely from traces. It leaves open a more refined presentation by trace-dependent cost profiles or rounded ideals retaining this geometry.
+
+\section{Appended multiplier exhaustion and the remaining literal quotient gate}\hypertarget{result-appended-multiplier-exhaustion-and-the-remaining-literal-quotient-gate}{}\label{result-appended-multiplier-exhaustion-and-the-remaining-literal-quotient-gate}
+
+This checkpoint distinguishes a completed negative chain ansatz, a stronger genuine formal counterexample, and an inconclusive test of the actual first factorial append. No permanence statement is made.
+
+\subsubsection{The complete degree-eight multiplier ansatz is excluded}\hypertarget{the-complete-degree-eight-multiplier-ansatz-is-excluded}{}\label{the-complete-degree-eight-multiplier-ansatz-is-excluded}
+
+Let \(B_{10}\) be the retained positive Singer two-chain of total degree eighteen for the \((4,10)\) enlarged-primary cycle. Its exact source is \href{../../../verification/additional-inputs/POSITIVE_SINGER_TWO_CHAIN_4_10_ENLARGED_PRIMARY.json}{\nolinkurl{POSITIVE_SINGER_TWO_CHAIN_4_10_ENLARGED_PRIMARY.json}}, SHA256 \texttt{\safeseqsplit{93c2801ae522725f569ae0e2611c9aa94ec33bc32001e6c7d01a4a2c753c10c5}}. The proposed appended-eight ansatz consists of all chains \[
+P B_{10},\qquad
+P\in\operatorname{span}_{\mathbb F_2}
+\{c_0^a c_1^b w^e t^f:
+b,e,f\geq0,\ 2a+b\geq0,\ 3a+2b+e+f=8\}.
+\tag{1}
+\] This is a 111-dimensional multiplier space, with the source primitive fixed. All products lie in the actual positive Singer complex.
+
+The direct whole-space run retained in \href{../../../verification/additional-inputs/COMPLETE_DEGREE_EIGHT_SINGER_MULTIPLIER_SPACE.json}{\nolinkurl{COMPLETE_DEGREE_EIGHT_SINGER_MULTIPLIER_SPACE.json}}, SHA256 \texttt{\safeseqsplit{da012aad9e6543e2d533b4d7f2250451f0bd932d710a3965cb007c9df1bdfa6c}}, stopped at its declared 170-second internal budget after 104 candidates. Those 104 boundaries were independent and did not span the target. That partial run alone proves no conclusion about all 111 candidates.
+
+The complete exclusion instead follows through the genuine Steenrod quotient \(w=t=0\). Every multiplier in (1) with \(e+f>0\) vanishes. The only surviving multipliers are \[
+c_0^{-8}c_1^{16},\ c_0^{-6}c_1^{13},\
+c_0^{-4}c_1^{10},\ c_0^{-2}c_1^7,\ c_1^4,\ c_0^2c_1.
+\tag{2}
+\] The quotient coefficient module has limits \(x^6=y^{10}=z^{21}=0\) and Thom class \[
+Sq(U)=(1+x)^{-4}(1+y)^{-6}(1+z)^{-11}U.
+\tag{3}
+\]
+
+Define a linear functional on its Singer one-chains by adding the coefficients of \[
+u^0y^7z^{18}U,\quad
+u^2y^4z^{19}U,\quad
+u^3y^3z^{19}U,\quad
+u^4y^4z^{17}U,\quad
+u^8x^2y^5z^{10}U.
+\tag{4}
+\] The six boundary vectors from (2), restricted to these five coordinates, are the rows of \[
+\begin{pmatrix}
+1&0&0&1&0\\
+0&1&0&1&0\\
+0&1&0&1&0\\
+0&0&1&0&1\\
+0&0&0&1&1\\
+0&0&0&0&0
+\end{pmatrix}.
+\tag{5}
+\] Every row sum is zero. The actual restricted primary has coordinate row \((0,0,0,0,1)\). Consequently no multiplier (1) has the required boundary.
+
+The exact six-vector quotient report is \href{../../../verification/additional-inputs/DEGREE_EIGHT_SINGER_MULTIPLIER_RESTRICTION.json}{\nolinkurl{DEGREE_EIGHT_SINGER_MULTIPLIER_RESTRICTION.json}}, SHA256 \texttt{\safeseqsplit{e651bd3c1069a70fb93a0b762c906f47e83e453fa81fc1839bb6af736bc9d401}}. The independent five-coordinate verification is \href{../../../verification/additional-inputs/DEGREE_EIGHT_MULTIPLIER_FIVE_COORDINATE_OBSTRUCTION.json}{\nolinkurl{DEGREE_EIGHT_MULTIPLIER_FIVE_COORDINATE_OBSTRUCTION.json}}, SHA256 \texttt{\safeseqsplit{a55d18596f43795d8c2255b0e41d1ffe9d5dd5861b13be014cefe53799b0c614}}. The latter imports no module-action or extension engine: it uses the exact Singer differential and the coefficient formula \[
+[x^{i+A}y^{j+B}z^{k+C}]Sq^{A+B+C}(x^iy^jz^kU)
+=\binom{i-4}{A}\binom{j-6}{B}\binom{k-11}{C}\pmod2.
+\tag{6}
+\]
+
+\subsubsection{A stronger formal obstruction makes every appended-eight primitive impossible}\hypertarget{a-stronger-formal-obstruction-makes-every-appended-eight-primitive-impossible}{}\label{a-stronger-formal-obstruction-makes-every-appended-eight-primitive-impossible}
+
+The subsequent complete first-functional test in the same small quotient found a nonzero enlarged primary. It is therefore not merely the choice of multiplier in (1) that fails. A positive Singer two-chain with the asserted full boundary cannot exist for this example, because the retained actual first-extension witness evaluates that boundary to one and annihilates all Adem boundaries.
+
+The conceptual proof is \href{../geometric-comparison-methods/main.pdf\#nameddest=result-a-projective-thom-cell-witness-against-residue-pattern-primary-vanishing}{\emph{A projective Thom-cell witness against residue-pattern primary vanishing}}. It proves the stronger family of counterexamples \((4,b,b-2)\) for every even \(b\geq4\), by projection onto the \(y^5\) coefficient and the next real-projective Thom cell. Its \(b=10\) witness has only three nonzero power-square coefficients. The independent replay \href{../../../verification/additional-inputs/PROJECTIVE_CELL_WITNESS_INDEPENDENT_REPLAY.json}{\nolinkurl{PROJECTIVE_CELL_WITNESS_INDEPENDENT_REPLAY.json}}, SHA256 \texttt{\safeseqsplit{e8635a001c7a506f28405154af9cf44f68b3e428a848b15f7886cfe75fb3f3f8}}, imports no extension engine and checks 1,029 Thom Adem identities, the Steenrod-linear projection, the exact three coefficients, and the full Wu polynomial identity.
+
+This closes the proposed universal appended-eight transport of the old primary boundary. No expansion to more old-variable multipliers can repair a boundary that is formally nonzero. It does not obstruct a size-dependent construction for the actual factorial sequence, whose first appended multiplicity is ninety-six.
+
+\subsubsection{The prescribed actual-factorial quotient is inconclusive}\hypertarget{the-prescribed-actual-factorial-quotient-is-inconclusive}{}\label{the-prescribed-actual-factorial-quotient-is-inconclusive}
+
+For the actual first appended tuple \((4,18,96)\), enlarged at four, set the multiplicity-eighteen variable and the auxiliary variable equal to zero, retaining \(x,y,w\). The halved top degree is 122. The actual quotient is \[
+Q_{96}=\mathbb F_2[x,y,w]/(x^6,y^{10},w^{193})U,
+\qquad
+Sq(U)=(1+x)^{-4}(1+y)^{-6}(1+w)^{-97}U.
+\tag{7}
+\] The restricted primary coefficient is \[
+(1+x^2)(y+y^2+y^3+y^5)V_{192}(w).
+\tag{8}
+\] The bounded complete first-functional computation in this quotient completed in 7.05 seconds, with approximately 147.4 MiB peak resident memory. It used 6,960 coefficient monomials, 420 power-square variables, constraint rank 360, and gauge rank 60. Thus its first-extension group at the required top degree is zero, and (8) is identically zero there. The explicit zero Adem certificate is retained in \href{../../../verification/additional-inputs/LITERAL_APPENDED_96_PRIMARY_SMALL_QUOTIENT.json}{\nolinkurl{LITERAL_APPENDED_96_PRIMARY_SMALL_QUOTIENT.json}}, SHA256 \texttt{\safeseqsplit{27d843e4107991d869aceb75994a0270334d2c0fe0dcec9eeeed7b3e0fa6f306}}.
+
+Vanishing after this quotient is inconclusive for the original five-variable literal module. In particular it neither transports the earlier finite certificate nor settles the first factorial append. The previously suggested quotient killing the new factor instead has no first power-square input in the relevant degree and cannot detect this stage by degree reasons. These two literal quotients must not be conflated with the detecting quotient for \((4,10,8)\).
+
+The remaining chain question must use the actual size hierarchy or the full appended-factor structure. The universal residue-only route has been disproved at the formal level. The separate actual \(tmf\)-orientation comparison and its residual negative-one projective factors remain separate from this first-extension calculation.
+
+\section{Binary extraction and a bounded one-parameter dimension-drop obstruction}\hypertarget{result-binary-extraction-and-a-bounded-one-parameter-dimension-drop-obstruction}{}\label{result-binary-extraction-and-a-bounded-one-parameter-dimension-drop-obstruction}
+
+\textbf{Scope.} Binary extraction of group-like series and a bounded one-interior-parameter dimension-drop obstruction; no arbitrary-rank obstruction or Jiang--Su nonembedding conclusion.
+
+This note gives a formal algebraic extension of the odd-endpoint obstruction. It does not treat arbitrary-rank dimension-drop representations with many interior parameters, and it does not establish or exclude a Jiang--Su embedding into the inductive-limit corner.
+
+\subsubsection{A group-like series with a binomial factor}\hypertarget{a-group-like-series-with-a-binomial-factor}{}\label{a-group-like-series-with-a-binomial-factor}
+
+Let \(R\) be a commutative algebra over \(\mathbb F_2\). A formal series
+
+\[
+C(t)=\sum_{n\geq0}c_nt^n,\qquad c_0=1,
+\]
+
+is called group-like if \(C(t+s)=C(t)C(s)\). Equivalently,
+
+\[
+c_ic_j=\binom{i+j}{i}c_{i+j}.
+\]
+
+Suppose
+
+\[
+C(t)=D(t)(1+zt)^q,
+\qquad D(0)=1,\quad \deg D\leq a,\quad q\in\mathbb N_0.
+\]
+
+If \(r\geq0\) satisfies \(2^r>a\), then
+
+\[
+c_{2^{r+2}-1}=0.
+\tag{1}
+\]
+
+Here neither reducedness of \(R\) nor nilpotence of \(z\) is assumed.
+
+\paragraph{The binary step}\hypertarget{the-binary-step}{}\label{the-binary-step}
+
+Write \(c=c_1\), and write
+
+\[
+D(t)=A(t^2)+tB(t^2).
+\]
+
+The group-like identities give \(c^2=0\) and \(c_{2n+1}=c c_{2n}\). Consequently the even and odd coefficient series satisfy \(C_{\rm odd}=c C_{\rm even}\). If \(q=2\ell\), direct expansion gives
+
+\[
+C_{\rm even}(s)=A(s)(1+z^2s)^\ell.
+\tag{2}
+\]
+
+If \(q=2\ell+1\), direct expansion instead gives
+
+\[
+C_{\rm even}(s)=(A(s)+zsB(s))(1+z^2s)^\ell,
+\]
+
+\[
+C_{\rm odd}(s)=(B(s)+zA(s))(1+z^2s)^\ell.
+\]
+
+The factor with constant term one may be cancelled in the formal power-series ring. Thus
+
+\[
+(1+czs)B(s)=(c+z)A(s).
+\]
+
+Since \(c^2=0\), the inverse of \(1+czs\) is itself. Substitution yields
+
+\[
+C_{\rm even}(s)=A(s)(1+czs)(1+z^2s)^{\ell+1}.
+\tag{3}
+\]
+
+Equations (2) and (3) imply the uniform identity
+
+\[
+c C_{\rm even}(s)=c A(s)(1+z^2s)^{\lceil q/2\rceil}.
+\tag{4}
+\]
+
+The even series of a group-like series is group-like: this is the congruence \(\binom{2i+2j}{2i}\equiv\binom{i+j}{i}\pmod2\).
+
+\paragraph{Iteration with annihilator quotients}\hypertarget{iteration-with-annihilator-quotients}{}\label{iteration-with-annihilator-quotients}
+
+Put
+
+\[
+P_j=\prod_{i=0}^{j-1}c_{2^i}=c_{2^j-1},\qquad P_0=1,
+\]
+
+and consider the quotient ring \(R_j=R/\operatorname{Ann}(P_j)\). If \(P_j=0\), the desired conclusion is immediate, so the zero quotient creates no exception. The inclusions of annihilators give natural quotient maps \(R_j\to R_{j+1}\).
+
+Inductively, the group-like series
+
+\[
+C_j(t)=\sum_{n\geq0}c_{2^j n}t^n
+\]
+
+has, in \(R_j[[t]]\), the expression
+
+\[
+C_j(t)=D_j(t)(1+z^{2^j}t)^{\lceil q/2^j\rceil},
+\qquad D_j(t)=\sum_{n\geq0}d_{2^j n}t^n,
+\tag{5}
+\]
+
+where \(D(t)=\sum d_nt^n\). Indeed, multiplying the binary step by \(P_j\) and then by \(c_{2^j}\) kills precisely the new error in passing to \(R_{j+1}\). The ceiling recurrence is \(\lceil\lceil q/2^j\rceil/2\rceil=\lceil q/2^{j+1}\rceil\).
+
+When \(2^r>a\), equation (5) becomes \(C_r(t)=(1+Zt)^Q\) in \(R_r[[t]]\). Every group-like pure binomial series has zero coefficient in degree three. If \(Q\) is even, its coefficient in degree one is zero, so its coefficient in degree three equals \(h_1h_2=0\). If \(Q\) is odd, \(h_1=Z\), the group-like identity gives \(Z^2=0\), and \(h_3=\binom Q3Z^3=0\). Therefore
+
+\[
+P_r c_{3\cdot2^r}=0.
+\]
+
+The binary supports of \(2^r-1\) and \(3\cdot2^r\) are disjoint, so the group-like multiplication identity identifies this product with \(c_{2^{r+2}-1}\). This proves (1).
+
+The conclusion is an isolated coefficient vanishing, not a degree bound on \(C\). Group-like binomial factors can have nonzero coefficients at arbitrarily large powers of two even when \(D\) has very small degree.
+
+\subsubsection{Application to a one-interior-parameter representation}\hypertarget{application-to-a-one-interior-parameter-representation}{}\label{application-to-a-one-interior-parameter-representation}
+
+Let \(q\geq3\) be odd and \(0\leq a<q\), and set \(N=2q+2a\). A representation of \(I_{2,q}\) on an \(N\)-dimensional space has exactly the following multiplicity patterns: endpoint multiplicities \((q+a,0)\), endpoint multiplicities \((a,2)\), or one interior irreducible together with \(a\) copies of the two-dimensional endpoint representation. These are the solutions of
+
+\[
+2a_0+qb_0+2qk=N
+\]
+
+in nonnegative integers, since \(k\leq1\) and \(b_0\) is even. Thus a bundle action determines a continuous parameter \(t:X\to[0,1]\). On the open cover \(U=\{t<1\}\), \(V=\{t>0\}\), the total bundle has local decompositions
+
+\[
+E|_U=2H,\qquad E|_V=2F+qG,
+\qquad \operatorname{rank}F=a,\quad\operatorname{rank}G=2.
+\tag{6}
+\]
+
+These decompositions come from the endpoint restrictions of the dimension-drop algebra on the two truncated intervals. No global decomposition of \(E\), \(F\), or \(G\) is asserted.
+
+Take \(X=(\mathbb{RP}^2)^C\), \(C\leq N\), and
+
+\[
+E=\theta^{N-C}\oplus\bigoplus_{i=1}^C L_i,
+\]
+
+where each \(L_i\) is the complexification of the real tautological line from the indicated coordinate. Its mod-two total Chern series is
+
+\[
+E(T)=\prod_{i=1}^C(1+h_iT)=\sum e_nT^n,
+\qquad h_i^2=0.
+\]
+
+It is group-like, and \(e_j\ne0\) whenever \(0\leq j\leq C\).
+
+On \(V\), write \(A(T)=c(F;T)\), \(y=c_1(G)\bmod2\), and \(z=c_2(G)\bmod2\). Formula (6) gives
+
+\[
+E(T)=A(T)^2(1+yT+zT^2)^q.
+\]
+
+The global group-like identity gives \(E'(T)=e_1E(T)\), and \(e_1|_V=y\). Differentiating the displayed local expression and cancelling the formal unit \(A(T)^2(1+yT+zT^2)^{q-1}\) gives
+
+\[
+y=y(1+yT+zT^2),
+\]
+
+so \(y^2=yz=0\). It follows that the even coefficient series is
+
+\[
+\sum_{n\geq0}e_{2n}|_V s^n
+=D(s)(1+zs)^q,
+\qquad D(s)=\sum_{i=0}^{a}c_i(F)^2s^i.
+\]
+
+This even series is group-like. Applying (1) gives
+
+\[
+e_{2^{r+3}-2}|_V=0
+\quad\text{whenever }2^r>a.
+\]
+
+Meanwhile \(e_1|_U=0\), because \(E|_U=2H\). The relative cup-product argument for the open cover gives
+
+\[
+e_1e_{2^{r+3}-2}=e_{2^{r+3}-1}=0.
+\]
+
+This contradicts \(C\geq2^{r+3}-1\). Therefore no such action exists in that range.
+
+For \(a=1\), the previously audited direct computation gives the sharper bound \(C\leq6\). The new argument's purpose is its uniform bound in the odd endpoint \(q\) for every fixed remainder \(a\); it is not an improvement of the rank-eight constant. For multiple interior parameters, no analogous uniform bound has been proved.
+
+\section{Boundary of the universal-valued-group approach}\hypertarget{result-boundary-of-the-universal-valued-group-approach}{}\label{result-boundary-of-the-universal-valued-group-approach}
+
+\subsubsection{What is now proved}\hypertarget{what-is-now-proved}{}\label{what-is-now-proved}
+
+For the canonical thin trace kernel K, the symmetric-root theorem gives \[
+\ell(k)=n\inf_{nh=k}\ell(h),\qquad
+\operatorname{dist}(k,K[n])=\ell(nk)/n.
+\] The stable gauge vanishes on K. Hence each fixed primary torsion subgroup is dense. Every element of H lies on a Lipschitz one-parameter subgroup, every finite-order kernel element lies on a compact circle, and K contains a dense increasing union of finite-dimensional compact tori with unbounded dimensions. These results are proved in \href{../../../notes/roots-and-thin-classes/symmetric_root_lifting/main.pdf}{\emph{Symmetric root lifting in the thin Cuntz group Exact metric quotients and prescribed thin Jiang--Su rays}}, now frozen at eight pages.
+
+They verify the dense-torsion condition (G3) in Niemiec, *Universal valued Abelian groups*, Theorem1.1, but do not verify (G2). The primary text is \url{https://arxiv.org/pdf/1103.1623}. Theorem1.1, Theorem3.8 and Proposition3.9 require extension of an arbitrary prescribed finite valued-group embedding with almost preserved values. Group divisibility, small controlled roots, a dense union of tori, and finite interpolation alone do not supply this extension.
+
+A concrete necessary test is whether, for each fixed prime p, \[
+\sup\{\ell(k):k\in K[p]\}=R,
+\] where R is the comparison radius. A universal valued group of diameter R approximately contains the order-p group with all nonzero values R. The proved root-distance formula and known cyclic constructions only give the lower bound \((1-1/p)R\) in the fixed cube target, while R is the general upper bound. No equality or strict inequality is established here.
+
+\subsubsection{A failed simultaneous-root route}\hypertarget{a-failed-simultaneous-root-route}{}\label{a-failed-simultaneous-root-route}
+
+The tempting strengthening that finitely many strictly compatible lower and upper order bounds can be imposed on one prescribed root is false. Let 0\ensuremath{\text{\symbolfont\char"2260}}k\ensuremath{\text{\symbolfont\char"2208}}H{[}n{]}, define ν(k)=inf\{r:b(r)+k is positive\}, and choose nε\textless ν(k). Set a1=\ensuremath{\text{\symbolfont\char"2212}}bε,a2=k\ensuremath{\text{\symbolfont\char"2212}}bε,h=0,B=bR with R\textgreater ell(k)+1. All cross inequalities \(a_{i}\)\textless B and scaled inequalities n \(a_{i}\)\textless h\textless nB have a common positive scalar buffer. Yet a root nv=0 above both lowers would make P=bε+v and Q=bε+v\ensuremath{\text{\symbolfont\char"2212}}k positive, hence P+(n\ensuremath{\text{\symbolfont\char"2212}}1)Q=b(nε)+k positive, contradiction. Relaxing the two lower bounds by δ requires δ\ensuremath{\text{\symbolfont\char"2265}}ν(k)/n\ensuremath{\text{\symbolfont\char"2212}}ε\textgreater0. Translation makes all endpoints positive. This is Proposition6.1 of the symmetric-root paper.
+
+This does not disprove NiemiecG2: compatible finite valued-group data have not been constructed from these incompatible root intervals. It does show that a proof of G2 cannot simply apply Riesz interpolation to separately scaled lower and upper inequalities.
+
+The exact bent-quadratic certificate in \href{main.pdf}{\emph{Exact obstruction to maxima of character-cost models}} also shows that positive character-cut sums and pointwise maxima of them do not approximate every finite invariant group metric. Its group is \(F2^{4}\)\ensuremath{\text{\symbolfont\char"D7}}F2, and the Cayley norm has a value3 that every dominated character-cut sum bounds by5/2. This rejects that specific finite-table construction, not universality of the actual K.
+
+\subsubsection{A conditional Euclidean-embedding improvement}\hypertarget{a-conditional-euclidean-embedding-improvement}{}\label{a-conditional-euclidean-embedding-improvement}
+
+A possible geometric improvement uses a smooth embedding of (RP²)\ensuremath{^{d}} into \(R^{m}\). Let E be the sum of its d coordinate complex Hopf lines. Then2E is actually trivial, and its top mod2 Chern class is nonzero. A tubular cutoff a=hE in a late cube stage satisfies2{[}a{]}\ensuremath{\text{\symbolfont\char"2264}}the scalar projection of rank2d/r\_i. A thin approximation x\ensuremath{\text{\symbolfont\char"226A}}{[}a{]} retains the annular failure x\ensuremath{\text{\symbolfont\char"2270}}β\textsubscript{\((2η_i d/r_i\ensuremath{\text{\symbolfont\char"2212}}ε)\)}. Complement2x inside \(β_{q}\) with q\textgreater2d/r\_i, divide the thin complement by2, and obtain a rank-q/2 thin element a′ with2a′=\(β_{q}\). Its order-two difference k=a′\ensuremath{\text{\symbolfont\char"2212}}β\textsubscript{(q/2)} satisfies \[
+\nu(k)>2\eta_i d/r_i-q/2-\varepsilon.
+\] Thus the asymptotic cost approaches d/r\_i. If m/d tendsα and the embedding fits in a cube chart of dimension about \(2Rr_{i}\), this would yield order-two costs approaching2R/α.
+
+Mark Grant's comment at \url{https://mathoverflow.net/questions/142275/embedding-of-products-of-projective-spaces-into-a-projective-space} points to Schwarzenberger, *Embeddings in Euclidean space*, Proc.Cambridge Philos.Soc.59(1963),505--507, DOI10.1017/S0305004100037129, for an embedding of \(RP^{m}\)\ensuremath{\text{\symbolfont\char"D7}}\(RP^{n}\) into R\textsuperscript{2(m+n)\ensuremath{\text{\symbolfont\char"2212}}1} when m,n are powers of2. This would include (RP²)² intoR7 and, by products, α=7/2, improving the lower bound to4R/7.
+
+However, the accessible primary Cambridge page supplies only its abstract and a paywall. The exact theorem and proof have not been verified from a primary full text, so the R7 embedding is not used in any proved paper. No claim of embeddings into \(R^{3d+1}\) has been established. The cutoff consequence is conditional on the smooth embedding input.
+
+\subsubsection{Final finite-ball boundary, 14:06 UTC}\hypertarget{final-finite-ball-boundary-1406-utc}{}\label{final-finite-ball-boundary-1406-utc}
+
+The eleven-page \href{../../../notes/roots-and-thin-classes/symmetric_root_lifting/main.pdf}{\emph{Symmetric root lifting in the thin Cuntz group Exact metric quotients and prescribed thin Jiang--Su rays}} proves that K{[}2{]} is finitely hyperconvex for every weighted gauge and therefore geodesic. The proof supplies exact simultaneous upper distance bounds; it does not supply prescribed lower distances. In fixed positive-tail cube systems the scalar-metric subgroup K{[}n{]} fails finite hyperconvexity for every n\textgreater=3, even for strictly pairwise-compatible balls and after a small uniform relaxation of their radii. The obstruction uses the actual approximate oriented cost tables of (Z/n)\ensuremath{^{(n-1)}}, not an assumed exact attainment. Neither result proves or disproves Niemiec's finite-valued-group extension axiom G2.
+
+\section{Bounded torsion and algebraic Jiang--Su rays}\hypertarget{result-bounded-torsion-and-algebraic-jiangsu-rays}{}\label{result-bounded-torsion-and-algebraic-jiangsu-rays}
+
+\subsubsection{Exact scope}\hypertarget{exact-scope}{}\label{exact-scope}
+
+This note concerns the entire projection monoid, rather than a selected finite subgroup of it. It does not assert that all Cuntz classes are algebraic. Here an \textbf{algebraic class} means the supremum of an increasing sequence of projection classes. It is a property of the class under consideration, not a claim that the entire Cuntz semigroup is algebraic.
+
+Let \(A\) be a unital stably finite algebra such that \(V(A)\to K_0(A)\) is injective. Suppose a dense additive subgroup \(G\subseteq\mathbb Q\), containing \(1\), has specified projection classes \(c_q\), \(q\in G_+\), with \(c_1=[1_A]\), \(c_q+c_r=c_{q+r}\), and \(c_q\leq c_r\) precisely when \(q\leq r\). Suppose further that \[
+ K_0(A)=G\oplus T,
+ \qquad [c_q]=(q,0),
+ \qquad mT=0
+ \tag{1}
+\] for one fixed positive integer \(m\), and that the first coordinate is the normalized rank of projections. For \(0<t<\infty\), define \[
+ \beta_t=\sup\{c_q:q\in G,\ 0\leq q<t\}.
+ \tag{2}
+\] The supremum is taken along any increasing cofinal sequence in this countable set. Assume that \(A\) has a normalized Cu functional; for the AH applications below every tracial state supplies one. Every such functional takes \(c_q\) to \(q\). By (1), it therefore takes a projection of rank \(r\) to \(r\). The functional is used only to name the finite rank of an increasing supremum.
+
+\subsubsection{The bounded-exponent proposition}\hypertarget{the-bounded-exponent-proposition}{}\label{the-bounded-exponent-proposition}
+
+\textbf{Proposition.} Under these hypotheses, every finite-rank, noncompact algebraic class \(x\) of rank \(t\) satisfies \[
+ mx=\beta_{mt}.
+ \tag{3}
+\] Consequently every unit-preserving Cu-morphism \(\alpha:\operatorname{Cu}(\mathcal Z)\to\operatorname{Cu}(A)\) whose finite soft values are algebraic is the canonical scalar morphism.
+
+\textbf{Proof.} If \(p\) is a projection of rank \(r\), equation (1) implies \(m[p]=[c_{mr}]\) in \(K_0(A)\). Injectivity of \(V(A)\to K_0(A)\) gives the actual equality \[
+ m[p]=c_{mr}\quad\hbox{in }V(A).
+ \tag{4}
+\] There is no cancellation of the integer multiplier in this argument.
+
+Write \(x=\sup_j[p_j]\), with \([p_j]\leq[p_{j+1}]\), and write \(r_j\) for the rank. If two comparable projection classes have the same rank, their difference in the projection monoid is represented by a projection \(e\) of rank zero. Equation (4) gives \(m[e]=0\). Since \(V(A)\) is conical, \([e]=0\), so the two classes are equal. Thus a non-eventually-constant increasing sequence of projection classes has a cofinal subsequence with strictly increasing ranks. The sequence cannot be eventually constant because its supremum \(x\) is noncompact. After passing to that subsequence, \[
+ r_j\uparrow t,\qquad r_j<t\quad\hbox{for every }j.
+\] Additivity of increasing suprema and (4) now give \[
+ mx=\sup_jm[p_j]=\sup_jc_{mr_j}=\beta_{mt},
+\] as asserted.
+
+For the final assertion, compose \(\alpha\) with any normalized Cu functional on \(A\). The unique normalized functional on \(\operatorname{Cu}(\mathcal Z)\) takes the soft real \(t\) to \(t\), so \(\alpha(t)\) has rank \(t\). This class is not compact: if it were compact, applying \(\alpha\) to \(t=\sup_{s<t}s\) would give \(\alpha(t)\leq\alpha(s)\) for some \(s<t\), contradicting their ranks. Apply (3) to the algebraic class \(\alpha(t/m)\). Additivity gives \[
+ \alpha(t)=m\alpha(t/m)=\beta_t.
+\] The compact integers are fixed by preservation of the unit, and the infinite soft value is fixed by preservation of increasing suprema. This proves uniqueness. The scalar map exists because the classes in (2), together with the compact integers, satisfy the usual addition and mixed-order relations of \(\operatorname{Cu}(\mathcal Z)\); alternatively it is induced from the constant UHF subalgebra in the application below. \(\square\)
+
+\subsubsection{Powers of the projective plane}\hypertarget{powers-of-the-projective-plane}{}\label{powers-of-the-projective-plane}
+
+Let \(X=\mathbb RP^2\), let \(X_i=X^{C_i}\), and consider a simple infinite-dimensional ordinary diagonal AH limit \[
+ A=\varinjlim\bigl(M_{r_i}(C(X_i)),\varphi_i\bigr),
+ \tag{5}
+\] whose eigenvalue maps are whole-coordinate projections and point evaluations. The dimensions \(r_i\) divide their successors and tend to infinity. The normalized scalar rank group is \[
+ G=\bigcup_i r_i^{-1}\mathbb Z.
+\] The compatible constant matrix algebras give the classes \(c_q\) and their scalar Cu morphism. Elliott--Ho--Toms proves stable rank one for the simple unital diagonal limit, hence the required projection cancellation.
+
+The two-dimensional Atiyah--Hirzebruch computation, or the classification of stable complex bundles in dimension two, gives \[
+ K^0(\mathbb RP^2)=\mathbb Z\oplus\mathbb Z/2,
+ \qquad K^1(\mathbb RP^2)=0.
+ \tag{6}
+\] The reduced generator is \([L]-1\), where \(L\) is the nontrivial complex line bundle. The split complex-K-theory Künneth theorem shows inductively that \[
+ K^0(X^C)=\mathbb Z\oplus T_C,
+ \qquad K^1(X^C)=T'_C,
+ \qquad 2T_C=2T'_C=0
+ \tag{7}
+\] for every finite \(C\). Indeed, tensor products and Tor groups of free groups and groups killed by two have torsion killed by two; the splitting prevents a hidden extension of exponent four. Only existence of the splitting is needed, not its naturality. The free rank-one summand in (7) is canonically split by the trivial line bundle and the rank map, since \(X^C\) is connected.
+
+The diagonal maps in (5) preserve the scalar and rank-zero summands: trivial bundles map to trivial bundles, while coordinate pullback and point evaluation both preserve virtual rank zero. Therefore the inductive limit has \[
+ K_0(A)=G\oplus T,\qquad 2T=0.
+ \tag{8}
+\] All hypotheses of the proposition hold with \(m=2\). Every finite noncompact algebraic class satisfies \(2x=\beta_{2\operatorname{rank}(x)}\). Every noncanonical unit-preserving \(\operatorname{Cu}(\mathcal Z)\)-morphism into this algebra must have at least one finite soft value that is not an increasing supremum of projections.
+
+This applies in particular to the explicit positive-tail projective-plane system in Section 8 of the companion paper \href{../../../manuscripts/jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}} (the section title is ``A torsion-line alternative over the projective plane''). That paper constructs a noncanonical unit-preserving ray in precisely such a target. Thus the nonalgebraic conclusion is nonvacuous. A noncanonical finite algebraic root alone causes no contradiction: the assertion concerns a coherent ray all of whose finite values are algebraic.
+
+\subsubsection{The entire algebraic subobject fails (O6) in the positive-tail projective-plane example}\hypertarget{the-entire-algebraic-subobject-fails-o6-in-the-positive-tail-projective-plane-example}{}\label{the-entire-algebraic-subobject-fails-o6-in-the-positive-tail-projective-plane-example}
+
+Let \(S_{\mathrm{alg}}\) denote the increasing-supremum closure of \textbf{all} projection classes in \(\operatorname{Cu}(A)\), rather than the closure of a chosen subgroup. The interval map \[
+ \Lambda_\sigma(V(A))\longrightarrow\operatorname{Cu}(A),
+ \qquad I\longmapsto\sup I,
+ \tag{9}
+\] is a Cu order embedding, with image \(S_{\mathrm{alg}}\). Indeed every projection class is compact, so comparison against an increasing supremum is detected at a finite compact approximant. This proves both order reflection and preservation/reflection of the way-below relation exactly as in the interval-completion lemma of the finite-torsion companion paper. Countability of \(V(A)\) follows from separability; alternatively all relevant intervals can be taken to have an explicit countable cofinal sequence.
+
+\textbf{Proposition.} For the simple positive-coordinate-tail system \[
+ A_i=M_{2Q_i}\bigl(C((\mathbb RP^2)^{C_i})\bigr),
+ \qquad C_i/Q_i\longrightarrow\theta>0,
+ \tag{10}
+\] with ordinary independent-coordinate and tail-dense point maps, the subobject \(S_{\mathrm{alg}}\) fails (O6). In particular it is not itself the Cuntz semigroup of any \(C^*\)-algebra.
+
+\textbf{Proof.} Let \(p\) be the image of the nontrivial line projection from the first \(M_2(C(\mathbb RP^2))\) stage. Then \(p\leq1_A\) and \(2[p]=[1_A]\). At stage \(i\), its bundle is \[
+ P_i=\bigoplus_{v=1}^{C_i}L_v\oplus\vartheta^{Q_i-C_i}.
+\] If \(h_v\) is the nonzero mod-two reduction of \(c_1(L_v)\), the inverse total Chern class has nonzero component \[
+ c_{C_i}(P_i)^{-1}=\prod_{v=1}^{C_i}h_v\ne0.
+\] Here the notation refers to the degree-\(2C_i\) component of the formal inverse total Chern class. Consequently an embedding of \(P_i\) into a trivial bundle of rank \(2sQ_i\) forces its complementary rank to satisfy \[
+ (2s-1)Q_i\geq C_i.
+\] Projection comparison in the limit reflects at a finite stage. It follows that \[
+ [p]\not\leq c_s
+ \quad\text{whenever}\quad
+ \frac12<s<\frac{1+\theta}{2}.
+ \tag{11}
+\] The normalized rank group contains \(1/2\).
+
+Some scalar projection \(c_{\varepsilon_0}\) lies below \([p]\): a later point-evaluation block is a nonzero constant projection. Choose a strictly decreasing sequence \(\varepsilon_j\in G_+\) tending to zero with \(\varepsilon_j<\varepsilon_0\). Projection cancellation gives well-defined positive projection classes \[
+ q_j=[p]-c_{\varepsilon_j},\qquad
+ x=\sup_jq_j\in S_{\mathrm{alg}}.
+ \tag{12}
+\] The classes \(q_j\) increase strictly in rank to \(1/2\), so \(x\) is noncompact. Its defining interval is soft. For fixed \(j\), choose \(k>j\). In the ordered group, \[
+ Nq_k-(N+1)q_j
+ =c_{N(\varepsilon_j-\varepsilon_k)+\varepsilon_j}-[p].
+\] For sufficiently large \(N\), the scalar on the right dominates \([1_A]\), hence \([p]\), so \((N+1)q_j\leq Nq_k\). This is the softness condition for the cofinal generators and therefore for the entire interval.
+
+For every \(s>0\), \[
+ x+\beta_s=[p]+\beta_s.
+ \tag{13}
+\] The upper inequality follows from \(x\leq[p]\). For the reverse inequality, each compact scalar \(c_r\) with \(r<s\) is dominated after choosing \(\varepsilon_j\) small and \(q<s\) in \(G\) with \(q-\varepsilon_j\geq r\): then \(q_j+c_q=[p]+c_{q-\varepsilon_j}\geq[p]+c_r\). Taking increasing suprema proves (13). If \(x=\beta_{1/2}\), choose \(s>0\) so small that there is a scalar rank \(r\in G\) with \[
+ \tfrac12+s<r<\tfrac{1+\theta}{2}.
+\] Then \([p]\leq[p]+\beta_s=x+\beta_s=\beta_{1/2+s}\leq c_r\), contrary to (11). Thus \(x\ne\beta_{1/2}\).
+
+Suppose now that \(S_{\mathrm{alg}}\) satisfied (O6). Applied to a compact inequality \(a\leq b+c\), that axiom supplies \(v\leq a,b\), \(w\leq a,c\), with \(a\leq v+w\). Compactness of \(a\) and algebraicity permit compact replacements. Because the compact order is algebraic, \(a-v\) is a positive projection class and satisfies \(a-v\leq w\leq c\). Thus \(a=v+(a-v)\) is an exact Riesz decomposition. A cancellative algebraically ordered monoid with this property is a refinement monoid, so \(V(A)\) would be a conical cancellative refinement monoid.
+
+It is simple because \(A\) is simple and every nonzero projection is full. It is non-atomic: every nonzero projection dominates a nonzero scalar projection of strictly smaller rank, leaving a nonzero projection complement. Hence Ortus--Pardo Proposition 3.8 applies to the soft interval \(X\) corresponding to \(x\), and gives a countably generated interval \(Y\) with \(2Y=X\). The interval \(Y\) is nonprincipal, since a principal interval would have principal double. Its image \(y\) under (9) is therefore a noncompact algebraic class, and its rank is \(1/4\). The exponent-two proposition above gives \[
+ 2y=\beta_{1/2}.
+\] But \(2y=x\), contradicting the noncanonicality of \(x\). Thus \(S_{\mathrm{alg}}\) fails (O6). All Cuntz semigroups of \(C^*\)-algebras satisfy (O6), proving the final assertion. \(\square\)
+
+This result says that an ambient (O6) refinement of suitable projection inequalities must use a class that is not an increasing supremum of projections. It does not compute the full ordered projection monoid or the covering dimension of \(S_{\mathrm{alg}}\).
+
+The only extra primary input is F. Ortus and E. Pardo, *Monoids of intervals of simple refinement monoids and non-stable K-theory of multiplier algebras*, Comm. Algebra \textbf{31} (2003), 5011--5037, Proposition 3.8, DOI 10.1081/AGB-120023145; the precise hypotheses and proof are reproduced with attribution in \href{../../../notes/roots-and-thin-classes/exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}, Lemma 1.1. The scale there is taken to be the whole monoid \(V(A)\), so no unperforation hypothesis is introduced.
+
+\subsubsection{Primary references and attribution}\hypertarget{primary-references-and-attribution}{}\label{primary-references-and-attribution}
+
+The splitting used in (7) is C.-F. Bödigheimer, *Splitting the Künneth sequence in K-theory*, Math. Ann. \textbf{242} (1979), 159--171, Theorem 5.8. The author-hosted scan is \url{https://www.math.uni-bonn.de/people/cfb/PUBLICATIONS/splitting-the-kuenneth-sequence-in-K-theory.pdf}; Theorem 5.8 appears on the printed page 170. The printed journal page range is 159--171; the digitization cover lists a different last page. The theorem was rechecked directly in the scan. The uniform bounded-torsion argument is already recorded more generally in the companion \href{../../../notes/roots-and-thin-classes/uhf_ray_uniqueness/main.pdf}{\emph{Uniqueness of Jiang--Su Cuntz-semigroup maps through UHF and AF algebras}}; the present proposition uses the additional fact that the entire reduced \(K_0\), rather than only its torsion subgroup, has bounded exponent.
+
+The stable-rank-one input is G. A. Elliott, T. M. Ho and A. S. Toms, *A class of simple \(C^*\)-algebras with stable rank one*, J. Funct. Anal. \textbf{256} (2009), 307--322; \url{https://arxiv.org/abs/math/0703393}. No almost-unperforation or integer-multiplier cancellation is used.
+
+\section{Canonical multiplier K-theory and the group of thin classes}\hypertarget{result-canonical-multiplier-k-theory-and-the-group-of-thin-classes}{}\label{result-canonical-multiplier-k-theory-and-the-group-of-thin-classes}
+
+No frozen PDF is changed.
+
+\subsubsection{Hypotheses and notation}\hypertarget{hypotheses-and-notation}{}\label{hypotheses-and-notation}
+
+Let A be a separable, simple, unital, infinite-dimensional, stably finite C*-algebra of stable rank one. Put S=Cu(A), and suppose that a nonzero soft element w of S has thin boundary. Thus w \textless\textless{} w+z for every nonzero z in S. Choose a countably generated Hilbert A-module W representing w, and set B=\(K_{A}\)(W).
+
+The standard simple stable-rank-one Cu results are used in their exact forms. The soft part S\textsubscript{soft} is a Cu subsemigroup with the inherited way-below relation and satisfies the hypotheses of Thiel--Vilalta Proposition 3.16. There is an additive, order-preserving, supremum-preserving largest-soft map sigma:S-\textgreater S\textsubscript{soft}. Every nonzero element is compact or soft. Thinness passes to summands, and thin elements are closed under addition. A thin element x with x \textless\textless{} y and soft y has a complement x+z=y. Soft thin elements form a cancellative monoid. These statements are respectively the simple Cu structure results recalled in TV, Proposition 3.16, and TV Lemmas 6.8--6.10, Proposition 6.13 and Theorem 6.16.
+
+Write S\textsubscript{tb} for all ambient thin elements, including compact elements and zero, and write M for the submonoid consisting of zero and the soft thin elements. Let H=G(M) be its Grothendieck group. The monoid M is cancellative, so its canonical map into H is injective.
+
+The conclusions below require neither finite radius of comparison nor almost divisibility. Finite radius is one convenient way of selecting a numerical bound in applications, but simplicity and thinness already give the needed complements.
+
+\subsubsection{Every thin element is a multiplier projection range}\hypertarget{every-thin-element-is-a-multiplier-projection-range}{}\label{every-thin-element-is-a-multiplier-projection-range}
+
+\textbf{Proposition.} There is a natural monoid isomorphism
+
+\[
+V(M(B))\ \cong\ S_{\rm tb},
+\]
+
+sending a multiplier projection to the Cu class of its range Hilbert A-module. On the right this is a monoid statement, with its algebraic order if an order is specified. It does not identify the algebraic projection order with the unrestricted ambient Cu order.
+
+\textbf{Proof.} If P is a projection in \(M_{N}\)(M(B)), its range X and orthogonal complementary range Y satisfy X direct-sum Y isomorphic to \(W^{N}\). Hence {[}X{]}+{[}Y{]}=Nw. The right side is thin, so {[}X{]} and {[}Y{]} are thin by TV Lemma 6.10.
+
+Conversely, let x be thin. If x=0 there is nothing to prove. Thinness implies x \textless\textless{} infinity: choose any nonzero z and use x \textless\textless{} x+z \textless= infinity. Since w is nonzero and S is simple, infinity w = infinity. Therefore x \textless= Nw for some finite N. Using thinness once more,
+
+\[
+x\ll x+w\leq (N+1)w.
+\]
+
+The target is soft. TV Proposition 6.13 supplies y with x+y=(N+1)w. Represent these classes by Hilbert modules X,Y. Stable rank one and CEI turn the Cu equality into an actual unitary module isomorphism X direct-sum Y isomorphic to \(W^{(N+1)}\). Thus X is an orthogonally complemented range, and its range projection belongs to \(M_{(N+1)}\)(M(B)). This argument expressly includes noncompact thin summands; no projection is inferred merely from fibre ranks.
+
+Finally, if two multiplier projections have the same Cu range class, their range modules are isomorphic by stable rank one. Extending that unitary by zero between the orthogonally complemented ranges gives a partial isometry in a finite matrix amplification of M(B). Hence the projections are Murray--von Neumann equivalent. The converse is immediate. Direct sums give the monoid compatibility. QED.
+
+\subsubsection{Softification and the multiplier group}\hypertarget{softification-and-the-multiplier-group}{}\label{softification-and-the-multiplier-group}
+
+\textbf{Theorem.} Softification induces an ordered-group isomorphism
+
+\[
+K_0(M(B))\ \cong\ H=G(M),
+\]
+
+where the positive cone on H is the image of M. Under this isomorphism the multiplier unit corresponds to the class of w. Consequently the underlying unscaled ordered group is independent of the choice of nonzero soft thin scale w.
+
+\textbf{Proof.} The preceding proposition identifies the left group with G\((S_tb)\). The largest-soft map sends S\textsubscript{tb} into M. This is immediate on soft elements. If p is compact, use the fixed nonzero soft thin w. The sum p+w is soft, so additivity of sigma gives
+
+\[
+p+w=\sigma(p+w)=\sigma(p)+w.
+\]
+
+The left side is thin because p and w are thin. Therefore sigma(p) is thin by the summand lemma. Thus sigma restricts to an additive map S\textsubscript{tb}-\textgreater M, and its restriction to M is the identity.
+
+The inclusion M-\textgreater S\textsubscript{tb} and sigma induce group homomorphisms in both directions. Their composite on G(M) is the identity. Their other composite is also the identity: it is the identity on soft generators, and the displayed equality makes the compact generators p and sigma(p) equal in G\((S_tb)\). This proves the group isomorphism and injectivity; it is not an appeal to cancellation of a noncompact Cu summand.
+
+Every projection class is sent to a member of M, and every member of M is realized by a multiplier projection by the proposition. Hence the positive cones agree. The multiplier unit has range W, giving the statement about the scale. QED.
+
+When traces are available, the usual dimension functions give H-\textgreater Aff(T(A)). Every thin element has finite continuous affine rank by TV Example 6.5, so the map is well defined. Under the multiplier identification this is the trace pairing obtained by extending traces from B to its multiplier. The new constant-rank thin construction therefore proves that this trace pairing for the canonical multiplier has a nonzero kernel; it does not yet identify torsion in that kernel.
+
+\subsubsection{Canonical scalar scale}\hypertarget{canonical-scalar-scale}{}\label{canonical-scalar-scale}
+
+Assume now that S has a dense scalar compact family q u, indexed by a subgroup G of the real numbers, and that these compacts are coinitial among nonzero elements. Put
+
+\[
+\beta_t=\sup_{q\in G,\ 0\leq q<t}qu,\qquad t>0.
+\]
+
+These classes are soft and thin. For thinness, a nonzero z contains some scalar compact q u, and the scalar calculus gives \(beta_{t}\) \textless\textless{} \(beta_{(t+q)}\)=\(\beta\)\textsubscript{\(t\)}+q u \textless= \(\beta\)\textsubscript{\(t\)}+z. Let B\textsubscript{can}=\(K_{A}\)\((H_(beta_1))\). The theorem gives the canonical identification K0\((M(B_can))\)=H. More generally, every full nonunital continuous-scale hereditary algebra whose scale is thin has this same unscaled multiplier group.
+
+Here continuous scale and thinness are connected by the separately proved thin-scale criterion in \href{../../../notes/torsion-and-multipliers/idempotent_multiplier_root_criterion/main.pdf}{\emph{Prescribed soft unit values and multiplier torsion An exact criterion for Jiang--Su rays}}, Proposition 3.2. The present argument uses thinness directly and does not replace it with mere continuity or constancy of the numerical trace function.
+
+\subsubsection{Exact finite-root equivalence}\hypertarget{exact-finite-root-equivalence}{}\label{exact-finite-root-equivalence}
+
+\textbf{Theorem.} Under the scalar hypotheses above, the following are equivalent: H is torsion-free; for every integer n\textgreater=2 and every t\textgreater0, an equality n a=\(beta_{(nt)}\) in S forces a=\(beta_{t}\).
+
+\textbf{Proof.} Suppose first that H is torsion-free. An equality n a=\(beta_{(nt)}\) makes a thin, by the summand lemma. The element a cannot be compact because its finite sum would then be compact. Thus a belongs to M. The two elements a and \(beta_{t}\) have equal n-fold sums in H, so torsion-freeness gives equality in H. Injectivity of M-\textgreater H gives equality in S.
+
+Conversely, let 0!=h in H satisfy n h=0. Write h={[}x{]}\textsubscript{\(H\)}-{[}y{]}\ensuremath{_{H}} with x,y in M. Choose an integer N such that y \textless\textless{} \(beta_{N}\). This is possible by simplicity and thinness, using the same cofinality argument as in the first proposition. Complement y inside \(beta_{N}\) within S\textsubscript{soft}, obtaining a soft thin z with y+z=\(beta_{N}\). Set a=x+z. Then
+
+\[
+h=[a]_H-[\beta_N]_H,\qquad
+n[a]_H=n[\beta_N]_H.
+\]
+
+Cancellativity of M makes its embedding into H injective, so the second equality is the actual Cu equality n a=\(beta_{(nN)}\). The first equality and h!=0 give a!=\(beta_{N}\). This contradicts finite-root reflection. QED.
+
+The converse constructs a finite noncanonical root at some rank N. It does not give arbitrarily small positive representatives of a torsion subgroup, compatible choices of roots for all denominators, or the mixed compact-unit relations of a Cu(Z) morphism. Abstract divisible torsion alone is therefore still weaker than a full ray.
+
+\subsubsection{What is not established}\hypertarget{what-is-not-established}{}\label{what-is-not-established}
+
+The reduced-product construction in \href{../../../notes/torsion-and-multipliers/multiplier_divisible_torsion/main.pdf}{\emph{Divisible torsion in multiplier K -theory at constant tracial scale Reduced products from finite rank buffers}} gives Q/Z in the multiplier of a hereditary algebra with constant numerical scale. Its scale has not been proved thin. The theorem above does not transfer that subgroup to H. Nor can one make a nonthin scale thin merely by adding a positive summand: the summand lemma would then force the original scale to be thin.
+
+The remaining canonical-root problem is therefore precisely the torsion question for H, or equivalently for K0\((M(B_can))\). The continuous-scale unitization-perforation example rules out an automatic weak-unperforation shortcut, but does not answer this torsion question.
+
+\subsubsection{Primary references}\hypertarget{primary-references}{}\label{primary-references}
+
+H. Thiel and E. Vilalta, Covering dimension of Cuntz semigroups, Advances in Mathematics 394 (2022), 108016, \url{https://arxiv.org/pdf/2101.04522} (version 2), especially Proposition 3.16, Example 6.5, Lemmas 6.8--6.10, Proposition 6.13 and Theorem 6.16.
+
+K. T. Coward, G. A. Elliott and C. Ivanescu, The Cuntz semigroup as an invariant for C*-algebras, Journal fuer die reine und angewandte Mathematik 623 (2008), 161--193, \url{https://arxiv.org/abs/0705.0341}.
+
+\section{Coherent thin rational roots and left regularization}\hypertarget{result-coherent-thin-rational-roots-and-left-regularization}{}\label{result-coherent-thin-rational-roots-and-left-regularization}
+
+This is an exact sufficient condition for a second unital morphism from the Jiang--Su Cuntz semigroup. It does not construct the required coherent roots in the concrete cube algebra. In particular, almost divisibility is not being substituted for exact roots.
+
+\subsubsection{Hypotheses and notation}\hypertarget{hypotheses-and-notation-1}{}\label{hypotheses-and-notation-1}
+
+Let S be the Cuntz semigroup of one of the simple positive-coordinate-tail cube algebras in the dimension and scalar-rank papers. The same proof applies to a simple, stably finite, weakly cancellative Cu-semigroup satisfying (O5) and (O6), with compact unit u and a canonical unital Jiang--Su ray \(β_{t}\) of thin soft elements. We use the predecessor identity
+
+\[
+ nu+x=\beta_n+x\qquad(n\geq1, x\ne0\text{ soft}).
+\tag{1}
+\]
+
+It holds here because \(β_{n}\) is the largest soft predecessor of nu. We use the standard scalar order, \(β_{t}\)\ensuremath{\text{\symbolfont\char"2264}}nu for t\ensuremath{\text{\symbolfont\char"2264}}n, and nu\ensuremath{\text{\symbolfont\char"2264}}\(β_{t}\) for n\textless t. Thin elements are closed under addition; for soft x,y and thin z, x+z\ensuremath{\text{\symbolfont\char"2264}}y+z implies x\ensuremath{\text{\symbolfont\char"2264}}y. These are Thiel--Vilalta, *Covering dimension of Cuntz semigroups*, arXiv2101.04522v2, Lemmas6.8--6.9. The canonical family satisfies β\textsubscript{\(s\)}+\(β_{t}\)=\(β_{(s+t)}\).
+
+Suppose there is an additive map
+
+\[
+ f:\mathbb Q_{>0}\longrightarrow S_{\mathrm{soft}}
+\tag{2}
+\]
+
+whose values are nonzero and thin, and which satisfies f(1)=\(β_{1}\). No left-continuity assumption on f is imposed. Additivity gives
+
+\[
+ f(m)=\beta_m,
+ \qquad n f(m/n)=\beta_m.
+\tag{3}
+\]
+
+Every normalized functional takes the value q on f(q), since applying it to the second identity in (3) gives that conclusion. For rational 0\textless q\textless r, additivity and thinness give
+
+\[
+ f(q)\ll f(q)+f(r-q)=f(r).
+\tag{4}
+\]
+
+\subsubsection{The regularization theorem}\hypertarget{the-regularization-theorem}{}\label{the-regularization-theorem}
+
+Define, for 0\textless t\ensuremath{\text{\symbolfont\char"2264}}\ensuremath{\text{\symbolfont\char"221E}},
+
+\[
+ \alpha_t=\sup_{q\in\mathbb Q, 0<q<t}f(q).
+\tag{5}
+\]
+
+The supremum is taken along any increasing rational sequence tending to t; (4) makes the family directed and the value independent of the chosen sequence. There is a unital Cu morphism Φ:Cu(Z)\ensuremath{\text{\symbolfont\char"2192}}S sending the compact integer n to nu and the soft real t to \(α_{t}\). If f(q)\ensuremath{\text{\symbolfont\char"2260}}\(β_{q}\) for even one rational q\textgreater0, then Φ differs from the canonical morphism.
+
+\paragraph{Proof of the morphism assertion}\hypertarget{proof-of-the-morphism-assertion}{}\label{proof-of-the-morphism-assertion}
+
+The standard model of Cu(Z) is the disjoint union of its compact nonnegative integers and its positive soft reals, with a single zero. Soft addition is addition of parameters, and addition of a compact integer to a soft parameter gives the soft sum. Mixed order is
+
+\[
+ n_{\mathrm{compact}}\leq t_{\mathrm{soft}}
+ \Longleftrightarrow n<t,
+ \qquad
+ t_{\mathrm{soft}}\leq n_{\mathrm{compact}}
+ \Longleftrightarrow t\leq n.
+\tag{6}
+\]
+
+For finite s,t\textgreater0, additivity and rational cofinality show
+
+\[
+ \alpha_s+\alpha_t
+ =\sup_{q<s,\ r<t} f(q+r)
+ =\alpha_{s+t}.
+\tag{7}
+\]
+
+Indeed every rational v\textless s+t is less than q+r for some positive rationals q\textless s and r\textless t. The converse bound is immediate. For a compact integer n\ensuremath{\text{\symbolfont\char"2265}}1, (1) and (3) give
+
+\[
+ nu+\alpha_t
+ =\sup_{q<t}\bigl(nu+f(q)\bigr)
+ =\sup_{q<t} f(n+q)
+ =\alpha_{n+t}.
+\tag{8}
+\]
+
+The last set of rational parameters is cofinal below n+t. The infinite cases follow by increasing suprema. In particular α\textsubscript{\ensuremath{\text{\symbolfont\char"221E}}}=\(\operatorname{sup}_{n}\)β\ensuremath{_{n}}=\ensuremath{\text{\symbolfont\char"221E}}u. Zero is sent to zero and compact addition is automatic.
+
+Soft order is immediate from (5). To verify the first mixed inequality in (6), assume n\textless t and choose rational q with n\textless q\textless t. Then
+
+\[
+ nu\leq nu+f(q-n)=\beta_n+f(q-n)=f(q)\leq\alpha_t.
+\tag{9}
+\]
+
+For the second, if t\ensuremath{\text{\symbolfont\char"2264}}n, then for every q\textless t,
+
+\[
+ f(q)\leq f(q)+f(n-q)=\beta_n\leq nu.
+\tag{10}
+\]
+
+Taking suprema gives \(α_{t}\)\ensuremath{\text{\symbolfont\char"2264}}nu. The n=0 cases are immediate from the single zero and positivity.
+
+For finite 0\textless s\textless t\ensuremath{\text{\symbolfont\char"2264}}\ensuremath{\text{\symbolfont\char"221E}}, choose rational s\textless q\textless r\textless t. Monotonicity and (4) give
+
+\[
+ \alpha_s\leq f(q)\ll f(r)\leq\alpha_t.
+\tag{11}
+\]
+
+Thus the required soft way-below relations are preserved. A compact integer below a soft source parameter has compact image and satisfies (9), so its image is way-below that soft image. When the upper source element is compact, (10) and compactness of its image give the needed way-below relation. These are all the cases in the standard model, including zero.
+
+Finally, if \(t_{j}\) increases to t, rational cofinality gives \(α_{t}\)=\(\operatorname{sup}_{j}\)α\textsubscript{\((t_j)\)}. Any increasing source sequence whose supremum is compact eventually attains that compact element. If the supremum is a finite soft element, its compact terms, if any, are dominated by subsequent soft terms, and the calculation reduces to the parameter identity just proved. If the supremum is the infinite soft element and the compact terms are unbounded, their images have supremum \(\operatorname{sup}_{n}\) nu=α\textsubscript{\ensuremath{\text{\symbolfont\char"221E}}}. Otherwise cofinal soft terms give the same result. Hence all increasing suprema are preserved. The map is unital because the compact source unit is sent to u.
+
+\paragraph{Proof that noncanonical roots survive regularization}\hypertarget{proof-that-noncanonical-roots-survive-regularization}{}\label{proof-that-noncanonical-roots-survive-regularization}
+
+Fix rational q=m/n with f(q)\ensuremath{\text{\symbolfont\char"2260}}\(β_{q}\). Necessarily n\textgreater1 after taking a reduced expression. The family is increasing, so \(α_{q}\)\ensuremath{\text{\symbolfont\char"2264}}f(q). If \(β_{q}\)\ensuremath{\text{\symbolfont\char"2264}}f(q), then
+
+\[
+ f(q)+(n-1)\beta_q
+ \leq n f(q)
+ =\beta_m=n\beta_q.
+\tag{12}
+\]
+
+Cancelling the thin common summand (n\ensuremath{\text{\symbolfont\char"2212}}1)\(β_{q}\) gives f(q)\ensuremath{\text{\symbolfont\char"2264}}\(β_{q}\). This would force equality, contrary to the choice of q. Thus
+
+\[
+ \beta_q\not\leq f(q),
+ \qquad \beta_q\not\leq\alpha_q.
+\tag{13}
+\]
+
+In particular \(α_{q}\)\ensuremath{\text{\symbolfont\char"2260}}\(β_{q}\), and Φ is noncanonical. This argument uses thin cancellation of a common summand; it does not cancel the integer n from an inequality.
+
+The requirements that f(q) be nonzero, soft and thin are automatic for an additive map from the positive rationals into S satisfying f(1)=\(β_{1}\). For q=m/n, the identity n f(q)=\(β_{m}\) gives its positive normalized rank q, and excludes compactness. If an integer N\textgreater q is chosen, then f(q)+f(N\ensuremath{\text{\symbolfont\char"2212}}q)=\(β_{N}\). Thinness therefore follows because it passes to summands of a thin element. Thus the genuinely missing input is the additive, positive coherent rational-root family itself.
+
+\subsubsection{The soft unit can become nonthin}\hypertarget{the-soft-unit-can-become-nonthin}{}\label{the-soft-unit-can-become-nonthin}
+
+One always has \(α_{1}\)\ensuremath{\text{\symbolfont\char"2264}}\(β_{1}\), since f(q)\ensuremath{\text{\symbolfont\char"2264}}f(1)=\(β_{1}\) for q\textless1. If \(α_{1}\) has thin boundary, the mixed addition identity gives
+
+\[
+ 2\alpha_1=u+\alpha_1=\beta_1+\alpha_1,
+\]
+
+and thin cancellation yields \(α_{1}\)=\(β_{1}\). Conversely, if \(α_{1}\)=\(β_{1}\), then every rational \(α_{q}\) is a summand of some integer multiple of \(β_{1}\) and is therefore thin. Moreover \(α_{q}\)=f(q): both are thin, \(α_{q}\)\ensuremath{\text{\symbolfont\char"2264}}f(q), and \(nα_{q}\)=nf(q)=\(β_{m}\); repeating the cancellation argument in (12), with their roles adjusted, gives equality. In that case the original f is already left-continuous at every rational parameter.
+
+Consequently there are two possible outcomes from a noncanonical positive coherent root family. Its regularization either preserves the canonical soft unit and remains thin, or has \(α_{1}\)\textless \(β_{1}\) and a nonthin soft unit. Both give a legitimate second unital Cu(Z) morphism, because unitality concerns the compact source unit. Thus a proof that coherent roots exist need not separately establish their left-continuity in order to solve the existential two-morphism question.
+
+\subsubsection{Exact roots and the finite-root construction, resolved at 09:40 UTC}\hypertarget{exact-roots-and-the-finite-root-construction-resolved-at-0940-utc}{}\label{exact-roots-and-the-finite-root-construction-resolved-at-0940-utc}
+
+The previous root-existence gap is now closed by an established theorem. Ortus--Pardo, *Monoids of intervals of simple refinement monoids and non-stable K-theory of multiplier algebras*, Comm. Algebra31(10)(2003)5011--5037, Proposition3.8, states that every nonzero soft countably generated interval in a conical non-atomic simple refinement monoid has an exact positive nth root. In their notation take D=M; every interval X belongs to \(Wσ^{M}\) because X+M=M. Applying this to the Thiel--Vilalta Theorem7.8 algebraic model of our zero-dimensional soft semigroup proves exact divisibility of every soft class. Roots of thin classes are thin by the summand lemma. The checked theorem and corrected interval proof are in \href{../../../notes/roots-and-thin-classes/exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}. The two primary PDFs are \url{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y&sequence=1} and, for Pardo's underlying Theorem5.2, \url{https://rodin.uca.es/bitstream/handle/10498/16087/tams1.pdf?isAllowed=y&sequence=1}. No unperforation hypothesis occurs.
+
+Given one noncanonical root p a=β1, put d0=p,a0=a and recursively choose (k+2)\(a_{(k+1)}\)=\(a_{k}\) with \(d_{(k+1)}\)=(k+2)\(d_{k}\). The values f\((m/d_k)\)=m \(a_{k}\) form the required coherent positive rational family. The proof above then gives a distinct unital Cu(Z) morphism without any left-continuity assumption on the initial choices.
+
+The cube strip gives such a root for each integer p\ensuremath{\text{\symbolfont\char"2265}}2 when0\textless R\textless1. Choose max(0,1/p\ensuremath{\text{\symbolfont\char"2212}}R)\textless t\textless(1\ensuremath{\text{\symbolfont\char"2212}}R)/p.~Then \(σ_{t}\)\ensuremath{\text{\symbolfont\char"2270}}β\textsubscript{(1/p)} but \(pσ_{t}\)=\(σ_{(pt)}\)\ensuremath{\text{\symbolfont\char"226A}}β1. Thin sup-density supplies x\ensuremath{\text{\symbolfont\char"2264}}\(σ_{t}\) with x\ensuremath{\text{\symbolfont\char"2270}}β\textsubscript{(1/p)}. Complement px insideβ1 and softify the complement: px+z=β1, withz soft thin nonzero. Choose pw=z and seta=x+w. Thenpa=β1 anda\ensuremath{\text{\symbolfont\char"2270}}β\textsubscript{(1/p)}.
+
+There is an even shorter direct annular construction, which removes the condition R\textless1 and the supersoft machinery. At a late stage \(B_{i}\)=M\textsubscript{\((r_i)\)}\((C(X_i))\), let \(η_{i}\)=\(lim_{j}\) \(N_{(i,j)}\)/\(M_{(i,j)}\), counting distinct whole-block coordinate maps. Choose a Euclidean top-cell ball \(inX_{i}\) and a product coreY=(S²)\ensuremath{^{D}} inside it, using the ordinary product embedding \(inR^{(3D)}\). Let L have c1(L)=h1+\ensuremath{\text{\symbolfont\char"22EF}}+hD, let E=L\ensuremath{\text{\symbolfont\char"2295}}θ\textsuperscript{(r\ensuremath{\text{\symbolfont\char"2212}}1)}, and let a=\(fP_{E}\) withf=1onY and compactly supported in a tubular neighborhood. The complex stable-range bundle theorem embeds pE \(intoθ^{(pr+D)}\), so
+
+\[
+p[a]\leq\frac{pr+D}{r_i}u\ll\beta_1
+\quad\hbox{if }pr+D<r_i.
+\]
+
+On the other hand, {[}a{]}\ensuremath{\text{\symbolfont\char"2264}}β\textsubscript{(1/p)} would put a fixed core-preserving cutoff below some scalarq\textless1/p at a finite stage. Restriction to the \(N_{(i,j)}\) independent copies ofY gives an actual source bundle consisting of \(E_{v}\) with multiplicities \(m_{v}\)\ensuremath{\text{\symbolfont\char"2265}}1 and trivial point blocks of rankB\ensuremath{\text{\symbolfont\char"2265}}0. Its complement inθ\textsuperscript{\((q r_j)\)} has nonzero Chern class of degreeD \(N_{(i,j)}\). For a coordinate of multiplicity \(m_{v}\), the top inverse-Chern coefficient is (\ensuremath{\text{\symbolfont\char"2212}}1)\ensuremath{^{D}} binom\((m_v+D\ensuremath{\text{\symbolfont\char"2212}}1,D)\)D!, hence nonzero. Consequently
+
+\[
+q r_j\geq r\sum_v m_v+D N_{i,j}+B
+\geq(r+D)N_{i,j},
+\]
+
+which contradicts \(η_{i}\)(r+D)/\(r_{i}\)\textgreater1/p.~Thus it suffices to choose integersr,D withpr+D\textless \(r_{i}\) \(andη_{i}\)(r+D)\textgreater r\_i/p.~In normalized variablesd=D/r\_i andt=r/r\_i, the open interval
+
+\[
+\frac1{p\eta_i}-d<t<\frac{1-d}{p}
+\]
+
+has positive length exactly when(p\ensuremath{\text{\symbolfont\char"2212}}1)d\textgreater \(η_{i}\)\textsuperscript{\ensuremath{\text{\symbolfont\char"2212}}1}\ensuremath{\text{\symbolfont\char"2212}}1. This is possible at late stages because \(η_{i}\)\ensuremath{\text{\symbolfont\char"2192}}1, \(r_{i}\)\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"221E}}, and the dimension of an open top-cell ball divided by \(r_{i}\) is bounded below positively. The parameterd can be chosen small enough that3D\ensuremath{\text{\symbolfont\char"2264}}\(dimX_{i}\). Thin approximation, complementability and exact root division finish as above. No point-evaluation loss estimate is needed: droppingB\ensuremath{\text{\symbolfont\char"2265}}0 only weakens the necessary rank inequality.
+
+For arbitrary non-Z-stable simple first-type Villadsen algebras with finite-CW seed, these geometric hypotheses follow from Toms--Winter, *The Elliott conjecture for Villadsen algebras of the first type*, JFA256(2009), Definition3.2, Theorem3.4 and Lemma5.1, primary \url{https://www.math.purdue.edu/~atoms/vill1.pdf}. Their maps allow repeated and unused disjoint whole-block coordinates. Lemma5.1 gives \(η_{i}\)\ensuremath{\text{\symbolfont\char"2192}}1 in the nonregular case. Fixing i0 with η\textsubscript{\(i_0\)}\textgreater0 givesn\_j/r\_j\ensuremath{\text{\symbolfont\char"2265}}\((n_i0/r_i0)\)\((N_i0,j/M_i0,j)\)\textgreater const, hence the positive top-cell dimension/rank lower bound. The proof is being incorporated into construction's full standalone Problem16.3 manuscript.
+
+Nontrivial torsion in the thin group is also now forced abstractly: exact positive divisibility plus torsion-freeness would make its cone unperforated, and thin sup-density would make the whole soft semigroup almost unperforated. The converse holds as well. This equivalence is proved in \href{../../../notes/roots-and-thin-classes/exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}. It is not necessary for the direct normalized root construction, which avoids the earlier amplification-normalization issue.
+
+\section{Continuation of GP Problem 16.3: torsion corners and coherent rays}\hypertarget{result-continuation-of-gp-problem-16-3-torsion-corners-and-coherent-rays}{}\label{result-continuation-of-gp-problem-16-3-torsion-corners-and-coherent-rays}
+
+\textbf{Scope.} Retain the RP2 torsion-corner mechanism and the proved bounded-torsion AF/UHF obstructions. Its missing corner Jiang-Su map remains a research route; later completed Jiang-Su uniqueness/nonuniqueness results do not silently settle this particular corner.
+
+This note records a new construction route, rigorous obstructions to some implementations, and the precise unresolved step. It does \textbf{not} claim a solution of Problem 16.3. The normalized-ray conditions and the algebraic AF-factorization obstruction are given in \href{../../../notes/roots-and-thin-classes/uhf_ray_uniqueness/main.pdf\#nameddest=thm:algebraic}{\emph{Uniqueness of Jiang--Su Cuntz-semigroup maps through UHF and AF algebras}, the algebraic-value theorem}. Distinct positive elements of equal rank do not by themselves give different Cu-morphisms out of \(\operatorname{Cu}(\mathcal Z)\). The corner problem in this section remains subject to the explicit limitations below.
+
+\subsubsection{A torsion-corner mechanism}\hypertarget{a-torsion-corner-mechanism}{}\label{a-torsion-corner-mechanism}
+
+There is a concrete way in which a Jiang--Su map into a full corner would produce the required pair of maps into an ordinary first-type Villadsen algebra. The corner map is the outstanding issue.
+
+Let X=RP² and let L be the complexification of its tautological real line bundle. Write x=c₁(L)\ensuremath{\text{\symbolfont\char"2208}}H²(X;Z)=Z/2. Then x\ensuremath{\text{\symbolfont\char"2260}}0, x²=0, and L\ensuremath{\text{\symbolfont\char"2295}}L is the trivial rank-two complex bundle. The last assertion follows from the classification of rank-two complex bundles over a two-dimensional CW complex by their first Chern class: c₁(L\ensuremath{\text{\symbolfont\char"2295}}L)=2x=0. Thus L is represented by a projection p₀ in M₂(C(X)) with 2{[}p₀{]}={[}1{]}.
+
+Choose odd integers \(c_{i}\)\ensuremath{\text{\symbolfont\char"2265}}3 and positive even integers \(k_{i}\), with Σ k\_i/c\_i\textless\ensuremath{\text{\symbolfont\char"221E}}. Put C₀=R₀=1, \(C_{i}\)=\ensuremath{\text{\symbolfont\char"220F}}\textsubscript{j\ensuremath{\text{\symbolfont\char"2264}}i}\(c_{j}\), \(R_{i}\)=\ensuremath{\text{\symbolfont\char"220F}}\textsubscript{j\ensuremath{\text{\symbolfont\char"2264}}i}\((c_j+k_j)\), and γ=lim C\_i/R\_i\textgreater0. Form the ordinary multiplicity-one first-type system
+
+\[
+ A_i=M_{2R_i}(C(X^{C_i})),
+\]
+
+with \(c_{i+1}\) coordinate eigenmaps and \(k_{i+1}\) point evaluations. Choose the point evaluations so that the coordinate images of later evaluation points are dense in each earlier spectrum. This can be done while keeping all prescribed \(k_{i}\): enumerate countable bases of the earlier spectra, assign each request to a distinct late stage, and use surjectivity of a coordinate projection to choose one of the evaluation points. The limit A is simple, separable, unital, nuclear, and stably finite. It is a first-type Villadsen algebra in the ordinary full-matrix sense. First-type simplicity and stable rank one are standard; the stable-rank-one input is Elliott--Ho--Toms, *A class of simple C*-algebras with stable rank one*, JFA 256 (2009), 307--322.
+
+Let \(p_{i}\) be the image of p₀. Its range bundle is
+
+\[
+ E_i=\bigoplus_{j=1}^{C_i}L_j\ \oplus\ \theta^{R_i-C_i},
+\]
+
+where \(L_{j}\) is pulled back from the j-th RP² coordinate. This follows by induction: a coordinate eigenmap creates an independent copy of every old line summand, and a point evaluation replaces the old bundle by a trivial bundle of the same rank. Consequently rank\((E_i)\)=\(R_{i}\) and \(E_{i}\)\ensuremath{\text{\symbolfont\char"2295}}\(E_{i}\) is trivial of rank \(2R_{i}\). The limit projection p therefore satisfies 2{[}p{]}=e={[}\(1_{A}\){]}. Its normalized rank is 1/2 for every trace.
+
+The characteristic-class obstruction is unusually explicit. Put \(x_{j}\)=c₁\((L_j)\). Then
+
+\[
+ c(E_i)=\prod_{j=1}^{C_i}(1+x_j),
+ \qquad c(E_i)^{-1}=\prod_{j=1}^{C_i}(1+x_j),
+ \qquad c_{C_i}(-E_i)=x_1\cdots x_{C_i}\ne0.
+\]
+
+Here \(2x_{j}\)=\(x_{j}\)²=0. Nonvanishing is seen after reduction modulo two: if \(a_{j}\)\ensuremath{\text{\symbolfont\char"2208}}H¹(RP²;F₂) is the standard generator, the reduction of \(x_{j}\) is \(a_{j}\)², and the product a₁²\ensuremath{\text{\symbolfont\char"22EF}}\(a_{C_{i}}\)² is nonzero in F₂{[}a₁,\ldots,\(a_{C_{i}}\){]}/\((a₁³,…,a_{C_i}³)\).
+
+Suppose \(E_{i}\) is a subbundle of a trivial rank-s bundle. Its complementary bundle has total Chern class c\((E_i)\)\ensuremath{^{-1}}, and hence rank at least \(C_{i}\). Therefore
+
+\[
+ E_i\subseteq\theta^s\quad\Longrightarrow\quad s-R_i\ge C_i.
+\]
+
+If q is a projection from the constant matrix subalgebras with normalized rank r, then at a sufficiently late stage its rank is \(2rR_{i}\). Cuntz comparison between projections is Murray--von Neumann comparison, and comparison of limit projections reflects at a finite stage. It follows that
+
+\[
+ r<\frac{1+\gamma}{2}\quad\Longrightarrow\quad p\not\precsim q.
+\]
+
+The same conclusion holds for the canonical soft ray β:Cu(Z)\ensuremath{\text{\symbolfont\char"2192}}Cu(A) at every parameter t\ensuremath{\text{\symbolfont\char"2264}}(1+γ)/2. Indeed, β\((s_t)\) is the supremum of an increasing sequence of constant projection classes with normalized ranks strictly below t. If the compact class {[}p{]} were below that supremum, it would be below one of those projections, contradicting the preceding inequality. Thus
+
+\[
+ [p]\not\le\beta(s_t)\qquad\left(0<t\le\frac{1+\gamma}{2}\right).
+\]
+
+This also proves that A is not Z-stable: a constant projection q of normalized rank strictly between 1/2 and (1+γ)/2 has \(d_{τ}\)(p)\textless \(d_{τ}\)(q) for every normalized trace, but p is not Cuntz below q. Thus strict comparison fails. The usual implication from Z-stability to strict comparison applies to this simple nuclear stably finite algebra.
+
+Now suppose that there exists a unit-preserving Cu-morphism
+
+\[
+ \sigma:\Cu(\mathcal Z)\longrightarrow\Cu(pAp),\qquad
+ \sigma(c_1)=[p].
+\]
+
+Compose with the map Cu(pAp)\ensuremath{\text{\symbolfont\char"2192}}Cu(A) induced by the corner inclusion, and define α=σ+σ pointwise. Addition of Cu-morphisms is a Cu-morphism, because addition in Cu preserves increasing suprema and the way-below relation. Its marked unit is 2{[}p{]}=e. For t\textgreater1/2, the source inequality c₁\ensuremath{\text{\symbolfont\char"2264}}\(s_{2t}\)=\(2s_{t}\) gives
+
+\[
+ [p]\le \sigma(s_{2t})=2\sigma(s_t)=\alpha(s_t).
+\]
+
+Choosing 1/2\textless t\ensuremath{\text{\symbolfont\char"2264}}(1+γ)/2 separates α from β. This deduction verifies all coherence and way-below conditions \textbf{conditional on σ}, because the maps are formed using existing Cu-morphisms, not by independently choosing representatives of ranks. A unital embedding Z\ensuremath{\text{\symbolfont\char"2192}}pAp would supply σ automatically. No such embedding has been constructed here.
+
+There is a minor language point in this conditional statement: because p is full, Cu(pAp) is Cu-isomorphic to Cu(A), with distinguished unit {[}p{]} rather than e. The inclusion is a Cu-morphism and is in fact a Cu-isomorphism after stabilization. Nothing in the argument assumes that pAp itself has a full-matrix first-type presentation; the final target A does have one.
+
+\subsubsection{Why the corner cannot be filled by UHF or AF shortcuts}\hypertarget{why-the-corner-cannot-be-filled-by-uhf-or-af-shortcuts}{}\label{why-the-corner-cannot-be-filled-by-uhf-or-af-shortcuts}
+
+The same example rules out much more than an obvious constant UHF subalgebra in pAp. The following elementary cohomology observation is useful.
+
+On Y=(RP²)\ensuremath{^{C}}, every positive-degree mod-two reduction of an integral cohomology class has square zero. To prove this, write H*(Y;F₂)=F₂{[}a₁,\ldots,\(a_{C}\){]}/\((a_i³)\), with \textbar \(a_{i}\)\textbar=1. The Bockstein operation Sq¹ is the derivation Sq¹\((a_i)\)=\(a_{i}\)². A class which lifts integrally lies in ker Sq¹. A monomial in which every occurring \(a_{i}\) has exponent one contributes under Sq¹ a sum of monomials with exactly one exponent two. Such terms cannot cancel against the Sq¹-images of monomials already containing an exponent two, because those images have at least two exponents two. Nor can they cancel against a different square-free monomial, whose support is different. Hence every monomial in a positive-degree element of ker Sq¹ contains an exponent two. Its square is zero, and in characteristic two the square of the sum is zero as well.
+
+In particular, for any complex vector bundle F over Y, its total Chern class modulo two has the form 1+u with u²=0. Consequently
+
+\[
+ \overline{c(F)}^{\,d}=
+ \begin{cases}
+ 1,&d\text{ even},\\
+ \overline{c(F)},&d\text{ odd}.
+ \end{cases}
+\]
+
+Suppose a unital finite-dimensional algebra \ensuremath{\text{\symbolfont\char"2295}}\textsubscript{\ensuremath{\ell}=1}\ensuremath{^{s}} M\textsubscript{d\textsubscript{\ensuremath{\ell}}} embeds into pAp. Finite-dimensional algebras are semiprojective, so the map lifts unitally to some sufficiently late corner \(p_iA_ip_i\). A finite-dimensional action on \(E_{i}\) decomposes \(E_{i}\) as
+
+\[
+ E_i\cong\bigoplus_{\ell=1}^s F_\ell\otimes\mathbb C^{d_\ell}
+\]
+
+for multiplicity bundles F\textsubscript{\ensuremath{\ell}}. Reduction of the total Chern class modulo two gives
+
+\[
+ \overline{c(E_i)}=\prod_{d_\ell\ \mathrm{odd}}\overline{c(F_\ell)}.
+\]
+
+Since the degree-\(2C_{i}\) part on the left is nonzero, Σ\textsubscript{d\textsubscript{\ensuremath{\ell}} odd}rank(F\textsubscript{\ensuremath{\ell}})\ensuremath{\text{\symbolfont\char"2265}}\(C_{i}\). If all d\textsubscript{\ensuremath{\ell}}\ensuremath{\text{\symbolfont\char"2265}}m, then
+
+\[
+ R_i=\sum_\ell d_\ell\operatorname{rank}(F_\ell)
+ \ge m\sum_{d_\ell\ \mathrm{odd}}\operatorname{rank}(F_\ell)
+ \ge m C_i.
+\]
+
+But C\_i/R\_i\ensuremath{\text{\symbolfont\char"2265}}γ. Therefore every such finite-dimensional algebra has at least one nonzero summand of size at most 1/γ. In particular, pAp admits no unital \(M_{m}\) embedding for any odd m\textgreater1/γ, and no unital embedding of an infinite UHF algebra. The even-matrix case is already excluded by the nonzero Chern class modulo two.
+
+More generally, pAp cannot contain unitally an AF algebra with no finite-dimensional quotients. For a unital AF algebra with no finite-dimensional quotients, the minimum size of the matrix summands in a suitable finite-dimensional approximation tends to infinity. This follows from the Bratteli diagram: a uniformly bounded sequence of descendant dimensions would give an infinite bounded-dimension path and hence a finite-dimensional quotient. Composing those finite-dimensional inclusions with an alleged embedding into pAp contradicts the preceding bound. A unital AF algebra receiving a unital map from Z cannot have a finite-dimensional quotient, since composing would give a nonzero finite-dimensional representation of the simple infinite-dimensional algebra Z.
+
+This establishes an exact obstruction to all AF factorizations of the required corner map. It does not establish an obstruction to a dimension-drop factorization, since multiplicity bundles for a dimension-drop representation can vary with the spectral parameter and need not exist as global vector bundles over Y.
+
+\subsubsection{A general bounded-torsion obstruction to UHF rays}\hypertarget{a-general-bounded-torsion-obstruction-to-uhf-rays}{}\label{a-general-bounded-torsion-obstruction-to-uhf-rays}
+
+The torsion proposal can also be excluded abstractly for a large class of targets. Let A be unital, stably finite, and of stable rank one. Assume the torsion subgroup of K₀(A) has finite exponent M. Suppose two unital maps from an infinite UHF algebra D to A are given, and let \(N_{i}\)\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"221E}} be the matrix sizes of D. Write \(x_{i}\) and \(y_{i}\) for the images of a minimal projection at the \(M_{N_{i}}\) stage, as elements of V(A). Then
+
+\[
+ N_i x_i=N_i y_i=e.
+\]
+
+Their difference in K₀(A) is torsion, so M\((x_i\ensuremath{\text{\symbolfont\char"2212}}y_i)\)=0. Stable rank one gives injectivity V(A)\ensuremath{\text{\symbolfont\char"2192}}K₀(A), hence \(Mx_{i}\)=\(My_{i}\) in V(A). For k=aM+b with 0\ensuremath{\text{\symbolfont\char"2264}}b\textless M, positivity gives
+
+\[
+ kx_i=aMy_i+bx_i
+ \le aMy_i+My_i
+ \le(k+M-1)y_i
+\]
+
+when b\textgreater0, and equality \(kx_{i}\)=\(ky_{i}\) when b=0. Thus in every case \(kx_{i}\)\ensuremath{\text{\symbolfont\char"2264}}(k+M\ensuremath{\text{\symbolfont\char"2212}}1)\(y_{i}\), and the same estimate holds with \(x_{i}\),\(y_{i}\) interchanged.
+
+Let α,β:Cu(Z)\ensuremath{\text{\symbolfont\char"2192}}Cu(A) be the maps obtained by factoring through these UHF maps. Fix s\textless t. For all sufficiently large i, put \(k_{i}\)=floor\((N_i s)\) and \(l_{i}\)=floor\((N_i t)\), decreasing \(k_{i}\) by one if needed when \(N_is\) is integral so that k\_i/N\_i\textless s. Then \(l_{i}\)\ensuremath{\text{\symbolfont\char"2212}}\(k_{i}\)\ensuremath{\text{\symbolfont\char"2265}}M\ensuremath{\text{\symbolfont\char"2212}}1. The compact approximants to α\((s_s)\) are dominated, after a sufficiently late stage, by compact approximants to β\((s_t)\). Equivalently, one can first fix a compact rational approximant k/N\_j\textless s, expand it to stage i, and use the displayed inequality there. Taking the supremum of those approximants gives α\((s_s)\)\ensuremath{\text{\symbolfont\char"2264}}β\((s_t)\). Taking s\ensuremath{\text{\symbolfont\char"2191}}t gives α\((s_t)\)\ensuremath{\text{\symbolfont\char"2264}}β\((s_t)\); symmetry gives equality. Compact integers agree by unitality, and infinity agrees by preservation of suprema.
+
+The same proof compares a UHF ray to the canonical constant-matrix ray whenever the canonical UHF algebra contains the source's matrix sizes. In a connected full-matrix AH system this holds for any UHF algebra which embeds unitally: the normalized rank 1/N of an image minimal projection must belong to the rank group generated by the constant matrix sizes, so N divides a sufficiently late canonical matrix size.
+
+For a fixed finite CW seed X, the torsion in K*\((X^n)\) has a common finite exponent, independent of n.~Indeed K*(X) is finitely generated; if M kills its torsion, the split complex K-theory Künneth sequence shows inductively that M kills the torsion of every finite power. Tensor products and Tor of finitely generated groups with M-torsion again have M-torsion, and the splitting rules out an exponent-increasing extension. The same bound holds in an arbitrary direct limit of these groups: if a limit element is torsion, a multiple vanishes at a finite stage, so at a later stage that representative is already torsion and is killed by M. Therefore finite-CW first-type Villadsen targets satisfy the bounded-torsion hypothesis.
+
+This is a genuine extension of the earlier Q-ordered Toms obstruction, but it is still an obstruction to one construction strategy, not a negative solution of GP 16.3. It applies to UHF factorizations; it does not imply that every Cu(Z) ray is algebraic or that every AF factorization has the same image in every finite-CW Villadsen target.
+
+\subsubsection{The remaining dimension-drop question}\hypertarget{the-remaining-dimension-drop-question}{}\label{the-remaining-dimension-drop-question}
+
+For the explicit corner pAp, the crucial condition is whether {[}p{]} is (m,m+1)-divisible in Cu(A), for every m, and whether these divisions can be made coherent across a Jiang--Su inductive system. In stable rank one, the inequality
+
+\[
+ m z\le[p]\le(m+1)z
+\]
+
+is equivalent to a unital embedding of the prime dimension-drop algebra \(Z_{m,m+1}\) into pAp. This is Rørdam--Winter, *The Jiang--Su algebra revisited*, Proposition 5.1, also recorded in Robert--Rørdam, *Divisibility properties for C*-algebras*, Example 3.12. Primary sources: \url{https://arxiv.org/pdf/0801.2259} and \url{https://arxiv.org/pdf/1106.5523}. A compatible family producing a full Z embedding is stronger than the separate existence of all these finite-stage embeddings.
+
+The Chern argument for finite-dimensional subalgebras does \textbf{not} yet handle this inequality. An element z is represented by a positive operator, not necessarily a projection. Although compactness of {[}p{]} permits choosing z'\ensuremath{\text{\symbolfont\char"226A}}z with {[}p{]}\ensuremath{\text{\symbolfont\char"2264}}(m+1)z', it does not make z' compact. Thus one cannot replace z by a global multiplicity bundle and apply the polynomial degree bound. This is the exact obstruction in the attempted proof, rather than a merely missing citation.
+
+Robert--Rørdam Lemma 6.1 supplies another possible route: if nx\ensuremath{\text{\symbolfont\char"2264}}my in an auxiliary Cu(C) and the corner is (m,n)-divisible, then x\ensuremath{\text{\symbolfont\char"2297}}{[}p{]}\ensuremath{\text{\symbolfont\char"2264}}y\ensuremath{\text{\symbolfont\char"2297}}{[}p{]}. A countercomparison after tensoring with p would disprove divisibility. No suitable fixed auxiliary comparison surviving the positive fraction of point evaluations has been found. For the simplest candidates, the topological degree grows like \(C_{i}\) while the comparison-rank margin grows like \(R_{i}\); the strict inequality γ\textless1 lets the latter dominate.
+
+Simplicity, stable rank one, or an AH presentation alone must not be cited as proving Z embeddability. Dadarlat--Hirshberg--Toms--Winter construct a simple nuclear algebra with no unital Z embedding, and Robert--Rørdam discuss the corresponding divisibility obstruction in Remark 3.14. Primary manuscript: \url{https://www.math.purdue.edu/~atoms/embed.pdf}. The corner above has not been identified with their example, and no nonembeddability conclusion for it is currently claimed.
+
+\subsubsection{Infinite-dimensional seeds and a warning}\hypertarget{infinite-dimensional-seeds-and-a-warning}{}\label{infinite-dimensional-seeds-and-a-warning}
+
+An infinite-dimensional compact seed could evade the uniform torsion-exponent argument. That possibility is not excluded by the abstract definition of a first-type system, although one must check the intended scope of the problem before using it. A divisible torsion K₀ subgroup alone is insufficient: for divisible torsion line classes, exterior products can vanish, allowing sums of the twists to be represented by a single line bundle and making positive-rank-gap comparisons trivial. Any successful infinite-seed construction needs a demonstrably persistent geometric order obstruction, not merely two different K₀ homomorphisms.
+
+Using only repeated copies of a single coordinate \((c_i=1)\) while matrix multiplicities grow also does not automatically solve the problem. Every fixed finite-stage topological feature can then be overwhelmed by later matrix amplification. A non-Z-stability claim for such an infinite-seed limit requires its own proof; none is supplied here.
+
+\subsubsection{Current completion status}\hypertarget{current-completion-status}{}\label{current-completion-status}
+
+The torsion-corner implication and the bounded-torsion UHF obstruction are proved above. The explicit RP² corner has no unital AF subalgebra without finite-dimensional quotients. What is not resolved by this argument in this attack is a coherent nonalgebraic Cu(Z) ray for its unit {[}p{]}, or a proof that a dimension-drop obstruction rules it out. No pair of distinct unital Cu(Z) maps into the specified first-type target has yet been constructed.
+
+\subsubsection{Completed uniqueness paper and strengthened scope, 5 November 2026}\hypertarget{completed-uniqueness-paper-and-strengthened-scope-5-november-2026}{}\label{completed-uniqueness-paper-and-strengthened-scope-5-november-2026}
+
+The full bounded paper is now \href{../../../notes/roots-and-thin-classes/uhf_ray_uniqueness/main.pdf}{\emph{Uniqueness of Jiang--Su Cuntz-semigroup maps through UHF and AF algebras}}, with a compiled eleven-page PDF at the same stem. Its main theorem applies to every simple unital diagonal limit \(M_{r_{i}}\)\((C(X^{n_i}))\) with a fixed connected finite CW seed and \(r_{i}\)\ensuremath{\text{\symbolfont\char"2192}}\ensuremath{\text{\symbolfont\char"221E}}. It proves uniqueness of every unit-preserving Cu(Z) map that factors by unit-preserving Cu-morphisms through any infinite UHF algebra. These need not be induced by *-homomorphisms. The full paper, including the monotracial AF extension in Section 7, has passed a separate mathematical audit. Every PDF page has been rendered and visually inspected; the final compilation has no warnings or unresolved references, and text extraction contains no unexpected control characters. The stable-rank-one input is Elliott--Ho--Toms, Theorem 4.1; the noncanonical Künneth splitting is verified in Bödigheimer, Theorem 5.8. The paper also contains the K0=(Q,Q+,1) uniqueness theorem for all rays with algebraic soft values, covering all AF factorizations into the designated Toms example.
+
+The final comparison across UHF types has a short direct K0 proof. If a compact image class x satisfies Nx={[}\(1_{A}\){]}, represent x in a finite-stage K0 group. At a later stage the equality itself holds, and applying the integer fiber-rank map gives N·z=\(r_{j}\). Thus N divides a constant matrix size \(r_{j}\). Doing this for every matrix stage of the source UHF algebra yields a compatible unital embedding of that UHF algebra into the canonical constant UHF algebra. The bounded-torsion theorem compares the two maps with this common source, so no common-divisor assumption on two arbitrary supernatural types is needed.
+
+There is now a stronger monotracial AF result under the narrower independent-coordinate hypothesis. Let \(Y_{i+1}\)=\(Y_{i}^{a_{i+1}}\), let each of these coordinate projections occur exactly once, add \(b_{i+1}\) point evaluations, and assume every tail product \ensuremath{\text{\symbolfont\char"220F}}\(a_{v}\)/\((a_v+b_v)\) has positive limit. The companion \href{../../../notes/explicit-comparison-models/annular_bundle_submonoid/main.pdf}{\emph{An ordered sphere-bundle submonoid in the Cuntz semigroup of a diagonal AH algebra A bounded calculation for the Toms cube system}}, Corollary 6.2, proves a positive normalized-rank cost for projection differences representing each fixed non-torsion rank-zero K0 class. Its proof and the AF-infinitesimal consequence have been independently audited. Section 7 of the uniqueness paper applies that rank cost to the positive K0 map induced by an arbitrary unit-preserving Cu map from a simple infinite monotracial AF source D. The unique source trace makes every kernel class a global infinitesimal. Its finite-stage coordinate ratios tend uniformly to zero, yielding projection-difference representatives whose image rank sums tend to zero; the rank-cost theorem forces the image class to be torsion.
+
+For a minimal projection \(p_{v}\) of a finite-dimensional source stage, its image has rational normalized rank \(λ_{v}\) in the canonical constant rank group. The class \(N_{v}\){[}\(p_{v}\){]}\ensuremath{\text{\symbolfont\char"2212}}\(m_{v}\){[}\(1_{D}\){]}, where \(λ_{v}\)=m\_v/N\_v, is a source infinitesimal. Hence the image \(x_{v}\) differs from the canonical compact class \(q_{v}\) of rank \(λ_{v}\) by torsion, and \(Mx_{v}\)=\(Mq_{v}\). For a fixed compact source class \(p=\sum_v k_vp_v\), the canonical classes \(q_{j}^{-}\)=Σmax\{\(k_{v}\)\ensuremath{\text{\symbolfont\char"2212}}M+1,0\}\(q_{v}\) and \(q_{j}^{+}\)=Σ\((k_v+M\ensuremath{\text{\symbolfont\char"2212}}1)\)\(q_{v}\) satisfy \(q_{j}^{-}\)\ensuremath{\text{\symbolfont\char"2264}}Φ(p)\ensuremath{\text{\symbolfont\char"2264}}\(q_{j}^{+}\). Their ranks differ from the trace of p by at most (M\ensuremath{\text{\symbolfont\char"2212}}1)/\(\operatorname{min}_{v}\) \(s_{j}\)(v), where \(s_{j}\)(v) are the source block sizes. These minimum sizes tend to infinity by simplicity and infinite dimensionality of D. Upper and lower comparisons at separated soft parameters then prove that every such AF-factorized Jiang--Su Cu-map equals the canonical ray. Only increasing suprema are used at the endpoint; no infimum preservation is assumed.
+
+This strengthens the earlier blanket statement that the AF route remains untouched: simple monotracial AF factorizations are now excluded under the independent-coordinate positive-tail hypotheses. The multitracial AF route remains unresolved because a class killed by a selected pulled-back trace need not be a global infinitesimal. For more general diagonal systems outside the independent-coordinate rank-cost hypotheses, the base UHF theorem remains valid, while the monotracial AF extension has not been proved here. In the K0=Q Toms example, all AF factorizations are already excluded without these extra source restrictions.
+
+The RP² corner construction above remains a research route, not an asserted solution. Its finite-dimensional Chern calculation does not decide whether the unit is (m,m+1)-divisible by noncompact classes. Specializing the Dadarlat--Hirshberg--Toms--Winter/Robert--Rørdam dimension-drop obstruction to \(E_{i}\)=\ensuremath{\text{\symbolfont\char"2295}}\(L_{j}\)\ensuremath{\text{\symbolfont\char"2295}}θ\textsuperscript{\(R_{i}\)\ensuremath{\text{\symbolfont\char"2212}}\(C_{i}\)} is the next concrete test. Until that calculation is completed, neither existence of a unital Z map into the corner nor its nonexistence has been established. The corner calculation is kept out of the completed uniqueness paper.
+
+\section{Exact roots, multiplier torsion, and failure of finite-matrix reflection}\hypertarget{result-exact-roots-multiplier-torsion-and-failure-of-finite-matrix-reflection}{}\label{result-exact-roots-multiplier-torsion-and-failure-of-finite-matrix-reflection}
+
+The hypotheses and root construction are those of the new two-colour dimension and nonunique Jiang--Su morphism papers. The multiplier identification is proved in Section~\ref{result-canonical-multiplier-k-theory-and-the-group-of-thin-classes}; it is reproduced below to make these consequences independently recoverable. The complete metric and multiplier-group calculation is supplied in \href{../../../notes/torsion-and-multipliers/canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier \(K_0\) group of a nonregular Villadsen algebra}}.
+
+\subsubsection{The thin group and exact divisibility}\hypertarget{the-thin-group-and-exact-divisibility}{}\label{the-thin-group-and-exact-divisibility}
+
+Let A be a simple, separable, unital, stably finite C*-algebra of stable rank one in the ordinary diagonal class under consideration. Put S=Cu(A). Let M consist of zero and the soft elements with thin boundary, and let H=G(M). Thinness means x\ensuremath{\text{\symbolfont\char"226A}}x+z for every nonzeroz\ensuremath{\text{\symbolfont\char"2208}}S. Thiel--Vilalta Lemmas6.8--6.10 show that M is additive, cancellative, and closed under taking summands of thin soft elements. The newly proved dim S\textsubscript{soft}=0 and Ortus--Pardo Proposition3.8 imply that every soft element has an exact positive nth root. Consequently M is positively divisible, and H is divisible: divide each positive term in any difference {[}a{]}\ensuremath{\text{\symbolfont\char"2212}}{[}b{]}.
+
+For each prime p, the direct annular construction gives \(a_{p}\) with
+
+\[
+p a_p=\beta_1,\qquad a_p\ne\beta_{1/p}.
+\]
+
+Both classes are soft and thin. Cancellativity makes M\ensuremath{\text{\symbolfont\char"2192}}H injective, so
+
+\[
+h_p=[a_p]_H-[\beta_{1/p}]_H
+\]
+
+is nonzero and has exact orderp. Since H is divisible, choose \(h_{(p,k+1)}\) withp \(h_{(p,k+1)}\)=\(h_{(p,k)}\), startingh\textsubscript{(p,1)}=\(h_{p}\).~Each \(h_{(p,k)}\) has exact order \(p^{k}\). Thus their generated subgroup is the Prüferp-groupZ(p\ensuremath{\text{\symbolfont\char"221E}}). The subgroups for distinct primes are independent, since a finite relation between primary torsion groups splits into its primary components. Hence
+
+\[
+\bigoplus_p\mathbb Z(p^\infty)\cong\mathbb Q/\mathbb Z
+\quad\hbox{embeds in }H.
+\]
+
+This conclusion is about actual torsion, not merely nonzero classes with zero rank pairing. The direct sum is also a direct summand because divisible abelian groups are injective, but the embedding is already sufficient here.
+
+\subsubsection{Every thin multiplier scale has the same group}\hypertarget{every-thin-multiplier-scale-has-the-same-group}{}\label{every-thin-multiplier-scale-has-the-same-group}
+
+Let0\ensuremath{\text{\symbolfont\char"2260}}w\ensuremath{\text{\symbolfont\char"2208}}M, choose a countably generated Hilbert A-module W with{[}W{]}=w, and putB=\(K_{A}\)(W). The map taking a projection in a finite matrix algebra overM(B) to the Cu class of its range module identifies
+
+\[
+V(M(B))\cong S_{\mathrm{tb}},
+\]
+
+where S\textsubscript{tb} contains all thin elements, including compact ones, and is viewed with its algebraic order. A multiplier projection splits a finite direct sum ofW, so its range is thin by the summand lemma. Conversely, for thinx, simplicity andx\ensuremath{\text{\symbolfont\char"226A}}\ensuremath{\text{\symbolfont\char"221E}}w implyx\ensuremath{\text{\symbolfont\char"2264}}Nw for someN. Thenx\ensuremath{\text{\symbolfont\char"226A}}x+w\ensuremath{\text{\symbolfont\char"2264}}(N+1)w. Thin complementability givesx+y=(N+1)w. Stable rank one turns Cu equality into an actual Hilbert-module unitary, sox is an orthogonally complemented range and hence a multiplier projection. Equal range classes give isomorphic modules; extending such a unitary by zero gives Murray--von Neumann equivalence of the multiplier projections. Thus the map is injective as well as surjective.
+
+Letσ:S\ensuremath{\text{\symbolfont\char"2192}}S\textsubscript{soft} be the additive largest-soft map. Ifp is compact, then for the fixed soft thinw,
+
+\[
+p+w=\sigma(p)+w.
+\]
+
+The left side is thin, soσ(p) is thin. The inclusionM\ensuremath{\text{\symbolfont\char"2192}}S\textsubscript{tb} andσ induce inverse maps on Grothendieck groups: compactp andσ(p) become equal after addingw, andσ is the identity onM. Therefore
+
+\[
+K_0(M(B))\cong H,
+\]
+
+with positive cones preserved; the multiplier unit corresponds tow. In particularK0(M(B)) containsQ/Z for every nonzero soft thin scalew. Thinness is equivalent to continuous scale for the corresponding nonunitalσ-unital simple hereditary algebra, by the approximate-identity-tail argument in \href{../../../notes/torsion-and-multipliers/idempotent_multiplier_root_criterion/main.pdf}{\emph{Prescribed soft unit values and multiplier torsion An exact criterion for Jiang--Su rays}}, Proposition3.2. No strict comparison or real rank zero is used in this identification.
+
+\subsubsection{Projection approximate identities need not reflect from a finite matrix algebra}\hypertarget{projection-approximate-identities-need-not-reflect-from-a-finite-matrix-algebra}{}\label{projection-approximate-identities-need-not-reflect-from-a-finite-matrix-algebra}
+
+Now assume A is a cube system, so every compact Cu class is scalar andV(A)=\(G_{+}\), whereG=\(\cup\)\ensuremath{_{i}} \(r_{i}\)\textsuperscript{\ensuremath{\text{\symbolfont\char"2212}}1}Z is a dense subgroup ofR. For a primep, \(letC_{p}\)=\(K_{A}\)\((H_(a_p))\). This algebra is simple, separable, nonunital, and has continuous scale because \(a_{p}\) is soft and thin. It is full and strongly Morita equivalent toA.
+
+The equalityp \(a_{p}\)=β1 and stable-rank-one Hilbert-module classification give
+
+\[
+M_p(C_p)\cong K_A(H_{\beta_1}).
+\]
+
+The latter has a projection approximate identity. Indeed, choose \(q_{n}\)\ensuremath{\text{\symbolfont\char"2208}}G strictly increasing to1, withq0=0. Represent each positive difference\((q_n\ensuremath{\text{\symbolfont\char"2212}}q_(n\ensuremath{\text{\symbolfont\char"2212}}1))\)u by a finitely generated projective module \(E_{n}\), and putE=\ensuremath{\text{\symbolfont\char"2295}}\ensuremath{_{n}} \(E_{n}\).~Its Cu class isβ1. The projections onto the finite partial sums belong \(toK_{A}\)(E) and form an approximate identity. Stable rank one identifiesE withH\textsubscript{(β1)}, giving the claimed projection approximate identity.
+
+Suppose \(C_{p}\) itself had a projection approximate identity. Its projection classes, viewed inCu(A), are scalarq u withq\ensuremath{\text{\symbolfont\char"2208}}G, and they are cofinal below the scale \(a_{p}\).~The scale is therefore the supremum of such scalar classes. Their normalized ranks have supremum1/p, because the rank \(ofa_{p}\) is1/p and dimension functions preserve the scale supremum. A scalar projection of rank1/p cannot lie below \(a_{p}\): multiplying that comparison byp would giveu\ensuremath{\text{\symbolfont\char"2264}}p \(a_{p}\)=β1, contrary to the canonical mixed order. Larger ranks are excluded by traces. Thus the scale equals
+
+\[
+\sup_{q\in G,\,q<1/p}q u=\beta_{1/p},
+\]
+
+contrary to the root construction. One can avoid any assumption that the given projection approximate identity is increasing: a sequence cofinal on cutoffs of a fixed strictly positive element makes its scalar ranks cofinal, and those ranks are totally ordered. Hence \(C_{p}\) has no projection approximate identity, although \(M_{p}\)\((C_p)\) does.
+
+This is precisely a failure of finite-matrix reflection of projection approximate identities. It is compatible with stable rank one and continuous scale. It is not a claim that real rank zero fails to be Morita invariant: neither \(C_{p}\) nor its matrix algebra is asserted to have real rank zero.
+
+\subsubsection{Additional verification for the complete-metric group calculation}\hypertarget{additional-verification-for-the-complete-metric-group-calculation}{}\label{additional-verification-for-the-complete-metric-group-calculation}
+
+For the scalar order-unit gauge onH, defined by
+
+\[
+\|h\|=\inf\{r>0:\ [\beta_r]_H+h\in M,\ [\beta_r]_H-h\in M\},
+\]
+
+the Hausdorff property follows directly from compact cancellation. If\textbar\textbar{[}a{]}\ensuremath{\text{\symbolfont\char"2212}}{[}b{]}\textbar\textbar=0, thena\ensuremath{\text{\symbolfont\char"2264}}b+βε for everyε\textgreater0. Givena′\ensuremath{\text{\symbolfont\char"226A}}a, softness and scalar coinitiality givea′+q u\ensuremath{\text{\symbolfont\char"2264}}a for some scalar compactq u\textgreater0. Forε\textless q, one hasa′+q u\ensuremath{\text{\symbolfont\char"2264}}b+βε\ensuremath{\text{\symbolfont\char"2264}}b+q u. Cancelling the compactq u yieldsa′\ensuremath{\text{\symbolfont\char"2264}}b; take suprema and use symmetry.
+
+Scalar corners preserve all geometric root hypotheses. A scalar projectionq u lifts to a constant projection in some stage. Its later corners areM\textsubscript{\((q r_j)\)}\((C(X_j))\) with exactly the same ordinary coordinate and point eigenvalue maps. They retain simplicity, unbounded multiplicities, scalar-point property, distinct-coordinate \(tailη_{i}\), and positive local dimension/rank. Their relative canonical scalar ray maps \(toβ_{(qt)}\). Applying the annular construction in such a corner gives nonzero \(h_{q}\)\ensuremath{\text{\symbolfont\char"2208}}H{[}p{]} satisfying\ensuremath{\text{\symbolfont\char"2212}}\(β_{q}\)\ensuremath{\text{\symbolfont\char"2264}}alg \(h_{q}\)\ensuremath{\text{\symbolfont\char"2264}}\(algβ_{q}\), so\textbar\textbar \(h_{q}\)\textbar\textbar\ensuremath{\text{\symbolfont\char"2264}}q. Since scalarq may tend to zero, everyH{[}p{]} is nondiscrete in the gauge metric.
+
+Once completeness of this metric is established, H{[}p{]} is a complete nondiscrete metric group and therefore has at least continuum cardinality: recursively choose two disjoint closed balls inside every preceding ball, with radii tending to zero, and use completeness along infinite binary branches. The upper bound is continuum because a countably based Cu semigroup is determined by subsets of its countable basis, andH consists of pairs of such classes. Thusdim\textsubscript{(Fp)}H{[}p{]}=continuum. The scalar real subgroup injects intoH/torsion and has rational dimensioncontinuum. Divisible-group classification then gives the abstract group
+
+\[
+H\cong\mathbb Q^{(\mathfrak c)}\oplus
+(\mathbb Q/\mathbb Z)^{(\mathfrak c)}.
+\]
+
+Root is preserving the complete proof, including metric completeness, in a separate manuscript. This abstract group isomorphism does not calculate its order or the full Cu semigroup.
+
+\subsubsection{Primary references}\hypertarget{primary-references-1}{}\label{primary-references-1}
+
+The exact interval theorem is Ortus--Pardo, Comm.Algebra31(2003)5011--5037, Proposition3.8, DOI10.1081/AGB-120023145, primary \url{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y&sequence=1}. The thin algebraic model and cancellation/complementability results are Thiel--Vilalta, Adv.Math394(2022)108016, Theorem7.8, Lemmas6.8--6.10 and Proposition6.13, primary \url{https://arxiv.org/pdf/2101.04522}. Hilbert-module classification is Coward--Elliott--Ivanescu, J.ReineAngew.Math623(2008)161--193, \url{https://arxiv.org/abs/0705.0341}. The divisible-group classification is Fuchs, *Abelian Groups*, SpringerMonographs(2015), Chapter4, §3, Theorem3.1, p140, chapter DOI10.1007/978-3-319-19422-6\_4, publisher \url{https://link.springer.com/chapter/10.1007/978-3-319-19422-6\_4}.
+
+\section{Finite metric balls with a prescribed affine trace value}\hypertarget{result-finite-metric-balls-with-a-prescribed-affine-trace-value}{}\label{result-finite-metric-balls-with-a-prescribed-affine-trace-value}
+
+\textbf{Scope.} Finite metric balls with a prescribed affine trace, including strict and boundary cases, derived from the exact root-fiber criterion; no continuous center selection or full metric-group classification.
+
+Research corollary, 5 November 2026. This note is an application of the exact all-n root-fibre ball criterion in the final symmetric-root paper. It does not modify any frozen paper and does not identify the whole thin metric group.
+
+\subsubsection{Hypotheses and statement}\hypertarget{hypotheses-and-statement}{}\label{hypotheses-and-statement}
+
+Let H be the complete thin group with continuous rank homomorphism
+
+\[
+\rho:H\longrightarrow\operatorname{Aff}(T(A)),
+\]
+
+canonical isometric affine section J, and trace kernel K. Fix a strictly positive continuous affine function f, and write
+
+\[
+\|g\|_f=\max_{\tau\in T(A)}\frac{|g(\tau)|}{f(\tau)}.
+\]
+
+The weighted scalar gauge \(ell_{f}\) is complete, satisfies \textbar\textbar ρh\textbar\textbar\ensuremath{_{f}}\ensuremath{\text{\symbolfont\char"2264}}\(ell_{f}\)(h), and has stable value
+
+\[
+\lim_{a\to\infty}\frac{\ell_f(ah)}a=\|\rho(h)\|_f.
+\]
+
+Assume the proved all-n finite-ball root criterion: a finite ball family B\((x_i,r_i)\) meets \{v:nv=h\} exactly when its centers are pairwise compatible and every n-fold center sum, allowing repetitions, satisfies
+
+\[
+\ell_f(x_{i_1}+\cdots+x_{i_n}-h)
+\leq r_{i_1}+\cdots+r_{i_n}.
+\]
+
+Suppose \(x_{1}\),\ldots,\(x_{m}\)\ensuremath{\text{\symbolfont\char"2208}}H and \(r_{i}\)\ensuremath{\text{\symbolfont\char"2265}}0 satisfy
+
+\[
+\ell_f(x_i-x_j)\leq r_i+r_j\qquad\text{for every }i,j.
+\]
+
+Then for every g\ensuremath{\text{\symbolfont\char"2208}}Aff(T(A)), the intersection of these balls contains an element of rank g if and only if
+
+\[
+\|\rho(x_i)-g\|_f\leq r_i\qquad\text{for every }i.
+\]
+
+Equivalently, for every such pairwise-compatible finite family,
+
+\[
+\rho\left(\bigcap_{i=1}^m\overline B_{d_f}(x_i,r_i)\right)
+=\bigcap_{i=1}^m\overline B_{\|\cdot\|_f}(\rho(x_i),r_i).
+\]
+
+If all the trace inequalities are strict, a common center can be chosen in the smaller coset J(g)+K{[}n{]} for every sufficiently large integer n.~No such torsion-coset assertion is made at trace-boundary points.
+
+\subsubsection{Strict trace inequalities}\hypertarget{strict-trace-inequalities}{}\label{strict-trace-inequalities}
+
+Necessity is immediate from the contractivity of ρ. For sufficiency first assume
+
+\[
+t_i:=\|\rho(x_i)-g\|_f<r_i\quad(1\leq i\leq m).
+\]
+
+Put \(h_{i}\)=\(x_{i}\)\ensuremath{\text{\symbolfont\char"2212}}J(g). Choose η\textgreater0 smaller than \(\operatorname{min}_{i}\)\((r_i\ensuremath{\text{\symbolfont\char"2212}}t_i)\), and let
+
+\[
+\delta=\min_i(r_i-t_i-\eta)>0.
+\]
+
+The stable-gauge formula gives nonnegative finite constants \(C_{i}\) such that
+
+\[
+\ell_f(a h_i)\leq a(t_i+\eta)+C_i
+\qquad(a\in\mathbb Z_{\geq0}).
+\]
+
+To obtain a bound for all integers, first use the limiting inequality for sufficiently large a, then enlarge \(C_{i}\) to cover the finitely many remaining values, including a=0.
+
+For any n-tuple of indices, write \(a_{i}\) for its multiplicities, so \(Σa_{i}\)=n.~Subadditivity gives
+
+\[
+\begin{aligned}
+\ell_f\left(\sum_i a_i x_i-nJ(g)\right)
+&=\ell_f\left(\sum_i a_i h_i\right)\\
+&\leq\sum_i a_i(t_i+\eta)+\sum_iC_i\\
+&\leq\sum_i a_i r_i-\delta n+\sum_iC_i.
+\end{aligned}
+\]
+
+Hence every n-tuple condition holds whenever n\ensuremath{\text{\symbolfont\char"2265}}\((ΣC_i)\)/δ. The pairwise ball compatibility was assumed from the outset. The all-n root-fibre criterion, with target nJ(g), therefore supplies \(v_{n}\) in every original ball with
+
+\[
+nv_n=nJ(g).
+\]
+
+Thus \(v_{n}\)\ensuremath{\text{\symbolfont\char"2212}}J(g)\ensuremath{\text{\symbolfont\char"2208}}H{[}n{]}=K{[}n{]}, since Aff(T(A)) is torsion-free. In particular ρ\((v_n)\)=g. The threshold is independent of the n-tuple, so this conclusion holds for every sufficiently large integer n.
+
+\subsubsection{Boundary trace inequalities}\hypertarget{boundary-trace-inequalities}{}\label{boundary-trace-inequalities}
+
+Assume now only \(t_{i}\)\ensuremath{\text{\symbolfont\char"2264}}\(r_{i}\). Enlarging all radii by any ε\textgreater0 gives strict trace inequalities and preserves pairwise compatibility, so the strict argument gives an exact rank-g element whose ball errors are at most ε.
+
+Choose a summable sequence of positive errors \(ε_{j}\) tending to zero. Let \(v_{1}\) have rank g and satisfy \(ell_{f}\)\((v_1\ensuremath{\text{\symbolfont\char"2212}}x_i)\)\ensuremath{\text{\symbolfont\char"2264}}r\textsubscript{\(i\)}+\(ε_{1}\). Given \(v_{j}\) with the corresponding bounds, adjoin to the original family the ball with center \(v_{j}\) and radius \(ε_{j}\). It remains pairwise compatible, because
+
+\[
+\ell_f(v_j-x_i)\leq\varepsilon_j+r_i.
+\]
+
+Its additional trace condition is satisfied, since ρ\((v_j)\)=g and therefore \textbar\textbar ρ\((v_j)\)\ensuremath{\text{\symbolfont\char"2212}}g\textbar\textbar\ensuremath{_{f}}=0\ensuremath{\text{\symbolfont\char"2264}}\(ε_{j}\). Enlarge every radius in this augmented family by \(ε_{j+1}\). All its trace inequalities are now strict. Applying the strict argument yields \(v_{j+1}\) with rank exactly g and
+
+\[
+\ell_f(v_{j+1}-x_i)\leq r_i+\varepsilon_{j+1},
+\qquad
+\ell_f(v_{j+1}-v_j)\leq\varepsilon_j+\varepsilon_{j+1}.
+\]
+
+The sequence is Cauchy. Completeness gives v\ensuremath{\text{\symbolfont\char"2208}}H, continuity of ρ gives ρ(v)=g, and passing to limits places v in every original closed ball. This proves the boundary case without compactness or a continuous choice of centers.
+
+Zero radii cause no problem. Alternatively, if \(r_{i}\)=0, its trace condition forces ρ\((x_i)\)=g and pairwise compatibility places the forced center \(x_{i}\) in every other ball.
+
+\subsubsection{Consequences and limitations}\hypertarget{consequences-and-limitations}{}\label{consequences-and-limitations}
+
+Taking g=0 recovers finite hyperconvexity of K and the eventual n-torsion center property for finite compatible positive-radius balls in K. More generally every trace fiber J(g)+K is an isometric translate of K and is finitely hyperconvex.
+
+The stronger displayed image identity concerns the intersection of arbitrary balls centered in H, not only balls whose centers already lie in the prescribed trace fiber. It retains exactly the necessary affine trace inequalities.
+
+The result does not provide a continuous center-selection map, an isometric embedding extension for finite valued groups, or a formula for individual distances between prescribed thin classes. In particular it does not identify the uncomputed scalar comparison cost. The eventual torsion-coset conclusion requires strict trace inequalities: at a zero-radius ball the unique center may differ from J(g) by an element of infinite order.
+
+The proof uses the stable-gauge theorem in \href{../../../notes/torsion-and-multipliers/canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier \(K_{0}\) group of a nonregular Villadsen algebra Thin Cuntz classes, completeness, and maximal divisible torsion}} and the final Proposition \texttt{prop:root-fibres} in \href{../../../notes/roots-and-thin-classes/symmetric_root_lifting/main.pdf}{\emph{Symmetric root lifting in the thin Cuntz group Exact metric quotients and prescribed thin Jiang--Su rays}}. The full argument was independently checked before preservation in this note.
+
+\section{Lower constant-rank classes and exact integer unit relations}\hypertarget{result-lower-constant-rank-classes-and-exact-integer-unit-relations}{}\label{result-lower-constant-rank-classes-and-exact-integer-unit-relations}
+
+The following result concerns the cube system of ``\href{../../../notes/explicit-comparison-models/supersoft_strip_cube_systems/main.pdf}{\emph{An exact constant-rank strip in the Cuntz semigroup of a Toms cube system Supersoft elements and ambient compact containment}}''. It does not construct a second unit-preserving morphism from \(\operatorname{Cu}(\mathcal Z)\). In particular, compatible fractional roots are not supplied.
+
+\subsubsection{Standing notation and established inputs}\hypertarget{standing-notation-and-established-inputs}{}\label{standing-notation-and-established-inputs}
+
+Use \(A_j=M_{r_j}(C(X_j))\), \(X_j=[0,1]^{6C_j}\), \(r_j=4Q_j\), and the independent-coordinate-plus-point-evaluation maps from the companion paper. Put \[
+ \theta=\lim_j C_j/Q_j>0,\qquad R=3\theta/4<1.
+\] For \(l\geq j\), let \[
+ c_{j,l}=C_l/C_j,\quad m_{j,l}=Q_l/Q_j,\quad
+ \eta_{j,l}=c_{j,l}/m_{j,l},\quad
+ \eta_j=\lim_l\eta_{j,l}.
+\] At each fixed \(j\), the normalized point-evaluation measures \(\nu_{j,l}\) increase in total variation to a measure \(\nu_j\) of mass \(1-\eta_j\). All finite tails have further point evaluations, so \(\eta_{j,l}>\eta_j\) for finite \(l\), and \(\eta_j\to1\) as \(j\to\infty\).
+
+Write \(S=\operatorname{Cu}(A)\), \(u=[1_A]\), and \[
+ \beta_t=\sup_{q\in G,\;0\leq q<t}qu,\qquad
+ G=\bigcup_j r_j^{-1}\mathbb Z.
+\] The scalar classes \(\beta_t\) are soft and thin. The semigroup is weakly cancellative, has binary infima, and addition distributes over those infima. Its radius of comparison is \(R\).
+
+The precise rank-of-infimum input is Antoine--Perera--Robert--Thiel, arXiv:1809.03984v3, Theorem 6.12: the map \(x\mapsto\widehat x\) preserves infima in \(L(F(S))\). The infimum there is not in general the pointwise minimum. If \(\widehat x\leq\widehat y\) pointwise, however, its infimum is exactly \(\widehat x\), which is the only application below. The same paper, Theorem 3.8, supplies distributivity. Standard compact subtraction follows from (O5): if a compact \(p\leq x\), there is \(v\) with \(x=p+v\); weak cancellation makes \(v\) unique. For nonzero soft \(x\) and a scalar compact \(qu\), the predecessor identity gives \[
+ \beta_q+x=qu+x.
+\]
+
+The fact that thin elements have finite continuous rank when a compact full unit is present is established in Thiel--Vilalta, arXiv:2101.04522v2, Example 6.5, citing Robert, Lemma 2.2.5. No converse is assumed.
+
+\subsubsection{The finite-stage bundle field}\hypertarget{the-finite-stage-bundle-field}{}\label{the-finite-stage-bundle-field}
+
+Fix a sufficiently late stage \(j\), put \(r=r_j\), and choose an integer \[
+ 1\leq D\leq 3C_j-1,\qquad D\leq r.
+\] We shall eventually take \(D=3C_j-1\), which is allowed since \(3C_j<4Q_j=r\). Embed \[
+ Y=(S^2)^D
+\] smoothly into an interior ball of \(X_j\). Such an embedding exists in \(\mathbb R^{2D+1}\): inductively, the boundary of a tubular neighborhood of a hypersurface after two additional ambient coordinates multiplies the hypersurface by \(S^2\).
+
+The embedding may be chosen disjoint from every point in the countable set of eventual constant eigenvalue maps into \(X_j\). Indeed, start with one embedding and vary a small translation in the ambient ball. For each forbidden point, translations whose image contains that point form a translate of the smooth lower-dimensional manifold \(Y\), hence a Lebesgue-null set. A countable union of these sets cannot exhaust the open set of allowed translations.
+
+Let \(L_i\) be the Hopf line pulled back from the \(i\)-th sphere, and put \[
+ F=\mathbf1^{r-D}\oplus\bigoplus_{i=1}^D L_i.
+\] Each \(L_i\) embeds in \(\mathbf1^2\), so \(F\subseteq\mathbf1^{r+D}\). Write \(p_F\) for the corresponding projection and extend it along a tubular retraction onto \(Y\). Choose a continuous scalar function \(0\leq f\leq1\), supported inside that neighborhood, with \(f^{-1}(1)=Y\). Define globally, in the fixed trivial block of dimension \(r+D\), \[
+ y_j=1-f(1-p_F).
+\] Outside the neighborhood this is the identity. Padding by zero places it in a finite matrix algebra over \(A_j\). Let \(y\) be its image class in \(S\).
+
+The fibre rank is \(r\) on \(Y\) and \(r+D\) off \(Y\). Every eventual point-evaluation block is therefore invertible. Set \[
+ d=D/r,\qquad \eta=\eta_j,\qquad
+ M=1+d,\qquad
+ m_0=1+(1-\eta)d,\qquad
+ P=1+(1-2\eta)d.
+\] For late \(j\), \(\eta>1/2\), so \[
+ 0<P<1<m_0<M.
+\]
+
+\subsubsection{Exact tracial bounds}\hypertarget{exact-tracial-bounds}{}\label{exact-tracial-bounds}
+
+Every trace on the limit restricts to \(A_j\) with a probability measure of the form \[
+ \nu_j+\eta\rho
+\] for a probability measure \(\rho\) on \(X_j\). To verify the needed inclusion, at every later stage the restriction contains the fixed positive summand \(\nu_{j,l}\); passing to continuous nonnegative scalar functions and then to the total-variation limit shows that the restriction dominates \(\nu_j\). Its remaining mass is \(\eta\).
+
+Because \(\nu_j(Y)=0\), \[
+ d_\tau(y)=M-d\,\mu_\tau(Y),
+ \qquad m_0\leq d_\tau(y)\leq M.
+\] The surviving trace based at any point of \(Y\) attains \(m_0\), and one based at a point outside \(Y\) attains \(M\). Thus these are the exact minimum and maximum. In particular, \(y\) is noncompact and has a strict uniform rank gap above \(u\).
+
+\subsubsection{Exact scalar packing, including every multiple}\hypertarget{exact-scalar-packing-including-every-multiple}{}\label{exact-scalar-packing-including-every-multiple}
+
+For every integer \(k\geq1\), define \[
+ P_k=kM-(k+1)\eta d=k m_0-\eta d.
+\] Then for every positive \(q\in G\), \[
+ qu\leq ky\quad\Longleftrightarrow\quad q<P_k. \tag{1}
+\]
+
+For the upper bound, a comparison of a scalar compact with \(ky\) lifts to a finite later stage \(l\), and persists at all later stages. On \(Y^{c_{j,l}}\), the target support bundle is the sum of the \(c_{j,l}\) independent pullbacks of \(kF\), together with trivial point blocks of rank \(k(r+D)\) per constant path. Write \(h_{v,i}\) for the degree-two generators of the sphere factors. The top nonzero Chern class of the nontrivial part is \[
+ c_{Dc_{j,l}}
+   =k^{Dc_{j,l}}\prod_{v=1}^{c_{j,l}}\prod_{i=1}^D h_{v,i}
+   \ne0
+\] in integral cohomology. If a trivial bundle of rank \(qr_l\) embeds in the target, its complement has this same top Chern class and hence rank at least \(Dc_{j,l}\). Therefore \[
+ q\leq P_{k,l}:=
+ \frac{k(r+D)-(k+1)\eta_{j,l}D}{r}.
+\] Since \(\eta_{j,l}>\eta\), one has \(P_{k,l}<P_k\). This proves the strict upper bound in (1).
+
+For the converse, \(kF\), a rank-\(kr\) bundle on a \(2D\)-dimensional finite CW complex, contains a trivial subbundle of rank \(kr-D\). A frame for this subbundle defines a map \[
+ Y\longrightarrow V_{kr-D}(\mathbb C^{k(r+D)}).
+\] The complex Stiefel manifold on the right is \(2(k+1)D\)-connected, so this map is null-homotopic. Extend the frame to the whole cube by a tubular retraction and that null-homotopy, making it constant away from the tubular neighborhood. Its compression of \(k y_j\) is positive invertible at every point: on \(Y\) the frame lies in \(kF\), and off \(Y\) the matrix \(k y_j\) is invertible on the fixed ambient block. Compactness gives a uniform lower bound. Polar normalization therefore realizes a trivial rank-\(kr-D\) projection in the hereditary algebra of \(k y_j\).
+
+At stage \(l\), use this trivial projection in every coordinate block and the full trivial support in every point block. This gives a global scalar projection below \(ky\) of normalized rank exactly \(P_{k,l}\). Since \(P_{k,l}\uparrow P_k\), every \(q<P_k\) eventually lies below such a projection. This proves (1). For \(k=1\), the initial visible trivial \(\mathbf1^{r-D}\) gives the same lower bound directly.
+
+\subsubsection{Strict lower constant-rank classes}\hypertarget{strict-lower-constant-rank-classes}{}\label{strict-lower-constant-rank-classes}
+
+For \(0<t\leq m_0\), put \[
+ z_t=\beta_t\wedge y.
+\] Theorem 6.12 of APRT gives \[
+ \widehat{z_t}=t\widehat u,
+\] since \(t\widehat u\leq\widehat y\). The element is noncompact, because it lies below the soft \(\beta_t\) at the same finite rank. The scalar packing is exact: \[
+ qu\leq z_t
+ \quad\Longleftrightarrow\quad q<\min\{t,P\}.
+\] Consequently \(z_t<\beta_t\) whenever \(P<t\leq m_0\). In particular, \(z=z_1\) is a strict lower class of constant rank one, lying below \(\beta_1\), with scalar packing threshold \(P\).
+
+As \(j\to\infty\) and \(D=3C_j-1\), one has \[
+ \eta_j\to1,\qquad D/r_j\to R,\qquad
+ P\longrightarrow1-R,\qquad m_0\longrightarrow1.
+\] Thus the deficit in scalar packing approaches the comparison radius, while the strict lower rank gap \(m_0-1\) remains positive at each individual stage.
+
+\subsubsection{Finite regularization to the exact integer unit relations}\hypertarget{finite-regularization-to-the-exact-integer-unit-relations}{}\label{finite-regularization-to-the-exact-integer-unit-relations}
+
+For every \(k\geq1\), the uniform functional gap \[
+ \widehat{ky}-\widehat{(k-1)u}
+ \geq \bigl(1+k(m_0-1)\bigr)\widehat u>R\widehat u
+\] gives \((k-1)u\leq ky\). Compact subtraction yields a unique element \(v_k\) such that \[
+ ky=(k-1)u+v_k. \tag{2}
+\] Its rank is \(k\widehat y-(k-1)\widehat u\), hence is uniformly at least \(1+k(m_0-1)\). For all sufficiently large \(k\), radius comparison therefore gives \(\beta_1\leq v_k\).
+
+Distributing an \(n\)-fold sum of a meet, and using the predecessor identity for the noncompact \(ky\), gives \[
+ \begin{aligned}
+ nz
+ &=\beta_n\wedge
+   \bigwedge_{k=1}^{n}\bigl((n-k)\beta_1+ky\bigr)\\
+ &=(n-1)u+
+     \left(\beta_1\wedge v_1\wedge\cdots\wedge v_n\right).
+ \end{aligned} \tag{3}
+\] Choose an integer \(K\) so that \(\beta_1\leq v_k\) for every \(k>K\), and set \[
+ w=\beta_1\wedge v_1\wedge\cdots\wedge v_K.
+\] The meet in (3) is then exactly \(w\) for every \(n\geq K\); this is finite stabilization, not an unsupported continuity claim about decreasing infima. The rank-of-infimum theorem gives \(\widehat w=\widehat u\). Also \[
+ w\leq v_1\wedge\beta_1=y\wedge\beta_1=z<\beta_1.
+\] In particular \(w\) is noncompact and soft.
+
+Fix an integer \(m\geq1\) and take \(n\geq K\). Applying (3) to \(n\) and \(mn\) gives \[
+ m(n-1)u+mw=mnz=(mn-1)u+w.
+\] Cancellation of the compact \(m(n-1)u\) proves \[
+ mw=(m-1)u+w\qquad(m\geq1). \tag{4}
+\] Thus \(2w=u+w\), and all integer translates have the exact relations required of the value at the soft integer \(1\) under a unit-preserving Jiang--Su ray.
+
+The scalar packing of \(w\) is still exactly \(P\). Indeed, distributing the meet as in (3) and applying (1) shows \[
+ qu\leq nz
+ \iff q<\min\left\{n,\,
+      \min_{1\leq k\leq n}(n-k+P_k)\right\}
+ \iff q<n-1+P,
+\] because \(n-k+P_k=n+k(m_0-1)-\eta d\) is strictly increasing in \(k\), and \(P<1\). Compact cancellation in (3), for \(n\geq K\), gives \[
+ qu\leq w\quad\Longleftrightarrow\quad q<P.
+\]
+
+Finally, \(w\) is not thin. If it were thin, use softness and the predecessor identity to rewrite (4) for \(m=2\) as \[
+ w+w=\beta_1+w.
+\] Cancellation with the common soft thin summand \(w\) would give \(w=\beta_1\), contradicting the strict packing deficit. This uses the established thin-summand cancellation theorem; it does not use cancellation with an arbitrary soft summand.
+
+\subsubsection{Exact remaining coherence gap}\hypertarget{exact-remaining-coherence-gap}{}\label{exact-remaining-coherence-gap}
+
+The element \(w\) is concrete, has constant normalized rank one, lies properly below the canonical soft predecessor of \(u\), and satisfies all positive integer unit relations. It is therefore a substantially stronger candidate unit value than an arbitrary constant-rank class.
+
+Nothing above produces elements \(w_{1/n}\) with \(n w_{1/n}=w\), let alone a compatible rational family with addition, increasing suprema, and the ambient way-below relation. In particular, the use of compact subtraction in (2) does not divide \(w\), and multiplying an inequality cannot be cancelled in this perforated semigroup. No solution of the unrestricted Jiang--Su-morphism problem is asserted here.
+
+\section{Thin Cuntz classes and a canonical continuous-scale multiplier algebra}\hypertarget{result-thin-cuntz-classes-and-a-canonical-continuous-scale-multiplier-algebra}{}\label{result-thin-cuntz-classes-and-a-canonical-continuous-scale-multiplier-algebra}
+
+These are conditional structural deductions under the explicitly stated hypotheses. They do not establish the required torsion bound or resolve Gardella--Perera Problem 16.3.
+
+\subsubsection{Setting}\hypertarget{setting}{}\label{setting}
+
+Let \(A\) be a separable, simple, unital, infinite-dimensional, stably finite \(C^*\)-algebra of stable rank one. Put \(S=\operatorname{Cu}(A)\), and write \(u=[1_A]\). Assume that a dense ordered subgroup \(D\subseteq\mathbb R\), containing (1), is represented by scalar compact classes
+
+\[
+q_d\in S_c\quad(d\in D_+),\qquad q_1=u,
+\qquad q_d+q_e=q_{d+e},
+\]
+
+and that this scalar monoid has its usual order. Define
+
+\[
+\beta_t=\sup_{d\in D,\,0\le d<t}q_d\qquad(0<t<\infty).
+\]
+
+Assume that these are the soft values of a unit-preserving morphism from \(\operatorname{Cu}(\mathcal Z)\), and that they are coinitial in the following stronger compact sense: every nonzero \(x\in S\) dominates some nonzero \(q_d\). These conditions hold for the canonical scalar family in the ordinary point-evaluation diagonal systems under investigation. No assertion about every simple stable-rank-one algebra is being made.
+
+An element \(x\in S\) has thin boundary when \(x\ll x+z\) for every nonzero \(z\in S\). Compact elements have thin boundary. The scalar coinitiality assumption gives thin boundary for every finite \(\beta_t\): choose \(q_d\le z\), then \(\beta_t\ll\beta_{t+d}\le\beta_t+z\).
+
+We use the established facts that thin elements form a submonoid, that every summand of a thin element is thin, that soft thin elements are cancellative, and that a thin \(x\ll y\) has an exact additive complement whenever the upper element \(y\) is soft. These are Thiel--Vilalta, *Covering dimension of Cuntz semigroups*, Lemmas 6.8--6.10 and Proposition 6.13. Proposition 6.13 applies to the whole simple stably finite semigroup; Theorem 6.15, which is formulated for an entirely soft semigroup, is not needed here. We also use the maximal-soft-element map \(\sigma\), its additivity, and
+
+\[
+\sigma(p)+z=p+z\qquad(p\in S_c,\ z\ne0\text{ soft}).
+\tag{1}
+\]
+
+The stable-rank-one Hilbert-module description is essential below: equality of Cuntz classes of countably generated Hilbert \(A\)-modules gives an actual unitary module isomorphism. Merely having stable equivalence of modules would not suffice.
+
+\subsubsection{A concrete hereditary model of the canonical soft unit}\hypertarget{a-concrete-hereditary-model-of-the-canonical-soft-unit}{}\label{a-concrete-hereditary-model-of-the-canonical-soft-unit}
+
+Choose \(0=d_0<d_1<d_2<\cdots<1\), with \(d_j\in D\) and \(d_j\to1\). Let \(P_j\) be a finitely generated projective Hilbert \(A\)-module representing \(q_{d_j-d_{j-1}}\), and form the Hilbert direct sum
+
+\[
+H=\bigoplus_{j\ge1}P_j.
+\]
+
+Its Cuntz class is
+
+\[
+[H]=\sup_jq_{d_j}=\beta_1.
+\]
+
+Set \(B=\mathcal K_A(H)\). Kasparov stabilization realizes \(H\) as a complemented submodule of the standard countably generated module, and then realizes \(B\) as a hereditary subalgebra of \(A\otimes\mathcal K\). Since \(A\) is simple and \(H\ne0\), this hereditary subalgebra is full. The associated Morita identification of Cuntz semigroups is the one used throughout this note.
+
+Let \(e_n\in B\) be projection onto the first \(n\) summands of \(H\). Then \(e_n\) is an increasing projection approximate identity for \(B\), with
+
+\[
+[e_n]=q_{d_n},\qquad
+[e_m-e_n]=q_{d_m-d_n}\quad(m>n).
+\tag{2}
+\]
+
+The algebra \(B\) is nonunital. Indeed, unitality would make the identity of \(\mathcal K(H)\) compact, so \(H\) would be a finitely generated projective module and \(\beta_1\) would be compact. It is simple, separable and nonelementary by full hereditary permanence.
+
+\paragraph{\texorpdfstring{Proposition: \(B\) has continuous scale}{Proposition: B has continuous scale}}\hypertarget{proposition-b-has-continuous-scale}{}\label{proposition-b-has-continuous-scale}
+
+For every nonzero \(a\in B_+\), there is \(N\) such that
+
+\[
+e_m-e_n\precsim_B a\qquad(m>n\ge N).
+\tag{3}
+\]
+
+To prove this, choose \(d>0\) in \(D\) with \(q_d\le[a]\), using compact scalar coinitiality in \(S\). Choose \(N\) with \(1-d_N<d\). Then (2) gives
+
+\[
+[e_m-e_n]=q_{d_m-d_n}\le q_d\le[a]
+\]
+
+for all \(m>n\ge N\). Comparison between two positive elements of a hereditary subalgebra is the same in that hereditary subalgebra and in its containing algebra. Thus the comparison holds in \(B\), proving (3). This is the usual continuous-scale criterion for the displayed approximate identity; it is equivalent to the corresponding criterion for any normalized approximate identity.
+
+This proof uses an actual projection exhaustion and the scalar order. Finite trace of a scale by itself would not prove continuous scale.
+
+\subsubsection{Maximal soft predecessors of compact classes are algebraic}\hypertarget{maximal-soft-predecessors-of-compact-classes-are-algebraic}{}\label{maximal-soft-predecessors-of-compact-classes-are-algebraic}
+
+\paragraph{Proposition}\hypertarget{proposition}{}\label{proposition}
+
+For every compact \(p\in S\), the class \(\sigma(p)\) is the supremum of an increasing sequence of compact classes.
+
+Fix \(x'\ll\sigma(p)\), and choose \(x'\ll x''\ll\sigma(p)\). Axiom (O5) provides \(c\in S\) such that
+
+\[
+x''+c\le p\le\sigma(p)+c.
+\]
+
+The element \(c\) is nonzero, because \(p\not\le\sigma(p)\). Choose a nonzero scalar compact \(q_d\le c\). Since \(q_d\le p\), represent it by an actual subprojection of a projection representing \(p\), and write
+
+\[
+p=q_d+r_d
+\]
+
+with \(r_d\) compact. Compact cancellation gives \(x'\le r_d\). Moreover \(r_d\le\sigma(p)\): the element \(r_d+\sigma(q_d)\) is soft, lies below \(p\), and hence lies below the maximal soft class \(\sigma(p)\).
+
+Choose scalar \(d_n\downarrow0\), all below one scalar projection already below \(p\), and let \(r_{d_n}\) be the compact complements. They can be considered as classes without making a separate choice of nested representatives. If \(0<d'<d\), then
+
+\[
+p=q_{d'}+r_{d'}=q_{d'}+(q_{d-d'}+r_d),
+\]
+
+and compact cancellation yields \(r_{d'}=q_{d-d'}+r_d\ge r_d\). The preceding domination argument applies eventually for every \(x'\ll\sigma(p)\), so
+
+\[
+\sigma(p)=\sup_n r_{d_n}.
+\tag{4}
+\]
+
+The actual complementary projections are indispensable. An abstract sub-Cu-semigroup obtained by deleting non-scalar compact classes need not contain these complements.
+
+\subsubsection{All thin classes are multiplier projection classes}\hypertarget{all-thin-classes-are-multiplier-projection-classes}{}\label{all-thin-classes-are-multiplier-projection-classes}
+
+Let \(T\subseteq S\) be the additive monoid of all thin-boundary elements, including compact elements and zero. There is an additive map
+
+\[
+\Theta:V(M(B))\longrightarrow T,
+\qquad
+\Theta([P])=[P H^{\oplus n}],
+\quad P\in M_n(M(B)).
+\tag{5}
+\]
+
+Here \(M(B)=\mathcal L_A(H)\), and the class on the right is the Cuntz class of the range Hilbert \(A\)-module.
+
+\paragraph{Theorem}\hypertarget{theorem}{}\label{theorem}
+
+The map (5) is a monoid isomorphism. The claim is about monoids; no assertion that the algebraic order on \(V(M(B))\) equals every ambient Cu comparison is required.
+
+The range of (5) consists of thin elements because
+
+\[
+[P H^{\oplus n}]+[(1-P)H^{\oplus n}]=n\beta_1,
+\]
+
+and summands of thin elements are thin.
+
+For injectivity, suppose the range modules of \(P\in M_n(M(B))\) and \(Q\in M_m(M(B))\) have equal Cuntz classes. Stable rank one of \(A\) gives a unitary Hilbert-module isomorphism \(U:PH^{\oplus n}\to QH^{\oplus m}\). Extend \(U\) to be zero on the complementary summand \((1-P)H^{\oplus n}\). The resulting adjointable operator is a rectangular matrix over \(\mathcal L(H)=M(B)\), with initial projection \(P\) and final projection \(Q\). Thus the two projections are Murray--von Neumann equivalent after the usual stabilization.
+
+For surjectivity, first observe that every thin \(x\) is bounded by a compact multiple of \(u\). Indeed,
+
+\[
+x\ll x+u\le\infty u,
+\]
+
+and \(\infty u=\sup_nnu\), so \(x\le Nu\) for some \(N\). Hence
+
+\[
+x\le Nu\ll\beta_{N+1}.
+\]
+
+Complementability of thin elements supplies \(y\in S\) with \(x+y=\beta_{N+1}\). Choose Hilbert modules \(X,Y\) representing these classes. Stable rank one gives an actual isomorphism
+
+\[
+X\oplus Y\cong H^{\oplus(N+1)}.
+\]
+
+The orthogonal projection onto the transported \(X\)-summand belongs to \(M_{N+1}(M(B))\) and maps to \(x\). This proves surjectivity.
+
+The monoid \(T\) need not be cancellative: equation (1) identifies compact \(p\) and soft \(\sigma(p)\) after addition of a nonzero soft element. Accordingly, the theorem does not assert projection cancellation in \(M(B)\).
+
+\subsubsection{\texorpdfstring{The thin-soft group is exactly \(K_0(M(B))\)}{The thin-soft group is exactly K\_0(M(B))}}\hypertarget{the-thin-soft-group-is-exactly-k_0mb}{}\label{the-thin-soft-group-is-exactly-k_0mb}
+
+Let \(T_{\mathrm{soft}}\) be zero together with the soft thin elements, and let \(G_{\mathrm{tb}}\) be its Grothendieck group. This soft monoid is cancellative by the thin-boundary cancellation theorem.
+
+The map \(\sigma:T\to T_{\mathrm{soft}}\), fixing soft elements and replacing a compact \(p\) by \(\sigma(p)\), is additive. It really has thin values: equation (1) with \(z=\beta_\delta\) expresses \(\sigma(p)\) as a summand of the thin element \(p+\beta_\delta\). Inclusion \(T_{\mathrm{soft}}\to T\) is a right inverse for \(\sigma\). In the group completion of \(T\), the two classes \(p\) and \(\sigma(p)\) agree, again by (1). Thus the two induced group maps are inverse, and (5) gives
+
+\[
+K_0(M(B))\cong G(T)\cong G_{\mathrm{tb}}.
+\tag{6}
+\]
+
+This does not identify \(G_{\mathrm{tb}}\) with \(K_0(A)\). The latter maps into (6) through compact classes and then through their soft predecessors. New multiplier projection classes may contribute additional elements or torsion. Establishing a torsion bound for (6) is a concrete remaining task.
+
+\subsubsection{\texorpdfstring{A thin Jiang--Su ray gives an actual UHF representation in \(M(B)\)}{A thin Jiang--Su ray gives an actual UHF representation in M(B)}}\hypertarget{a-thin-jiangsu-ray-gives-an-actual-uhf-representation-in-mb}{}\label{a-thin-jiangsu-ray-gives-an-actual-uhf-representation-in-mb}
+
+Let \(\alpha:\operatorname{Cu}(\mathcal Z)\to S\) preserve the unit and have thin finite soft values. The already proved thin-ray dichotomy gives \(\alpha_1=\beta_1\). For \(n\ge1\), choose a countably generated module \(X_n\) representing \(\alpha_{1/n!}\), with \(X_1=H\). The ray identities give
+
+\[
+[X_n]=(n+1)[X_{n+1}],
+\]
+
+so stable rank one provides actual module isomorphisms
+
+\[
+U_n:X_n\xrightarrow{\cong}X_{n+1}^{\oplus(n+1)}.
+\]
+
+Recursively identify \(H\cong X_n^{\oplus n!}\), choosing the next identification by applying \(U_n\) to every summand. The matrix algebra \(M_{n!}\) then acts on the first tensor factor of \(X_n^{\oplus n!}\), and these actions are compatible with the standard inclusion \(M_{n!}\to M_{(n+1)!}\). Consequently there is an actual unital embedding
+
+\[
+\rho_\alpha:\mathcal Q\longrightarrow M(B),
+\tag{7}
+\]
+
+where \(\mathcal Q\) is the universal UHF algebra. The range module of a rank-\(k\) projection at stage \(M_{n!}\) has Cuntz class \(\alpha_{k/n!}\).
+
+This construction uses compatible choices of module isomorphisms. It does not merely place unrelated rational summands separately in unrelated matrix algebras. It also does not produce an embedding of \(\mathcal Q\) into \(A\): the unit of \(M(B)\) corresponds to the noncompact class \(\beta_1\) in \(S\).
+
+Under (6), the difference of the \(K_0\)-maps of (7) and the analogous canonical representation is
+
+\[
+q\longmapsto [\alpha_q]-[\beta_q]\in G_{\mathrm{tb}}.
+\]
+
+It vanishes at (1), and hence factors through \(\mathbb Q/\mathbb Z\). Thus any noncanonical thin ray produces the previously isolated divisible-torsion phenomenon inside the actual group \(K_0(M(B))\).
+
+\subsubsection{Exact unresolved implications}\hypertarget{exact-unresolved-implications}{}\label{exact-unresolved-implications}
+
+The preceding deductions do not show that every multiplier projection is a strict sum of projections of \(B\). That statement would say that every thin class is algebraic. Nor do they show that algebraicity is reflected by a finite multiple \(x\mapsto nx\). In the Hilbert-module picture the latter is a finite-matrix descent question for projection approximate identities.
+
+The standard multiplier projection classification results using real rank zero and strict comparison cannot be applied to the perforated AH targets. Continuous scale alone gives a simple purely infinite corona but does not supply those missing projection classification hypotheses. The new abstract countermodel has a torsion-free compact group and a thin-soft group containing \(\mathbb Q/\mathbb Z\); it therefore rules out deriving the desired bound from the presently listed abstract Cu axioms and scalar data alone.
+
+For the independent-coordinate finite-CW systems, the established bounded-torsion theorem controls actual compact \(K_0(A)\) classes. A proof that the additional multiplier group in (6) has the same kind of torsion bound, or a direct proof that the UHF representations (7) are quasidiagonal relative to the canonical projection exhaustion, would be an additional theorem. Neither is assumed here.
+
+\subsubsection{Further specialization to the cube systems}\hypertarget{further-specialization-to-the-cube-systems}{}\label{further-specialization-to-the-cube-systems}
+
+For the standard cube systems, the Morita identification gives \(K_0(B)=\mathbb Q\) and \(K_1(B)=0\). Every normalized trace of \(A\) restricts to a bounded trace on \(B\) with scale one and extends to a trace on \(M(B)\). Its pairing with the scalar \(K_0(B)\) class \(q\) is \(q\). Therefore \(K_0(B)\to K_0(M(B))\) is injective. The six-term exact sequence yields
+
+\[
+0\longrightarrow\mathbb Q\longrightarrow K_0(M(B))
+\longrightarrow K_0(M(B)/B)\longrightarrow0.
+\]
+
+Since the abelian group \(\mathbb Q\) is injective, this sequence splits as a sequence of groups, although no canonical splitting is asserted. In particular the torsion subgroups of the multiplier and corona \(K_0\) groups are isomorphic. The corona unit has zero \(K_0\) class: under (6), the multiplier unit is \(\beta_1=\sigma(u)\), which has the same group class as the actual compact class \(u\) coming from \(K_0(B)\).
+
+For a thin ray, the algebra \(E_\alpha=B+\rho_\alpha(\mathcal Q)\) is a split essential extension of \(\mathcal Q\) by \(B\). The quotient representation is injective because \(\mathcal Q\) is simple and its unit maps to the nonzero corona unit. Thus
+
+\[
+K_0(E_\alpha)\cong K_0(B)\oplus K_0(\mathcal Q)
+\cong\mathbb Q\oplus\mathbb Q.
+\]
+
+The difference between the two scalar directions maps to the thin-ray deviation in \(K_0(M(B))\). Its value at \(1\) vanishes, but that alone does not force the map from \(\mathbb Q\) to vanish: an image in \(\mathbb Q/\mathbb Z\) is precisely the possible obstruction. Equivalently, the kernel of \(K_0(E_\alpha)\to K_0(M(B))\) would have to be pure in the relevant diagonal direction to rule it out. No purity result is assumed.
+
+The module-isomorphism input is Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, Theorem 3; the statement is also recorded explicitly in Ortega--Rørdam--Thiel, *The Cuntz semigroup and comparison of open projections*, Section 6.2, \url{https://web.math.ku.dk/~/rordam/manus/ORT-2010-revised.pdf}. Continuous scale and the simple-corona equivalence are discussed in Huaxin Lin, *Simple C*-algebras with continuous scales and simple corona algebras*, Proc. Amer. Math. Soc. 112 (1991), 871--880, doi:10.1090/S0002-9939-1991-1079711-8, and in the later source \url{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B8A69B4501948FAE7FDB4F04978C2A16/S0008414X00018757a.pdf/extensions/_by/_simple/_calgebras/_quasidiagonal/_extensions.pdf}, Theorem 1.1.
+
+\section{Tubular bundle identities and the capped torsion obstruction}\hypertarget{result-tubular-bundle-identities-and-the-capped-torsion-obstruction}{}\label{result-tubular-bundle-identities-and-the-capped-torsion-obstruction}
+
+\textbf{Scope.} Tubular transfer of genuine bundle identities to Cuntz identities and failure of naive common-baseline capped torsion regularization; does not construct a noncanonical ray.
+
+This note isolates a proved passage from actual bundle identities to Cuntz identities and a limitation of the most direct attempt to regularize those identities into a finite torsion group at a soft unit. It does not construct a noncanonical Jiang--Su ray.
+
+\subsubsection{The tubular congruence lemma}\hypertarget{the-tubular-congruence-lemma}{}\label{the-tubular-congruence-lemma}
+
+Let \(X\) be compact metrizable, let \(Y\subseteq X\) be compact, and suppose that an open neighborhood \(U\) of \(Y\) retracts continuously to \(Y\), with retraction \(\rho\). Let \(f:X\to[0,1]\) be continuous, with \(f^{-1}(1)=Y\) and support compactly contained in \(U\). If \(p\in M_N(C(Y))\) is a projection, define
+
+\[
+a_p(x)=
+\begin{cases}
+1_N-f(x)(1_N-p(\rho(x))),&x\in U,\\
+1_N,&x\notin U.
+\end{cases}
+\]
+
+The positive field is continuous. It is invertible on \(X\setminus Y\), and its range on \(Y\) is the bundle represented by \(p\).
+
+Suppose that \(p,q\in M_N(C(Y))\) are unitarily conjugate. Then
+
+\[
+[a_p]+[1_N]=[a_q]+[1_N]
+\quad\text{in }\operatorname{Cu}(C(X)).
+\tag{1}
+\]
+
+Consequently, after applying any homomorphism into a stable-rank-one C*-algebra \(A\), the classes of the two positive fields agree in \(\operatorname{Cu}(A)\), by cancellation of the compact summand \([1_N]\).
+
+To prove (1), choose \(u:Y\to U(N)\) with \(upu^*=q\). The map \(\operatorname{diag}(u,u^*)\) is nullhomotopic as a map into \(U(2N)\). This follows from the usual two-by-two rotation homotopy, which depends continuously on \(u\). Choose \(0<c<1\) and a continuous cutoff of \(f\) which is one on \(\{f\geq c\}\) and zero near \(X\setminus U\). The nullhomotopy, pulled back along \(\rho\) and composed with this cutoff, gives a global unitary \(v\in M_{2N}(C(X))\) which is \(\operatorname{diag}(u,u^*)\) on \(\{f\geq c\}\) and is the identity outside \(U\).
+
+Put
+
+\[
+b=a_q\oplus1_N,\qquad
+c'=v(a_p\oplus1_N)v^*.
+\]
+
+These fields agree on the open set \(\{f>c\}\), which contains \(Y\), and on its boundary. On the closed set \(\{f\leq c\}\), both are invertible with a uniform lower bound \(1-c\). Define
+
+\[
+w(x)=
+\begin{cases}
+b(x)^{-1/2}c'(x)^{1/2},&f(x)\leq c,\\
+1_{2N},&f(x)\geq c.
+\end{cases}
+\]
+
+The formulas agree at \(f=c\), so \(w\) is continuous and invertible. They give \(w^*bw=c'\). Thus \(a_p\oplus1_N\) and \(a_q\oplus1_N\) are Cuntz equivalent, proving (1).
+
+The hypothesis that \(p\) and \(q\) are unitarily conjugate follows from isomorphism of their range bundles together with isomorphism of their complementary bundles. If the range bundles are isomorphic and \(Y\) is a finite CW complex of dimension \(d\), it is enough to choose the ambient padding so that the complements lie in the usual stable cancellation range, for example with common rank at least \(d/2\). This padding is a hypothesis of the construction; it cannot be supplied afterward by cancelling an additional noncompact positive field.
+
+In particular, let \(\{F_g:g\in G\}\) be finitely many bundles of a common rank, indexed by a finite abelian group, with actual bundle identities
+
+\[
+F_g\oplus F_h\cong F_0\oplus F_{g+h}.
+\tag{2}
+\]
+
+Choose a common ambient \(N\) large enough that complements of the bundle sums in (2) are isomorphic. Applying the lemma to the direct sums of their projection representatives gives, in a stable-rank-one limit algebra,
+
+\[
+y_g+y_h=y_0+y_{g+h},
+\qquad y_g=[a_{p_{F_g}}].
+\tag{3}
+\]
+
+For example, a torsion line \(T\) over \(\mathbb{RP}^2\) satisfies \(T\oplus T\cong\theta^2\). Thus \(F_0=F\oplus\theta\) and \(F_1=F\oplus T\) satisfy the cyclic order-two identity \(2F_1\cong2F_0\), after pulling back to a product base if desired.
+
+The tubular congruence argument has passed an independent audit. The conclusion concerns actual bundle sums and ample complementary rank; equality of stable K-classes alone is not substituted for those conditions.
+
+\subsubsection{Why adding a scalar rank complement is unavailable}\hypertarget{why-adding-a-scalar-rank-complement-is-unavailable}{}\label{why-adding-a-scalar-rank-complement-is-unavailable}
+
+The elements \(y_g\) have the same fiber-rank profile, but it jumps at \(Y\). In an independent-coordinate inductive system with positive coordinate tails, surviving point traces detect this jump. Their common rank function \(\widehat y\) is lower semicontinuous and need not be continuous.
+
+An expression \(y_g+b\) with constant rank \(t\) would require \(\widehat b=t-\widehat y\). At a genuine downward rank jump of the positive field, this proposed complement has an upward jump and is not lower semicontinuous. It therefore cannot be the rank function of a positive Cuntz class. The ambient scalar rank section supplies lower semicontinuous affine functions; it does not fix this defect.
+
+This is why the existing lower constant-rank construction uses an infimum with a scalar cap rather than adding a complementary positive class. Infimum does not automatically preserve the group identity (3).
+
+\subsubsection{A precise obstruction to common-baseline capped regularization}\hypertarget{a-precise-obstruction-to-common-baseline-capped-regularization}{}\label{a-precise-obstruction-to-common-baseline-capped-regularization}
+
+Work in the cube systems of \href{../../../notes/roots-and-thin-classes/lower_constant_rank_regularization/main.pdf}{\emph{Noncanonical soft unit values in simple cube AH algebras Exact scalar packing and integer unit relations}}, or more abstractly in a simple stable-rank-one Cuntz semigroup with compact unit \(u\), canonical soft scalar classes \(\beta_q\), distributive infima, finite comparison radius \(R<1\), and the explicit absorption identity \(\beta_q+x=qu+x\) for every positive integer \(q\) and every nonzero soft \(x\). The cube hypotheses supply this identity by cofinal scalar compact classes. Suppose all \(y_g\) are soft and satisfy
+
+\[
+\widehat y_g\geq m_0\widehat u
+\quad\text{uniformly},\qquad m_0>1.
+\]
+
+Set \(z_g=\beta_1\wedge y_g\). The already proved integer regularization of \(z_0\) gives a soft \(w_0\) with
+
+\[
+n z_0=(n-1)u+w_0
+\]
+
+for all sufficiently large \(n\). Consider the most direct proposed translate:
+
+\[
+n z_0+z_g=nu+w_g
+\tag{4}
+\]
+
+with an eventual residual \(w_g\).
+
+Such residuals do exist by the same finite-infimum argument, and every one satisfies
+
+\[
+w_g\leq w_0.
+\tag{5}
+\]
+
+Here are the details. Compact subtraction gives unique classes \(v_k\), \(k\geq1\), and \(v_{k,g}\), \(k\geq0\), with
+
+\[
+k y_0=(k-1)u+v_k,\qquad
+k y_0+y_g=ku+v_{k,g}.
+\]
+
+The trace gap is at least \(1+k(m_0-1)>R\) in the first formula and at least \(m_0+k(m_0-1)>R\) in the second. All the residuals eventually dominate \(\beta_1\). Distributing \(n z_0+z_g\), and replacing sums of \(\beta_1\) with compact unit sums when a noncompact soft summand is present, gives
+
+\[
+n z_0+z_g
+=nu+\left(
+\beta_1\wedge
+\bigwedge_{k=1}^{n}v_k
+\wedge
+\bigwedge_{k=0}^{n}v_{k,g}
+\right).
+\tag{6}
+\]
+
+Only finitely many factors in the displayed meet matter. The first two parts stabilize exactly to \(w_0\), so the residual in (6) is below \(w_0\). For \(g=0\), it is \(w_0\).
+
+Now suppose, in addition to (4), that the hoped-for group laws actually held:
+
+\[
+w_g+w_h=u+w_{g+h}.
+\tag{7}
+\]
+
+Then (5) forces every translate to collapse to \(w_0\). Indeed, if \(g\) has order \(m\), (7) gives
+
+\[
+m w_g=(m-1)u+w_0,\qquad
+(m-1)w_0+w_g=(m-1)u+w_g.
+\]
+
+Using \(w_g\leq w_0\), one obtains
+
+\[
+(m-1)u+w_0=mw_g
+\leq(m-1)w_0+w_g
+=(m-1)u+w_g.
+\]
+
+Compact cancellation gives \(w_0\leq w_g\), and hence equality.
+
+Equivalently, a torsion element of a partially ordered group cannot be strictly below the group identity. The direct common-baseline cap places every proposed torsion translate below that identity.
+
+Therefore this particular joint regularization either loses the group law or kills the torsion. A successful equivariant construction must avoid the common inequality (5), as well as establish a genuine noncollapse test. No such construction is supplied here.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

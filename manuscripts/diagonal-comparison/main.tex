@@ -1,0 +1,807 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cut}[2]{(#1-#2)_+}
+\newcommand{\pre}{\precsim}
+\setlength{\emergencystretch}{3em}
+\title[Comparison in first-type diagonal limits]{Comparison in first-type diagonal limits:\\a full Cuntz-semigroup model}
+\date{December 2026}
+\subjclass[2020]{46L05, 46L35, 46L80}
+\keywords{Cuntz semigroup, diagonal AH algebra, comparison, vector bundle, inductive limit}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\begin{abstract}
+For ordinary coordinate-and-point inductive limits, we separate comparison
+of positive matrix fields into an evaluation-rank budget and an asymptotic
+embedding cost on independent products of the space where the fields first
+occur. The formula retains changing ranks and bundle attachments. For the
+positive-coordinate Toms cube systems the geometric cost is an infimum over
+all finite powers of one cube. A rounded-ideal construction then describes
+every Cuntz class and its order, addition, increasing suprema, compact
+containment and marked unit. It remains valid for nonsimple or noninjective
+presentations, where the more specific signed formula need not apply.
+A Hopf-bundle calculation gives a continuum antichain of equal-rank
+classes and illustrates why pointwise ranks do not determine comparison.
+Strict finite norm certificates and the mathematical all-elements model
+are distinguished from two-sided algorithmic decision claims.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In regular examples, projection data and ranks often give an economical
+description of the Cuntz semigroup. The nonregular diagonal algebras in
+Toms' counterexample have a different feature: positive matrix fields with
+the same rank at every point may retain different comparison behavior
+after passage to the limit. The reason is geometric. A line bundle over a
+sphere can require an extra trivial column to embed in a target bundle.
+On a product of independent spheres, the extra columns accumulate.
+Constant eigenvalue maps supply columns of their own. To calculate the
+limit order one must keep both contributions with the same normalization.
+
+The first result below makes this separation for arbitrary finite positive
+fields, including fields whose ranks change. The second result constructs
+the whole semigroup from finite-stage strict comparison data. It is useful
+to keep these statements together: the rounded-ideal completion explains
+how finite comparisons determine all elements, while the signed formula
+explains what is special about the given diagonal system. Neither a rank
+function alone nor a generic restatement of Cuntz comparison supplies the
+same information.
+
+These results address the computation requested in Problems 16.1--16.2
+of Gardella--Perera \cite{GP} at the level of an explicit presentation with
+all operations. Covering dimension and Jiang--Su morphisms are treated in
+the companion manuscripts. The further ordered-group models, metric
+geometry of trace fibres and weighted embedding results are retained as
+separate mathematical notes. They are not prerequisites for the model
+proved here.
+
+\subsection{The systems and the concrete Toms example}
+
+An \emph{ordinary whole-block first-type system} has stages
+\[
+ A_i=M_{r_i}(C(X^{k_i})),\qquad k_i\mid k_{i+1},\quad r_i\mid r_{i+1},
+\]
+where $X$ is compact Hausdorff. After a fixed unitary identification, each
+connecting map is diagonal and each eigenvalue map is either a point
+evaluation or a projection of
+$X^{k_{i+1}}=(X^{k_i})^{k_{i+1}/k_i}$ onto an entire factor. Repetition and
+unused factors are allowed. Different factors use disjoint sets of seed
+coordinates. Multiplicity spaces of point evaluations are trivial;
+bundle-twisted point evaluations are a different class. This convention
+persists under composition.
+
+For Toms' example \cite[Section 3]{Toms}, set $N_1=1$, $r_1=4$ and
+\[
+ X_i=[0,1]^{6N_i},\qquad N_i=N_{i-1}n_i,\qquad
+ r_i=r_{i-1}(n_i+m_i),\qquad m_i=i\quad(i\ge2).
+\]
+The map from $i-1$ to $i$ has $n_i$ distinct coordinate blocks and
+$m_i$ evaluation blocks. The evaluation points are chosen for simplicity;
+$n_i$ are sufficiently large and satisfy the divisibility requirements
+giving the rational scalar rank group. In the positive-coordinate
+version used here their growth ensures
+$\prod_{i\ge2}n_i/(n_i+m_i)>0$. The arguments below retain the actual
+evaluation points; no substitution of an unspecified trace simplex is
+made. The source construction permits choices of these parameters rather
+than prescribing one numerical sequence.
+
+For a general first-type system write $M_{ij}=r_j/r_i$ for the number of
+all paths from $i$ to $j$, $C_{ij}$ for the number of coordinate paths
+counted with multiplicity, and $D_{ij}$ for the number of distinct
+coordinate factors used. These are different quantities. The signed
+formula is normalized by $C_{ij}$; independent geometric products have
+$D_{ij}$ factors. In the Toms system $D_{ij}=C_{ij}$.
+
+\subsection{Conventions and imported facts}
+
+For positive elements in a stabilization, $a\pre b$ means that
+$v_n^*bv_n\to a$ in norm for suitable rectangular matrices $v_n$.
+The class of $a$ is $[a]$, and $\Cu(A)$ is the ordered monoid of these
+classes. A relation $x\ll y$ means that every increasing sequence whose
+supremum dominates $y$ has a term dominating $x$. Classes of projections
+are compact. We use the cutoff facts
+\[
+ [a]=\sup_n[\cut a{1/n}],\qquad [\cut a\varepsilon]\ll[a],
+\]
+and the perturbation implication
+$\|a-b\|<\varepsilon\Rightarrow\cut a\varepsilon\pre b$.
+The continuity and approximation properties of $\Cu$ are those of
+Coward--Elliott--Ivanescu \cite{CEI}. Stable rank one supplies weak
+cancellation \cite{APRT}: $x+z\ll y+z$ implies $x\ll y$.
+
+Whenever two fields are compared, they are first moved to a common stage
+and finite matrix amplification. Multiplying both fields by one positive
+scalar changes neither class, so cutoffs may be restricted to rational
+$t\in(0,1/2)$ after a common normalization. A field is \emph{gapped}
+when zero is isolated from its nonzero spectrum; it is then Cuntz
+equivalent to its support projection.
+
+\section{Evaluation measures and coordinate costs}
+
+Fix a stage $i$ and abbreviate $Y=X^{k_i}$, $M_j=M_{ij}$ and
+$C_j=C_{ij}$. Assume
+\[
+ \gamma_i=\lim_{j\to\infty}\frac{C_j}{M_j}>0.
+\]
+List the distinct coordinate paths with their positive multiplicities
+$w_j=(w_{j,1},\ldots,w_{j,D_{ij}})$. For a field $c$ on $Y$, put
+\[
+ T_w(c)=\bigoplus_{v=1}^{D}\bigoplus_{h=1}^{w_v}c\circ\pi_v
+ \quad\text{on }Y^D.
+\]
+The pullback of this field to the later spectrum is the coordinate part
+of the connecting map. Filling unused coordinates with a fixed point
+gives a continuous right inverse to the projection onto the used
+coordinates. Thus comparison of such pulled-back fields on the later
+spectrum is equivalent to comparison on $Y^D$.
+
+Let $z$ run over the constant paths from $i$ to $j$, counted with
+multiplicity, and define
+\[
+ \mu_{ij}=\frac1{C_j}\sum_z\delta_z.
+\]
+\begin{lemma}\hypertarget{lem:measure}{}\label{lem:measure}
+The measures $\mu_{ij}$ increase setwise and converge in total variation
+to a finite measure $\mu_i$ with
+$\mu_i(Y)=\gamma_i^{-1}-1$. If the limit algebra is simple and $Y$ is
+nonsingleton, $\mu_i$ has full support.
+\end{lemma}
+\begin{proof}
+Composition replicates each old constant through every later path.
+Its normalized coefficient is multiplied by $M_{j\ell}/C_{j\ell}\ge1$;
+paths that become constant add positive mass. The total mass is
+$M_j/C_j-1$, so monotone convergence with convergence of the total
+masses is convergence in total variation.
+
+For full support, choose a nonzero scalar bump supported in a proper
+open subset $U\subset Y$. If no constant path meets $U$, then at every
+later stage all variable factors can be filled with a zero of the bump.
+The resulting fibre annihilates its image. A nonzero cutoff of that
+image could not eventually be full, contrary to simplicity. Hence each
+nonempty open set has positive $\mu_i$-mass.
+\end{proof}
+
+For two positive fields $c,b$ define the integer signed cost
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ K_w(c,b)=\min\{h-l:\ T_w(c)\oplus\one_l\pre
+                           T_w(b)\oplus\one_h,\ l,h\in\N\cup\{0\}\}.
+\end{equation}
+Here and below a trivial rank-zero projection is omitted. The set is
+nonempty because the source fits into a finite trivial matrix corner.
+Fibre ranks bound $l-h$ above, so the integer minimum exists. Allowing
+both $l$ and $h$ is essential: this is a stabilized signed excess and
+does not assume cancellation of trivial summands at a finite stage.
+Put
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ \kappa_i(c,b)=\inf_{j\ge i}\frac{K_{w_j}(c,b)}{C_j}.
+\end{equation}
+Direct sums and pullback replicate a witness on every later coordinate
+packet, even if a coordinate is repeated. The normalized costs in
+\eqref{eq:kappa} are consequently nonincreasing.
+
+\begin{theorem}[Signed comparison]\hypertarget{thm:signed}{}\label{thm:signed}
+Let $A$ be a simple stable-rank-one ordinary whole-block limit on an
+injective tail. Fix a stage $i$ with $\gamma_i>0$, and finite positive
+fields $a,b$ on that stage. If at least one of them is nongapped, then
+\begin{equation}\hypertarget{eq:signed}{}\label{eq:signed}
+ [a_\infty]\le[b_\infty]
+ \quad\Longleftrightarrow\quad
+ \kappa_i(\cut a t,b)
+ <\int_Y\bigl(\rank b-\rank\cut a t\bigr)\,d\mu_i
+ \quad\text{for every }t\in\Q\cap(0,1/2).
+\end{equation}
+If both fields are gapped, their support projections compare if and only
+if they compare at some later stage. In the Toms cube system this last
+test is their normalized rank comparison, including equality.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the comparison holds and fix $t>0$. Choose
+$0<t'<t$. When $a$ is nongapped, choose $t'$ so that an eigenvalue lies
+strictly between $t'$ and $t$ on a nonempty open set. Continuity of ordered
+eigenvalues and Lemma~\ref{lem:measure} give a strictly positive integral
+rank loss. The element $\cut a{t'/2}$ is compactly contained in
+$[a_\infty]$, so it lies below a sufficiently small cutoff
+$\cut b{2\delta}$ in the limit. Approximate a compression implementing
+this comparison, leaving part of the source cutoff unused. At a late
+finite stage this gives
+\[
+ \phi_{ij}(\cut a{t'})\pre\phi_{ij}(\cut b\delta).
+\]
+If $a$ is gapped but $b$ is not, the source needs no rank-loss margin;
+choose $\delta$ so that the target has an eigenvalue in $(0,\delta)$ on
+a nonempty open set. Then the target cutoff supplies a positive integral
+rank loss. In either case at least one loss is strictly positive.
+
+A constant positive matrix is equivalent to its range projection.
+Remove the constant blocks from the finite-stage comparison and retain
+their ranks on the appropriate sides as free summands. For the smaller
+source cutoff $\cut a t$ this bounds the signed cost by the target
+evaluation rank at $\cut b\delta$ minus the source evaluation rank at
+$\cut a{t'}$. Divide by $C_j$ and use total-variation convergence.
+The resulting bound is
+\[
+ \int_Y(\rank\cut b\delta-\rank\cut a{t'})\,d\mu_i,
+\]
+which is strictly smaller than the right side of \eqref{eq:signed}.
+
+Conversely suppose the strict inequality holds for a fixed $t$.
+At a sufficiently late stage the normalized cost is smaller than the
+actual normalized difference of evaluation ranks. Write these actual
+source and target ranks as $L,H$. A minimizing witness satisfies
+$h-l\le H-L$. Choose $m\ge0$ with $L+m\ge l$, and add
+$L+m-l$ free dimensions to both sides of that witness. Adding any
+remaining free target dimensions gives
+\[
+ T_{w_j}(\cut a t)\oplus\one_{L+m}
+ \pre T_{w_j}(b)\oplus\one_{H+m}.
+\]
+In the limit this reads $[\cut a t]+c\le[b]+c$ for a compact
+element $c$. For $x'\ll[\cut a t]$, compactness of $c$ implies
+$x'+c\ll[\cut a t]+c\le[b]+c$. Weak cancellation gives
+$x'\ll[b]$. Take suprema first in $x'$ and then as $t\downarrow0$.
+
+Finally, a projection comparison in an inductive limit lifts to a later
+stage by norm approximation and the perturbation criterion for
+projections. Every vector bundle on a cube is trivial, so normalized
+ranks decide the compact comparison in the Toms case.
+\end{proof}
+
+\begin{remark}
+The strict inequality in \eqref{eq:signed} is not a convention that can
+be dropped. It expresses the remaining cutoff margin. Nongapped source
+or target fields provide the positive evaluation mass used in the
+necessity proof. Compact--compact comparison has a genuine equality
+endpoint and is treated separately.
+\end{remark}
+
+\subsection{The coordinate-only formula for Toms cubes}
+
+Write $K_N(c,b)$ for \eqref{eq:cost} on $N$ independent copies of one
+birth cube with all weights equal to one.
+\begin{proposition}\hypertarget{prop:tiling}{}\label{prop:tiling}
+In the Toms system,
+\[
+ \kappa_i(c,b)=\inf_{N\ge1}\frac{K_N(c,b)}N.
+\]
+Thus the coordinate cost is independent of the evaluation schedule,
+while the evaluation budget depends on that schedule through $\mu_i$.
+\end{proposition}
+\begin{proof}
+Concatenating witnesses shows that $K_{N+L}\le K_N+K_L$.
+For fixed $N$, partition the $C_j$ independent coordinates into
+blocks of size $N$ and fewer than $N$ remaining coordinates. Apply
+one $N$-coordinate witness on each full block. Each remaining source
+field fits into a trivial matrix of its ambient size. The resulting
+error is bounded independently of $j$ and vanishes after division by
+$C_j$. Since $C_j\to\infty$, the limit along the system equals the
+infimum along all positive integers.
+\end{proof}
+
+\section{Strict finite certificates}
+
+The preceding geometric cost still has an exact finite-stage comparison
+in its definition. It can be replaced by strict norm tests. For rational
+$0<t<1/2$, let $K_w^{[t]}(\cut a t,b)$ be the least $h-l$ for which
+a rectangular matrix $W$ from a fixed dense polynomial algebra satisfies
+\begin{equation}\hypertarget{eq:norm}{}\label{eq:norm}
+ \bigl\|T_w(\cut a t)\oplus\one_l
+   -W^*(T_w(b)\oplus\one_h)W\bigr\|<t.
+\end{equation}
+On cubes the coefficients of $W$ may be rational complex numbers. In
+general use cylinder polynomials in a separating family of functions
+on the seed.
+
+\begin{proposition}\hypertarget{prop:certificates}{}\label{prop:certificates}
+The costs satisfy
+\[
+ K_w(\cut a{2t},b)\le K_w^{[t]}(\cut a t,b)
+                         \le K_w(\cut a t,b).
+\]
+The signed comparison theorem remains true with the accuracy-$t$ costs
+and their normalized infima in place of the exact costs.
+\end{proposition}
+\begin{proof}
+An exact Cuntz comparison supplies arbitrarily accurate compressions,
+and polynomial density preserves a strict margin, giving the second
+inequality. The perturbation consequence of \eqref{eq:norm} cuts the
+source at $2t$; the cutoff of $\one_l$ remains equivalent to
+$\one_l$, giving the first inequality. Necessity follows using the
+exact cost on the smaller source cutoff. For sufficiency use the first
+inequality and observe that the evaluation budget for the $2t$ cutoff
+is at least the budget for the $t$ cutoff. The family of $2t$ cutoffs
+still increases to $a$.
+\end{proof}
+
+For algebraic semialgebraic matrix fields, maps and evaluation points,
+a specified strict norm test is a sentence over a real closed field.
+One can express the operator norm with a quantified unit vector and
+express a cutoff by its semialgebraic graph. Quantifier elimination \cite{Tarski}
+decides each proposed certificate. This is not a bound on how long a
+search for a certificate takes, nor a decision procedure for equality
+of arbitrary infinite names.
+
+For compact Hausdorff seeds the corresponding finite certificate depends
+on the compact joint image of finitely many seed functions and on the
+required evaluation points. Stone--Weierstrass supplies density.
+With a represented compact joint image, successive outer rational-grid
+covers verify any strictly successful test eventually. Equality at a
+threshold need not terminate. Countably many functions may be needed
+to represent a field or all witnesses for a comparison; one cannot
+restrict all witnesses to the algebra generated by the two input fields.
+
+\section{A complete range and all Cuntz operations}
+
+This section applies to any ordinary diagonal presentation, without
+simplicity, injectivity or a positive surviving coordinate fraction.
+It supplies the completion needed for arbitrary classes. In the
+separable case choose a countable dense collection $\mathcal P$ of
+positive finite matrix fields from the stages, closed under direct
+sums, rational cutoffs and transports. In the compact Hausdorff case
+use all polynomial squares in finite subsets of a separating family,
+and impose countable cofinality below. A field's stage is part of its
+label.
+
+For explanatory purposes, if $x\in\Cu(A)$ define its distance profile
+\[
+ D_p(x)=\inf\{\|p_\infty-z\|:z\ge0,\ [z]\le x\},\qquad p\in\mathcal P.
+\]
+The input model itself will use only the following strict finite relation.
+For labels $U=(p,r)$ and $V=(q,s)$ with $r,s\in\Q_{>0}$, write
+$U\triangleleft V$ when at a common finite stage there is a
+rectangular polynomial matrix $W$ with
+\begin{equation}\hypertarget{eq:basis}{}\label{eq:basis}
+ \|\phi(p)-W^*\phi(\cut q s)W\|<r.
+\end{equation}
+Only the stage data and norm appear in this definition. Put
+$v(U)=[\cut{p_\infty}r]$ when comparing the model with $\Cu(A)$.
+
+\begin{lemma}\hypertarget{lem:basis}{}\label{lem:basis}
+One has
+\[
+ D_p(x)=\inf\{t\ge0:[\cut{p_\infty}t]\le x\},\qquad
+ U\triangleleft V\Longleftrightarrow D_p(v(V))<r.
+\]
+In particular $U\triangleleft V$ implies $v(U)\ll v(V)$, and
+$\triangleleft$ is transitive.
+\end{lemma}
+\begin{proof}
+The perturbation estimate proves one inequality in the first formula;
+use $z=\cut{p_\infty}t$ for the other. A compression in
+\eqref{eq:basis} has class below $v(V)$, proving its forward
+implication. Conversely, approximate a positive element of class at
+most $v(V)$ by compressions, and approximate the implementer at a
+finite stage. The inductive-limit norm formula moves the strict
+inequality to a sufficiently late common stage, also when the maps
+are noninjective. Rectangular supports and arbitrary stabilization
+are permitted. A slightly smaller threshold than $r$ gives compact
+containment. Transitivity follows from monotonicity of $D_p$.
+\end{proof}
+
+\begin{definition}
+A \emph{rounded ideal} of this basis is a nonempty subset $I$ that is
+lower for $\triangleleft$ and such that every finite subset has a
+common $\triangleleft$-successor in $I$. Require in addition a
+countable cofinal chain: there are $V_n\in I$ with
+$V_n\triangleleft V_{n+1}$ and every member of $I$ lies
+$\triangleleft$-below some $V_n$. In a countable basis directedness
+and roundness already give this chain.
+\end{definition}
+
+\begin{theorem}[Range and operations]\hypertarget{thm:range}{}\label{thm:range}
+The map
+\[
+ x\longmapsto I_x=\{(p,r):D_p(x)<r\}
+\]
+is an order isomorphism from $\Cu(A)$ onto the rounded ideals,
+ordered by inclusion. The inverse sends a cofinal chain $(V_n)$
+to $\sup_n v(V_n)$. Addition is given by the strict test
+\eqref{eq:basis} against the direct sum of the value fields of one
+label of $I$ and one of $J$. Increasing suprema are unions, and
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+ I\ll J\quad\Longleftrightarrow\quad
+ I\subseteq\{U:U\triangleleft V\}\quad\text{for some }V\in J.
+\end{equation}
+The marked unit is the ideal obtained by testing against the actual
+stage unit. The ideal of zero and the ideal of the largest class are
+included, as are all compact projection classes.
+\end{theorem}
+\begin{proof}
+The set of positive elements with class at most $x$ is norm closed:
+apply the cutoff perturbation criterion at every positive tolerance.
+Distance to a norm-closed set is 1-Lipschitz in the test field.
+Consequently the distances on a dense collection determine this
+lower set. Hence $x\le y$ if and only if $D_p(x)\ge D_p(y)$
+for all $p$, which is precisely $I_x\subseteq I_y$.
+
+We prove directedness and cofinality with the margins explicit.
+Write $x=[b]$. Given finitely many $(p,r)\in I_x$, choose for
+each $r'<r$ with $[\cut{p_\infty}{r'}]\le x$, and then a further
+source cutoff still strictly below $r$. These buffered classes are
+compactly below $x$, so all lie below a common cutoff of $b$.
+Approximate $b$ within $\eta$ by a stage field $q$. For
+$V=(q,4\eta)$, the usual successive-cut estimates give
+\[
+ [\cut q{3\eta}]\le[b],\qquad
+ [\cut b{6\eta}]\le v(V).
+\]
+Choose $\eta$ smaller than all the previously retained margins.
+Then $V\in I_x$ and each prescribed label is
+$\triangleleft$-below $V$. A sequence of geometrically shrinking
+$\eta$ with spare margins supplies a cofinal chain. The same
+construction applies at zero.
+
+Conversely, let $I$ have a cofinal chain $V_n$ and put
+$x=\sup_n v(V_n)$. A label $U\in I$ lies below some $V_n$, so
+$D_p(x)<r$. If $D_p(x)<r$, choose two thresholds strictly between
+that distance and $r$. The smaller resulting class is compactly
+contained in $x$ and is therefore below one $v(V_n)$; the spare
+threshold gives $U\triangleleft V_n$. Lower closure puts $U$ in
+$I$. This proves range, the inverse formula and its independence
+of the chain.
+
+Cofinal chains for $I_x$ and $I_y$ have direct-sum chains with
+supremum $x+y$. The same two-threshold argument proves exactly the
+stated addition rule. If $x_n$ is increasing, a strict distance
+inequality for its supremum uses a compactly contained cutoff, so
+it already holds at some $x_n$. Thus $I_{\sup x_n}=\bigcup I_{x_n}$.
+If \eqref{eq:waybelow} holds, every member of $I$ has value below
+$v(V)\ll y$, giving $x\ll y$. Conversely, when $x\ll y$, take
+a cofinal rapid chain for $I_y$ and use one successor after a term
+dominating $x$. That successor supplies all the strict distance
+margins for the inclusion in \eqref{eq:waybelow}.
+
+The zero, largest element and actual unit are obtained by the same
+construction from their representatives. No projection labels are
+identified merely because their ranks agree: all their finite norm
+tests remain in the ideals.
+\end{proof}
+
+\subsection{Using the model with the signed formula}
+
+A class can equally be named by a rapid sequence of finite heads
+$u_n\ll u_{n+1}$. For rapid sequences $u_n,v_m$ one has
+\[
+ \sup_nu_n\le\sup_mv_m
+ \Longleftrightarrow (\forall n)(\exists m)\ u_n\le v_m,
+\]
+and
+\[
+ \sup_nu_n\ll\sup_mv_m
+ \Longleftrightarrow (\exists m)(\forall n)\ u_n\le v_m.
+\]
+For necessity use the spare successor of a head, and for sufficiency
+take suprema. Equality is mutual order. Direct sums give addition,
+and a cofinal diagonal choice of heads gives an increasing supremum.
+In the simple positive-coordinate systems every nongapped finite-head
+comparison is computed by Theorem~\ref{thm:signed}. Projection pairs
+use their separate compact test. This is the promised system-specific
+model for all elements, including noncomputably named elements.
+
+\section{A worked geometric comparison}
+
+We now give an explicit finite pair in the first Toms cube $[0,1]^6$.
+In the first three coordinates put
+\[
+ v=4(x_1,x_2,x_3)-(2,2,2),\quad R=|v|,\quad
+ h=\max\{0,1-2|R-1|\}.
+\]
+On $R>0$ let
+\[
+ P(v/R)=\frac12\left(I+\sum_{k=1}^3(v_k/R)\sigma_k\right),
+ \qquad p_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},
+\]
+where $\sigma_1,\sigma_2,\sigma_3$ are the Pauli matrices. Define
+$a=hP(v/R)$ and $b=hp_0$, extending by zero off the support of $h$.
+These are continuous semialgebraic fields in a two-by-two corner of
+$M_4(C([0,1]^6))$. Their nonzero eigenvalue is the same function $h$.
+On the core $R=1$, the projection $P$ is the Hopf line bundle and
+$p_0$ is trivial.
+
+At one stage an embedding of either line into the other would
+trivialize the Hopf bundle. Both fields embed in $hI_2$ by their
+actual range inclusions. To prove the noncomparison persists in the
+limit, we need the coordinate-product calculation, not just failure
+at the first stage.
+
+\begin{proposition}\hypertarget{prop:hopf}{}\label{prop:hopf}
+The limit classes of $a$ and $b$ have identical values at every
+trace and neither is below the other. More generally, a single
+trace-rank fibre contains a continuum antichain.
+\end{proposition}
+\begin{proof}
+On a product of $C_j$ independent core spheres, write $u_v$ for
+the positive generator on the $v$th sphere. The quotient of total
+Chern classes required for a bundle embedding with differing line
+degrees $d,e$ has top coefficient
+\[
+ (e-d)^{C_j}u_1\cdots u_{C_j}\ne0.
+\]
+Since $u_v^2=0$, a complement must have rank at least $C_j$.
+Thus either orientation of the unequal-degree comparison needs
+one extra free column per independent coordinate. The evaluation
+rank difference is zero before cutoffs and tends to zero as their
+tolerance tends to zero. The normalized geometric cost therefore
+cannot be paid. This proves both noncomparisons. Every trace sees
+only the equal pointwise ranks, so the trace values agree.
+
+For the continuum family choose disjoint balls shrinking to an
+interior point of the cube. In each place a standard two-sphere
+with a tubular neighborhood $U_n$ of trivial normal bundle, with
+the closures pairwise disjoint. Let a common radial bump be
+positive on their union, zero on their boundaries, and have height
+$2^{-n}$ at the $n$th core. Give the $n$th tube the pullback
+$L_n^{d_n}$ of the line bundle of degree $d_n$, for an arbitrary
+integer sequence $(d_n)$. A line of degree $d_n$ plus one of degree
+$-d_n$ is trivial over a two-sphere, so each line fits in a common
+two-dimensional matrix corner. Multiplying its projection by the
+bump gives a continuous field; continuity at the accumulation
+point follows from the heights tending to zero regardless of the
+degrees. All these fields have the same rank profile.
+
+If two degree sequences differ, restrict every independent
+coordinate to a core on which they differ. The preceding Chern
+calculation again costs one extra column per coordinate in both
+directions, whereas the evaluation budget at equal ranks is zero.
+There are continuum many integer sequences, proving the claim.
+\end{proof}
+
+\subsection{The complete threshold on the tube family}
+
+The same calculation gives explicit scalar-shift endpoints. On tube
+$n$ take rank $r_n$ and degree $d_n$, with uniformly bounded ranks,
+and use the bundle $\one^{r_n-1}\oplus L_n^{d_n}$ when $r_n>0$.
+Set $d_n=0$ for rank zero, and write its limit class as $x(r,d)$.
+Let $c_q,c_p$ be compact scalar projections of normalized ranks
+$q,p$ available in the scalar group. At birth $i$ put
+$h_n=\mu_i(U_n)$ and
+\begin{align*}
+ H&=(p-q)r_i/\gamma_i+\sum_n(s_n-r_n)h_n,\\
+ J&=\max\{0,\sup_n(r_n-s_n+\one_{d_n\ne e_n})\},\\
+ K&=\sup_n(r_n+\one_{d_n\ne0}).
+\end{align*}
+The sums converge absolutely. For nonzero source profile,
+\[
+ c_q+x(r,d)\le c_p+x(s,e)\quad\Longleftrightarrow\quad H\ge J.
+\]
+For nonzero target profile compact containment is equivalent to
+$H>K$. Compact source into noncompact target has ordinary-order
+condition $H>0$; into a compact target, compact containment is
+ordinary order. Two compact scalar projections use their usual
+rank order.
+
+Here is the endpoint argument. Each source cutoff loses positive
+evaluation mass on an open low collar of an active tube. This pays
+the strict finite-stage slack even at $H=J$. Give each independent
+coordinate $J$ free columns. If the padded bundle ranks agree,
+the formula forces equal degrees; if the ranks differ, the
+complement of the prescribed rank and degree exists over the
+sphere. Cutoff functions extend these embeddings over the boundary.
+Necessity follows by putting all coordinates on a fixed core,
+using the top Chern coefficient above and dividing by $C_j$.
+Putting them outside all tubes forces the nonnegative part of $J$.
+Every tube is tested separately, so the supremum is legitimate.
+
+For compact containment a fixed target cutoff is required.
+If $H>K$, choose such a cutoff small enough to keep the strict
+surplus. Each source bundle fits into $r_n$ free columns if its
+degree is zero and into $r_n+1$ otherwise; the variable target can
+then be ignored. Conversely, below a fixed target cutoff place
+the source coordinates on parallel low core spheres where the
+target has vanished. Inverse Chern classes force precisely those
+same free-column counts. Restoring the target's omitted open
+collar adds strictly positive measure and gives the strict
+inequality $H>K$. This explains the difference between the order
+and compact-containment endpoints without suppressing rank changes.
+
+\section{Effectivity and the boundary of the result}
+
+For an effectively algebraic system enumerate all labels and all
+strict polynomial certificates. Each certificate is decidable by
+real quantifier elimination \cite{Tarski}. A decidable auxiliary basis can be
+formed without deciding whether an arbitrary comparison eventually
+has a witness. At time $m$, retain the finite graph of all successful
+tests discovered by that time on labels of index at most $m$.
+Replace a label $U$ by time copies $(U,n)$ for $n\ge\operatorname{index}(U)$.
+Put $(U,n)\triangleleft_*(V,m)$ when $n<m$ and the graph at time
+$m$ contains a positive-length path from $U$ to $V$.
+
+This relation is decidable and transitive. Its rounded ideals are
+the original rounded ideals with all time copies of their labels.
+Indeed every time copy in a rounded ideal has arbitrarily late
+successors. Once one copy of $U$ is present, these later successors
+force every copy of $U$ into the ideal. Any relation discovered
+later is similarly forced by still later successors. Directedness
+transfers by the same argument. Thus the decidable auxiliary
+basis changes the coding, not the represented semigroup.
+
+One must keep this statement separate from deciding membership in
+an arbitrary ideal. A machine can output zero heads until it
+halts and a fixed rank-one projection thereafter. This is a
+uniformly computable rapid name, but its distance at that projection
+is one in the nonhalting case and zero in the halting case.
+Likewise the strict inequality $\|p-q_t\|<1$, with $p$ the first
+coordinate line and $q_t$ the line through
+$(t,\sqrt{1-t^2})$, is equivalent to $t>0$. A computable parameter
+can be zero for nonhalting inputs and $2^{-(T+1)}$ for a machine
+halting at time $T$. Exact threshold equality therefore cannot
+be promoted to uniform two-sided termination.
+
+\subsection{One fixed comparator already detects totality}
+
+The preceding elementary examples do not exhaust the obstruction.
+The later scope analysis \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-computable-comparison-margins-and-the-scope-of-bivariant-reconstruction}{\emph{Computable comparison margins and the scope of bivariant reconstruction}} supplies the following stronger finite-head
+statement. All fields in it live in one fixed matrix size at one fixed
+Toms birth; the comparator does not depend on the program index.
+
+\begin{theorem}[Fixed-comparator complexity]\hypertarget{thm:fixed-comparator}{}\label{thm:fixed-comparator}
+There are a norm-computable positive field $b$ and a uniformly
+norm-computable family of positive fields $a_e$ at one Toms birth
+such that $[a_e]\le[b]$ exactly when program $e$ halts on every
+input. The pointwise eigenvalues of $a_e$ and $b$ agree everywhere.
+If every input halts then $[a_e]=[b]$. Otherwise both directed
+stationary spare costs are exactly $\gamma_i/r_i>0$ in normalized
+limit units. The fields can be chosen smooth. Exact comparison
+with this fixed comparator is therefore $\Pi^0_2$-hard. For an
+effectively presented limit with computable evaluation schedule,
+comparison of norm-computable finite fields is $\Pi^0_2$ and hence
+this fixed-comparator problem is $\Pi^0_2$-complete.
+\end{theorem}
+
+\begin{proof}
+Inside a three-dimensional subcube choose pairwise disjoint
+spherical annuli $O_{m,k}$, indexed by program and input, with
+closures shrinking to an accumulation point. Choose computable
+smooth nonnegative radial tapers $\rho_{m,k}$ supported in these
+annuli, positive in their interiors, constant on an inner spherical
+collar, and with a prescribed modulus forcing their heights to
+zero. Let $P$ be the Hopf line projection on each angular sphere
+and let $P_0$ be a constant rank-one projection in $M_2$.
+Set
+\[
+ t_{m,k}=\begin{cases}2^{-T},&\text{if program }m\text{ on input }k
+          \text{ first halts at time }T,\\
+ 0,&\text{if it never halts}.
+ \end{cases}
+\]
+These real numbers are uniformly computable: after $N$ steps a
+halt is known exactly, and an as yet unobserved value is at most
+$2^{-N}$. On $O_{m,k}$ define
+\[
+ b=\rho_{m,k}\bigl(P_0+t_{m,k}(1-P_0)\bigr).
+\]
+The field is zero off the annuli. Define $a_e$ by the same formula
+except that on the row $m=e$ the projection $P_0$ is replaced by
+$P$. The known tail bound for the taper heights makes these fields
+uniformly norm-computable. They have identical eigenvalues on
+every fibre.
+
+If all computations in row $e$ halt, each changed interior has
+full range $\mathbb C^2$. Thus the supported Hilbert modules of
+$a_e$ and $b$ agree on every changed annulus; elsewhere the fields
+are identical. Their direct sums over the annuli have the same
+range module, so they are Cuntz-equivalent.
+
+If one computation fails to halt, choose its annulus and a source
+cut below its plateau. On the $N$-fold independent spherical core,
+the source is the sum of $N$ pulled-back Hopf lines and the
+comparator is the trivial rank-$N$ bundle. The nonzero top product
+of the first Chern classes forces $N$ extra target rows for a
+stable embedding in one direction. In the other direction the
+top coefficient of the inverse total Chern class gives the same
+bound. These obstructions survive arbitrary common free
+stabilization. One spare row per independent site suffices in both
+directions: each Hopf line lies in a trivial two-plane, while a
+free row supplies the reverse inclusion. On the disjoint annuli
+the corresponding module maps use sections vanishing at their
+boundaries. Every positive cutoff sees finitely many annuli, and
+the tail norms go to zero, so these maps glue in the supported
+module. This proves the upper bound uniformly across the annuli.
+
+The ordinary evaluation contributions have equal pointwise ranks.
+The signed comparison formula therefore gives stationary spare
+zero in the halting case and exactly $\gamma_i/r_i$ in both
+directions in the nonhalting case. A single tolerance strictly
+below half this positive separation already distinguishes the two
+values, so no uniform approximation algorithm can return these
+spare costs on all the stated computable inputs.
+
+For the complexity upper bound, Cuntz comparison is equivalent to
+having, for every positive rational tolerance, a rational
+compression witness whose norm error is strictly below that
+tolerance at a finite stage. Strict norm inequalities for effective
+names are semidecidable, and all finite-stage rational witnesses
+can be enumerated. The resulting quantifiers have the form
+$\forall n\,\exists w$, a $\Pi^0_2$ predicate. The computability of
+the actual evaluation schedule is needed for this upper bound.
+Totality supplies the matching hardness: the totality index set is
+$\Pi^0_2$-complete \cite[Proposition~40.2, p.~104]{Miller}.
+Finally choose the taper
+heights smaller than every prescribed power of the annular radii,
+with the derivative bounds included in their effective choice.
+All derivatives then vanish at the accumulation point, giving the
+smooth version without changing any positive plateau or bundle
+obstruction.
+\end{proof}
+
+This result concerns norm-computable fields, even smooth ones.
+It does not assert undecidability for every fixed finite
+semialgebraic class. In particular the separate chromatic note
+\href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-finite-decision-of-maximal-stationary-comparison-via-bounded-chromatic-tests}{\emph{Finite decision of maximal stationary comparison via bounded chromatic tests}} proves finite termination for deciding maximal stationary
+cost in a specifically presented finite simplicial angular class.
+That theorem uses bounded Morava-height tests and returns either
+a detecting height or a finite null-smash certificate. It does
+not compute every submaximal stationary value. The different
+input hypotheses are essential.
+
+\section*{Provenance and research process}
+
+This edition consolidates the comparison arguments \href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-a-signed-comparison-formula-for-all-finite-positive-fields}{\emph{A signed comparison formula for all finite positive fields}},
+\href{../../supplements/comparison/trace-fibres-and-metric-structure.pdf\#nameddest=result-explicit-order-and-compact-containment-on-rank-changing-sphere-fields}{\emph{Explicit order and compact containment on rank changing sphere fields}} and \href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-canonical-distance-coordinates-for-every-class-and-a-decidable-auxiliary-basis}{\emph{Canonical distance coordinates for every class and a decidable auxiliary basis}}, together with \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-computable-comparison-margins-and-the-scope-of-bivariant-reconstruction}{\emph{Computable comparison margins and the scope of bivariant reconstruction}}'s fixed-comparator complexity
+argument and the later scope clarifications on strict numerical tests. The proofs have been rewritten here with local definitions
+and a single notation; the source statements and all subsequent
+independent extensions remain indexed in the repository. The
+all-elements ordered-group presentation is an alternative model
+and is not silently used in the proof of Theorem~\ref{thm:range}.
+
+The rounded-ideal and inductive-limit machinery is standard and is credited below.
+
+\begin{thebibliography}{9}
+\bibitem{GP} E. Gardella and F. Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences, Section 16,
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+\bibitem{Toms} A. S. Toms,
+On the classification problem for nuclear $C^*$-algebras,
+\emph{Ann. of Math.} \textbf{167} (2008), 1029--1044.
+\bibitem{Villadsen} J. Villadsen,
+Simple $C^*$-algebras with perforation,
+\emph{J. Funct. Anal.} \textbf{154} (1998), 110--116.
+\bibitem{TW} A. S. Toms and W. Winter,
+The Elliott conjecture for Villadsen algebras of the first type,
+\href{https://www.math.purdue.edu/~atoms/vill1.pdf}{author manuscript}.
+\bibitem{CEI} K. T. Coward, G. A. Elliott and C. Ivanescu,
+The Cuntz semigroup as an invariant for $C^*$-algebras,
+\emph{J. Reine Angew. Math.} \textbf{623} (2008), 161--193.
+\bibitem{APRT} R. Antoine, F. Perera, L. Robert and H. Thiel,
+$C^*$-algebras of stable rank one and their Cuntz semigroups,
+\emph{Duke Math. J.} \textbf{171} (2022), 33--99.
+\bibitem{Hatcher} A. Hatcher, \emph{Vector Bundles and $K$-Theory},
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{author manuscript}.
+\bibitem{Tarski} A. Tarski,
+\emph{A Decision Method for Elementary Algebra and Geometry},
+prepared for publication with the assistance of J. C. C. McKinsey,
+RAND Report R-109, revised edition, 1951.
+\href{https://www.rand.org/pubs/reports/R109.html}{Publisher record}.
+\bibitem{Miller} A. W. Miller,
+\emph{Lecture notes in Computability Theory},
+3 December 2008, Proposition~40.2, p.~104.
+\href{https://people.math.wisc.edu/~awmille1/old/m773-07/cmpthy.pdf}{Author notes}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,702 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.15em}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sft}{\mathrm s}
+\newcommand{\cpt}{\mathrm c}
+\newcommand{\Zc}{\Cu(\mathcal Z)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={An outer involution with an incomplete dynamical Cuntz quotient}}
+\title{An outer involution with an incomplete\\dynamical Cuntz quotient}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an outer action of the two-element group on a unital
+separable nuclear stably finite Jiang--Su stable C*-algebra for which
+the raw dynamical Cuntz quotient has an increasing sequence with no
+least upper bound. Its completion therefore adds an element with no
+source representative. That element is neither compact nor soft;
+its double is represented but has no represented half.
+The source Cuntz semigroup is countably based, unperforated, weakly
+cancellative, satisfies modern almost algebraic order and almost Riesz
+decomposition, and admits Jiang--Su Cuntz-semigroup multiplication.
+The construction uses a literal tensor flip and explicit global
+one-flip comparison witnesses on an interval. It gives an example of
+the incompleteness phenomenon left open in Paragraph~9.9 of
+Bosa--Perera--Wu--Zacharias. The same obstruction also occurs for a
+pointwise outer action of the integers.
+\end{abstract}
+
+\section{The statement and quotient convention}
+
+Let a discrete group \(G\) act on a \(\Cu\)-semigroup \(R\).
+We use the raw dynamical \(\mathrm W\)-quotient \(R/G\) of
+Bosa--Perera--Wu--Zacharias \cite[Paragraph~8.2]{BPWZ}, and write
+\[
+q:R\longrightarrow R/G,\qquad
+j:R\longrightarrow Q:=\gamma(R/G)
+\]
+for the raw quotient map and its completed version. The latter is a
+\(\Cu\)-morphism. These are additive orbit quotients, rather than sets
+of individual orbits. In particular, for an involution \(\theta\),
+\begin{equation}\hypertarget{eq:oneflip}{}\label{eq:oneflip}
+q(a+b)=q(\theta(a)+b).
+\end{equation}
+An invariant \(\Cu\)-morphism into a \(\Cu\)-semigroup factors through
+both quotients \cite[Sections~8--10]{BPWZ}. All raw comparisons below
+follow from \eqref{eq:oneflip} and actual source comparisons. We never
+infer a global raw comparison solely from pointwise quotient data.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There are a unital separable nuclear stably finite
+\(\mathcal Z\)-stable C*-algebra \(A\) and an outer automorphism
+\(\alpha\) with \(\alpha^2=\mathrm{id}\) such that, for the resulting
+\(C_2\)-action on \(R=\Cu(A)\), the raw quotient \(R/C_2\) contains
+an increasing sequence with no least upper bound.
+
+Moreover, \(R\) is countably based, unperforated, weakly cancellative,
+satisfies modern \emph{(O5)} and \emph{(O6)}, and admits
+\(\Zc\)-multiplication. There is an element
+\(x\in Q=\gamma(R/C_2)\) outside \(j(R)\), with
+\(2x\in j(R)\). No element of \(j(R)\) doubles to \(2x\).
+The element \(x\) is neither compact nor soft.
+\end{theorem}
+
+Bosa--Perera--Wu--Zacharias explicitly noted that they had no example
+of a \(G\)-\(\Cu\)-semigroup whose raw dynamical quotient is not a
+\(\Cu\)-semigroup \cite[Paragraph~9.9, p.~295]{BPWZ}.
+Theorem~\ref{thm:main} supplies such an example, with actual failure of
+\emph{(O1)}. The failure occurs for a nonminimal action on an interval
+algebra; it does not contradict completeness results under minimality
+or for realified source semigroups. No computation of the entire
+completed semigroup \(Q\) is asserted here.
+
+\section{The coordinate semigroups and an invariant test}
+
+For \(m=2,4\), put
+\[
+P_m=\{0\}\cup\Z_{>0}^m,
+\qquad D_m=\{0\}\cup(0,\infty]^m,
+\qquad S_m=P_m\sqcup D_m,
+\]
+identifying the zeros. A nonzero element of \(P_m\) has compact type,
+written \(p_{\cpt}\), and a nonzero element of \(D_m\) has soft type,
+written \(d_{\sft}\). The two types are distinct, even when their
+numerical vectors agree. We write \(\widehat x\) for a numerical vector.
+On \(P_m\), use ordinary addition and the order
+\[
+p_{\cpt}\leq p'_{\cpt}
+\quad\Longleftrightarrow\quad
+p=p'\ \text{ or }\ p_i<p_i'\text{ for every }i.
+\]
+On \(D_m\), use coordinatewise order and addition. A sum with a nonzero
+soft summand is soft, with the sum of the numerical vectors. The mixed
+orders are
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+d_{\sft}\leq p_{\cpt}\iff d_i\leq p_i\text{ for every }i,
+\qquad
+p_{\cpt}\leq d_{\sft}\iff p_i<d_i\text{ for every }i.
+\end{equation}
+Zero is least.
+
+\begin{lemma}\hypertarget{lem:Sm}{}\label{lem:Sm}
+Each \(S_m\) is a countably based unperforated \(\Cu\)-semigroup.
+Its compact elements are precisely \(P_m\).
+For a compact target, \(x\ll p_{\cpt}\) is equivalent to
+\(x\leq p_{\cpt}\). For a nonzero soft target and a nonzero source,
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+x\ll d_{\sft}
+\quad\Longleftrightarrow\quad
+\widehat x_i<d_i\text{ and }\widehat x_i<\infty
+\text{ for every }i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An increasing sequence which is eventually equal to a compact element
+has that supremum. Every other increasing sequence has the soft
+coordinatewise supremum, unless all its terms are zero. Indeed, if a
+compact term occurs and the sequence is not eventually that term,
+a later term is strictly larger in every coordinate; this verifies
+the mixed comparison with the proposed soft supremum. These formulas
+also show directly that each compact element is compact.
+Approximating every positive extended coordinate increasingly from
+below by positive finite numbers proves \eqref{eq:waybelow}.
+It gives rapidly increasing approximations, compatibility of addition
+with \(\ll\), and compatibility of addition with increasing suprema.
+Positive rational soft vectors together with the countable compact
+part form a countable basis. Finally, multiplication by a positive
+integer preserves types and multiplies every coordinate; the order
+formulas therefore imply unperforation.
+\end{proof}
+
+Define a test semigroup \(C\) as follows. Besides zero, its compact
+symbols are
+\[
+A_n\quad(n\geq2),\qquad B_n\quad(n\geq4),
+\]
+and its soft symbols are \(t_{\sft}\), \(0<t\leq\infty\).
+The rank of either compact symbol with subscript \(n\) is \(n\).
+Compact symbols of different ranks are ordered by their ranks; at the
+same rank distinct symbols are incomparable. Any two nonzero compact
+symbols add to \(B_{n+m}\). Soft addition is numerical, and a sum with
+a nonzero soft summand is soft. The mixed orders are
+\begin{equation}\hypertarget{eq:Cmixed}{}\label{eq:Cmixed}
+t_{\sft}\leq c_n\iff t\leq n,
+\qquad c_n\leq t_{\sft}\iff n<t,
+\end{equation}
+where \(c_n\) denotes either available compact symbol.
+
+\begin{lemma}\hypertarget{lem:test}{}\label{lem:test}
+The ordered monoid \(C\) is a \(\Cu\)-semigroup. The map
+\(\pi:S_2\to C\) given by
+\begin{equation}\hypertarget{eq:pi}{}\label{eq:pi}
+\pi((a,b)_{\cpt})=
+\begin{cases}A_{a+b},&\min(a,b)=1,\\B_{a+b},&a,b\geq2,\end{cases}
+\qquad
+\pi((u,v)_{\sft})=(u+v)_{\sft},
+\qquad \pi(0)=0,
+\end{equation}
+is a \(\Cu\)-morphism invariant under the coordinate flip \(\sigma\).
+\end{lemma}
+\begin{proof}
+In \(C\), increasing suprema are eventual compact values when those
+occur, and otherwise are soft suprema of the ranks. A compact target
+has \(\ll\) equal to order below it. A nonzero element is way below a
+soft target exactly when its finite rank is strictly smaller than the
+target rank. These formulas verify the \(\Cu\)-axioms as in
+Lemma~\ref{lem:Sm}. In particular, a bounded increasing sequence of
+compact symbols is eventually constant.
+
+The sum of two nonzero compact vectors in \(S_2\) has both coordinates
+at least two, so \(\pi\) preserves addition. Strict increase in both
+source coordinates gives strict increase of total rank; together
+with \eqref{eq:mixed} and \eqref{eq:Cmixed}, this proves order
+preservation. The stated supremum and way-below formulas prove
+preservation of increasing suprema and of \(\ll\). The map is visibly
+flip invariant.
+\end{proof}
+
+We need only this test map, not an identification of \(C\) with a full
+dynamical quotient. Its useful fibers are
+\begin{equation}\hypertarget{eq:fibers}{}\label{eq:fibers}
+\pi^{-1}(A_2)=\{(1,1)_{\cpt}\},\qquad
+\pi^{-1}(A_3)=\{(1,2)_{\cpt},(2,1)_{\cpt}\}.
+\end{equation}
+Also, the only elements of \(C\) whose doubles are \(B_4\) and \(B_6\)
+are respectively \(A_2\) and \(A_3\).
+
+Index the coordinates of \(S_4\) by \((11,12,21,22)\). Let \(\theta\)
+fix the first and last coordinates and interchange the middle two.
+The map
+\[
+F:S_4\longrightarrow S_2,
+\qquad F(x)=(x_{12},x_{21}),
+\]
+preserves type and is a \(\Cu\)-morphism. Indeed, all order and
+way-below conditions follow from the coordinate formulas. If a
+nonconstant increasing sequence of compact vectors occurs, both
+retained coordinates strictly increase, so forgetting coordinates
+cannot turn its soft supremum into an eventual compact value.
+The remaining supremum cases are coordinatewise. Thus
+\begin{equation}\hypertarget{eq:chi}{}\label{eq:chi}
+\chi:=\pi F:S_4\longrightarrow C
+\end{equation}
+is a \(\theta\)-invariant \(\Cu\)-morphism.
+
+\begin{lemma}\hypertarget{lem:fiber-obstruction}{}\label{lem:fiber-obstruction}
+If \(s,t\in S_4\) satisfy \(\chi(s)=A_2\) and \(\chi(t)=A_3\),
+then \(s\nleq t\).
+\end{lemma}
+\begin{proof}
+Both have compact type. Their middle coordinate pairs are respectively
+\((1,1)\) and either \((1,2)\) or \((2,1)\).
+Equality is impossible, while strict increase in every coordinate
+would require strict increase in both middle coordinates.
+The values of the two omitted coordinates do not affect the argument.
+\end{proof}
+
+\section{An actual outer involution with this fiber semigroup}
+
+\begin{proposition}\hypertarget{prop:realization}{}\label{prop:realization}
+There is a unital simple separable nuclear stably finite
+\(\mathcal Z\)-stable C*-algebra \(B\), with \(K_1(B)=0\), and an
+outer automorphism \(\beta\) of order two, such that
+\[
+(\Cu(B),\Cu(\beta))\cong(S_4,\theta).
+\]
+For \(A=C([0,1],B)\) and \(\alpha=\mathrm{id}\otimes\beta\),
+there is a natural equivariant identification
+\begin{equation}\hypertarget{eq:interval}{}\label{eq:interval}
+\Cu(A)\cong R:=\Lsc([0,1],S_4).
+\end{equation}
+The semigroup \(R\) has every source regularity property in
+Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+Consider the ordered group \(\Z^2\) with positive cone \(P_2\) and
+order unit \((1,1)\). It is simple and unperforated. Every normalized
+state is a convex combination of the two coordinate states: positivity
+on all positive integer vectors forces both coefficients to be
+nonnegative. Apply the range theorem of Elliott--Gong--Lin--Niu
+\cite[Theorem~2.8]{EGLN} with this group, \(K_1=0\), trace simplex
+\([0,1]\), and the identity map onto the normalized state space.
+It gives a unital simple separable nuclear stably finite
+\(\mathcal Z\)-stable algebra \(A_0\) with these invariants.
+The same theorem realizes \(A_0\) as an inductive limit of
+subhomogeneous algebras.
+
+Put \(B=A_0\otimes A_0\), using the minimal tensor product, and set
+\(\beta(a\otimes b)=b\otimes a\). This is a literal automorphism of
+order two. Schochet's natural K\"unneth isomorphism
+\cite[Theorem~2.14]{Schochet} applies because the K-groups are free
+and the subhomogeneous inductive limit belongs to the indicated
+bootstrap class. It gives
+\begin{equation}\hypertarget{eq:Kfour}{}\label{eq:Kfour}
+K_0(B)=\Z^4,\qquad K_1(B)=0,\qquad [1_B]=(1,1,1,1).
+\end{equation}
+Under the tensor basis, \(K_0(\beta)\) fixes \(11,22\) and interchanges
+\(12,21\).
+
+Here is a direct verification of the trace space and pairing.
+Let \(\tau_1,\tau_2\) be the two extreme traces of \(A_0\), and let
+\(\mu\) be a tracial state on \(B\). For \(b\geq0\), the positive
+tracial functional \(a\mapsto\mu(a\otimes b)\) has a unique expression
+\[
+\mu(a\otimes b)=\lambda_1(b)\tau_1(a)+\lambda_2(b)\tau_2(a),
+\qquad \lambda_i(b)\geq0.
+\]
+Uniqueness shows that each \(\lambda_i\) is additive and homogeneous
+on the positive cone. Since
+\(\lambda_i(b)\leq\mu(1\otimes b)\leq\|b\|\), it extends to a
+bounded positive functional. Traciality of \(\mu\), again followed
+by uniqueness of coefficients, makes each \(\lambda_i\) tracial.
+Decomposing these functionals into \(\tau_1,\tau_2\) proves that
+\(\mu\) is a convex combination of the four product traces.
+They are linearly independent, so these four traces are exactly the
+extreme points and \(T(B)\) is their simplex.
+Naturality of the tensor K-theory pairing identifies their pairings
+with \(K_0(B)\) as the four coordinate evaluations.
+
+The algebra \(B\) is simple, nuclear, finite, and \(\mathcal Z\)-stable.
+Every nonzero projection has strictly positive values at all four
+faithful extreme traces. Conversely, if a K-theory class has strictly
+positive coordinates, represent it as \([p]-[q]\). Strict projection
+comparison \cite[Corollary~4.10]{Rordam} gives \(q\precsim p\), so
+it is represented by a nonzero projection. Therefore
+\(K_0(B)^+=P_4\). Stable rank one
+\cite[Theorem~6.7]{Rordam} identifies \(V(B)\) with \(P_4\).
+The compact--soft description of the Cuntz semigroup
+\cite[Corollary~6.8]{ERS} now identifies \(\Cu(B)\) with \(S_4\):
+a strictly positive lower semicontinuous extended affine function on
+the finite trace simplex is determined by its four positive extended
+vertex values. The order, including mixed comparisons, is precisely
+\eqref{eq:mixed}. This identification is natural under \(\beta\).
+Its nontrivial K-theory action proves that \(\beta\) is outer.
+
+Because \(B\) is simple, has stable rank one, and has \(K_1(B)=0\),
+all its ideals have zero \(K_1\). The natural interval theorem
+\cite[Corollary~2.7]{APS} gives \eqref{eq:interval}, including
+pointwise order and the pointwise \(\theta\)-action. An inner
+implementer for \(\alpha\) would evaluate to one for \(\beta\), so
+\(\alpha\) is outer. The algebra \(A\) is unital, separable, nuclear,
+stably finite, and \(\mathcal Z\)-stable.
+Its Cuntz semigroup is countably based. It is unperforated by
+Lemma~\ref{lem:Sm} and pointwise order, and is weakly cancellative by
+\cite[Corollary~3.7]{APS}. Modern \emph{(O5)} and \emph{(O6)} hold
+for C*-algebraic Cuntz semigroups \cite[Proposition~4.6]{APT};
+\(\mathcal Z\)-stability gives \(\Zc\)-multiplication
+\cite[Theorem~7.1.5(2)]{APT}.
+\end{proof}
+
+\section{A global increasing chain in the raw quotient}
+
+For \(0\leq\lambda\leq1\), define
+\begin{equation}\hypertarget{eq:uvw}{}\label{eq:uvw}
+u(\lambda)=1+\frac{\lambda}{10}-\frac{3\lambda^2}{5},
+\quad
+v(\lambda)=1+\frac{\lambda}{10}+\frac{3\lambda^2}{5},
+\quad
+z(\lambda)=1+\frac{\lambda}{10}.
+\end{equation}
+In particular, \(u+v=2z=2+\lambda/5\),
+\(u(1)=1/2\), and \(v(1)=17/10\).
+Put
+\[
+p=(1,1,1,1)_{\cpt},\qquad q_*=(2,1,2,2)_{\cpt},
+\]
+and define \(w:[0,\infty)\to S_4\) by
+\begin{equation}\hypertarget{eq:w}{}\label{eq:w}
+w(0)=p,\qquad
+w(\lambda)=(z(\lambda),u(\lambda),v(\lambda),z(\lambda))_{\sft}
+\ (0<\lambda\leq1),\qquad
+w(\lambda)=q_*\ (\lambda>1).
+\end{equation}
+This is lower semicontinuous. At zero all four soft coordinates are
+strictly greater than one for \(0<\lambda<1/6\), so
+\(p\ll w(\lambda)\) there. At one the soft value is
+\((11/10,1/2,17/10,11/10)_{\sft}\leq q_*\).
+Away from these junctions the claim follows from numerical continuity.
+Set
+\begin{equation}\hypertarget{eq:gn}{}\label{eq:gn}
+g_n(t)=w(nt),\qquad t\in[0,1],\quad n\geq1.
+\end{equation}
+These are elements of \(R\), but they need not increase in \(R\).
+
+\begin{proposition}\hypertarget{prop:chain}{}\label{prop:chain}
+For every \(n\geq1\), there are \(a_n,b_n\in R\) with
+\[
+g_n=a_n+b_n,\qquad \theta(a_n)+b_n\leq g_{n+1}.
+\]
+Consequently \(q(g_n)\leq q(g_{n+1})\) in the raw quotient.
+\end{proposition}
+\begin{proof}
+Fix \(n\), put \(r=(n+1)/n\) and \(\lambda_0=1/r\), so
+\(1<r\leq2\) and \(1/2\leq\lambda_0<1\). Define
+\begin{equation}\hypertarget{eq:delta}{}\label{eq:delta}
+\delta(\lambda)=
+\begin{cases}
+\max\{u(\lambda)-u(r\lambda),0\},&0\leq\lambda\leq\lambda_0,\\[2pt]
+\bigl(u(\lambda_0)-\tfrac12\bigr)
+\dfrac{1-\lambda}{1-\lambda_0},&\lambda_0\leq\lambda\leq1,\\[5pt]
+0,&\lambda\geq1.
+\end{cases}
+\end{equation}
+The two formulas agree at \(\lambda_0\), and \(\delta\) vanishes on
+an initial interval because
+\[
+u(\lambda)-u(r\lambda)
+=(r-1)\lambda\left(\frac{3(r+1)\lambda}{5}-\frac1{10}\right).
+\]
+Also \(0\leq\delta\leq u(\lambda_0)-1/2\leq2/5\).
+Indeed, the displayed quadratic is convex and its positive part on
+\([0,\lambda_0]\) is bounded by its value at the right endpoint;
+the remaining part of \(\delta\) decreases linearly to zero.
+
+Whenever \(\delta>0\), the following coordinates are all positive:
+\begin{equation}\hypertarget{eq:ab}{}\label{eq:ab}
+a_n(t)=(\delta,2\delta,\delta,\delta)_{\sft},
+\qquad
+b_n(t)=(z-\delta,u-2\delta,v-\delta,z-\delta)_{\sft},
+\qquad \lambda=nt.
+\end{equation}
+For \(z-\delta\) and \(v-\delta\) this follows from \(z,v\geq1\)
+and \(\delta\leq2/5\). On the first interval, where \(\delta>0\),
+\(u-2\delta=2u(r\lambda)-u(\lambda)\); this is a concave quadratic
+with endpoint values \(1\) and \(1-u(\lambda_0)>0\).
+On the second interval \(u-2\delta\) is again concave, with endpoint
+values \(1-u(\lambda_0)>0\) and \(1/2\).
+Here \(1/2<u(\lambda_0)\leq9/10\).
+Where \(\delta=0\), define \(a_n=0\) and \(b_n=g_n\).
+These choices give \(g_n=a_n+b_n\).
+
+Both functions are lower semicontinuous. On each open positive
+\(\delta\)-region their soft coordinates are continuous and positive.
+At a zero of \(\delta\), the first function limits to zero and the
+second limits to \(g_n\). Near \(t=0\), \(\delta=0\), preserving
+exactly the compact endpoint of \(g_n\). At \(nt=1\), the soft
+limit of \(b_n\) is \(w(1)\leq q_*\), and thereafter \(b_n=q_*\).
+
+It remains to prove the actual source comparison. At positive
+\(\delta\), the transformed middle pair is
+\((u-\delta,v+\delta)\); the diagonal coordinates remain \(z,z\).
+For \(0<\lambda\leq\lambda_0\),
+\[
+u(\lambda)-\delta(\lambda)\leq u(r\lambda),\qquad
+v(\lambda)+\delta(\lambda)\leq v(r\lambda).
+\]
+When \(\delta>0\), the first is equality and the second follows from
+strict increase of \(u+v\); when \(\delta=0\), the first holds by
+definition and the second by monotonicity of \(v\).
+Also \(z(\lambda)\leq z(r\lambda)\).
+Thus the comparison holds while the target is soft, including
+\(r\lambda=1\).
+
+For \(\lambda_0<\lambda\leq1\), the target is \(q_*\).
+Since \(u\) decreases on \([1/2,1]\),
+\(u-\delta\leq u(\lambda_0)\leq9/10<1\).
+The function \(v+\delta\) is convex on this interval, and its endpoint
+values are
+\[
+v(\lambda_0)+u(\lambda_0)-\tfrac12
+=\tfrac32+\tfrac{\lambda_0}{5}\leq\tfrac{17}{10},
+\qquad v(1)=\tfrac{17}{10}.
+\]
+It is therefore smaller than two throughout. The diagonal coordinates
+are at most \(11/10<2\). Formula~\eqref{eq:mixed} gives the required
+comparison with \(q_*\). At zero the terms agree, and for
+\(\lambda>1\) both source and target equal \(q_*\).
+Equation~\eqref{eq:oneflip} completes the proof.
+\end{proof}
+
+\section{A missing supremum and a represented double}
+
+For each \(t\in[0,1]\), the invariant \(\Cu\)-morphism
+\(\chi\circ\mathrm{ev}_t:R\to C\) induces a \(\Cu\)-morphism
+\(\varepsilon_t:Q\to C\). Define
+\begin{equation}\hypertarget{eq:x}{}\label{eq:x}
+x=\sup_n j(g_n)\quad\text{in }Q.
+\end{equation}
+Because \(g_n(0)=p\) for all \(n\), whereas \(g_n(t)=q_*\) for all
+sufficiently large \(n\) when \(t>0\),
+\begin{equation}\hypertarget{eq:testvalues}{}\label{eq:testvalues}
+\varepsilon_0(x)=A_2,\qquad
+\varepsilon_t(x)=A_3\quad(t>0).
+\end{equation}
+
+\begin{proposition}\hypertarget{prop:missing}{}\label{prop:missing}
+The element \(x\) does not belong to \(j(R)\). It is neither compact
+nor soft. There is \(h\in R\) such that \(j(h)=2x\), but no element
+of \(j(R)\) doubles to \(j(h)\).
+\end{proposition}
+\begin{proof}
+Suppose \(x=j(g)\) for some \(g\in R\). By \eqref{eq:testvalues},
+\(\chi(g(0))=A_2\) and \(\chi(g(t))=A_3\) for every \(t>0\).
+The element \(g(0)\) is compact. Lower semicontinuity therefore forces
+\(g(0)\leq g(t)\) on some neighborhood of zero, contradicting
+Lemma~\ref{lem:fiber-obstruction}.
+
+If \(x\) were compact, \eqref{eq:x} would force \(x=j(g_n)\) for
+some \(n\), which is already impossible. Alternatively, choose
+\(0<t<1/n\): the test value of \(j(g_n)\) is soft, while
+\(\varepsilon_t(x)=A_3\).
+Recall that an element \(y\) is soft if every \(y'\ll y\) satisfies
+\((k+1)y'\leq ky\) for some positive integer \(k\).
+A \(\Cu\)-morphism preserves soft elements: approximate \(y\) by a
+rapidly increasing sequence, pull a compactly contained image element
+below one term, and apply this inequality there.
+The compact element \(A_2\) is not soft, since
+\((k+1)A_2\nleq kA_2\) by rank for every \(k\).
+Thus \(\varepsilon_0(x)=A_2\) proves that \(x\) is not soft.
+
+The source elements \(h_n=g_n+\theta(g_n)\) do increase in \(R\).
+At zero their value is \((2,2,2,2)_{\cpt}\); for \(0<nt\leq1\)
+all four soft coordinates equal \(2+nt/5\); thereafter their value
+is \((4,3,3,4)_{\cpt}\). The intervening soft vectors increase and
+are coordinatewise below the final compact vector. Their source
+supremum is
+\begin{equation}\hypertarget{eq:h}{}\label{eq:h}
+h(0)=(2,2,2,2)_{\cpt},\qquad
+h(t)=(4,3,3,4)_{\cpt}\quad(t>0).
+\end{equation}
+This function is lower semicontinuous, since the second compact vector
+is strictly larger in every coordinate. Invariance and preservation
+of suprema give
+\[
+j(h)=\sup_n j(h_n)=\sup_n 2j(g_n)=2x.
+\]
+If \(2j(k)=j(h)\) for a source element \(k\), applying the test maps
+forces \(2\chi(k(0))=B_4\) and \(2\chi(k(t))=B_6\) for \(t>0\).
+The doubling observation after \eqref{eq:fibers} forces precisely the
+values in \eqref{eq:testvalues}. The same lower semicontinuity
+contradiction applies.
+\end{proof}
+
+Non-surjectivity of the completion map by itself does not establish
+that this particular chain has no raw least upper bound. The following
+argument establishes that stronger conclusion directly.
+
+\begin{proposition}\hypertarget{prop:noLUB}{}\label{prop:noLUB}
+The increasing chain \((q(g_n))\) has no least upper bound in the raw
+ordered quotient \(R/C_2\).
+\end{proposition}
+\begin{proof}
+For a coordinate vector of either type, let \(\rho\) replace its type
+by soft, retaining its vector, and put \(\rho(0)=0\).
+We use this operation only on the explicit functions below; we do
+not assert that \(\rho\) is a \(\Cu\)-morphism.
+For \(\epsilon>0\), define
+\begin{equation}\hypertarget{eq:k}{}\label{eq:k}
+k_\epsilon=\frac{1+\epsilon}{2}\rho h.
+\end{equation}
+Explicitly, its soft vector at zero is
+\((1+\epsilon)(1,1,1,1)\), and at every positive point it is
+\((1+\epsilon)(2,3/2,3/2,2)\). It is lower semicontinuous.
+For each \(n\), the function
+\(e_n=(1+\epsilon)\rho g_n\) is also lower semicontinuous,
+and \(g_n\leq e_n\): at compact values this is the strict mixed
+comparison, and at soft values it is numerical comparison.
+At the two junctions lower semicontinuity follows directly from the
+one-sided vectors in \eqref{eq:w}.
+
+The positive soft function \(e_n\) splits into its two equal halves.
+One flip, followed by the source comparison \(h_n\leq h\), gives
+\begin{align*}
+q(g_n)&\leq q(e_n)
+=q(e_n/2)+q(\theta(e_n)/2)\\
+&=q\bigl((1+\epsilon)\rho h_n/2\bigr)
+\leq q(k_\epsilon).
+\end{align*}
+All the half-functions in this display are lower semicontinuous,
+as is clear either from their explicit soft coordinates or from
+\eqref{eq:w}. Thus \(q(k_\epsilon)\) is a raw upper bound for every
+\(\epsilon>0\).
+
+Suppose a raw least upper bound exists. Every raw element is represented
+by some \(g\in R\), so it has the form \(q(g)\), and
+\[
+q(g_n)\leq q(g)\leq q(k_\epsilon)
+\quad\text{for all }n\text{ and }\epsilon>0.
+\]
+Apply the invariant raw test \(\chi\circ\mathrm{ev}_0\). It yields
+\[
+A_2\leq\chi(g(0))\leq\bigl(2(1+\epsilon)\bigr)_{\sft}
+\quad\text{for every }\epsilon>0.
+\]
+The upper bounds force rank at most two. A soft element dominating
+\(A_2\) would have rank strictly greater than two, so
+\(\chi(g(0))=A_2\). At a fixed positive \(t\), eventually
+\(g_n(t)=q_*\); the same argument gives
+\[
+A_3\leq\chi(g(t))\leq\bigl(3(1+\epsilon)\bigr)_{\sft}
+\quad\text{for every }\epsilon>0,
+\]
+and hence \(\chi(g(t))=A_3\).
+Lemma~\ref{lem:fiber-obstruction} and lower semicontinuity at the compact
+value \(g(0)\) again give a contradiction.
+\end{proof}
+
+Propositions~\ref{prop:realization}, \ref{prop:missing}, and
+\ref{prop:noLUB} prove Theorem~\ref{thm:main}.
+
+\section{A pointwise outer integer action}
+
+\begin{corollary}\hypertarget{cor:Z}{}\label{cor:Z}
+The conclusions of Theorem~\ref{thm:main} also hold for the raw quotient
+of a pointwise outer \(\Z\)-action on a unital separable nuclear stably
+finite \(\mathcal Z\)-stable C*-algebra.
+\end{corollary}
+\begin{proof}
+Let \(D=\bigotimes_{j\in\Z}\mathcal Z\), and let \(\varsigma\) be its
+bilateral shift. Replace the fiber action by
+\[
+\widetilde B=B\otimes D\otimes\mathcal Z,\qquad
+\widetilde\beta=\beta\otimes\varsigma\otimes\mathrm{id}.
+\]
+The infinite tensor power \(D\cong\mathcal Z\), its unique trace, and
+the invariance of K-theory under tensoring with \(\mathcal Z\) are
+standard properties of the Jiang--Su algebra; see
+\cite[Theorem~4.1 and Proposition~4.5]{CGSTW} and the primary
+attributions there. Since \(B\) is already \(\mathcal Z\)-stable,
+\(\widetilde B\) has the same compact--soft Cuntz model \(S_4\),
+\(K_1=0\), and stable rank one. Naturality on K-theory and traces
+shows that \(\Cu(\widetilde\beta)=\theta\).
+
+Every nonzero power of \(\widetilde\beta\) is outer. To see this
+without a separate outerness theorem, choose a nonscalar unitary
+\(v\in\mathcal Z\), and put \(\eta=|\tau_{\mathcal Z}(v)|^2<1\).
+The strict inequality follows from faithfulness of the unique trace
+and the equality case of Cauchy--Schwarz. Denote its copy at site
+\(j\) by \(v_j\). For any fixed nonzero integer \(k\), the vectors
+\(v_j\) and \(v_{j+k}\) lie at distinct sites, and in a product trace
+on \(\widetilde B\),
+\[
+\|v_j-v_{j+k}\|_2^2=2(1-\eta)>0.
+\]
+If a unitary \(W\in\widetilde B\) implemented
+\(\widetilde\beta^k\), then approximating \(W\) in norm by finite-site
+tensors would give \(\|[W,v_j]\|\to0\) as the site escapes to infinity.
+But \(Wv_jW^*=v_{j+k}\), contradicting the displayed fixed positive
+\(2\)-norm distance. Thus all nonzero powers are outer.
+
+Apply \(\mathrm{id}_{C([0,1])}\otimes\widetilde\beta\) to
+\(C([0,1],\widetilde B)\). Evaluation at a point shows that all its
+nonzero powers are outer as well. The natural interval Cuntz model
+and induced action are exactly \((R,\theta)\); the additive orbit
+relations of this \(\Z\)-action are therefore those of the involution.
+All witnesses and obstructions above apply unchanged.
+\end{proof}
+
+\begin{remark}
+The literal \(C_2\)-action and the pointwise outer \(\Z\)-action are
+different actual actions with the same induced orbit relations on the
+Cuntz semigroup. Treating the literal involution alone as a
+\(\Z\)-action would not make its even powers outer.
+The construction establishes incompleteness and failure of
+\emph{(O1)}. A possible further computation would compare
+\(\gamma(R/C_2)\) with \(\Lsc([0,1],Q_4)\), where
+\(Q_4=\gamma(S_4/C_2)\); it requires additional comparison and
+lifting arguments. The semigroup \(C\) used here is only an
+off-diagonal test quotient and forgets the fixed coordinates.
+\end{remark}
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{APT}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1199.
+\href{https://doi.org/10.1090/memo/1199}{doi:10.1090/memo/1199}.
+Numbered references here follow \href{https://arxiv.org/abs/1410.0483v3}{arXiv:1410.0483v3}.
+
+\bibitem{APS}
+R.~Antoine, F.~Perera, and L.~Santiago,
+\emph{Pullbacks, C(X)-algebras, and their Cuntz semigroup},
+J. Funct. Anal. \textbf{260} (2011), 2844--2880.
+\href{https://doi.org/10.1016/j.jfa.2011.02.016}{doi:10.1016/j.jfa.2011.02.016}.
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu, and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{CGSTW}
+J.~R.~Carri\'on, J.~Gabe, C.~Schafhauser, A.~Tikuisis, and S.~White,
+\emph{Classifying *-homomorphisms I: Unital simple nuclear C*-algebras},
+\href{https://arxiv.org/abs/2307.06480v4}{arXiv:2307.06480v4} (2026).
+
+\bibitem{EGLN}
+G.~A.~Elliott, G.~Gong, H.~Lin, and Z.~Niu,
+\emph{On the classification of simple amenable C*-algebras with finite
+decomposition rank, II},
+J. Noncommut. Geom. \textbf{19} (2025), 73--104.
+\href{https://doi.org/10.4171/JNCG/560}{doi:10.4171/JNCG/560}.
+
+\bibitem{ERS}
+G.~A.~Elliott, L.~Robert, and L.~Santiago,
+\emph{The cone of lower semicontinuous traces on a C*-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005.
+\href{https://doi.org/10.1353/ajm.2011.0027}{doi:10.1353/ajm.2011.0027}.
+
+\bibitem{Rordam}
+M.~R\o rdam,
+\emph{The stable and the real rank of \(\mathcal Z\)-absorbing C*-algebras},
+Internat. J. Math. \textbf{15} (2004), 1065--1084.
+\href{https://doi.org/10.1142/S0129167X04002661}{doi:10.1142/S0129167X04002661}.
+
+\bibitem{Schochet}
+C.~Schochet,
+\emph{Topological methods for C*-algebras II: Geometric resolutions and
+the K\"unneth formula},
+Pacific J. Math. \textbf{98} (1982), 443--458.
+\href{https://msp.org/pjm/1982/98-2/pjm-v98-n2-p15-s.pdf}{Primary journal PDF}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

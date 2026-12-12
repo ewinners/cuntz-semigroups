@@ -1,0 +1,1095 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\mathrm{Cu}}
+\newcommand{\W}{\mathrm{W}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}{\Lambda_\sigma}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\tb}{\mathrm{tb}}
+\newcommand{\cpt}{\mathrm c}
+\newcommand{\np}{\mathrm{np}}
+\newcommand{\down}[1]{\mathord\downarrow #1}
+\newcommand{\qS}{q_S}
+\newcommand{\qR}{q_R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\im}{im}
+\setlength{\emergencystretch}{2em}
+\title{Completeness of dynamical Cuntz quotients\\
+with zero-dimensional soft part}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S$ be a countably based, simple, nonelementary, weakly
+cancellative $\Cu$-semigroup satisfying (O5) and (O6). We prove
+that if its soft part has covering dimension zero, then the
+dynamical $\W$-quotient $S/G$ of Bosa--Perera--Wu--Zacharias is
+already a $\Cu$-semigroup for every action of every group $G$.
+The proof uses the full monoid of thin elements to obtain an
+equivariant interval model for the soft part. The soft quotient
+identifies with a subsemigroup of an algebraic interval
+completion that contains every nonprincipal interval. We
+characterize exactly which principal intervals also occur.
+A separate transfer theorem then treats the compact elements:
+an increasing quotient sequence either admits cofinally many
+soft intermediate elements or eventually lifts through the
+algebraically ordered compact monoid. The argument proves
+compatibility with the prescribed auxiliary relation as well
+as existence of increasing suprema. No finiteness or
+amenability condition is imposed on the acting group.
+\end{abstract}
+
+\section{Introduction}
+
+For an action of a group $G$ on a $\Cu$-semigroup $S$, the
+dynamical construction of Bosa, Perera, Wu, and Zacharias first
+produces a $\W$-semigroup $S/G$ and then applies the
+$\Cu$-completion functor $\gamma$ \cite{BPWZ}. The quotient
+incorporates original comparisons, independent orbit moves
+on additive summands, and closure under approximation on the
+left. Its underlying ordered set is therefore substantially
+different from an ordinary orbit set.
+
+A useful structural question is when the completion step
+adds no new elements. This question is explicitly raised in
+\cite[Paragraph~9.9]{BPWZ}. The following theorem gives a
+positive answer for a class containing both algebraic and
+nonalgebraic Cuntz semigroups.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $S$ be a countably based, simple, nonelementary, weakly
+cancellative $\Cu$-semigroup satisfying (O5) and (O6). If
+\[
+ \dim(S_{\soft})=0,
+\]
+then $S/G$ is a $\Cu$-semigroup for every action of a group $G$
+by $\Cu$-automorphisms. Equivalently, the canonical map
+$S/G\to\gamma(S/G)$ is an isomorphism.
+\end{theorem}
+
+The theorem places no restriction on the cardinality or
+amenability of $G$. Its dimension hypothesis concerns the
+soft part of $S$; the full semigroup may have dimension one.
+Neither almost unperforation nor uniqueness of division is
+assumed.
+
+The key published structural ingredients are the thin-element
+theory of Thiel--Vilalta \cite{TV} and the predecessor map
+studied by Thiel \cite{Thiel}. For a soft semigroup with
+sup-dense thin elements, the interval construction in
+\cite[Theorem~7.8 and Remark~7.9]{TV} provides an algebraic
+model. We use the full thin monoid, rather than a chosen
+countable submonoid, so every automorphism acts on the model.
+We give the required identification explicitly. After taking
+the additive orbit quotient of this monoid, algebraic
+complements lift every nonprincipal interval. This proves
+completeness of the soft dynamical quotient.
+
+Passing from the soft part to the whole semigroup requires
+another argument. The soft part is generally not an order
+ideal, and compact elements can occur below soft elements.
+The equivariant predecessor map nevertheless shows that
+adjoining compact elements introduces no additional
+dynamical comparisons between soft elements. The remaining
+compact comparisons are controlled by the finite-chain
+description in \cite[Corollary~8.3]{BPWZ}. This yields the
+general transfer theorem proved in
+Section~\ref{sec:transfer}.
+
+For a separable, simple, nonelementary $C^*$-algebra $A$ of
+stable rank one, Theorem~\ref{thm:main} gives
+\[
+ \Cu(A)/G\cong\Cu_G(A)
+\]
+whenever $\dim(\Cu(A)_{\soft})=0$, where $\Cu_G(A)$ denotes
+the completed dynamical Cuntz semigroup. This is a statement
+about completeness of the dynamical quotient. It does not
+identify that quotient with $\Cu(A\rtimes G)$.
+
+\section{Preliminaries}
+
+\subsection{Cuntz semigroups and soft elements}
+
+We use the conventions of \cite{APT}. A $\Cu$-semigroup is a
+positively ordered abelian monoid in which increasing
+sequences have suprema, every element is the supremum of a
+rapidly increasing sequence, and addition preserves both
+the way-below relation and increasing suprema. A sequence
+$(x_n)$ is rapidly increasing when $x_n\ll x_{n+1}$ for
+every $n$. A $\Cu$-morphism preserves zero, addition, order,
+increasing suprema, and $\ll$. A generalized
+$\Cu$-morphism is allowed not to preserve $\ll$.
+
+An element $p$ is compact if $p\ll p$. We write $S_{\cpt}$
+for the compact monoid. Weak cancellation means
+\[
+ x+z\ll y+z\quad\Longrightarrow\quad x\ll y.
+\]
+We use (O5) and (O6) as in \cite{APT,TV}. The consequence of
+(O5) directly used below is that $x'\ll x\le y$ admits
+$z$ with $x'+z\le y\le x+z$. In particular, a comparison
+$p\le q$ with $p$ compact admits an exact complement
+$p+z=q$.
+
+For simple semigroups, stable finiteness can be expressed as
+$x+z\ll z\Rightarrow x=0$; see \cite[Paragraph~6.1]{TV}.
+Weak cancellation implies this condition, since it gives
+$x\ll0$. Thus stable finiteness is automatic in
+Theorem~\ref{thm:main}.
+
+In a simple stably finite $\Cu$-semigroup satisfying (O5),
+an element $x$ is soft if $x=0$, or if for every $x'\ll x$
+there is a nonzero $t$ such that $x'+t\ll x$. We denote
+the soft part by $S_{\soft}$. A simple semigroup is
+nonelementary if it is nonzero and has no minimal nonzero
+element.
+
+Under the hypotheses of Theorem~\ref{thm:main}, the soft
+part is a $\Cu$-subsemigroup and
+\begin{equation}\hypertarget{eq:decomposition}{}\label{eq:decomposition}
+ S=S_{\cpt}\sqcup(S_{\soft}\setminus\{0\}).
+\end{equation}
+The nonzero soft elements absorb addition: adding any
+element to a nonzero soft element gives a nonzero soft
+element. Moreover, there is a canonical generalized
+$\Cu$-morphism
+\begin{equation}\hypertarget{eq:rho}{}\label{eq:rho}
+ \rho:S\longrightarrow S_{\soft},
+ \qquad
+ \rho(x)=\max\{r\in S_{\soft}:r\le x\}.
+\end{equation}
+These facts are \cite[Propositions~2.7 and~2.9]{Thiel}.
+The soft part is itself simple, weakly cancellative, and
+satisfies (O5) and (O6).
+
+An element $m$ of a simple $\Cu$-semigroup has thin boundary
+if
+\[
+ m\ll m+t\qquad\text{for every }t\ne0.
+\]
+We write $S_{\tb}$ for the thin elements, including zero.
+The following structural facts will be used throughout.
+If $R$ is simple, soft, weakly cancellative, and satisfies
+(O5) and (O6), then $R_{\tb}$ is a cancellative monoid.
+For distinct $m,n\in R_{\tb}$,
+\begin{equation}\hypertarget{eq:thin-order}{}\label{eq:thin-order}
+ m<_{\alg}n
+ \quad\Longleftrightarrow\quad
+ m\ll_R n,
+\end{equation}
+where algebraic order means that $n=m+d$ for an element
+$d$ of the monoid. These assertions follow from
+\cite[Theorem~6.16]{TV}. In particular, $d$ can be chosen
+nonzero in \eqref{eq:thin-order}. The case $0\ll0$ is
+excluded by the requirement that $m,n$ be distinct.
+
+A subset is sup-dense if every element is a supremum of
+an increasing sequence from that subset. By
+\cite[Theorem~7.8]{TV}, a countably based $R$ under the
+preceding soft hypotheses has $\dim(R)=0$ exactly when
+$R_{\tb}$ is sup-dense. For completeness, dimension zero
+means that whenever $x'\ll x\ll y_1+\cdots+y_r$, there
+are $z_j\ll y_j$ such that
+\[
+ x'\ll z_1+\cdots+z_r\ll x.
+\]
+
+\subsection{The dynamical preorder and its completion}
+
+Let $G$ act on a $\Cu$-semigroup $S$. Write $\le_{G,S}$,
+or simply $\le_G$, for the smallest additive preorder
+containing the original order, satisfying
+$x\le_G gx\le_G x$ for $g\in G$, and closed under
+approximation on the left:
+\begin{equation}\hypertarget{eq:left-closure}{}\label{eq:left-closure}
+ \bigl(x'\le_G y\text{ for all }x'\ll x\bigr)
+ \quad\Longrightarrow\quad x\le_G y.
+\end{equation}
+This is the preorder of \cite[Paragraph~8.2]{BPWZ}.
+Let $q_S:S\to S/G$ be its antisymmetrization.
+The resulting faithful $\W$-semigroup has order
+induced by $\le_G$ and auxiliary relation
+\begin{equation}\hypertarget{eq:quotient-aux}{}\label{eq:quotient-aux}
+ q_S(x)\prec q_S(y)
+ \quad\Longleftrightarrow\quad
+ x\le_G y'\ll y
+ \text{ for some }y'\in S.
+\end{equation}
+See \cite[Paragraph~3.10 and Proposition~3.11]{BPWZ}.
+The quotient map is a $\W$-morphism and has the universal
+property for invariant $\W$-morphisms
+\cite[Theorem~8.6]{BPWZ}.
+
+We will use two further consequences of the established
+$\W$-theory. First, $\Cu$ is a full subcategory of $\W$;
+a $\W$-morphism between $\Cu$-semigroups is a
+$\Cu$-morphism \cite[Theorem~9.3]{BPWZ}. Second, for
+a faithful $\W$-semigroup $P$, its canonical completion
+map
+\begin{equation}\hypertarget{eq:completion}{}\label{eq:completion}
+ j:P\longrightarrow\gamma(P)
+\end{equation}
+is an order embedding and
+\[
+ a\prec b\quad\Longleftrightarrow\quad j(a)\ll j(b).
+\]
+Every element of $\gamma(P)$ is the supremum of a
+rapidly increasing sequence from $j(P)$. These
+properties follow from the explicit sequence construction
+recalled in \cite[Paragraph~10.2]{BPWZ}.
+
+\begin{lemma}\hypertarget{lem:closed-range}{}\label{lem:closed-range}
+If $j(P)$ in \eqref{eq:completion} is closed under
+suprema of increasing sequences in $\gamma(P)$, then
+$j$ is an isomorphism and $P$ is a $\Cu$-semigroup
+with its prescribed auxiliary relation.
+\end{lemma}
+
+\begin{proof}
+Every element of the completion is a supremum of an
+increasing sequence from $j(P)$, so the closure
+hypothesis makes $j$ surjective. The order and auxiliary
+reflection properties then make it a $\W$-isomorphism
+onto a $\Cu$-semigroup.
+\end{proof}
+
+This lemma keeps track of more than internal suprema
+in the quotient. It will establish that those suprema
+agree with the completion and that the quotient
+auxiliary relation is the intrinsic way-below relation.
+
+\subsection{Countably generated intervals}
+
+Let $M$ be a positively ordered abelian monoid. An
+interval is a nonempty directed lower subset. We write
+$\I(M)$ for its countably generated intervals. Addition
+is the lower closure of pointwise addition, and
+increasing suprema are unions. If
+$I=\bigcup_n\down{m_n}$ with $m_n$ increasing, then
+\begin{equation}\hypertarget{eq:interval-waybelow}{}\label{eq:interval-waybelow}
+ I\ll J
+ \quad\Longleftrightarrow\quad
+ I\subseteq\down m\subseteq J
+ \text{ for some }m\in M.
+\end{equation}
+Indeed, the forward implication follows by applying
+$I\ll J$ to a principal presentation of $J$.
+Conversely, a generator $m$ of an intermediate
+principal interval belongs to one member of every
+increasing union that contains $J$.
+
+It follows directly that $\I(M)$ is an algebraic
+$\Cu$-semigroup, with compact elements precisely the
+principal intervals. An ordered monoid morphism
+$\pi:M\to N$ induces a $\Cu$-morphism
+\begin{equation}\hypertarget{eq:Q}{}\label{eq:Q}
+ Q:\I(M)\longrightarrow\I(N),\qquad
+ Q(I)=\down{\pi(I)}.
+\end{equation}
+Preservation of increasing suprema and addition is
+immediate; preservation of $\ll$ follows from
+\eqref{eq:interval-waybelow}.
+
+\begin{lemma}\hypertarget{lem:algebraic-orbits}{}\label{lem:algebraic-orbits}
+Suppose $M$ is algebraically ordered and $G$ acts on
+$M$ by monoid automorphisms. Let $\preceq$ be the
+least additive preorder containing its order and
+all orbit identifications, and let $N$ be the
+antisymmetrization. Then $N$ is algebraically ordered.
+Every increasing sequence $v_n$ in $N$ admits increasing
+lifts $m_n$ in $M$. If $(v_n)$ is strictly increasing,
+the interval $\bigcup_n\down{m_n}$ is nonprincipal.
+\end{lemma}
+
+\begin{proof}
+Let $\sim$ be the additive congruence generated by
+$m\sim gm$. On $M$, the relation
+\[
+ m\,E\,n
+ \quad\Longleftrightarrow\quad
+ m+z\sim n\text{ for some }z\in M
+\]
+is an additive preorder containing the original order
+and all orbit identifications. Conversely, every
+such relation $mEn$ follows from those generators.
+Thus $E=\preceq$. After antisymmetrization, every
+comparison in $N$ still has an algebraic complement.
+
+Choose $w_n\in N$ with $v_{n+1}=v_n+w_n$. Lift $v_1$
+to $m_1$ and each $w_n$ to $z_n\in M$, and define
+$m_{n+1}=m_n+z_n$. These are the required lifts.
+If their interval were principal, its maximal
+generator would belong to $\down{m_k}$ for some
+$k$, making the increasing sequence $m_n$
+stationary from $k$ onward. The images $v_n$ would
+then be stationary as well.
+\end{proof}
+
+We also record a convenient elementary criterion.
+
+\begin{lemma}\hypertarget{lem:Cu-subsemigroup}{}\label{lem:Cu-subsemigroup}
+Let $U$ be a submonoid of a $\Cu$-semigroup $V$,
+containing zero and closed under increasing suprema.
+Suppose every $u\in U$ is the supremum of a sequence
+in $U$ that is rapidly increasing in $V$. Then
+$U$ is a $\Cu$-subsemigroup of $V$.
+\end{lemma}
+
+\begin{proof}
+Ambient way-below implies intrinsic way-below because
+increasing suprema in $U$ agree with those in $V$.
+Conversely, if $a\ll_U b$, choose a rapidly increasing
+sequence $b_n\in U$ with supremum $b$. For some $n$,
+$a\le b_n\ll_V b$, so $a\ll_V b$. The two relations
+therefore agree. The remaining $\Cu$-axioms are
+inherited from $V$.
+\end{proof}
+
+\section{An equivariant thin interval model}\hypertarget{sec:thin}{}\label{sec:thin}
+
+Throughout this section, let $R$ be a nonzero simple
+soft weakly cancellative $\Cu$-semigroup satisfying
+(O5) and (O6), and assume that its thin elements
+are sup-dense. Let
+\[
+ M=R_{\tb}
+\]
+with algebraic order. We use the full monoid, which
+may be uncountable. Its algebraic order is a partial
+order because it implies the order in $R$.
+
+\begin{lemma}\hypertarget{lem:thin-approximation}{}\label{lem:thin-approximation}
+Every nonzero $x\in R$ is the supremum of a rapidly
+increasing sequence of nonzero thin elements.
+Moreover, if $x'\ll_R x$, there is a thin $m$ such
+that $x'\ll_R m\ll_R x$.
+\end{lemma}
+
+\begin{proof}
+Given $x'\ll_Rx$, choose
+$x'\ll_Ry'\ll_Ry\ll_Rx$. Express $y$ as an increasing
+supremum of thin elements. Some thin $m\le_Ry$
+dominates $y'$, and hence
+$x'\ll_Rm\ll_Rx$. Starting with a rapidly increasing
+approximation to $x$, apply this interpolation
+successively to dominate both the next required
+cutoff and the previously selected thin element.
+Since $x\ne0$, one can also dominate a fixed
+nonzero cutoff at the first step. The resulting
+thin sequence is rapidly increasing and has
+supremum $x$.
+\end{proof}
+
+Let $T=\I(M)$, and let $T_{\np}$ consist of its zero
+interval and its nonprincipal intervals.
+
+\begin{proposition}\hypertarget{prop:thin-model}{}\label{prop:thin-model}
+The map
+\[
+ \Phi:R\longrightarrow T_{\np},\qquad
+ \Phi(x)=I_x:=\{m\in M:m\ll_Rx\},
+\]
+is a $\Cu$-isomorphism. It is equivariant for every
+group action on $R$.
+\end{proposition}
+
+\begin{proof}
+For $x=0$, the indicated set is the zero interval.
+For $x\ne0$, choose thin elements
+$t_1\ll_Rt_2\ll_R\cdots$ with supremum $x$.
+Then
+\begin{equation}\hypertarget{eq:Ix}{}\label{eq:Ix}
+ I_x=\bigcup_n\down_{\alg}t_n.
+\end{equation}
+Indeed, if $m\ll_Rx$, then
+$m\le_Rt_n\ll_Rt_{n+1}$ for some $n$, so
+$m\le_{\alg}t_{n+1}$ by
+\eqref{eq:thin-order}, with the zero case
+immediate. Conversely, an algebraic predecessor
+of $t_n$ is way-below $x$.
+
+The sequence $t_n$ is strictly increasing once
+nonzero, since no nonzero element of $R$ is
+compact. Thus $I_x$ has no maximal element and
+is nonprincipal. This proves that $\Phi$ is
+well-defined.
+
+Let $I$ be a nonprincipal countably generated
+interval of $M$. It has a strictly increasing
+cofinal sequence $m_n$: enlarge each successive
+cofinal generator to dominate its predecessor,
+then enlarge once more whenever equality occurs.
+A directed interval without a strict enlargement
+of one of its elements would be principal.
+By \eqref{eq:thin-order},
+$m_n\ll_Rm_{n+1}$. Put $x=\sup_n m_n$ in $R$.
+Every $m\in I$ satisfies
+$m\le_{\alg}m_n\ll_Rm_{n+1}\le_Rx$ for some $n$,
+so $m\in I_x$. If $m\ll_Rx$, choose $n$ with
+$m\le_Rm_n\ll_Rm_{n+1}$. Then
+$m\le_{\alg}m_{n+1}\in I$, so $I=I_x$.
+This proves surjectivity.
+
+The map preserves order. It reflects order
+because $x=\sup I_x$ in $R$. To prove
+additivity, take rapidly increasing thin
+approximations $x_n$ and $y_n$ to $x$ and $y$;
+use the constant zero sequence when appropriate.
+If $m\ll_Rx+y$, then
+\[
+ m\le_Rx_n+y_n\ll_Rx_{n+1}+y_{n+1}
+\]
+for some $n$. The last sum is thin, so
+$m\le_{\alg}x_{n+1}+y_{n+1}$. This proves one
+containment in
+\[
+ I_{x+y}=\down_{\alg}(I_x+I_y).
+\]
+The other follows from additivity of $\ll_R$.
+
+If $x=\sup_jx_j$ for an increasing sequence,
+then $I_x=\bigcup_jI_{x_j}$. For the only
+nontrivial containment, interpolate
+$m\ll_Rz\ll_Rx$ and choose $j$ with $z\le_Rx_j$.
+It follows that $m\ll_Rx_j$.
+
+Finally, suppose $x\ll_Ry$. By
+Lemma~\ref{lem:thin-approximation}, choose
+thin $m$ with $x\ll_Rm\ll_Ry$; the case
+$y=0$ is immediate. Then
+\[
+ I_x\subseteq\down_{\alg}m\subseteq I_y.
+\]
+Equation~\eqref{eq:interval-waybelow} proves
+$I_x\ll_T I_y$. Thus the range is closed under
+addition and increasing suprema, and its
+elements have ambient rapidly increasing
+approximations. Lemma~\ref{lem:Cu-subsemigroup}
+shows that it is a $\Cu$-subsemigroup.
+The order isomorphism preserving increasing
+suprema then preserves the intrinsic way-below
+relation in both directions.
+
+Every automorphism preserves thin boundary,
+algebraic order, and $\ll_R$. The formula for
+$I_x$ is therefore equivariant.
+\end{proof}
+
+\begin{remark}
+The interval method is the one used in
+\cite[Theorem~7.8]{TV}; the role of larger
+algebraic models is discussed in
+\cite[Remark~7.9]{TV}. The point needed for
+actions is the canonical choice of all thin
+elements. No extension of an action to an
+arbitrarily chosen countable algebraic model
+is assumed.
+\end{remark}
+
+\section{Completeness of the soft quotient}\hypertarget{sec:soft-quotient}{}\label{sec:soft-quotient}
+
+Let $G$ act on $R$ as in Section~\ref{sec:thin}.
+Let $N$ be the antisymmetrization of the least
+additive preorder on $M=R_{\tb}$ containing
+algebraic order and all orbit identifications.
+Write $\pi:M\to N$ for the quotient map, and
+let $Q$ be the map in \eqref{eq:Q}. The
+composite
+\[
+ F=Q\Phi:R\longrightarrow\I(N)
+\]
+is an invariant $\Cu$-morphism.
+
+\begin{lemma}\hypertarget{lem:soft-kernel}{}\label{lem:soft-kernel}
+For $x,y\in R$,
+\[
+ x\le_{G,R}y
+ \quad\Longleftrightarrow\quad
+ F(x)\subseteq F(y).
+\]
+Moreover,
+\[
+ \qR(x)\prec\qR(y)
+ \quad\Longleftrightarrow\quad
+ F(x)\ll_{\I(N)}F(y).
+\]
+\end{lemma}
+
+\begin{proof}
+Invariance of $F$ gives the forward order
+implication by the universal property of
+$R/G$. Conversely, suppose $F(x)\subseteq F(y)$.
+If $m\in M$ satisfies $m\ll_Rx$, there is
+$n\in M$ with $n\ll_Ry$ and
+$\pi(m)\le\pi(n)$. This comparison has a finite
+derivation in $M$ using algebraic comparisons,
+orbit identifications, addition, and transitivity.
+The same derivation is valid in $R$, since
+algebraic comparisons in $M$ are comparisons
+in $R$. Thus $m\le_{G,R}n\le_Ry$.
+Every $x'\ll_Rx$ is dominated by a thin
+$m\ll_Rx$, and left closure yields
+$x\le_{G,R}y$.
+
+Suppose $\qR(x)\prec\qR(y)$. Choose
+$x\le_{G,R}y'\ll_Ry$ and apply the order
+equivalence just proved and preservation of
+$\ll$ by $F$.
+
+For the converse, use
+\eqref{eq:interval-waybelow} to choose
+$v\in N$ with
+\[
+ F(x)\subseteq\down v\subseteq F(y).
+\]
+Choose thin $n\ll_Ry$ with $v\le\pi(n)$,
+and then thin $n'$ with
+$n\ll_Rn'\ll_Ry$. If $y=0$, take $n=n'=0$.
+Since $n\in I_{n'}$,
+\[
+ F(x)\subseteq\down{\pi(n)}\subseteq F(n').
+\]
+The order equivalence gives
+$x\le_{G,R}n'\ll_Ry$, which is the desired
+quotient auxiliary comparison.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:soft}{}\label{thm:soft}
+Let $R$ be a simple soft weakly cancellative
+$\Cu$-semigroup satisfying (O5) and (O6), with
+sup-dense thin elements. For every group action
+on $R$, the raw dynamical quotient $R/G$ is
+a $\Cu$-semigroup. More precisely, it is
+canonically isomorphic to
+\[
+ U=Q(T_{\np})\subseteq\I(N),
+\]
+with its inherited $\Cu$-structure, and $U$
+contains every nonprincipal interval of $N$.
+\end{theorem}
+
+\begin{proof}
+The zero semigroup is immediate, so assume
+$R\ne0$. Lemma~\ref{lem:soft-kernel}
+identifies $R/G$ as a $\W$-semigroup with
+the indicated image $U$.
+
+Let $J$ be a nonprincipal countably generated
+interval of $N$. Choose a strictly increasing
+cofinal sequence $v_n$. By
+Lemma~\ref{lem:algebraic-orbits}, it lifts
+to an increasing sequence $m_n$ in $M$
+whose interval $I$ is nonprincipal. Then
+$Q(I)=J$, proving $J\in U$.
+
+The image $U$ is closed under increasing
+unions. Such a union is either nonprincipal,
+when the preceding paragraph applies, or
+principal. In the latter case its maximal
+generator belongs to one member of the
+sequence, and that member equals the union.
+The image is a submonoid containing zero.
+Every $F(x)\in U$ is the supremum of the
+images under $F$ of a rapidly increasing
+approximation to $x$. These images are
+rapidly increasing in $\I(N)$.
+Lemma~\ref{lem:Cu-subsemigroup} now proves
+that $U$ is a $\Cu$-subsemigroup.
+The auxiliary identification in
+Lemma~\ref{lem:soft-kernel} proves the
+asserted $\Cu$-structure on the raw quotient.
+\end{proof}
+
+The image can contain principal intervals,
+even though every nonzero element of the
+original $R$ is soft. Their precise occurrence
+is easy to detect in the thin monoid.
+
+\begin{corollary}\hypertarget{cor:compact-image}{}\label{cor:compact-image}
+In the notation of Theorem~\ref{thm:soft},
+let $v\in N$ be nonzero. Then $\down v\in U$
+if and only if there are thin elements
+$m\ll_Rn$ with
+\[
+ \pi(m)=\pi(n)=v.
+\]
+Thus $U$ consists of zero, all nonprincipal
+intervals, and exactly the principal intervals
+described by this condition.
+\end{corollary}
+
+\begin{proof}
+Suppose $F(x)=\down v$. Since $v\in F(x)$,
+there is $m\ll_Rx$ with $v\le\pi(m)$.
+The reverse inequality holds because
+$\pi(m)\in F(x)$, so $\pi(m)=v$.
+Choose thin $n$ with $m\ll_Rn\ll_Rx$.
+Then
+$v=\pi(m)\le\pi(n)\le v$.
+
+Conversely, suppose $m\ll_Rn$ and
+$\pi(m)=\pi(n)=v$. Since $m\in I_n$,
+$\down v\subseteq F(n)$. Every
+$k\in I_n$ satisfies $k\le_{\alg}n$
+(including the immediate zero case),
+so $\pi(k)\le v$. Hence $F(n)=\down v$.
+\end{proof}
+
+\begin{remark}
+Suppose the thin monoid admits a $G$-invariant
+additive order-preserving map
+$\lambda:M\to[0,\infty)$ that is strictly
+positive on nonzero elements. Then no
+nonzero principal interval occurs in $U$.
+Indeed, $m\ll_Rn$ gives $n=m+d$ with
+$d\ne0$, so $\lambda(n)>\lambda(m)$,
+whereas $\pi(m)=\pi(n)$ would force equality.
+The quotient is then exactly the zero
+interval together with all nonprincipal
+intervals of $N$.
+\end{remark}
+
+\section{Adjoining compact elements}\hypertarget{sec:transfer}{}\label{sec:transfer}
+
+We first isolate the order-theoretic role of
+the predecessor map.
+
+\begin{lemma}\hypertarget{lem:retraction-order}{}\label{lem:retraction-order}
+Let $G$ act on a $\Cu$-semigroup $S$, and let
+$R$ be a $G$-invariant $\Cu$-subsemigroup.
+Suppose there is an equivariant generalized
+$\Cu$-morphism $\rho:S\to R$ satisfying
+$\rho|_R=\mathrm{id}_R$ and $\rho(x)\le x$.
+Then
+\begin{equation}\hypertarget{eq:rho-dynamic}{}\label{eq:rho-dynamic}
+ x\le_{G,S}y
+ \quad\Longrightarrow\quad
+ \rho(x)\le_{G,R}\rho(y).
+\end{equation}
+The map $R/G\to S/G$ induced by inclusion
+is an order embedding and reflects the
+auxiliary relation.
+\end{lemma}
+
+\begin{proof}
+Define $xEy$ to mean
+$\rho(x)\le_{G,R}\rho(y)$.
+This is an additive preorder containing
+the original order and orbit
+identifications. It is left closed.
+Indeed, suppose $cEy$ for every
+$c\ll_Sx$, and let $x_n$ be a rapidly
+increasing approximation to $x$.
+Since $\rho(x)=\sup_n\rho(x_n)$,
+every $r\ll_R\rho(x)$ lies below some
+$\rho(x_n)$. The hypothesis gives
+$\rho(x_n)\le_{G,R}\rho(y)$.
+Left closure in $R$ yields
+$\rho(x)\le_{G,R}\rho(y)$.
+Minimality of $\le_{G,S}$ proves
+\eqref{eq:rho-dynamic}.
+
+For $x,y\in R$, equation
+\eqref{eq:rho-dynamic} shows that a
+comparison in $S/G$ already holds in
+$R/G$. The converse follows from the
+universal property of $R/G$ applied
+to the invariant $\W$-morphism
+$R\hookrightarrow S\to S/G$.
+This gives the order embedding.
+
+If $x,y\in R$ and
+$x\le_{G,S}z\ll_Sy$, then
+\[
+ x\le_{G,R}\rho(z)\le_Sz\ll_Sy.
+\]
+Since both $\rho(z)$ and $y$ belong
+to the $\Cu$-subsemigroup $R$,
+$\rho(z)\ll_Ry$. This proves
+reflection of the auxiliary relation.
+Its preservation follows from the
+$\W$-morphism property.
+\end{proof}
+
+\begin{remark}
+No preservation of $\ll$ by $\rho$
+is asserted or needed. In general,
+the predecessor map does not have
+that property. The preceding proof
+also does not require $R$ to be an
+order ideal.
+\end{remark}
+
+\begin{lemma}\hypertarget{lem:compact-path}{}\label{lem:compact-path}
+Suppose $S$ has a $\Cu$-subsemigroup
+$R$ such that
+$S=S_{\cpt}\sqcup(R\setminus\{0\})$
+and $R\setminus\{0\}$ absorbs addition.
+Let $p,q\in S_{\cpt}$ satisfy
+$p\le_{G,S}q$. If there is no
+$r\in R$ with
+\[
+ \qS(p)\le\qS(r)\le\qS(q),
+\]
+then $p$ is below $q$ in the least
+additive preorder on $S_{\cpt}$
+containing its original order and
+the orbit identifications.
+\end{lemma}
+
+\begin{proof}
+Use $p\ll p$ as the left cutoff
+in \cite[Corollary~8.3]{BPWZ}.
+Apart from the immediate case
+$p\ll q$, the result supplies
+finitely many finite families
+$d_{i,j}$ and group elements
+$g_{i,j}$ with
+\[
+ p\ll\sum_jd_{1,j},\qquad
+ \sum_jg_{i,j}d_{i,j}
+   \ll\sum_jd_{i+1,j},\qquad
+ \sum_jg_{k,j}d_{k,j}\ll q.
+\]
+Every intermediate sum has quotient
+class between $\qS(p)$ and
+$\qS(q)$. Hence none can belong
+to $R$, by the hypothesis.
+All intermediate sums are therefore
+compact. Every summand in a compact
+sum is compact: a nonzero summand
+in $R$ would make the sum belong
+to $R\setminus\{0\}$ by absorption.
+Thus the displayed finite derivation
+uses only compact elements, as
+required.
+\end{proof}
+
+\begin{theorem}[Compact/soft transfer]\hypertarget{thm:transfer}{}\label{thm:transfer}
+Let $G$ act on a $\Cu$-semigroup
+$S$, and let $R$ be a
+$G$-invariant $\Cu$-subsemigroup.
+Suppose
+$S=S_{\cpt}\sqcup(R\setminus\{0\})$,
+the nonzero part of $R$ absorbs
+addition, and $S_{\cpt}$ is
+algebraically ordered in its
+inherited order. Suppose also
+that there is an equivariant
+generalized $\Cu$-retraction
+$\rho:S\to R$ with $\rho(x)\le x$.
+If $R/G$ is a $\Cu$-semigroup,
+then $S/G$ is a $\Cu$-semigroup.
+\end{theorem}
+
+\begin{proof}
+Put $P=S/G$, and let
+$j:P\to\gamma(P)$ be the
+completion map. We prove that
+$j(P)$ is closed under increasing
+suprema in $\gamma(P)$.
+Let $a_n$ be an increasing
+sequence in $P$.
+
+First suppose that for
+arbitrarily large $n$ there
+are $m\ge n$ and $r\in R$
+with $a_n\le\qS(r)\le a_m$.
+Choose such comparisons
+recursively so that
+\[
+ n_1\le m_1\le n_2\le m_2
+ \le\cdots,\qquad n_k\ge k,
+ \qquad
+ a_{n_k}\le\qS(r_k)\le a_{m_k}.
+\]
+Then the sequence $\qS(r_k)$
+is increasing and cofinal
+with $a_n$. By
+Lemma~\ref{lem:retraction-order},
+the sequence $\qR(r_k)$ is
+increasing in $R/G$. Let
+$b$ be its supremum there.
+The composite
+\[
+ R/G\longrightarrow P
+   \xrightarrow{j}\gamma(P)
+\]
+is a $\W$-morphism between
+$\Cu$-semigroups, hence a
+$\Cu$-morphism. Its value
+at $b$ is therefore the
+ambient supremum of
+$j(a_n)$ and belongs to
+$j(P)$.
+
+In the remaining case there
+is $N$ such that no
+$n\ge N$, $m\ge n$, and
+$r\in R$ satisfy
+$a_n\le\qS(r)\le a_m$.
+Every $a_n$, $n\ge N$,
+has a compact representative
+$p_n$, since a representative
+in $R$ would already give
+such a comparison with $m=n$.
+Lemma~\ref{lem:compact-path}
+shows that
+$p_n\le_{G,S}p_{n+1}$
+is a comparison in the
+finite additive orbit
+preorder of the compact
+monoid $C=S_{\cpt}$.
+
+Let $D$ be the
+antisymmetrization of this
+compact preorder. It is
+algebraically ordered by
+Lemma~\ref{lem:algebraic-orbits}.
+The increasing sequence of
+classes of $p_n$ in $D$
+therefore has increasing
+lifts $k_n\in C$.
+Equality of compact
+quotient classes implies
+equality of classes in
+$P$, so
+\[
+ \qS(k_n)=a_n\qquad(n\ge N).
+\]
+Let $k=\sup_{n\ge N}k_n$
+in $S$. The composite
+$j\qS:S\to\gamma(P)$
+is a $\W$-morphism between
+$\Cu$-semigroups and hence
+a $\Cu$-morphism. Consequently
+\[
+ j(\qS(k))
+   =\sup_{n\ge N}j(\qS(k_n))
+   =\sup_nj(a_n).
+\]
+The ambient supremum
+again belongs to $j(P)$.
+
+These two cases prove
+closure under every
+increasing supremum.
+Lemma~\ref{lem:closed-range}
+finishes the proof,
+including identification
+of the auxiliary relation.
+\end{proof}
+
+\section{Proof of the main theorem and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $R=S_{\soft}$.
+The facts recalled in
+Section~2 give a
+$\Cu$-subsemigroup with
+the required compact/soft
+decomposition and
+absorption property.
+The canonical predecessor
+map $\rho$ in
+\eqref{eq:rho} is
+equivariant: an
+automorphism takes the
+largest soft predecessor
+of an element to the
+largest soft predecessor
+of its image.
+
+The semigroup $R$ is
+countably based. To see
+this directly, let $B$
+be a countable basis
+for $S$. Given
+$r'\ll_Rr$, choose
+$r'\ll_Rr''\ll_Rr$,
+then $b\in B$ with
+$r''\ll_Sb\ll_Sr$.
+Since $r''$ is soft
+and $r''\le b$,
+$r''\le\rho(b)$.
+Thus
+$r'\ll_R\rho(b)\ll_Rr$.
+The set $\rho(B)$ is
+a countable basis.
+
+By \cite[Theorem~7.8]{TV},
+the hypothesis $\dim(R)=0$
+implies sup-density of
+its thin elements.
+Theorem~\ref{thm:soft}
+therefore proves that
+$R/G$ is Cu.
+
+It remains to check
+algebraic order of the
+compact monoid. If
+compact $p\le q$, (O5)
+gives $p+z=q$. Since
+$q\ll q$, weak
+cancellation applied
+to $z+p\ll z+p$
+gives $z\ll z$.
+Thus the complement
+is compact. All
+hypotheses of
+Theorem~\ref{thm:transfer}
+hold, proving the claim.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:Cstar}{}\label{cor:Cstar}
+Let $A$ be a separable,
+simple, nonelementary
+$C^*$-algebra of stable
+rank one. Suppose
+$\dim(\Cu(A)_{\soft})=0$.
+For every action of
+every group $G$ on $A$,
+the canonical map
+\[
+ \Cu(A)/G\longrightarrow\Cu_G(A)
+\]
+is an isomorphism.
+The conclusion also
+holds for every
+abstract group action
+on $\Cu(A)$.
+\end{corollary}
+
+\begin{proof}
+The Cuntz semigroup of
+$A$ has the hypotheses
+of Theorem~\ref{thm:main};
+see \cite[Proposition~2.13]{Thiel}.
+The completed dynamical
+semigroup agrees with
+$\gamma(\Cu(A)/G)$ by
+\cite[Corollary~9.10]{BPWZ}.
+\end{proof}
+
+\begin{corollary}
+Let $R$ be a countably
+based, simple, soft,
+weakly cancellative
+$\Cu$-semigroup
+satisfying (O5) and
+(O6), with $\dim(R)=0$.
+Then every increasing
+sequence in every
+dynamical quotient
+$R/G$ has a supremum,
+and the quotient is
+given by the explicit
+interval model of
+Theorem~\ref{thm:soft}
+and Corollary~\ref{cor:compact-image}.
+\end{corollary}
+
+\begin{remark}[Scope]
+The results establish
+completeness for
+dynamical quotients
+with the stated
+structural hypotheses.
+They do not assert
+completeness for
+arbitrary nonalgebraic
+(O5) semigroups.
+They also do not
+identify the
+dynamical quotient
+with the Cuntz
+semigroup of a
+crossed product.
+Applications to a
+particular family
+of inductive-limit
+algebras require
+an independent
+verification of
+zero-dimensionality
+of the soft part.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{APT}
+R.~Antoine, F.~Perera,
+and H.~Thiel,
+\emph{Tensor products and
+regularity properties of
+Cuntz semigroups},
+Mem. Amer. Math. Soc.
+\textbf{251} (2018),
+no.~1199, viii+191 pp.
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera,
+J.~Wu, and J.~Zacharias,
+\emph{The dynamical
+Cuntz semigroup and
+ideal-free quotients
+of Cuntz semigroups},
+Linear Algebra Appl.
+\textbf{725} (2025),
+248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+Published version:
+\url{https://eprints.gla.ac.uk/359618/1/359618.pdf}.
+
+\bibitem{Thiel}
+H.~Thiel,
+\emph{Ranks of operators
+in simple $C^*$-algebras
+with stable rank one},
+Comm. Math. Phys.
+\textbf{377} (2020),
+37--76.
+\url{https://arxiv.org/abs/1711.04721}.
+
+\bibitem{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension
+of Cuntz semigroups},
+Adv. Math.
+\textbf{394} (2022),
+article 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}
+{doi:10.1016/j.aim.2021.108016}.
+\url{https://arxiv.org/abs/2101.04522}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

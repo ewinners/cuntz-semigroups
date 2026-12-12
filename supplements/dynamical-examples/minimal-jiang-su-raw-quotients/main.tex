@@ -1,0 +1,1136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Zc}{\mathsf Z}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\pc}{\mathrel{\prec_{\!c}}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Minimal actions on Jiang--Su semimodules and raw dynamical completeness}}
+\title{Minimal actions on Jiang--Su semimodules\\
+and raw dynamical completeness}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a group act minimally on a Cu-semigroup with
+almost algebraic order and multiplication by the
+Cuntz semiring of the Jiang--Su algebra.
+We prove that its raw dynamical quotient is
+already a Cu-semigroup. No cancellation, weak Riesz
+decomposition, countability, or unit hypothesis is
+required. The quotient of the soft part is a
+canonically embedded realified subsemigroup,
+described by the invariant functional cone.
+Minimality identifies the image of every
+noncompact source element with the image of its
+softification. A comparison between compact
+source elements then either passes through this
+complete subsemigroup or has an exact remainder
+in the additive orbit monoid. These alternatives
+give representatives for all completion points.
+We determine all comparisons and operations
+by adjoining to the soft quotient the additive
+orbit monoid of compact source elements.
+In particular, compact comparisons are exactly
+algebraic orbit comparisons or strict comparisons
+in the functional part. The result applies to minimal
+abstract actions on the Cuntz semigroup of every
+pure C*-algebra, in particular every
+Jiang--Su-stable C*-algebra. An appendix includes
+the realified completeness argument needed in
+the proof.
+\end{abstract}
+
+\section{Statement and conventions}
+
+We use the usual category \(\Cu\), with
+increasing sequential suprema, the sequential
+way-below relation \(\ll\), rapidly increasing
+approximations, and compatibility of addition
+with suprema and \(\ll\). An element \(p\)
+is \emph{compact} when \(p\ll p\).
+The almost algebraic order axiom needed here
+is its original three-variable form:
+\begin{equation}\tag{AO}\hypertarget{eq:ao}{}\label{eq:ao}
+x'\ll x\le y
+\quad\Longrightarrow\quad
+\exists c:\ x'+c\le y\le x+c.
+\end{equation}
+This is the formulation in
+\cite[Section 2.1]{Robert}. The stronger
+modern formulation of \(\mathrm{(O5)}\)
+implies \eqref{eq:ao}, but is not required
+in the abstract theorem.
+
+Write
+\[
+\Zc=\Cu(\J)=\N\sqcup(0,\infty],
+\]
+where the first part consists of compact
+elements and the second of soft elements.
+Denote the compact unit by \(1\), the soft
+element of numerical value one by \(1_s\),
+and the soft element of value \(r>0\) by \(r_s\).
+The semiring \(\Zc\) is solid. A
+\(\Zc\)-multiplication on \(S\) is a unital,
+associative action \(\Zc\times S\to S\)
+that is a \(\Cu\)-bimorphism.
+These notions and the needed basic facts are
+from \cite[Sections 7.1 and 7.3]{APT}.
+For precision, numbered citations to
+\cite{APT} use its arXiv version
+1410.0483v3.
+
+An action of a group \(G\) on \(S\) is
+\emph{minimal} if the only invariant
+\(\Cu\)-ideals are \(0\) and \(S\).
+An ideal is an order-hereditary submonoid
+closed under increasing sequential suprema.
+The group and semigroup may have arbitrary
+cardinality.
+
+Let \(S/G\) mean the raw dynamical
+\(\mathrm W\)-quotient of
+Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}, with its natural
+antisymmetric order and auxiliary relation.
+Put
+\[
+Q=\gamma(S/G),\qquad q:S\longrightarrow Q.
+\]
+The map \(q\) is the canonical invariant
+\(\Cu\)-morphism. We use the raw quotient
+rather than the set of individual orbits.
+
+For any \(\Cu\)-semigroup \(R\), its
+functional cone \(F(R)\) consists of the
+additive, order-preserving maps to
+\([0,\infty]\) preserving zero and increasing
+suprema. It carries the usual compact
+Hausdorff topology. We write \(F(R)^G\)
+for the invariant cone.
+The notation \(L(C)\) for a topological cone
+is defined in Appendix~\ref{sec:appendix};
+it is Robert's regular lower semicontinuous
+dual, not necessarily all of \(\Lsc(C)\).
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let \(S\) be a \(\Cu\)-semigroup satisfying
+\eqref{eq:ao} and admitting
+\(\Zc\)-multiplication. For every minimal
+action of an arbitrary group \(G\) by
+abstract \(\Cu\)-automorphisms, the canonical
+completion map is an isomorphism:
+\begin{equation}\hypertarget{eq:main}{}\label{eq:main}
+S/G\ \cong\ \gamma(S/G).
+\end{equation}
+Set \(\rho(x)=1_sx\) and
+\(T=\rho(S)=S_{\soft}\).
+The soft quotient is complete and has the
+canonical description
+\begin{equation}\hypertarget{eq:core}{}\label{eq:core}
+D:=T/G\ \cong\ L(F(S)^G).
+\end{equation}
+Inclusion induces an order-embedding
+\(\iota:D\to Q\) that is a
+\(\Cu\)-morphism. Every noncompact \(x\in S\)
+satisfies
+\begin{equation}\hypertarget{eq:collapse}{}\label{eq:collapse}
+q(x)=q(\rho x).
+\end{equation}
+Consequently every element of \(Q\) either
+belongs to \(\iota(D)\) or is the image of
+a compact element of \(S\). In particular,
+every noncompact element of \(Q\) belongs
+to \(\iota(D)\).
+\end{theorem}
+
+Equivalently, the regularity assumption on
+\(S\), besides \eqref{eq:ao}, is that it is
+almost unperforated and almost divisible
+\cite[Theorem 7.3.11]{APT}. Here almost
+unperforation means
+\((n+1)x\le ny\Rightarrow x\le y\), and
+almost divisibility means that for
+\(x'\ll x\) and \(n\ge1\), some \(z\)
+satisfies \(nz\le x\) and \(x'\le(n+1)z\).
+The theorem does not require cancellation,
+stable finiteness, \(\mathrm{(O6)}\),
+a countable basis, or an order unit.
+
+The proof uses published realification and
+semimodule theory together with the finite
+dynamical comparison chains in \cite{BPWZ}.
+For a self-contained account of the new
+completeness steps, Appendix~\ref{sec:appendix}
+proves the realified quotient lemma rather
+than referring to a separate manuscript.
+The main additional mechanism is the identity
+\eqref{eq:collapse}, followed by a dichotomy
+that inspects both totals in each row of a
+dynamical comparison chain.
+
+\section{The soft part and finite orbit domination}
+
+Solidity of \(\Zc\) implies that every
+generalized \(\Cu\)-morphism between
+\(\Zc\)-semimodules is \(\Zc\)-linear
+\cite[Propositions 7.1.7(4) and 7.3.3]{APT}.
+Thus every abstract automorphism of \(S\)
+commutes with \(\rho\). No action on a
+C*-algebra or on a chosen tensor
+decomposition is assumed.
+
+The map \(\rho\) is additive,
+order-preserving, idempotent, and
+increasing-supremum-preserving. It need
+not preserve \(\ll\), and will not be
+treated as a \(\Cu\)-morphism.
+The scalar order in \(\Zc\) gives
+\begin{equation}\hypertarget{eq:scalarbounds}{}\label{eq:scalarbounds}
+\rho x\le x\le(1+\varepsilon)_s x
+=(1+\varepsilon)\rho x
+\qquad(\varepsilon>0).
+\end{equation}
+In particular \(x\le2\rho x\), so
+\(\rho x\ne0\) whenever \(x\ne0\).
+
+\begin{lemma}\hypertarget{lem:soft}{}\label{lem:soft}
+The fixed-point set \(T=\rho(S)\) is a
+\(G\)-invariant \(\Cu\)-subsemigroup whose
+intrinsic and ambient way-below relations
+agree. It satisfies \eqref{eq:ao} and has
+real multiplication. Restriction induces a
+\(G\)-equivariant homeomorphism of cones
+\begin{equation}\hypertarget{eq:functionals}{}\label{eq:functionals}
+F(S)\ \cong\ F(T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The identification \(T=S_{\soft}\) is
+\cite[Proposition 7.3.16]{APT}, and the
+subsemigroup statement is also contained
+in \cite[Proposition 7.3.18]{APT}.
+We give the relevant construction to specify
+the weaker axiom used here.
+
+The fixed points of \(\rho\) are closed
+under addition and increasing suprema.
+For \(t\in T\), choose a rapidly increasing
+source approximation \(x_n\) to \(t\),
+and strictly increasing soft scalars
+\(r_n\uparrow1\). Then
+\[
+t_n=r_{n,s}x_n\in T,\qquad
+t_n\ll_S t_{n+1},\qquad
+\sup_n t_n=1_st=t.
+\]
+The compact-containment assertion is the
+\(\Cu\)-bimorphism property of the action.
+If \(t'\ll_T t\), this approximation gives
+\(t'\le t_n\ll_S t\) for some \(n\).
+The reverse implication
+\(\ll_S\Rightarrow\ll_T\) is immediate.
+This proves equality of the two relations
+and the \(\Cu\)-subsemigroup assertion.
+
+For \(t'\ll t\le u\) in \(T\), apply
+\eqref{eq:ao} in \(S\), obtaining
+\(t'+c\le u\le t+c\), and then apply
+\(\rho\). This yields
+\(t'+\rho c\le u\le t+\rho c\) in \(T\).
+The soft scalars act on \(T\) as positive
+real multiplication, with \(1_s\) acting
+as its identity.
+
+Every \(\lambda\in F(S)\) satisfies
+\(\lambda(\rho x)=\lambda(x)\), either by
+\cite[Proposition 7.3.16(2)]{APT} or
+directly by \eqref{eq:scalarbounds}.
+Conversely a functional \(\mu\in F(T)\)
+extends to \(\mu\rho\in F(S)\).
+Thus restriction and this extension are
+inverse cone maps. Restriction is continuous
+because the inclusion \(T\to S\) is a
+\(\Cu\)-morphism; compactness and
+Hausdorffness of the functional cones make
+the bijection a homeomorphism.
+Equivariance follows from that of \(\rho\).
+\end{proof}
+
+Appendix~\ref{sec:appendix} now gives
+\[
+D=T/G=\gamma(T/G)
+ \cong L(F(T)^G)
+ \cong L(F(S)^G).
+\]
+Write \(q_T:T\to D\).
+The map \(q_T\) is onto and real-linear.
+
+\begin{lemma}\hypertarget{lem:embedding}{}\label{lem:embedding}
+The canonical \(\Cu\)-morphism
+\(\iota:D\to Q\) induced by inclusion is
+an order-embedding.
+\end{lemma}
+
+\begin{proof}
+Suppose \(\iota(a)\le\iota(b)\).
+An invariant functional on \(T\) extends,
+by Lemma~\ref{lem:soft}, to an invariant
+functional on \(S\), which descends to
+\(Q\) by \cite[Proposition 11.2]{BPWZ}.
+Evaluation of the given inequality
+therefore gives every invariant-functional
+inequality between \(a\) and \(b\).
+Order in \(D=L(F(T)^G)\) is pointwise,
+so \(a\le b\).
+\end{proof}
+
+We will identify \(D\) with its image when
+convenient. This image is closed under
+suprema of its increasing sequences in
+\(Q\): order reflection makes their
+preimages increasing, and \(\iota\)
+preserves their suprema.
+
+\begin{lemma}\hypertarget{lem:orbitbound}{}\label{lem:orbitbound}
+Suppose the action on \(S\) is minimal.
+For \(0\ne z\in S\) and \(x'\ll x\)
+there are \(g_1,\ldots,g_N\in G\),
+allowing repetitions, such that
+\begin{equation}\hypertarget{eq:orbitbound}{}\label{eq:orbitbound}
+x'\le\sum_{j=1}^N g_jz.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ideal generated by a subset \(E\subset S\)
+consists exactly of elements whose every
+compactly contained approximant is bounded
+by a finite sum of members of \(E\), with
+repetitions allowed. To check this description,
+the stated set is hereditary and closed
+under addition by rapidly increasing
+approximations and the compatibility of
+addition with suprema. It is closed under
+increasing suprema by first interpolating a
+way-below margin. It contains \(E\), and
+every ideal containing \(E\) contains this
+set by taking suprema of approximants.
+Apply this description to the orbit of
+\(z\). Its generated ideal is invariant,
+nonzero, and therefore all of \(S\).
+\end{proof}
+
+No order unit or countability of the orbit
+is used in this finite domination assertion.
+
+\section{Images of noncompact elements}
+
+\begin{proposition}\hypertarget{prop:collapse}{}\label{prop:collapse}
+Under the hypotheses of
+Theorem~\ref{thm:main}, every noncompact
+\(x\in S\) satisfies \eqref{eq:collapse}.
+\end{proposition}
+
+\begin{proof}
+Fix \(x'\ll x\), and choose
+\(x'\ll y\ll x\).
+Axiom \eqref{eq:ao} gives \(z\) with
+\begin{equation}\hypertarget{eq:remainder}{}\label{eq:remainder}
+x'+z\le x\le y+z.
+\end{equation}
+Here \(z\ne0\); otherwise \(x\le y\ll x\)
+would make \(x\) compact.
+By \eqref{eq:scalarbounds},
+\(\rho z\ne0\).
+Apply Lemma~\ref{lem:orbitbound} to
+\(\rho z\), then apply \(\rho\) and \(q_T\).
+For some positive integer \(N\),
+\[
+u:=q_T(\rho x')\le Nq_T(\rho z)=:Nv.
+\]
+Real division in \(D\) gives \(N^{-1}u\le v\).
+Using the source inequality
+\(x'\le(1+N^{-1})\rho x'\), we obtain
+\[
+\begin{aligned}
+q(x')
+&\le\iota\bigl(u+N^{-1}u\bigr)\\
+&\le\iota(u+v)
+ =q\bigl(\rho(x'+z)\bigr)
+ \le q(\rho x).
+\end{aligned}
+\]
+Take the supremum over a rapid approximation
+\(x'\) to \(x\). The reverse inequality
+follows from \(\rho x\le x\).
+\end{proof}
+
+All division in this proof occurs in
+\(D\), whose real structure has already
+been established. The proof assumes no
+scalar multiplication, comparison property,
+or almost algebraic order axiom on \(Q\).
+
+\section{Compact chains and completeness}
+
+Let \(B\) be the ordinary additive orbit
+monoid of \(S\): impose only the congruence
+generated by \(s\sim gs\), and write
+\(\pi:S\to B\).
+The additive invariant map \(q\) factors
+through \(B\), so
+\begin{equation}\hypertarget{eq:factor}{}\label{eq:factor}
+\pi(a)=\pi(b)\quad\Longrightarrow\quad
+q(a)=q(b).
+\end{equation}
+No ambient order is imposed in defining
+\(B\), and no cancellation in it is used.
+
+\begin{lemma}\hypertarget{lem:dichotomy}{}\label{lem:dichotomy}
+Let \(p,q_0\in S\) be compact and satisfy
+\(q(p)\le q(q_0)\). Then either some
+\(d\in D\) satisfies
+\begin{equation}\hypertarget{eq:interpolate}{}\label{eq:interpolate}
+q(p)\le\iota(d)\le q(q_0),
+\end{equation}
+or some \(c\in S\) satisfies
+\begin{equation}\hypertarget{eq:orbitremainder}{}\label{eq:orbitremainder}
+\pi(p)+\pi(c)=\pi(q_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The completion reflects the natural raw
+order and auxiliary relation
+\cite[Paragraph 10.2]{BPWZ}.
+Apply \cite[Corollary 8.3]{BPWZ} with
+the cutoff \(p\ll p\).
+Apart from \(p\ll q_0\), which gives
+\eqref{eq:orbitremainder} directly by
+\eqref{eq:ao}, there are finite arrays
+\(d_{ij}\in S\), \(g_{ij}\in G\).
+Writing
+\[
+u_i=\sum_jd_{ij},\qquad
+v_i=\sum_jg_{ij}d_{ij},
+\]
+they satisfy
+\[
+p\ll u_1,\qquad
+v_i\ll u_{i+1}\ (i<r),\qquad
+v_r\ll q_0.
+\]
+The images of \(u_i\) and \(v_i\) under
+\(q\) coincide and interpolate the
+two endpoints.
+
+Inspect \emph{both} totals of every row.
+If any \(u_i\) or \(v_i\) is noncompact,
+Proposition~\ref{prop:collapse} places
+its image in \(D\), giving
+\eqref{eq:interpolate}.
+Otherwise all these totals are compact.
+For a compact \(a\le b\), axiom
+\eqref{eq:ao}, with \(a'=a\), gives an
+exact complement \(a+c=b\).
+Apply this at every transition above:
+\[
+p+c_0=u_1,\qquad
+v_i+c_i=u_{i+1},\qquad
+v_r+c_r=q_0.
+\]
+Since \(\pi(u_i)=\pi(v_i)\), substitution
+gives
+\(\pi(p)+\pi(c_0+\cdots+c_r)=\pi(q_0)\).
+The remainders need not be compact.
+\end{proof}
+
+\begin{remark}
+The proof makes no assertion that a summand
+of a compact sum is compact. Such an
+assertion would require additional
+hypotheses in general and is unnecessary
+here. It is compactness of both row
+\emph{totals} that permits exact
+complements at each transition.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The core statement \eqref{eq:core},
+its embedding, and
+\eqref{eq:collapse} have been proved.
+It remains to show that every point of
+\(Q\) has a source representative.
+
+Let \(t\in Q\). The completion construction
+gives \(s_n\in S\) such that
+\[
+t=\sup_n q(s_n),\qquad
+q(s_n)\ll q(s_{n+1}).
+\]
+If infinitely many \(s_n\) are noncompact,
+their images form a cofinal increasing
+sequence in \(\iota(D)\), by
+Proposition~\ref{prop:collapse}.
+Its supremum is the image of a supremum
+in \(D\). Since \(q_T\) is onto, that
+supremum has a representative in \(T\),
+and hence \(t\in q(S)\).
+
+Otherwise pass to a tail of compact source
+representatives \(p_n\).
+Apply Lemma~\ref{lem:dichotomy} to each
+consecutive comparison. If infinitely
+many links have interpolants in \(D\),
+choose these along increasing indices.
+The inequalities
+\[
+q(p_n)\le\iota(d_n)\le q(p_{n+1})
+\]
+make the chosen interpolants increasing
+and cofinal below \(t\). The preceding
+core argument again gives a representative.
+
+In the remaining case, pass to a tail
+where every link has a remainder \(c_n\)
+satisfying
+\(\pi(p_n)+\pi(c_n)=\pi(p_{n+1})\).
+Define
+\[
+z_1=p_1,\qquad z_{n+1}=z_n+c_n.
+\]
+This is an actually increasing sequence
+in \(S\), and induction gives
+\(\pi(z_n)=\pi(p_n)\).
+Equation \eqref{eq:factor} now yields
+\[
+q\!\left(\sup_nz_n\right)
+=\sup_nq(p_n)=t.
+\]
+Thus \(q\) is onto. The faithful raw
+quotient embeds in its completion with
+its natural order and auxiliary relation
+reflected; surjectivity proves
+\eqref{eq:main}.
+
+Every quotient element is now \(q(x)\)
+for one \(x\in S\). If \(x\) is
+noncompact, it belongs to the image of
+\(D\) by \eqref{eq:collapse}.
+If \(x\) is compact, its image is
+compact because \(q\) is a
+\(\Cu\)-morphism. This proves the final
+structural assertion.
+\end{proof}
+
+\section{The complete ordered-semigroup model}
+
+Identify \(D\) with its embedded image in
+\(Q\), and for a compact \(p\in S\) put
+\[
+r(p)=q_T(\rho p)\in D.
+\]
+The following relations give all
+comparisons between \(D\) and compact
+source images.
+
+\begin{proposition}\hypertarget{prop:mixed}{}\label{prop:mixed}
+For compact \(p\in S\) and \(d\in D\),
+\begin{align}
+d\le q(p)&\quad\Longleftrightarrow\quad
+d\le r(p),\hypertarget{eq:belowcompact}{}\label{eq:belowcompact}\\
+q(p)\le d&\quad\Longleftrightarrow\quad
+r(p)\ll_D d.\hypertarget{eq:abovecompact}{}\label{eq:abovecompact}
+\end{align}
+If \(d\ne0\), then
+\begin{equation}\hypertarget{eq:mixedaddition}{}\label{eq:mixedaddition}
+q(p)+d=r(p)+d.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:belowcompact}, necessity
+follows by evaluating at all invariant
+functionals and using pointwise order
+in \(D\), since every such functional
+has the same value on \(p\) and
+\(\rho p\). Sufficiency follows from
+\(r(p)=q(\rho p)\le q(p)\).
+
+For necessity in \eqref{eq:abovecompact},
+compactness of \(q(p)\) gives
+\(r(p)\le q(p)\ll_Q d\).
+The embedding \(D\to Q\) reflects
+\(\ll\): apply ambient compact
+containment to the image of a rapidly
+increasing approximation in \(D\).
+Thus \(r(p)\ll_D d\).
+Conversely \(d=\sup_{0<c<1}cd\), so
+\(r(p)\ll_D d\) implies
+\(r(p)\le cd\) for some \(c<1\).
+Choose \(\varepsilon>0\) with
+\((1+\varepsilon)c\le1\).
+The source scalar inequality gives
+\[
+q(p)\le(1+\varepsilon)r(p)\le d.
+\]
+
+Finally let \(d=q_T(t)\ne0\) for
+\(t\in T\). Minimality and \(p\ll p\)
+give a finite orbit bound for \(p\)
+in terms of \(t\), so \(r(p)\le Nd\)
+for some \(N\ge1\).
+Fix \(0<c<1\) and choose \(\delta>0\)
+with \(\delta N\le1-c\).
+Then
+\[
+q(p)+cd
+ \le(1+\delta)r(p)+cd
+ \le r(p)+d.
+\]
+Taking \(c\uparrow1\) proves one
+inequality in \eqref{eq:mixedaddition};
+the other follows from \(r(p)\le q(p)\).
+\end{proof}
+
+Let \(S_c=\{p\in S:p\ll p\}\), an additive
+\(G\)-invariant submonoid. Let
+\[
+M=S_c/{\sim_{\mathrm{orb}}}
+\]
+be its ordinary additive orbit monoid:
+the congruence is generated by \(p\sim gp\)
+inside \(S_c\). Write \(\pi_c:S_c\to M\).
+The map \(r\) descends to an additive map
+\(r:M\to D\).
+We use the algebraic preorder on \(M\):
+\[
+m\le_{\mathrm{alg}} n
+\quad\Longleftrightarrow\quad
+\exists h\in M:\ m+h=n.
+\]
+This definition imposes no cancellation
+or antisymmetry on \(M\).
+
+\begin{theorem}\hypertarget{thm:compactorder}{}\label{thm:compactorder}
+For compact \(p,q_0\in S\),
+\begin{equation}\hypertarget{eq:compactorder}{}\label{eq:compactorder}
+q(p)\le q(q_0)
+\quad\Longleftrightarrow\quad
+\pi_c(p)\le_{\mathrm{alg}}\pi_c(q_0)
+\ \text{or}\ r(p)\ll_D r(q_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The algebraic alternative implies the
+quotient inequality by additivity.
+The second alternative gives
+\(q(p)\le r(q_0)\le q(q_0)\) by
+Proposition~\ref{prop:mixed}.
+
+For necessity, use the chain in the proof
+of Lemma~\ref{lem:dichotomy}.
+Any interpolant \(d\in D\) immediately gives
+\[
+r(p)\ll_D d\le r(q_0)
+\]
+by both mixed comparison formulas.
+Thus a noncompact row total gives the
+second alternative in
+\eqref{eq:compactorder}.
+
+The same is true if any individual entry
+of a row is noncompact, even when its
+row total is compact.
+Indeed its image is a nonzero element
+of \(D\), by Proposition~\ref{prop:collapse}.
+To see nonzeroness explicitly, the functional
+that is infinite on every nonzero source
+element and zero at zero is invariant;
+it descends to \(Q\) and detects nonzero
+source images.
+The image of the sum of the remaining
+entries either belongs to \(D\), if that
+sum is noncompact, or is the image of a
+compact element. In the latter case
+\eqref{eq:mixedaddition} puts the entire
+row image in \(D\). Hence that row again
+gives the required interpolant.
+
+It remains to consider a chain all of
+whose entries are compact. All row totals
+are then compact as well. Its exact
+complements \(c_i\), obtained from
+\eqref{eq:ao}, satisfy
+\[
+q(q_0)=q(p)+\sum_iq(c_i).
+\]
+If any \(c_i\) is noncompact, its image
+is a nonzero element of \(D\).
+Applying the preceding absorption
+argument to the remaining source sum
+puts \(q(q_0)\) in \(D\).
+Its values on invariant functionals
+then show that \(q(q_0)=r(q_0)\).
+This element is compact in \(D\),
+because it is compact in \(Q\) and
+the embedding reflects \(\ll\).
+Consequently
+\(r(p)\le r(q_0)\ll_D r(q_0)\).
+If instead every complement is compact,
+all exact equalities in the chain are
+equalities in \(S_c\). Since the row
+entries are compact, transformed and
+untransformed row sums have the same
+image under \(\pi_c\).
+The chain therefore telescopes inside
+\(M\), proving the first alternative.
+The direct case \(p\ll q_0\) is treated
+by the same argument with its single
+exact complement.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:model}{}\label{cor:model}
+The complete quotient \(Q=S/G\) is the
+antisymmetrization of \(M\sqcup D\),
+with the two zero elements identified,
+under the following explicitly given
+preorder and operations.
+Within \(D\) use its usual order and
+addition. Within \(M\), use its monoid
+addition and the preorder
+\begin{equation}\hypertarget{eq:modelcompact}{}\label{eq:modelcompact}
+m\precsim n
+\quad\Longleftrightarrow\quad
+m\le_{\mathrm{alg}}n
+\ \text{or}\ r(m)\ll_D r(n).
+\end{equation}
+The mixed order and addition are
+\begin{align}
+d\precsim m&\quad\Longleftrightarrow\quad
+d\le r(m),\hypertarget{eq:modelleft}{}\label{eq:modelleft}\\
+m\precsim d&\quad\Longleftrightarrow\quad
+r(m)\ll_D d,\hypertarget{eq:modelright}{}\label{eq:modelright}\\
+m+d&=r(m)+d\qquad(d\ne0),\qquad m+0=m.
+\hypertarget{eq:modeladdition}{}\label{eq:modeladdition}
+\end{align}
+Thus equality is mutual comparison
+in these formulas.
+\end{corollary}
+
+\begin{proof}
+Map \(M\) to \(Q\) by \(\pi_c(p)\mapsto q(p)\)
+and map \(D\) by its embedding.
+Theorem~\ref{thm:main} makes the resulting
+map onto. Theorem~\ref{thm:compactorder}
+and Proposition~\ref{prop:mixed} say that
+the displayed comparisons are exactly
+the pullback of the order of \(Q\).
+In particular they form a preorder.
+The same results give every addition
+formula. Antisymmetrization therefore
+gives the asserted ordered-monoid
+isomorphism.
+\end{proof}
+
+In particular, a compact-source image
+\(q(p)\) is identified with its core
+rank \(r(p)\) if and only if
+\(r(p)\ll_D r(p)\).
+This follows from
+\eqref{eq:abovecompact}, since
+\(r(p)\le q(p)\) always.
+Thus the presentation includes compact
+core elements created by the quotient.
+
+For completeness, the model also
+determines the way-below relation and
+increasing suprema. Define
+\[
+R:Q\longrightarrow D,\qquad
+R(q(s))=q_T(\rho s).
+\]
+This is well-defined: equality of two
+source images gives equality of their
+values on all invariant functionals,
+and those functionals determine order
+in \(D\). The same observation, with
+the pointwise supremum in \(L(F(S)^G)\),
+shows that \(R\) is additive,
+order-preserving, and increasing-supremum-
+preserving. It is the identity on \(D\)
+and agrees with \(r\) on \(M\).
+It need not preserve \(\ll\).
+
+\begin{proposition}\hypertarget{prop:waybelow}{}\label{prop:waybelow}
+For \(x\in Q\), compact \(c\in Q\),
+and \(d\in D\), one has
+\begin{align}
+x\ll_Q c&\quad\Longleftrightarrow\quad x\le c,
+\hypertarget{eq:compacttarget}{}\label{eq:compacttarget}\\
+x\ll_Q d&\quad\Longleftrightarrow\quad R(x)\ll_D d.
+\hypertarget{eq:coretarget}{}\label{eq:coretarget}
+\end{align}
+For an increasing sequence \((x_n)\),
+its supremum is its eventual value
+if it eventually stabilizes at a compact
+element. In every other case,
+\begin{equation}\hypertarget{eq:supformula}{}\label{eq:supformula}
+\sup_nx_n=\sup\nolimits_D R(x_n)\in D.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:compacttarget} follows
+from \(c\ll c\). If \(x\in D\), equation
+\eqref{eq:coretarget} follows because
+the embedding preserves and reflects
+\(\ll\). Otherwise Theorem~\ref{thm:main}
+makes \(x\) a compact-source image.
+Then \(x\ll d\) is equivalent to
+\(x\le d\), and
+\eqref{eq:abovecompact} gives
+\eqref{eq:coretarget}.
+
+If the supremum \(x=\sup_nx_n\) is
+compact, compact containment forces
+\(x_n=x\) for all sufficiently large
+\(n\). Otherwise \(x\in D\) by
+Theorem~\ref{thm:main}, so
+\[
+x=R(x)=\sup\nolimits_D R(x_n).
+\]
+This proves \eqref{eq:supformula}.
+\end{proof}
+
+The compact orbit monoid can therefore
+retain information beyond the functional
+cone. For instance, the trivial action
+on \(\Cu(\J)\) retains its compact
+elements; the entire quotient need not
+equal \(L(F(S)^G)\).
+
+\section{C*-algebraic consequences}
+
+A C*-algebra \(A\) is called \emph{pure}
+here when \(\Cu(A)\) is almost
+unperforated and almost divisible.
+
+\begin{corollary}\hypertarget{cor:pure}{}\label{cor:pure}
+Let \(A\) be a pure C*-algebra. For every
+minimal abstract action of an arbitrary
+group on \(\Cu(A)\), the raw dynamical
+quotient \(\Cu(A)/G\) is complete.
+In particular this holds for every
+minimal C*-action on \(A\).
+It holds, in particular, for every
+Jiang--Su-stable C*-algebra.
+\end{corollary}
+
+\begin{proof}
+The semigroup \(\Cu(A)\) satisfies
+\eqref{eq:ao}
+\cite[Proposition 5.1.1]{Robert}.
+Purity gives \(\Zc\)-multiplication by
+\cite[Theorem 7.3.11]{APT}.
+Apply Theorem~\ref{thm:main}.
+For a C*-action, the natural
+ideal-lattice correspondence between
+\(A\) and \(\Cu(A)\)
+\cite[Section 5.1]{APT} transfers
+minimality.
+
+If \(A\cong A\otimes\J\), its Cuntz
+semigroup has \(\Cu(\J)\)-multiplication
+\cite[Proposition 7.1.5(2)]{APT}.
+For clarity about scope, this assertion
+does not require separability of \(A\).
+One can first define the action on
+\(\Cu(B\otimes\J)\), for arbitrary \(B\),
+using the external product and a
+strongly self-absorbing coefficient
+isomorphism \(\J\otimes\J\cong\J\).
+The approximate-unitary identities
+for this coefficient isomorphism,
+which prove the semiring laws in
+\cite[Proposition 7.1.5(1)]{APT},
+give the module laws after tensoring
+with \(\mathrm{id}_B\).
+They apply to arbitrary elements by
+finite algebraic-tensor approximation,
+so require no separability of \(B\).
+Take \(B=A\) and transport the resulting
+action across a chosen
+\(A\cong A\otimes\J\).
+\end{proof}
+
+The corollary assumes no unit, exactness,
+nuclearity, stable rank, stable finiteness,
+or countability of the acting group.
+It concerns the completeness of the
+dynamical quotient. Identifying that
+quotient with the Cuntz semigroup of a
+crossed product remains an additional
+problem.
+
+\appendix
+\section{The realified quotient lemma}\hypertarget{sec:appendix}{}\label{sec:appendix}
+
+We supply the completeness result used
+above. It combines Robert's regular
+approximants and exact complements with
+the finite-chain description in
+\cite{BPWZ}.
+
+For a topological cone \(C\),
+\(\Lsc(C)\) denotes the lower
+semicontinuous additive, positively
+homogeneous functions to \([0,\infty]\)
+vanishing at zero. Write
+\(f\triangleleft g\) if
+\(f\le(1-\varepsilon)g\) for some
+\(\varepsilon>0\), and \(f\) is continuous
+at every point where \(g\) is finite.
+Define \(L(C)\) to be the pointwise
+suprema of sequences
+\(f_n\triangleleft f_{n+1}\) in
+\(\Lsc(C)\).
+
+\begin{theorem}\hypertarget{thm:real}{}\label{thm:real}
+Let \(R\) satisfy \eqref{eq:ao} and
+admit real multiplication. For every
+abstract group action on \(R\),
+\[
+R/G\ \cong\ \gamma(R/G)\
+\cong L(F(R)^G).
+\]
+The quotient map is evaluation on
+invariant functionals and is real-linear.
+The quotient also satisfies
+\[
+a'\ll a\le b\ \Longrightarrow\
+\exists z,c:\ a'\ll z\ll a,\quad z+c=b.
+\]
+\end{theorem}
+
+\begin{proof}
+Robert's universal property
+\cite[Proposition 3.1.3]{Robert}
+identifies \(R\) with its own realification:
+the identity on \(R\) extends to a map
+\(R_{\R}\to R\) inverse to evaluation,
+by the uniqueness part of that property.
+The resulting order isomorphism is a
+\(\Cu\)-isomorphism.
+Thus \cite[Theorem 3.2.1]{Robert}
+identifies \(R=L(F(R))\).
+
+We record the precise approximation
+inputs from \cite[Proposition 3.1.6,
+Lemma 3.3.2]{Robert}.
+The relation \(\triangleleft\) is
+additive, implies \(\ll\), and is
+right-hereditary with respect to order.
+Every element is the supremum of a
+\(\triangleleft\)-increasing sequence.
+Moreover,
+\[
+f\triangleleft z\ll g
+\quad\Longrightarrow\quad
+f+c=g\text{ for some }c\in R.
+\]
+Set \(f\pc g\) when such a middle
+element \(z\) exists.
+This relation is cofinal for approximation.
+It is invariant under every abstract
+automorphism: in the functional model,
+an automorphism acts by precomposition
+with its induced homeomorphism of
+\(F(R)\), preserving both conditions
+defining \(\triangleleft\).
+
+Put \(V=\gamma(R/G)\), let
+\(v:R\to V\) be the canonical map, and
+let \(\pi_R:R\to B_R\) be the ordinary
+additive orbit monoid. We first prove
+\begin{equation}\hypertarget{eq:appendixremainder}{}\label{eq:appendixremainder}
+f\pc a,\quad v(a)\le v(b)
+\quad\Longrightarrow\quad
+\exists c\in R:\ 
+\pi_R(f)+\pi_R(c)=\pi_R(b).
+\end{equation}
+Choose \(f\triangleleft a_0\ll a\).
+Reflection of the raw order by completion
+and \cite[Corollary 8.3]{BPWZ} give
+either \(a_0\ll b\), or a finite chain
+\[
+a_0\ll\sum_jd_{1j},\qquad
+\sum_jg_{ij}d_{ij}\ll\sum_jd_{i+1,j},
+\qquad
+\sum_jg_{rj}d_{rj}\ll b.
+\]
+The direct case follows from the
+exact-complement input.
+
+For the chain, approximate every entry
+by paired terms
+\(e_{ij}\triangleleft z_{ij}\ll d_{ij}\).
+Choose the first row sufficiently late
+that \(a_0\ll\sum_je_{1j}\).
+Then \(f\) has an exact complement to
+that sum. Once one row and its witnesses
+have been fixed, choose the next row
+sufficiently late that
+\[
+\sum_jg_{ij}z_{ij}\ll\sum_je_{i+1,j}.
+\]
+This is possible by the original chain
+and preservation of increasing suprema
+by finite addition, after inserting
+a way-below margin.
+Consequently
+\[
+\sum_jg_{ij}e_{ij}
+ \triangleleft\sum_jg_{ij}z_{ij}
+ \ll\sum_je_{i+1,j},
+\]
+so the fixed transformed row has an
+exact complement to the next selected
+row. The last selected transformed row
+has an exact complement to \(b\)
+by the same argument.
+Transformed and untransformed row sums
+have equal images in \(B_R\).
+Substituting the exact equalities proves
+\eqref{eq:appendixremainder}, without
+cancellation.
+
+For \(w\in V\), take a rapidly increasing
+image sequence \(v(s_k)\) with supremum
+\(w\), as in
+\cite[Paragraph 10.2]{BPWZ}.
+Choose \(m_k,a_k\in R\) so that
+\[
+m_k\pc a_k,\qquad v(s_k)\le v(m_k),
+\qquad v(a_k)\ll w,\qquad
+v(a_{k-1})\le v(m_k)\quad(k>1).
+\]
+To do this, choose a sufficiently late
+\(v(s_\ell)\) above the two prescribed
+way-below elements with a margin, then
+choose sufficiently late separated
+terms in a regular approximation of
+\(s_\ell\).
+Equation \eqref{eq:appendixremainder}
+gives \(c_k\) satisfying
+\(\pi_R(m_k)+\pi_R(c_k)=\pi_R(m_{k+1})\).
+Define \(z_1=m_1\),
+\(z_{k+1}=z_k+c_k\).
+Then \(z_k\) is increasing and
+\(\pi_R(z_k)=\pi_R(m_k)\), so
+\[
+v\!\left(\sup_kz_k\right)
+=\sup_kv(m_k)=w.
+\]
+Thus \(v\) is onto. The raw quotient
+embeds faithfully in its completion,
+so it is already complete.
+
+For \(a'\ll a\le b\) in \(V\),
+choose source representatives \(a=v(x)\),
+\(b=v(y)\). A regular approximation of
+\(x\) gives
+\(a'\ll v(m)\) and \(m\pc n\ll x\).
+Apply \eqref{eq:appendixremainder} to
+\(v(n)\le v(y)\). It yields
+\(v(m)+v(c)=b\), proving the asserted
+strong complement property and hence
+\eqref{eq:ao} for \(V\).
+
+Every positive finite scalar on \(R\)
+is a \(\Cu\)-automorphism commuting
+with the action, so descends to a
+\(\Cu\)-automorphism of \(V\).
+Surjectivity of \(v\) transfers scalar
+additivity, order, and increasing
+scalar suprema. Defining
+\(\infty w=\sup_n nw\) completes the
+real multiplication.
+Robert's universal property and dual
+realization therefore give
+\[
+V\cong V_{\R}=L(F(V)).
+\]
+Finally \cite[Proposition 11.2]{BPWZ}
+identifies \(F(V)\) homeomorphically
+as a cone with \(F(R)^G\), by
+precomposition with \(v\).
+Under this identification evaluation
+of \(v(x)\) is \(\lambda\mapsto\lambda(x)\).
+This gives the stated model and scalar
+linearity.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{APT}
+R.~Antoine, F.~Perera and H.~Thiel,
+\emph{Tensor products and regularity properties
+of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018),
+no.~1199, viii+191 pp.
+\href{https://doi.org/10.1090/memo/1199}
+{doi:10.1090/memo/1199}.
+Numbered citations in this paper refer to
+\href{https://arxiv.org/abs/1410.0483v3}
+{arXiv:1410.0483v3} (2015).
+
+\bibitem{BPWZ}
+J.~Bosa, F.~Perera, J.~Wu and J.~Zacharias,
+\emph{The dynamical Cuntz semigroup and
+ideal-free quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{Robert}
+L.~Robert,
+\emph{The cone of functionals on the Cuntz semigroup},
+Math. Scand. \textbf{113} (2013), 161--186.
+\href{https://doi.org/10.7146/math.scand.a-15568}
+{doi:10.7146/math.scand.a-15568}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

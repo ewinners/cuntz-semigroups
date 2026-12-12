@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Crossed products, strict Rokhlin towers and completed coinvariants}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a countable discrete group, strict Rokhlin restrictions to every finite subgroup recover crossed-product Cuntz semigroups from the marked coefficient action exactly when the group is locally finite. In the positive case the answer is the Cu completion of the orbit coinvariants. For every group outside this class, one separable unital nuclear coefficient admits continuum many actions with the same marked Cu action and individually conjugate strict finite restrictions, but different unmarked crossed-product Cu. The full and reduced norms are treated separately. We also give a finite-color comparison estimate and describe the projection and trace data that compute regular simple finite-group outputs.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+An induced action on an ordered semigroup records how automorphisms move positive elements, but it need not retain the compatibility information used to form a crossed product. The elementary example already appears on a UHF algebra. For a nontrivial finite group, the trivial action gives the tensor product with the finite-dimensional group algebra and hence a nonsimple block decomposition. A regular-product strict Rokhlin action can instead have a simple UHF crossed product. Both coefficient actions are the identity on ordinary Cu. The purpose of the positive theorem is to identify the dynamical hypothesis that restores the missing comparison, and the negative theorem identifies its exact universal group boundary.
+
+The dynamical quotient construction itself is due to Bosa, Perera, Wu and Zacharias. Gardella and Santiago supply the finite Rokhlin fixed-point theorem. The argument here proves the additional norm-reflection step, passes to completed coinvariants, and constructs equal-input/different-output systems beyond the locally finite class. The question addressed is a precisely stated reconstruction problem within Gardella--Perera Problem 16.10; it is not a claim that every possible theory of Cu dynamics has been completed.
+
+\section{Objects and the reconstruction statement}\hypertarget{objects-and-the-reconstruction-statement}{}\label{objects-and-the-reconstruction-statement}
+
+For a \(C^*\)-algebra \(A\), \(\Cu(A)\) is the ordered additive semigroup of Cuntz classes of positive elements of \(A\otimes\mathcal K\), equipped with increasing suprema and compact containment \(\ll\). A Cu morphism preserves addition, order, increasing suprema and compact containment. The input retains the labelled group, \(\Cu(A)\), the unit class, and every map \(\Cu(\alpha_g)\).
+
+Let \(q:S\to Q_G(S)\) be the coequalizer of the action in the Cu category. A Cu morphism \(f:S\to T\) factors uniquely through \(q\) precisely when \(f\alpha_g=f\) for every \(g\). This object is obtained from the dynamical W quotient by Cu completion. The raw orbit quotient need not already be a Cu semigroup. Coefficient inclusion induces the canonical map \[
+\kappa_\alpha:Q_G(\Cu(A))\longrightarrow\Cu(A\rtimes_\alpha G).
+\]
+
+Strict Rokhlin for a finite group means that every finite subset and every positive error admit orthogonal projections indexed by the group, summing to the unit, approximately central on that subset and approximately permuted by the action. Strict restrictions to finite subgroups impose this condition separately on every finite subgroup; they do not assert finite global Rokhlin dimension.
+
+\begin{theorem}[Universal reconstruction boundary]
+Let \(G\) be countable discrete. The following are equivalent: \(G\) is locally finite; \(\kappa_\alpha\) is an isomorphism for every separable unital action with strict finite restrictions; the marked coefficient Cu action determines the unmarked crossed Cu for every such action on a separable unital nuclear coefficient. These equivalences hold with either full or reduced completion fixed. Outside this class, continuum many actions on one coefficient have identical marked Cu actions and individually conjugate strict finite restrictions, while their unmarked outputs are pairwise nonisomorphic. Without the tower hypothesis, universal recovery on the same coefficient class holds only for the trivial group.
+\end{theorem}
+
+Finite tower compression reflects comparisons of orbit sums; continuity handles locally finite groups. The stronger negative statement uses a zero-dimensional dynamical coupling and automorphisms invisible to Cu whose degree-one torsion appears in crossed degree-zero K-theory. A failure of the particular canonical map alone would not prove this equal-input/different-output assertion.
+
+\section{Finite-group transfer and the color estimate}\hypertarget{result-strict-rokhlin-reconstruction-and-finite-color-comparison}{}\label{result-strict-rokhlin-reconstruction-and-finite-color-comparison}
+
+Let a finite group G act on a separable unital \(C^{*}\)-algebra A and put B=A⋊G, with coefficient inclusion i. Write Q for the Cu coequalizer of the action on S=Cu(A), q:S→Q for its universal map and κ:Q→Cu(B) for its factorization of Cu(i). If the action has the strict Rokhlin property, κ is a natural Cu isomorphism. For arbitrary finite Rokhlin dimension d one still has comparison bounds with d+1 terms. For commutative A these bounds detect every finite dimension exactly. There is no AF, stable-rank, simplicity or nuclearity assumption.
+
+\subsection{Strict Rokhlin comparison}\hypertarget{strict-rokhlin-comparison}{}\label{strict-rokhlin-comparison}
+
+Full and reduced products agree. Let R:B→\(M_{G}\)(A) be the regular representation, with coefficient a sent to the diagonal with entries \(α_{h⁻¹}\)(a) and group unitaries sent to left translations. Its image is the fixed algebra for α tensored with conjugation by the right regular representation. This follows by inspecting matrix entries along diagonals. The matrix action again has the strict Rokhlin property, using the original projections tensored with 1. Gardella and Santiago's fixed-point theorem identifies Cu(R) with an order embedding and its image with the elements obtainable as increasing suprema of orbit sums. Under matrix stability each orbit sum is N(s)=\(\sum_{g}\) \(α_{g}\)(s), since the matrix conjugation acts trivially on Cu. In particular Cu(R)Cu(i)=N. This description uses the increasing-supremum closure of the norm image. \href{https://arxiv.org/pdf/1501.05560}{Gardella and Santiago, Theorem 4.1(ii)} · \href{https://doi.org/10.1016/j.laa.2025.07.006}{Dynamical completion and comparison}.
+
+The additional assertion needed to identify that range with the coequalizer is that N{[}a{]}≤N{[}b{]} implies q{[}a{]}≤q{[}b{]}. Work throughout in the stabilization; diagonal matrix identifications and multiplication by tower projections tensored with the identity multiplier are understood. For δ\textgreater0 choose x with ‖\(D_{a}\)−x∗\(D_{b}\) x‖\textless δ, where \(D_{c}\)=R(i(c)). Choose t\textgreater0 with t‖x‖²\textless δ. Take exactly permuted Rokhlin projections \(p_{g}\) approximately commuting with the entries of a,b,x and their translates, as accurately as needed. Approximate partitions may be corrected equivariantly by the row polar-decomposition argument of \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-character-tests-for-rokhlin-dimension-on-af-filtrations}{\emph{Character tests for Rokhlin dimension on AF filtrations}}. Let P=diag(\(p_{e}\)) and \(D′_{c}\)=\(PD_{c}\)P. Compression becomes multiplicative to arbitrarily small error on these fixed elements. By polynomial approximation to the cutoff function this gives ‖\(D′_{a}\)−(PxP)∗(\(D′_{b}\)−t)\ensuremath{_{+}}(PxP)‖\textless3δ. Let c₀=\(\sum_{g}\) \(p_{g}\) c \(p_{g}\). Make ‖a−a₀‖\textless δ and ‖b−b₀‖\textless t/2. The class of a cutoff of \(D′_{c}\) maps under q to the class of the same cutoff of c₀: apply the appropriate group element to each diagonal summand, then combine the orthogonal corners. The standard norm-cutdown inequality now gives
+
+\[
+q([(a-5\delta)_+])\le q([(a_0-3\delta)_+])=q([(D'_a-3\delta)_+])\le q([(D'_b-t)_+])=q([(b_0-t)_+])\le q([b]).
+\]
+
+Taking the supremum proves the assertion. Cutting down the target before applying pinching is essential: pinching need not preserve the class of an uncut positive element.
+
+Every element of Q has a rapidly increasing presentation by elements q(s), by the W-semigroup completion. If κ(z)≤κ(w), choose rapidly increasing presentations q(sₙ)→z and q(tₘ)→w. Compact containment gives for each n an m with κq(sₙ)≤κq(tₘ). Applying Cu(R) and norm reflection gives q(sₙ)≤q(tₘ), hence z≤w. For y in Cu(B), the image Cu(R)y is the supremum of an increasing sequence N(sₙ) by the published theorem. Norm reflection makes q(sₙ) increasing. Its supremum maps to y by injectivity of Cu(R). Since κ is an onto Cu order embedding, its inverse preserves the Cu structure. It carries q{[}\(1_{A}\){]} to {[}\(1_{B}\){]}. The transformation is natural for equivariant unital ∗-homomorphisms of systems in this class, by naturality of the coefficient inclusion and uniqueness in the coequalizer.
+
+In particular, if every \(α_{g}\) acts trivially on Cu(A), then multiplication by \textbar G\textbar{} is an order embedding here. The fixed-point theorem then gives its surjectivity as well: every element is an increasing supremum of \textbar G\textbar sₙ, the sₙ are increasing by reflection, and multiplication preserves their supremum. Hence Cu(A) is uniquely \textbar G\textbar-divisible. This assertion concerns the semigroup.
+
+\subsection{Comparison with finitely many colors}\hypertarget{comparison-with-finitely-many-colors}{}\label{comparison-with-finitely-many-colors}
+
+Suppose \(dim_{R}\)ok(α)≤d, with inter-color commutation optional. For each z′≪z in Cu(B) there exist s₀,\ldots,\(s_{d}\) in Cu(A) with Cu(i)sⱼ≤z for every j and z′≤Σⱼ Cu(i)sⱼ. To prove this let z also denote a stabilized positive representative and work along towers with error tending to zero. In a color j write f for its identity-label positive contraction. Form the multiplier row r=(\(u_{h}\) \(f^{1/2}\)) indexed by h∈G. With the regular representation above rR(\(u_{g}\))=\(u_{g}\) r exactly and rR(a)−ar→0 for coefficients by centrality. Uniform boundedness gives the same for \(z^{1/2}\). The off-diagonal entries of r∗r tend to zero by within-color orthogonality, so r∗r approaches diag(f). Across all colors Σⱼrⱼrⱼ∗→1. Let v=rR(z)\textsuperscript{1/2}, b=\(z^{1/2}\)rr∗\(z^{1/2}\) and c=R(z)\textsuperscript{1/2}diag(f)R(z)\textsuperscript{1/2}, the last in a matrix algebra over the stabilized A. Then vv∗≈b and v∗v≈i(c), and b≼z.
+
+For errors less than t one has {[}(b−4t)\ensuremath{_{+}}{]}≤{[}(vv∗−3t)\ensuremath{_{+}}{]}={[}(v∗v−3t)\ensuremath{_{+}}{]}≤Cu(i){[}(c−2t)\ensuremath{_{+}}{]}≤{[}(v∗v−t)\ensuremath{_{+}}{]}={[}(vv∗−t)\ensuremath{_{+}}{]}≤{[}b{]}. Also Σ bⱼ→z. Pick t small against a cutoff of z dominating z′, then choose sufficiently accurate towers. The sum of the cutdowns (bⱼ−4t)\ensuremath{_{+}} is within 4t(d+1)+o(1) of z. Cuntz subadditivity gives the claimed cover. It is important that every individual image term is bounded by z.
+
+\subsection{Exact commutative converse}\hypertarget{exact-commutative-converse}{}\label{exact-commutative-converse}
+
+For A=C(X), X compact metrizable, it suffices to test the preceding conclusion on the single compact class of the averaging projection p=\textbar G\textbar⁻¹\(\sum_{g}\) \(u_{g}\), with z′=z={[}p{]}. Indeed for an orbit G/H the finite quotient C(G/H)⋊G decomposes into matrix blocks labelled by irreducible representations π of H. Here p has rank one in the trivial sector and zero in every other sector, by Frobenius reciprocity. The rank of Cu(i)s in the π sector is dim(π) times the sum of the fiber ranks of s over that orbit. If an H is nontrivial, an upper bound by {[}p{]} in a nontrivial sector forces each of the candidate sⱼ to vanish on the orbit, contradicting the lower bound in the trivial sector. Thus the action is free. At a free orbit each open support Uⱼ of sⱼ meets that orbit in at most one point, and at least one Uⱼ meets it. The translates of each Uⱼ are disjoint and together all the colors cover X. A continuous partition of unity subordinate to the cover, averaged over G, gives equivariant Rokhlin contractions. Conversely these contractions imply the cover inequality by the general theorem. On commutative algebras the two dimensions agree. The least number of terms minus one is therefore exactly the Rokhlin dimension, with infinity if there is no finite cover.
+
+A second derivation uses Rokhlin compression of R(B) into a corner of \(M_{G}\)(A) and cuts on both sides. The archived UHF examples respect the theorem because only the regular action is strict. For general noncommutative systems the numerical cover can hold even at d=0 for an action of infinite dimension, as in the projective-head example. \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-cyclic-inclusion-tests-for-both-rokhlin-dimensions}{\emph{Cyclic inclusion tests for both Rokhlin dimensions}} · \href{main.pdf}{Historical baseline}.
+
+\section{Passage to locally finite groups and a covering obstruction}\hypertarget{result-the-exact-countable-group-boundary-for-reconstruction}{}\label{result-the-exact-countable-group-boundary-for-reconstruction}
+
+For a countable discrete group G, the following universal comparison property holds exactly when G is locally finite. For every separable unital G-\(C^{*}\)-algebra whose restriction to each finite subgroup has the strict Rokhlin property, the coefficient inclusion identifies the Cu coequalizer \(Q_{G}\)(Cu A) with Cu(A⋊G). The equivalence holds separately for full and reduced crossed products. In the negative direction one commutative unital example for each group defeats both comparisons, even on a compact class and all its positive integer multiples.
+
+\subsection{Positive direction}\hypertarget{positive-direction}{}\label{positive-direction}
+
+Write G as an increasing union of finite \(H_{j}\). Restriction is strict on each. Section \ref{result-strict-rokhlin-reconstruction-and-finite-color-comparison} identifies \(Q_{H_j}\)(Cu A) with Cu(A⋊\(H_{j}\)) through the coefficient map. For nested subgroups these identifications commute with the canonical maps, since the coefficient inclusion determines the map from a coequalizer. The Cu colimit of the \(Q_{H_j}\) is \(Q_{G}\) by the universal property: a compatible family is exactly a Cu morphism out of Cu(A) invariant under every element of G. The union of finite-support crossed algebras is dense, the finite subgroup inclusions are isometric under the regular representations, and G is amenable. Thus the analytic colimit is the full and reduced crossed product. Continuity of Cu gives the conclusion. The same argument works when a cofinal sequence of finite subgroups is known to be strict.
+
+The positive theorem also extends to separable nonunital coefficients with the usual annihilator-quotient definition of strict Rokhlin. In the sequence algebra choose the equivariant central orthogonal positive contractions \(r_{g}\) with (Σ\(r_{g}\))a=a. They satisfy (\(r_{g²}\)−\(r_{g}\))a=0, so a↦\(r_{ea}\) is an honest homomorphism. Translated maps have orthogonal ranges and sum to the diagonal. Map to an ultrapower and apply Section \ref{result-an-intrinsic-rokhlin-splitting-for-abstract-cu-actions} for norm reflection. For the regular matrix fixed-point realization the fixed-point theorem identifies the image with the increasing-supremum closure of the norms, completing the Section \ref{result-strict-rokhlin-reconstruction-and-finite-color-comparison} argument. Neither nonunitality nor nonexactness is needed for the negative examples. \href{https://arxiv.org/abs/1501.05560}{Gardella--Santiago, Lemma 2.1 and Theorem 4.1}.
+
+\subsection{The free proper covering calculation}\hypertarget{the-free-proper-covering-calculation}{}\label{the-free-proper-covering-calculation}
+
+More generally take a free proper action of a countable discrete group on a second-countable locally compact Hausdorff space X, with Y=X/G. Both crossed products are Morita equivalent to C₀(Y). Under this equivalence the rank of the coefficient image of a stabilized positive a at y is \(\sum_{x over y}\)rank a(x), by the diagonal multiplication representation on ℓ² of the orbit. Choose a strictly positive h∈C₀(Y) with scalar rank one everywhere. Then κ is an isomorphism if and only if {[}h{]} belongs to its image, equivalently if and only if each compact subset of Y has a neighborhood over which the principal cover admits a section.
+
+Indeed each element of Q has an increasing presentation by q(\(s_{j}\)) as in the W-completion of Bosa--Perera--Wu--Zacharias. If {[}h{]} is in the image these approximants have images ≤{[}h{]} with supremum {[}h{]}. For compact C choose ε\textgreater0 with h\textgreater ε on C. A coefficient approximant dominates {[}(h−ε)₊{]}, so its positive support meets each orbit at most once and precisely once over C. Its image is an open neighborhood of C and the open transversal gives a section. Conversely take an increasing relatively compact open exhaustion of Y. The cover over each open member is trivial by the neighborhood condition on its closure. On a trivial piece X=G×U, coefficient Cu is the countable Cu direct sum of copies of Cu(C₀(U)); finite-coordinate truncations exhaust each element. The universal orbit map is coordinate sum, giving \(Q_{G}\)≅Cu(C₀(U)). The analytic algebra is C₀(U)⊗𝒦(ℓ²G), with the same sum map. Take inductive limits over the exhaustion; both the coequalizer and Cu commute with these limits. For compact Y one tests the single compact class {[}\(1_{Y}\){]}, and the criterion is a single global section. \href{https://arxiv.org/abs/2409.16274}{Dynamical Cu, §10.2 and Proposition 11.2}.
+
+\subsection{A counterexample for every group outside the class}\hypertarget{a-counterexample-for-every-group-outside-the-class}{}\label{a-counterexample-for-every-group-outside-the-class}
+
+Choose an infinite finitely generated L≤G. Make a connected locally finite Cayley graph Γ with a separate directed interval for each generator edge from each vertex, even for generators of order two. Left L-translation is free and proper, with finite quotient. Let W=\(G×_{L}\) Γ, a disjoint union of components with free proper cocompact G-action. Let K be the product over all finite H≤G of the compact metrizable zero-dimensional spaces \{f:G→H : f(gh)=h⁻¹f(g)\} with left translation (s f)(g)=f(s⁻¹g). Each factor is nonempty by choosing coset representatives. Evaluation f↦f(e) is H-equivariant and yields an exact clopen H-partition of K. Countability of G ensures metrizability of the product.
+
+The unital coefficient is C(W⁺×K), with W⁺ the one-point compactification. The action restricts strictly to every finite H by the clopen partitions. Its invariant open subspace X=W×K is free proper with compact orbit space Y. A compact set covering the finite graph quotient times K meets all G-orbits. Both crossed products contain the ideal of X, on which the full and reduced norms coincide; on this ideal take the compact projection class p corresponding to {[}\(1_{Y}\){]} under Green's equivalence. Suppose some Dp, D a positive integer, were in the range of κ. A rapid presentation of a preimage and compactness give t∈Cu(C(W⁺×K)) whose coefficient image is precisely Dp. Map to the crossed product of the boundary coefficient C(K). Its coefficient map is faithful in both conventions, so t is supported on X. The crossed-product ideal of X embeds in either completion, and its Cu embeds as an ideal. These facts require no reduced exact-sequence assertion. Thus orbit rank in X is exactly D.
+
+For x∈X define F(x)(g)=rank t(g⁻¹x). This is an integer function of finite support on G and total weight D. Each coordinate is lower semicontinuous. At any point its finitely many positive coordinates have their present integer values as local lower bounds. Since the total is D they all remain fixed nearby and the other coordinates vanish. Thus F is continuous into the discrete set of weight-D functions and is G-equivariant for left translation. On the connected graph Γ×\{k\} it is constant. At a single vertex, the image of the compact K is a finite nonempty set of functions invariant under left L, by that constancy. The union of their finite supports would be a finite nonempty L-invariant subset of G. Left L-orbits are infinite, giving a contradiction. Taking D=1 already proves the stated dichotomy. One can also include coinduced odometer factors for every infinite cyclic subgroup of G in K, giving coherent towers for each such subgroup and a free action even at the compactification boundary.
+
+\paragraph{Scope and context}\hypertarget{scope-and-context}{}\label{scope-and-context}
+
+The obstruction concerns the canonical coefficient comparison. Whether some other recipe using additional data computes a crossed product is a different question; Section \ref{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one} independently demonstrates an actual loss of unmarked isomorphism type. An independent geodesic-suspension construction leads to the same missing-section criterion. Both directions also cover the trivial group and infinite torsion groups. \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-exact-transfer-tests-and-the-all-subgroup-obstruction}{\emph{Exact transfer tests and the all-subgroup obstruction}} · \hyperref[result-strict-rokhlin-reconstruction-and-finite-color-comparison]{Strict Rokhlin reconstruction and finite color comparison}.
+
+\section{Equal coefficient invariants with different unmarked outputs}\hypertarget{result-universal-unmarked-reconstruction-dichotomy-for-countable-groups}{}\label{result-universal-unmarked-reconstruction-dichotomy-for-countable-groups}
+
+Among countable discrete groups G, local finiteness is exactly the condition under which the marked action on Cu(A) determines the crossed-product Cu for every separable unital action whose restrictions to finite subgroups have strict Rokhlin towers. For every group outside this class there is one separable unital nuclear coefficient algebra E and a continuum of G-actions on E with precisely the same scaled Cu action. For each finite H≤G their restricted actions are conjugate, and admit the same exact central clopen H-towers. For distinct retained parameters the ordinary unscaled crossed-product Cu-semigroups are nonisomorphic, whether one takes full or reduced completion at either parameter. The assertion about the restrictions is individual for each H.
+
+The locally finite implication is Section \ref{result-the-exact-countable-group-boundary-for-reconstruction}, which actually proves the natural formula \(Q_{G}\)(Cu A)≅Cu(A⋊G). A failure of the canonical map alone would leave open a different possible recipe from the marked action. The proof below rules out any such recipe on the complementary class of groups.
+
+\subsection{A zero-dimensional coupling for an arbitrary nonlocally finite group}\hypertarget{a-zero-dimensional-coupling-for-an-arbitrary-nonlocally-finite-group}{}\label{a-zero-dimensional-coupling-for-an-arbitrary-nonlocally-finite-group}
+
+Choose an infinite finitely generated subgroup L≤G with a finite symmetric generating set. The space of two-sided geodesic words in its alphabet is a nonempty compact shift space. Each finite word occurring in a geodesic of length 2j, recentered at its midpoint, has all subwords of word length equal to their number of letters. Diagonal compactness as j tends to infinity gives a two-sided geodesic. The defining condition on finite subwords is closed. Take the product with an aperiodic odometer and choose any nonempty minimal closed invariant subsystem X. Its homeomorphism T is free, by the odometer factor, and X is compact, metrizable and zero-dimensional. Write c(x) for the letter at zero. For every integer k the walking cocycle c(k,x) satisfies \textbar c(k,x)\textbar\ensuremath{_{L}}=\textbar k\textbar.
+
+On Ω=X×G let the generator of ℤ send (x,b) to (Tx,b c(x)), and let G act by left translation of b. The actions commute, are free, and each is proper. Indeed, for compact subsets of Ω their G-coordinates lie in finite sets. A walk connecting these sets has its cocycle in a finite subset of L and hence bounded word length. G-properness is immediate. The quotient by G is X, and V=Ω/ℤ is locally compact second-countable Hausdorff and zero-dimensional. Images of sufficiently small compact-open slices form a base. The ℤ-cover Ω→V has a continuous section: take a countable compact-open cover by trivializing sets, disjointize it in order and join the sections. The G action on V is free, since a stabilizer gives Tᵏx=x, whence k=0. For each finite H≤G its quotient on V also has compact-open charts and a continuous section by the same argument. It therefore has a clopen H-transversal even if V is noncompact.
+
+Choose one such transversal for each finite H. In \(C_{b}\)(V) generate a unital separable G-invariant commutative algebra from C₀(V), all their characteristic functions and translates. Its spectrum W is a compact metrizable zero-dimensional G-compactification with V open dense. The clopen H-partitions extend to W, since the partition relations hold identically on V. Put F=W∖V. When V is compact one simply has W=V and F is empty. The construction of W involves only the dynamical coupling.
+
+\subsection{One coefficient and many invisible automorphisms}\hypertarget{one-coefficient-and-many-invisible-automorphisms}{}\label{one-coefficient-and-many-invisible-automorphisms}
+
+Fix a simple infinite-dimensional unital separable nuclear algebra A with unique trace, ordered K₀(A)=(ℚ,ℚ₊,1) and K₁(A)=\(⊕_{p prime}\)\(⊕_{j∈ℤ}\)ℤ/p.~Mygind's range theorem 12.1 gives such an A as an inductive limit of one-dimensional subhomogeneous building blocks. Theorem 11.7 lifts every isomorphism of the prescribed ordered K-theory and trace data. For each set P of primes choose an automorphism \(β_{P}\) fixing K₀ and the trace, acting identically on the blocks for p∈P and by bilateral j-shift on the remaining blocks. This is an ordinary automorphism generating a ℤ-action. The coefficient A has finite nuclear dimension by its building blocks and is Jiang--Su absorbing by simplicity. Thus the compact/soft Cu formula shows Cu(\(β_{P}\))=id. Having divisible K₀ in this construction is compatible with torsion K₁. \href{https://arxiv.org/pdf/math/0006033}{Mygind, Theorems 11.7 and 12.1} · \href{https://arxiv.org/abs/0805.3122}{Cu formula}.
+
+Descend the trivial A-bundle on Ω by the free proper ℤ action using fiber automorphism \(β_{P}\). The commuting left G-action descends. The chosen section over V identifies every resulting coefficient algebra with the same J=C₀(V,A). In this chart a given g acts by translating V and a power of \(β_{P}\) depending locally constantly on v, because the change between two lifts of the ℤ-cover is an integer. Define the common unital algebra E=\{f∈C(W,A): f\textbar F takes scalar values\}. Its ideal is J and the quotient is C(F). Each action extends to E, on the boundary by the underlying G action. To check continuity write f as a scalar continuous function plus an element of J, for example using any state on A to take the scalar part. The variable powers fix scalars and preserve the vanishing-at-infinity norm bound on J. E is separable and nuclear by the extension.
+
+Equality of the actions on Cu(E) requires more than equality at individual fibers. Approximate E by the step algebras of finite clopen partitions of W, assigning constants from A on interior cells disjoint from F and scalar constants on cells meeting F. Their union is dense by the scalar boundary condition and compactness. On each compact interior cell refine into finitely many pieces where the integer for the given group element is constant. The maps on these pieces differ by fixed powers of the \(β_{P}\), all acting identically on Cu(A); on the other cells they agree on scalars. Direct sums and Cu continuity give equality on the whole marked Cu(E). The common central clopen H-towers show strictness. In fact the H-actions are conjugate: keep the identity isomorphism on the clopen fundamental domain and transport it to each h-translate by the two actions. The clopen cells are disjoint and cover W. The resulting coefficient automorphism is itself the identity on Cu by the same step-algebra calculation. No simultaneous choice for different H is used.
+
+\subsection{The distinguishing invariant}\hypertarget{the-distinguishing-invariant}{}\label{the-distinguishing-invariant}
+
+Let \(I_{P}\) be the crossed-product ideal of J. Symmetric imprimitivity for Ω identifies it, up to strong Morita equivalence, with \(D_{P}\)=(C(X)⊗A)⋊ℤ for the diagonal action of T and \(β_{P}\) (using the inverse cocycle convention gives the inverse shift and the same calculation). This holds for full and reduced products. The ℤ action is amenable, so the two norms of the interior agree. The algebra \(D_{P}\) is simple: the action on the primitive spectrum X is minimal and free, giving the ideal intersection property. It is stably finite, since T has an invariant probability measure of full support by minimality, and its product with the trace of A followed by the faithful expectation is a faithful trace. Thus the group completion of the compact part of Cu(\(I_{P}\)) is K₀(\(D_{P}\)), by stable finiteness, Brown--Ciuperca and Morita invariance. \href{https://arxiv.org/abs/math/0009249}{Symmetric imprimitivity and reduced norms} · \href{https://doi.org/10.1017/S0013091500018733}{Archbold--Spielberg on topologically free actions} · \href{https://arxiv.org/abs/0811.0958}{Brown--Ciuperca}.
+
+Zero-dimensionality identifies Kᵢ(C(X)⊗A) with locally constant functions X→Kᵢ(A), by finite clopen partitions. The Pimsner--Voiculescu sequence gives an extension of the invariant group in degree one by the coinvariant group C(X,ℚ)\ensuremath{_{T}} in degree zero. The latter is a ℚ-vector space and hence injective as an abelian group, so the sequence splits as groups. An invariant function f into K₁ satisfies f(Tᵏx)=\(β_{P*}^{±k}\)f(x). Its image is finite by compactness. No nonzero component in any shifted p-block can have a finite shift orbit, since the sequences have finite support. On the unshifted blocks the function is constant by minimality. Consequently
+
+\[
+K_0(D_P)\cong C(X,\mathbb Q)_T\ \oplus\!\bigoplus_{p\in P}\bigoplus_{j\in\mathbb Z}\mathbb Z/p.
+\]
+
+In particular the set of primes supporting torsion in the group completion of compact Cu classes is exactly P. This invariant is intrinsic to the unscaled Cu of the simple interior ideal.
+
+\subsection{Keeping the distinction after unitalization}\hypertarget{keeping-the-distinction-after-unitalization}{}\label{keeping-the-distinction-after-unitalization}
+
+For the reduced crossed product \(I_{P}\) is essential. If b annihilates it then b annihilates J, and the faithful conditional expectation gives a \(E_{red}\)(b∗b) a∗=0 for every a∈J. Essentiality of J in E follows from density of V, so b=0. Since the interior ideal is simple, every nonzero ideal contains it. Hence it is recognizable as the unique minimal nonzero ideal, also in the ordered Cu ideal lattice.
+
+For the full crossed product no faithful expectation on the ambient algebra is required. Full crossed products give an exact sequence with quotient C(F)\(⋊_{full}\) G independent of P. Every simple ideal other than \(I_{P}\) has zero intersection with \(I_{P}\) and maps isomorphically to a simple ideal of this quotient. A separable algebra has at most countably many distinct simple ideals: they are pairwise orthogonal and norm-one positive elements chosen from different ones are distance one apart. For each such boundary ideal record the torsion-prime set of the group completion of its compact Cu elements, defined as a semigroup invariant even without stable finiteness. Discard these at most countably many sets P. Continuum many parameters remain. An isomorphism between two ambient Cu-semigroups must carry the simple ideal with prime set P to a simple ideal with the same invariant. In another parameter Q the interior has prime set Q, and none of its other possible simple ideals has a retained prime set. This proves the asserted pairwise distinction and treats both completions at once. The parameter elimination in the full result is an existence argument and does not select a specific boundary-independent named set of primes.
+
+\paragraph{Scope and context}\hypertarget{scope-and-context-1}{}\label{scope-and-context-1}
+
+The earlier construction using only K₀=ℤ{[}1/3{]} risks a nonsplit extension with partly fixed torsion labels. Choosing K₀=ℚ removes that issue without imposing rational UHF absorption on A. Section \ref{result-the-exact-countable-group-boundary-for-reconstruction} provides the positive direction and a direct commutative obstruction to the canonical map. Together these proofs settle universal recovery of the unmarked analytic output throughout the countable discrete group domain under the stated finite-restriction hypothesis. \hyperref[result-exact-reconstruction-from-equivariant-projections-and-trace-ranks]{Exact reconstruction from equivariant projections and trace ranks} · \hyperref[result-the-exact-countable-group-boundary-for-reconstruction]{The exact countable-group boundary for reconstruction}.
+
+\section{Removing the tower hypothesis and enriching the input}\hypertarget{result-reconstruction-with-and-without-rokhlin-hypotheses}{}\label{result-reconstruction-with-and-without-rokhlin-hypotheses}
+
+This closes the countable discrete reconstruction question and records two complementary answers about enrichment. We use the ordinary Cu category, the marked coefficient action with its unit, and a separately fixed full or reduced completion. All theorem statements below concern these specified objects. The published Problem 16.10 asks for a theory in a broader sense. \href{https://ems.press/content/serial-article-files/52386}{Gardella--Perera, Problem 16.10}.
+
+\subsection{The unrestricted answer}\hypertarget{the-unrestricted-answer}{}\label{the-unrestricted-answer}
+
+For a countable discrete G, the marked action on Cu(A) determines unmarked Cu(A⋊G) for every action on every separable unital nuclear A if and only if G is trivial. With strict finite-subgroup restrictions, the corresponding class of groups is exactly the locally finite ones by Section \ref{result-the-exact-countable-group-boundary-for-reconstruction} and Section \ref{result-universal-unmarked-reconstruction-dichotomy-for-countable-groups}. Both characterizations hold for full and reduced crossed products. In the unrestricted statement the nonlocally finite groups are already covered by the stronger Section \ref{result-universal-unmarked-reconstruction-dichotomy-for-countable-groups} counterexamples. Here is the remaining construction for all nontrivial locally finite groups, extending the archived finite-group example.
+
+Exhaust G by finite \(H_{j}\), allowing an eventually constant exhaustion if G is finite. Take stages \(A_{j}\)=\(M_{d_j}\) with a genuine representation \(u_{j}\) of \(H_{j}\) consisting of copies of its regular representation. Choose \(d_{j+1}\)/\(d_{j}\) a multiple of j! and \textbar{}\(H_{j}\)\textbar{} and make \(d_{j+1}\) divisible by \textbar{}\(H_{j+1}\)\textbar. A multiple of the regular \(H_{j+1}\)-representation restricts to a multiple of the regular \(H_{j}\)-representation. Choose its basis so it restricts to \(u_{j}\) tensored with a multiple of the regular \(H_{j}\)-representation on the new matrix factor; the two sides have equal dimension and equal zero character off the identity. The inclusions a↦a⊗1 are equivariant on each prior subgroup. On the dense algebraic limit a given g acts by the compatible tail actions, giving a genuine G-action σ on the universal UHF algebra. In each sufficiently remote relative matrix commutant, restriction to a fixed finite H is a multiple of the regular H-representation, so its permuted diagonal H-projections witness strictness. Every unital automorphism of the universal UHF algebra acts identically on Cu by its projection ranks and real rank zero. By Section \ref{result-the-exact-countable-group-boundary-for-reconstruction} the crossed Cu for σ is simple. For the trivial action the product with \(C^{*}\)(G) has a nonzero proper ideal, from the trivial group representation and any nonidentity regular group unitary. Locally finite groups are amenable. The different ideal lattices distinguish the unscaled Cu outputs. The trivial group case follows from its identity crossed product. There is also a direct computation of the strict crossed product. The finite stages \(M_{d_j}\)⋊\(H_{j}\) have summands indexed by irreducible representations π of \(H_{j}\). If the new tensor factor is \(t_{j}\) copies of its regular representation, the incidence into a summand σ of \(H_{j+1}\) is \(t_{j}\) dim(π)dim(σ), by decomposing \(t_{j}\) \(λ_{H_j}\)⊗σ\textbar\textsubscript{\(H_{j}\)}. These positive rank-one incidence matrices kill the trace-zero subgroup at the next stage. The normalized trace of a minimal π-block projection is dim(π)/(\(d_{j}\) \textbar{}\(H_{j}\)\textbar), from the normalized matrix trace and regular group trace. The denominators exhaust ℚ because of the factorial factors, and the limit ordered K₀ with unit is (ℚ,ℚ₊,1). AF classification therefore even identifies the strict crossed algebra with the universal UHF algebra.
+
+\subsection{A purely semigroup computation for arbitrary groups}\hypertarget{a-purely-semigroup-computation-for-arbitrary-groups}{}\label{a-purely-semigroup-computation-for-arbitrary-groups}
+
+Consider an abstract scaled Cu-semigroup of the form V⊔LAff₊₊(T), where T is a nonempty compact metrizable Choquet simplex. Here V is a commutative monoid with algebraic order, all its elements are compact, and each v has a continuous affine rank \(r_{v}\), strictly positive everywhere for v≠0. Assume that v≤w in V exactly when v=w or \(r_{v}\)\textless{}\(r_{w}\) everywhere, and use the mixed comparisons, addition and increasing-supremum rules given in Section \ref{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks}. This includes the Cu-semigroups of simple non-elementary unital stably finite exact Jiang--Su-absorbing algebras. Let an arbitrary discrete G act by automorphisms of this presentation, preserving the unit and acting affinely on T. If K=Tᴳ is nonempty, \(Q_{G}\) has the formula of Section \ref{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks} with K and the ordinary compact monoid coinvariants. If K is empty, the quotient is \{0,∞\} with ∞ compact. The following argument replaces finite-group averaging.
+
+Write E=Aff(T) with the uniform norm, and let D be the closed real linear span of f−gf. Its annihilator consists of invariant bounded linear functionals. The dual of the affine space of a Choquet simplex is a base-norm lattice; the positive and negative parts of an invariant functional are invariant and their norms add. Hence the quotient norm on E/D is precisely the sup norm on K. For K nonempty, restrictions from E to Aff(K) have dense image: any signed measure on K that annihilates restrictions annihilates constants and has positive and negative parts of the same mass and barycenter, since the restrictions separate points and are affine. It therefore annihilates Aff(K). The isometric quotient image is complete and thus all of Aff(K). The invariant positive cone is a lattice cone, so K is a metrizable simplex. A strictly positive finite continuous affine h on K has a strictly positive affine lift on T: subtract the midpoint of its maximum and minimum, lift within ε of the quotient norm, and add the midpoint back, choosing ε below its minimum. Lifting the successive strictly positive increments of a continuous affine exhaustion produces increasing lifts of soft functions.
+
+Suppose strictly positive continuous affine f,h on T differ by a finite sum \(\sum_{i}\)(\(g_{i}\) \(b_{i}\)−\(b_{i}\)). Add constants individually to make \(b_{i}\) positive. Subdivide the segment from f to h into N equal steps so that Σ \(b_{i}\)/N lies strictly below every function along the segment. Each step replaces the positive summands \(b_{i}\)/N by \(g_{i}\) \(b_{i}\)/N, with the positive remainder untouched. The two endpoints therefore agree in Q without any cancellation assumption. If the difference is only in D, approximate it uniformly by finite sums; positivity is uniform on the compact base. By comparing after multiplication of the soft function by 1−ε and taking ε down to zero, one obtains equality for f,h agreeing on K. Strict order of restrictions follows by lifting the strictly positive difference, and weak order by soft rescaling. Continuous lower approximants and compactness of K pass the order computation to all soft functions. In the case K is empty the annihilator vanishes, and all positive constants have equal images by the same argument. Their common image bounds every nonzero class below by its positive minimum rank and above by the supremum of their integer multiples. The morphism to \{0,∞\} taking all nonzero elements to ∞ separates this common class from zero.
+
+When K is nonempty the compact/soft construction and its inverse now proceed as in Section \ref{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks}: two compact elements become equal exactly in the ordinary monoid coequalizer; strict restricted-rank domination factors through a soft intermediate. A soft function on K is represented by an increasing sequence of positive extensions of its approximants. Equality and order of their images were proved above, making the choice independent. Mixed comparisons use a positive lift of a strict difference or an approximation from below at equality. The model gives a Cu inverse by the same mixed-supremum argument. This computation and Section \ref{result-an-intrinsic-rokhlin-splitting-for-abstract-cu-actions}--\href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-exact-transfer-tests-and-the-all-subgroup-obstruction}{\emph{Exact transfer tests and the all-subgroup obstruction}} are results on semigroups. Identifying a specific analytic lift with this computed object requires the comparison hypotheses or additional data.
+
+\subsection{Which analytic data carry the ambiguity}\hypertarget{which-analytic-data-carry-the-ambiguity}{}\label{which-analytic-data-carry-the-ambiguity}
+
+On fixed separable stable coefficients A and for countable discrete G, start with a prescribed homomorphism into Aut(Cu(A)). \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-realization-and-ambiguity-of-marked-cu-actions}{\emph{Realization and ambiguity of marked Cu actions}} classifies exterior-equivalence classes of its lifts by first choosing a compatible homomorphism into the multiplier-outer group, testing its associator in H³(G,U(ZM(A))), and, for each unobstructed choice, taking a torsor for H²(G,U(ZM(A))). This is necessary and sufficient for classifying the graded crossed products up to isomorphism preserving the given G-labels and fixing A pointwise, with the completion fixed. For stable continuous-trace algebras over compact finite CW complexes ordinary marked Cu detects the individual outer classes. In general it can forget them.
+
+The action on the central sequence algebra F∞(A) depends only on the outer lift. Indeed for a bounded central sequence \(x_{n}\), multiplier m and a∈A, one has {[}m,\(x_{n}\){]}a=m{[}\(x_{n}\),a{]}+{[}ma,\(x_{n}\){]}→0 and a{[}m,\(x_{n}\){]}={[}am,\(x_{n}\){]}+{[}\(x_{n}\),a{]}m→0. Thus conjugation by a multiplier unitary fixes F∞(A) after quotient by the annihilator. For every finite H the two tower dimensions are consequently independent of the central degree-two twist of a fixed outer action. Nevertheless that twist can change the crossed Cu: for the compacts and \(C_{p}\)×\(C_{p}\) the zero multiplier gives p² simple summands and a nondegenerate multiplier gives just one. Distinct nonzero multipliers can themselves have equal unmarked Cu. The exact enrichment at the unmarked level in the regular finite-dimensional regime is the projection monoid and its rank pairing of Section \ref{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks}. Section \ref{result-universal-unmarked-reconstruction-dichotomy-for-countable-groups} shows that outside the locally finite boundary even finite-subgroup conjugacy data can lose the action on K₁ that becomes visible in K₀ after taking the cross.
+
+The sources establish the finite fixed-point, completion, classification, imprimitivity and positive-element machinery used in the proofs. \hyperref[result-universal-unmarked-reconstruction-dichotomy-for-countable-groups]{Universal unmarked reconstruction dichotomy for countable groups} · \hyperref[result-exact-reconstruction-from-equivariant-projections-and-trace-ranks]{Exact reconstruction from equivariant projections and trace ranks} · \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-quantitative-transfer-and-sharp-denominators-for-commuting-towers}{\emph{Quantitative transfer and sharp denominators for commuting towers}} · \hyperref[result-the-exact-countable-group-boundary-for-reconstruction]{The exact countable-group boundary for reconstruction} · \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-realization-and-ambiguity-of-marked-cu-actions}{\emph{Realization and ambiguity of marked Cu actions}}.
+
+\section{An intrinsic splitting condition in the Cu category}\hypertarget{result-an-intrinsic-rokhlin-splitting-for-abstract-cu-actions}{}\label{result-an-intrinsic-rokhlin-splitting-for-abstract-cu-actions}
+
+Let a finite group G act by Cu automorphisms on any Cu-semigroup S. There is an intrinsic semigroup condition satisfied by every action induced by strict analytic Rokhlin towers. Under it the completed coequalizer \(Q_{G}\)(S) is canonically isomorphic to the full pointwise fixed semigroup Sᴳ, with its inherited order and compact-containment relation. The theorem makes no realizability, cancellation or unperforation assumption. It does not by itself identify the analytic crossed product of a particular lift.
+
+\subsection{The condition and order reflection}\hypertarget{the-condition-and-order-reflection}{}\label{the-condition-and-order-reflection}
+
+Use the Cu-category ultrapower \(S_{𝒰}\) for a free ultrafilter on the natural numbers, with diagonal Cu morphism Δ. Suppose that an additive order-preserving map ρ:S→\(S_{𝒰}\) satisfies Δ(x)=\(\sum_{g}\) \(α_{g}^{𝒰}\) ρ(\(α_{g⁻¹}\)x) for every x. An ordinary or generalized Cu morphism is allowed, but the identity and order/additivity of ρ suffice. Let N(x)=\(\sum_{g}\) \(α_{g}\)(x) and q:S→\(Q_{G}\)(S) be the canonical quotient. N is an invariant ordinary Cu morphism. If N(x)≤N(y), apply \(q_{𝒰}\)ρ to this inequality, where \(q_{𝒰}\) is the induced morphism of ultrapowers. Invariance of \(q_{𝒰}\), additivity and the displayed splitting give \(Δ_{Q}\)(qx)≤\(Δ_{Q}\)(qy). The diagonal reflects order, as established next. Hence qx≤qy. Passing to rapidly increasing quotient presentations proves that the induced norm \(Q_{G}\)(S)→S is an order embedding, by the compact-containment argument of Section \ref{result-strict-rokhlin-reconstruction-and-finite-color-comparison}.
+
+\subsection{Cutting down in a Cu ultrapower}\hypertarget{cutting-down-in-a-cu-ultrapower}{}\label{cutting-down-in-a-cu-ultrapower}
+
+Here are the needed comparison facts for a general Cu product, where coordinatewise suprema alone do not define the product. Write P=\(∏_{C}\)u S, π:P→P/\(c_{𝒰}\)=\(S_{𝒰}\), and D:S→P for the constant diagonal. Evaluation at each coordinate is a Cu morphism. If πa≤πb and a′≪a, then \(ev_{i}\) a′≤\(ev_{i}\) b for all i in a member of 𝒰. Indeed interpolate a′≪a₁≪a; by the ideal quotient order a₁≤b+w for some w in the ideal \(c_{𝒰}\). Cut w down along a rapidly increasing sequence to get a′≤b+w₀ with w₀≪w. In the path construction of the Cu product, such a w₀ is dominated by a negative-parameter shift of a path representing w. At that cutoff its coordinate support is outside 𝒰 by the description of \(c_{𝒰}\). On the complementary member of 𝒰, \(ev_{i}\) w₀=0. This proves the assertion. For constant diagonals it implies x≤y whenever Δx≤Δy by testing every x′≪x. The quotient π is onto. These product and ideal facts use the constructions of Antoine, Perera and Thiel, especially §7. \href{https://arxiv.org/abs/1905.03208}{Categorical ultraproducts and Cu}.
+
+Let x be fixed and choose a′≪a₀≪a₁≪x. Lift ρ(x) to y∈P. Fixedness and the splitting give π\(N_{P}\)(y)=Δ(x), with the norm action coordinatewise. Choose b≪c≪y so that Δ(a₁)≤π\(N_{P}\)(b), by rapid approximation of y. As π\(N_{P}\)(c)≪Δ(x), choose x₀≪x with π\(N_{P}\)(c)≤Δ(x₀). Apply the coordinate comparison to D(a₀)≪D(a₁) and then to \(N_{P}\)(b)≪\(N_{P}\)(c). Intersect the two ultrafilter sets and take one coordinate i. With s=\(ev_{i}\) b this gives a′≪a₀≤N(s)≤x₀≪x. Thus every compact cut below a fixed element is dominated by a norm which itself lies way below the fixed element. Recursing over a rapidly increasing exhaustion of x, including the preceding norm as a cut at each step, gives x as a rapidly increasing supremum of norms. This proves surjectivity onto Sᴳ using the order reflection above. The intrinsic way-below relation on Sᴳ agrees with restriction of the ambient one: the easy implication follows by testing fewer sequences, and the reverse follows by the rapid ambient approximation just obtained. All claims concern the inherited addition and countable increasing suprema.
+
+\subsection{Analytic and abstract examples}\hypertarget{analytic-and-abstract-examples}{}\label{analytic-and-abstract-examples}
+
+For separable unital A with strict towers, an identity-label central Rokhlin projection p in the norm ultrapower gives a ∗-homomorphism a↦pa into \(A_{𝒰}\). Its translates have orthogonal images and sum to the diagonal homomorphism. Apply Cu and then the natural map Cu(\(A_{𝒰}\))→Cu(A)\ensuremath{_{𝒰}} to obtain ρ. For a general unital coefficient the scaled Cu ultraproduct theorem places Cu(\(A_{𝒰}\)) inside the unscaled Cu ultrapower as an ideal. The proof does not identify it with the full unscaled ultrapower. \href{https://arxiv.org/abs/1905.03208}{Antoine, Perera and Thiel, Theorem 7.5}.
+
+For the trivial action the condition is equivalent to unique \textbar G\textbar-divisibility in Cu: the norm theorem gives the forward implication and division followed by Δ gives the reverse. In particular trivial and regular product actions on the \textbar G\textbar∞ UHF algebra have exactly the same splitting on the bare Cu level available. The former analytic action has infinite dimension and its analytic comparison is not onto. Thus the abstract condition captures a relationship between coinvariants and fixed points that survives forgetting the lift. For the free shift on a direct sum of \textbar G\textbar{} copies of any T, take coordinate compression and Δ. The component T may have noncompact elements and arbitrary order perforation.
+
+\subsection{A converse fails}\hypertarget{a-converse-fails}{}\label{a-converse-fails}
+
+A full-group norm isomorphism can hold without a splitting. Let G=C₆, L=ℤ{[}ζ₆{]} as an additive group, and let a generator act on L by multiplication by ζ₆. Use the positively ordered monoid M consisting of 0 and pairs (r,l) for positive rational r and l∈L. Addition is componentwise, and distinct elements are ordered precisely by strictly increasing r. Use its algebraic Cu completion, the countably generated interval completion of M with all original elements compact. Noncompact classes are precisely soft cuts of rank in (0,∞{]}, one for each cut: a non-eventually-constant increasing sequence has strictly cofinal ranks and its ideal contains all compact pairs of smaller rank. Extend the action to that completion.
+
+Because ζ₆−1 is a unit, each l=(g−1)v. For 0\textless s\textless r, decompose (r,l)=(r−s,−v)+(s,gv). In full coinvariants it equals (r,0). Thus the coequalizer is the rank monoid completion, as confirmed by its universal property. Compact full-group fixed classes have label zero, all soft cuts are fixed, and multiplying rank by six gives an isomorphism from the coequalizer onto the full fixed semigroup. On the order-two subgroup H the norm kills labels because g³=−1. The morphism of completions induced by reducing labels modulo 2L is H-invariant, so two compact labels distinct modulo 2L remain distinct in the H-coinvariants though their norms agree. A splitting for G would provide one for H by summing the conjugated compressions over representatives of \(H\backslash G\). It would imply order reflection for H, a contradiction. Thus a condition only on the full-group norm is strictly weaker.
+
+The strict analytic direction and the cutdown argument were compared with the product theorem and the explicit trivial UHF test. \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-ideal-and-fiber-tests-for-finite-rokhlin-dimension}{\emph{Ideal and fiber tests for finite Rokhlin dimension}} · \hyperref[result-strict-rokhlin-reconstruction-and-finite-color-comparison]{Strict Rokhlin reconstruction and finite color comparison}.
+
+\section{Regular simple outputs from projections and trace ranks}\hypertarget{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks}{}\label{result-exact-reconstruction-from-equivariant-projections-and-trace-ranks}
+
+Let G be finite, act on a simple separable unital infinite-dimensional stably finite nuclear algebra A of finite nuclear dimension, and suppose its ordinary Rokhlin dimension is finite. The crossed-product Cu is determined by the invariant trace simplex of A and the monoid of equivariant projections on stabilized regular matrices over A, together with their trace ranks. These data are necessary up to the natural isomorphism preserving the identified trace simplex, since they can be recovered as the compact classes and their functional values in the output. The coequalizer comparison is an isomorphism exactly when it gives a bijection from ordinary monoid coinvariants of V(A) to this equivariant projection monoid. This theorem allows noncommuting colors, arbitrary trace simplex and no UCT assumption.
+
+\subsection{Reconstruction}\hypertarget{reconstruction}{}\label{reconstruction}
+
+Write K=T(A)ᴳ and n=\textbar G\textbar. Finite ordinary dimension gives orthogonal translates within each color. If τ is a trace of B=A⋊G, g≠e and a∈A, apply τ along the central sequence towers to \(au_{g}\). Splitting 1 as the sum of the contractions f, each term has trace τ(\(f^{1/2}\)\(au_{g}\) \(f^{1/2}\))=0, by centrality and orthogonality of f and \(α_{g}\)(f) within its color. Using a subsequence or trace ultralimit makes the calculation exact. Thus restriction is a homeomorphism T(B)→K with inverse τ↦τ∘E. The same orthogonality contradicts implementation by a unitary for a nontrivial group element, proving pointwise outerness and hence simplicity of B. Nuclear dimension of B is finite by Hirshberg--Winter--Zacharias. The invariant trace is faithful, and B is infinite-dimensional. The simple finite nuclear dimension theorem gives Jiang--Su absorption. \href{https://arxiv.org/abs/1209.1618}{Hirshberg--Winter--Zacharias, Theorem 1.3} · \href{https://doi.org/10.1007/s00222-020-01013-1}{Nuclear dimension of simple \(C^{*}\)-algebras}.
+
+Use the regular copy of B as the fixed subalgebra of \(M_{G}\)(A) for the action α⊗Ad(right regular), and allow trivial matrix amplification. Take invariant projections modulo invariant Murray--von Neumann equivalence, with direct sum, to form P. This computes P from coefficient matrices and the action. A class p∈P has rank function \(r_{p}\)(τ)=(τ⊗Tr)(p)/n on K, since the normalized regular matrix trace is τ∘E on Fourier coefficients. The crossed unit corresponds to the identity in \(M_{G}\)(A). The semigroup is P disjoint union LAff₊₊(K), with zero in P. The second summand consists of strictly positive lower semicontinuous affine ranks, allowing infinity. Soft classes add and compare pointwise, p+f=\(r_{p}\)+f, p≤f iff \(r_{p}\)\textless f everywhere, and f≤p iff f≤\(r_{p}\) everywhere. Comparisons within P are its projection comparisons. This follows from the stabilized simple Jiang--Su-absorbing Cu formula of Elliott--Robert--Santiago. In particular, having equal ranks does not collapse two different projections. \href{https://arxiv.org/abs/0805.3122}{Elliott--Robert--Santiago, Corollary 6.8}.
+
+\subsection{The ordinary coinvariant calculation}\hypertarget{the-ordinary-coinvariant-calculation}{}\label{the-ordinary-coinvariant-calculation}
+
+Let M be the commutative monoid quotient of V(A) by identifications p∼gp, without groupifying. The abstract coequalizer has the same description as above with M replacing P. On M the order is equality or strict inequality of ranks everywhere on K. This abstract calculation only requires the simple compact/soft Cu description for A, and holds for any finite action on such an A. In the crossed-product theorem the comparison maps M→P by coefficient inclusion, and acts identically on the soft part. In P as well, strict comparison and trace faithfulness imply that distinct comparable projections have strictly different ranks everywhere and conversely. Thus the stated compact bijection is necessary and sufficient.
+
+Here are details for the abstract formula. Let \(P_{G}\):T(A)→K be orbit averaging. In the proposed model an increasing sequence eventually constant at a compact has that supremum. Every other increasing sequence has soft supremum equal to the pointwise supremum of its ranks: each compact term is eventually strictly exceeded in rank or is an eventual constant. Continuous compact rank functions and compactness of K show that an element of M is indeed compact, by covering K with the open sets where successive ranks exceed its rank if the supremum is soft. Soft f is approximated by strictly increasing continuous finite positive affine functions, cofinal below f; equivalently it is the supremum of such a sequence, and compact containment below f can be tested by a continuous affine upper bound strictly below f.~The same compact-cover argument verifies this test for arbitrary mixed sequences. Extending by f∘\(P_{G}\) and restricting continuous approximations from T(A) supplies the required approximants. These formulas verify compatibility of addition with suprema and compact containment.
+
+The Cu map from S=Cu(A) uses the orbit class on projections and restriction of soft functions to K. It preserves the compact-containment and supremum formulas just given (a strictly increasing sequence of projection ranks has strictly increasing restricted ranks). An inverse from the model to Q sends an element of M represented by p to q(p), and sends soft f to q(f∘\(P_{G}\)). For any soft h on T(A), q(h)=q((h\textbar K)∘\(P_{G}\)), by writing h as n copies of h/n and taking one translate of each. This proves the addition formula. If f≤\(r_{p}\), orbit averaging gives q(f∘\(P_{G}\))≤q(\(r_{p}\)∘\(P_{G}\))≤q(p). If \(r_{p}\)\textless f, compactness provides a uniform positive gap, so insert the raw projection rank plus a small positive constant as a soft intermediate. For strict compact-to-compact comparison insert their midpoint on K. Supremum preservation for a soft supremum follows by taking continuous affine lower approximants with strict gaps and covering K by the open sets on which ranks of the sequence exceed each lower approximant. The two maps now fix generators and their increasing suprema. A monoid coequalizer here can retain distinctions lost under groupification. Results for weak tracial Rokhlin actions include a related fixed-point description of the purely positive part. \href{https://arxiv.org/abs/1908.06343}{Asadi-Vasfi, Golestani and Phillips}.
+
+\subsection{Exactly how much gluing survives in the cyclic example}\hypertarget{exactly-how-much-gluing-survives-in-the-cyclic-example}{}\label{exactly-how-much-gluing-survives-in-the-cyclic-example}
+
+For the Section \ref{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one} simple uniquely tracial examples of \(C_{N}\), choose a prime q≡1 mod N and put a=(q−1)/N. Use one variable copy and a full cycles of N sampled evaluations, with the same winding k on each wrap. Then the compact crossed group has transition (r,c)↦(qr,c+akr). In coordinates x=r/qʲ and y=Nc−kr at stage j its ordered limit is \(E_{k}\)=\{(x,y)∈ℤ{[}1/q{]}⊕ℤ : y≡−kx mod N\}, with positive cone x\textgreater0 and zero. This is surjective onto the stated lattice by representing x at a large stage and solving the displayed congruence for c.~Simplicity and unique trace follow from the same dense evaluations and trace contraction as Section \ref{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one}, or from finite ordinary dimension and the coefficient simplex. The full averaging corners are AH of bounded dimension with growing ranks. They have stable rank one and real rank zero (equivalently, use Jiang--Su absorption and dense projection trace range). Thus Cu is the algebraic completion of the positive cone.
+
+An order isomorphism preserves the infinitesimals 0⊕Nℤ and extends rationally as (x,y)↦(qʲx,tx±y), with integer j. Integrality on (N/qˡ,0) for all l forces t=0. Since q≡1 mod N, the congruences are preserved exactly when k′≡±k mod N. Either sign is realized on the whole cone and its Cu completion. Consequently one fixed marked Cu action with the same two dimensions, both one, has exactly ⌊N/2⌋+1 unmarked outputs in this family. This sharpens the divisor bound in Section \ref{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one} and shows, for example, that k=1 and k=2 at N=5 are distinguishable.
+
+If the coefficient inclusion is marked, all N values are distinct. Over the degree-N horizontal torus cover π the clutched \(E_{j}\) has c₁=kqʲ and rank Nqʲ, by the determinant recursion. The marked trivialization of End(π∗\(E_{j}\)) identifies π∗\(E_{j}\) with a trivial rank-Nqʲ bundle tensored with a line of c₁=k. Thus a coefficient bundle of rank r and Chern class c transfers to rank Nr and Chern class c+kr: π∗\(π_{*}\)W is the sum of the translates of W, and π∗ multiplies H² by N. The coefficient K₀ map in limit coordinates is (x,c)↦(Nx,Nc), and the crossed unit is (N²,0). The sign changes above preserve the unit. Fixing the source inclusion fixes both (N,0) and (0,N), forcing the positive sign and no trace rescaling. The distinction between unmarked, unit-marked and inclusion-marked outputs is consequently exact here.
+
+The cyclic-family calculation uses the congruences, rational extension and converse described above. \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-quantitative-transfer-and-sharp-denominators-for-commuting-towers}{\emph{Quantitative transfer and sharp denominators for commuting towers}} · \hyperref[result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one]{Sharp failure of crossed product recovery at Rokhlin dimension one}.
+
+\section{Why two commuting colors do not suffice}\hypertarget{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one}{}\label{result-sharp-failure-of-crossed-product-recovery-at-rokhlin-dimension-one}
+
+Strict finite-group Rokhlin actions admit bare-Cu crossed-product reconstruction by Section \ref{result-strict-rokhlin-reconstruction-and-finite-color-comparison}. Already at commuting Rokhlin dimension exactly one, it fails for actions on the same simple unital separable nuclear uniquely tracial AH algebra. Both actions also have ordinary dimension one. The difference is visible on unscaled crossed-product Cu. More generally the construction below gives at least as many distinct unscaled crossed-product Cu-semigroups as there are divisors of N, for the cyclic group of order N, with one fixed coefficient algebra and one fixed induced Cu action. Induction gives sharpness of the dimension bound for every nontrivial finite group.
+
+\subsection{One algebra and several actions}\hypertarget{one-algebra-and-several-actions}{}\label{one-algebra-and-several-actions}
+
+Fix N≥2, q=N+1 and ζ=exp(2πi/N). Set dₙ=Nqⁿ and Aₙ=C(𝕋ₓ×\(𝕋_{z}\),\(M_{dₙ}\)). Write s(x,z)=(ζx,z). Pick points vₙ=(xₙ,zₙ) such that every tail is dense in the torus. The unital injection Aₙ→Aₙ₊₁ sends f to the block diagonal consisting of f(x,z), followed by f(sʲvₙ) for j=0,\ldots,N−1 in that order. Let A be the limit. A nonzero positive element from a stage remains nonzero on an open set in its identity block. Some later evaluation vₙ lands there and gives a nonzero constant block in every target fiber. Such a matrix function generates the whole stage as an ideal. This is the usual simplicity criterion for injective homogeneous limits (apply a small positive cutdown to detect a nonzero limit ideal). The normalized restriction of a stage trace identified with a probability measure is the sum of the later measure divided by q and the N point masses at sʲvₙ each divided by q. Iteration contracts the dependence on the terminal probability measure by q⁻ˡ. Compatible traces exist by compactness, hence A has a unique tracial state. Nuclearity and separability follow from the stages.
+
+For m=0,\ldots,N−1 let U(z) be the cyclic shift on ℂᴺ with wrap coefficient z and put b₀(z)=U(z)\ensuremath{^{m}}. Given bₙ with bₙ(z)\ensuremath{^{N}}=\(z^{m1}\), put bₙ₊₁(z)=bₙ(z) on the first block. On the N evaluation blocks it sends eⱼ⊗ξ to eⱼ₊₁⊗bₙ(zₙ)ξ, multiplying the wrap from N−1 to 0 by (z/zₙ)\ensuremath{^{m}}. Its Nth power is \(z^{m}\) on every block. Define the generator of the stage action by f↦Ad(bₙ(z))(f(s⁻¹(x,z))). The target evaluation block j selects the previous source block j−1; scalar wrap factors disappear under conjugation. Thus the embeddings are equivariant and give a genuine limit action αᵐ. Changing m changes each stage automorphism only by a multiplier-inner factor, so corresponding Cu maps are equal at all stages and hence in the limit. The entire coefficient algebra and its marked unit are fixed.
+
+\subsection{Both dimensions are exactly one}\hypertarget{both-dimensions-are-exactly-one}{}\label{both-dimensions-are-exactly-one}
+
+At every stage the central functions of x contain commuting two-color towers from the free degree-N circle cover. Two open arcs in the quotient trivialize that cover; use the translated partition of unity. Their lifts in later stages commute with the chosen source stage and retain the exact tower relations. Density gives the upper bound one for both conventions. On K₀(Aₙ) the base rotation is homotopic to the identity and matrix conjugation acts trivially, hence every αᵐ fixes limit K₀. Take the initial constant rank-one projection p.~Each translate is unitarily equivalent to p using the corresponding initial-stage implementer. If strict towers exist, choose exactly equivariant projections \(e_{g}\) approximately commuting with p and those finitely many unitaries. Pinching p by the \(e_{g}\) and cutting at 1/2 give orthogonal projection classes summing to {[}p{]}. Translating any compression gives, up to unitary conjugacy and a norm perturbation tending to zero, the corresponding other compression. Their K₀ classes agree since the action is the identity there. Thus {[}p{]} is N-divisible. Stage rank gives a homomorphism K₀(A)→ℤ{[}1/q{]} by r↦r/qⁿ, and {[}p{]} maps to 1. Since gcd(N,q)=1, this is impossible. This tests a rank-one stage projection; the unit would give a weaker test.
+
+\subsection{Computation of the crossed products}\hypertarget{computation-of-the-crossed-products}{}\label{computation-of-the-crossed-products}
+
+The group acts freely on the spectrum of each stage. Its averaging projection is full in the crossed product (over each trivializing open it is a full matrix corner), and the averaging projections are compatible under all connecting maps. Thus the ordered K₀ of the crossed limit is the inductive limit of the ordered K₀ of the stage fixed algebras. At level n cut the quotient torus along its horizontal circle and select a sheet on the resulting cylinder. The fixed matrix bundle is End(Eₙ) for the rank-dₙ vector bundle clutched by bₙ(z). Reversing the cut orientation reverses all the signs of the Chern coordinates; fix the orientation where det U(z) has winding one. The K₀ coordinates of a projection are the rank r and first Chern number c of its range subbundle in an amplification of Eₙ. On a 2-dimensional torus every positive rank and every integral first Chern number occur after stabilization, and stable equivalence is determined by those two numbers. This gives the cone \{(r,c):r\textgreater0\}∪\{(0,0)\}.
+
+Consider an input bundle W represented by such a projection. Its identity block retains W. The remaining N blocks are the fixed r-dimensional spaces at the orbit sample. Along the horizontal cut their clutch is the cyclic permutation with fixed unitary identifications induced by bₙ(zₙ), except that the wrap on r dimensions has scalar factor (z/zₙ)\ensuremath{^{m}}. Hence its determinant has winding mr, independently of the sample and of the choice of bases in the evaluated spaces. The connecting map is (r,c)↦(qr,c+mr). This computation in the compatible averaging corners does not assume the connecting maps preserve the quotient base coordinate.
+
+\subsection{An invariant of the unscaled ordered limit}\hypertarget{an-invariant-of-the-unscaled-ordered-limit}{}\label{an-invariant-of-the-unscaled-ordered-limit}
+
+Write \(D_{m}\) for this group limit and R({[}(r,c),n{]})=r/qⁿ. The positive cone contains precisely 0 and the elements with strictly positive R. The subgroup of infinitesimals, equivalently the kernel of the unique ray of positive real homomorphisms, is ker R≅ℤ. This description makes it intrinsic to the unscaled order. Set J=⋂\ensuremath{_{j≥0}}qʲ\(D_{m}\), an intrinsic subgroup of the abstract group. The integer h({[}(r,c),n{]})=Nc−mr is well defined and constant under stage maps. Every element of J has h divisible by arbitrarily high powers of q and thus has h=0. Conversely if h=0, the stage vector (r,c) satisfies (qr,c+mr)=q(r,c). Taking the same vector at successive later stages divides its class by every power of q. Hence J=ker h. The image of J in \(D_{m}\)/Inf≅ℤ{[}1/q{]} is exactly (N/gcd(N,m))ℤ{[}1/q{]}. Consequently the index of this image is N/gcd(N,m). This integer is unchanged by any ordered-group isomorphism, even one that rescales R. It attains each divisor of N. All crossed products are stably finite, as their compatible full corners are unital limits of homogeneous algebras with faithful traces (the fixed limit is a subalgebra of A). Their compact Cu classes are the stabilized projection monoid. Thus distinct indices force different unscaled Cuntz semigroups. The abstract abelian groups alone need not differ. \href{https://arxiv.org/abs/0811.0958}{Brown and Ciuperca on compact Cu classes}.
+
+For N=2 the maps are (3r,c) and (3r,c+r). In the second case a group section of R would give integers cₙ with 3cₙ₊₁=cₙ+1, so 2c₀−1 would be divisible by all powers of three. In the first case c=0 gives a section. This supplies a direct second check on unscaled ordered-group separation.
+
+\subsection{Scope of the sharp boundary}\hypertarget{scope-of-the-sharp-boundary}{}\label{scope-of-the-sharp-boundary}
+
+For any nontrivial finite G choose a nontrivial cyclic subgroup H and induce two of the preceding systems. The induced coefficient algebras, written with coset representatives, are finite direct sums of the same algebra. Corresponding G maps permute summands by the same permutations and apply identical H maps on Cu. Their crossed products are matrix amplifications of the respective H crossed products by finite Green imprimitivity. They remain distinct in unscaled Cu. A two-color H tower induces a two-color G tower by extending the labels by zero and transporting to cosets. A strict G tower restricts to H (group labels by left H-orbits) and then compresses to the eH summand, which would be strict there. Thus both dimensions are one. For cyclic groups the displayed example has simple coefficient algebra; induction for a proper subgroup yields a G-simple coefficient algebra with several ordinary ideals.
+
+This proves the sharp universal threshold among the bounds \(dim_{R}\)okᶜ≤d for determining crossed-product Cu from the marked bare action: d=0 always works by Section \ref{result-strict-rokhlin-reconstruction-and-finite-color-comparison}, and a common exact value d=1 already permits different unscaled outputs. The stronger positive threshold for fixed continuous-trace coefficients is different. If a free principal action admits sections over two open sets and two lifts differ by multiplier-inner factors for every group element, the two descended bundle algebras are Morita equivalent over the quotient. On each chart identify the descended fibers using its section. On the overlap there is one locally constant deck transition g; glue the identity bimodules from the two charts by ξ↦\(w_{g}\)\(α_{g}\)(ξ) if the second lift is Ad(\(w_{g}\))\(α_{g}\). This respects both inner products and both actions. There is no third distinct chart imposing a cocycle condition. This applies to equal marked Cu actions on a fixed stable continuous-trace algebra over a finite CW spectrum by \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-realization-and-ambiguity-of-marked-cu-actions}{\emph{Realization and ambiguity of marked Cu actions}}. \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-free-cyclic-actions-with-different-crossed-products}{\emph{Free cyclic actions with different crossed products}} already gives a counterexample at dimension two for that class. The Morita assertion is unscaled; for finite matrix-bundle coefficients the crossed-product unit may distinguish descents even with two charts.
+
+A second proof began with a nonsimple mapping torus and was checked before the dense-evaluation construction above, where ordinary simplicity and unique trace are verified directly. The historical UHF dimension-one examples have infinite commuting dimension, so they do not establish this threshold. \hyperref[result-strict-rokhlin-reconstruction-and-finite-color-comparison]{Strict Rokhlin reconstruction and finite color comparison} · \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-realization-and-ambiguity-of-marked-cu-actions}{Marked continuous-trace lifts} · \href{../../supplements/dynamics-towers-and-coinvariants/main.pdf\#nameddest=result-spectrum-and-rokhlin-dimension-for-continuous-trace-algebras}{\emph{Spectrum and Rokhlin dimension for continuous trace algebras}}.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Eusebio Gardella and Luis Santiago, \emph{Equivariant $*$-homomorphisms, Rokhlin constraints and equivariant UHF-absorption}, J. Funct. Anal. 270 (2016), no. 7, 2543--2590; cited version arXiv:1501.05560v2. \url{https://arxiv.org/abs/1501.05560v2}.
+
+\bibitem{input2} Joan Bosa, Francesc Perera, Jianchao Wu, and Joachim Zacharias, \emph{The dynamical Cuntz semigroup and ideal-free quotients of Cuntz semigroups}, Linear Algebra Appl. 725 (2025), 248--308. \url{https://doi.org/10.1016/j.laa.2025.07.006}.
+
+\bibitem{input3} Eusebio Gardella and Luis Santiago, \emph{Equivariant $*$-homomorphisms, Rokhlin constraints and equivariant UHF-absorption}, J. Funct. Anal. 270 (2016), no. 7, 2543--2590; cited version arXiv:1501.05560v2. \url{https://arxiv.org/abs/1501.05560v2}.
+
+\bibitem{input4} Joan Bosa, Francesc Perera, Jianchao Wu, and Joachim Zacharias, \emph{The dynamical Cuntz semigroup and ideal-free quotients of Cuntz semigroups}, arXiv:2409.16274v1 (2024). \url{https://arxiv.org/abs/2409.16274v1}.
+
+\bibitem{input5} Jesper Mygind, \emph{Classification of certain simple $C^*$-algebras with torsion in $K_1$}, arXiv:math/0006033v1 (2000). \url{https://arxiv.org/abs/math/0006033v1}.
+
+\bibitem{input6} George A. Elliott, Leonel Robert, and Luis Santiago, \emph{The cone of lower semicontinuous traces on a $C^*$-algebra}, arXiv:0805.3122v2 (2008). \url{https://arxiv.org/abs/0805.3122v2}.
+
+\bibitem{input7} Astrid an Huef and Iain Raeburn, \emph{Regularity of induced representations and a theorem of Quigg and Spielberg}, arXiv:math/0009249v2 (2000). \url{https://arxiv.org/abs/math/0009249v2}.
+
+\bibitem{input8} R. J. Archbold and J. S. Spielberg, \emph{Topologically free actions and ideals in discrete $C^*$-dynamical systems}, Proc. Edinburgh Math. Soc. 37 (1994), 119--124. \url{https://doi.org/10.1017/S0013091500018733}.
+
+\bibitem{input9} Nathanial P. Brown and Alin Ciuperca, \emph{Isomorphism of Hilbert modules over stably finite $C^*$-algebras}, arXiv:0811.0958v1 (2008). \url{https://arxiv.org/abs/0811.0958v1}.
+
+\bibitem{input10} Eusebio Gardella and Francesc Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surv. Math. Sci. 13 (2026), 133--214. \url{https://doi.org/10.4171/EMSS/84}.
+
+\bibitem{input11} Ramon Antoine, Francesc Perera, and Hannes Thiel, \emph{Cuntz semigroups of ultraproduct $C^*$-algebras}, arXiv:1905.03208v2 (2019). \url{https://arxiv.org/abs/1905.03208v2}.
+
+\bibitem{input12} Ilan Hirshberg, Wilhelm Winter, and Joachim Zacharias, \emph{Rokhlin dimension and $C^*$-dynamics}, arXiv:1209.1618v2 (2012). \url{https://arxiv.org/abs/1209.1618v2}.
+
+\bibitem{input13} Jorge Castillejos, Samuel Evington, Aaron Tikuisis, Stuart White, and Wilhelm Winter, \emph{Nuclear dimension of simple $C^*$-algebras}, Invent. Math. 224 (2021), 245--290. \url{https://doi.org/10.1007/s00222-020-01013-1}.
+
+\bibitem{input14} M. Ali Asadi-Vasfi, Nasser Golestani, and N. Christopher Phillips, \emph{The Cuntz semigroup and the radius of comparison of the crossed product by a finite group}, arXiv:1908.06343v1 (2019). \url{https://arxiv.org/abs/1908.06343v1}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Central trace-null sequences with persistent Cuntz obstructions},pdfsubject={Grassmannian bundles and quantitative failure of property (SI) in Toms cube systems}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\triv}{\mathbf 1}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\operatorname{id}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Central trace-null sequences with persistent Cuntz obstructions\\
+\large Grassmannian bundles in Toms cube systems}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+We construct norm-central positive contractions of uniformly vanishing
+dimension function in simple diagonal AH algebras built from cubes, whose
+fixed spectral cutoffs fail Cuntz comparison with norm-central projections
+of a fixed positive limiting trace.  A Grassmannian tautological bundle,
+repeated through independent coordinate maps, gives the obstruction.  Its
+inverse top Chern class remains nonzero even though the normalized ranks
+of the positive contractions tend to zero.  The construction gives an
+explicit quantitative failure of property~(SI): the two required
+intertwining errors cannot both be smaller than $1/8$.  These algebras
+nevertheless have uniform property~$\Gamma$ by a theorem of Vaccaro.
+The complementary contractions have dimension functions converging
+uniformly to one, even after fixed spectral cutoffs, while retaining a
+positive scalar-projection packing deficit.  Thus neither tracial
+central-sequence estimates nor nearly constant normalized rank supplies
+the missing norm comparison.  The result does not compute the covering
+dimension of the full Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{The system and the conclusion}
+
+We use the cube diagonal systems of Toms~\hyperref[ref:Toms]{[Toms]}, Section~3,
+with multiplicities specified as follows.  Choose positive integers
+$n_i$ for $i\ge2$, and set
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{h=2}^i n_h,\qquad
+ Q_i=\prod_{h=2}^i(n_h+h),\qquad r_i=4Q_i.
+\]
+Let
+\[
+ X_i=[0,1]^{6C_i},\qquad A_i=M_{r_i}(C(X_i)).
+\]
+Identify $X_i=X_{i-1}^{n_i}$.  The unital connecting map
+$\phi_{i-1,i}\colon A_{i-1}\to A_i$ is diagonal, with the $n_i$
+independent coordinate projections, each occurring once, and $i$ point
+evaluations.  Assume the evaluation points have been chosen so that
+\[
+ A=\varinjlim(A_i,\phi_{i,i+1})
+\]
+is simple, and assume
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ \theta:=\lim_{i\to\infty}\frac{C_i}{Q_i}>0.
+\end{equation}
+These requirements can be met simultaneously; see Toms' construction.
+The conclusion below applies to every such system.  We write
+\begin{equation}\hypertarget{eq:R}{}\label{eq:R}
+ R:=\lim_{i\to\infty}\frac{3C_i}{r_i}
+   =\frac{3\theta}{4}\in(0,3/4].
+\end{equation}
+Here $R$ is the displayed dimension-to-rank parameter; its identification
+with other regularity invariants is not needed in this paper.
+
+For $i<j$, let
+\begin{equation}\hypertarget{eq:tail}{}\label{eq:tail}
+ c_{i,j}=\frac{C_j}{C_i},\qquad
+ M_{i,j}=\frac{r_j}{r_i},\qquad
+ \eta_{i,j}=\frac{c_{i,j}}{M_{i,j}},\qquad
+ \eta_i=\lim_{j\to\infty}\eta_{i,j}.
+\end{equation}
+Thus $\phi_{i,j}$ has $M_{i,j}$ diagonal blocks of size $r_i$, of
+which exactly $c_{i,j}$ are independent coordinate projections.
+Every other block is a point evaluation.  Equation~\eqref{eq:theta}
+gives
+\begin{equation}\hypertarget{eq:eta}{}\label{eq:eta}
+ \eta_i=\frac{\theta Q_i}{C_i}>0,\qquad
+ \eta_i\longrightarrow1,\qquad
+ \eta_i=\eta_{i,j}\eta_j.
+\end{equation}
+For each fixed $i$, both $c_{i,j}$ and $M_{i,j}$ tend to infinity.
+Indeed, convergence of the product in~\eqref{eq:theta} to a positive
+number forces $n_j/(n_j+j)\to1$.
+
+For a trace $\tau\in T(A)$ and $a\in A_+$, write
+$d_\tau(a)=\lim_{n\to\infty}\tau(a^{1/n})$.
+A bounded sequence $(a_i)$ is \emph{norm-central} if
+$\|[a_i,a]\|\to0$ for every $a\in A$.
+The order $a\precsim b$ means Cuntz subequivalence; the standard
+inductive-limit and norm-perturbation facts we use are recorded in
+\hyperref[ref:CEI]{[CEI]} and \hyperref[ref:GP]{[GP]}.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every real number $q$ with $0<q<R/2$, there exist norm-central
+sequences $(e_i)$ and $(f_i)$ in $A$ such that $e_i$ is a positive
+contraction of norm one, $f_i$ is a projection, and
+\begin{equation}\hypertarget{eq:traces}{}\label{eq:traces}
+ \sup_{\tau\in T(A)}d_\tau(e_i)\longrightarrow0,
+ \qquad
+ \tau(f_i)=q_i\longrightarrow q
+ \quad\text{uniformly for }\tau\in T(A).
+\end{equation}
+For all sufficiently large $i$,
+\begin{equation}\hypertarget{eq:noncomparison}{}\label{eq:noncomparison}
+ (e_i-\tfrac12)_+\not\precsim f_i.
+\end{equation}
+More quantitatively, for all sufficiently large $i$ and every $s\in A$,
+\begin{equation}\hypertarget{eq:error}{}\label{eq:error}
+ \max\big\{\|s^*s-e_i\|,\ \|(1-f_i)s\|\big\}\ge\tfrac18.
+\end{equation}
+Consequently $A$ fails property~\textup{(SI)}, although it has uniform
+property~$\Gamma$.
+\end{theorem}
+
+The uniform property~$\Gamma$ assertion is an application of Vaccaro's
+Corollary~4.1 in~\hyperref[ref:Vaccaro]{[Vaccaro]}: every simple nonelementary diagonal AH
+algebra has that property.  Our algebra is a simple infinite-dimensional
+diagonal AH algebra, so it satisfies those precise hypotheses.  The rest
+of the theorem is proved directly below.  In particular, the obstruction
+does not depend on treating the projections $(f_i)$ as witnesses for
+uniform property~$\Gamma$.
+
+\section{A Grassmannian complement obstruction}
+
+We first record the integral Chern calculation.  For a complex vector
+bundle $V$, write $c(V)=1+c_1(V)+c_2(V)+\cdots$ for its total Chern class.
+
+\begin{lemma}\hypertarget{lem:chern}{}\label{lem:chern}
+Let $1\le k<c$, let
+\[
+ Y=\Gr(k,\C^c),\qquad D=k(c-k),
+\]
+and let $E\subseteq\triv^c$ and $Q=\triv^c/E$ be the tautological
+and quotient bundles.  For every integer $m\ge k$,
+\begin{equation}\hypertarget{eq:chern}{}\label{eq:chern}
+ \big\langle c_D(Q^{\oplus m}),[Y]\big\rangle
+ \ge \binom{m}{k}>0.
+\end{equation}
+In particular, the degree-$D$ part of $c(E^{\oplus m})^{-1}$ is nonzero.
+\end{lemma}
+
+\begin{proof}
+Put $l=c-k$.  The class $c_a(Q)$ is the special Schubert class
+corresponding to a row of $a$ boxes.  Schubert classes are indexed by
+partitions inside the $k$-by-$l$ rectangle, and the Pieri rule for
+multiplication by a special Schubert class has nonnegative coefficients.
+These facts, with the convention for the quotient bundle used here,
+are stated in Buch~\hyperref[ref:Buch]{[Buch]}, Section~3.4, Theorem~3.9 and
+Exercise~3.10.
+
+Successively adding a horizontal strip of $l$ boxes inside this rectangle
+forces the next full row.  Hence
+\[
+ c_l(Q)^k=[\mathrm{point}].
+\]
+In the degree-$D$ component of $c(Q)^m$, choosing $c_l(Q)$ from exactly
+$k$ of the $m$ factors and the constant term from the others contributes
+$\binom{m}{k}[\mathrm{point}]$.  Every other contribution has a
+nonnegative coefficient in the Schubert basis by repeated use of Pieri.
+This proves~\eqref{eq:chern}.  Finally $c(E)c(Q)=1$, because
+$E\oplus Q\cong\triv^c$ after choosing a Hermitian metric.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:product}{}\label{rem:product}
+For every positive integer $s$, the exterior product
+\[
+ \prod_{v=1}^s\pi_v^*c_D(Q^{\oplus m})
+ \in H^{2Ds}(Y^s;\Z)
+\]
+is nonzero.  Its evaluation on the product fundamental class is the
+positive $s$th power of the integer in~\eqref{eq:chern}.
+Thus a bundle with total Chern class
+$\prod_v\pi_v^*c(Q)^m$ has rank at least $Ds$.
+\end{remark}
+
+\section{Nearly central fields of very small normalized rank}
+
+Fix $q$ as in Theorem~\ref{thm:main} and choose
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ 0<q<\kappa<R/2.
+\end{equation}
+At an old stage $i$, put
+\[
+ m=r_i,\qquad k=k_i=\lfloor\kappa r_i\rfloor.
+\]
+After discarding finitely many initial stages, $1\le k\le m$.
+Choose a much later stage $j=j(i)$ with
+$c=c_{i,j}>k$, and set $D=k(c-k)$.
+The complex Grassmannian $Y=\Gr(k,\C^c)$ is a compact smooth manifold
+of real dimension $2D$.  The smooth Whitney embedding theorem
+\hyperref[ref:Whitney]{[Whitney]} embeds it in $\R^{4D}$.  It therefore embeds in any
+prescribed open ball in the interior of $X_j$, since
+\begin{equation}\hypertarget{eq:budget}{}\label{eq:budget}
+ 4D<4kc\le4\kappa r_i c<6C_i c=6C_j=\dim X_j.
+\end{equation}
+The last strict inequality follows from
+$\kappa<R/2\le(3C_i/r_i)/2$.
+
+Choose finite subsets $F_i\subseteq A_i$ whose images form an increasing
+dense exhaustion of $A$.  More explicitly, it is enough to enumerate a
+dense subset of the algebraic inductive limit and include its first
+$i$ elements, transported to stage $i$, in $F_i$; harmless reindexing
+or enlarging $F_i$ achieves this.  Choose an interior point $x_i\in X_i$
+and an open neighborhood $V_i$ of $x_i$ such that
+\begin{equation}\hypertarget{eq:variation}{}\label{eq:variation}
+ \|a(x)-a(x_i)\|<1/i\qquad(a\in F_i,\ x\in V_i).
+\end{equation}
+
+After reordering the diagonal blocks, the pure-coordinate part of
+$\phi_{i,j}(a)$ is
+\[
+ \operatorname{diag}\big(a(\pi_1(x)),\ldots,a(\pi_c(x))\big).
+\]
+We identify its ambient matrix algebra with $M_m\otimes M_c$ so that
+the constant block field is $a(x_i)\otimes1_c$.
+The region where all $\pi_v(x)$ lie in $V_i$ is $V_i^c$ and contains
+an open ball.  Embed $Y$ in such a ball by~\eqref{eq:budget}.
+Choose a tubular neighborhood $U$ of this embedded manifold contained
+in the ball and a tubular retraction $\rho\colon U\to Y$.
+Let $p_E\in M_c(C(Y))$ be the tautological projection, and choose
+$h\in C(X_j,[0,1])$ supported compactly inside $U$, with $h=1$ on $Y$.
+
+Define $e_{i,j}\in A_j$ by
+\begin{equation}\hypertarget{eq:field}{}\label{eq:field}
+ e_{i,j}(x)=h(x)\big(1_m\otimes p_E(\rho(x))\big)
+\end{equation}
+on the pure-coordinate block space when $x\in U$, and by zero on all
+other block spaces and outside $U$.  The compact support of $h$ makes
+this extension continuous.  The element is a positive contraction of
+norm one, and every fiber has rank at most $mk$.
+
+On the support of $e_{i,j}$, equation~\eqref{eq:variation} shows that
+the pure-coordinate part of $\phi_{i,j}(a)$ differs by less than $1/i$
+in norm from $a(x_i)\otimes1_c$, which commutes with $e_{i,j}$.
+The remaining diagonal blocks commute with zero.  Therefore
+\begin{equation}\hypertarget{eq:central}{}\label{eq:central}
+ \|[e_{i,j},\phi_{i,j}(a)]\|\le2/i\qquad(a\in F_i).
+\end{equation}
+
+Let $e_i$ be the image of $e_{i,j(i)}$ in $A$.  The connecting maps
+are injective, so $\|e_i\|=1$.  Every tracial state on $A_j$ is an
+integral of normalized matrix trace against a probability measure on
+$X_j$.  Consequently, for every $\tau\in T(A)$,
+\begin{equation}\hypertarget{eq:smallrank}{}\label{eq:smallrank}
+ d_\tau(e_i)\le \frac{mk}{r_j}
+       =\frac{k\eta_{i,j}}{c_{i,j}}.
+\end{equation}
+We choose $j(i)$ so large that $mk/r_j<1/i$ and
+$k_i/c_{i,j(i)}<1/i$.  This is possible by the growth recorded after
+\eqref{eq:eta}.  Equation~\eqref{eq:central} and the dense exhaustion
+make $(e_i)$ norm-central, while~\eqref{eq:smallrank} proves the first
+assertion in~\eqref{eq:traces}.
+
+\section{The obstruction survives every tail}
+
+Put $u=[1_A]$ and
+\[
+ G=\bigcup_i r_i^{-1}\Z.
+\]
+For $t\in G_+$, the notation $tu$ denotes the class of a constant
+projection of normalized rank $t$, represented at a sufficiently late
+stage and in a matrix amplification if necessary.  This notation is
+consistent because the connecting maps send constant projections to
+constant projections of the same normalized rank.
+
+\begin{proposition}\hypertarget{prop:cost}{}\label{prop:cost}
+For the element $e_i$ constructed at stages $i<j=j(i)$, set
+\begin{equation}\hypertarget{eq:b}{}\label{eq:b}
+ b_i=\eta_j\frac{D}{r_j}
+     =\eta_i\frac{k_i}{r_i}
+        \left(1-\frac{k_i}{c_{i,j}}\right).
+\end{equation}
+For every $0<\varepsilon<1$ and every $t\in G_+$,
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ [(e_i-\varepsilon)_+]\le tu\quad\Longrightarrow\quad t\ge b_i.
+\end{equation}
+Moreover $b_i\to\kappa$ as $i\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Suppose the comparison on the left of~\eqref{eq:cost} holds.  Choose
+$\varepsilon'$ with $\varepsilon<\varepsilon'<1$.  The standard
+finite-stage lifting property of Cuntz comparison in an inductive
+limit gives, at some stage $l\ge j$, comparison of the image of
+$(e_{i,j}-\varepsilon')_+$ with a constant projection of rank $tr_l$.
+The comparison then holds at every later stage as well.  One can
+obtain this directly by approximating a Cuntz comparison implementer
+at a finite stage and applying the norm-perturbation lemma; see
+\hyperref[ref:CEI]{[CEI]} and \hyperref[ref:GP]{[GP]}.
+
+At any such stage $l$, restrict to the product core
+\[
+ Y^{c_{j,l}}\subseteq X_j^{c_{j,l}}=X_l.
+\]
+On this core, the coordinate summands of the source have support bundle
+\[
+ \bigoplus_{v=1}^{c_{j,l}}\pi_v^*(E^{\oplus m}).
+\]
+The point-evaluation summands add a trivial bundle.  The source support
+is a continuous projection: on coordinate summands its positive
+eigenvalue is $1-\varepsilon'$, while all remaining positive eigenvalues
+are drawn from finitely many constant matrices.  Thus there is a uniform
+gap above zero on this restricted compact space.
+
+The restricted positive source is Cuntz equivalent to its support
+projection.  Comparison with the constant target projection therefore
+gives an actual vector bundle embedding.  If $F$ is the complement,
+triviality of the point-evaluation summands and of the target gives
+\[
+ c(F)=\prod_{v=1}^{c_{j,l}}\pi_v^*c(E)^{-m}
+     =\prod_{v=1}^{c_{j,l}}\pi_v^*c(Q)^m.
+\]
+By Lemma~\ref{lem:chern} and Remark~\ref{rem:product}, the component
+with Chern index $Dc_{j,l}$ is nonzero.  Hence
+\[
+ \rank F\ge Dc_{j,l},\qquad tr_l\ge Dc_{j,l}.
+\]
+In the second inequality we discarded the nonnegative rank of the
+entire source.  In particular, this estimate requires no matching of
+point-evaluation ranks or of their behavior under spectral cutoffs.
+Since the comparison persists along the tail,
+\[
+ t\ge\lim_{l\to\infty}\frac{Dc_{j,l}}{r_l}
+   =\eta_j\frac{D}{r_j}=b_i.
+\]
+This proves~\eqref{eq:cost}.  Substituting $D=k_i(c_{i,j}-k_i)$ and
+using~\eqref{eq:eta} gives the second expression in~\eqref{eq:b}.
+Now $\eta_i\to1$, $k_i/r_i\to\kappa$, and
+$k_i/c_{i,j(i)}\to0$, so $b_i\to\kappa$.
+\end{proof}
+
+\section{A central projection target and property \texorpdfstring{(SI)}{(SI)}}
+
+At the same stage $j=j(i)$, all $M_{i,j}$ blocks of $\phi_{i,j}(A_i)$
+have size $m=r_i$.  Let $f_{i,j}$ be the constant projection which is
+the identity on any $\lfloor qM_{i,j}\rfloor$ of these whole blocks and
+zero on the rest.  It commutes exactly with $\phi_{i,j}(A_i)$, regardless
+of whether the selected blocks are coordinate or point-evaluation
+blocks.  Its normalized rank is
+\begin{equation}\hypertarget{eq:qi}{}\label{eq:qi}
+ q_i=\frac{\lfloor qM_{i,j}\rfloor}{M_{i,j}}\le q,
+ \qquad q_i\longrightarrow q.
+\end{equation}
+Let $f_i$ be its image in $A$.  This is a norm-central sequence of
+projections, and every $\tau\in T(A)$ satisfies
+\[
+ \tau(f_i^p)=\tau(f_i)=q_i\qquad(p\ge1).
+\]
+Since $[f_i]=q_i u$ and $b_i\to\kappa>q$, Proposition~\ref{prop:cost}
+gives~\eqref{eq:noncomparison} for all sufficiently large $i$.
+
+For completeness, the formulation of property~(SI) used here is
+Kirchberg--R\o rdam~\hyperref[ref:KR]{[KR]}, Definition~5.1.  For norm-central
+sequences of positive contractions $(e_i)$ and $(f_i)$ satisfying
+\begin{equation}\hypertarget{eq:SItrace}{}\label{eq:SItrace}
+ \lim_i\max_{\tau\in T(A)}\tau(e_i)=0,
+ \qquad
+ \lim_{p\to\infty}\liminf_i\min_{\tau\in T(A)}\tau(f_i^p)>0,
+\end{equation}
+the property requires a norm-central sequence $(s_i)$ with
+\begin{equation}\hypertarget{eq:SI}{}\label{eq:SI}
+ \|s_i^*s_i-e_i\|\longrightarrow0,
+ \qquad \|f_i s_i-s_i\|\longrightarrow0.
+\end{equation}
+Our sequences satisfy~\eqref{eq:SItrace}: the first limit follows from
+$\tau(e_i)\le d_\tau(e_i)$, and the second is $q>0$.
+
+In fact, the conclusion~\eqref{eq:SI} fails even without centrality of
+$(s_i)$.  Fix an index for which~\eqref{eq:noncomparison} holds.  If
+both errors in~\eqref{eq:error} were smaller than $1/8$, then
+$\|s\|\le\sqrt{9/8}$ and
+\[
+ \|s^*f_i s-e_i\|
+ \le\|s\|\,\|f_i s-s\|+\|s^*s-e_i\|
+ <\frac{\sqrt{9/8}+1}{8}<\frac12.
+\]
+The norm-perturbation lemma would give
+\[
+ (e_i-\tfrac12)_+\precsim s^*f_i s\precsim f_i,
+\]
+contrary to~\eqref{eq:noncomparison}.  This proves~\eqref{eq:error}
+and completes the proof of Theorem~\ref{thm:main}.
+
+\begin{corollary}\hypertarget{cor:fixed}{}\label{cor:fixed}
+If $q_0\in G$ and $0<q_0<R/2$, there is a norm-central sequence of
+norm-one positive contractions $(e_i)$ with
+$\sup_\tau d_\tau(e_i)\to0$ and
+\[
+ [(e_i-\tfrac12)_+]\not\le q_0u
+\]
+for all sufficiently large $i$.
+\end{corollary}
+
+\begin{proof}
+Choose $q_0<\kappa<R/2$ and perform the source construction above.
+Then $b_i\to\kappa>q_0$, and Proposition~\ref{prop:cost} applies to
+the single scalar compact class $q_0u$.
+\end{proof}
+
+This corollary is a fixed-class order obstruction.  A fixed projection
+representing $q_0u$ need not be central.  The moving whole-block
+projections in Theorem~\ref{thm:main} supply that extra centrality.
+
+\begin{corollary}\hypertarget{cor:nearfull}{}\label{cor:nearfull}
+For every $0<\kappa<R/2$ there is a norm-central sequence of positive
+contractions $g_i=1-e_i$ and numbers $\delta_i\to0$, $b_i\to\kappa$
+such that, for every $0\le\varepsilon<1$,
+\begin{equation}\hypertarget{eq:nearfull}{}\label{eq:nearfull}
+ 1-\delta_i\le d_\tau((g_i-\varepsilon)_+)\le1
+ \qquad(\tau\in T(A)).
+\end{equation}
+Nevertheless, for every scalar compact class $tu$,
+\begin{equation}\hypertarget{eq:packing}{}\label{eq:packing}
+ tu\le[(g_i-\varepsilon)_+]
+ \quad\Longrightarrow\quad
+ t\le1-b_i-\eta_{j(i)}\delta_i\le1-b_i.
+\end{equation}
+Consequently, for every $t\in G$ with $1-\kappa<t\le1$, one has
+$tu\not\le[g_i]$ for all sufficiently large $i$.
+\end{corollary}
+
+\begin{proof}
+Use the source construction with the chosen $\kappa$, and retain the
+notation $m=r_i$, $j=j(i)$, $k=k_i$, $D=k(c_{i,j}-k)$, and $b_i$ from
+Proposition~\ref{prop:cost}.  Set
+\[
+ \delta_i=\frac{mk}{r_j}\longrightarrow0.
+\]
+At every point of $X_j$, the positive matrix $g_{i,j}=1-e_{i,j}$ has
+an eigenspace of eigenvalue one of dimension at least $r_j-mk$.
+Its cutoff at any $\varepsilon<1$ therefore has rank between
+$r_j-mk$ and $r_j$.  Integration against the restriction of any limit
+trace proves~\eqref{eq:nearfull}.  The sequence is norm-central because
+$(e_i)$ is.
+
+Suppose the comparison on the left of~\eqref{eq:packing} holds.
+It suffices to use the weaker comparison $tu\le[g_i]$.
+The scalar source is compact, so this comparison holds against a
+positive spectral cutoff of $g_i$.  It lifts to a sufficiently late
+finite stage $l\ge j$ and persists at all later stages.  Restricting
+to $Y^{c_{j,l}}$, the support bundle of the target is a subbundle of
+the support of the uncut propagated $g_{i,j}$.  The latter has the form
+\[
+ H_l=\bigoplus_{v=1}^{c_{j,l}}\pi_v^*(Q^{\oplus m})
+       \oplus\triv^{a_l}
+\]
+for some $a_l\ge0$.  Indeed, on the coordinate core $h=1$ and
+$1-e_{i,j}$ is the quotient-bundle projection; all point-evaluation
+blocks have constant support.  These restricted supports are continuous
+projections, because only finitely many constant positive eigenvalues
+occur.  Hence a trivial bundle of rank $tr_l$ embeds in $H_l$.
+
+Let $F_l$ be its complement.  Lemma~\ref{lem:chern} gives
+\[
+ c(F_l)=c(H_l)=\prod_{v=1}^{c_{j,l}}\pi_v^*c(Q)^m,
+ \qquad \rank F_l\ge Dc_{j,l}.
+\]
+Each coordinate block of $g_{i,j}$ has a kernel of dimension $mk$
+on the core.  Discarding any additional kernel from point blocks gives
+the explicit finite-tail bound
+\begin{equation}\hypertarget{eq:finite-packing}{}\label{eq:finite-packing}
+ tr_l=\rank H_l-\rank F_l
+      \le r_l-(mk+D)c_{j,l}.
+\end{equation}
+Passing along the tail and using~\eqref{eq:tail} yields
+\[
+ t\le1-\eta_j\frac{mk+D}{r_j}
+   =1-\eta_j\delta_i-b_i,
+\]
+which proves~\eqref{eq:packing}.  The final assertion follows from
+$b_i\to\kappa$.
+\end{proof}
+
+The rank estimates in~\eqref{eq:nearfull} are uniform even in the cutoff
+parameter $\varepsilon\in[0,1)$.  Thus the packing obstruction survives
+every fixed cutoff below one; it is not caused by a positive eigenvalue
+that becomes arbitrarily small on the Grassmannian core.
+
+\section{The scope of the conclusion}
+
+The source of the obstruction is quantitatively distinct from its
+trace size.  At stage $j(i)$ the field $e_i$ has normalized rank at most
+$r_i k_i/r_{j(i)}$, which can be made arbitrarily small by increasing
+$j(i)$.  However, repeating the tautological bundle through the
+$r_i$ matrix coordinates makes the inverse Chern class nonzero in
+index $D=k_i(c_{i,j(i)}-k_i)$.  Its normalized tail cost tends to
+$\kappa>0$.  This explains why trace-nullness and norm centrality
+together do not supply the Cuntz comparison needed for~(SI).
+
+Vaccaro's theorem supplies uniform property~$\Gamma$ under the exact
+simple nonelementary diagonal AH hypotheses already verified above.
+We make no assertion that the projections $f_i$ constructed here
+satisfy $\tau(af_i)\to q\tau(a)$ uniformly in $\tau$ for every $a\in A$.
+Selecting whole diagonal blocks can retain a bias among their
+coordinate maps.  The projections are precisely the large central
+targets required by~\eqref{eq:SItrace}.
+
+The argument does not give a covering-dimension bound for $\Cu(A)$.
+In particular, it does not show that finite covering dimension of
+$\Cu(A)$ would force property~(SI), nor does it prove a converse.
+A proposed route from uniform property~$\Gamma$ to colored Cuntz
+refinements still needs an additional norm-comparison argument that
+overcomes Proposition~\ref{prop:cost}.  Computing the full Cuntz
+semigroup and its covering dimension for these nonregular cube systems
+remains outside the result proved here.
+
+\section*{References}
+\paragraph{[Buch]}\hypertarget{ref:Buch}{}\label{ref:Buch}
+A.~S.~Buch, \emph{Notes on Grassmannians}, Section~3.4, Theorem~3.9
+and Exercise~3.10, author notes,
+\url{https://sites.math.rutgers.edu/~asbuch/notes/grass.pdf}.
+
+\paragraph{[CEI]}\hypertarget{ref:CEI}{}\label{ref:CEI}
+K.~T.~Coward, G.~A.~Elliott and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. reine angew. Math. \textbf{623} (2008), 161--193,
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[GP]}\hypertarget{ref:GP}{}\label{ref:GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214,
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\paragraph{[KR]}\hypertarget{ref:KR}{}\label{ref:KR}
+E.~Kirchberg and M.~R\o rdam,
+\emph{Central sequence $C^*$-algebras and tensorial absorption of the
+Jiang--Su algebra}, J. reine angew. Math. \textbf{695} (2014), 175--214,
+Definition~5.1,
+\href{https://doi.org/10.1515/crelle-2012-0118}{doi:10.1515/crelle-2012-0118};
+\href{https://arxiv.org/abs/1209.5311}{arXiv:1209.5311}, version~5.
+
+\paragraph{[Toms]}\hypertarget{ref:Toms}{}\label{ref:Toms}
+A.~S.~Toms, \emph{On the classification problem for nuclear
+$C^*$-algebras}, Ann. of Math. (2) \textbf{167} (2008), 1029--1044,
+Section~3,
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\paragraph{[Vaccaro]}\hypertarget{ref:Vaccaro}{}\label{ref:Vaccaro}
+A.~Vaccaro, \emph{Stable rank one, tracial local homogeneity and
+uniform property $\Gamma$}, preprint (2026), Corollary~4.1,
+\href{https://arxiv.org/abs/2604.24682}{arXiv:2604.24682}, version~2.
+
+\paragraph{[Whitney]}\hypertarget{ref:Whitney}{}\label{ref:Whitney}
+H.~Whitney, \emph{The self-intersections of a smooth $n$-manifold in
+$2n$-space}, Ann. of Math. (2) \textbf{45} (1944), no.~2, 220--246,
+\href{https://doi.org/10.2307/1969265}{doi:10.2307/1969265}.
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

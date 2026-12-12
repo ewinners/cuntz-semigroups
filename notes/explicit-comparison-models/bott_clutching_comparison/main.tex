@@ -1,0 +1,1098 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathcal K}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Exact comparison of Bott clutching fields in diagonal AH limits\\
+\large Integral indices, unequal ranks, and ambient compact containment}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute a specified family of Cuntz classes in simple diagonal AH
+limits with cube spectra and a positive surviving fraction of independent
+coordinate maps. A rank-$m$ bundle over $S^{2d}$, of arbitrary integral
+Bott index, is allowed to retain only $n$ directions on a closed
+hemisphere. After a common tubular cutoff, these fields have two rank
+strata with trivial separate restrictions, but their clutching can
+survive the inductive limit. We give an explicit formula for comparison
+between all such fields, including unequal retained and full ranks and
+arbitrary canonical scalar additions. We also compute comparison and
+compact containment between arbitrary spectral cutoffs of these fields.
+The answer involves one integer
+maximum and three quantities from the diagonal diagram. Both directions
+of scalar comparison have attained sharp thresholds. The ambient
+way-below relation, all comparisons with scalar projections, addition,
+equality, and increasing suprema are also calculated. The proof of the
+reverse obstruction repairs a rank-changing module by a trivial
+summand before applying a top Chern class. These results do not require
+any covering-dimension or thin-group theorem for the limit. They
+compute an ordered family, not the entire Cuntz semigroup: although its
+closure under increasing suprema is explicit, the family is not an
+object of the category $\mathbf{Cu}$ with the ambient way-below relation.
+\end{abstract}
+
+
+
+\section{Scope and notation}
+
+The full Cuntz-semigroup computations requested for nonregular Toms
+and first-type Villadsen algebras are not resolved by these arguments in the present work.
+Cano--Toms \cite{CT} construct a rank spine and exhibit a spectral
+obstruction; they also explicitly distinguish this from a computation
+of the whole invariant. The rank-changing finite-space construction
+used here goes back to Dupr\'e and is described in
+Robert--Tikuisis \cite[Section~6]{RT}. Earlier internal notes
+\cite{Internal} give a general Stiefel comparison criterion and one
+directed sharp threshold for a quaternionic rank-one/rank-two pair.
+The present calculation treats all integral Bott indices, unequal rank
+profiles, both directions, scalar shifts, and ambient compact
+containment. We make no priority claim for the underlying clutching
+construction, Bott periodicity, or the Chern obstruction.
+
+We use the Hilbert-module description of Cuntz comparison and
+continuity under sequential inductive limits \cite{CEI}. An isometric
+module embedding implies Cuntz comparison; the converse is not assumed
+for a finite-dimensional base. When both classes are represented by
+projections, Cuntz comparison is ordinary bundle embedding after
+stabilization. A scalar projection means a constant projection at a
+homogeneous stage, normalized by the matrix size of that stage.
+
+Fix a stage $i$ in a unital diagonal system
+\[
+ A=\varinjlim(A_j,\phi_j),\qquad A_j=M_{r_j}(C(X_j)),
+\]
+where the $X_j$ are cubes. Every composite $\phi_{i,j}$ has
+$M_j$ eigenvalue maps, of which $C_j$ are independent whole-$X_i$
+coordinate projections, each occurring once, and all the other maps
+are constant. Thus $r_j=r_iM_j$. The unused factors, if any, are
+irrelevant and may be fixed when restricting to a product of cores.
+Assume that the maps are injective, $A$ is simple, $r_j\to\infty$, and
+\begin{equation}\hypertarget{eq:eta}{}\label{eq:eta}
+ \eta:=\lim_{j\to\infty}\frac{C_j}{M_j}>0.
+\end{equation}
+The independent-coordinate systems in Toms's construction satisfy
+this description. Repetition of the same coordinate projection is
+not covered by the independence hypothesis.
+
+Let $r=r_i$. If $\Lambda_j$ is the multiset of constant eigenvalue
+values of $\phi_{i,j}$, define
+\begin{equation}\hypertarget{eq:mu}{}\label{eq:mu}
+ \mu_j=\frac1{M_j}\sum_{z\in\Lambda_j}\delta_z.
+\end{equation}
+These measures increase: an already constant branch is repeated by
+every later eigenvalue map with unchanged normalized total weight,
+and newly constant branches only add mass. Consequently
+\begin{equation}\hypertarget{eq:mu-limit}{}\label{eq:mu-limit}
+ \mu_j\uparrow\mu,
+ \qquad \mu(X_i)=1-\eta,
+ \qquad \|\mu-\mu_j\|=\frac{C_j}{M_j}-\eta\longrightarrow0.
+\end{equation}
+In particular, integrals of every bounded Borel function converge.
+
+The measure $\mu$ has full support. Indeed, for a nonzero positive
+scalar function supported in a prescribed nonempty proper open set
+$O\subset X_i$, simplicity makes its limit class full. Compactness
+of the unit and finite-stage reflection of comparison make its image
+nonzero at every fiber at a sufficiently late stage. If no constant
+branch ever met $O$, placing every independent coordinate outside
+the support would give a zero fiber, a contradiction. Thus
+$\mu(O)>0$.
+
+Put
+\[
+ G=\bigcup_jr_j^{-1}\Z,\qquad u=[1_A],\qquad
+ \beta_t=\sup\{qu:q\in G,\ 0\le q<t\}\quad(t>0),
+ \qquad\beta_0=0.
+\]
+The notation $qu$ refers to the actual scalar projection class.
+The group $G$ is dense because $r_j\to\infty$. Direct sums of scalar
+projections show that $\beta_s+\beta_t=\beta_{s+t}$.
+
+\section{Bott fields with a prescribed rank drop}
+
+Choose $d\ge1$ with $2d+1\le\dim X_i$, and embed a round
+$Y=S^{2d}$ in an interior ball of $X_i$. Its normal bundle is
+trivial. Fix a tubular neighborhood
+$W\cong Y\times B^{\dim X_i-2d}$ and a continuous function $h$,
+depending only on the normal radius, equal to one near the zero
+section and zero outside a smaller tube. Require that every level
+$t\in(0,1)$ is assumed on a parallel copy of $Y$, and that every
+band $\{0<h<\eps\}$ contains a nonempty open normal annulus.
+Extend $h$ by zero to $X_i$.
+
+Write $Y=\Sigma S^{2d-1}$ with latitude $z\in[-1,1]$.
+Let $f:Y\to[0,1]$ depend only on $z$, be zero for $z\le0$,
+increase strictly from zero to one on $0<z<z_*$ for some
+$z_*<1$, and be one for $z\ge z_*$. Pull it back to $W$, where only its
+product with $h$ is used. Write
+\begin{equation}\hypertarget{eq:uv}{}\label{eq:uv}
+ U=\{h>0\},\qquad V=\{hf>0\},\qquad
+ p(n,m)=n\mu(U)+(m-n)\mu(V).
+\end{equation}
+Both $\mu(V)$ and $\mu(U)-\mu(V)$ are positive, since the
+corresponding sets contain nonempty open subsets.
+
+An admissible triple is
+\[
+ v=(n,m,k),\qquad 0\le n\le m,\quad k\in\Z,
+ \qquad k\ne0\Longrightarrow m\ge d.
+\]
+For $k=0$, use the trivial bundle $E_0^m=\thb^m$.
+For $k\ne0$, choose the rank-$m$ bundle $E_k^m$ on $S^{2d}$
+with stable Bott index $k$. Choose it in the two-pole-chart
+clutching model whose transition unitary $U_k(\theta)$ on
+$S^{2d-1}\times(-1,1)$ is independent of latitude.
+Such bundles exist and their
+isomorphism classes are determined by $k$ when $m\ge d$.
+These are the stable clutching and Bott-periodicity facts in
+\cite{Hatcher}. With a suitable orientation and Bott-generator
+convention,
+\begin{equation}\hypertarget{eq:chern}{}\label{eq:chern}
+ c(E_k^m)=1+\epsilon_d(d-1)!k\,z,
+ \qquad z\in H^{2d}(S^{2d};\Z),\quad\epsilon_d\in\{1,-1\}.
+\end{equation}
+Only the nonvanishing of differences of the coefficient is used.
+
+Trivialize $E_k^m$ away from the north pole. Let $e$ be the
+projection onto the first $n$ frame vectors in this trivialization,
+and let $P_E$ denote the identity projection of the bundle, viewed
+inside a fixed finite trivial bundle. Define
+\begin{equation}\hypertarget{eq:ay}{}\label{eq:ay}
+ a_v^Y=e+f(P_E-e)
+\end{equation}
+away from the north pole, and define $a_v^Y=P_E$ near that pole.
+The formulas agree where $f=1$. Pull back to the tube, multiply
+by $h$, and extend by zero. The resulting positive element
+$a_v$ belongs to a finite matrix amplification of $A_i$.
+Its nonzero eigenvalues are $h$ with multiplicity $n$ and $hf$
+with multiplicity $m-n$. For $v=(0,0,0)$ it is zero. Set
+\[
+ x_v=[\phi_{i,\infty}(a_v)],\qquad
+ X(v,a)=x_v+\beta_a\quad(a\ge0).
+\]
+The fixed profile $h,f$ is used for every triple throughout.
+
+On the closed lower hemisphere the module of $a_v^Y$ has rank
+$n$; on the open upper hemisphere it has rank $m$. Both
+separate bundle restrictions are trivial. The clutching between
+them can nevertheless be nontrivial. Pullback to the tube
+preserves this description.
+
+\begin{lemma}[Repair of the dropped directions]\hypertarget{lem:repair}{}\label{lem:repair}
+For every admissible $v=(n,m,k)$ and every $0<\eps<1$ there is
+an isometric Hilbert $C(Y)$-module embedding
+\begin{equation}\hypertarget{eq:repair}{}\label{eq:repair}
+ \Gamma(E_k^m)\longrightarrow
+ \overline{(a_v^Y-\eps)_+\Gamma(E_k^m)}\oplus C(Y)^{m-n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the chosen trivialization away from the north pole, let
+$T:\C^{m-n}\to E$ be the complementary frame, so
+$TT^*=P_E-e$. Choose a continuous scalar $\chi$ that is one
+where $f\le\eps$, is zero on a neighborhood of the north pole,
+and is strictly positive wherever $(f-\eps)_+=0$.
+The map $\chi T^*$ extends by zero across the north pole.
+Put $c=(a_v^Y-\eps)_+$. The bundle map
+\[
+ J\xi=(c^{1/2}\xi,\chi T^*\xi)
+\]
+takes values in the module on the right of \eqref{eq:repair}.
+Its square is
+\[
+ J^*J=c+\chi^2(P_E-e),
+\]
+which is strictly positive on $E$: on $e$ it has eigenvalue
+$1-\eps$, and on the complementary directions at least one
+of $(f-\eps)_+$ and $\chi^2$ is positive. Compactness of $Y$
+makes its inverse square root continuous. Thus
+$J(J^*J)^{-1/2}$ is the desired isometry. This argument also
+handles $n=0$ and $n=m$.
+\end{proof}
+
+For admissible $v=(n,m,k)$ and $w=(n',m',l)$, define
+\begin{equation}\hypertarget{eq:c}{}\label{eq:c}
+ c(v,w)=
+ \begin{cases}
+ \max\{0,n-n',m-m'\},&k=l,\\
+ \max\{0,n-n',m-m',d+n-m'\},&k\ne l.
+ \end{cases}
+\end{equation}
+This is a nonnegative integer, not an unspecified embedding cost.
+
+\begin{lemma}[Exact finite padding]\hypertarget{lem:finite}{}\label{lem:finite}
+The least integer $q\ge0$ such that
+\[
+ [a_v^Y]\le[a_w^Y]+[\thb^q]
+ \quad\hbox{in }\Cu(C(Y))
+\]
+is $c(v,w)$. For $q=c(v,w)$ an actual isometric module
+embedding exists. On the tubular space one consequently has
+\begin{equation}\hypertarget{eq:tube-padding}{}\label{eq:tube-padding}
+ [a_v]\le[a_w]+[\thb^{c(v,w)}].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The lower and upper hemispheres give $q\ge n-n'$ and
+$q\ge m-m'$. If $k\ne l$, combine Lemma~\ref{lem:repair}
+with the comparison and the inclusion of the target module
+in $\Gamma(E_l^{m'})$. This gives a projection comparison
+\[
+ [E_k^m]\le[E_l^{m'}]+[\thb^{q+m-n}].
+\]
+Its actual complement has rank $m'-n+q$ and total Chern
+class $c(E_l^{m'})c(E_k^m)^{-1}$. By \eqref{eq:chern} its
+class in degree $2d$ is nonzero. Therefore $m'-n+q\ge d$.
+Together with $q\ge0$ this proves the lower bound.
+
+For the upper bound, write $q=c(v,w)$ and $N=m'+q$.
+The source and target modules are two-cone clutching modules
+with boundary frames in $V_n(\C^m)$ and
+$V_{n'+q}(\C^N)$, respectively. The rank inequalities ensure
+that a source boundary frame and the restriction of the target
+boundary frame define maps $S^{2d-1}\to V_n(\C^N)$.
+If $k\ne l$, then $N-n\ge d$. The complex Stiefel manifold
+$V_n(\C^N)$ is $2(N-n)$-connected, so these two maps are
+homotopic. This connectivity follows inductively from the
+sphere fibrations for successive orthonormal frame vectors.
+If $k=l\ne0$, the stabilized full clutching maps are homotopic
+in $U(N)$, since $N\ge\max\{m,m'\}\ge d$ and their Bott
+indices agree. Restricting frames and changing a constant
+coordinate inclusion by a path gives the same conclusion.
+If $k=l=0$, both full clutching maps are constant.
+
+For completeness, the needed implication from frame homotopy
+to module embedding can be proved directly. Lift the homotopy
+of $n$-frames, starting at the identity, through the locally
+trivial bundle of unitary transformations taking the source
+frame to a selected frame. The resulting map
+$W:S^{2d-1}\times[0,1]\to U(N)$ satisfies $W(\cdot,0)=1$.
+Its endpoint therefore extends over the upper cone. On that
+cone use $W$ followed by the coordinate inclusion of the
+source $m$-space, and on the lower cone use the fixed
+inclusion of the source $n$-space into the target
+$(n'+q)$-space. The boundary-frame identity makes the maps
+agree on the equator. They are fiberwise isometries and give
+the asserted module embedding. Pullback and multiplication by
+$h$ yield an embedding on the tube, with the extra summand
+$C_0(U)^q$. Its inclusion in the free module proves
+\eqref{eq:tube-padding}.
+\end{proof}
+
+\section{The exact comparison formula}
+
+\begin{theorem}\hypertarget{thm:order}{}\label{thm:order}
+For all admissible $v=(n,m,k)$ and $w=(n',m',l)$ and
+all $a,b\ge0$,
+\begin{equation}\hypertarget{eq:order}{}\label{eq:order}
+ \boxed{\quad
+ X(v,a)\le X(w,b)
+ \quad\Longleftrightarrow\quad
+ (b-a)r+p(n',m')-p(n,m)\ge\eta\,c(v,w).
+ \quad}
+\end{equation}
+In particular, the least nonnegative scalar padding in
+$x_v\le x_w+\beta_s$ is
+\begin{equation}\hypertarget{eq:threshold}{}\label{eq:threshold}
+ \max\left\{0,
+ \frac{\eta c(v,w)-p(n',m')+p(n,m)}r\right\},
+\end{equation}
+and the threshold is attained.
+\end{theorem}
+
+\begin{proof}
+Write $p_v=p(n,m)$, $p_w=p(n',m')$, and
+$\Delta=p_w-p_v$. Let $r_{v,\eps}$ be the pointwise rank
+of $(a_v-\eps)_+$. Since the eigenvalues are prescribed,
+\[
+ r_{v,\eps}=n\mathbf1_{\{h>\eps\}}
+ +(m-n)\mathbf1_{\{hf>\eps\}},
+ \qquad
+ r_v=n\mathbf1_U+(m-n)\mathbf1_V.
+\]
+For $m>0$ and $0<\eps<1$ the source cutoff loss
+\begin{equation}\hypertarget{eq:loss}{}\label{eq:loss}
+ L_v(\eps)=\int(r_v-r_{v,\eps})\,d\mu
+\end{equation}
+is strictly positive and decreases to zero as $\eps\downarrow0$.
+Positivity follows on a normal annulus where $0<h<\eps$
+and a base neighborhood where $f=1$; full support of $\mu$
+gives that set positive measure. Monotone convergence proves
+the limit. For the zero source triple, set $L_v(\eps)=0$.
+
+At stage $j$, let $B_{v,j}'$ be the total rank of the point
+blocks of $(\phi_{i,j}(a_v)-\eps)_+$, and let $B_{w,j}$
+be the total rank of the uncut target point blocks. Then
+\begin{equation}\hypertarget{eq:point-limit}{}\label{eq:point-limit}
+ \frac{B_{w,j}-B_{v,j}'}{M_j}
+ =\int(r_w-r_{v,\eps})\,d\mu_j
+ \longrightarrow\Delta+L_v(\eps).
+\end{equation}
+
+Suppose first that $X(v,a)\le X(w,b)$. Fix $0<\eps<1$
+and a scalar projection rank $q<a$ when $a>0$; for $a=0$
+take $q=0$. A source cutoff at $\eps/2$, compact containment,
+and the defining supremum for $\beta_b$ give a scalar rank
+$t<b$ if $b>0$, or $t=0$ if $b=0$. Finite-stage reflection,
+using the further source cutoff $\eps$, gives at some stage
+and all sufficiently late subsequent stages
+\begin{equation}\hypertarget{eq:finite-comparison}{}\label{eq:finite-comparison}
+ [(\phi_{i,j}(a_v)-\eps)_+]+qu
+ \le[\phi_{i,j}(a_w)]+tu.
+\end{equation}
+All scalar projections are represented at those stages.
+
+Place every independent old coordinate outside $U$. The rank
+inequality from \eqref{eq:finite-comparison} gives
+\[
+ (t-q)r_j+B_{w,j}-B_{v,j}'\ge0.
+\]
+Placing every coordinate on a lower-hemisphere point of the
+core, and then on a point where $f=1$, gives the same left
+side bounded below by $(n-n')C_j$ and $(m-m')C_j$.
+
+If $k\ne l$, restrict instead to the product $Y^{C_j}$.
+Lemma~\ref{lem:repair}, applied separately to every coordinate,
+repairs the source to
+\[
+ E_v^{(j)}:=\bigoplus_{s=1}^{C_j}\pi_s^*E_k^m
+\]
+after adding a trivial bundle of rank $(m-n)C_j$.
+The source point blocks and the scalar source are projections
+of ranks $B_{v,j}'$ and $qr_j$. The target coordinate module
+is contained in the full bundle
+$E_w^{(j)}=\bigoplus_s\pi_s^*E_l^{m'}$.
+Thus \eqref{eq:finite-comparison} implies a comparison of
+projections whose complement $Q$ has rank
+\begin{equation}\hypertarget{eq:qrank}{}\label{eq:qrank}
+ \rank Q=(m'-n)C_j+B_{w,j}-B_{v,j}'+(t-q)r_j.
+\end{equation}
+Its total Chern class is
+\[
+ c(Q)=\prod_{s=1}^{C_j}
+ \bigl(1+\epsilon_d(d-1)!(l-k)z_s\bigr).
+\]
+The term in index $dC_j$ is a nonzero multiple of
+$z_1\cdots z_{C_j}$ in integral cohomology. Therefore
+$\rank Q\ge dC_j$, and \eqref{eq:qrank} gives the remaining
+lower bound $(d+n-m')C_j$.
+
+Combining all these inequalities, dividing by $M_j$, and
+passing to the limit yields
+\[
+ (b-q)r+\Delta+L_v(\eps)\ge\eta c(v,w),
+\]
+where we used $t\le b$. Let $\eps\downarrow0$ and
+$q\uparrow a$, with the stated zero convention. This proves
+necessity in \eqref{eq:order}.
+
+Conversely, suppose the numerical inequality holds. The zero
+source class requires no proof. For any nonzero source,
+fix a source cutoff $\eps>0$ and a scalar rank $q<a$ when
+$a>0$, taking $q=0$ when $a=0$. If the source triple is
+nonzero, \eqref{eq:loss} gives a strictly positive margin;
+if it is zero then $a>0$, and $a-q$ gives a strictly positive
+margin. We can therefore choose $t<b$ when $b>0$, or $t=0$
+when $b=0$, such that
+\[
+ (t-q)r+\Delta+L_v(\eps)>\eta c(v,w).
+\]
+At a sufficiently late stage, \eqref{eq:point-limit} gives
+\begin{equation}\hypertarget{eq:budget}{}\label{eq:budget}
+ tr_j+B_{w,j}\ge qr_j+B_{v,j}'+c(v,w)C_j.
+\end{equation}
+Lemma~\ref{lem:finite} embeds each coordinate source module
+in its coordinate target plus $c(v,w)$ free lines. The
+target point blocks and target scalar projection together
+provide enough free lines, by \eqref{eq:budget}, to cover
+these coordinate corrections, the source point blocks, and
+the source scalar projection. This is a direct-sum embedding;
+no cancellation of variable-rank modules is used. It proves
+\eqref{eq:finite-comparison}. Taking suprema over source
+cutoffs and scalar ranks gives $X(v,a)\le X(w,b)$.
+The same positive cutoff margin proves the endpoint, even
+when the threshold in \eqref{eq:threshold} is zero.
+\end{proof}
+
+\section{Scalar bounds and ambient compact containment}
+
+For $X=X(v,a)$, where $v=(n,m,k)$, put
+\begin{align}
+ L(X)&=a+\frac{p(n,m)}r,\hypertarget{eq:L}{}\label{eq:L}\\
+ g(v)&=c(v,0)=
+ \begin{cases}m,&k=0,\\ \max\{m,d+n\},&k\ne0,\end{cases}\hypertarget{eq:g}{}\label{eq:g}\\
+ U(X)&=L(X)+\frac{\eta g(v)}r.\hypertarget{eq:U}{}\label{eq:U}
+\end{align}
+The symbol $U(X)$ in this section is a numerical bound, distinct
+from the open tubular set $U$ in \eqref{eq:uv}.
+Theorem~\ref{thm:order} immediately gives
+\begin{equation}\hypertarget{eq:scalar-soft}{}\label{eq:scalar-soft}
+ \beta_t\le X\Longleftrightarrow t\le L(X),\qquad
+ X\le\beta_t\Longleftrightarrow U(X)\le t
+ \qquad(t\ge0).
+\end{equation}
+In the first formula $\beta_0=0$ is understood, as everywhere.
+
+\begin{proposition}\hypertarget{prop:projections}{}\label{prop:projections}
+For $q\in G$, $q>0$, and any finite nonzero $X=X(v,a)$,
+\begin{equation}\hypertarget{eq:projection-relations}{}\label{eq:projection-relations}
+ qu\le X\Longleftrightarrow q<L(X),\qquad
+ X\le qu\Longleftrightarrow U(X)\le q.
+\end{equation}
+Moreover, for every finite nonzero $X(v,a)$ and every scalar
+projection rank $q\ge0$,
+\begin{equation}\hypertarget{eq:projection-addition}{}\label{eq:projection-addition}
+ qu+X(v,a)=X(v,a+q).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $q<L(X)$, then $qu\le\beta_{L(X)}\le X$.
+For necessity, compactness of $qu$ gives a target spectral
+cutoff $\delta>0$ and a scalar projection rank $t<a$ when
+$a>0$, or $t=0$ when $a=0$, such that
+\[
+ qu\le[(\phi_{i,\infty}(a_v)-\delta)_+]+tu.
+\]
+There is a trace on $A$ whose stage-$i$ measure is
+$\eta\delta_y+\mu$ for any prescribed $y\in X_i$.
+To obtain it, put every independent old coordinate equal
+to $y$ at stage $j$, extend the resulting normalized fiber
+trace to a state on $A$, and take a weak-star cluster point.
+On each fixed earlier stage the eventual restrictions are
+tracial, and at stage $i$ their measures converge by
+\eqref{eq:mu-limit}. Choose $y\notin U$. Evaluation at
+this trace gives
+\[
+ q\le t+\frac1r\int r_{v,\delta}\,d\mu
+ <a+\frac{p(n,m)}r=L(X).
+\]
+The strict inequality follows either from the positive
+spectral cutoff loss when $m>0$, or from $t<a$ when
+the field is zero and $a>0$.
+
+If $U(X)\le q$, then $X\le\beta_q\le qu$ by
+\eqref{eq:scalar-soft}. Conversely, the rank tests and
+the repaired top-Chern test in the necessity proof of
+Theorem~\ref{thm:order} apply unchanged with target the
+fixed scalar projection $qu$, rather than the soft
+supremum $\beta_q$. They give
+\[
+ (q-a)r-p(n,m)\ge\eta c(v,0)=\eta g(v),
+\]
+which is $U(X)\le q$.
+
+For the addition formula, first suppose the field is
+nonzero. The inequality
+$x_v+\beta_q\le x_v+qu$ is immediate. For the reverse
+inequality, fix a source spectral cutoff. Its strictly
+positive point-evaluation loss lets one replace the scalar
+source rank $q$ by a target rank $t<q$ sufficiently close
+to $q$ in the direct-sum budget \eqref{eq:budget}, now with
+$v=w$ and $c(v,v)=0$. Hence
+$[(a_v-\eps)_+]+qu\le x_v+\beta_q$ for every $\eps>0$.
+Taking the supremum gives $x_v+qu=x_v+\beta_q$.
+Adding $\beta_a$ proves \eqref{eq:projection-addition}.
+If the field is zero and $a>0$, direct sums of scalar
+projections give $qu+\beta_a=\beta_{q+a}$ directly.
+The case $q=0$ is tautological.
+\end{proof}
+
+\begin{theorem}[Ambient way-below relation]\hypertarget{thm:waybelow}{}\label{thm:waybelow}
+Let $X=X(v,a)$ and let $Y=X(w,b)$ be finite and nonzero.
+Then, with compact containment taken in the full semigroup
+$\Cu(A)$,
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+ \boxed{\qquad X\ll Y\quad\Longleftrightarrow\quad
+                 U(X)<L(Y).\qquad}
+\end{equation}
+The exceptional zero-target relation is $0\ll0$.
+\end{theorem}
+
+\begin{proof}
+If $U(X)<L(Y)$, choose $q\in G$ strictly between the
+two numbers. Proposition~\ref{prop:projections} gives
+$X\le qu\le Y$. The scalar projection is compact, so
+$X\le qu\ll Y$, proving sufficiency.
+
+Suppose $X\ll Y$. If $X=0$ the result follows from
+$L(Y)>0$, so assume $X\ne0$. There are $0<\delta<1$
+and a scalar rank $t<b$ if $b>0$, or $t=0$ if $b=0$,
+such that
+\begin{equation}\hypertarget{eq:wb-target-cutoff}{}\label{eq:wb-target-cutoff}
+ X\le[(\phi_{i,\infty}(a_w)-\delta)_+]+tu.
+\end{equation}
+Choose a parallel sphere in the tube on which $h$ has a
+constant value $h_0\in(0,\delta)$. All coordinate target
+blocks in \eqref{eq:wb-target-cutoff} vanish on the product
+of these parallel spheres. The source field there is
+$h_0a_v^Y$ and retains the whole Bott clutching data.
+
+Fix $0<\eps<h_0$ and a scalar source rank $q<a$ when
+$a>0$, or $q=0$ when $a=0$. Source cutoff reflection
+gives, at some stage and every sufficiently late stage,
+\[
+ [(\phi_{i,j}(a_v)-\eps)_+]+qu
+ \le[(\phi_{i,j}(a_w)-\delta)_+]+tu.
+\]
+Let $B_{v,j}'$ and $B_{w,j}'$ be the source and target
+point-block ranks at these fixed cutoffs. On the chosen
+parallel-sphere product, evaluating the source on the
+upper cap gives
+\[
+ (t-q)r_j+B_{w,j}'-B_{v,j}'\ge mC_j.
+\]
+If $k\ne0$, repair the source bundle using
+Lemma~\ref{lem:repair}, now with cutoff $\eps/h_0$.
+The target coordinate modules are zero, so the resulting
+projection embeds in a trivial bundle. Its complement
+has rank
+\[
+ (t-q)r_j+B_{w,j}'-B_{v,j}'-nC_j.
+\]
+Its total Chern class is the inverse of
+$c(E_v^{(j)})$, whose class in index $dC_j$ is nonzero.
+It follows that the preceding rank is at least $dC_j$.
+Combining the two tests gives
+\[
+ (t-q)r_j+B_{w,j}'-B_{v,j}'\ge g(v)C_j.
+\]
+This also holds for a zero source field, with $g(v)=0$,
+by ordinary rank comparison of the point and scalar
+blocks.
+
+Divide by $M_j$, pass to the limit, and then let
+$\eps\downarrow0$ and $q\uparrow a$, with the zero
+conventions as above. The result is
+\[
+ (t-a)r+\int r_{w,\delta}\,d\mu-p(n,m)
+ \ge\eta g(v).
+\]
+Writing $L_w(\delta)=p(n',m')-\int r_{w,\delta}\,d\mu$
+and rearranging gives
+\[
+ L(Y)-L(X)\ge\frac{\eta g(v)}r
+                  +(b-t)+\frac{L_w(\delta)}r.
+\]
+At least one of the last two terms is strictly positive:
+the field part of $Y$ is nonzero, or else $b>0$.
+This proves \eqref{eq:waybelow}.
+\end{proof}
+
+Thus a nonzero finite $X(v,a)$ is never compact in
+$\Cu(A)$. Its comparison with another such class retains
+the relative Bott index in \eqref{eq:c}, whereas compact
+containment is determined by the two scalar bounds
+$U(X)$ and $L(Y)$. This distinction is forced by the
+outer tubular shell exposed by a target spectral cutoff.
+
+\section{Addition, equality, and increasing suprema}
+
+Let $\mathcal D$ consist of zero, all finite classes
+$X(v,a)$, all scalar projection classes $qu$ with
+$q\in G_{>0}$, and the largest class
+$\infty u=\sup_NNu$. The following statements completely
+describe the operations inherited by this specified family.
+
+\begin{proposition}\hypertarget{prop:addition-equality}{}\label{prop:addition-equality}
+For admissible triples, componentwise addition satisfies
+\begin{equation}\hypertarget{eq:addition}{}\label{eq:addition}
+ X(v,a)+X(w,b)=X(v+w,a+b).
+\end{equation}
+Two finite classes $X((n,m,k),a)$ and
+$X((n',m',l),b)$ are equal exactly when
+\begin{equation}\hypertarget{eq:equality}{}\label{eq:equality}
+ n=n',\quad m=m',\quad a=b,\quad
+ \bigl(k=l\ \hbox{or}\ m-n\ge d\bigr).
+\end{equation}
+No nonzero such class is a scalar projection.
+Scalar projections add by their normalized ranks;
+their sums with nonzero $X$ are given by
+\eqref{eq:projection-addition}. The class $\infty u$
+absorbs every sum.
+\end{proposition}
+
+\begin{proof}
+Direct sum of the fields adds retained ranks, full ranks,
+and Bott indices. When an index is nonzero the resulting
+rank is at least $d$, so stable clutching determines the
+bundle and its two-cone module. If both indices are zero,
+the same statement is immediate for trivial bundles.
+Consequently $x_v+x_w=x_{v+w}$, and scalar addition gives
+\eqref{eq:addition}.
+
+If the two classes are equal, applying
+Theorem~\ref{thm:order} in both directions shows first that
+$L(X)=L(Y)$, since the two costs are nonnegative, and
+then that both costs are zero. The retained- and full-rank
+terms force $n=n'$ and $m=m'$, and hence $a=b$.
+If the indices differ, the remaining term says
+$d+n-m\le0$. Conversely these conditions make both
+costs zero and give equality. The projection comparisons
+would force $U(X)\le q<L(X)$ if a nonzero $X$ equalled
+$qu$, which is impossible.
+\end{proof}
+
+The label $k$ may therefore be normalized to zero whenever
+$m-n\ge d$. The cost \eqref{eq:c} respects this
+normalization. If the source label is forgotten,
+$d+n-m'\le m-m'$; if the target label is forgotten,
+$d+n-m'\le n-n'$. The putative index term is already
+dominated by a rank term in either case.
+
+\begin{theorem}\hypertarget{thm:suprema}{}\label{thm:suprema}
+The set $\mathcal D$ is closed under suprema of increasing
+sequences taken in $\Cu(A)$. The supremum has the following
+explicit description. Assign $L(qu)=q$, $L(0)=0$, and
+$L(\infty u)=\infty$, and use \eqref{eq:L} on the other
+classes. If $L$ is unbounded along the sequence, its
+supremum is $\infty u$. If $L$ is bounded, the sequence
+eventually either lies in the scalar sector, or has fixed
+nonzero ranks $n,m$ and a fixed effective Bott label. In
+the latter case its tail is
+\[
+ X((n,m,k),a_j),\qquad a_j\uparrow a<\infty,
+\]
+and its supremum is $X((n,m,k),a)$.
+
+In the scalar sector, let $t$ be the limit of the
+normalized ranks. The supremum is a compact scalar
+projection $tu$ only if that compact element is attained
+by a term of the sequence. Otherwise it is $\beta_t$
+for $t>0$, and it is zero for $t=0$.
+\end{theorem}
+
+\begin{proof}
+The three traces constructed in the proof of
+Proposition~\ref{prop:projections}, with the old coordinate
+placed outside $U$, on the lower core hemisphere, and on
+the upper cap, evaluate a finite $X$ at
+\[
+ L(X),\qquad L(X)+\frac{\eta n}r,\qquad
+ L(X)+\frac{\eta m}r.
+\]
+For a scalar projection or scalar soft class take $n=m=0$.
+All three quantities are increasing along an increasing
+sequence. The function $L$ is therefore increasing.
+If it is unbounded, \eqref{eq:scalar-soft} and the scalar
+projection comparisons show that every finite scalar
+projection lies below some term. Their supremum is
+$\infty u$.
+
+Suppose $L$ is bounded. Since
+\[
+ p(n,m)=n\bigl(\mu(U)-\mu(V)\bigr)+m\mu(V)
+\]
+and both coefficients are positive, the possible integer
+ranks $n,m$ are bounded. Every decrease of either rank
+by one forces an increase of $L$ by at least $\eta/r$,
+by the displayed trace values. There are consequently
+only finitely many such decreases. Afterwards the ranks
+are nondecreasing and bounded, and hence are eventually
+constant.
+
+If that eventual profile is nonzero, the terms are all
+$X$ classes. For fixed ranks with $m-n<d$, changing
+the effective label in an increasing sequence forces an
+increase of $a$ by at least
+$\eta(d+n-m)/r>0$ by Theorem~\ref{thm:order}.
+Only finitely many label changes are possible. If
+$m-n\ge d$, the label is already forgotten by
+\eqref{eq:equality}. We obtain the asserted tail with
+$a_j\uparrow a$. Increasing-supremum preservation by
+addition and the definition of $\beta_a$ give its
+supremum, including the case $a_j=a=0$.
+
+If the eventual profile is zero, all terms lie in the
+scalar sector. Compactness of scalar projections and
+the definition of the canonical soft scalar supremum
+give exactly the stated alternatives. This proves
+closure and the formula in the ambient semigroup.
+\end{proof}
+
+The ambient way-below relation for scalar projections
+requires no additional computation: $qu\ll Y$ is
+equivalent to $qu\le Y$, and $X\ll qu$ is equivalent
+to $X\le qu$. Every finite member of $\mathcal D$ is
+way below $\infty u$, since it is below a finite scalar
+projection. The class $\infty u$ is not way below itself,
+as follows from its defining increasing supremum of
+finite scalar projections and trace evaluation.
+
+\section{Consequences and the full-computation boundary}
+
+\begin{corollary}[Two directed thresholds]\hypertarget{cor:two-sided}{}\label{cor:two-sided}
+Fix $n,m$ with $m\ge d$ and $0\le n\le m$.
+If $k\ne l$, let $\kappa=\max\{d-(m-n),0\}$.
+Then, for every $s\ge0$,
+\begin{equation}\hypertarget{eq:two-sided}{}\label{eq:two-sided}
+ x_{(n,m,k)}\le x_{(n,m,l)}+\beta_s
+ \Longleftrightarrow s\ge\frac{\eta\kappa}r
+ \Longleftrightarrow
+ x_{(n,m,l)}\le x_{(n,m,k)}+\beta_s.
+\end{equation}
+The endpoints are attained. When $m-n<d$, distinct
+indices give mutually incomparable classes with the
+same eigenvalue multiset at every stage and the same
+tracial spectral distribution. Their separate
+constant-rank bundle restrictions are trivial at every
+stage when $n<m$.
+\end{corollary}
+
+\begin{proof}
+The equal profile makes the two point-mass terms agree,
+and both directed costs are $\kappa$. Apply
+Theorem~\ref{thm:order}. The separate restrictions are
+trivial on the two hemispherical strata and remain so
+after tubular pullback. At a later diagonal stage, on
+any fixed total-rank stratum every summand rank is
+locally constant relative to that stratum: it is lower
+semicontinuous, and the constant sum makes it upper
+semicontinuous there as well. The finitely many
+rank-vector pieces are clopen, so the direct-sum
+trivializations assemble on the stratum. Equality of
+the eigenvalue multisets is preserved by diagonal
+pullback and direct sum.
+\end{proof}
+
+For the quaternionic example $d=m=2,n=1$, both least
+padding values are $\eta/r$. For an ordinary annular
+bundle, $n=m$ and the value is $d\eta/r$. Increasing
+the rank drop eventually destroys every integral
+Bott label: the precise cutoff is $m-n\ge d$.
+For unequal ranks, the signed term
+$p(n',m')-p(n,m)$ in \eqref{eq:order} records the
+actual contribution of point evaluations, so it
+cannot be replaced by a symmetric scalar distance
+between indices alone.
+
+\begin{proposition}[Failure of an ambient Cu basis]\hypertarget{prop:boundary}{}\label{prop:boundary}
+With its inherited addition, order, and increasing
+suprema, $\mathcal D$ is an explicitly computed
+ordered submonoid. With the ambient way-below relation
+it does not satisfy axiom (O2), and hence is not a
+$\mathbf{Cu}$ subobject of $\Cu(A)$.
+\end{proposition}
+
+\begin{proof}
+Take $X=X(v,0)$ with $m>0$. For any member
+$Z\in\mathcal D$ with $Z\ll X$ in the ambient
+semigroup, Theorem~\ref{thm:waybelow} and the scalar
+projection formulas imply
+\[
+ Z\le\beta_{L(X)}.
+\]
+Indeed, for an $X$-type source $U(Z)<L(X)$, and for
+a scalar projection $qu$ the necessary condition is
+$q<L(X)$. Yet
+\[
+ U(X)=L(X)+\frac{\eta g(v)}r>L(X),
+\]
+so \eqref{eq:scalar-soft} gives
+$X\not\le\beta_{L(X)}$. No increasing sequence of
+members of $\mathcal D$ that are way below $X$ can
+therefore have supremum $X$. This is exactly the
+failure of ambient (O2).
+\end{proof}
+
+The geometric computation is thus complete for its
+stated fixed-profile family, while the unrestricted
+tasks in Problems 16.1 and 16.2 remain unresolved.
+Adding arbitrary spectral profiles and their compatible
+rank-changing gluings is a further problem. A generic
+inductive-limit presentation, a rank-only invariant,
+or a formula containing an unevaluated bundle-embedding
+cost would not remove that problem. In the present
+family the cost has genuinely been eliminated: all
+comparisons reduce to the integer maximum
+\eqref{eq:c}, the coordinate fraction $\eta$, and
+the two explicit point-branch masses $\mu(U),\mu(V)$.
+
+\section{Arbitrary spectral cutoffs of the fields}
+
+The fixed-profile calculation extends to the genuine functional-calculus
+cutoffs of every field. This extension changes the compact-containment
+formula in a precise way. For $0\le e<1$, define
+\[
+ x_{v,e}=[(\phi_{i,\infty}(a_v)-e)_+],\qquad
+ X(v,e,a)=x_{v,e}+\beta_a,
+\]
+and put
+\begin{equation}\hypertarget{eq:cutoff-mass}{}\label{eq:cutoff-mass}
+ p_v(e)=n\mu(\{h>e\})+(m-n)\mu(\{hf>e\}),
+ \qquad v=(n,m,k).
+\end{equation}
+Thus $x_{v,0}=x_v$ and $p_v(0)=p(n,m)$. For $0\le e,t<1$ let
+\begin{equation}\hypertarget{eq:cutoff-cost}{}\label{eq:cutoff-cost}
+ C_{e,t}(v,w)=
+ \begin{cases}
+ c(v,w),&e\ge t,\\
+ g(v),&e<t.
+ \end{cases}
+\end{equation}
+Both entries are explicit integers from \eqref{eq:c} and
+\eqref{eq:g}.
+
+\begin{lemma}[Padding for two cutoff levels]\hypertarget{lem:cutoff-padding}{}\label{lem:cutoff-padding}
+The least integer $q\ge0$ satisfying
+\[
+ [(a_v-e)_+]\le[(a_w-t)_+]+[\theta^q]
+ \quad\hbox{in }\Cu(C(X_i))
+\]
+is $C_{e,t}(v,w)$. At that value there is an isometric
+Hilbert-module embedding.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $e<t$. Choose a parallel sphere with constant
+normal value $h=s\in(e,t)$. The target is zero there. The source
+module is that of $(a_v^Y-e/s)_+$, so its rank near the north pole
+is $m$. It follows that $q\ge m$. If $k\ne0$, the repair lemma
+embeds $E_k^m$ in the source module plus $m-n$ free lines.
+An embedding into $q$ free lines would therefore give a
+complement of $E_k^m$ of rank $q-n$. Its top Chern class is
+nonzero, forcing $q-n\ge d$. These bounds say $q\ge g(v)$.
+Conversely, Lemma~\ref{lem:finite}, with zero target, embeds the
+uncut source in $g(v)$ free lines. Restricting to its cutoff
+module proves the upper bound.
+
+Suppose now that $e\ge t$. The core sphere has $h=1$.
+On this sphere the two cutoff modules still have ranks $n,n'$
+on the lower hemisphere and $m,m'$ near the north pole.
+Repairing the source as in Lemma~\ref{lem:repair} and containing
+the target in $E_l^{m'}$ give the same Chern obstruction as in
+Lemma~\ref{lem:finite}. Hence $q\ge c(v,w)$.
+
+For the upper bound it suffices to treat $e=t$, because a
+larger source cutoff is a Hilbert submodule of the equal-cutoff
+source. We give the parameterized construction explicitly.
+For $\alpha\in(0,1)$ let $z_\alpha\in(0,z_*)$ be the unique
+latitude with $f(z_\alpha)=\alpha$, and put $z_0=0$.
+Let $\psi_\alpha:[-1,1]\to[-1,1]$ be the increasing
+piecewise affine homeomorphism carrying
+$(-1,z_\alpha,1)$ to $(-1,0,1)$. It depends continuously on
+$\alpha$. The map
+\[
+ F_\alpha(\theta,z)=(\theta,\psi_\alpha(z))
+\]
+is a sphere homeomorphism fixing the poles and carrying
+$\{f>\alpha\}$ to $\{f>0\}$.
+
+The latitude-independent transition matrices chosen above
+give canonical unitary identifications
+\[
+ J_{v,\alpha,y}:(E_k^m)_y\longrightarrow
+                  (E_k^m)_{F_\alpha(y)}.
+\]
+Indeed, take the identity matrix in both pole charts; the
+transition matrix is unchanged because the angular variable
+$\theta$ is unchanged. These identifications preserve the
+specified retained frame and vary continuously in $(\alpha,y)$.
+They transport the cutoff two-cone module at level $\alpha$
+to the uncut two-cone module. Conjugating the embedding from
+Lemma~\ref{lem:finite} by the source and target identifications
+therefore gives an equal-cutoff embedding with
+$q=c(v,w)$.
+
+Apply this construction on the open radial set $\{h>t\}$ with
+$\alpha=t/h$. The resulting maps are fiberwise isometries,
+are continuous on the rank strata, and agree on the retained
+frames where a rank changes. Consequently they define an
+isometry of the Hilbert modules. At $h=t$ their operator
+matrices need not converge, but every section of the source
+module vanishes there; norm one of the fiber maps makes
+extension by zero continuous. The correction module is
+$C_0(\{h>t\})^q$, which embeds in the global free module
+of rank $q$. This proves the asserted upper bound.
+\end{proof}
+
+\begin{theorem}[Order and compact containment for cutoffs]
+\hypertarget{thm:cutoff-order}{}\label{thm:cutoff-order}
+For admissible $v,w$, $0\le e,t<1$, and $a,b\ge0$,
+\begin{equation}\hypertarget{eq:cutoff-order}{}\label{eq:cutoff-order}
+ X(v,e,a)\le X(w,t,b)
+ \quad\Longleftrightarrow\quad
+ (b-a)r+p_w(t)-p_v(e)\ge\eta C_{e,t}(v,w).
+\end{equation}
+The equality endpoint is attained. If source and target are
+nonzero, then their ambient compact containment is
+\begin{equation}\hypertarget{eq:cutoff-waybelow}{}\label{eq:cutoff-waybelow}
+ X(v,e,a)\ll X(w,t,b)
+ \quad\Longleftrightarrow\quad
+ (b-a)r+p_w(t)-p_v(e)>
+ \begin{cases}
+ \eta c(v,w),&e>t,\\
+ \eta g(v),&e\le t.
+ \end{cases}
+\end{equation}
+Zero is way below every element, and no nonzero element is
+way below zero.
+\end{theorem}
+
+\begin{proof}
+For every nonzero triple and every sufficiently small
+$\eps>0$,
+\[
+ p_v(e)-p_v(e+\eps)>0,\qquad
+ p_v(e+\eps)\longrightarrow p_v(e)
+       \quad(\eps\downarrow0).
+\]
+The first assertion follows from full support of $\mu$
+on the open radial band $e<h<e+\eps$ and a north-pole
+neighborhood where $f=1$. The second is monotone convergence.
+These are the point-branch margins needed to repeat the
+proof of Theorem~\ref{thm:order}.
+
+Here are the altered lower tests, to make that repetition
+precise. If $e\ge t$, use a further source cutoff
+$e+\eps<1$ and restrict to the product of core spheres.
+The rank tests and the repaired top Chern class give
+$c(v,w)$ free directions per independent coordinate.
+If $e<t$, choose $\eps$ so that $e+\eps<t$ and choose a
+parallel sphere with $e+\eps<h=s<t$. Every target
+coordinate block vanishes on its product, while the
+repaired source retains its Bott bundle. The north-pole
+rank and, when $k\ne0$, the product top Chern class give
+$g(v)$ directions per independent coordinate.
+The point-block budget divided by $M_j$ converges to
+\[
+ (b-a)r+p_w(t)-p_v(e+\eps),
+\]
+after scalar projection approximation, exactly as before.
+Letting $\eps$ decrease to zero proves necessity in
+\eqref{eq:cutoff-order}.
+
+For sufficiency, approximate the scalar source from below
+by a projection. Either the nonzero field's proper cutoff
+or the nonzero scalar part supplies a strictly positive
+margin. Choose the target scalar projection sufficiently
+close to its limiting rank. At a sufficiently late stage
+the target constant blocks provide
+$C_{e,t}(v,w)C_j$ correction lines and all source constant
+blocks. Lemma~\ref{lem:cutoff-padding} applies to each
+coordinate; a further source cutoff can only make its
+required padding smaller. The direct-sum budget gives
+comparison. Taking the supremum of the source
+approximants proves \eqref{eq:cutoff-order}, including
+equality.
+
+For compact containment, choose $t_j\downarrow t$ strictly,
+with $t_j<1$, and choose $b_j\uparrow b$ with $b_j<b$ if
+$b>0$, or $b_j=0$ if $b=0$. Then
+\[
+ X(w,t_j,b_j)\ll X(w,t,b),\qquad
+ \sup_jX(w,t_j,b_j)=X(w,t,b).
+\]
+This follows from functional-calculus compact containment,
+the scalar-ray relations, and (O3)--(O4).
+Thus a source is way below the target precisely when
+it lies below one of these terms.
+
+If $e>t$, the target cutoffs may be chosen with $t_j<e$,
+so their cost in \eqref{eq:cutoff-order} is $c(v,w)$.
+Any other target cutoff has cost at least $c(v,w)$,
+since $g(v)\ge c(v,w)$. If $e\le t$, every proper
+target cutoff has cost $g(v)$. Moreover
+$p_w(t_j)<p_w(t)$ whenever the target field is nonzero.
+If that field is zero, the nonzero target has $b>0$
+and $b_j<b$. Therefore comparison with a target
+approximant implies the strict inequality
+\eqref{eq:cutoff-waybelow}. Conversely, a strict
+numerical margin persists for sufficiently small
+target cutoff and scalar decrease. Applying
+\eqref{eq:cutoff-order} proves compact containment.
+\end{proof}
+
+The corresponding scalar bounds are
+$L_e=a+p_v(e)/r$ and $U_e=L_e+\eta g(v)/r$:
+$\beta_s\le X(v,e,a)$ exactly when $s\le L_e$,
+and $X(v,e,a)\le\beta_s$ exactly when $U_e\le s$.
+The scalar-projection comparisons and absorption formula
+of Proposition~\ref{prop:projections} hold with these
+bounds by the same cutoff-loss proof. Addition at a
+common cutoff level adds the triples and scalar ranks.
+
+The cutoff extension supplies genuine rapidly increasing
+approximations to each individual field:
+$x_{v,e_j}\ll x_{v,e_{j+1}}$ and
+$\sup_jx_{v,e_j}=x_{v,e}$ when $e_j\downarrow e$
+strictly. It does not compute addition between fields
+with different cutoff levels in a single-triple
+parameterization. Such sums have several nested rank
+strata, and their bundle embeddings must respect the
+several clutching frames simultaneously. Fiberwise
+rank and stable-index inequalities alone do not prove
+that compatibility. Thus the unrestricted full-Cu
+boundary remains unchanged.
+
+\begin{thebibliography}{99}
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for
+$C^*$-algebras}, J. Reine Angew. Math. \textbf{623}
+(2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{CT}
+A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint, 28 October 2026.
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and K-Theory},
+version 2.2, November 2017, Sections 1.2, 2.2, and 3.1.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author's text}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert $C^*$-modules over a commutative $C^*$-algebra},
+Proc. London Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://doi.org/10.1112/plms/pdq017}{doi:10.1112/plms/pdq017};
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+
+\bibitem{Internal}
+Gardella--Perera Section 16 research archive,
+\emph{An exact Stiefel criterion for two-cone Cuntz comparison}
+and \emph{A one-sided completion for constant-rank Cuntz classes},
+internal cumulative handoff, 5 November 2026.
+The present paper supplies its own proofs of every
+finite-padding and cutoff argument used here.
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

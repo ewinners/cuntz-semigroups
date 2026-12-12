@@ -1,0 +1,902 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Lsc}{Lsc}
+\DeclareMathOperator{\DD}{DD}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nb}{\overline{\mathbb N}}
+\newcommand{\ih}[2]{[\![#1,#2]\!]}
+\title{A gerbe obstruction to realizing bivariant Cuntz classes}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Let $A_h$ be a stable continuous-trace algebra over a compact finite
+CW complex $X$, with Dixmier--Douady class $h$. For a continuous
+map $f:Y\to X$ from a compact finite CW complex and an integer $n\ge1$,
+the family of cycles $y\mapsto n[f(y)]$ defines a Cu-morphism
+$\Gamma_{f,n}:\Cu(A_h)\to\Lsc(Y,\Nb)$. Composing with the
+canonical scalar-rank section produces a compact element
+$c_{f,n}\in\ih{\Cu(A_h)}{\Cu(C(Y))}$.
+We identify the exact obstruction to realizing the rank family
+by an order-zero map into $C(Y,\K)$: the class $-f^*h$ must be
+represented by a locally trivial bundle of $n$-by-$n$ matrix
+algebras. Equivalently, it must admit a rank-$n$ twisted vector
+bundle. In dimension at most four this is precisely
+$nf^*h=0$.
+Consequently, for $X=Y=S^3$, $f=\mathrm{id}$ and $h\ne0$,
+every nonzero integer multiple of the compact class $c_{f,1}$
+has no order-zero realization. Their increasing supremum nevertheless
+has an explicit order-zero realization, obtained by tensoring with a
+strictly positive section of the inverse continuous-trace bundle.
+Thus the set of realizable internal-hom elements is not downward
+hereditary. For families of distinct unordered points, the same
+criterion holds on the spectral covering space; an explicit
+two-sheeted example has zero transferred obstruction on the base
+but no finite-multiplicity realization. This gives an explicit connection
+between the abstract bivariant Cuntz semigroup and the classical
+topological Brauer obstruction. The gerbe obstruction and its
+low-dimensional calculation are classical; the application here
+is to explicit compact internal-hom classes and their realizability.
+\end{abstract}
+
+
+
+\section{The realization problem and the main results}
+
+The abstract bivariant Cuntz semigroup of Antoine, Perera and
+Thiel is the internal hom of the closed symmetric monoidal
+category $\mathbf{Cu}$ \cite{APT}. A Cu-morphism $S\to T$
+determines a compact element of $\ih{S}{T}$, represented by
+the constant path. Order-zero maps of $C^*$-algebras also
+determine internal-hom elements, through their paths of
+spectral cutdowns. These two constructions lead to a natural
+realization question: which abstract bivariant elements are
+represented by order-zero maps?
+
+We study this question using continuous-trace algebras and
+twisted vector bundles. This supplies a specific connection
+with noncommutative geometry in the direction of
+Gardella--Perera Problem~16.11 \cite{GP}. It also separates
+continuous families of scalar cycles from operator-algebra
+realizations of those families.
+
+Fix a nonempty compact finite CW complex $X$ and a separable
+stable continuous-trace algebra $A_h$ with spectrum $X$ and
+Dixmier--Douady class $h\in H^3(X;\Z)$. Thus $A_h$ is the
+section algebra of a locally trivial bundle of compact-operator
+algebras. Let $Y$ be a nonempty compact finite CW complex,
+let $f:Y\to X$ be continuous, and write
+\[
+ \delta=f^*h\in H^3(Y;\Z),\qquad B_Y=C(Y,\K).
+\]
+For $x\in\Cu(A_h)$, write $r_x(z)$ for its ordinary fiber
+rank at $z\in X$, allowing the value infinity. These ranks
+are unchanged by the identifications of the fibers with $\K$.
+
+For $n\ge1$, define
+\begin{equation}\hypertarget{eq:gamma}{}\label{eq:gamma}
+ \Gamma_{f,n}(x)(y)=n\,r_x(f(y)).
+\end{equation}
+For an order-zero map $\Phi:A_h\to B_Y$, the notation
+$\Cu[\Phi]$ means its endpoint generalized Cu-morphism.
+Let $\rho_Y:\Cu(B_Y)\to\Lsc(Y,\Nb)$ be the fiber-rank map.
+
+\begin{definition}\hypertarget{def:rank-realization}{}\label{def:rank-realization}
+A realization of the rank family $\Gamma_{f,n}$ is a completely
+positive contractive order-zero map $\Phi:A_h\to B_Y$ satisfying
+\[
+ \rho_Y\circ\Cu[\Phi]=\Gamma_{f,n}.
+\]
+No linearity over the base space and no nondegeneracy are
+assumed in this definition.
+\end{definition}
+
+\begin{theorem}\hypertarget{thm:rank-realization}{}\label{thm:rank-realization}
+The rank family $\Gamma_{f,n}$ has an order-zero realization
+if and only if there is a locally trivial bundle $\mathcal E$
+of $M_n(\C)$-algebras over $Y$ with
+\begin{equation}\hypertarget{eq:opposite-twist}{}\label{eq:opposite-twist}
+ \DD(\mathcal E)=-\delta.
+\end{equation}
+Whenever such a realization exists, there is one which is
+a $*$-homomorphism and is fiberwise nondegenerate.
+In particular, existence implies $n\delta=0$.
+If $\dim Y\le4$, existence is equivalent to $n\delta=0$.
+\end{theorem}
+
+The bundle condition in the theorem is the exact one in all
+dimensions. The topological index is usually defined as a
+greatest common divisor of possible matrix sizes; divisibility
+by that greatest common divisor is not substituted for the
+existence of a bundle of the particular size $n$.
+
+There is a canonical Cu-morphism
+\[
+ \iota_Y:\Lsc(Y,\Nb)\longrightarrow\Cu(B_Y)
+\]
+which sends a rank function to its scalar positive class.
+Its construction and the relevant compact-containment facts
+are recalled in Section~\ref{sec:scalar}. Put
+\begin{equation}\hypertarget{eq:psi}{}\label{eq:psi}
+ \Psi_{f,n}=\iota_Y\circ\Gamma_{f,n},\qquad
+ c_{f,n}=[\text{the constant path }\Psi_{f,n}].
+\end{equation}
+
+\begin{theorem}\hypertarget{thm:nonrealization}{}\label{thm:nonrealization}
+The element $c_{f,n}$ is compact in
+$\ih{\Cu(A_h)}{\Cu(B_Y)}$. If no matrix-algebra bundle of
+degree $n$ has Dixmier--Douady class $-\delta$, then no c.p.c.
+order-zero map $\Phi:A_h\to B_Y$ has abstract bivariant
+class $c_{f,n}$. In fact, no such map has endpoint
+$\Cu[\Phi]=\Psi_{f,n}$.
+
+For $X=Y=S^3$, $f=\mathrm{id}$, and $h\ne0$, the nonzero
+compact elements
+\[
+ c_n:=c_{\mathrm{id},n}=n c_{\mathrm{id},1},\qquad n\ge1,
+\]
+all have no order-zero realization.
+\end{theorem}
+
+\begin{theorem}\hypertarget{thm:infinite}{}\label{thm:infinite}
+For arbitrary $h$ and $f$ as above, there is a c.p.c. order-zero map
+$\Phi_\infty:A_h\to B_Y$ with
+\[
+ \beta(\Phi_\infty)=\sup_{n\ge1}c_{f,n}.
+\]
+Here $\beta$ denotes the abstract internal-hom class of an
+order-zero map. In the sphere case of
+Theorem~\ref{thm:nonrealization}, the right-hand side is
+realizable although every $c_{f,n}$ is a nonrealizable compact
+element below it.
+\end{theorem}
+
+Theorem~\ref{thm:rank-realization} is an equivalence about
+the \emph{rank family}. Its positive conclusion does not
+assert that the particular full Cu-morphism $\Psi_{f,n}$
+is realized: that selected lift forgets bundle information
+in the target. The obstruction in
+Theorem~\ref{thm:nonrealization}, however, applies to that
+specific compact internal-hom element, since equality of
+endpoints would imply equality of rank families.
+
+\section{The scalar section and compact internal-hom classes}
+\hypertarget{sec:scalar}{}\label{sec:scalar}
+
+For $g\in\Lsc(Y,\Nb)$ set
+\[
+ U_k(g)=\{y:g(y)\ge k\},\qquad
+ E_g=\bigoplus_{k\ge1}C_0(U_k(g)).
+\]
+The scalar section is $\iota_Y(g)=[E_g]$. An equivalent
+positive representative is a diagonal matrix of cozero
+functions for the sets $U_k(g)$, with coefficients tending
+to zero. Thiel and Vilalta construct this Cu section in
+\cite[Corollary~4.8]{TV}. We recall the points needed here.
+
+For open sets $U,V\subseteq Y$, there is a Hilbert-module
+isomorphism
+\begin{equation}\hypertarget{eq:sorting}{}\label{eq:sorting}
+ C_0(U)\oplus C_0(V)
+ \cong C_0(U\cup V)\oplus C_0(U\cap V).
+\end{equation}
+Indeed, choose cozero functions $a,b$ for $U,V$ and, on their
+union, put $s=\sqrt{a/(a+b)}$ and $t=\sqrt{b/(a+b)}$.
+The rotation $(\xi,\eta)\mapsto(s\xi-t\eta,t\xi+s\eta)$
+maps the right-hand module to the left-hand one. The inverse
+rotation respects the zero boundary values on the intersection.
+Thus both maps extend continuously. Repeated use of
+\eqref{eq:sorting} sorts finite sums of supports into their
+nested rank levels. It proves additivity of $\iota_Y$;
+infinite sums follow from increasing suprema.
+
+Order and increasing suprema follow from inclusions and
+increasing unions of the open level sets. For compact
+metrizable $Y$, the relation $g\ll k$ in $\Lsc(Y,\Nb)$ is
+characterized by boundedness of $g$ and compact containment
+$\overline{U_j(g)}\subseteq U_j(k)$ at each of its nonempty
+levels. Those same containments give compact containment
+of the corresponding finite direct sums of modules. Thus
+$\iota_Y$ preserves $\ll$, and
+\begin{equation}\hypertarget{eq:sectionidentity}{}\label{eq:sectionidentity}
+ \rho_Y\iota_Y=\mathrm{id}.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:rank-Cu}{}\label{lem:rank-Cu}
+The fiber-rank map
+$\rho_X:\Cu(A_h)\to\Lsc(X,\Nb)$ is a Cu-morphism.
+Consequently $\Gamma_{f,n}$ and $\Psi_{f,n}$ are Cu-morphisms.
+\end{lemma}
+\begin{proof}
+Zero, addition, order and increasing suprema are preserved
+by each fiber evaluation. Lower semicontinuity of rank
+follows in local compact-operator trivializations.
+It remains to check compact containment as a function of
+the base point.
+
+Suppose $x'\ll x=[a]$. There is $\varepsilon>0$ such that
+$x'\le[(a-\varepsilon)_+]$. The ordered eigenvalue functions
+$\lambda_j(a(z))$ are continuous in each trivializing patch
+and agree on overlaps, since they are invariant under unitary
+conjugation. Compactness of $X$ gives a uniform bound on
+the number of eigenvalues above $\varepsilon$. Moreover,
+\[
+ \overline{\{z:\rank(a(z)-\varepsilon)_+\ge j\}}
+ \subseteq\{z:\lambda_j(a(z))\ge\varepsilon\}
+ \subseteq\{z:\rank a(z)\ge j\}.
+\]
+The preceding level-set criterion proves
+$\rho_X(x')\ll\rho_X(x)$.
+The same argument applies to a stabilization of $A_h$.
+
+Pullback by $f$ preserves this level-set criterion: the
+closure of an inverse image of an open set lies in the
+inverse image of its closure, and $Y$ is compact.
+Multiplication by $n$ is a Cu-morphism by the Cu axioms.
+This proves the assertion for $\Gamma_{f,n}$, and composition
+with $\iota_Y$ proves it for $\Psi_{f,n}$.
+\end{proof}
+
+By \cite[Proposition~5.12]{APT}, a constant path at a
+Cu-morphism represents a compact internal-hom element.
+This proves compactness in Theorem~\ref{thm:nonrealization}.
+Additivity of the scalar section also gives
+\begin{equation}\hypertarget{eq:integer-addition}{}\label{eq:integer-addition}
+ \Psi_{f,n+m}=\Psi_{f,n}+\Psi_{f,m},\qquad
+ c_{f,n+m}=c_{f,n}+c_{f,m}.
+\end{equation}
+These elements are nonzero: every $f(y)$ has a local
+rank-one section whose evaluation there is nonzero.
+
+\section{Recovering a twisted multiplicity bundle}
+\hypertarget{sec:multiplicity}{}\label{sec:multiplicity}
+
+We prove the necessity in Theorem~\ref{thm:rank-realization}.
+The classical geometric ingredient is that a rank-$n$
+bundle-gerbe module annihilates the Dixmier--Douady class
+after multiplication by $n$ \cite[Proposition~4.1]{BCMMS}.
+We give the local extraction argument, including why an
+arbitrary order-zero realization supplies such a module.
+
+\begin{lemma}\hypertarget{lem:factor-fiber}{}\label{lem:factor-fiber}
+Suppose $\Phi:A_h\to B_Y$ realizes $\Gamma_{f,n}$. For
+every $y\in Y$, the map $\Phi_y$ factors through the fiber
+$(A_h)_{f(y)}\cong\K$. On its essential representation
+space it is an order-zero map of effective multiplicity
+$n$. In particular, the image of any local rank-one
+projection is a positive operator of rank exactly $n$.
+\end{lemma}
+\begin{proof}
+If $a\ge0$ vanishes at $f(y)$, the rank identity gives
+$\rank\Phi_y(a)=0$, so $\Phi_y(a)=0$. Positive elements
+linearly span the ideal of sections vanishing at $f(y)$.
+Thus $\Phi_y$ vanishes on that ideal and factors through
+the fiber.
+
+The structure theorem for order-zero maps
+\cite[Theorem~2.3]{WZ} writes the resulting map on $\K$
+as a representation multiplied by a commuting positive
+operator. A representation of $\K$ is an amplification
+of its standard representation. After discarding the
+kernel of the commuting positive operator, the rank
+of the image of $e_{11}$ is the dimension of the
+multiplicity space. The prescribed rank is $n$.
+\end{proof}
+
+The same argument proves base-space linearity. For
+$g\in C(X)$ and $a\in A_h$, evaluation at every point gives
+\[
+ \Phi(ga)(y)=g(f(y))\Phi(a)(y).
+\]
+Consequently $\Phi$ extends to a $C(Y)$-linear order-zero
+map on the pullback $f^*A_h$. For clarity, the extension
+is given on algebraic balanced tensors by
+\[
+ \widetilde\Phi\Big(\sum_j b_j\otimes a_j\Big)(y)
+   =\sum_j b_j(y)\Phi_y(a_j).
+\]
+It is bounded by the fiber norm, because every fiber map
+is contractive. It is completely positive and order zero
+fiberwise, hence has those properties globally. We may
+therefore work over $Y$ with the pullback algebra, whose
+Dixmier--Douady class is $\delta$.
+
+Choose local trivializations over a sufficiently fine
+open cover $(V_i)$ of $Y$. Write their transition
+automorphisms as $\operatorname{Ad}(u_{ij})$, with local
+unitary lifts satisfying
+\begin{equation}\hypertarget{eq:sourcecocycle}{}\label{eq:sourcecocycle}
+ u_{ij}u_{jk}u_{ki}=z_{ijk}1.
+\end{equation}
+Refinements are understood when choosing the lifts.
+The scalar cocycle $(z_{ijk})$ represents $\delta$ under
+the exponential-sequence identification. The argument
+can equally be phrased in terms of the lifting bundle
+gerbe, so it does not require the original cover to be
+a good cover.
+
+In the $i$th chart, let
+\[
+ b_i(y)=\widetilde\Phi_y(e_{11}),\qquad
+ E_i(y)=\operatorname{ran} b_i(y).
+\]
+The matrix unit is used locally; multiplying it by a
+function equal to one on a smaller patch makes it an
+actual section whenever necessary. The operator $b_i(y)$
+is continuous in norm and has constant finite rank $n$.
+At each point its $n$th eigenvalue is positive. On a
+smaller neighborhood that eigenvalue stays bounded away
+from zero, so a fixed spectral cutoff gives its support
+projection continuously. Thus $E_i$ is a rank-$n$ Hermitian
+vector bundle on the chart.
+
+We record explicitly why these finite bundles transform
+by the inverse of the source cocycle. Let $\pi_i$ denote
+the supporting representation on the essential range
+of the local map. Its columns on $E_i$ can be recovered
+without taking any discontinuous global support projection:
+\begin{equation}\hypertarget{eq:columns}{}\label{eq:columns}
+ \pi_i(e_{k1})\big|_{E_i}
+ =\widetilde\Phi(e_{k1})\,
+       \big(b_i\big|_{E_i}\big)^{-1}.
+\end{equation}
+The inverse is locally bounded and continuous. These
+columns are isometries with pairwise orthogonal ranges
+and identify the essential representation bundle with
+$\ell^2\otimes E_i$.
+
+On overlaps, the two descriptions intertwine the source
+representations. The commutant of the standard $\K$
+representation is the multiplicity algebra. Therefore
+the transition between the descriptions has the form
+\[
+ u_{ij}\otimes v_{ij},
+\]
+where $v_{ij}$ is a unitary identification of the
+multiplicity bundles. Its continuity follows from
+\eqref{eq:columns}; after local frames are chosen it
+is an ordinary continuous $U(n)$-valued function.
+The actual transition operators satisfy the cocycle
+identity. In view of \eqref{eq:sourcecocycle}, this means
+\begin{equation}\hypertarget{eq:inversecocycle}{}\label{eq:inversecocycle}
+ v_{ij}v_{jk}v_{ki}=z_{ijk}^{-1}1_n.
+\end{equation}
+This is precisely a rank-$n$ twisted vector bundle for
+the inverse gerbe.
+
+The conjugation maps $\operatorname{Ad}(v_{ij})$ are
+genuine transition maps for an $M_n$-algebra bundle
+$\mathcal E$. Equation~\eqref{eq:inversecocycle} gives
+$\DD(\mathcal E)=-\delta$. Taking determinants in that
+equation gives
+\[
+ \det(v_{ij})\det(v_{jk})\det(v_{ki})=z_{ijk}^{-n}.
+\]
+Thus $z^{-n}$ is a coboundary and $n\delta=0$.
+Degeneracy of the original map on an orthogonal complement
+does not affect any step: all finite-rank bundles were
+extracted from its actual positive images.
+
+\section{Realization and the low-dimensional criterion}
+\hypertarget{sec:converse}{}\label{sec:converse}
+
+Suppose an $M_n$-algebra bundle $\mathcal E$ with
+$\DD(\mathcal E)=-\delta$ is given, and let
+$D=\Gamma(Y,\mathcal E)$ be its unital section algebra.
+The balanced tensor product
+\[
+ (f^*A_h)\otimes_{C(Y)}D
+\]
+is a stable continuous-trace algebra over $Y$ with
+Dixmier--Douady class $\delta-\delta=0$. The
+continuous-trace classification theorem therefore
+identifies it with $C(Y,\K)$ \cite[Theorem~1.1]{Rosenberg}.
+Under such an identification, the map
+\begin{equation}\hypertarget{eq:hom-realization}{}\label{eq:hom-realization}
+ A_h\longrightarrow(f^*A_h)\otimes_{C(Y)}D,
+ \qquad a\longmapsto f^*a\otimes1_D
+\end{equation}
+is a $*$-homomorphism realizing $\Gamma_{f,n}$.
+Indeed, on each fiber it is the amplification
+$a\mapsto a\otimes1_n$, which has multiplicity $n$.
+It is fiberwise nondegenerate. This proves the exact
+bundle criterion in Theorem~\ref{thm:rank-realization}.
+
+For completeness, we give the low-dimensional obstruction
+calculation rather than replacing it with a statement
+about the greatest common divisor of possible ranks.
+
+\begin{lemma}\hypertarget{lem:low-dimensional}{}\label{lem:low-dimensional}
+Let $Y$ be a finite CW complex of dimension at most four.
+For $n\ge1$ and $\delta\in H^3(Y;\Z)$, a bundle of
+$M_n$-algebras with class $\delta$ exists if and only if
+$n\delta=0$.
+\end{lemma}
+\begin{proof}
+Necessity is the determinant calculation above. For
+$n=1$, both conditions say that $\delta=0$.
+Assume $n\ge2$. The coefficient exact sequence gives
+\[
+ H^2(Y;\Z/n)\xrightarrow{\beta_n}H^3(Y;\Z)
+ \xrightarrow{\times n}H^3(Y;\Z).
+\]
+If $n\delta=0$, choose $\xi$ with $\beta_n(\xi)=\delta$.
+
+The low homotopy groups of $BPU(n)$ are
+\[
+ \pi_1(BPU(n))=0,\qquad
+ \pi_2(BPU(n))=\Z/n,\qquad
+ \pi_3(BPU(n))=0.
+\]
+The map to its third Postnikov section
+$BPU(n)\to K(\Z/n,2)$ is therefore four-connected.
+Its homotopy fiber is three-connected, so the first
+possible obstruction to lifting a map from $Y$ occurs
+in degree five. Since $\dim Y\le4$, a map representing
+$\xi$ lifts to $BPU(n)$.
+
+The resulting principal $PU(n)$-bundle determines an
+$M_n$-algebra bundle. Its Dixmier--Douady class is
+$\beta_n(\xi)$, by the central extension
+$1\to U(1)\to U(n)\to PU(n)\to1$.
+It therefore has the required class. This is the
+low-dimensional part of the classical topological
+period--index calculation; see \cite{AW} for the
+higher Postnikov obstructions.
+\end{proof}
+
+Applied to $-\delta$, the lemma finishes the proof of
+Theorem~\ref{thm:rank-realization}.
+
+\section{Compact classes with no order-zero realization}
+
+The abstract class assigned to an order-zero map $\Phi$
+has endpoint $\Cu[\Phi]$; see
+\cite[Theorem~6.3 and Definition~6.4]{APT}. The endpoint
+of the constant path $\Psi_{f,n}$ is $\Psi_{f,n}$ itself.
+Consequently an equality of abstract classes would imply
+\[
+ \rho_Y\Cu[\Phi]
+ =\rho_Y\Psi_{f,n}
+ =\Gamma_{f,n},
+\]
+where the second equality uses
+\eqref{eq:sectionidentity}. Theorem~\ref{thm:rank-realization}
+now proves Theorem~\ref{thm:nonrealization}.
+
+For the sphere example, $H^3(S^3;\Z)=\Z$, so
+$nh\ne0$ for every $n\ge1$ whenever $h\ne0$.
+Every individual cycle $n[x]$ is realized by a finite
+amplification of fiber evaluation into $\K$. Nevertheless,
+the family $x\mapsto n[x]$ over the entire sphere has no
+order-zero realization into $C(S^3,\K)$. The obstruction
+is global: the local multiplicity spaces would have to
+glue with the inverse of a nontorsion gerbe.
+
+There is also a sharp torsion example. Let
+\[
+ Y=M(\Z/k,2)=S^2\cup_k e^3,\qquad k\ge2.
+\]
+Its integral third cohomology is $\Z/k$. Let $A_h$ have
+class a generator, and take $f=\mathrm{id}_Y$. The rank
+family $\Gamma_{f,n}$ is realizable exactly when $k$ divides
+$n$. For all other $n$, the selected compact class
+$c_{f,n}$ is not realizable. For the divisible values,
+the assertion is existence of a realization of the
+rank family; it is not an assertion about the selected
+scalar-section lift $\Psi_{f,n}$.
+
+\section{An infinite-multiplicity realization}
+\hypertarget{sec:infinite}{}\label{sec:infinite}
+
+We prove Theorem~\ref{thm:infinite} at the level of internal-hom
+paths. Equality of endpoint rank maps alone would not suffice.
+
+We use the following form of finite-dimensional Cuntz comparison.
+Fix $d=\dim Y$ and the deliberately nonoptimal constant
+$L=10(d+1)$. Suppose $s,t\in\Cu(C(Y))$, the support of $s$
+is compactly contained in an open set $U$, the support of $t$
+is $U$, and
+\begin{equation}\hypertarget{eq:localcomparison}{}\label{eq:localcomparison}
+ \rank s(y)+L\le\rank t(y)\qquad(y\in U).
+\end{equation}
+Then $s\le t$. This is the localized version of the uniform
+rank comparison theorem of Toms
+\cite[Theorem~3.15 and the paragraph following it]{Toms}.
+One works in $C_0(U,\K)$; the one-point compactification of
+$U$ has dimension at most $d+1$. The theorem gives a buffer
+of $9(d+1)$ for finite matrices, and the usual positive cutoffs
+and finite-corner approximation give the stated stabilized
+version. More explicitly, a cutoff of the source has compact
+support in $U$ and bounded rank. On a compact neighborhood of
+that support, finitely many eigenvalue bounds retain the needed
+ranks of a target cutoff in a finite corner. Outside a smaller
+neighborhood one can add a trivial positive summand to apply
+the compact-space comparison theorem; multiplying the resulting
+comparison by a central function equal to one on the source
+support removes that summand. Passing through source cutoffs
+proves the claim. The slack in $L$ avoids any assertion of an
+optimal comparison constant.
+
+Choose a stable continuous-trace algebra $D$ over $Y$ with
+Dixmier--Douady class $-\delta$, and choose a strictly positive
+contraction $b\in D$. The balanced tensor product
+\[
+ (f^*A_h)\otimes_{C(Y)}D
+\]
+is stable continuous trace with zero class, so fix an
+identification with $B_Y$. Define
+\begin{equation}\hypertarget{eq:infinite-map}{}\label{eq:infinite-map}
+ \Phi_\infty(a)=f^*a\otimes b.
+\end{equation}
+This is a completely positive contraction and has order zero:
+the product of the images of orthogonal positive elements is zero.
+Its order-zero cutdowns are
+\[
+ (\Phi_\infty)_\varepsilon(a)
+       =f^*a\otimes(b-\varepsilon)_+.
+\]
+Put
+\[
+ m_\varepsilon(y)=\rank(b(y)-\varepsilon)_+,
+ \qquad F_\varepsilon=\Cu[(\Phi_\infty)_\varepsilon].
+\]
+Their fiber ranks satisfy
+\begin{equation}\hypertarget{eq:cutranks}{}\label{eq:cutranks}
+ \rank F_\varepsilon(x)(y)
+   =m_\varepsilon(y)r_x(f(y)).
+\end{equation}
+
+For every $\varepsilon>0$, compactness of $Y$ gives
+$M_\varepsilon:=\sup_Ym_\varepsilon<\infty$.
+Also
+\begin{equation}\hypertarget{eq:uniformmultiplicity}{}\label{eq:uniformmultiplicity}
+ \inf_{y\in Y}m_\varepsilon(y)\longrightarrow\infty
+ \quad\text{as }\varepsilon\downarrow0.
+\end{equation}
+Indeed, strict positivity of $b$ makes every fiber $b(y)$
+have infinite rank. For each fixed $k$, its $k$th eigenvalue
+is a positive continuous function on the compact space $Y$,
+and therefore has a positive minimum.
+
+Recall that $F\prec G$ for generalized Cu-morphisms means
+$F(x')\ll G(x)$ whenever $x'\ll x$. We show that the path
+$(F_\varepsilon)_{\varepsilon\downarrow0}$ and the increasing
+sequence of compact constant paths $(\Psi_{f,n})_n$ are
+cofinal for this relation.
+
+First fix $n$. Choose $\eta>\varepsilon>0$ so small that
+$m_\eta(y)\ge n+L$ everywhere. Given $x'\ll x$, choose
+$x'\ll x''\ll x$. In the open set
+$U=\{y:r_{x''}(f(y))>0\}$, the source
+$\Psi_{f,n}(x')$ has compactly contained support. Formula
+\eqref{eq:cutranks} gives the uniform rank buffer needed in
+\eqref{eq:localcomparison}, so
+\[
+ \Psi_{f,n}(x')\le F_\eta(x'').
+\]
+The order-zero cutdown relation gives
+$F_\eta(x'')\ll F_\varepsilon(x)$ because $\eta>\varepsilon$
+and $x''\ll x$; this is the path relation proved in
+\cite[Theorem~6.3]{APT}. Consequently
+\begin{equation}\hypertarget{eq:forwardcofinal}{}\label{eq:forwardcofinal}
+ \Psi_{f,n}\prec F_\varepsilon.
+\end{equation}
+
+Conversely, fix $\varepsilon>0$ and choose an integer
+$N\ge M_\varepsilon+L$. If $x'\ll x''\ll x$, use
+$U=\{y:r_{x''}(f(y))>0\}$ again. The support of
+$F_\varepsilon(x')$ is compactly contained in $U$, and
+\[
+ \rank F_\varepsilon(x')(y)+L
+       \le N r_{x''}(f(y))\qquad(y\in U).
+\]
+Thus localized comparison and then compact containment
+under the Cu-morphism $\Psi_{f,N}$ give
+\[
+ F_\varepsilon(x')\le\Psi_{f,N}(x'')
+                  \ll\Psi_{f,N}(x).
+\]
+Therefore
+\begin{equation}\hypertarget{eq:reversecofinal}{}\label{eq:reversecofinal}
+ F_\varepsilon\prec\Psi_{f,N}.
+\end{equation}
+If the relevant open set is empty, the same statements
+hold because the source is zero.
+
+Equations~\eqref{eq:forwardcofinal} and
+\eqref{eq:reversecofinal} prove equality of the two
+internal-hom path classes. This is
+Theorem~\ref{thm:infinite}.
+
+In the sphere case the elements $c_n$ are strictly increasing:
+their endpoint ranks on a local rank-one test distinguish
+the integers $n$. Their supremum is therefore noncompact.
+The construction proves that the collection
+\[
+ \{\beta(\Phi):\Phi:A_h\to C(S^3,\K)
+                  \text{ is c.p.c. order zero}\}
+\]
+is not a downward-hereditary subset of the abstract internal
+hom: it contains $\sup_n c_n$ and omits each compact $c_n$
+below that element. No quotient of order-zero maps by a
+separate equivalence relation is used in this assertion.
+
+\section{Unordered configurations and their spectral covers}
+\hypertarget{sec:configurations}{}\label{sec:configurations}
+
+The obstruction also detects how distinct evaluation points move
+and exchange places. Write $\operatorname{UConf}_n(X)$ for the
+space of unordered configurations of $n$ distinct points of $X$,
+with the quotient topology from the ordered configuration space.
+Let
+\[
+ \xi:Y\longrightarrow\operatorname{UConf}_n(X)
+\]
+be continuous. Its spectral cover is
+\[
+ Z=\{(y,x)\in Y\times X:x\in\xi(y)\},\qquad
+ \pi:Z\longrightarrow Y,\quad g:Z\longrightarrow X,
+\]
+where $\pi(y,x)=y$ and $g(y,x)=x$. The map $\pi$ is an
+$n$-sheeted covering. Indeed, disjoint neighborhoods of the
+points in any fixed configuration label its nearby points
+uniquely. Since $Y$ is a finite CW complex, so is $Z$.
+
+For a positive integer $k$, define
+\begin{equation}\hypertarget{eq:configurationrank}{}\label{eq:configurationrank}
+ \Gamma_{\xi,k}(a)(y)
+ =k\sum_{z\in\pi^{-1}(y)}r_a(g(z)).
+\end{equation}
+This is a Cu-morphism to $\Lsc(Y,\Nb)$. Additivity, order
+and suprema are immediate. For compact containment, apply
+the uniform eigenvalue-cutoff argument of
+Lemma~\ref{lem:rank-Cu} on the compact cover $Z$ and sum
+over its finitely many sheets. Equivalently, on each
+evenly covered neighborhood it is a finite sum of the
+rank maps already considered, with one uniform cutoff
+working over all of $Y$.
+
+\begin{theorem}\hypertarget{thm:configurations}{}\label{thm:configurations}
+There is a c.p.c. order-zero map $\Phi:A_h\to C(Y,\K)$
+with $\rho_Y\Cu[\Phi]=\Gamma_{\xi,k}$ if and only if
+there is a bundle of $M_k$-algebras over $Z$ with
+Dixmier--Douady class $-g^*h$.
+In particular, for $k=1$ the exact criterion is
+\[
+ g^*h=0\quad\text{in }H^3(Z;\Z).
+\]
+If $\dim Y\le4$, the criterion for general $k$ is
+$k g^*h=0$.
+When a realization exists, one can choose it to be
+a fiberwise nondegenerate $*$-homomorphism.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\Phi$ is given. Fix an evenly covered
+neighborhood of a point of $Y$, and choose disjoint
+neighborhoods in $X$ of the corresponding $n$ evaluation
+points. Shrink the neighborhood in $Y$ so that each
+labelled branch stays in its chosen source neighborhood.
+Positive sections supported there isolate the branch:
+the other summands in \eqref{eq:configurationrank} vanish.
+The supporting representation of $\Phi_y$ is therefore
+the direct sum of the representations at those $n$
+points, each with effective multiplicity $k$.
+
+Apply the local rank-one construction of
+Section~\ref{sec:multiplicity} to one branch at a time.
+It gives a rank-$k$ multiplicity bundle on each local
+sheet of $Z$. When the sheets are relabelled, these
+bundles are relabelled with them. On overlaps of source
+trivializations their transition maps have inverse
+scalar cocycle, exactly as in
+\eqref{eq:inversecocycle}. Their endomorphism bundles
+therefore glue on $Z$ to an $M_k$-algebra bundle with
+class $-g^*h$. This argument does not assume that the
+cover splits into global graphs.
+
+Conversely, suppose that such a matrix-algebra bundle
+exists on $Z$. Theorem~\ref{thm:rank-realization}, with
+base $Z$ and map $g$, gives a fiberwise nondegenerate
+$*$-homomorphism
+\[
+ \psi:A_h\longrightarrow C(Z,\K)
+\]
+of multiplicity $k$ at $g(z)$.
+Consider the Hilbert bundle over $Y$ whose fiber is
+\[
+ \mathcal H_y=\bigoplus_{z\in\pi^{-1}(y)}\ell^2.
+\]
+It is a locally trivial infinite-dimensional Hilbert
+bundle: its transition operators permute the sheets.
+Consequently its compact-operator bundle has zero
+Dixmier--Douady class, since these are actual unitary
+transition operators. Continuous-trace classification
+identifies its section algebra with $C(Y,\K)$.
+
+On this bundle define
+\[
+ \Phi(a)_y=\bigoplus_{z\in\pi^{-1}(y)}\psi(a)(z).
+\]
+The direct sum is finite, so these are continuous
+compact-operator sections. This defines a
+$*$-homomorphism. Its fiber ranks are exactly
+\eqref{eq:configurationrank}, and it is fiberwise
+nondegenerate. The remaining assertions follow from
+Lemma~\ref{lem:low-dimensional}, since $\dim Z=\dim Y$.
+\end{proof}
+
+Composition with $\iota_Y$ once again gives selected
+compact internal-hom classes
+\[
+ c_{\xi,k}=[\text{the constant path }
+               \iota_Y\Gamma_{\xi,k}].
+\]
+Failure of the bundle condition in
+Theorem~\ref{thm:configurations} proves that these
+classes have no order-zero realization. The positive
+direction continues to concern the rank family,
+without asserting realization of that selected full
+Cu lift.
+
+\begin{example}\hypertarget{ex:braid}{}\label{ex:braid}
+Let $X=S^3$, with any Dixmier--Douady class $h$, and
+choose an embedded circle $\gamma:S^1\to S^3$.
+The formula
+\[
+ \xi(z^2)=\{\gamma(z),\gamma(-z)\}
+\]
+defines a continuous map $S^1\to\operatorname{UConf}_2(S^3)$.
+Its spectral cover is the connected double cover
+$z\mapsto z^2$ of the circle. The two points exchange
+places around the base circle. Nevertheless the family
+has a multiplicity-one realization, because
+$H^3(S^1;\Z)=0$. Thus a nontrivial permutation of the
+points is compatible with realization; the relevant
+twist is the pullback to the cover.
+\end{example}
+
+\begin{example}\hypertarget{ex:transfer}{}\label{ex:transfer}
+Put
+\[
+ X=S^2\times S^1,\qquad Y=\mathbb{RP}^2\times S^1,
+ \qquad \xi([v],z)=\{(v,z),(-v,z)\}.
+\]
+Here the spectral cover is $Z=X$, its map $g$ is the
+identity, and $\pi$ is the orientation double cover
+on the first factor. Let $h=2\omega$, where
+$\omega$ generates $H^3(X;\Z)\cong\Z$.
+For every $k\ge1$, the class $k g^*h=2k\omega$ is
+nonzero. Theorem~\ref{thm:configurations} therefore
+excludes every positive finite branch multiplicity.
+
+On the other hand, the K\"unneth formula gives
+\[
+ H^3(Y;\Z)\cong
+ H^2(\mathbb{RP}^2;\Z)\otimes H^1(S^1;\Z)
+ \cong\Z/2.
+\]
+The cohomological transfer of $h=2\omega$ along
+$\pi$ is consequently zero. Thus even vanishing
+of the transferred class on $Y$ does not suffice:
+the obstruction must vanish in the appropriate
+degree on the actual spectral cover.
+\end{example}
+
+\section{Scope of the geometric conclusion}
+
+The construction uses the actual abstract bivariant
+Cuntz semigroup. It produces explicit compact elements
+in that internal hom, and it proves that they cannot
+come from order-zero maps. It does not identify the full
+Cuntz semigroups of continuous-trace algebras with
+different twists, and it does not say that the full
+internal hom loses all twisting information.
+
+The rank-family realization criterion is exactly the
+classical finite-dimensional gerbe-module condition.
+This makes the connection with the topological Brauer
+group precise: a scalar cycle family is always a
+well-defined Cu-level datum, while a finite multiplicity
+operator realization must supply compatible projective
+multiplicity bundles. In dimension at most four the
+obstruction is the single class $n f^*h$; in higher
+dimensions the full matrix-bundle lifting problem is
+required. The higher obstructions are those studied in
+the topological period--index problem \cite{AW}.
+
+These statements are a bounded result toward the
+geometric program in Gardella--Perera Problem~16.11.
+They do not amount to a general bivariant UCT, a
+classification of all internal-hom elements, or a
+resolution of the separate nonregular AH problems
+in that survey.
+
+\begin{thebibliography}{99}
+\bibitem{APT}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups},
+International Mathematics Research Notices 2020 (2020),
+5342--5386.
+\href{https://arxiv.org/abs/1702.01588}{arXiv:1702.01588v2}.
+
+\bibitem{AW}
+B.~Antieau and B.~Williams,
+\emph{The topological period--index problem over 6-complexes},
+Journal of Topology 7 (2014), 617--640.
+\href{https://doi.org/10.1112/jtopol/jtt042}{doi:10.1112/jtopol/jtt042}.
+
+\bibitem{BCMMS}
+P.~Bouwknegt, A.~L.~Carey, V.~Mathai, M.~K.~Murray,
+and D.~Stevenson,
+\emph{Twisted K-theory and K-theory of bundle gerbes},
+Communications in Mathematical Physics 228 (2002), 17--45.
+\href{https://doi.org/10.1007/s002200200646}{doi:10.1007/s002200200646}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences 13 (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{Rosenberg}
+J.~Rosenberg,
+\emph{Continuous-trace algebras from the bundle theoretic point of view},
+Journal of the Australian Mathematical Society, Series A,
+47 (1989), 368--381.
+\url{https://www.math.umd.edu/~jmr/CTAlgebrasBundles.pdf}.
+
+\bibitem{Toms}
+A.~S.~Toms,
+\emph{Stability in the Cuntz semigroup of a commutative $C^*$-algebra},
+Proceedings of the London Mathematical Society (3) 96 (2008), 1--25.
+\href{https://doi.org/10.1112/plms/pdm023}{doi:10.1112/plms/pdm023}.
+
+\bibitem{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Advances in Mathematics 394 (2022), article 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+
+\bibitem{WZ}
+W.~Winter and J.~Zacharias,
+\emph{Completely positive maps of order zero},
+M\"unster Journal of Mathematics 2 (2009), 311--324.
+\href{https://arxiv.org/abs/0903.3290}{arXiv:0903.3290}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Asymptotic bundle embedding costs and a Chern-invisible Moore obstruction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\thb}{\theta}
+\setlength{\emergencystretch}{2em}
+\title{Asymptotic bundle embedding costs\\
+\large A stable reduction and an exact obstruction invisible to ordinary Chern classes}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For the external sums of a fixed complex vector bundle, we prove that
+the asymptotic rank of a trivial-bundle complement is determined by
+stable geometric dimension.  A single stabilization buffer can be
+reused through arbitrarily many independent factors; in particular,
+stably trivial bundles have uniformly bounded complement cost.
+We then compute an exact contrasting example.  On the six-dimensional
+Moore space $Z=\Sigma^4\mathbb RP^2$ there is a rank-two complex bundle
+$E$ with $E\oplus E\cong\theta^4$ and $c(E)=1$, but the sum of its
+pullbacks to $Z^C$ embeds in a trivial bundle precisely when the latter
+has rank at least $4C$.  Gamma operations and the split K\"unneth
+theorem detect this linear obstruction.
+Localizing the bundle in a cube stage gives two positive Cuntz classes
+with equal twofold sums and an exact, positive scalar correction
+threshold.  A second Moore space has stable geometric dimension
+three although its gamma height is only two; stable Euler classes
+compress its fourfold external sum to rank nine, placing the
+asymptotic cost between two and $9/4$.  Complex cobordism and
+smash nilpotence make the upper bound strict and show that no
+finite-block ratio above two attains the asymptotic infimum.
+For this second example, ordinary suspension-spectrum factorization
+through $BU(r)$ has exact minimum rank $2C$ on $C$ factors;
+this stable factorization is distinguished from an actual bundle lift.
+These are bounded geometric comparison calculations;
+they do not provide a model of the entire Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{Stable geometric dimension and external sums}
+
+Throughout the first three sections, spaces are connected finite CW
+complexes and bundles are complex.  Write $\theta^k$ for the trivial
+rank-$k$ bundle.  For $g\in\widetilde K^0(Y)$ define
+\[
+ \gd_Y(g)=\min\{k\geq0:
+        g=[F]-[\theta^k]\text{ for a rank-}k\text{ bundle }F\}.
+\]
+The set is nonempty: adding a complement to the negative bundle in
+any virtual-bundle representative gives a representative with trivial
+negative part.  The minimum concerns a stable class, and does not
+assert cancellation of actual bundles.
+
+If $E$ has rank $r$, put
+\[
+ E_C=\bigoplus_{j=1}^C\operatorname{pr}_j^*E
+       \quad\text{over }Y^C,
+ \qquad
+ e_C(E)=\min\{k\geq0:E_C\text{ embeds in }\theta^{rC+k}\}.
+\]
+All embeddings mean fiberwise injective bundle maps; a Hermitian metric
+then provides an orthogonal bundle complement.
+
+\begin{lemma}[Reusing a stabilization buffer]\hypertarget{lem:buffer}{}\label{lem:buffer}
+Suppose that $V\oplus\theta^k\cong\theta^{v+k}$ for a rank-$v$
+bundle $V$ on a compact space $W$.  For every $m\geq1$,
+\[
+ \left(\bigoplus_{j=1}^m\operatorname{pr}_j^*V\right)
+       \oplus\theta^k\cong\theta^{mv+k}
+       \quad\text{over }W^m.
+\]
+More generally, if $E\oplus\theta^k\cong F\oplus\theta^k$ for
+bundles of the same rank, their external sums over any number of
+factors become isomorphic after adding that same $\theta^k$.
+\end{lemma}
+
+\begin{proof}
+Apply the given isomorphism to the first pulled-back bundle together
+with $\theta^k$.  Split the resulting trivial $v+k$ summand as
+$\theta^v\oplus\theta^k$, and use the second summand with the next
+pulled-back bundle.  Repeating this operation uses only one buffer.
+For the second statement, perform the same replacement one summand
+at a time, retaining the trivial buffer at every step.
+\end{proof}
+
+\begin{theorem}[Stable formula for asymptotic embedding cost]\hypertarget{thm:stable}{}\label{thm:stable}
+Let $E$ have rank $r$ over $Y$, and set
+\[
+ g=-([E]-[\theta^r]),\qquad
+ g_C=\sum_{j=1}^C\operatorname{pr}_j^*g,
+ \qquad d_C=\gd_{Y^C}(g_C).
+\]
+Then
+\begin{equation}\hypertarget{eq:stable-limit}{}\label{eq:stable-limit}
+ \lim_{C\to\infty}\frac{e_C(E)}C
+   =\inf_{C\geq1}\frac{e_C(E)}C
+   =\inf_{C\geq1}\frac{d_C}C
+   =\lim_{C\to\infty}\frac{d_C}C.
+\end{equation}
+In particular, this limit depends only on the reduced stable class
+$[E]-[\theta^r]$.  If that class is zero, the numbers $e_C(E)$ are
+bounded independently of $C$.
+\end{theorem}
+
+\begin{proof}
+Pullback and direct sum of embeddings give
+$e_{C+D}(E)\leq e_C(E)+e_D(E)$.  Direct sums of representatives
+likewise give $d_{C+D}\leq d_C+d_D$.  The elementary subadditivity
+lemma therefore supplies both limits and identifies each with its
+infimum.  Every actual complement is a representative of $g_C$, so
+$d_C\leq e_C(E)$.
+
+Fix $C$.  Choose a rank-$d_C$ bundle $F_C$ such that
+$[F_C]-[\theta^{d_C}]=g_C$.  Thus $E_C\oplus F_C$ is stably
+trivial.  There is a finite $k_C$ with
+\[
+ E_C\oplus F_C\oplus\theta^{k_C}
+       \cong\theta^{rC+d_C+k_C}.
+\]
+Apply Lemma~\ref{lem:buffer} to this whole bundle over $Y^C$ and
+repeat the block $m$ times.  The result contains $E_{mC}$ and yields
+\[
+ e_{mC}(E)\leq m d_C+k_C.
+\]
+Dividing by $mC$ and letting $m\to\infty$ shows that the first
+limit in \eqref{eq:stable-limit} is at most $d_C/C$.  Now take the
+infimum over $C$.  This proves all equalities.  The last assertion
+follows directly from Lemma~\ref{lem:buffer} applied to $E$ itself.
+\end{proof}
+
+The formula removes unstable cancellation from this asymptotic
+global-bundle problem.  It does not replace stable geometric dimension
+by ordinary characteristic classes.  The distinction is essential in
+the example below.
+
+\section{A rank-two bundle on a six-dimensional Moore space}
+
+Let
+\[
+ Z=\Sigma^4\mathbb RP^2
+     = S^5\cup_{2} e^6,
+ \qquad q:Z\longrightarrow Z/S^5\cong S^6.
+\]
+The displayed CW description uses reduced suspension.  Let
+$b\in\widetilde K^0(S^6)\cong\Z$ be a Bott generator with
+$\operatorname{ch}_3(b)$ an integral generator of $H^6(S^6;\Z)$,
+and put $g=q^*b$.
+
+\begin{lemma}\hypertarget{lem:moore-bundle}{}\label{lem:moore-bundle}
+There is a rank-two bundle $E$ over $Z$ such that
+\[
+ \widetilde K^0(Z)=\Z/2=\langle g\rangle,
+ \qquad [E]-[\theta^2]=g,
+ \qquad E\oplus E\cong\theta^4,
+ \qquad c(E)=1.
+\]
+Also $K^1(Z)=0$.
+\end{lemma}
+
+\begin{proof}
+The reduced $K$-theory sequence of the degree-two mapping cone gives
+\[
+ \widetilde K^0(Z)\cong\operatorname{coker}(2:\Z\to\Z)=\Z/2,
+ \qquad K^1(Z)=0,
+\]
+and the quotient pullback $q^*$ sends $b$ to the nonzero class.
+The only nonzero reduced integral cohomology group of $Z$ is
+$H^6(Z;\Z)=\Z/2$.  On $S^6$, the Chern-character identity and Bott
+normalization give $c_3(b)=2\operatorname{ch}_3(b)$, up to the
+irrelevant choice of generator.  Hence $c_3(g)=0$ and all other
+positive Chern classes of $g$ vanish.
+
+For completeness, the needed stable-range facts follow from
+$U(n+1)/U(n)=S^{2n+1}$.  The stabilization map $BU(n)\to BU$
+has $2n$-connected homotopy fiber.  Obstruction theory therefore
+realizes every stable class by a rank-$n$ bundle on a complex of
+dimension at most $2n+1$, and gives uniqueness in dimension at most
+$2n$.  In particular, $g$ has a rank-three representative $V$ on
+$Z$.  Its unit sphere bundle has fiber $S^5$.  On the six-dimensional
+base the only obstruction to a section is the Euler class of the
+underlying oriented real bundle, which equals $c_3(V)=0$.
+Thus $V\cong\theta\oplus E$ for a rank-two bundle $E$.
+These standard obstruction facts are recorded in
+\hyperref[ref:H]{[H]}, \S3.3, especially Proposition~3.22.
+
+Since $2g=0$, the rank-four bundle $E\oplus E$ is stably trivial.
+It lies in the uniqueness range just described and is therefore
+actually trivial.  Finally $c(E)=1$ follows either from the stable
+calculation or directly from $H^2(Z;\Z)=H^4(Z;\Z)=0$.
+\end{proof}
+
+The one-factor geometric dimension two, gamma dimension two,
+and Chern dimension zero were computed by Matthey
+\hyperref[ref:Ma]{[Ma]}, Proposition~2.3.1 and its first example,
+pp.~30--31.  We have included the bundle construction to make the
+external-sum argument below self-contained.
+The fact that $Z$ is $C$-trivial, meaning that every complex bundle
+on it has total Chern class one, is also the special case $k=4,n=2$
+of Naolekar--Thakur, Theorem~1.1
+\hyperref[ref:NT]{[NT]}.  The next calculation records information
+that this vanishing does not see.
+
+\section{Gamma operations and the exact embedding threshold}
+
+For a rank-zero $K$-class $x$, use the convention
+\[
+ \gamma_t(x)=\lambda_{t/(1-t)}(x),
+ \qquad \lambda_s(x)=\sum_{j\geq0}\lambda^j(x)s^j.
+\]
+These operations are natural and satisfy
+$\gamma_t(x+y)=\gamma_t(x)\gamma_t(y)$.  If
+$x=[F]-[\theta^k]$ for a rank-$k$ bundle, then
+\begin{equation}\hypertarget{eq:gamma-bound}{}\label{eq:gamma-bound}
+ \gamma_t(x)
+  =\sum_{j=0}^k[\Lambda^jF]t^j(1-t)^{k-j},
+\end{equation}
+which is a polynomial of degree at most $k$.  Thus a nonzero
+$\gamma^d(x)$ forces $\gd(x)\geq d$.
+
+\begin{lemma}\hypertarget{lem:gamma}{}\label{lem:gamma}
+For the class $g$ of Lemma~\ref{lem:moore-bundle},
+\[
+ \gamma_t(g)=1+g(t+t^2).
+\]
+\end{lemma}
+
+\begin{proof}
+We first compute on the torsion-free group $K^0(S^6)$, so no
+division by an integer is being performed on a torsion group.
+The Bott class satisfies $b^2=0$ and
+$\psi^m(b)=m^3b$ for the Adams operations.  The latter formula is
+\hyperref[ref:H]{[H]}, Proposition~2.21.  The formal Newton identity
+in $K^0(S^6)\otimes\Q[[s]]$ gives
+\begin{align*}
+ \lambda_s(b)
+ &=\exp\left(\sum_{m\geq1}
+          \frac{(-1)^{m-1}}m\psi^m(b)s^m\right)\\
+ &=1+b\sum_{m\geq1}(-1)^{m-1}m^2s^m
+   =1+b\frac{s(1-s)}{(1+s)^3}.
+\end{align*}
+Substitution $s=t/(1-t)$ gives
+\[
+ \gamma_t(b)=1+b\,t(1-t)(1-2t)
+            =1+b(t-3t^2+2t^3).
+\]
+All coefficients are integral, so the equality holds in the original
+torsion-free $K$-ring.  Pull it back by $q$ and use $2g=0$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:product}{}\label{lem:product}
+Put $g_j=\operatorname{pr}_j^*g\in K^0(Z^C)$.  The product
+$g_1\cdots g_C$ is nonzero and generates a direct summand
+isomorphic to $\Z/2$ in $K^0(Z^C)$.
+\end{lemma}
+
+\begin{proof}
+Use the split, $\Z/2$-graded K\"unneth short exact sequence for
+complex $K$-theory of finite CW complexes.  Its left-hand map is the
+external product, and the splitting is as abelian groups, without any
+claim of naturality.  The precise splitting theorem is due to
+B\"odigheimer \hyperref[ref:B]{[B]}, Theorem~5.8; see also the
+explicit formulation in \hyperref[ref:Bl]{[Bl]}, Theorem~23.1.3.
+
+For $C=1$, the assertion is the split decomposition
+$K^0(Z)=\Z\oplus\Z/2$.  Suppose it holds for $C$.  The direct
+summand generated by $g_1\cdots g_C$ tensored with the direct
+summand generated by $g$ is
+$(\Z/2)\otimes(\Z/2)\cong\Z/2$.
+It is a direct summand of the tensor term in the K\"unneth sequence.
+That tensor term injects as a direct summand into $K^0(Z^{C+1})$,
+and its indicated generator maps to $g_1\cdots g_{C+1}$.
+This proves the induction.  The splitting matters here: tensor
+injection alone would not exclude a torsion element becoming
+divisible inside a nonsplit extension before the next tensor product.
+\end{proof}
+
+\begin{theorem}[Exact Moore-space cost]\hypertarget{thm:moore}{}\label{thm:moore}
+Let $E$ be as in Lemma~\ref{lem:moore-bundle}.  For every $C\geq1$,
+\[
+ \gd_{Z^C}\left(\sum_{j=1}^C g_j\right)=2C,
+ \qquad e_C(E)=2C.
+\]
+Equivalently, $E_C$ embeds in $\theta^N$ if and only if $N\geq4C$.
+Nevertheless $c(E_C)=1$, and $E_C$ has no nonzero trivial subbundle.
+\end{theorem}
+
+\begin{proof}
+Multiplicativity and Lemma~\ref{lem:gamma} give
+\[
+ \gamma_t\left(\sum_{j=1}^C g_j\right)
+       =\prod_{j=1}^C\bigl(1+g_jt+g_jt^2\bigr).
+\]
+The coefficient of $t^{2C}$ is $g_1\cdots g_C$, which is nonzero
+by Lemma~\ref{lem:product}.  Equation~\eqref{eq:gamma-bound}
+therefore forces rank at least $2C$ for every actual representative
+of this reduced class.  The bundle $E_C$ attains that rank.
+
+If $E_C\oplus F\cong\theta^N$, then
+\[
+ [F]-[\theta^{N-2C}]=-\sum_jg_j=\sum_jg_j,
+\]
+since $2g_j=0$.  Thus $N-2C\geq2C$.  Conversely,
+$E_C\oplus E_C\cong\theta^{4C}$ follows by pulling back
+$E\oplus E\cong\theta^4$ from each factor.
+The Whitney formula gives $c(E_C)=1$.  A decomposition
+$E_C\cong\theta\oplus F$ would represent $\sum_jg_j$ by a
+rank-$(2C-1)$ bundle, contradicting the already proved bound.
+\end{proof}
+
+\section{An exact scalar correction threshold in a cube limit}
+
+We state the consequence for a standard independent-coordinate
+system.  Let
+\[
+ A=\varinjlim(A_i,\phi_i),\qquad
+ A_i=M_{r_i}(C(X_i)),\qquad X_i\text{ a cube},
+\]
+where each connecting map is unital and diagonal, with eigenmaps the
+independent block coordinate projections and finitely many point
+evaluations.  Each block coordinate occurs once.  Assume that the
+limit is simple, that $r_i\to\infty$, and that the coordinate tail
+is positive.  For $j\geq i$ write $M_{i,j}$ for total multiplicity
+and $C_{i,j}$ for the number of pure coordinate branches, so
+\[
+ r_j=r_iM_{i,j},\qquad
+ \eta_i=\lim_{j\to\infty}\frac{C_{i,j}}{M_{i,j}}>0.
+\]
+The standard positive-tail Toms cube system has these properties.
+Let $u=[1_A]$, and let $G\subset\Q$ be the increasing union of the
+scalar rank groups $r_i^{-1}\Z$.  For $s>0$ put
+\[
+ \beta_s=\sup\{q u:q\in G,\ 0\leq q<s\},\qquad\beta_0=0.
+\]
+Here $q u$ denotes the class of a scalar projection of normalized
+rank $q$; the notation does not assert an arbitrary real scalar
+action on $\Cu(A)$.
+
+Fix a stage $i$ with $\dim X_i\geq13$ and $r_i\geq4$.
+The finite six-dimensional polyhedron $Z$ embeds in the interior
+of $X_i$ by the general-position embedding in $\mathbb R^{13}$.
+Choose an open regular neighborhood $U$ which retracts onto $Z$,
+with closure contained in that interior.  These standard
+piecewise-linear constructions are recalled in
+\hyperref[ref:RS]{[RS]}, Chapters~1 and~3.  In a sufficiently fine
+barycentric subdivision one can take the open derived neighborhood;
+normalizing the barycentric coordinates belonging to $Z$ gives the
+retraction.  Pull $E$ back to $U$.
+Since $E\oplus E\cong\theta^4$, it is the range of a continuous
+rank-two projection $P_E$ in $M_4(C(U))$.  Choose
+$h:X_i\to[0,1]$ with $h=1$ on $Z$, $\{h>0\}=U$, and $h=0$
+outside $U$.  Extension by zero defines
+\[
+ a_E=hP_E,\qquad a_0=h\operatorname{diag}(1,1,0,0)
+       \quad\text{in }A_i.
+\]
+Write $x_E,x_0$ for their classes in $\Cu(A)$.
+
+\begin{theorem}[Exact two-way correction cost]\hypertarget{thm:cu}{}\label{thm:cu}
+With the preceding choices, set $T_i=2\eta_i/r_i$.  Then
+\[
+ 2x_E=2x_0,
+\]
+and, for every real $s\geq0$,
+\begin{equation}\hypertarget{eq:threshold}{}\label{eq:threshold}
+ x_0\leq x_E+\beta_s
+     \quad\Longleftrightarrow\quad s\geq T_i
+     \quad\Longleftrightarrow\quad x_E\leq x_0+\beta_s.
+\end{equation}
+The two classes have identical pointwise eigenvalue profiles at the
+initial stage and every later stage.  Their coordinate support
+bundles on the replicated core have all positive ordinary Chern
+classes zero.
+\end{theorem}
+
+\begin{proof}
+The equality of twofold sums follows from $E\oplus E\cong\theta^4$
+on $U$.  Multiplying a bundle isomorphism by $h^{1/2}$ gives the
+corresponding Hilbert-module isomorphism after extension by zero.
+
+Collect the constant branches from stage $i$ to stage $j$ into
+\[
+ \mu_{i,j}=\frac1{M_{i,j}}\sum_{\lambda\text{ constant}}\delta_\lambda.
+\]
+These measures increase: every old constant branch is repeated by
+the full subsequent multiplicity, and new constant branches add
+positive mass.  Their total masses are
+$1-C_{i,j}/M_{i,j}$, so they increase to a finite measure $\mu_i$.
+In particular the convergence is in total variation.
+
+We first prove necessity in either comparison in
+\eqref{eq:threshold}.  For $\varepsilon\in(0,1)$, let $B_j$ be
+the number of constant branches with $h(\lambda)>0$, and let
+$B_{j,\varepsilon}$ be the number with $h(\lambda)>\varepsilon$.
+Then
+\begin{equation}\hypertarget{eq:point-loss}{}\label{eq:point-loss}
+ \frac{B_j-B_{j,\varepsilon}}{r_j}
+  =\frac1{r_i}\mu_{i,j}(\{0<h\leq\varepsilon\})
+  \leq\frac1{r_i}\mu_i(\{0<h\leq\varepsilon\}).
+\end{equation}
+The right side tends to zero with $\varepsilon$.
+
+Suppose that one of the comparisons holds.  Compact containment of
+a source cutoff, followed by the defining supremum for $\beta_s$
+and the finite-stage lifting of Cuntz comparison, gives the same
+comparison at a late stage with a fixed cutoff of the source and a
+scalar projection of normalized rank $q<s$.  For $s=0$, take $q=0$.
+One may first use the cutoff $\varepsilon/2$ in the limit and then
+$\varepsilon$ at the finite stage.  The standard finite-stage
+lifting and continuity facts are those of
+\hyperref[ref:CEI]{[CEI]}, \S4.
+
+Restrict to the product core $Z^{C_{i,j}}$, putting $Z$ in every
+active independent coordinate.  All nonzero eigenvalues of the
+restricted source and target are uniformly separated from zero,
+because the coordinate eigenvalues are constant on this core and
+there are only finitely many point blocks.  Thus their Cuntz classes
+are the classes of their support bundles, and comparison gives an
+actual bundle complement.  In the first direction that complement
+has reduced class $\sum_v g_v$; in the second it has class
+$-\sum_vg_v=\sum_vg_v$.  Its rank is
+\[
+ q r_j+2(B_j-B_{j,\varepsilon}).
+\]
+Theorem~\ref{thm:moore} forces this rank to be at least $2C_{i,j}$.
+Using \eqref{eq:point-loss}, then letting $\varepsilon$ decrease to
+zero, proves $s\geq2\eta_i/r_i$.
+
+We next prove the endpoint comparisons.  The measure $\mu_i$ has
+full support.  Indeed, if a nonempty proper open set $V\subset X_i$
+were hit by no constant branch, choose a nonzero positive scalar
+function supported in $V$.  Simplicity implies that its image is
+full at some finite later stage.  But all independent coordinate
+blocks can simultaneously be assigned a value outside $V$; at that
+fiber every coordinate and constant block vanishes, a contradiction.
+To justify eventual finite-stage fullness, approximate an expression
+of the unit in the ideal generated by the limit image at a finite
+stage, with norm error less than one.
+
+For any fixed $\varepsilon\in(0,1)$ the set
+$\{0<h<\varepsilon\}$ is nonempty and open, since $X_i$ is
+connected and $h$ takes both the values zero and one.  Hence
+$\mu_i(\{0<h\leq\varepsilon\})>0$.  Total-variation convergence
+and the definition of $\eta_i$ show that, for sufficiently late $j$,
+\[
+ k_j=\max\{0,\,2C_{i,j}-2(B_j-B_{j,\varepsilon})\}
+       \quad\text{satisfies}\quad \frac{k_j}{r_j}<T_i.
+\]
+The source point blocks surviving the cutoff can be matched with
+the same number of target point blocks.  The remaining target point
+blocks supply a constant projection of rank
+$2(B_j-B_{j,\varepsilon})$.
+
+For the $a_0$ source, its coordinate blocks are subequivalent to a
+constant projection of rank $2C_{i,j}$.  The unused target point
+projection together with $\theta^{k_j}$ supplies this rank.
+For the $a_E$ source, the pointwise operator inequalities
+\[
+ 0\leq hP_E\leq h1_4
+       \leq\operatorname{diag}(h,h,1,1)
+\]
+give, on each coordinate block,
+$[hP_E]\leq[h1_2]+[1_2]$.  Thus the target coordinate $a_0$
+blocks together with a constant projection of rank $2C_{i,j}$
+cover the source coordinate blocks.  Again the unused target point
+blocks and $\theta^{k_j}$ supply that constant projection.
+Both directions therefore give
+\[
+ [\phi_{i,j}((a_\bullet-\varepsilon)_+)]
+       \leq[\phi_{i,j}(a_\circ)]+(k_j/r_j)u
+       \leq x_\circ+\beta_{T_i}
+\]
+in the limit, with $\{\bullet,\circ\}=\{0,E\}$.
+Taking the supremum over source cutoffs proves the endpoint.
+Monotonicity gives all larger $s$.
+
+Both initial matrices have the eigenvalue multiset $(h,h,0,0)$.
+Diagonal propagation preserves this equality.  The last assertion
+follows from $c(E)=1$ and the Whitney formula; point blocks are
+trivial and contribute no positive Chern classes.
+\end{proof}
+
+\section{Gamma height does not determine geometric dimension}
+
+The six-dimensional example has equality between gamma height and
+geometric dimension.  The next example shows that such equality
+cannot be used as a general principle.
+
+Put
+\[
+ W=\Sigma^6\mathbb RP^2=S^7\cup_2e^8,
+ \qquad q_8:W\longrightarrow S^8.
+\]
+Let $b_8$ generate $\widetilde K^0(S^8)$ and put $h=q_8^*b_8$.
+The cofiber sequence gives
+$\widetilde K^0(W)=\Z/2\langle h\rangle$ and $K^1(W)=0$.
+
+\begin{proposition}\hypertarget{prop:moore8}{}\label{prop:moore8}
+There is a rank-three bundle $F$ over $W$ with
+\[
+ [F]-3=h,\qquad F\oplus F\cong\theta^6,
+ \qquad \gd_W(h)=3.
+\]
+All ordinary Chern classes of $h$ vanish, whereas
+\[
+ \gamma_t(h)=1+h(t+t^2).
+\]
+In particular, the largest nonzero gamma index is two and is
+strictly smaller than the geometric dimension.
+\end{proposition}
+
+\begin{proof}
+Stable range gives a rank-four representative $V$ of $h$.
+Its unit-sphere bundle has fiber $S^7$, so over the
+eight-dimensional complex $W$ its only obstruction to a section
+is $c_4(V)$.  The Bott Chern-class formula gives
+$c_4(b_8)=\pm6u$, which pulls back to zero in
+$H^8(W;\Z)=\Z/2$.  Thus $V\cong\theta\oplus F$ for a
+rank-three bundle $F$.  The lower even cohomology groups vanish,
+so all other ordinary Chern classes vanish as well.
+
+Suppose that a rank-two bundle represented $h$.  Its determinant
+would be trivial because $H^2(W;\Z)=0$, and a determinant
+trivialization would reduce its structure group to
+$SU(2)=Sp(1)$.  Consequently $h$ would lie in the image of
+\[
+ \widetilde {KSp}^{\,0}(W)\longrightarrow\widetilde K^0(W).
+\]
+This homomorphism is zero.  Indeed,
+$\widetilde {KSp}^{\,0}(S^8)=\Z$ and
+$\widetilde {KSp}^{\,0}(S^7)=0$, so the cofiber sequence identifies
+$\widetilde {KSp}^{\,0}(W)$ with the cokernel of multiplication
+by two on the first group.  The complex group has the same
+cokernel description.  Quaternionic forgetting on $S^8$ is
+multiplication by two: at a point it sends the quaternionic line
+to the complex two-plane, and the real eight-periodic Bott
+element complexifies to the complex Bott element in degree eight.
+Equivalently, this is the shifted complexification map described
+in \hyperref[ref:MNN]{[MNN]}, equation~(9.6) and the following
+paragraph.  The induced map of the two cokernels is zero.
+This contradicts $h\ne0$.  A rank-one representative is also
+excluded by $H^2(W;\Z)=0$, proving $\gd_W(h)=3$.
+Since $2h=0$, the rank-six bundle $F\oplus F$ is stably trivial
+and is in the actual cancellation range, so it is trivial.
+
+For the gamma formula, perform Newton's calculation on the
+torsion-free sphere ring, as before:
+\[
+ \lambda_s(b_8)
+ =1+b_8\sum_{m\ge1}(-1)^{m-1}m^3s^m
+ =1+b_8\frac{s(1-4s+s^2)}{(1+s)^4}.
+\]
+Substitution gives
+$\gamma_t(b_8)=1+b_8(t-7t^2+12t^3-6t^4)$.
+Pulling back and using $2h=0$ proves the assertion.
+\end{proof}
+
+For $h_C=\sum_{j=1}^C\operatorname{pr}_j^*h$ on $W^C$,
+the split K\"unneth argument gives
+$\gamma^{2C}(h_C)=h_1\cdots h_C\ne0$.  Hence
+\begin{equation}\hypertarget{eq:moore8-bounds}{}\label{eq:moore8-bounds}
+ 2C\le \gd_{W^C}(h_C)\le3C.
+\end{equation}
+In this example stable geometric dimension is already the
+actual complementary rank:
+\[
+ e_C(F)=\gd_{W^C}(h_C).
+\]
+For if a rank-$d_C$ bundle $Q$ represents $h_C$, then
+$F_C\oplus Q$ is stably trivial, since $-h_C=h_C$.
+Its rank is at least $5C$, whereas $\dim W^C=8C$,
+so cancellation makes it actually trivial.
+
+\subsection{A compression detected by stable Euler classes}
+
+We use the stable cohomotopy Euler class of a real bundle.
+If $\xi\oplus\eta\cong\theta^N$, it is represented by a stable map
+\[
+ e_{\mathrm{st}}(\xi):T(\eta)\longrightarrow S^N.
+\]
+A section of $\xi$ makes the map null, the construction is natural,
+and external sums correspond to smash products of these maps.
+These facts are \hyperref[ref:CR]{[CR]}, Definition~3.47 and
+Proposition~3.50.  Conversely, for a real rank-$n$ bundle on a
+finite complex $B$ with $\dim B<2n-2$, vanishing of the stable
+Euler class implies a section; see
+\hyperref[ref:CJ]{[CJ]}, Part~II, Proposition~4.16.
+A nonzero real section of a complex bundle spans a trivial
+complex line.
+
+\begin{proposition}\hypertarget{prop:moore8-compress}{}\label{prop:moore8-compress}
+The external sum of two copies of $F$ has a trivial complex line.
+In particular,
+\[
+ \gd_{W^2}(h_2)\le5,\qquad
+ 2\le \lim_{C\to\infty}\frac{\gd_{W^C}(h_C)}C\le\frac52.
+\]
+\end{proposition}
+
+\begin{proof}
+Every rank-three complex bundle on $S^7$ has a section.
+Indeed, its determinant is trivial, and in the homotopy sequence
+of $SU(2)\to SU(3)\to S^5$ the map
+\[
+ \pi_6(S^5)=\Z/2\longrightarrow\pi_5(SU(2))=\Z/2
+\]
+is surjective: the following map has target
+$\pi_5(SU(3))=\Z$ and is therefore zero.  Thus
+$\pi_6(SU(3))\to\pi_6(S^5)$ is zero, which is precisely the
+obstruction to a section of a rank-three bundle on $S^7$.
+Here the unitary homotopy group is in the Bott stable range;
+the two low sphere groups are the classical calculations in
+\hyperref[ref:T]{[T]}.
+
+Apply this to $F|_{S^7}$.  Use $F$ itself as the complementary
+bundle in $F\oplus F\cong\theta^6$.  The Euler map is
+$T(F)\to S^{12}$ and is null on $T(F|_{S^7})$.
+The relative Thom quotient is the single sphere
+\[
+ T(F)/T(F|_{S^7})\cong S^{14}.
+\]
+The Euler class therefore factors through an element of
+$\pi_2^S$.  Its external square factors through
+$\pi_4^S=0$; the vanishing is recorded, for example, in
+\hyperref[ref:IWX]{[IWX]}, Table~1.
+Consequently the stable Euler class of
+$\operatorname{pr}_1^*F\oplus\operatorname{pr}_2^*F$
+is zero.  This bundle has real rank twelve over the
+sixteen-dimensional complex $W^2$, and $16<2\cdot12-2$.
+The section criterion gives a trivial complex line, leaving a
+rank-five representative of $h_2$.  Subadditivity proves the
+asymptotic bound.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:moore8-four}{}\label{prop:moore8-four}
+The external class $h_4$ has a rank-nine representative.  Hence
+\[
+ 2\le \lim_{C\to\infty}\frac{\gd_{W^C}(h_C)}C\le\frac94.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F_2$ be the rank-five bundle on $W^2$ obtained in
+Proposition~\ref{prop:moore8-compress}, so that
+\[
+ \operatorname{pr}_1^*F\oplus\operatorname{pr}_2^*F
+       \cong\theta\oplus F_2.
+\]
+Its restriction to either coordinate copy of $W$ is stably
+isomorphic to $F\oplus\theta^2$; rank-five cancellation over the
+eight-dimensional space $W$ makes this an actual isomorphism.
+Each restriction consequently has a nowhere-zero section.
+These sections can be chosen to agree at the wedge point:
+in a local trivialization, a unitary taking one specified unit
+vector to the other extends to a bundle automorphism supported
+near that point, since the unitary group is path connected.
+They therefore glue to one actual section on
+\[
+ W\vee W=(W\times\{*\})\cup(\{*\}\times W).
+\]
+
+Choose a complement $\eta$ with $F_2\oplus\eta\cong\theta^N$.
+The stable Euler map $T(\eta)\to S^{2N}$ is null on
+$T(\eta|_{W\vee W})$, by the actual section just constructed.
+It thus factors through the relative Thom complex.  Since
+$W/(*)$ has cells in dimensions seven and eight, the reduced
+complex $W\wedge W$ has cells in dimensions $14,15,15,16$.
+The relative Thom complex has these dimensions shifted by
+$2(N-5)$, so its cell stems relative to $S^{2N}$ are
+$4,5,5,6$.
+
+The lower skeleton has only stems four and five.
+The stable groups $\pi_4^S$ and $\pi_5^S$ vanish, so the
+restriction of any stable map from this skeleton to $S^{2N}$
+is null, by the cellular cofiber exact sequences.
+The Euler map consequently factors through the top cell,
+as an element of $\pi_6^S$.
+Its external square factors through $\pi_{12}^S=0$.
+All three vanishings are recorded in
+\hyperref[ref:IWX]{[IWX]}, Table~1.
+The stable Euler class of
+$\operatorname{pr}_1^*F_2\oplus\operatorname{pr}_2^*F_2$
+on $(W^2)^2$ is therefore zero.
+Its real rank is twenty and the base has dimension thirty-two,
+with $32<2\cdot20-2$.
+The Crabb--James section criterion gives a trivial complex line,
+and its complement is a rank-nine representative of $h_4$.
+Subadditivity and the previously proved gamma lower bound give
+the asserted interval for the limit.
+\end{proof}
+
+\subsection{A strict asymptotic improvement from smash nilpotence}
+
+The preceding compression has a further qualitative consequence.
+Here $MU$ denotes the complex cobordism spectrum, with its usual
+complex orientation and generalized Chern classes $c_j^{MU}$;
+see \hyperref[ref:Q]{[Q]}, \S2, for their construction and
+Theorem~6.5 for the coefficient ring.
+
+\begin{theorem}\hypertarget{thm:moore8-nilpotence}{}\label{thm:moore8-nilpotence}
+Set $d_C=\gd_{W^C}(h_C)$ and
+$L=\inf_{C\ge1}d_C/C$.  If a rank-$r$ bundle $V$ represents
+$h_C$ and $r>2C$, there is an integer $m\ge1$ such that
+\[
+ d_{mC}\le mr-1.
+\]
+Consequently
+\[
+ 2\le L<\frac94.
+\]
+No finite ratio $d_C/C>2$ attains $L$.  Thus, if a finite
+block attains the infimum at all, its ratio and $L$ are both two.
+\end{theorem}
+
+\begin{proof}
+First $c_3^{MU}(F)=0$.  Indeed, the proof of
+Proposition~\ref{prop:moore8-compress} factors the stable Euler
+map $T(F)\to S^{12}$ through $S^{14}$ and an element of
+$\pi_2^S$.  This group is torsion, whereas
+$\pi_2(MU)\cong\Z$ is torsion free.  The composite
+$T(F)\to S^{12}\to\Sigma^{12}MU$ is therefore null.
+Under the complex Thom isomorphism for the complementary
+bundle $F$, this composite represents $c_3^{MU}(F)$ times
+the Thom class.  Hence the Chern class itself vanishes.
+
+Generalized Chern classes in a complex-oriented theory are
+unchanged by adding trivial bundles and satisfy the Whitney
+product formula.  The polynomial $c_t^{MU}(F)$ consequently
+has degree at most two.  If $[V]-r=h_C$, stable equivalence
+to the external sum of the $C$ copies of $F$ gives
+\[
+ c_t^{MU}(V)=
+ \prod_{j=1}^C c_t^{MU}(\operatorname{pr}_j^*F).
+\]
+Its degree is at most $2C$, so $c_r^{MU}(V)=0$ when
+$r>2C$.
+
+Choose a complex complement $\eta$ with
+$V\oplus\eta\cong\theta^N$, and write
+\[
+ e_V:T(\eta)\longrightarrow S^{2N}
+\]
+for the stable Euler map.  Its composite with the unit of
+$MU$ represents
+\[
+ c_r^{MU}(V)\,u_\eta
+       \ \in\ \widetilde {MU}^{\,2N}(T(\eta)),
+\]
+where $u_\eta$ is the complex Thom class.  To see this
+identity directly, include $\eta$ into $\eta\oplus V$
+using the zero section of $V$, identify the latter Thom
+space with $\Sigma^{2N}W^C_+$, and collapse the base.
+Pulling the Thom class back along this zero section
+multiplies $u_\eta$ by the Euler class $c_r^{MU}(V)$.
+The displayed composite is therefore null.  By the free
+$MU$-module adjunction, it is the adjoint of
+\[
+ MU\wedge e_V:MU\wedge T(\eta)\longrightarrow\Sigma^{2N}MU.
+\]
+Thus this entire $MU$-module map is null; the assertion
+is stronger than vanishing of its homology homomorphism.
+
+The source $T(\eta)$ is a finite spectrum.  The
+Devinatz--Hopkins--Smith smash-nilpotence theorem therefore
+gives $e_V^{\wedge m}=0$ for some $m$, and then for all
+larger $m$; see \hyperref[ref:DHS]{[DHS]}, Theorem~1,
+in the formulation of \hyperref[ref:HS]{[HS]}, Theorem~2.
+The smash power is the stable Euler map of the external
+sum of $m$ copies of $V$ over $W^{mC}$.
+Increase $m$ until
+\[
+ 8mC<4mr-2,
+\]
+which is possible because $r>2C$.
+The Crabb--James section criterion now gives a nowhere-zero
+real section, hence a trivial complex line, in that external
+sum.  Removing it leaves a rank-$(mr-1)$ representative
+of $h_{mC}$.
+
+Apply this with the rank-nine representative on $W^4$
+from Proposition~\ref{prop:moore8-four}.  It gives
+$L\le9/4-1/(4m)<9/4$.  For any $C$ with $d_C>2C$,
+apply the same argument to a minimal-rank representative
+to obtain $L<d_C/C$.  The gamma lower bound proves the
+remaining assertions.
+\end{proof}
+
+The exact value of $L$, including whether $L=2$, has not
+been computed here.  Smash nilpotence supplies no effective
+exponent in this argument, so strict improvement of every
+attained ratio above two does not imply that the infimum is two.
+The one-factor quaternionic obstruction
+cannot simply be multiplied into a linear rank-three lower
+bound: a complex bundle of rank $2C$ need not have a symplectic
+structure when $C>1$.  Nor does the four-factor compression
+automatically iterate: subsequent relative Thom complexes have
+additional cell stems whose stable homotopy groups need not
+vanish.
+
+\section{An exact ordinary stable factorization}
+
+There is a separate stable rank invariant for which the eight-dimensional
+example has an exact answer.  Its distinction from geometric dimension
+is essential.  Let $f_C:W^C\to BU$ classify $h_C$.
+Define $\operatorname{srk}(h_C)$ as the least integer $r\ge0$
+for which $\Sigma^\infty(f_C)_+$ admits a factorization
+\[
+ \Sigma^\infty(W^C)_+
+ \longrightarrow\Sigma^\infty BU(r)_+
+ \longrightarrow\Sigma^\infty BU_+
+\]
+in the stable homotopy category.
+Here the subscript $+$ adds a disjoint base point.  The factorization
+is by a map of spectra; its first map need not be the suspension
+spectrum of a map of spaces.  In particular, this definition does
+not assert the existence of a rank-$r$ vector bundle representing
+$h_C$.
+
+\begin{proposition}\hypertarget{prop:stable-rank-factorization}{}\label{prop:stable-rank-factorization}
+For every $C\ge1$,
+\[
+ \operatorname{srk}(h_C)=2C.
+\]
+In particular, $\operatorname{srk}(h)=2$ while $\gd_W(h)=3$.
+\end{proposition}
+
+\begin{proof}
+Choose a based classifying map $f:W\to BU(3)$ for the rank-three
+bundle $F$.  The unit sphere bundle of the universal complex
+three-plane bundle is homotopy equivalent to $BU(2)$, so its Thom
+space gives the cofiber sequence
+\[
+ BU(2)\longrightarrow BU(3)\xrightarrow{q} MU(3).
+\]
+The composite of $qf$ with the canonical complex cobordism Thom
+orientation represents $c_3^{MU}(F)$.  This class is zero by the
+proof of Theorem~\ref{thm:moore8-nilpotence}.
+Snaith's stable-range comparison
+\hyperref[ref:Sn]{[Sn]}, Part~I, Corollary~5.6, identifies
+\[
+ \{W,MU(3)\}\longrightarrow\widetilde{MU}^{6}(W)
+\]
+as an isomorphism, since $\dim W=8<4\cdot3$.
+Braces denote stable homotopy classes.  Consequently $qf$ is
+stably null.  Exactness of the suspended cofiber sequence supplies
+a stable lift of $f$ through $BU(2)$.
+
+Adjoin the base-point unit to this reduced stable lift.  More
+explicitly, use the splitting
+$\Sigma^\infty W_+\simeq\mathbb S\vee\Sigma^\infty W$ induced
+by the chosen base point, and send its sphere summand to the
+base-point sphere summand of $\Sigma^\infty BU(2)_+$.
+We obtain
+\[
+ \ell:\Sigma^\infty W_+\longrightarrow\Sigma^\infty BU(2)_+
+\]
+whose composite into $\Sigma^\infty BU(3)_+$ is
+$\Sigma^\infty f_+$.  Smash $C$ copies of $\ell$ and then apply
+the ordinary Whitney-sum map:
+\[
+ \Sigma^\infty(W^C)_+
+ \simeq(\Sigma^\infty W_+)^{\wedge C}
+ \xrightarrow{\ell^{\wedge C}}
+ \Sigma^\infty(BU(2)^C)_+
+ \longrightarrow\Sigma^\infty BU(2C)_+.
+\]
+Naturality of Whitney sum under addition of trivial lines shows
+that the composite into $\Sigma^\infty BU_+$ is exactly the
+stable classifying map of the external sum $h_C$.
+Thus $\operatorname{srk}(h_C)\le2C$.
+This product argument requires no multiplicative choice of a
+stable splitting of $BU$.
+
+For the reverse inequality, the universal class
+$\gamma^{2C}\in\widetilde K^0(BU)$ restricts to zero on
+$BU(r)$ for $r<2C$: the gamma polynomial of a rank-$r$ bundle
+minus its rank has degree at most $r$.
+Complex $K$-cohomology is a stable cohomology theory, so any
+factorization in the definition of $\operatorname{srk}$ with
+$r<2C$ would force
+$\gamma^{2C}(h_C)=0$.
+The split K\"unneth calculation above gives instead
+$\gamma^{2C}(h_C)=h_1\cdots h_C\ne0$.
+Therefore $\operatorname{srk}(h_C)\ge2C$.
+\end{proof}
+
+The proposition does not improve the actual geometric-dimension
+bound in Theorem~\ref{thm:moore8-nilpotence}.
+An ordinary stable factorization is not a section of the
+fiberwise stabilized pullback of $BU(r)\to BU$.
+Already the one-factor equality $\gd_W(h)=3$ prevents an
+unrestricted desuspension principle.  A controlled desuspension
+with an error sublinear in $C$ would prove that the actual
+asymptotic cost is two, but no such principle is established here.
+
+\section{What remains outside the calculation}
+
+Theorem~\ref{thm:stable} gives a stable reduction of an actual
+asymptotic embedding problem, and Theorem~\ref{thm:moore} evaluates
+it exactly for a torsion class.  Theorem~\ref{thm:cu} transfers the
+cost to an explicit pair of classes in the positive-tail cube
+algebra.  In particular, formulas using only ordinary Chern classes
+cannot compute all of these comparison thresholds.
+
+Proposition~\ref{prop:moore8} explicitly disproves a general
+converse to the gamma-degree obstruction at a single finite
+stage.  General stable geometric dimension still
+involves a lifting problem through $BU(k)\to BU$, and varying-rank
+positive elements additionally require compatible gluing across rank
+strata.  An infimum over those unresolved lifting or comparison
+problems would be a reduction, rather than a full computation of
+$\Cu(A)$.  The present results are stated with that distinction.
+
+\section*{References}
+\begingroup\small
+
+\noindent\phantomsection\hypertarget{ref:B}{}\label{ref:B}[B] C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://www.math.uni-bonn.de/people/cfb/PUBLICATIONS/splitting-the-kuenneth-sequence-in-K-theory.pdf}{Author-hosted scan}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:Bl}{}\label{ref:Bl}[Bl] B. Blackadar,
+\emph{$K$-Theory for Operator Algebras}, second edition,
+Cambridge University Press, 1998, Theorem~23.1.3.
+\href{https://bruceblackadar.com/Mathematics/book6.pdf}{Author's text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:CEI}{}\label{ref:CEI}[CEI]
+K. T. Coward, G. A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:CJ}{}\label{ref:CJ}[CJ]
+M. C. Crabb and I. M. James,
+\emph{Fibrewise Homotopy Theory}, Springer, 1998,
+Part~II, Proposition~4.16, p.~185.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}{Primary text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:CR}{}\label{ref:CR}[CR]
+M. Crabb and A. Ranicki,
+\emph{The Geometric Hopf Invariant and Surgery Theory},
+Springer, 2017, Definition~3.47 and Proposition~3.50.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/books/geometrichopf.pdf}{Author-hosted text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:DHS}{}\label{ref:DHS}[DHS]
+E. S. Devinatz, M. J. Hopkins and J. H. Smith,
+\emph{Nilpotence and stable homotopy theory I},
+Ann. of Math. (2) \textbf{128} (1988), 207--241,
+Theorem~1.
+\href{https://doi.org/10.2307/1971440}{Published article}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:H}{}\label{ref:H}[H] A. Hatcher,
+\emph{Vector Bundles and $K$-Theory}, version~2.2, November~2017,
+especially Proposition~2.21 and \S3.3.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author's text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:HS}{}\label{ref:HS}[HS]
+M. J. Hopkins and J. H. Smith,
+\emph{Nilpotence and stable homotopy theory II},
+Ann. of Math. (2) \textbf{148} (1998), 1--49,
+Theorem~2.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/HS.pdf}{Primary text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:IWX}{}\label{ref:IWX}[IWX]
+D. C. Isaksen, G. Wang and Z. Xu,
+\emph{Stable homotopy groups of spheres},
+Proc. Natl. Acad. Sci. USA \textbf{117} (2020), 24757--24763,
+Table~1.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/IWX-published.pdf}{Published text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:MNN}{}\label{ref:MNN}[MNN]
+A. Mathew, N. Naumann and J. Noel,
+\emph{Nilpotence and descent in equivariant stable homotopy theory},
+Adv. Math. \textbf{305} (2017), 994--1084, \S9.1, equation~(9.6).
+\href{https://www.nullplug.org/publications/stratification.pdf}{Author-hosted text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:Ma}{}\label{ref:Ma}[Ma]
+M. Matthey, \emph{$K$-theories, $C^*$-algebras and assembly maps},
+doctoral thesis, Universit\'e de Neuch\^atel, 2000,
+Chapter~2, Proposition~2.3.1 and its first example, pp.~30--31.
+\href{https://libra.unine.ch/bitstreams/ab9fdca9-bd00-42b1-83bc-a26c52abc249/download}{Institutional text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:NT}{}\label{ref:NT}[NT]
+A. C. Naolekar and A. S. Thakur,
+\emph{On trivialities of Chern classes},
+primary preprint, 2013, Theorem~1.1.
+\href{https://www.isibang.ac.in/~statmath/eprints/2013/17.pdf}{Institute-hosted preprint};
+\href{https://arxiv.org/abs/1307.8370}{arXiv:1307.8370}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:Q}{}\label{ref:Q}[Q]
+D. Quillen,
+\emph{Elementary proofs of some results of cobordism theory
+using Steenrod operations},
+Adv. Math. \textbf{7} (1971), 29--56,
+\S2 and Theorem~6.5.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/QuillenElem.pdf}{Primary text}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:RS}{}\label{ref:RS}[RS]
+C. P. Rourke and B. J. Sanderson,
+\emph{Introduction to Piecewise-Linear Topology},
+Springer Study Edition, Springer, 1982, Chapters~1 and~3.
+\href{https://doi.org/10.1007/978-3-642-81735-9_3}{Chapter~3: Regular Neighbourhoods}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:T}{}\label{ref:T}[T]
+H. Toda, \emph{Composition Methods in Homotopy Groups of Spheres},
+Annals of Mathematics Studies~49, Princeton University Press, 1962.
+\href{https://doi.org/10.1515/9781400882625}{Publisher's edition}.
+
+\medskip\noindent\phantomsection\hypertarget{ref:Sn}{}\label{ref:Sn}[Sn]
+V. P. Snaith, \emph{Algebraic Cobordism and $K$-Theory},
+Mem. Amer. Math. Soc. \textbf{21} (1979), no.~221,
+Part~I, Lemma~5.5 and Corollary~5.6, p.~24.
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Snaith-cobordism.pdf}{Primary text}.
+
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

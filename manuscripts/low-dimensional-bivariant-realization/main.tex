@@ -1,0 +1,831 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Realization and internal endomorphisms for one-dimensional subhomogeneous targets}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Abstract bounded bivariant paths into the specified one-dimensional subhomogeneous targets admit spatial order-zero representatives. Relative finite-representation lifting describes paths in a fixed class. The same height data give uniform comparison, recover a central compactification below the identity, and compute the ideal-preserving internal endomorphism semiring. These are separate realization, homotopy and endomorphism statements, with their source and target restrictions stated locally.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Abstract bounded bivariant paths into the specified one-dimensional
+subhomogeneous targets admit spatial order-zero representatives.
+Relative finite-representation lifting describes paths in a fixed class.
+The same height data give uniform comparison,\allowbreak{} recover a central
+compactification below the identity,\allowbreak{} and compute the ideal-preserving
+internal endomorphism semiring. These are separate realization,\allowbreak{} homotopy
+and endomorphism statements,\allowbreak{} with their source and target restrictions
+stated locally.
+
+
+
+\section{Every bounded abstract bivariant path into a dimension-one
+subhomogeneous target is
+spatial}\hypertarget{result-every-bounded-abstract-bivariant-path-into-a-dimension-one-subhomogeneous-target-is-spatial}{}\label{result-every-bounded-abstract-bivariant-path-into-a-dimension-one-subhomogeneous-target-is-spatial}
+
+Every scale-bounded element of the ordinary bivariant Cuntz semigroup
+from any separable C*-algebra A to a separable subhomogeneous B whose
+irreducible strata all have dimension at most one comes from a
+completely positive contractive order-zero map A→\allowbreak{}B. The necessary and
+sufficient bound is endpoint(x)({[}\(h_{A}\){]})≤\allowbreak{}{[}\(h_{B}\){]},\allowbreak{} for strictly
+positive elements in the two algebras. This includes noncompact arrows,\allowbreak{}
+arbitrary kernels and nonunital endpoints. Together with the cone
+criterion below it determines every approximate-unitary realization
+class. It extends the
+\href{../../supplements/determinants-and-observations.pdf\#nameddest=result-arbitrary-sources-into-all-dimension-one-subhomogeneous-targets-are-classified-by-scaled-cu}{dimension-one
+compact realization theorem} by reconstructing the missing spectral
+heights directly from an abstract path.
+\href{https://doi.org/10.1093/imrn/rny143}{Antoine--Perera--Thiel}.
+
+\subsection{Nested finite representations at a target
+point}\hypertarget{nested-finite-representations-at-a-target-point}{}\label{nested-finite-representations-at-a-target-point}
+
+Choose a path \(f_{q}\) of generalized Cu morphisms at rational q∈\allowbreak{}(0,\allowbreak{}1)
+representing x,\allowbreak{} with \(f_{q}\)≺\(f_{r}\) for q\textless r. At any n-dimensional
+matrix evaluation y of B or its forced unitization,\allowbreak{} composing with
+matrix rank gives a generalized integer-valued functional \(d_{q}\),\allowbreak{}y with
+\(d_{q}\),\allowbreak{}y({[}\(h_{A}\){]})≤\allowbreak{}n.~The finite-quotient argument in the linked theorem
+applies to generalized morphisms,\allowbreak{} since it uses additivity,\allowbreak{} order and
+increasing suprema. Each is precisely the rank of a finite
+representation of A,\allowbreak{} uniquely up to conjugacy and padding with zero.
+Write \(μ_{q}\),\allowbreak{}y for its finite multiset of nonzero irreducibles. The
+relation ≺ implies pointwise order. Dominance of finite rank functionals
+means containment as multisets: factor by the kernel of the larger
+representation,\allowbreak{} and test a lift of a minimal projection in each summand
+of its finite-dimensional quotient. Thus the multisets increase. Their
+union is finite at y,\allowbreak{} with total representation dimension at most n.
+
+For the kth copy of an irreducible π in this union put b=\allowbreak{}inf\{q: \(μ_{q}\),\allowbreak{}y
+contains at least k copies of π\}. Give that copy height 1−b. Take the
+resulting direct sum of the cone representations ev₁₋ᵦ⊗\allowbreak{}π of
+C₀((0,\allowbreak{}1{]})⊗\allowbreak{}A and fill the remaining matrix slots by zero. An atom
+already present at arbitrarily early times receives height one. At any
+real s∈\allowbreak{}(0,\allowbreak{}1),\allowbreak{} the copies of height strictly greater than 1−s are exactly
+μₛ₋,\allowbreak{}ᵧ=\allowbreak{}⋃q\textless s \(μ_{q}\),\allowbreak{}y. This construction commutes with unitary
+change of matrix coordinates and finite direct sum,\allowbreak{} so it agrees with
+the matrix evaluations prescribed along recursive attaching sets.
+
+\subsection{Smoothing in the path parameter gives a continuous orbit
+field}\hypertarget{smoothing-in-the-path-parameter-gives-a-continuous-orbit-field}{}\label{smoothing-in-the-path-parameter-gives-a-continuous-orbit-field}
+
+At a fixed matrix chart and a≥\allowbreak{}0 in A the unnormalized trace \(T_{q}\),\allowbreak{}y(a) of
+the q-stage representation equals the integral of its cut ranks over the
+level parameter. It is lower semicontinuous in y since the target
+classes are represented by positive fields of compact operators. If
+q\textless r then \(\operatorname{limsup}_{y_{j}→y}\) \(T_{q}\),\allowbreak{}yⱼ(a)≤\allowbreak{}\(T_{r}\),\allowbreak{}y(a). Indeed for cut
+levels u\textgreater v≥\allowbreak{}0 use {[}(a−u)₊{]}≪{[}(a−v)₊{]} and \(f_{q}\)≺\(f_{r}\). A
+single positive cutoff of a representative of \(f_{r}\)({[}(a−v)₊{]}) bounds
+\(f_{q}\)({[}(a−u)₊{]}). Norm continuity on the matrix chart bounds its
+nearby ranks above by the rank of the uncut field at y. Integrate with
+v=\allowbreak{}max(0,\allowbreak{}u−ε),\allowbreak{} allowing an error at most nε at the bottom,\allowbreak{} then let ε
+decrease. Fatou's lemma and its bounded reverse apply because all ranks
+are ≤\allowbreak{}n for elements of A.
+
+Extend to real s by taking left unions. At a fixed y and along any
+sequence tending to y,\allowbreak{} sandwich the real-stage traces between rational
+stages on the two sides. Away from the finitely many entry times at y
+this yields convergence Tₛ₋,\allowbreak{}ᵧⱼ(a)→\allowbreak{}Tₛ₋,\allowbreak{}ᵧ(a). For g∈\allowbreak{}C¹({[}0,\allowbreak{}1{]}) with
+g(0)=\allowbreak{}0 the trace in the proposed cone representation is
+∫₀¹g′(1−s)Tₛ₋,\allowbreak{}ᵧ(a)ds. Each individual atom contributes g(1−b)Tr π(a).
+Dominated convergence makes these traces continuous on the chart.
+Linearity and density give continuity for all cone elements. The
+point-norm space of cone representations into Mₙ is compact and its
+orbit space is Hausdorff. Finite representation traces determine their
+unitary orbit,\allowbreak{} including zero padding. Therefore the cone representation
+orbit varies continuously.
+
+Use the relative dimension-one selection theorem already proved for
+finite matrix representation orbits to lift them chart by chart across
+exactly the previously chosen boundary representatives. The resulting
+cone homomorphism has range in B also in the nonunital case,\allowbreak{} since its
+matrix evaluation at the added scalar quotient vanishes. Let φ be its
+order-zero map. At parameter s its ordinary order-zero cutoff has rank
+equal at every target irrep to that of \(\operatorname{sup}_{q< s}\) \(f_{q}\) on
+every source positive matrix. This is exactly the multiset truncation by
+height; tensoring a source matrix merely amplifies its representation.
+Dimension-one rank comparison gives equality of these generalized Cu
+maps,\allowbreak{} including arbitrary stabilized source positives by exhaustion. The
+left-regularized and original paths are equivalent,\allowbreak{} since an intervening
+rational proves each is ≺ a later stage of the other. Thus {[}φ{]}=\allowbreak{}x.
+The scale bound is necessary by taking suprema of the cut classes of
+φ(\(h_{A}\)).
+
+\subsection{The complete realization and composition
+rule}\hypertarget{the-complete-realization-and-composition-rule}{}\label{the-complete-realization-and-composition-rule}
+
+Equivalently,\allowbreak{} all approximate-unitary realization classes of x are the
+compatible continuous fields of unitary orbits of finite cone
+representations on a recursive matrix presentation,\allowbreak{} bounded by the
+available matrix sizes and zero at the scalar quotient in the nonunital
+case,\allowbreak{} whose height-truncated multiplicity stages are cofinal for ≺ with
+a path for x. It suffices to record the multisets of positive-height
+pairs (height,\allowbreak{} irreducible representation of A),\allowbreak{} counting copies and
+their matrix dimensions. Continuity here has a direct test: the sums of
+g(height)Tr π(a) vary continuously for g vanishing at zero and a∈\allowbreak{}A.
+Attaching conditions are transport and finite direct sum. Every such
+field lifts. Two lifts are approximately unitarily equivalent precisely
+when their fields agree,\allowbreak{} by relative approximate uniqueness applied to
+the cone as source. The relation on order-zero maps uses the same
+approximate conjugacies as the cone maps,\allowbreak{} by functional calculus and
+density in the generated cone algebra. Thus this criterion does not
+require an already constructed order-zero map or tests in an unknown
+crossed product.
+
+Composition evaluates the first orbit field on the target irreducibles
+of the second. A height s in the second and a height t of the first at
+that irreducible contribute the product st and the corresponding source
+irreducible. Sum the multisets with their multiplicities. This follows
+by applying the two supporting representations to φ(a)=\allowbreak{}hπ(a). It is
+associative and passes to the ordinary bivariant composition. For a
+unital source in the bounded regime,\allowbreak{} x is compact exactly when
+endpoint(x)({[}\(1_{A}\){]}) is a compact target class. If the latter is
+compact it is attained at one stage. All later nested multisets have the
+same finite total dimension at each target point,\allowbreak{} hence coincide there.
+Rank comparison makes the entire tail constant,\allowbreak{} and ≺ makes that
+constant a Cu morphism. Conversely a compact internal-hom class
+corresponds to a Cu morphism and preserves compactness of the unit.
+
+For unital A and a rank-one commutative target C₀(Y) of dimension at
+most one the description simplifies further. Every bounded arrow is
+precisely an open subset U of Y with a continuous map χ:U→\allowbreak{}Char(A). On
+its support the single persistent representation is χ; on any nonzero
+stage the equality of one-dimensional ranks makes χ continuous. Stage
+supports exhaust U and have compact closure in every sufficiently later
+support by testing {[}\(1_{A}\){]}≪{[}\(1_{A}\){]}. Conversely any strictly
+positive height in C₀(U) of norm at most one times this character field
+realizes the arrow. Any two such heights have cofinal compact positive
+superlevel sets,\allowbreak{} so give the same path. Equality of arrows forces the
+same support and pointwise character. The actual realization fibre
+consists of these height functions,\allowbreak{} is convex,\allowbreak{} and contracts by linear
+interpolation to any chosen height. Zero has its own singleton fibre.
+This specifies a case in which the entire actual realization space is
+known.
+
+The proof uses the
+finite-dimensional quotient,\allowbreak{} the upper and lower semicontinuity
+estimates,\allowbreak{} the treatment of entry times equal to zero,\allowbreak{} the zero padding
+of nonunital representations and equivalence of the two paths. This is a
+target-side spatiality theorem. The complementary theorem for AF sources
+and stable-rank-one targets uses a different hypothesis.
+\href{../../supplements/realization-complexity/main.pdf\#nameddest=result-full-path-realization-for-af-sources-and-its-subhomogeneous-converse}{AF-source
+spatiality}.
+
+\section{Relative lifting of finite representation orbits and paths
+within a fixed bivariant Cu
+class}\hypertarget{result-relative-lifting-of-finite-representation-orbits-and-paths-within-a-fixed-bivariant-cu-class}{}\label{result-relative-lifting-of-finite-representation-orbits-and-paths-within-a-fixed-bivariant-cu-class}
+
+A continuous field of finite cone representation orbits can carry more
+information than its bivariant Cu class. For a finite matrix target of
+topological dimension one the space of such orbit fields realizing one
+bounded bivariant class is nevertheless path connected. For a
+commutative source the path can be lifted through actual order-zero maps
+with both endpoint maps fixed,\allowbreak{} so the entire realization space is path
+connected. A compact Lie group slice calculation gives the exact
+obstruction to uniform relative lifting in every parameter dimension.
+\hyperref[result-every-bounded-abstract-bivariant-path-into-a-dimension-one-subhomogeneous-target-is-spatial]{Spectral-height
+theorem}.
+
+\subsection{Joining height fields without matching eigenvectors at
+collisions}\hypertarget{joining-height-fields-without-matching-eigenvectors-at-collisions}{}\label{joining-height-fields-without-matching-eigenvectors-at-collisions}
+
+Take two actual realizations in the setting of the finite subhomogeneous
+target theorem,\allowbreak{} and their paths of height truncations f and g. Choose
+closed positive-length parameter intervals inside (0,\allowbreak{}1),\allowbreak{} alternating
+intervals Iⱼ in f and Jⱼ in g,\allowbreak{} such that every stage in Iⱼ precedes
+every stage in Jⱼ for ≺,\allowbreak{} and every stage in Jⱼ precedes every stage in
+Iⱼ₊₁. Choose both parameter sequences cofinal at one,\allowbreak{} using equivalence
+of the two paths and spare rational stages at either end. At each matrix
+evaluation their representation multisets are thus one nested chain when
+only these bands are retained. Give each band a positive atomless
+density,\allowbreak{} choosing masses with total one in each respective chain and
+tails tending to zero.
+
+First reweight either original parameter from Lebesgue measure to its
+band densities,\allowbreak{} by linear interpolation of measures. A copy born at b
+gets the new height equal to mass in (b,\allowbreak{}1). This operation on a single
+height field is ordinary continuous functional calculus by a continuous
+nondecreasing function taking zero to zero and positive values at every
+positive input,\allowbreak{} since the bands are cofinal. The resulting order-zero
+map stays in its class. In the mixed part give the f bands mass (1−t)
+times their prescribed weight and the g bands mass t times theirs,\allowbreak{}
+concatenated in the alternating order. At evaluation y use the finite
+nested chain to assign each copy the mass after its entrance. With one
+weight zero the surviving chain gives precisely its own reweighted
+heights; an entrance on a zero-length band has the same height as
+entrance at the next band. The choice of matching between coincident
+irreducibles has no effect on this multiset.
+
+These are continuous fields of cone representation orbits jointly in t
+and the base variable. For fixed t the integral-of-traces argument on
+each band from the spectral-height theorem works with atomless
+densities. At fixed y there are only finitely many multiplicity jumps,\allowbreak{}
+and the total mass of the omitted tails tends uniformly to zero.
+Equivalently push band measure to cumulative mass and apply the
+layer-cake formula to test g(height)Tr π(a). Changing t by η changes
+each height by at most 2η,\allowbreak{} uniformly in y,\allowbreak{} with bounded total fibre
+dimension. This gives joint continuity including t=\allowbreak{}0,\allowbreak{}1. All recursive
+attaching relations hold by additivity under direct sum. On the interior
+homotopy each band has positive density,\allowbreak{} giving the same cofinal stages
+as either original path,\allowbreak{} using the strict gaps between consecutive
+bands. The endpoint cases were already checked by functional calculus.
+All fields are individually realizable,\allowbreak{} and the family is a path of
+orbit fields in their uniform orbit topology. Directly pairing sorted
+heights from the two endpoints could mismatch the branches at a
+collision. The common ordered bands avoid that choice.
+
+\subsection{An exact relative lifting
+test}\hypertarget{an-exact-relative-lifting-test}{}\label{an-exact-relative-lifting-test}
+
+Let a compact Lie group L act on a compact metrizable space T and fix
+d≥\allowbreak{}1. Consider the requirement that for every compact metrizable X of
+dimension at most d,\allowbreak{} every continuous orbit map X→\allowbreak{}T/L and each lift on a
+closed subset Z admit a lift on X extending the prescribed one. This
+holds precisely when every orbit is (d−1)-connected and,\allowbreak{} for every x∈\allowbreak{}T,\allowbreak{}
+in a slice through x with stabilizer H,\allowbreak{} all sufficiently near slice
+points x′ have (d−1)-connected H/H′ where H′ is their stabilizer in H.
+Connectivity here includes path connectedness and vanishing of all
+homotopy groups through the specified degree. The test also works on
+compact invariant subspaces by applying it to their restricted action.
+
+In the slice model \(L×_{H}\) S take a contractible coordinate chart W around
+eH in L/H. The part of the nearby orbit over W is W×H/H′. As slice
+points tend to x the entire H orbit tends uniformly to x by compactness
+of H. Consequently fillings of small spheres in the local fibres,\allowbreak{}
+together with contraction in W,\allowbreak{} give precisely the uniform local
+connectivity needed by Michael's finite-dimensional selection theorem.
+The orbit projection is open and its fibres are closed in the complete
+metric space \(T\). More precisely, apply Michael,
+\emph{Continuous selections and finite-dimensional sets},
+Pacific Journal of Mathematics \textbf{87} (1980), 189--197,
+\href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p16-s.pdf}{Theorem~1.4},
+with \(n=d-1\), empty exceptional set, and the prescribed closed boundary
+as \(A\). The pullback orbit multimap is lower semicontinuous, its values
+are equi-\(LC^n\) by the slice calculation, and the global orbit hypothesis
+gives \(C^n\) values. Since \(\dim(X\setminus A)\leq d\), its selection
+extension property extends the specified boundary lift over \(X\). Conversely a single constant orbit over a disk proves the global
+connectivity requirement in each degree. If the local condition fails
+take xⱼ′→\allowbreak{}x in the slice with nontrivial test spheres in H/Hⱼ′ in some
+common degree ≤\allowbreak{}d−1. For degree zero use endpoints in different path
+components. Form a compact metric base of disjoint shrinking disks and
+the one limit point. The prescribed sphere boundary lifts converge
+uniformly to x. Any continuous extension must eventually stay in the
+chosen slice chart,\allowbreak{} where projection onto H/Hⱼ′ would fill a nonfillable
+sphere. This contradiction proves necessity.
+\href{https://doi.org/10.2307/1970335}{Palais,\allowbreak{} slice theorem} ·
+\href{https://doi.org/10.2307/1969603}{Michael,\allowbreak{} finite-dimensional
+selection}.
+
+For the conjugation action on Hom(D,\allowbreak{}Mₙ),\allowbreak{} D separable,\allowbreak{} each stabilizer is
+a product of unitary multiplicity groups,\allowbreak{} including the zero summand. In
+dimension two the global requirement is surjectivity of π₁(H)→\allowbreak{}π₁(U(n)),\allowbreak{}
+and the local one is surjectivity of π₁(H′)→\allowbreak{}π₁(H). The latter is an
+integral matrix of multiplicities of the block inclusion on commutants.
+These are numerical incidence conditions,\allowbreak{} closely related to the
+restriction matrices in
+\href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-proper-graph-actions-numerical-projective-branching-and-crossed-product-cu}{the
+proper graph crossed-product theorem}. In the global condition the row
+consists of the dimensions of the irreducible representations,\allowbreak{} with a
+weight-one entry whenever a zero summand is present. These descriptions
+follow from the homotopy exact sequence for homogeneous spaces and
+ordinary determinant winding. Higher dimensions use the actual
+homogeneous-space groups in the slice criterion.
+
+For commutative D all orbits are complex partial flag manifolds. At a
+reference representation isolate its finitely many distinct characters,\allowbreak{}
+including the augmentation for zero padding,\allowbreak{} in disjoint neighborhoods
+in the spectrum of the unitization. Nearby orbits refine each cluster
+separately. Each local H/H′ is a product of partial flags,\allowbreak{} and these and
+the full orbit flags are simply connected. Thus relative lifting holds
+in dimension two without conditions on the dimension of the commutative
+source spectrum. Apply it recursively to each dimension-one target chart
+times {[}0,\allowbreak{}1{]},\allowbreak{} prescribing both endpoint realizations and the already
+attached boundary families. This supplies a point-norm continuous path
+of actual cone homomorphisms for the mixed-band homotopy,\allowbreak{} hence of
+actual order-zero maps with the specified arrow. The prescription also
+respects a nonunital target's added scalar quotient. In contrast,\allowbreak{} for
+the unital inclusion orbit Mₙ→\allowbreak{}Mₙ(C(𝕋)),\allowbreak{} all pointwise unital maps define
+the same compact Cu arrow but the unital homomorphism space is
+C(𝕋,\allowbreak{}PU(n)) with n components. The same component obstruction persists in
+the full order-zero fibre: the compact unit class forces every
+supporting matrix to be invertible at all points,\allowbreak{} hence its
+norm-continuous support normalization retracts that fibre to the unital
+maps.
+
+\subsection{Relative failure with globally simply connected
+orbits}\hypertarget{relative-failure-with-globally-simply-connected-orbits}{}\label{relative-failure-with-globally-simply-connected-orbits}
+
+Let D be the unital algebra of two-by-two interval matrices scalar at
+zero. In M₃ set ρₜ=\allowbreak{}evₜ⊕\allowbreak{}0 for t\textgreater0 and ρ₀(a)=\allowbreak{}a(0)⊕\allowbreak{}0. Each orbit
+is simply connected because the spare one-dimensional summand supplies a
+surjective determinant winding. At zero the stabilizer is U(2)×U(1),\allowbreak{}
+while at t\textgreater0 it is the scalar U(1) in the first block times
+U(1) on the spare line. The map on fundamental groups has weights (2,\allowbreak{}1)
+in the two independent coordinates. The local fibre is PU(2) with
+fundamental group ℤ/2. Assign the constant orbit of ρ₁/ⱼ to the jth
+shrinking closed disk and that of ρ₀ to the limit point. On each
+boundary take the loop obtained by conjugating in the first two
+coordinates by diag(exp(iθ),\allowbreak{}1),\allowbreak{} representing the generator of π₁(PU(2)).
+These exact boundary homomorphisms converge to ρ₀,\allowbreak{} and give an actual
+map D→\allowbreak{}C(Z,\allowbreak{}M₃) on the union of the boundaries and limit point.
+
+The same orbit field has a global constant-on-disks baseline lift. Its
+Cu restriction equals that of the prescribed boundary map by
+dimension-one uniqueness,\allowbreak{} or by exact conjugacy on any finite set of
+circles and uniform agreement in the tail. The KK data also agree:
+evaluation at zero is a homotopy equivalence D→\allowbreak{}ℂ and both support
+projections are the same constant rank-two projection. Over any finite
+set of disks the boundary loops extend in their simply connected full
+orbits. There is no global lift with both the baseline Cu and this exact
+boundary map,\allowbreak{} since Cu equality at a matrix point fixes the entire
+representation orbit and the shrinking-disk argument forces a filling
+within the local PU(2). This separates testing a Cu or KK diagram from
+realizing given exact boundary representatives.
+
+\section{Uniform height order and the central compactification inside
+the bivariant
+identity}\hypertarget{result-uniform-height-order-and-the-central-compactification-inside-the-bivariant-identity}{}\label{result-uniform-height-order-and-the-central-compactification-inside-the-bivariant-identity}
+
+Let B be a separable algebra exhausted by one-dimensional subhomogeneous
+hereditary subalgebras. The entire interval below the identity in
+{[}{[}Cu(B),\allowbreak{}Cu(B){]}{]} is naturally the lattice of cozero subsets of
+the character space K of Z(M(B)),\allowbreak{} equivalently of the Stone--Čech
+compactification of the complete regularization of Prim(B). Composition
+in this interval is intersection. Compact bivariant arrows in the
+interval correspond exactly to clopen subsets of K. In particular the
+ordinary internal hom,\allowbreak{} its order and its distinguished identity recover
+the compact Hausdorff space K,\allowbreak{} even for nonunital algebras whose
+irreducible ranks are unbounded. More generally all bivariant arrows
+into this target have a concrete uniform comparison by individual
+representation multiplicities at positive height.
+\href{../../supplements/classification-and-fields.pdf\#nameddest=result-duality-by-compact-representation-configurations-and-composition-of-all-correspondences}{Compact
+representation duality}.
+
+\subsection{A uniform order test for all arrows into the
+target}\hypertarget{a-uniform-order-test-for-all-arrows-into-the-target}{}\label{a-uniform-order-test-for-all-arrows-into-the-target}
+
+For arbitrary separable A,\allowbreak{} every element of {[}{[}Cu(A),\allowbreak{}Cu(B){]}{]} has
+an order-zero representative into B⊗\allowbreak{}𝒦. Equivalently take a homomorphism
+from C₀((0,\allowbreak{}1{]})⊗\allowbreak{}A into B⊗\allowbreak{}𝒦. By compact representation duality the
+actual approximate-unitary classes are the continuous additive
+substitutions M(B)→\allowbreak{}M(C₀((0,\allowbreak{}1{]})⊗\allowbreak{}A). At each target point s this gives a
+closed discrete collection of cone labels (t,\allowbreak{}P),\allowbreak{} with finite positive
+multiplicities and elementary A/P. For δ\textgreater0 discard t≤\allowbreak{}δ and
+sum the remaining multiplicities at each P. Denote the result N(s,\allowbreak{}P;δ).
+This projected collection is a compact representation of A. Indeed the
+direct sum of its evaluations on any a is compact: on the chosen
+summands divide the image of t⊗\allowbreak{}a by the height,\allowbreak{} whose inverse has norm
+at most 1/δ. Therefore the multiplicities at individual P are finite and
+the projected support is closed discrete,\allowbreak{} even when the complete uncut
+cone collection accumulates at t=\allowbreak{}0.
+\href{../../supplements/classification-and-fields.pdf\#nameddest=result-classification-and-full-bivariant-spatiality-for-hereditary-limits-of-dimension-one-subhomogeneous-t}{Order-zero
+realization theorem}.
+
+The class of φ is below the class of ψ exactly when for every
+δ\textgreater0 there exists ε\textgreater0 such that Nφ(s,\allowbreak{}P;δ)≤\allowbreak{}Nψ(s,\allowbreak{}P;ε)
+simultaneously for every target point s and every source label P.
+Positive rational levels suffice. At fixed cutoff the rank of a positive
+is the sum of its fibre ranks against this multiplicity array. These
+ranks give the generalized Cu map of that cutoff because cutting the
+physical height to (t−δ)₊ does not change its positive support above δ.
+Ordinary order of two cutoff maps is exactly pointwise multiplicity
+domination. One direction uses rank comparison in B. For the converse,\allowbreak{}
+at a given s the two supports have closed discrete union. Its quotient
+of A is a c₀-sum of compacts,\allowbreak{} so a positive lift of a rank-one test on a
+single summand isolates its multiplicity. No isolation in the entire
+primitive spectrum is needed.
+
+Auxiliary path domination implies order of its two generalized stages,\allowbreak{}
+by taking rapidly increasing approximations in the source. Conversely if
+an earlier φ stage is ≤\allowbreak{} an ε-stage of ψ,\allowbreak{} the latter is auxiliary-below
+the ε/2-stage of ψ. Thus the cofinal condition in the preceding
+paragraph is exactly the internal-hom order. Equality is mutual
+domination. Addition before quotient is disjoint union of the multiset
+kernels. When source and target correspondences are composable,\allowbreak{}
+substitute the intermediate configurations,\allowbreak{} multiply the two heights on
+each chain and multiply the multiplicities. This is the representation
+of the composed order-zero map,\allowbreak{} by functional calculus for the commuting
+supporting representations; equivalently it is obtained by applying the
+two cone homomorphisms successively with the comultiplication t↦\allowbreak{}t⊗\allowbreak{}t. Its
+bivariant class is the internal-hom composition. Weighted sums at any
+positive cutoff are well-defined by compactness of the composite cone
+representation.
+
+\subsection{Why every arrow below the identity is scalar at each
+fibre}\hypertarget{why-every-arrow-below-the-identity-is-scalar-at-each-fibre}{}\label{why-every-arrow-below-the-identity-is-scalar-at-each-fibre}
+
+For an arrow below id,\allowbreak{} apply the comparison to the constant unit-height
+single copy of each primitive fibre at s. Each cutoff may then retain at
+most one copy of that same s,\allowbreak{} and no other source point. Taking the
+union over the cutoffs shows that the cone representation at s has
+exactly the single label (h(s),\allowbreak{}s) or is zero; put h(s)=\allowbreak{}0 in the zero
+case. Here h is a priori just a function into {[}0,\allowbreak{}1{]}. The scale bound
+is automatic. Its continuity at every point of the possibly
+non-Hausdorff primitive space is crucial.
+
+Suppose sᵢ→\allowbreak{}s in the ordinary primitive topology. Take any subnet with
+h(sᵢ) tending to t. The compactness result in the duality theorem gives
+a further subnet with \(δ_{s}\)ᵢ tending to λ∈\allowbreak{}M(B). Its closed discrete
+support contains s. Indeed for any ideal-open neighbourhood U of s take
+a positive a in that ideal with nonzero rank at s above a strictly
+positive cutoff. The quotient norm is lower semicontinuous,\allowbreak{} so this
+cutoff has positive rank eventually along the subnet (use a smaller
+cutoff if necessary). The upper inequality for functional convergence
+gives λ(a)≥\allowbreak{}1. Hence every U meets its support and closedness gives s in
+the support. The possible additional atoms,\allowbreak{} even if infinitely many,\allowbreak{}
+remain in the calculation.
+
+For t\textgreater0 the single-height configurations at sᵢ converge to
+the configuration assigning this same t to every atom of λ,\allowbreak{} with its
+multiplicities. For t=\allowbreak{}0 they converge to zero. Indeed for every positive
+cone test b the evaluation b(h(sᵢ)) tends in norm to b(t),\allowbreak{} including
+b(0)=\allowbreak{}0. Compare spectra using two positive cutoff tolerances and the
+functional inequalities for \(δ_{s}\)ᵢ; taking cutoffs down to zero gives the
+two required inequalities. Continuity and additivity of the cone
+substitution also give its limit by assigning height h(z) individually
+to the atoms z of λ and dropping zeros. Equality of these atomic
+measures forces h(s)=\allowbreak{}t,\allowbreak{} including at t=\allowbreak{}0. Every subnet height limit
+therefore equals h(s). By the Dauns--Hofmann identification this bounded
+continuous function gives a positive central multiplier. Multiplication
+by that multiplier gives exactly the prescribed cone configurations; in
+particular it represents the original bivariant class.
+
+\subsection{The topology at infinity and
+composition}\hypertarget{the-topology-at-infinity-and-composition}{}\label{the-topology-at-infinity-and-composition}
+
+For positive central contractions h and k the two classes satisfy
+{[}h{]}≤\allowbreak{}{[}k{]} precisely when every positive height level of h is
+uniformly bounded away from zero by k. Regarding the multipliers as
+continuous functions on compact K,\allowbreak{} this is equivalent to coz(h)⊆coz(k)
+there. For example if the inclusion holds,\allowbreak{} k has a positive minimum on
+every nonempty closed level \{h≥\allowbreak{}δ\}. Conversely any point of K with
+h\textgreater0 and k=\allowbreak{}0 is approached by primitive central characters,\allowbreak{}
+yielding a uniform-comparison violation. Every cozero subset of K has a
+positive contraction defining it. Multiplication of the central
+multipliers computes composition and takes the intersection of the two
+cozero sets. Increasing positive cutoffs of h from below exhaust its
+class,\allowbreak{} with the cofinal uniform comparisons above. Thus compactness of
+{[}h{]} forces its cozero to be a positive cutoff's cozero and gives a
+gap above zero for h on K. Conversely a gap identifies the class with
+the projection multiplier of a clopen subset,\allowbreak{} whose action is an actual
+homomorphism and supplies a compact bivariant class.
+
+The compact space itself can be reconstructed from this ordered
+interval: reverse its order to obtain the lattice of closed zero sets.
+The maximal proper zero-set filters are the points of K by compactness
+and separation of distinct points by continuous functions. The sets of
+filters containing a specified zero set recover the closed-set base.
+Every element of the interval is a composition idempotent,\allowbreak{} including the
+noncompact ones. An automorphism of B acts on them by transporting their
+cozero sets under its induced homeomorphism of K.
+
+For B=\allowbreak{}c₀(ℕ),\allowbreak{} the diagonal order-zero maps with heights h(n)=\allowbreak{}1/n and 1
+induce identical single-copy endpoint maps and identical bivariant
+classes in every individual fibre. The uniform order test separates
+their global classes: on βℕ the first cozero is precisely ℕ and the
+second is all of βℕ. In fact every countably generated ideal of subsets
+of ℕ allowing an arbitrary support occurs. Choose nested generators
+\(S_{n}\),\allowbreak{} let h(i) be 1/n at the first occurrence i∈\allowbreak{}\(S_{n}\) and zero outside
+their union. The class records exactly those subsets on which h is
+bounded away from zero. Composition intersects these ideals. This
+identifies explicitly a family of global homotopical information carried
+by noncompact bivariant paths beyond pointwise geometric data.
+
+\section{All ideal-preserving bivariant endomorphisms and the semiring
+generated by the
+identity}\hypertarget{result-all-ideal-preserving-bivariant-endomorphisms-and-the-semiring-generated-by-the-identity}{}\label{result-all-ideal-preserving-bivariant-endomorphisms-and-the-semiring-generated-by-the-identity}
+
+Let B be separable and exhausted by one-dimensional subhomogeneous
+hereditary algebras. Set X=\allowbreak{}Glimm(B),\allowbreak{} with its completely regular
+topology,\allowbreak{} and D the subsemiring of {[}{[}Cu(B),\allowbreak{}Cu(B){]}{]} consisting of
+all classes whose endpoint maps every Cu ideal into itself. This is an
+intrinsic condition on the ordinary bivariant theory. D is described by
+continuous functions h:X→\allowbreak{}c₀ taking values in decreasing sequences
+1≥\allowbreak{}h₁≥\allowbreak{}h₂≥\allowbreak{}⋯≥\allowbreak{}0. Two fields are compared by one threshold for every base
+point and every sequence index simultaneously. This gives an exact
+realization,\allowbreak{} order and composition theorem for the whole
+ideal-preserving theory,\allowbreak{} also when no finite multiple of the identity
+bounds the arrow.
+\href{../../supplements/classification-and-fields.pdf\#nameddest=result-duality-by-compact-representation-configurations-and-composition-of-all-correspondences}{Representation
+duality} ·
+\hyperref[result-uniform-height-order-and-the-central-compactification-inside-the-bivariant-identity]{Uniform height
+theorem}.
+
+\subsection{The full class of ideal-preserving
+arrows}\hypertarget{the-full-class-of-ideal-preserving-arrows}{}\label{the-full-class-of-ideal-preserving-arrows}
+
+The primitive quotients are elementary: an irreducible representation
+restricts to an irreducible plus zero on each nonvanishing hereditary
+stage,\allowbreak{} whose image is finite rank,\allowbreak{} and the union is dense. In particular
+Prim(B) is T₁. For an arbitrary representative into B⊗\allowbreak{}𝒦 supplied by
+spatial realization,\allowbreak{} its cone labels at target s therefore have the form
+(t,\allowbreak{}s) exactly when it preserves every ideal at the endpoint. Indeed for
+a different label z at s take an ideal supported on an open set
+containing z and excluding s,\allowbreak{} and an element of this ideal nonzero at z.
+It has nonzero endpoint rank at s. Conversely labels only at s preserve
+the support of every ideal. At a fixed s the multiset of positive t has
+finite multiplicity and finitely many entries above any δ\textgreater0,\allowbreak{}
+since it is a compact representation on cone tests supported away from
+height zero. Sort its entries into decreasing order and pad with zeros.
+This defines \(h_{j}\)(s).
+
+For each s the sorted sequence is locally uniformly in c₀ as the target
+point tends to s. Otherwise a net sᵢ→\allowbreak{}s has increasingly many labels of
+height at least a fixed δ. Take a positive a of norm bounded below at s
+and hence on a neighbourhood of s. Use a positive cone function of
+height equal to one on {[}δ,\allowbreak{}1{]} and zero near zero,\allowbreak{} multiplied by a.
+The rank of a fixed positive cutoff of this cone test in the cone
+configurations would diverge. But a subnet of \(δ_{s}\)ᵢ tends to a compact
+probe λ,\allowbreak{} so the cone configurations tend to the image of λ under the
+cone substitution. A slightly smaller positive cutoff of the same test
+has finite rank at that compact probe,\allowbreak{} contradicting the upper
+convergence inequality. The compactness of the closure of primitive
+probes throughout refers to the compact-representation duality theorem.
+
+Take now any such converging primitive net and a subnet of its sorted
+sequences converging in c₀,\allowbreak{} which exists by the preceding local tail
+bound and compactness in each coordinate. Refine again so \(δ_{s}\)ᵢ
+converges to λ. Its support contains s: every ideal neighbourhood of s
+contains a positive test still nonzero after a cutoff at s and
+eventually along the net. The upper convergence inequality forces the
+closed support of λ to meet that neighbourhood. For a fixed positive
+cone cutoff only a uniformly finite initial list of heights contributes,\allowbreak{}
+since all cone tests vanish in norm near zero. For each of these
+coordinates,\allowbreak{} continuity in height in norm plus the two rank-cut
+inequalities gives the limit configuration assigning that limiting
+height to every atom of λ,\allowbreak{} repeating its multiplicity; zero height
+contributes nothing. Summing and then removing the positive cutoff
+computes the full cone limit. By continuity and additivity of the cone
+substitution its other expression uses at each atom z of λ the actual
+multiset h(z). Restricting these equal configurations to the atom s
+identifies the limiting ordered sequence as h(s). This proves norm
+continuity on Prim(B). Coordinate functions descend continuously to X.
+Descending the tail bound needs no quotient-topology assumption:
+\(\operatorname{sup}_{j≥J}\)\(h_{j}\) equals \(h_{J}\) and is continuous on X,\allowbreak{} and \(h_{J}\)(x)↓0.
+Combined with the first J coordinate functions this proves norm
+continuity of h on X.
+
+Conversely each such h gives the actual c.p.c. order-zero map
+a↦\allowbreak{}diag(h₁a,\allowbreak{}h₂a,\allowbreak{}\ldots) into B⊗\allowbreak{}𝒦. The entries are central multiplier
+products by Dauns--Hofmann. For fixed a the norms of the entries tend to
+zero. The primitive norm level \{s:‖a(s)‖≥\allowbreak{}ε\} is quasi-compact and its
+image in X is compact. The continuous decreasing functions \(h_{j}\) converge
+uniformly to zero on that compact set,\allowbreak{} and outside it the norm is at
+most ε. The resulting cone field has precisely the prescribed multisets.
+Equality of the full height arrays is equivalent to approximate unitary
+equivalence of the actual cone maps by the duality theorem. Their
+bivariant classes obey the weaker order h≤\allowbreak{}k exactly when for each
+δ\textgreater0 there is ε\textgreater0 with \(h_{j}\)(x)\textgreater δ
+implying \(k_{j}\)(x)\textgreater ε simultaneously for all x,\allowbreak{}j. Addition
+sorts the disjoint union of the two lists at x,\allowbreak{} while composition sorts
+all pairwise products. These operations again yield continuous c₀-valued
+fields: orthogonal sum and tensor product of the corresponding diagonal
+positive compact operators are norm continuous,\allowbreak{} and each ordered
+eigenvalue varies by at most the norm perturbation. This description
+includes equality,\allowbreak{} realization and composition of noncompact elements.
+
+\subsection{Which regions of the compactification
+occur}\hypertarget{which-regions-of-the-compactification-occur}{}\label{which-regions-of-the-compactification-occur}
+
+Put K′=\allowbreak{}β(X×ℕ) for ℕ=\allowbreak{}\{1,\allowbreak{}2,\allowbreak{}\ldots\}; take the Stone--Čech extensions
+q:K′→\allowbreak{}βX and n:K′→\allowbreak{}βℕ of the coordinate maps. In K′×K′ take the closure R
+of all pairs ((x,\allowbreak{}i),\allowbreak{}(x,\allowbreak{}j)) with i≤\allowbreak{}j and the same x. The ordered set D is
+canonically all cozero subsets U of K′ satisfying two conditions. If
+(v,\allowbreak{}w)∈\allowbreak{}R and w∈\allowbreak{}U,\allowbreak{} then v∈\allowbreak{}U. In addition U avoids every w with q(w)∈\allowbreak{}X and
+n(w)∈\allowbreak{}βℕ∖ℕ. The former condition records ordering of heights; the latter
+is the local compactness requirement at finite base points. Order is
+inclusion. These explicit data on X are sufficient even at missing or
+nonmetrizable boundary points of the compactification.
+
+For a field h take H(x,\allowbreak{}j)=\allowbreak{}\(h_{j}\)(x),\allowbreak{} extend to K′,\allowbreak{} and put U=\allowbreak{}coz(H). The
+uniform level test is exactly inclusion of cozeros,\allowbreak{} using compactness of
+every positive closed level on K′. Monotonicity extends to R; local
+uniform c₀ tails exclude the indicated boundary fibres. Conversely take
+a positive continuous contraction H defining any admissible cozero. Near
+each x∈\allowbreak{}X its entries tend locally uniformly to zero in the index: any
+counterexample yields a net tending to x with indices tending to
+infinity and values bounded below,\allowbreak{} and a cluster point in the excluded
+fibres. Define \(h_{i}\)(x)=\allowbreak{}\(\operatorname{sup}_{j≥i}\) H(x,\allowbreak{}j). Local uniform tails make
+each supremum continuous and give a continuous c₀-valued field by the
+same estimates. Its extended function has exactly the same cozero U.
+Indeed \(h_{i}\)≥\allowbreak{}H(x,\allowbreak{}i). If its extension is positive at v,\allowbreak{} take a net
+(\(x_{a}\),\allowbreak{}\(i_{a}\))→\allowbreak{}v on which h stays above δ; choose \(j_{a}\)≥\allowbreak{}\(i_{a}\) with
+H(\(x_{a}\),\allowbreak{}\(j_{a}\))\textgreater δ/2. A subnet yields (v,\allowbreak{}w)∈\allowbreak{}R with w∈\allowbreak{}U,\allowbreak{} hence
+v∈\allowbreak{}U. This proves both directions without identifying β(X×ℕ) with a
+product of compactifications.
+
+\subsection{The principal ideal generated by the
+identity}\hypertarget{the-principal-ideal-generated-by-the-identity}{}\label{the-principal-ideal-generated-by-the-identity}
+
+The Cu ideal generated by id in the internal hom consists precisely of
+fields with globally uniform c₀ tails. In fact ∞·id=\allowbreak{}\(\operatorname{sup}_{n}\) n·id is
+represented by \(h_{j}\)=\allowbreak{}2⁻ʲ at every x,\allowbreak{} by cofinality of its finite cutoffs.
+Any class below it must preserve ideals by rank comparison with those
+same fixed labels; the uniform height test says exactly that all
+positive cutoffs have a globally bounded number of entries. Conversely
+that condition gives comparison to ∞·id. Such h have relatively compact
+range in c₀ and extend continuously to βX by extending their coordinates
+and retaining the uniform tail. In this principal ideal,\allowbreak{} h≤\allowbreak{}k exactly
+when the number of positive entries of h at every point of βX is at most
+the corresponding number for k. To prove sufficiency,\allowbreak{} for a fixed δ only
+finitely many indices can matter anywhere,\allowbreak{} and on the compact set where
+\(h_{j}\)≥\allowbreak{}δ the corresponding \(k_{j}\) has a strictly positive minimum. Necessity
+follows from the same uniform test.
+
+Consequently this principal ideal is the ordered semiring of functions
+r:βX→\allowbreak{}ℕ∪\{∞\} all of whose superlevels \{r≥\allowbreak{}j\} are cozero,\allowbreak{} with pointwise
+addition,\allowbreak{} multiplication,\allowbreak{} increasing suprema and order. Every such r is
+realized: on its nested cozero sets choose defining positive
+contractions \(a_{j}\) and take \(h_{j}\)=\allowbreak{}2⁻ʲ min(a₁,\allowbreak{}\ldots,\allowbreak{}\(a_{j}\)). The ambient
+compact-containment relation is also explicit. It holds from r′ to r
+exactly when r′ is bounded and the closure of \{r′≥\allowbreak{}j\} lies in \{r≥\allowbreak{}j\}
+for every j. Necessity follows by exhausting r by finite,\allowbreak{} positively
+buffered cuts of its representing field,\allowbreak{} using smaller supports whose
+closures stay inside \{r≥\allowbreak{}j\}. Sufficiency follows by covering each of
+the finitely many compact closures by the increasing open superlevels of
+any exhausting sequence,\allowbreak{} and by the fact that inclusion of a Cu ideal
+preserves compact containment. In particular the compact elements are
+the finite-valued continuous integer functions on βX. At rank at most
+one the result gives back the spectrum of the multiplier centre from the
+bivariant identity.
+
+For B=\allowbreak{}c₀(ℕ),\allowbreak{} two ideal-preserving stable maps illustrate the difference
+between the entire semiring and this principal ideal. At integer x≥\allowbreak{}1 let
+\(h_{j}\)(x)=\allowbreak{}1 for j≤\allowbreak{}x and zero otherwise,\allowbreak{} and let \(k_{j}\)(x)=\allowbreak{}1/j for j≤\allowbreak{}x and
+zero otherwise. They have the same pointwise endpoint multiplicities x,\allowbreak{}
+the same bivariant classes in every individual fibre,\allowbreak{} and the same
+cozero data on βℕ in each fixed coordinate j. Their truncations to any
+common finite number of coordinates are bivariantly equal. Yet h gives a
+compact homomorphism with no globally bounded number of copies at cutoff
+1/2,\allowbreak{} while k belongs to the principal ideal and h does not. Any limit of
+(x,\allowbreak{}x) along a free ultrafilter in β(ℕ×ℕ) has H-value one and K-value
+zero. Thus even all of the individually compactified finite columns miss
+the distinction discovered by the full geometric invariant.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

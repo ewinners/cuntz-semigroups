@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Lsc}{\operatorname{Lsc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\tb}{\mathrm{tb}}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Exact complements on dense submonoids and dynamical Cuntz quotients}}
+\title{Exact complements on dense submonoids\\
+and dynamical Cuntz quotients}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a group act on a Cuntz semigroup \(S\).
+We prove that its raw dynamical quotient is already a Cuntz
+semigroup if \(S\) has an invariant, sequentially sup-dense
+submonoid \(M\) in which every comparison \(m\ll n\)
+admits an exact additive complement.
+The proof converts finite approximate orbit chains into
+comparisons in an algebraically ordered coinvariant monoid,
+and then lifts their increments.
+No simplicity, cancellation, almost-algebraic-order, or
+group-cardinality hypothesis is required.
+The criterion recovers the algebraic and thin-soft
+completeness mechanisms.
+It also proves raw completeness for every abstract group
+action on \(\Lsc(X,[0,\infty])\), when \(X\) is second
+countable, locally compact, and Hausdorff.
+These function cones are generally nonsimple and
+nonalgebraic, and satisfy (O5).
+A compact-unit obstruction identifies nonalgebraic unital
+semigroups to which this exact-complement criterion cannot apply.
+\end{abstract}
+
+\section{Statement and quotient conventions}
+
+We use the usual axioms (O1)--(O4) for a
+\(\Cu\)-semigroup, and write \(\ll\) for its sequential
+way-below relation. A \(\Cu\)-morphism preserves zero,
+addition, order, increasing suprema, and \(\ll\).
+A subset is sequentially sup-dense if every element
+is the supremum of an increasing sequence from it.
+
+Let a group \(G\) act on a \(\Cu\)-semigroup \(S\)
+by \(\Cu\)-automorphisms.
+The raw dynamical quotient \(P=S/G\) is the
+\(\mathrm W\)-quotient of Bosa--Perera--Wu--Zacharias
+\cite[Paragraph 8.2]{BPWZ}.
+Its order is induced by the least additive preorder
+\(\le_G\) containing the original order and
+the orbit identifications, and closed under left
+approximation:
+\[
+ \bigl(x'\le_Gy\text{ for every }x'\ll x\bigr)
+ \quad\Longrightarrow\quad x\le_Gy.
+\]
+After antisymmetrization, its auxiliary relation is
+\begin{equation}\hypertarget{eq:aux}{}\label{eq:aux}
+ [x]\prec_G[y]
+ \quad\Longleftrightarrow\quad
+ x\le_Gy'\ll y\text{ for some }y'\in S.
+\end{equation}
+In particular, the raw quotient is more than an
+ordinary set of group orbits.
+
+Write
+\[
+ T=\gamma(P),\qquad j:P\longrightarrow T,\qquad
+ q:S\longrightarrow T
+\]
+for its completion, the canonical embedding,
+and the composite quotient map.
+The map \(j\) reflects order and auxiliary
+relations, \(q\) is an invariant \(\Cu\)-morphism,
+and every \(t\in T\) is a supremum of a rapid
+sequence from \(q(S)\); see
+\cite[Theorem 9.3 and Paragraph 10.2]{BPWZ}.
+Consequently, proving \(q\) surjective proves
+that \(P\) is already \(\Cu\), with exactly the
+relation prescribed in \eqref{eq:aux}.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Suppose \(S\) has a \(G\)-invariant submonoid
+\(M\) that is sequentially sup-dense and satisfies
+\begin{equation}\hypertarget{eq:EC}{}\label{eq:EC}
+ m,n\in M,\quad m\ll_S n
+ \quad\Longrightarrow\quad
+ n=m+c\text{ for some }c\in M.
+\end{equation}
+Then \(q:S\to\gamma(S/G)\) is surjective.
+Thus the raw dynamical quotient \(S/G\)
+is a \(\Cu\)-semigroup.
+\end{theorem}
+
+There is no cardinality restriction on \(G\) or
+\(M\). In particular, \(M\) need not be countable.
+The condition concerns compactly contained
+comparisons inside \(M\); it does not assert
+algebraic order on all of \(S\).
+We do not assume that \(S\) satisfies (O5).
+
+The raw-completeness question appears explicitly
+in \cite[Paragraph 9.9]{BPWZ}.
+Our proof uses their finite-chain characterization
+of the dynamical preorder.
+The algebraic and thin-soft cases have already
+been proved in companion research manuscripts
+\cite{Algebraic,ThinSoft}.
+The present criterion supplies a common lifting
+argument with fewer structural assumptions,
+and a nonsimple nonalgebraic application.
+
+\section{Finite orbit chains and algebraic increments}
+
+\begin{lemma}\hypertarget{lem:interpolation}{}\label{lem:interpolation}
+If \(M\subseteq S\) is sequentially sup-dense,
+then every \(x'\ll x\) admits \(m\in M\)
+with \(x'\ll m\ll x\).
+Every element of \(S\) has a rapidly increasing
+approximation from \(M\).
+\end{lemma}
+
+\begin{proof}
+Choose \(x'\ll y'\ll y\ll x\), and express
+\(y\) as an increasing supremum of elements
+of \(M\). One of those elements dominates
+\(y'\), and is the required \(m\).
+Starting with a rapid approximation to any
+element of \(S\), apply this interpolation
+recursively, each time dominating both the
+next prescribed cutoff and the previously
+selected term.
+\end{proof}
+
+Let \(B=M/{\sim}\), where \(\sim\) is the
+ordinary additive monoid congruence generated
+by \(m\sim gm\).
+Give \(B\) its algebraic preorder:
+\[
+ b\preceq d
+ \quad\Longleftrightarrow\quad
+ b+e=d\text{ for some }e\in B.
+\]
+Let \(N\) be the ordered antisymmetrization
+and write \(\pi:M\to N\).
+Then \(N\) is algebraically ordered.
+Indeed, a comparison before antisymmetrization
+has an additive complement, and the same
+equality holds after antisymmetrization.
+
+Since \(q\) is invariant and additive,
+its restriction to \(M\) factors through
+an order-preserving monoid map \(N\to T\).
+In particular,
+\begin{equation}\hypertarget{eq:one-direction}{}\label{eq:one-direction}
+ \pi(m)\le\pi(n)\ \Longrightarrow\ q(m)\le q(n),
+ \qquad
+ \pi(m)=\pi(n)\ \Longrightarrow\ q(m)=q(n).
+\end{equation}
+No ambient order on \(M\) has been inserted
+into \(N\). The next lemma uses
+\eqref{eq:EC} to convert just the comparisons
+needed in the proof.
+
+\begin{lemma}\hypertarget{lem:finite}{}\label{lem:finite}
+Under the hypotheses of Theorem \ref{thm:main},
+if \(m',m,n\in M\), \(m'\ll_Sm\), and
+\(q(m)\le q(n)\), then
+\[
+ \pi(m')\le\pi(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Faithfulness of the completion embedding gives
+\(m\le_Gn\).
+Apply \cite[Corollary 8.3]{BPWZ} to \(m'\ll m\).
+Either \(m'\ll n\), when \eqref{eq:EC}
+immediately gives the conclusion, or there
+is a finite array \(d_{ij}\in S\) and
+\(g_{ij}\in G\) such that
+\begin{align}
+ m'&\ll\sum_jd_{1j},\hypertarget{eq:first-row}{}\label{eq:first-row}\\
+ \sum_jg_{ij}d_{ij}
+   &\ll\sum_jd_{i+1,j}\quad(1\le i<r),\hypertarget{eq:middle-rows}{}\label{eq:middle-rows}\\
+ \sum_jg_{rj}d_{rj}&\ll n.\hypertarget{eq:last-row}{}\label{eq:last-row}
+\end{align}
+There is no bound or reduction to one row
+implicit in this use of Corollary 8.3.
+
+Replace the rows, successively, by
+\(e_{ij}\in M\) with \(e_{ij}\le d_{ij}\).
+Sup-density, finite addition, and
+\eqref{eq:first-row} allow the first row
+to be chosen so that
+\[
+ m'\ll\sum_je_{1j}.
+\]
+Having chosen row \(i\), the inequality
+\[
+ \sum_jg_{ij}e_{ij}
+ \le\sum_jg_{ij}d_{ij}
+ \ll\sum_jd_{i+1,j}
+\]
+allows a choice of the next row with
+\[
+ \sum_jg_{ij}e_{ij}\ll\sum_je_{i+1,j}.
+\]
+To retain compact containment rather than
+mere domination, insert an intermediate
+cutoff before selecting an approximating
+row. The last transformed row remains
+compactly contained in \(n\) by
+\eqref{eq:last-row}.
+
+All row sums and transformed row sums lie
+in \(M\), because \(M\) is a \(G\)-invariant
+submonoid. By \eqref{eq:EC}, each of the
+resulting compact containments is an
+algebraic comparison in \(M\).
+Moreover,
+\[
+ \pi\Bigl(\sum_je_{ij}\Bigr)
+  =\pi\Bigl(\sum_jg_{ij}e_{ij}\Bigr)
+\]
+for every row. Concatenation therefore
+gives \(\pi(m')\le\pi(n)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let \(t\in T\). Choose \(s_k\in S\) with
+\[
+ t=\sup_kq(s_k),\qquad
+ q(s_k)\ll q(s_{k+1}).
+\]
+We construct \(m_k,a_k\in M\) satisfying
+\begin{equation}\hypertarget{eq:interleave}{}\label{eq:interleave}
+ m_k\ll_Sa_k,\qquad
+ q(s_k)\le q(m_k),\qquad
+ q(a_k)\ll_Tt,\qquad
+ q(a_k)\le q(m_{k+1}).
+\end{equation}
+Suppose that \(a_{k-1}\) has been chosen.
+Both \(q(a_{k-1})\) and \(q(s_k)\) are
+way below \(t\).
+A sufficiently late \(q(s_l)\) dominates
+both with a compact-containment margin.
+By Lemma \ref{lem:interpolation},
+\(s_l\) has a rapid approximation from
+\(M\), whose image under \(q\) is rapid
+with supremum \(q(s_l)\).
+Two sufficiently late terms provide
+\(m_k\ll a_k\ll s_l\) dominating the two
+prescribed images. This gives
+\eqref{eq:interleave}; the first step
+simply omits \(a_0\).
+If \(t\) is compact, the image sequence
+may stabilize, which causes no change
+in this construction.
+
+By Lemma \ref{lem:finite},
+\[
+ \pi(m_k)\le\pi(m_{k+1}).
+\]
+Algebraic order in \(N\) gives \(w_k\in N\)
+with
+\[
+ \pi(m_k)+w_k=\pi(m_{k+1}).
+\]
+Lift \(w_k\) to \(c_k\in M\), and set
+\[
+ z_1=m_1,\qquad z_{k+1}=z_k+c_k.
+\]
+The sequence \(z_k\) is increasing in
+\(S\), and induction gives
+\(\pi(z_k)=\pi(m_k)\).
+Equation \eqref{eq:one-direction} yields
+\(q(z_k)=q(m_k)\).
+Taking the supremum in \(S\) gives
+\[
+ q\Bigl(\sup_kz_k\Bigr)
+   =\sup_kq(z_k)
+   =\sup_kq(m_k)
+   =t.
+\]
+The last equality follows from
+\eqref{eq:interleave}: the middle sequence
+dominates the prescribed cofinal sequence
+and lies below \(t\).
+Thus \(q\) is onto.
+The faithful completion embedding then
+identifies the raw quotient with \(T\),
+including its auxiliary relation.
+\end{proof}
+
+\section{Algebraic and thin-soft specializations}
+
+\begin{corollary}\hypertarget{cor:algebraic}{}\label{cor:algebraic}
+Every group action on an algebraic
+\(\Cu\)-semigroup satisfying (O5) has
+a complete raw dynamical quotient.
+\end{corollary}
+
+\begin{proof}
+Take \(M=S_c\), the compact monoid.
+If \(m,n\in M\) and \(m\le n\), (O5)
+with lower cutoff \(m\ll m\) gives
+\(m+c=n\) for some \(c\in S\).
+Write \(c\) as an increasing supremum
+of compact elements \(c_j\).
+Compactness of \(n\) gives
+\(n\le m+c_j\) for one \(j\), while
+the reverse inequality holds for every
+\(j\). Thus \(m+c_j=n\), proving
+\eqref{eq:EC}.
+The compact monoid is invariant under
+every \(\Cu\)-automorphism and is
+sup-dense by algebraicity.
+\end{proof}
+
+An element \(m\) of a simple
+\(\Cu\)-semigroup has thin boundary
+when \(m\ll m+t\) for every \(t\ne0\).
+We include zero in the thin monoid.
+
+\begin{corollary}\hypertarget{cor:thin}{}\label{cor:thin}
+Let \(R\) be a simple soft weakly
+cancellative \(\Cu\)-semigroup satisfying
+(O5) and (O6). If its thin elements
+are sup-dense, then \(R/G\) is
+\(\Cu\) for every group action.
+In particular, this holds when \(R\)
+is countably based and \(\dim R=0\).
+\end{corollary}
+
+\begin{proof}
+By \cite[Theorem 6.16]{TV},
+the full thin subset \(M=R_{\tb}\)
+is a submonoid and every nontrivial
+compactly contained comparison between
+its elements has a complement in \(M\).
+The zero comparison has complement zero.
+Thinness is intrinsic, so \(M\) is
+invariant under every action.
+Theorem \ref{thm:main} applies.
+For the final assertion, use
+\cite[Theorem 7.8]{TV}.
+\end{proof}
+
+This reproves the soft-completeness
+assertion in \cite{ThinSoft}.
+That companion paper additionally gives
+an explicit interval model, describes
+when compact quotient points occur, and
+transfers completeness to a whole
+compact/soft semigroup.
+Those conclusions are not replaced by
+the present argument.
+
+\section{Lower semicontinuous real function cones}
+
+Let \(X\) be second countable, locally
+compact, and Hausdorff. Write
+\[
+ S_X=\Lsc(X,[0,\infty]),\qquad
+ M_X=C_c(X,[0,\infty)),
+\]
+with pointwise order and addition.
+The functions in \(M_X\) are finite
+valued and continuous, with compact
+support.
+We verify the needed structure directly.
+
+\begin{lemma}\hypertarget{lem:function-cone}{}\label{lem:function-cone}
+The ordered monoid \(S_X\) is a
+\(\Cu\)-semigroup, and \(M_X\) is a
+sup-dense submonoid.
+If \(u,v\in M_X\) and \(u\le v\),
+then \(v-u\in M_X\).
+\end{lemma}
+
+\begin{proof}
+Increasing suprema are pointwise and
+remain lower semicontinuous.
+They commute with addition.
+We first observe that
+\begin{equation}\hypertarget{eq:function-wb}{}\label{eq:function-wb}
+ u\in M_X,\quad
+ u(x)<f(x)\ (x\in\supp u)
+ \quad\Longrightarrow\quad u\ll f.
+\end{equation}
+If \(f\le\sup_nf_n\) for increasing
+lower semicontinuous \(f_n\), the open
+sets \(\{f_n>u\}\) cover the compact
+set \(\supp u\).
+One index covers that whole set, and
+outside it \(u=0\).
+
+Every \(f\in S_X\) is an increasing
+supremum of \(M_X\) elements strictly
+below \(f\) on their supports.
+For each positive rational \(r\), use
+compactly supported Urysohn functions
+of height \(r\), with support in
+\(\{f>r\}\), and equal to \(r\) on
+neighborhoods covering \(\{f>r\}\).
+A countable subcover exists.
+Enumerate the functions obtained over
+all such rationals, and take successive
+finite maxima \(u_n\).
+Then \(u_n\uparrow f\), and
+\(u_n<f\) on \(\supp u_n\).
+
+This sequence has a rapid subsequence.
+For a fixed \(u_n\), the open sets
+\(\{u_j>u_n\}\) cover \(\supp u_n\),
+because \(u_n<f\) there.
+One later \(u_j\) is strictly larger
+throughout that compact support.
+Equation \eqref{eq:function-wb}
+gives \(u_n\ll u_j\).
+Choosing indices recursively and
+cofinally proves (O2).
+
+For (O3), suppose \(f_i'\ll f_i\),
+\(i=1,2\). Choose the continuous
+minorants \(u_i\) above so that
+\(f_i'\le u_i\).
+The sum \(u_1+u_2\) is strictly below
+\(f_1+f_2\) on the union of its
+compact supports.
+By \eqref{eq:function-wb},
+\[
+ f_1'+f_2'\le u_1+u_2\ll f_1+f_2.
+\]
+This proves all the Cu axioms.
+Finally, subtraction of finite
+continuous functions proves the
+assertion about \(v-u\).
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:automorphisms}{}\label{lem:automorphisms}
+Every \(\Cu\)-automorphism of \(S_X\)
+preserves \(M_X\).
+More precisely, it has the form
+\begin{equation}\hypertarget{eq:weighted}{}\label{eq:weighted}
+ \Phi(f)(x)=w(x)f(h(x)),
+\end{equation}
+where \(h\) is a homeomorphism of
+\(X\) and \(w:X\to(0,\infty)\) is
+continuous.
+\end{lemma}
+
+\begin{proof}
+For an open set \(U\subseteq X\),
+let \(I_U\) consist of the functions
+vanishing outside \(U\).
+These are precisely the Cu ideals.
+Indeed, given an ideal \(I\), put
+\[
+ U=\bigcup_{f\in I}\{x:f(x)>0\}.
+\]
+If a continuous compactly supported
+minorant \(u\) of a function supported
+in \(U\) is given, compactness yields
+finitely many \(f_1,\ldots,f_r\in I\)
+whose positive sets cover \(\supp u\).
+Their sum has a uniform positive
+lower bound on that compact set.
+Since \(u\) is bounded,
+\(u\le k(f_1+\cdots+f_r)\) for some
+integer \(k\), so \(u\in I\).
+Lemma \ref{lem:function-cone} and
+closure under increasing suprema
+now give \(I=I_U\).
+
+Maximal proper ideals correspond to
+the opens \(X\setminus\{x\}\).
+An automorphism permutes them, giving
+a bijection of the points.
+For an open \(U\), the relation
+\(I_U\subseteq I_{X\setminus\{x\}}\)
+is exactly \(x\notin U\).
+Hence the bijection and its inverse
+send open sets to open sets.
+Write the resulting homeomorphism,
+in the contravariant convention of
+\eqref{eq:weighted}, as \(h\).
+
+The quotient by the ideal of functions
+vanishing at a point is \([0,\infty]\),
+by evaluation at that point.
+For the order assertion, if \(f(x)\le
+g(x)\), the lower semicontinuous
+function equal to \(f\) off \(x\)
+and zero at \(x\) belongs to that
+ideal and, added to \(g\), dominates
+\(f\). The reverse implication follows
+by evaluation. Constant functions
+give surjectivity.
+
+Thus \(\Phi\) induces at each point
+an ordered additive automorphism of
+\([0,\infty]\).
+Every such automorphism is
+multiplication by a positive finite
+scalar: its value on one determines
+its values on positive rationals,
+and increasing suprema determine
+all other values.
+This proves \eqref{eq:weighted}
+with \(w\) positive and finite.
+The function \(\Phi(1)=w\) is
+lower semicontinuous.
+The corresponding formula for
+\(\Phi^{-1}(1)\) shows that \(1/w\)
+is lower semicontinuous after
+composition with a homeomorphism.
+Therefore \(w\) is continuous.
+Weighted composition with a positive
+continuous function and a homeomorphism
+preserves finite continuous functions
+of compact support.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:functions}{}\label{thm:functions}
+For every action of every group \(G\)
+by \(\Cu\)-automorphisms of
+\(\Lsc(X,[0,\infty])\), the raw
+dynamical quotient is already
+a \(\Cu\)-semigroup.
+\end{theorem}
+
+\begin{proof}
+Lemmas \ref{lem:function-cone} and
+\ref{lem:automorphisms} verify
+Theorem \ref{thm:main} with \(M=M_X\).
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:function-O5}{}\label{prop:function-O5}
+The semigroup \(S_X\) satisfies (O5).
+If \(X\ne\varnothing\), it has no
+nonzero compact elements, so it is
+nonalgebraic.
+If \(X\) has a nonempty proper open
+subset, it is nonsimple.
+\end{proposition}
+
+\begin{proof}
+Suppose \(a+b\le c\), \(a'\ll a\),
+and \(b'\ll b\).
+Choose \(u\in M_X\) with
+\(a'\le u\le a\), and set \(d=c-u\).
+Subtraction of a finite continuous
+function preserves lower
+semicontinuity, and \(d\ge b\).
+Consequently
+\[
+ a'+d\le c\le a+d,\qquad b'\ll d,
+\]
+which is (O5).
+
+For nonzero \(f\), the functions
+\[
+ f_n=(1-1/n)\min(f,n)
+\]
+increase to \(f\), and none dominates
+\(f\). Thus \(f\not\ll f\).
+The assertion about simplicity follows
+from the ideals described in the proof
+of Lemma \ref{lem:automorphisms}.
+\end{proof}
+
+\section{A compact-unit obstruction and the scope of the criterion}
+
+The exact-complement hypothesis is a
+real restriction; (O5) does not
+supply it by replacing a cutoff
+with the original element.
+The following observation makes
+the limitation explicit.
+
+\begin{proposition}\hypertarget{prop:compact-unit}{}\label{prop:compact-unit}
+Suppose \(S\) is weakly cancellative
+and has a full compact element \(p\),
+so that every element of \(S\) is
+below \(\sup_nnp\).
+If \(S\) has a sup-dense submonoid
+satisfying \eqref{eq:EC}, then
+\(S\) is algebraic.
+\end{proposition}
+
+\begin{proof}
+Compactness and sup-density force
+\(p\in M\), so \(kp\in M\) for
+every positive integer \(k\).
+Given \(x\in S\), use
+Lemma \ref{lem:interpolation} to
+choose a rapid approximation
+\(m_n\in M\) to \(x\).
+Since \(m_n\ll x\le\sup_k kp\),
+there is \(k\) with \(m_n\le kp\).
+Compactness of \(kp\) gives
+\(m_n\ll kp\).
+By \eqref{eq:EC},
+\(m_n+c=kp\) for some \(c\in M\).
+Since
+\[
+ m_n+c=kp\ll kp=m_n+c,
+\]
+weak cancellation gives
+\(m_n\ll m_n\).
+Every element is therefore an
+increasing supremum of compact
+elements.
+\end{proof}
+
+For example, this prevents the
+criterion from being applied directly
+to a nonalgebraic weakly cancellative
+unital Cuntz semigroup by taking the
+union of its compact and thin soft
+elements.
+A nonzero soft element below a compact
+element cannot in general have an
+exact complement to that compact
+element.
+The separate compact/soft transfer
+argument in \cite{ThinSoft} remains
+necessary for the stipulated unital
+first-type targets.
+
+In a general (O5) semigroup, one only
+has
+\[
+ x'+z\le y\le x+z
+ \qquad(x'\ll x\le y).
+\]
+The present proof isolates the point
+where stronger information is used:
+each compact containment in a finite
+orbit chain becomes an exact algebraic
+comparison in \(M\).
+Without that conversion, the different
+lower and upper bases have not been
+made into coherent increasing
+representatives.
+This is a limitation of the exact-complement argument.
+In fact, the interval tensor-flip construction in
+\cite{IntervalCompletion} gives a nonalgebraic
+\(\Cu(A)\) satisfying (O5) and (O6) whose raw quotient
+is incomplete, even for an outer involution on a unital
+separable nuclear stably finite Jiang--Su stable algebra.
+The positive criteria here therefore concern additional
+structure that is absent from that counterexample.
+No identification with a crossed-product Cuntz semigroup
+is asserted.
+
+\begin{thebibliography}{99}
+
+\bibitem{BPWZ}
+J. Bosa, F. Perera, J. Wu, and J. Zacharias,
+\emph{The dynamical Cuntz semigroup and ideal-free
+quotients of Cuntz semigroups},
+Linear Algebra Appl. \textbf{725} (2025), 248--308.
+\href{https://doi.org/10.1016/j.laa.2025.07.006}
+{doi:10.1016/j.laa.2025.07.006}.
+
+\bibitem{TV}
+H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}
+{doi:10.1016/j.aim.2021.108016}.
+The cited theorem numbering agrees with
+\href{https://arxiv.org/pdf/2101.04522}
+{arXiv:2101.04522v2}.
+
+\bibitem{Algebraic}
+\emph{A dynamical quotient of an algebraic
+Cuntz semigroup that is not a Cuntz semigroup},
+companion cumulative research manuscript,
+The source and independent audit are
+preserved in the accompanying archive.
+
+\bibitem{ThinSoft}
+\emph{Completeness of dynamical Cuntz quotients
+with zero-dimensional soft part},
+companion cumulative research manuscript,
+The source and independent audit are
+preserved in the accompanying archive.
+
+
+\bibitem{IntervalCompletion}
+\emph{Completing a pointwise tensor-flip Cuntz quotient},
+companion manuscript in this collection.
+\href{../interval-flip-dynamical-completion/main.pdf\#nameddest=thm:main}{The completed interval quotient and the missing raw supremum}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

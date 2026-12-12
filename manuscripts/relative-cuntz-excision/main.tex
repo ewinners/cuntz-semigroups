@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Relative Cuntz tests and mapping-cone excision}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For homomorphisms with a separable stably finite UCT source and stably finite target,\allowbreak{} one circle-amplified mapping-torus Cuntz arrow detects equality of the original Kasparov classes. We give the split-epimorphism criterion,\allowbreak{} its finite and solenoidal coefficient forms,\allowbreak{} and examples in which every absolute coefficient action agrees while relative cone data differ. We also identify the ambiguity caused by independent changes of marked endpoints.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+An absolute Cuntz action can lose extension classes that survive in full KK-theory. A relative algebra built from two actual maps retains their difference as an extension boundary. The main theorem extracts the two necessary K-group splittings from compact elements of one ordinary circle-amplified Cuntz arrow. This is an enriched comparison: both original maps and their relative quotient are part of its input. No recovery of their KK difference from a bare absolute arrow is asserted. The arguments below preserve the distinction between full KK,\allowbreak{} KL and the compact group signature.
+
+\section{A single relative circle Cu arrow detects equality in full KK}\hypertarget{result-a-single-relative-circle-cu-arrow-detects-equality-in-full-kk}{}\label{result-a-single-relative-circle-cu-arrow-detects-equality-in-full-kk}
+
+Let A and D be separable unital stably finite C*-algebras,\allowbreak{} with A satisfying the UCT. For unital homomorphisms φ,\allowbreak{}ψ:A→\allowbreak{}D,\allowbreak{} form their mapping torus M and its quotient q:M→\allowbreak{}A. Then {[}φ{]}=\allowbreak{}{[}ψ{]} in KK(A,\allowbreak{}D) if and only if one abelian group map is a split epimorphism. The map is obtained by taking compact elements and group completion of the single ordinary Cu arrow Cu(\(id_{C(𝕋)}\)⊗\allowbreak{}q).
+
+This gives a comparison with full KK using a compact element of the Antoine--Perera--Thiel bivariant internal hom on a relative algebra built from the two maps. It works for arbitrary separable stably finite targets,\allowbreak{} including targets outside the UCT class. No simplicity,\allowbreak{} real rank,\allowbreak{} stable rank,\allowbreak{} trace uniqueness,\allowbreak{} injectivity of φ or ψ,\allowbreak{} or classification of homomorphisms enters the proof.
+
+\subsection{The relative algebra and its boundary class}\hypertarget{the-relative-algebra-and-its-boundary-class}{}\label{the-relative-algebra-and-its-boundary-class}
+
+Define M=\allowbreak{}\(M_{φ,ψ}\) as the algebra of pairs (a,\allowbreak{}f) with a∈\allowbreak{}A,\allowbreak{} f∈\allowbreak{}C({[}0,\allowbreak{}1{]},\allowbreak{}D),\allowbreak{} f(0)=\allowbreak{}φ(a),\allowbreak{} and f(1)=\allowbreak{}ψ(a). The map q takes the first coordinate. It fits into a semisplit extension 0→\allowbreak{}SD→\allowbreak{}M→\allowbreak{}A→\allowbreak{}0,\allowbreak{} with a completely positive contractive section a↦\allowbreak{}(a,\allowbreak{}t↦\allowbreak{}(1−t)φ(a)+tψ(a)).
+
+In the associated KK triangle,\allowbreak{} the boundary class in KK(A,\allowbreak{}D) is x=\allowbreak{}{[}φ{]}−{[}ψ{]},\allowbreak{} up to a fixed global sign. Indeed the path-algebra extension with both endpoint evaluations has boundary given by the difference of the two coordinate maps. Pull it back along a↦\allowbreak{}(φ(a),\allowbreak{}ψ(a)). This proves the formula for any two homomorphisms. Retaining the coordinate a in the definition also covers maps with common kernel. The mapping-torus description of the K-group extensions appears in Lin's rotation-map construction. \href{https://arxiv.org/abs/math/0703610}{Lin,\allowbreak{} section 3}
+
+If x=\allowbreak{}0,\allowbreak{} the triangle splits and q has a right inverse in KK. In particular both maps \(K_{j}\)(q) are split surjections of abelian groups.
+
+Conversely,\allowbreak{} suppose both maps \(K_{j}\)(q) are split surjections. Surjectivity in the six-term sequence forces \(x_{*}\)=\allowbreak{}0 in both degrees. The sequence then gives the two short exact sequences 0→\allowbreak{}\(K_{j+1}\)(D)→\allowbreak{}\(K_{j}\)(M)→\allowbreak{}\(K_{j}\)(A)→\allowbreak{}0. For a UCT source,\allowbreak{} these are the two Yoneda extensions corresponding to x in the UCT kernel. Their classes vanish because \(K_{j}\)(q) have sections. Hence x=\allowbreak{}0. This use of the UCT is intrinsic to the arrow and its exact triangle,\allowbreak{} with no choice of a splitting of the UCT short exact sequence. \href{https://arxiv.org/abs/math/0702146}{Meyer--Nest,\allowbreak{} Theorem 4.4 and the ensuing Ext construction}
+
+\subsection{Extracting the two splittings from one compact Cu action}\hypertarget{extracting-the-two-splittings-from-one-compact-cu-action}{}\label{extracting-the-two-splittings-from-one-compact-cu-action}
+
+For a Cu semigroup S write \(S_{c}\) for the additive monoid of compact elements u≪u,\allowbreak{} and G(\(S_{c}\)) for its Grothendieck group. For a unital stably finite C*-algebra X one has G(Cu(X)\ensuremath{_{c}})=\allowbreak{}K₀(X) naturally. Compact classes are represented by projections,\allowbreak{} and projection classes in this finite setting give the Murray--von Neumann monoid. \href{https://arxiv.org/abs/0811.0958}{Brown--Ciuperca,\allowbreak{} Isomorphism of Hilbert modules over stably finite C*-algebras}
+
+The mapping torus is a unital subalgebra of A⊕\allowbreak{}C({[}0,\allowbreak{}1{]},\allowbreak{}D),\allowbreak{} so it is stably finite. The circle algebras C(𝕋,\allowbreak{}M) and C(𝕋,\allowbreak{}A) are also unital and stably finite. Applying G((·)\ensuremath{_{c}}) to Cu(C(𝕋,\allowbreak{}q)) thus gives precisely K₀(C(𝕋,\allowbreak{}q)).
+
+Evaluation at a point of the circle and its constant section split the sequence with suspension ideal. Bott periodicity gives natural decompositions K₀(C(𝕋,\allowbreak{}X))=\allowbreak{}K₀(X)⊕\allowbreak{}K₁(X). In these decompositions the group map furnished by the single Cu arrow is K₀(q)⊕\allowbreak{}K₁(q).
+
+A direct sum of two homomorphisms is a split epimorphism exactly when each individual map is split epic. A section of the direct sum gives the two component sections by precomposing with the corresponding inclusion and postcomposing with the matching projection. Together with the preceding UCT argument this proves the theorem.
+
+The test asks for an additive group section after compact group completion. In particular there is no requirement to produce a positive section of Cu(q) or a homomorphic section of q. The compact element of the APT internal hom supplied by the actual circle homomorphism determines precisely the group map used in the test.
+
+\subsection{Applications and scope}\hypertarget{applications-and-scope}{}\label{applications-and-scope}
+
+For the fixed simple stably finite replacements of \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}},\allowbreak{} this relative test decides equality of arbitrary bootstrap Kasparov classes represented by the permitted embeddings. It also decides whether those particular representatives are homotopic through permitted unital embeddings. \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}} supplies the positive representatives,\allowbreak{} and the argument here tests their equality without constructing any conjugating unitary path.
+
+For the pure-extension family of \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Mapping-cone K-theory invisible to all coefficient Cu maps},\allowbreak{} every pair of defining embeddings has exactly the same absolute Cu action after every spatial and maximal coefficient extension. Nonetheless the relative circle Cu arrow passes the split-epimorphism test precisely for equal extension classes. The extra information enters through the mapping-torus algebra and the specified map q. This gives an explicit separation between absolute coefficient measurements and relative geometric measurements.
+
+A formal unitization gives the corresponding test for possibly nonunital homomorphisms of separable algebras whose forced unitizations are stably finite. Apply the theorem to φ⁺,\allowbreak{}ψ⁺:A⁺→\allowbreak{}D⁺. Split exactness for the scalar quotient identifies A⁺ and D⁺ in KK with A⊕\allowbreak{}ℂ and D⊕\allowbreak{}ℂ. The scalar columns of φ⁺ and ψ⁺ agree,\allowbreak{} and their difference is the original class {[}φ{]}−{[}ψ{]} on the A-to-D block. Thus the relative test after unitization is equivalent to the original full KK equality. The UCT passes from A to A⁺ by the split extension.
+
+\section{Optimal finite CW coefficients for the relative comparison}\hypertarget{result-optimal-finite-cw-coefficients-for-the-relative-comparison}{}\label{result-optimal-finite-cw-coefficients-for-the-relative-comparison}
+
+Let X be a nonempty finite CW complex. For every pair of unital homomorphisms φ,\allowbreak{}ψ:A→\allowbreak{}D between separable stably finite algebras with UCT source,\allowbreak{} the single compact group-completion test using Cu(\(id_{C(X)}\)⊗\allowbreak{}\(q_{φ,ψ}\)) detects equality in KK if and only if K¹(X) has positive free rank. Here \(q_{φ,ψ}\):\(M_{φ,ψ}\)→\allowbreak{}A is the mapping-torus quotient. Thus the circle is a lowest-dimensional finite CW test. An interval or any finite complex having only torsion odd K-theory can miss even a difference of maps between circle algebras.
+
+For an arbitrary nonempty compact metrizable X,\allowbreak{} the same sufficiency holds when K¹(X) has a direct ℤ summand. The test fails whenever K¹(X) is torsion. The two conditions yield an exact dichotomy for finitely generated K¹(X),\allowbreak{} independently of finite generation of K⁰(X).
+
+\subsection{A free odd summand supplies the two required K-groups}\hypertarget{a-free-odd-summand-supplies-the-two-required-k-groups}{}\label{a-free-odd-summand-supplies-the-two-required-k-groups}
+
+Suppose K¹(X)=\allowbreak{}ℤ⊕\allowbreak{}H. Evaluation at a point and inclusion of constant functions give an even ℂ direct summand of C(X) in KK. The reduced complementary object has K₁=\allowbreak{}K¹(X). Lift an inclusion and projection for the direct odd ℤ summand to mutually splitting KK arrows from and to Sℂ. This is possible by the UCT. Their composite acts identically on the K-theory of Sℂ and hence equals its identity in KK,\allowbreak{} since that K-theory is free. The bootstrap category splits these idempotents. We obtain a KK decomposition C(X)≃ℂ⊕\allowbreak{}Sℂ⊕\allowbreak{}L.
+
+For any homomorphism q:M→\allowbreak{}A,\allowbreak{} tensoring this decomposition with the two objects is natural in q. The homomorphism K₀(\(id_{C(X)}\)⊗\allowbreak{}q) therefore contains K₀(q) and K₁(q) as separate direct-summand maps,\allowbreak{} with the remaining summand induced by L. A section of the total map gives a section of each of the two specified maps by inclusion and projection. Applying \hyperref[result-a-single-relative-circle-cu-arrow-detects-equality-in-full-kk]{A single relative circle Cu arrow detects equality in full KK},\allowbreak{} these sections imply {[}φ{]}=\allowbreak{}{[}ψ{]}.
+
+Conversely,\allowbreak{} for equal full classes,\allowbreak{} the mapping-torus triangle splits in KK. Its exterior product with C(X) remains split. Thus the single even group map is split epic. All algebras whose compact Cu elements are used in this argument are unital stably finite,\allowbreak{} since they consist of continuous functions into unital stably finite algebras. Their compact group completions recover their ordinary K₀ groups. This proves sufficiency.
+
+\subsection{An elementary witness for finite complexes with torsion odd K-theory}\hypertarget{an-elementary-witness-for-finite-complexes-with-torsion-odd-k-theory}{}\label{an-elementary-witness-for-finite-complexes-with-torsion-odd-k-theory}
+
+Suppose X is finite CW with K¹(X) of rank zero. Let m be a common positive multiple of the exponents of all torsion in K⁰(X) and K¹(X),\allowbreak{} taking m=\allowbreak{}1 when the torsion vanishes. Take A=\allowbreak{}D=\allowbreak{}C(𝕋) with generating unitary z,\allowbreak{} set \(\varphi(z)=z^{m+1}\),\allowbreak{} and set ψ(z)=\allowbreak{}z. These unital embeddings have equal action on K₀. On K₁ their difference is multiplication by m,\allowbreak{} so their KK classes are distinct.
+
+The mapping-torus quotient q is split epic on K₀. It is surjective there because the difference of the two even maps vanishes,\allowbreak{} and the target K₀(A)=\allowbreak{}ℤ is free. In KK the difference x=\allowbreak{}{[}φ{]}−{[}ψ{]} is m times the map supported on the odd suspension summand,\allowbreak{} using the split evaluation decomposition of C(𝕋) and freeness of both graded groups.
+
+In the bootstrap category C(X) is KK-equivalent to a finite direct sum of even copies of ℂ and Moore objects in either parity. A Moore object \(P_{n}\) here has one cyclic K-group ℤ/n and its other group zero. This decomposition follows by realizing the finite abelian group decomposition in K-theory and lifting the isomorphism by the UCT. There are no free odd copies under the rank-zero hypothesis. Each occurring n divides m.
+
+The UCT gives n·\(1_{P_{n}}\)=\allowbreak{}0,\allowbreak{} since the even KK endomorphism group of \(P_{n}\) is its ordinary endomorphism group ℤ/n.~Thus x⊠\(1_{P_{n}}\)=\allowbreak{}0. The mapping-torus triangle tensored with each Moore summand splits in KK. On each free even copy the resulting K₀ map is K₀(q),\allowbreak{} already split epic. It follows that K₀(\(id_{C(X)}\)⊗\allowbreak{}q) splits although {[}φ{]}≠\allowbreak{}{[}ψ{]}. This proves necessity for finite CW complexes.
+
+\subsection{A pure-extension witness for arbitrary torsion odd K-theory}\hypertarget{a-pure-extension-witness-for-arbitrary-torsion-odd-k-theory}{}\label{a-pure-extension-witness-for-arbitrary-torsion-odd-k-theory}
+
+There is a single pair that works for every compact metrizable X with torsion K¹(X). Use the finite replacements of B=\allowbreak{}S𝒬 and C=\allowbreak{}ℂ,\allowbreak{} where 𝒬 denotes the universal UHF algebra. Thus the actual source A=\allowbreak{}\(R_{B}\) has groups K₀(A)=\allowbreak{}ℚ and K₁(A)=\allowbreak{}ℚ. The target D=\allowbreak{}\(R_{C}\) has K₀(D)=\allowbreak{}ℚ⊕\allowbreak{}ℤ and K₁(D)=\allowbreak{}0. By \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}},\allowbreak{} choose two unital embeddings whose reduced full KK classes differ by a nonzero η∈\allowbreak{}Ext(ℚ,\allowbreak{}ℤ) and whose rank-summand data agree.
+
+The maps are approximately unitarily equivalent,\allowbreak{} so they have identical absolute Cu actions after every coefficient extension. Their mapping-torus quotient q induces an isomorphism K₀(M)→\allowbreak{}K₀(A)=\allowbreak{}ℚ. In degree one it induces the quotient ℚ⊕\allowbreak{}\(E_{η}\)→\allowbreak{}ℚ,\allowbreak{} where \(E_{η}\) is the middle group of 0→\allowbreak{}ℤ→\allowbreak{}\(E_{η}\)→\allowbreak{}ℚ→\allowbreak{}0. Indeed the rational kernel summand splits by injectivity and the remaining UCT Ext coordinate is η. All ordinary K-groups of M and A are torsion-free.
+
+The natural Künneth map is an isomorphism for the even group after tensoring with C(X),\allowbreak{} since all Tor terms involving these torsion-free groups vanish. The resulting group homomorphism is the direct sum of K⁰(X)⊗\allowbreak{}K₀(q) and K¹(X)⊗\allowbreak{}K₁(q). The first summand is an isomorphism. The second has zero target,\allowbreak{} because K₁(A)=\allowbreak{}ℚ and K¹(X) is torsion. The total map is therefore split epic despite η≠\allowbreak{}0. This proves the asserted failure for all such X,\allowbreak{} including infinite compacta. \href{https://doi.org/10.1215/S0012-7094-87-05524-4}{Rosenberg--Schochet,\allowbreak{} the Künneth and universal coefficient theorems}
+
+\subsection{Geometric interpretation}\hypertarget{geometric-interpretation}{}\label{geometric-interpretation}
+
+For finite CW spaces,\allowbreak{} positive rank of K¹(X) is equivalent by the rational Chern character to nonzero odd rational cohomology in at least one degree. Thus every odd-dimensional sphere is a test,\allowbreak{} every even-dimensional sphere fails the universal test,\allowbreak{} and for finite graphs the criterion is the presence of a cycle. This criterion concerns compact group completion for the relative mapping-torus arrow. The larger spatial coefficient spaces used to distinguish absolute Cu maps in \href{../../supplements/positive-exterior-products/main.pdf\#nameddest=result-classification-of-all-compact-smooth-manifold-coefficients-for-the-full-spatial-cu-experiment}{\emph{Classification of all compact smooth manifold coefficients for the full spatial Cu experiment}} answer a different measurement question.
+
+\section{Rank-one and solenoid coefficients for the relative Cuntz test}\hypertarget{result-rank-one-and-solenoid-coefficients-for-the-relative-cuntz-test}{}\label{result-rank-one-and-solenoid-coefficients-for-the-relative-cuntz-test}
+
+Let X be a nonempty compact metrizable space. Write H=\allowbreak{}K¹(X) and assume first that H is torsion-free of rational rank one. Then the single compact-element test on the relative arrow Cu(C(X,\allowbreak{}q)) determines equality of every pair of unital homomorphisms in KK,\allowbreak{} with separable stably finite algebras and UCT source,\allowbreak{} if and only if H is infinite cyclic. The same criterion holds if the odd K-group is a direct sum of such a rank-one group and a torsion group. The even group K⁰(X) is unrestricted.
+
+In particular,\allowbreak{} among inverse limits of circles with nonzero-degree bonding maps the test works precisely when only finitely many bonding degrees have absolute value greater than one. Infinitely many different prime denominators can cause failure even if no individual prime is inverted in the direct-limit group. The circle itself suffices by \hyperref[result-a-single-relative-circle-cu-arrow-detects-equality-in-full-kk]{A single relative circle Cu arrow detects equality in full KK}.
+
+\subsection{Translating an abelian extension into one false positive}\hypertarget{translating-an-abelian-extension-into-one-false-positive}{}\label{translating-an-abelian-extension-into-one-false-positive}
+
+Consider a nonsplit abelian extension 0→\allowbreak{}L→\allowbreak{}E→\allowbreak{}ℚ→\allowbreak{}0 with countable kernel L and countable middle E. Use the fixed finite replacements of the reduced source S𝒬 and of a bootstrap object with even K-group L and zero odd group. Here 𝒬 denotes the universal UHF algebra. Choose two permitted unital embeddings differing on the reduced summands by this extension class in Ext(ℚ,\allowbreak{}L). The full source A has K-groups ℚ in both parities,\allowbreak{} and the full target D has K₀(D)=\allowbreak{}ℚ⊕\allowbreak{}L and K₁(D)=\allowbreak{}0. The range and homotopy construction is \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}}.
+
+Their relative mapping torus q:M→\allowbreak{}A is an isomorphism on K₀. On K₁ it is,\allowbreak{} in appropriate coordinates,\allowbreak{} ℚ⊕\allowbreak{}E→\allowbreak{}ℚ given by the quotient on E. This follows from the Yoneda description of the UCT kernel and the splitting of the rational kernel summand. The defining maps have unequal full KK classes. They are approximately unitarily equivalent because every extension with torsion-free quotient is pure.
+
+Suppose H⊗\allowbreak{}E→\allowbreak{}H⊗\allowbreak{}ℚ is a split epimorphism. The target odd component H⊗\allowbreak{}K₁(A) in K₀(C(X,\allowbreak{}A)) then has a section by first taking this group section and next the exterior Künneth map into K₀(C(X,\allowbreak{}M)). The even component K⁰(X)⊗\allowbreak{}K₀(A) has a section in the same manner because K₀(q) is an isomorphism. These are all components of the target by flatness of K₀(A) and K₁(A). Naturality gives a section of K₀(C(X,\allowbreak{}q)),\allowbreak{} and hence a false positive in the compact-element test. This argument allows torsion in E and requires no Künneth splitting on the source of the tested homomorphism. \href{https://doi.org/10.1215/S0012-7094-87-05524-4}{Rosenberg--Schochet}
+
+\subsection{A fixed obstruction for locally inverted direct summands}\hypertarget{a-fixed-obstruction-for-locally-inverted-direct-summands}{}\label{a-fixed-obstruction-for-locally-inverted-direct-summands}
+
+Let E₀ be the direct sum,\allowbreak{} over all primes p,\allowbreak{} of the subgroups ℤ₍ₚ₎⊂ℚ consisting of rationals whose denominator is prime to p.~The sum map E₀→\allowbreak{}ℚ is onto,\allowbreak{} since every denominator omits some prime. It has no group section: each component of any map ℚ→\allowbreak{}E₀ is a map to ℤ₍ₚ₎ and hence vanishes by infinite p-divisibility. Its kernel and its middle group are countable.
+
+If multiplication by p is an automorphism of an abelian group H′,\allowbreak{} then H′⊗\allowbreak{}ℤ₍ₚ₎→\allowbreak{}H′⊗\allowbreak{}ℚ is an isomorphism. Indeed H′ already inverts p and tensoring with ℤ₍ₚ₎ inverts all remaining primes. The p-summand of E₀ therefore gives a section of H′⊗\allowbreak{}E₀→\allowbreak{}H′⊗\allowbreak{}ℚ. The same extension works simultaneously for every H which is a direct sum of groups of this kind,\allowbreak{} with possibly different p on each summand,\allowbreak{} together with any torsion summand. On the latter summand the rationalized target is zero. Thus all these odd K-groups fail the uniform test. The algebras and defining maps in this part can be fixed independently of X.
+
+For a torsion-free rank-one group H,\allowbreak{} fix coordinates 1∈\allowbreak{}H⊂ℚ. If 1/pⁿ belongs to H for every n at one prime p,\allowbreak{} multiplication by p is an automorphism of H. In fact for a/b∈\allowbreak{}H in lowest terms,\allowbreak{} 1/b belongs to H by Bézout. The subgroup contains the reciprocals of all prime-power factors of pb and hence 1/(pb),\allowbreak{} again by Bézout. The preceding fixed obstruction applies.
+
+\subsection{Infinitely many primes of finite positive height}\hypertarget{infinitely-many-primes-of-finite-positive-height}{}\label{infinitely-many-primes-of-finite-positive-height}
+
+In the remaining noncyclic case the set P of primes with 1/p∈\allowbreak{}H is infinite,\allowbreak{} and the p-heights of 1 are finite for every p.~Otherwise all possible denominators would divide a fixed integer,\allowbreak{} making H cyclic. Put T=\allowbreak{}⊕\allowbreak{}ₚ∈\allowbreak{}P ℤ/p and W=\allowbreak{}∏ₚ∈\allowbreak{}P ℤ/p.~The quotient W/T is nonzero and uniquely divisible: multiplication by any fixed n is invertible on all but finitely many coordinates,\allowbreak{} and deleting those coordinates changes nothing modulo T. A nonzero map ℚ→\allowbreak{}W/T therefore exists. No such map lifts to W,\allowbreak{} since its composite with every finite cyclic coordinate would be zero. Pulling back 0→\allowbreak{}T→\allowbreak{}W→\allowbreak{}W/T→\allowbreak{}0 gives a nonsplit extension 0→\allowbreak{}T→\allowbreak{}E→\allowbreak{}ℚ→\allowbreak{}0. This E is countable because both T and the quotient ℚ are countable.
+
+Flatness of H preserves this short exact sequence after tensoring. Compare the two sequences by e↦\allowbreak{}e⊗\allowbreak{}1. The map ℚ→\allowbreak{}ℚ⊗\allowbreak{}H on their quotient groups is an isomorphism. On the kernels T→\allowbreak{}T⊗\allowbreak{}H it is zero,\allowbreak{} since t⊗\allowbreak{}1=\allowbreak{}(pt)⊗\allowbreak{}(1/p)=\allowbreak{}0 on every p-summand. A morphism of short exact sequences which is an isomorphism on the quotient identifies the lower sequence as the pushout along the left-hand map. A pushout along zero splits. Hence E⊗\allowbreak{}H→\allowbreak{}ℚ⊗\allowbreak{}H is split epic,\allowbreak{} as required. Adding an arbitrary torsion direct summand to H preserves this conclusion because its rationalization vanishes.
+
+If H is infinite cyclic,\allowbreak{} or has an infinite cyclic direct summand,\allowbreak{} the odd suspension of the scalars is a KK retract of C(X). Together with the even scalar retract,\allowbreak{} this makes the relative splitting test sufficient by \hyperref[result-optimal-finite-cw-coefficients-for-the-relative-comparison]{Optimal finite CW coefficients for the relative comparison}. Finally K¹ of a solenoid is the direct limit of ℤ under multiplication by the bonding degrees,\allowbreak{} by continuity of K-theory. This group is cyclic precisely when its sequence of nonzero degrees has eventually constant absolute value one. These statements concern the compact group-completion test on the relative evaluation arrow. The full Cu of closed restriction algebras contains additional information.
+
+\section{Mapping-cone K-theory invisible to all coefficient Cu maps}\hypertarget{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}{}\label{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}
+
+There are fixed simple unital monotracial AH algebras A and D of tracial rank zero,\allowbreak{} and continuum many unital embeddings φ:A→\allowbreak{}D,\allowbreak{} with identical Cu maps after tensoring with every coefficient algebra,\allowbreak{} whose analytic mapping cones have pairwise nonisomorphic K₀ groups. Every cone is separable,\allowbreak{} nuclear,\allowbreak{} in the bootstrap class,\allowbreak{} and stably projectionless. The full homotopy model of \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}} retains the information determining these cones.
+
+More generally,\allowbreak{} every bootstrap Kasparov class x∈\allowbreak{}KK(B,\allowbreak{}C) has an analytic mapping-cone representative formed directly from a unital embedding between the fixed finite replacements \(R_{B}\) and \(R_{C}\). For the strongly marked representatives,\allowbreak{} this cone's ordinary homotopy type depends only on x. We use the analytic convention in which its exact triangle has the form SC→\allowbreak{}Cone(x)→\allowbreak{}B→\allowbreak{}C,\allowbreak{} with last arrow x.
+
+\subsection{Mapping cones of the finite representatives}\hypertarget{mapping-cones-of-the-finite-representatives}{}\label{mapping-cones-of-the-finite-representatives}
+
+Choose \(φ_{x}\)∈\allowbreak{}\(E_{s}\)(B,\allowbreak{}C) as in \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}} and define \(C_{φ_{x}}\) to consist of pairs (a,\allowbreak{}f),\allowbreak{} where a∈\allowbreak{}\(R_{B}\),\allowbreak{} f∈\allowbreak{}C({[}0,\allowbreak{}1{]},\allowbreak{}\(R_{C}\)),\allowbreak{} f(0)=\allowbreak{}\(φ_{x}\)(a),\allowbreak{} and f(1)=\allowbreak{}0. There is a semisplit extension 0→\allowbreak{}\(SR_{C}\)→\allowbreak{}\(C_{φ_{x}}\)→\allowbreak{}\(R_{B}\)→\allowbreak{}0. A completely positive contractive section sends a to (a,\allowbreak{}t↦\allowbreak{}(1−t)\(φ_{x}\)(a)).
+
+The corresponding KK triangle ends in {[}\(φ_{x}\){]}. In the fixed KK decompositions \(R_{B}\)≃Q⊕\allowbreak{}B and \(R_{C}\)≃Q⊕\allowbreak{}C this last arrow is diag(\(1_{Q}\),\allowbreak{}x). Taking the direct sum of the identity triangle of Q and a triangle for x,\allowbreak{} and using invariance of exact triangles under these isomorphisms,\allowbreak{} identifies \(C_{φ_{x}}\) with the analytic cone object of x in KK. The cone of the identity of Q is C₀({[}0,\allowbreak{}1),\allowbreak{}Q),\allowbreak{} which is contractible. Thus the auxiliary rank summand contributes a contractible triangle. The mapping-cone and extension conventions used here are those described by Meyer and Nest. \href{https://arxiv.org/abs/math/0702146}{Meyer--Nest,\allowbreak{} sections 2.3 and 4}
+
+If φ and ψ are homotopic through homomorphisms \(H_{s}\),\allowbreak{} their analytic cones are homotopy equivalent. An explicit map from \(C_{φ}\) to \(C_{ψ}\) leaves a unchanged and replaces f by the concatenation of s↦\allowbreak{}\(H_{1-s}\)(a) with f.~Reverse the homotopy for the map in the opposite direction. Their composites insert a path followed by its reverse,\allowbreak{} and contracting that retracing gives homotopies to the identity. \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}} supplies such an actual homotopy whenever two permitted embeddings represent the same x. This establishes the claimed independence of the ordinary cone homotopy type within the marked representative space.
+
+The algebras \(C_{φ_{x}}\) are separable nuclear bootstrap algebras by the displayed extension. They are stably projectionless. Indeed a projection in any matrix amplification gives a continuous projection-valued function f on {[}0,\allowbreak{}1{]} vanishing at 1. Its norm can take only the values 0 and 1,\allowbreak{} so connectedness forces f=\allowbreak{}0 everywhere. Injectivity of \(φ_{x}\) then forces its a-coordinate to vanish. The same argument applies after stabilization.
+
+\subsection{A fixed pair with a pure-extension parameter}\hypertarget{a-fixed-pair-with-a-pure-extension-parameter}{}\label{a-fixed-pair-with-a-pure-extension-parameter}
+
+Take B=\allowbreak{}Q,\allowbreak{} the universal UHF algebra,\allowbreak{} and C=\allowbreak{}Sℂ. Their K-groups are K₀(B)=\allowbreak{}ℚ,\allowbreak{} K₁(B)=\allowbreak{}0,\allowbreak{} K₀(C)=\allowbreak{}0 and K₁(C)=\allowbreak{}ℤ. The UCT therefore gives KK(B,\allowbreak{}C)≅\allowbreak{}Ext(ℚ,\allowbreak{}ℤ). Every extension in this group is pure,\allowbreak{} since its quotient is torsion-free. Equivalently,\allowbreak{} if ne belongs to the embedded copy of ℤ,\allowbreak{} the image of e in ℚ vanishes,\allowbreak{} so e already lies in ℤ and ne lies in nℤ.
+
+The exact sequence 0→\allowbreak{}ℤ→\allowbreak{}ℚ→\allowbreak{}ℚ/ℤ→\allowbreak{}0 gives Ext(ℚ,\allowbreak{}ℤ)≅\allowbreak{}Ẑ/ℤ,\allowbreak{} using Ext(ℚ/ℤ,\allowbreak{}ℤ)≅\allowbreak{}\(∏_{p}\)ℤ\ensuremath{_{p}}.~Hence the parameter group has cardinality continuum. Under the multicoefficient theorem its image in KL(B,\allowbreak{}C) is zero. The relationship between pure extensions,\allowbreak{} KL and approximate unitary equivalence is established in Dadarlat's topology theorem. \href{https://arxiv.org/abs/math/0410400}{Dadarlat,\allowbreak{} Theorem 4.1}
+
+Set A=\allowbreak{}\(R_{B}\) and D=\allowbreak{}\(R_{C}\). For every η∈\allowbreak{}Ext(ℚ,\allowbreak{}ℤ),\allowbreak{} choose a strongly incoming-marked and outgoing-asymptotically-marked embedding \(φ_{η}\):A→\allowbreak{}D with reduced KK class η. Existence is \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}}. Their reduced KL classes are all zero,\allowbreak{} and \href{../finite-kasparov-models/main.pdf\#nameddest=result-a-pointed-finite-model-for-bootstrap-kl-and-its-ordinary-cu-quotient}{\emph{A pointed finite model for bootstrap KL and its ordinary Cu quotient}} therefore makes all the \(φ_{η}\) approximately unitarily equivalent.
+
+For any C*-algebra T,\allowbreak{} tensor the approximate implementing unitaries with 1 in the multiplier algebra of D⊗\allowbreak{}T. Approximation on finite elementary tensors,\allowbreak{} followed by density,\allowbreak{} gives approximate unitary equivalence of \(φ_{η}\)⊗\allowbreak{}\(id_{T}\) and \(φ_{ζ}\)⊗\allowbreak{}\(id_{T}\) for every η,\allowbreak{}ζ. This works for both spatial and maximal tensor products. Consequently the induced Cu maps are exactly equal for every T. The associated constant-path elements of the APT bivariant internal hom are equal as well.
+
+\subsection{Computing the cone K-groups}\hypertarget{computing-the-cone-k-groups}{}\label{computing-the-cone-k-groups}
+
+The full KK matrix is diag(1,\allowbreak{}η). After canceling the identity-Q triangle,\allowbreak{} the cone triangle is S(Sℂ)→\allowbreak{}\(C_{φ_{η}}\)→\allowbreak{}Q→\allowbreak{}Sℂ. Its six-term sequence gives K₁(\(C_{φ_{η}}\))=\allowbreak{}0 and an extension 0→\allowbreak{}ℤ→\allowbreak{}K₀(\(C_{φ_{η}}\))→\allowbreak{}ℚ→\allowbreak{}0.
+
+Under the UCT identification,\allowbreak{} this group extension represents η,\allowbreak{} with the one fixed sign determined by the triangle convention. This is the intrinsic Ext invariant of a K-theoretically trivial arrow obtained by applying K-theory to its exact triangle. It is described explicitly in the paragraph following Theorem 4.4 of Meyer and Nest. Denote the middle group by \(E_{η}\). It is countable,\allowbreak{} torsion-free,\allowbreak{} and of rank two. \href{https://arxiv.org/abs/math/0702146}{Meyer--Nest,\allowbreak{} section 4}
+
+For η=\allowbreak{}0 the group \(E_{η}\) is ℤ⊕\allowbreak{}ℚ. For η≠\allowbreak{}0 it has no nonzero homomorphism from ℚ. Indeed,\allowbreak{} if h:ℚ→\allowbreak{}\(E_{η}\) is nonzero,\allowbreak{} composing with the quotient \(E_{η}\)→\allowbreak{}ℚ gives a nonzero map,\allowbreak{} since Hom(ℚ,\allowbreak{}ℤ)=\allowbreak{}0. Every nonzero endomorphism of ℚ is multiplication by a nonzero rational and is invertible. Rescaling h therefore gives a section of the quotient,\allowbreak{} contradicting η≠\allowbreak{}0. In particular the nonzero-extension middle groups are reduced and differ from the split middle group.
+
+There are continuum many abstract isomorphism types among the \(E_{η}\). For a fixed countable group E there are only countably many homomorphisms ℤ→\allowbreak{}E,\allowbreak{} hence only countably many possible injections for these extensions. Once an injection has been fixed,\allowbreak{} the identifications of its quotient with ℚ differ by Aut(ℚ)=\allowbreak{}ℚ×,\allowbreak{} which is countable. Thus a single isomorphism type of E accounts for at most countably many extension classes. Since Ext(ℚ,\allowbreak{}ℤ) has continuum many elements,\allowbreak{} its middle groups have continuum many isomorphism types. Choose one embedding for each of these types.
+
+The resulting mapping cones have pairwise different K₀ groups and hence pairwise different KK types,\allowbreak{} while their defining arrows have identical ordinary Cu data after every coefficient extension.
+
+\subsection{Consequence for a geometric comparison}\hypertarget{consequence-for-a-geometric-comparison}{}\label{consequence-for-a-geometric-comparison}
+
+The entire family of coefficient Cu maps of a homomorphism fails to determine the K-theory of its analytic mapping cone,\allowbreak{} even for unital embeddings between fixed simple nuclear stably finite algebras. A proposed cone construction depending only on that family would assign the same cone invariant to all these arrows,\allowbreak{} whereas their actual K₀ groups have continuum many values.
+
+The homotopy-enriched finite model retains the parameter η and therefore retains the group extension in the cone. This gives a concrete excision test for the comparison sought in Problem 16.11. Retaining all coefficient Cu measurements recovers KL on these models. Retaining the stronger homotopy class also recovers the extension data needed for the cone triangle.
+
+\subsection{Exact functors retaining K-theory are faithful}\hypertarget{exact-functors-retaining-k-theory-are-faithful}{}\label{exact-functors-retaining-k-theory-are-faithful}
+
+There is a general consequence of the same extension calculation. Let F be an exact additive functor from the bootstrap KK category to a triangulated category T. Suppose graded K-theory factors naturally as H∘F for an additive functor H from T to graded abelian groups. Then F is faithful.
+
+To prove this,\allowbreak{} suppose F(x)=\allowbreak{}0. Naturality of the factorization first gives \(K_{*}\)(x)=\allowbreak{}0. Complete x:B→\allowbreak{}C to the analytic cone triangle SC→\allowbreak{}Cone(x)→\allowbreak{}B→\allowbreak{}C. Applying K-theory gives the graded short exact sequence 0→\allowbreak{}\(K_{*}\)(SC)→\allowbreak{}\(K_{*}\)(Cone(x))→\allowbreak{}\(K_{*}\)(B)→\allowbreak{}0. Its two extension classes are exactly the UCT Ext coordinates of x.
+
+Exactness of F sends this triangle to one whose last arrow is zero. It is therefore a split triangle,\allowbreak{} and F(Cone(x))→\allowbreak{}F(B) has a section. Applying the additive functor H supplies a section of the displayed K-group extension. Its Ext coordinates vanish,\allowbreak{} so the UCT gives x=\allowbreak{}0. This argument uses only additivity of H and its natural factorization of K-theory.
+
+In particular,\allowbreak{} the additive category KL=\allowbreak{}KK/Pext cannot be given a triangulated structure for which the quotient functor from bootstrap KK is exact. Graded K-theory already factors through KL,\allowbreak{} represented by the classes of ℂ and Sℂ,\allowbreak{} while Pext is nonzero for the pair used above. The theorem would force that quotient functor to be faithful. Thus the coefficient-Cu quotient on the finite models has a precise obstruction to inheriting the original cone triangles.
+
+\section{The ordinary Cuntz semigroup of a one-sided mapping cone}\hypertarget{result-the-ordinary-cuntz-semigroup-of-a-one-sided-mapping-cone}{}\label{result-the-ordinary-cuntz-semigroup-of-a-one-sided-mapping-cone}
+
+For a separable C*-algebra A,\allowbreak{} a simple separable C*-algebra B of stable rank one,\allowbreak{} and any homomorphism φ from A to B,\allowbreak{} the ordinary Cuntz semigroup of the analytic mapping cone of φ is determined by Cu(φ). The identification preserves the evaluation at A and every evaluation along the interval. It applies when K₁(B) is nonzero.
+
+Write I=\allowbreak{}{[}0,\allowbreak{}1{]} and define the mapping cone by the endpoint conditions f(0)=\allowbreak{}φ(a) and f(1)=\allowbreak{}0. Thus Cφ consists of pairs (a,\allowbreak{}f) in A⊕\allowbreak{}C(I,\allowbreak{}B). Write Lsc(I,\allowbreak{}Cu(B)) for the Cu-valued lower semicontinuous functions,\allowbreak{} where w≪f(t) persists throughout a neighborhood of t.
+
+\[
+\operatorname{Cu}(C_\phi)\ \cong\ \{(x,h)\in\operatorname{Cu}(A)\times\operatorname{Lsc}(I,\operatorname{Cu}(B)):\ h(0)=\operatorname{Cu}(\phi)(x),\ h(1)=0\}.
+\]
+
+The right side has coordinatewise addition and order. The isomorphism sends the class of a positive pair (a,\allowbreak{}f) in the stabilization to ({[}a{]},\allowbreak{}t↦\allowbreak{}{[}f(t){]}). It follows that a commuting square of homomorphisms induces the coordinate maps on this description whenever both targets satisfy the hypotheses.
+
+\subsection{A comparison with one prescribed endpoint}\hypertarget{a-comparison-with-one-prescribed-endpoint}{}\label{a-comparison-with-one-prescribed-endpoint}
+
+Put Aₛ=\allowbreak{}A⊗\allowbreak{}𝒦 and Bₛ=\allowbreak{}B⊗\allowbreak{}𝒦,\allowbreak{} and use φ for its stabilization. Stabilizing the cone gives the same pullback made from Aₛ and Bₛ. Take two positive pairs (a,\allowbreak{}f) and (b,\allowbreak{}g),\allowbreak{} and suppose a≼b in Aₛ and f(t)≼g(t) in Bₛ for every t. Rescaling the two pairs by positive constants permits us to assume they are contractions. We show (a,\allowbreak{}f)≼(b,\allowbreak{}g) in the stabilized cone.
+
+Fix ε\textgreater0. The interval theorem of Antoine,\allowbreak{} Dadarlat,\allowbreak{} Perera and Santiago gives f≼g in C(I,\allowbreak{}Bₛ). The positive-element characterization of Cuntz comparison supplies an element x in Aₛ and a section y in C(I,\allowbreak{}Bₛ) with
+
+\[
+x^*x=(a-\varepsilon)_+,\qquad xx^*\in\operatorname{Her}(b),\qquad y^*y=(f-\varepsilon)_+,\qquad yy^*\in\operatorname{Her}(g).
+\]
+
+Both x and y have norm at most one. Evaluating at zero shows that φ(x) and y(0) have exactly the same initial Gram element. Their range elements lie in H₀=\allowbreak{}Her(g(0)). For every δ\textgreater0,\allowbreak{} the stable-rank-one polar comparison lemma gives u₀∈\allowbreak{}U(H₀⁺) with ‖u₀y(0)−φ(x)‖\textless δ. Indeed H₀ has stable rank one,\allowbreak{} and the exact-Gram case of the lemma applies with arbitrarily small error. If g(0)=\allowbreak{}0,\allowbreak{} both endpoint vectors vanish and we use the identity. \href{https://www.math.purdue.edu/~mdd/Webpapers/cucircle.pdf}{Interval theorem and hereditary-unitary extension,\allowbreak{} Theorem 2.6 and Proposition 2.2} · \href{https://arxiv.org/pdf/1101.4776}{Cut comparison and alignment of roots,\allowbreak{} Proposition 1.1 and Lemma 1.4}
+
+Suppose first that g(0)≠\allowbreak{}0. The component of \{t:g(t)≠\allowbreak{}0\} containing zero is {[}0,\allowbreak{}c) for some 0\textless c≤\allowbreak{}1,\allowbreak{} with g(c)=\allowbreak{}0. Choose 0=\allowbreak{}t₀\textless t₁\textless t₂\textless⋯ increasing to c.~On {[}t₀,\allowbreak{}t₁{]},\allowbreak{} Proposition 2.2 and Remark 2.3 extend u₀ to a continuous unitary in Her(g\textbar{[}t₀,\allowbreak{}t₁{]})+C({[}t₀,\allowbreak{}t₁{]})1. Extend its value at t₁ across the next interval by the same result. Each interval meets only nonzero hereditary fibers,\allowbreak{} and each application prescribes one endpoint,\allowbreak{} so the proposition's condition on matching K₁ classes is satisfied.
+
+These extensions give a continuous unitary u on {[}0,\allowbreak{}c). Replace y(t) there by u(t)y(t),\allowbreak{} keeping y on {[}c,\allowbreak{}1{]}. The resulting section,\allowbreak{} denoted by Y,\allowbreak{} is continuous at c because y(c)=\allowbreak{}0 and ‖u(t)y(t)‖=\allowbreak{}‖y(t)‖→\allowbreak{}0. Its Gram element is (f−ε)₊. Each range element Y(t)Y(t)* belongs to Her(g(t)). Moreover ‖Y(0)−φ(x)‖\textless δ. When g(0)=\allowbreak{}0,\allowbreak{} taking Y=\allowbreak{}y already gives these conclusions. The reasoning includes homomorphisms with a kernel.
+
+To impose the endpoint exactly,\allowbreak{} set eₙ(s)=\allowbreak{}min(1,\allowbreak{}ns). The range condition xx*∈\allowbreak{}Her(b) gives eₙ(b)x→\allowbreak{}x. Choose n so that x′=\allowbreak{}eₙ(b)x has ‖x′−x‖\textless δ. Define the local comparison section Y₂(t)=\allowbreak{}eₙ(g(t))φ(x). It is a contraction,\allowbreak{} has range in the closed right ideal generated by g(t),\allowbreak{} and satisfies Y₂(0)=\allowbreak{}φ(x′).
+
+At zero,\allowbreak{} ‖Y(0)−Y₂(0)‖\textless2δ. By continuity this distance is less than 3δ on a neighborhood of zero. Choose a continuous scalar function χ:I→\allowbreak{}{[}0,\allowbreak{}1{]} equal to one at zero and supported in that neighborhood. Then z=\allowbreak{}(1−χ)Y+χY₂ has z(0)=\allowbreak{}φ(x′),\allowbreak{} z(1)=\allowbreak{}0 and ‖z−Y‖≤\allowbreak{}3δ. The pair Z=\allowbreak{}(x′,\allowbreak{}z) belongs to the stabilized cone. Since all roots are contractions,\allowbreak{}
+
+\[
+\|x'{}^*x'-(a-\varepsilon)_+\|<2\delta,\qquad \|z^*z-(f-\varepsilon)_+\|\le 6\delta.
+\]
+
+For every t,\allowbreak{} z(t) belongs to the norm closure of g(t)Bₛ. Therefore eₖ(g(t))z(t)→\allowbreak{}z(t) pointwise. The continuous functions t↦\allowbreak{}‖(1−eₖ(g(t)))z(t)‖ decrease to zero,\allowbreak{} because the commuting positive contractions (1−eₖ(g(t)))² decrease in k. Dini's theorem gives uniform convergence. At the A endpoint eₖ(b)x′→\allowbreak{}x′. Consequently eₖ(b,\allowbreak{}g)Z→\allowbreak{}Z in the cone,\allowbreak{} giving ZZ*∈\allowbreak{}Her(b,\allowbreak{}g).
+
+Now Z*Z is Cuntz equivalent to ZZ* and is Cuntz below (b,\allowbreak{}g). The displayed estimate gives arbitrarily close such elements to ((a−ε)₊,\allowbreak{}(f−ε)₊). Perturbation of positive elements,\allowbreak{} followed by ε↓0,\allowbreak{} proves (a,\allowbreak{}f)≼(b,\allowbreak{}g). This proves order reflection.
+
+\subsection{Range and functoriality}\hypertarget{range-and-functoriality}{}\label{range-and-functoriality}
+
+The evaluation map from Cu(C(I,\allowbreak{}B)) to Lsc(I,\allowbreak{}Cu(B)) is an order isomorphism by the interval theorem. Apply the pullback-surjectivity theorem of Antoine,\allowbreak{} Perera and Santiago with closed set \{0,\allowbreak{}1\}⊂I,\allowbreak{} ambient field C(I,\allowbreak{}B),\allowbreak{} and boundary map A→\allowbreak{}B⊕\allowbreak{}B given by a↦\allowbreak{}(φ(a),\allowbreak{}0). Theorem 3.3 requires that the ambient field's point evaluations jointly reflect Cuntz order,\allowbreak{} which is exactly the preceding interval theorem. The result gives every compatible pair (x,\allowbreak{}h) and identifies the pullback as an object of Cu. Our order reflection makes the natural comparison a Cu isomorphism. \href{https://arxiv.org/pdf/1101.4776}{Pullback-surjectivity theorem,\allowbreak{} Theorem 3.3}
+
+The proof uses the zero value at one end to let an aligning unitary act on a section whose norm tends to zero there. Prescribing nonzero values at both ends can impose a relation between the two boundary K₁ classes.
+
+\subsection{Continuum many mapping cones with the same ordinary Cu}\hypertarget{continuum-many-mapping-cones-with-the-same-ordinary-cu}{}\label{continuum-many-mapping-cones-with-the-same-ordinary-cu}
+
+In the example from \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Section~\ref*{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}},\allowbreak{} A and B are fixed simple unital monotracial AH algebras of tracial rank zero. The embeddings φη:A→\allowbreak{}B are approximately unitarily equivalent and have identical Cu maps. The present theorem identifies the ordinary Cuntz semigroups of all their cones via the identity on the endpoint and on every interval fiber. Their K₀ groups run over continuum many isomorphism types of countable abelian groups Eη in extensions of ℚ by ℤ. Each cone is stably projectionless. Thus applying ordinary Cu to these analytic cones loses their extension parameter even though applying K₀ to the same cones distinguishes continuum many values. \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Mapping-cone K-theory invisible to all coefficient Cu maps}
+
+Let \(T\) be separable. For spatial tensor products there is a canonical isomorphism
+\[
+C_\varphi\otimes T\cong C_{\varphi\otimes\operatorname{id}_T}.
+\]
+To check surjectivity, subtract from a proposed element \((a,F)\) the section
+\[
+\bigl(a,t\mapsto(1-t)(\varphi\otimes\operatorname{id}_T)(a)\bigr).
+\]
+This section is a norm limit of elementary-tensor sections. The remainder is in \(C_0((0,1),B\otimes T)\), already contained in the image. Injectivity follows from the cone inclusion in \(A\oplus C(I,B)\) and injectivity of spatial tensor products on inclusions.
+
+Consequently the same independence holds after tensoring the \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Section~\ref*{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}} cones by any T for which B⊗\allowbreak{}T is simple of stable rank one. For example it holds for finite matrix algebras and UHF algebras,\allowbreak{} using the simple unital AH targets in \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Section~\ref*{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}} and their matrix inductive limits. Approximate unitary equivalence guarantees equality of the coefficient maps of φη before the cone construction for every T. The pullback formula for the cone after tensoring uses the stated hypothesis on B⊗\allowbreak{}T.
+
+For a compact metrizable zero-dimensional X,\allowbreak{} the conclusion also holds naturally after tensoring by C(X). Locally constant functions from X to a separable algebra are dense. Writing C(X) through a sequence of finite clopen partitions gives C(X,\allowbreak{}Cφ) as an inductive limit of finite direct sums of Cφ,\allowbreak{} with repeat-coordinate connecting maps. Continuity of Cu and the canonical coordinate formula give the desired isomorphisms for the entire family.
+
+\subsection{The bounded unitization recovers the group}\hypertarget{the-bounded-unitization-recovers-the-group}{}\label{the-bounded-unitization-recovers-the-group}
+
+Let Uη denote the minimal unitization of the \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Section~\ref*{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}} cone. Realize it inside C(I,\allowbreak{}B) as the continuous paths with value at zero in φη(A) and value at one in ℂ1. It is stably finite by this unital inclusion. The central copy of C(I) makes every irreducible representation a representation of an evaluation fiber. The fibers are A at zero,\allowbreak{} B at every interior point,\allowbreak{} and ℂ at one,\allowbreak{} each simple. Central scalar functions separate the corresponding primitive ideals.
+
+In the ideal lattice of Cu(Uη),\allowbreak{} the maximal ideal whose quotient is Cu(ℂ) is unique. Indeed the other simple quotients have compact projection monoids with Grothendieck groups ℚ² and ℚ,\allowbreak{} respectively,\allowbreak{} whereas the compact monoid of Cu(ℂ) has group ℤ. Under the correspondence of C*-ideals with Cu ideals,\allowbreak{} this distinguished ideal is the kernel of evaluation at one.
+
+The compact elements of Cu(Uη) identify with the projection monoid by stable finiteness. Its Grothendieck group is K₀(Uη),\allowbreak{} and the induced homomorphism on the unique scalar quotient is K₀(Uη)→\allowbreak{}ℤ. Its kernel is K₀(Cφη)=\allowbreak{}Eη by the split unitization exact sequence. Thus the ordinary Cu of the unitization distinguishes continuum many Eη even without a designated scalar evaluation. \href{https://arxiv.org/pdf/0811.0958}{Brown and Ciuperca,\allowbreak{} Corollaries 3.3--3.4 and Theorem 3.5}
+
+\subsection{Independent checks}\hypertarget{independent-checks}{}\label{independent-checks}
+
+Two independent reconstructions checked the arbitrary-K₁ unitary extension,\allowbreak{} convergence of the modified comparison root at the zero of g,\allowbreak{} and membership of the final range in the cone hereditary algebra. The interval theorem and pullback theorem are published inputs. The single-endpoint comparison and its use on these nonisomorphic cone K-groups are the deductions here. 
+
+\section{Which part of a KK class is determined by its marked mapping cone?}\hypertarget{result-which-part-of-a-kk-class-is-determined-by-its-marked-mapping-cone}{}\label{result-which-part-of-a-kk-class-is-determined-by-its-marked-mapping-cone}
+
+Fix separable objects A and B of the bootstrap category in KK,\allowbreak{} and identify their graded K-groups once and for all. Among all Kasparov classes inducing one given K-theory homomorphism,\allowbreak{} the two marked short exact sequences in the mapping cone determine exactly one orbit under independent endpoint automorphisms acting identically on K-theory. Every pair of extensions with the indicated endpoints occurs. The result applies to an arbitrary class in KK and hence also to a class represented by a homomorphism. The latter realization has additional positivity and scale conditions.
+
+Write Gᵢ =\allowbreak{} Kᵢ(A),\allowbreak{} Hᵢ =\allowbreak{} Kᵢ(B),\allowbreak{} with indices modulo two. Fix f =\allowbreak{} (f₀,\allowbreak{}f₁) and choose x ∈\allowbreak{} KK(A,\allowbreak{}B) inducing f.~Use the triangle SB →\allowbreak{} Cₓ →\allowbreak{} A →\allowbreak{} B with last arrow x. Set Uᵢ =\allowbreak{} ker fᵢ and Vᵢ =\allowbreak{} coker fᵢ₊₁. The six-term sequence supplies two marked Yoneda extensions,\allowbreak{} with the maps at both ends retained.
+
+\[
+E_i(x):\quad 0\longrightarrow V_i\longrightarrow K_i(C_x)\longrightarrow U_i\longrightarrow 0.
+\]
+
+The UCT kernel acts simply transitively on the choices of x over f.~Orient its identification with Ext by the analytic mapping-cone convention for a class inducing zero on K-theory. Reversing this convention changes the signs of both extension assignments together. In this convention the change of the two extension classes under a change e of the Kasparov class is
+
+\[
+E_i(x+e)-E_i(x)=(\pi_{i+1})_*\,\iota_i^*(e_i),\qquad e_i\in\operatorname{Ext}^1_{\mathbb Z}(G_i,H_{i+1}).
+\]
+
+Here ιᵢ includes Uᵢ in Gᵢ,\allowbreak{} and πᵢ₊₁ is the quotient of Hᵢ₊₁ onto Vᵢ. Each map on the right is onto its corresponding Ext group. The ambiguity in degree i has the following explicit form.
+
+\[
+\ker((\pi_{i+1})_*\iota_i^*)=(f_{i+1})_*\operatorname{Ext}^1(G_i,G_{i+1})+f_i^*\operatorname{Ext}^1(H_i,H_{i+1}).
+\]
+
+Thus fixed f and marked cone K-theory classify the class with endpoints fixed literally exactly when this subgroup vanishes in both degrees. For zero f every UCT extension coordinate survives. For invertible f every cone extension coordinate vanishes. This includes an analytic example,\allowbreak{} below,\allowbreak{} in which continuum many actual automorphisms share all coefficient Cuntz data of their cones.
+
+\subsection{Identification of the extension}\hypertarget{identification-of-the-extension}{}\label{identification-of-the-extension}
+
+The Rosenberg--Schochet UCT identifies the kernel of the graded K map with the direct sum of the two Ext¹ groups. Its geometric boundary description identifies a K-trivial class with the Yoneda extension of the corresponding triangle. Bootstrap objects with any prescribed countable graded groups exist,\allowbreak{} and homomorphisms of such groups lift to KK by surjectivity of the UCT. These facts also allow passage to KK-equivalent models of the endpoints. \href{https://arxiv.org/pdf/math/0702146}{Meyer and Nest,\allowbreak{} Example 2.5} · \href{https://arxiv.org/pdf/1003.0183}{Dell'Ambrogio,\allowbreak{} Theorem 2.2 and Corollaries 2.5--2.7}
+
+Choose a bootstrap object U with its only nonzero group Uᵢ in degree i,\allowbreak{} and a bootstrap object V with its only nonzero group Vᵢ in degree i+1. Lift the inclusion to j ∈\allowbreak{} KK(U,\allowbreak{}A) and the quotient to p ∈\allowbreak{} KK(B,\allowbreak{}V). The class xj acts by zero on K. The cone of xj in degree i therefore gives an extension of Uᵢ by all of Hᵢ₊₁. Its two natural maps to the cones of x and pxj induce the same quotient Hᵢ₊₁ →\allowbreak{} Vᵢ at the left end and the identity on Uᵢ at the right end. For the first comparison use (j,\allowbreak{}\(id_{B}\)) on the arrow endpoints. For the second use (\(id_{U}\),\allowbreak{}p). Both resulting marked extensions are the pushout of the same extension along πᵢ₊₁.
+
+It follows that Eᵢ(x) is the Ext coordinate of pxj,\allowbreak{} independently of the choices of the UCT lifts. Replacing x by x+e gives the difference pej by additivity in KK. UCT naturality identifies this class with the pullback and pushout in the displayed formula. The argument keeps the two end maps of each extension,\allowbreak{} including the injection of the cokernel. Comparing just the middle groups would lose that marking.
+
+\subsection{Surjectivity and endpoint changes}\hypertarget{surjectivity-and-endpoint-changes}{}\label{surjectivity-and-endpoint-changes}
+
+Every abelian group has projective dimension at most one over ℤ. The long exact Ext sequences for Uᵢ ⊂ Gᵢ and Hᵢ₊₁ →\allowbreak{} Vᵢ show that both the restriction in the first variable and the pushforward in the second are surjective. Because a lift x of f exists,\allowbreak{} translation by arbitrary e attains every marked pair E₀,\allowbreak{}E₁.
+
+To compute the kernel,\allowbreak{} first push Ext¹(Gᵢ,\allowbreak{}Hᵢ₊₁) to Ext¹(Gᵢ,\allowbreak{}Vᵢ). Its kernel is the image from Ext¹(Gᵢ,\allowbreak{}im fᵢ₊₁). Every such class lifts from Ext¹(Gᵢ,\allowbreak{}Gᵢ₊₁),\allowbreak{} using the exact sequence terminating in im fᵢ₊₁ and Ext² =\allowbreak{} 0. Next restrict to Uᵢ. The resulting kernel in Ext¹(Gᵢ,\allowbreak{}Vᵢ) comes from Ext¹(im fᵢ,\allowbreak{}Vᵢ). Each class there lifts first from Ext¹(Hᵢ,\allowbreak{}Vᵢ),\allowbreak{} by restriction along im fᵢ ⊂ Hᵢ,\allowbreak{} and then from Ext¹(Hᵢ,\allowbreak{}Hᵢ₊₁),\allowbreak{} by pushforward along πᵢ₊₁. Subtract this second contribution and the first kernel calculation finishes the proof. The converse inclusions follow from fᵢιᵢ =\allowbreak{} 0 and πᵢ₊₁ fᵢ₊₁ =\allowbreak{} 0.
+
+Composition of two K-trivial KK classes is zero by naturality of the UCT kernel. Thus every endpoint automorphism inducing the identity on K has the form 1+α with inverse 1−α. For α on A and β on B,\allowbreak{} expanding the composite gives
+
+\[
+(1+\beta)x(1+\alpha)=x+x\alpha+\beta x,\qquad (x\alpha)_i=(f_{i+1})_*\alpha_i,\qquad(\beta x)_i=f_i^*\beta_i.
+\]
+
+The two independent endpoint changes therefore give exactly the computed kernel. This proves both implications of the orbit criterion. A formal choice of a splitting of the UCT is unnecessary for the statement and the proof.
+
+\subsection{A finite cyclic calculation}\hypertarget{a-finite-cyclic-calculation}{}\label{a-finite-cyclic-calculation}
+
+Suppose the relevant groups are Gᵢ =\allowbreak{} ℤ/m and Hᵢ₊₁ =\allowbreak{} ℤ/n.~If Uᵢ has order k and Vᵢ has order c,\allowbreak{} then k divides m and c divides n.~With the subgroup generator m/k and the quotient of the given generator of ℤ/n,\allowbreak{} the change-of-extension map reduces an integer modulo gcd(m,\allowbreak{}n) to the same integer modulo gcd(k,\allowbreak{}c). Indeed,\allowbreak{} a lift of the generator of Uᵢ is (m/k) times a lift of the generator of Gᵢ. Multiplication by k gives the same extension relation as multiplication by m in the original presentation. Passing to the quotient coefficient reduces that relation modulo c.~The ambiguity has order gcd(m,\allowbreak{}n)/gcd(k,\allowbreak{}c).
+
+\subsection{Actual homomorphisms with identical cones}\hypertarget{actual-homomorphisms-with-identical-cones}{}\label{actual-homomorphisms-with-identical-cones}
+
+Take the universal Bunce--Deddens algebra A. It is a simple unital AT algebra of real rank zero with K₀(A) =\allowbreak{} ℚ and K₁(A) =\allowbreak{} ℤ. The realization theorem of Kishimoto and Kumjian supplies approximately inner automorphisms αη with {[}αη{]}−{[}id{]} ranging through Ext¹(ℚ,\allowbreak{}ℤ),\allowbreak{} which is isomorphic to the profinite integers modulo ℤ. This gives continuum many distinct classes over f =\allowbreak{} id. \href{https://jot.theta.ro/jot/archive/2001-046-001/2001-046-001-006.html}{Kishimoto and Kumjian,\allowbreak{} The Ext class of an approximately inner automorphism,\allowbreak{} II} · \href{https://arxiv.org/pdf/2112.00572}{Bunce--Deddens K-theory}
+
+For each $\alpha$, write its cone as pairs $(a,h)$ with $h\in C_0([0,1),A)$ and $h(0)=\alpha(a)$. The formula $(a,h)\mapsto(a,\alpha^{-1}\circ h)$ gives an actual isomorphism from this cone to the cone of the identity. It induces the identity on the endpoint $A$ and the suspension of $\alpha^{-1}$ on the ideal $SA$. Approximate innerness makes that ideal automorphism induce the identity on $\mathrm{Cu}$ after every spatial tensor coefficient. For nonunital coefficients one uses the usual multiplier unitaries, which preserve Cuntz classes. The cone isomorphisms are compatible with coefficient homomorphisms because each is the tensor extension of a fixed isomorphism. On unitizing the cone diagrams the same conclusion follows by extending the isomorphisms and the approximate conjugacies.
+
+Consequently all these diagrams of ordinary coefficient $\mathrm{Cu}$ arrows are isomorphic with the indicated endpoint and ideal markings, even though their original homomorphisms differ in full $KK$. In contrast, the relative mapping torus obtained by comparing each $\alpha_\eta$ with the same identity map has the marked extension $\eta$ up to the fixed orientation. This is why fixing the comparison arrow changes the conclusion.
+
+\subsection{Connection with finite Cuntz data}
+
+In a stably finite algebra with stably finite forced unitization, compact Cuntz classes of the unitization are exactly projection classes. Grothendieck completion applied to the compact part of $\mathrm{Cu}(C(\mathbb T,E^{\dagger}))$ gives $K_0(E^{\dagger})\oplus K_1(E^{\dagger})$. Evaluation at a point and the constant inclusion distinguish the two summands. The kernel of the augmentation to the scalar circle recovers the reduced groups when $E$ is nonunital. Applying this functorially to the ideal, cone, endpoint and the actual maps supplies the marked groups in the theorem when these stably finite realizations are available. This observation concerns the marked diagram. The \hyperref[result-the-ordinary-cuntz-semigroup-of-a-one-sided-mapping-cone]{one-sided mapping-cone theorem} describes how much its unital or nonunital cone alone can already reveal.
+
+The preceding argument proves the cone comparison,\allowbreak{} Ext kernel computation and endpoint action. The universal coefficient and automorphism realization theorems cited here are published inputs. The orbit formulation and its interpretation for the marked Cuntz data are the deductions used in this project.
+
+\section{An annulus reconstructs graded cone K-theory and the Bott marking}\hypertarget{result-an-annulus-reconstructs-graded-cone-k-theory-and-the-bott-marking}{}\label{result-an-annulus-reconstructs-graded-cone-k-theory-and-the-bott-marking}
+
+Let φ:A→\allowbreak{}D be a unital injection between simple separable unital stably finite C*-algebras. Write Cφ for its analytic mapping cone,\allowbreak{} with D-valued paths equal to φ(a) at height zero and zero at height one. Put X=\allowbreak{}S¹×{[}0,\allowbreak{}1{]}. If Cu(A) and Cu(D) are distinguishable as unscaled Cu objects,\allowbreak{} then Cu(C(X,\allowbreak{}Cφ)) determines the two groups K₀(Cφ) and K₁(Cφ) up to isomorphism. For a pair of embeddings with the same endpoints,\allowbreak{} every Cu isomorphism transports a system of compact quotient groups and restriction maps realizing the exact string displayed below. For different endpoints the same conclusion holds when their two strata correspond. A distinguished bottom stratum suffices if intrinsic fiber labels coincide. Any compact metrizable parameter containing a closed annulus also supplies the construction.
+
+K₀(S²D) →\allowbreak{} K₁(Cφ) →\allowbreak{} K₁(A) →\allowbreak{} K₁(D) →\allowbreak{} K₀(Cφ) →\allowbreak{} K₀(A) →\allowbreak{} K₀(D).
+
+Here S denotes C₀((0,\allowbreak{}1)) tensor the indicated algebra and S² denotes double suspension. The two end groups in the displayed string occur in separately specified quotients. Marking multiplication by one oriented scalar Bott class on one free torus quotient identifies them and gives the cyclic six-term sequence with its marked maps. Ordinary Cu automorphisms can violate this last identification,\allowbreak{} even while fixing every point of the primitive space. No nuclearity,\allowbreak{} stable rank,\allowbreak{} classification,\allowbreak{} or UCT hypothesis enters the reconstruction.
+
+\subsection{The closed quotients}\hypertarget{the-closed-quotients}{}\label{the-closed-quotients}
+
+The primitive space of C(X,\allowbreak{}Cφ) is X×{[}0,\allowbreak{}1). The field is continuous with simple fiber A on the bottom and simple fiber D elsewhere. Each irreducible representation evaluates the central C₀ base at one point and then represents the corresponding simple fiber. Continuity of norms gives the stated primitive topology. For a compact subset V of this space the restriction quotient is precisely the continuous functions f:V→\allowbreak{}D taking values in φ(A) on the bottom. To extend f,\allowbreak{} first extend the A-valued restriction over the whole bottom by the Banach-valued Tietze extension theorem. Prescribe zero on the top and apply the same theorem to the resulting D-valued function on the closed union of V with both caps. This also applies when V is the homeomorphic image of the original configuration and its individual pieces have no coordinate-product form.
+
+The ideal lattice of ordinary Cu recovers the primitive space up to homeomorphism and the Cu quotients and their restriction maps. Fiber types distinguish the bottom in the stated case. Every compact quotient used below is unital and stably finite,\allowbreak{} as a unital subalgebra of continuous D-valued functions. Brown--Ciuperca identify its compact classes with its projection monoid. Its Grothendieck group is therefore its ordinary K₀,\allowbreak{} naturally for all restriction maps. This step is applied only to the unital quotients. The cone itself can be stably projectionless.
+
+\subsection{Two ends of a returned arc}\hypertarget{two-ends-of-a-returned-arc}{}\label{two-ends-of-a-returned-arc}
+
+In the plane with coordinates (s,\allowbreak{}t) for the interval in X and for height,\allowbreak{} select an embedded semicircle J joining two distinct bottom points x and y,\allowbreak{} otherwise lying at positive height. Take its closed bottom diameter L and the bounded disk Δ with boundary K=\allowbreak{}J∪\allowbreak{}L,\allowbreak{} entirely below height one. Let w be the coordinate of S¹ in X and fix w₀. The quotient over \{w₀\}×J is Tφ=\allowbreak{}\{f∈\allowbreak{}C(J,\allowbreak{}D):f(x),\allowbreak{}f(y)∈\allowbreak{}φ(A)\}. Evaluation at y is split by constant φ(A) sections. Its kernel identifies with Cφ,\allowbreak{} with φ evaluated at x. Hence K₀(Cφ) is the kernel of right evaluation on the compact quotient groups. Left evaluation on this kernel is the usual cone map p₀:K₀(Cφ)→\allowbreak{}K₀(A).
+
+Use the closed cylinder S¹×J and its right endpoint circle. The kernel of right evaluation on its compact quotient groups is K₀(C(S¹,\allowbreak{}Cφ)) by the same splitting. Intersect this kernel with the kernel of restriction to \{w₀\}×J. Split evaluation at w₀ now identifies the intersection with K₀(S Cφ)=\allowbreak{}K₁(Cφ). The restriction to the left endpoint circle gives p₁:K₁(Cφ)→\allowbreak{}K₁(A),\allowbreak{} with K₁(A) read as the evaluation kernel of that circle at w₀. This construction recovers groups even if the cone contains no nonzero compact Cu classes.
+
+\subsection{The inclusion from the suspended target}\hypertarget{the-inclusion-from-the-suspended-target}{}\label{the-inclusion-from-the-suspended-target}
+
+The quotient over K at w₀ is Y=\allowbreak{}\{f∈\allowbreak{}C(K,\allowbreak{}D):f(L)⊂φ(A)\}. Restriction Y→\allowbreak{}C(L,\allowbreak{}A) has a genuine section. Take a retraction K→\allowbreak{}L which is the identity on L and a homeomorphism J→\allowbreak{}L preserving the two ends,\allowbreak{} and compose with φ. The kernel is C₀(J°,\allowbreak{}D)=\allowbreak{}S D. Under restriction from K to J this kernel maps into the preceding right evaluation kernel. On algebras it is exactly the inclusion j:SD→\allowbreak{}Cφ of zero-ended paths. Taking K₀ therefore gives j₀:K₁(D)→\allowbreak{}K₀(Cφ). Taking S¹ times all these spaces and then intersecting with the w₀ evaluation kernel gives j₁:K₀(S²D)→\allowbreak{}K₁(Cφ).
+
+To identify the source of j₀ with a free D loop,\allowbreak{} remove the interior of a smaller disk Δ′ lying strictly inside Δ and write K′=\allowbreak{}∂Δ′. The resulting collar is K×{[}0,\allowbreak{}1{]},\allowbreak{} with L on its outer boundary only. Its section algebra restricts to Y on the outer boundary,\allowbreak{} with inverse up to homotopy induced by radial retraction. Radial contraction fixes the outer boundary pointwise,\allowbreak{} so both maps are well-defined on the constrained algebras. Composing the inverse K₀ isomorphism with inner restriction identifies the operation with forgetting the outer constraint to obtain a free D-valued loop on K′.
+
+Choose the basepoint z of K′ radially above a point of L. On the relative subgroup SD the inner restriction just extends functions on J° by zero on L. The collapse K→\allowbreak{}J/∂J has degree one for consistent orientations. Consequently the construction identifies K₁(D) with the kernel of K₀(C(K′,\allowbreak{}D))→\allowbreak{}K₀(D) at z. After taking the product with S¹ and its w₀ kernel,\allowbreak{} it identifies K₀(S²D) with the double-reduced subgroup in K₀(C(S¹×K′,\allowbreak{}D)),\allowbreak{} the kernel of restriction to both coordinate circles. All steps use restriction maps between compact quotients,\allowbreak{} together with the inverse of a K₀ isomorphism. The orientation can be fixed by parameterizing J from x to y and orienting K′ correspondingly.
+
+\subsection{The induced maps between the endpoints}\hypertarget{the-induced-maps-between-the-endpoints}{}\label{the-induced-maps-between-the-endpoints}
+
+Choose a simple path in the disk from the bottom point x to the free basepoint z,\allowbreak{} lying at positive height after it leaves x. The quotient over that path consists of D-valued functions constrained at the first end only. Its evaluation at x is a homotopy equivalence to A by contraction of the interval onto x. Evaluation at z after its inverse on K₀ equals φ₀. Multiplying by the parameter circle and taking w₀ kernels gives φ₁:K₁(A)→\allowbreak{}K₁(D),\allowbreak{} with the latter group read on the longitudinal circle S¹×\{z\}.
+
+The meridian and longitudinal copies of K₁(D) in these two constructions can be identified using only restriction maps. On the free torus with basepoint (w₀,\allowbreak{}z),\allowbreak{} mark the two oriented coordinate circles and their diagonal. Restrict the point-reduced K₀ of the torus to all three. In circle coordinates its image consists of (u,\allowbreak{}v,\allowbreak{}u+v). This follows by the free Künneth decomposition of the torus,\allowbreak{} since the diagonal has degree one on both coordinates and kills the degree-two term. The two graphs obtained by setting v=\allowbreak{}0 and u=\allowbreak{}0 identify the two coordinate groups through the same diagonal group. Künneth applies with the commutative finite CW algebra as the first factor and arbitrary D as the other factor. The resulting seven-term string is the cone exact sequence opened before its periodic identification.
+
+\subsection{A single additional marking and an explicit obstruction}\hypertarget{a-single-additional-marking-and-an-explicit-obstruction}{}\label{a-single-additional-marking-and-an-explicit-obstruction}
+
+Let β be the K⁰ class of a line on the oriented free torus with first Chern number one,\allowbreak{} minus the trivial line. Mark its multiplication operator on K₀(C(S¹×K′,\allowbreak{}D)). To identify any v∈\allowbreak{}K₀(D) with a class in the double-reduced group,\allowbreak{} lift v to any torus class at the basepoint and multiply that lift by β. The answer is independent of the lift because β annihilates all point-reduced terms,\allowbreak{} including the two K¹-circle terms. Free torus Künneth identifies the resulting map with the exterior Bott isomorphism. This requires one scalar operation and does not require a chosen splitting for point evaluation. With the marking preserved,\allowbreak{} the whole cyclic exact sequence is transported.
+
+The marking cannot be treated as a consequence of plain Cu functoriality. Take A=\allowbreak{}ℂ,\allowbreak{} D the universal UHF algebra with K₀(D)=\allowbreak{}ℚ,\allowbreak{} and φ its unital scalar inclusion. The two fiber types have compact groups ℤ and ℚ. Compatible transposes on matrix stages define a complex-linear *-antiautomorphism of D that fixes scalar sections and preserves every spatial restriction. Composing a matrix transpose with this antiautomorphism gives the induced action on Cuntz classes at every stabilization. It fixes the primitive base and ordinary K₀(D). On the free torus it sends scalar bundles to their duals and hence acts by −1 on the double-reduced ℚ. The map from this latter group onto K₁(Cφ)=\allowbreak{}ℚ/ℤ is surjective. The induced map on K₁(Cφ) is therefore −1. Replacing the double-reduced source by ordinary K₀(D) with its recovered identity would violate commutation with that surjection. This example concerns functorial marked reconstruction; the groups themselves remain determined.
+
+\subsection{Scope and relation to KK}\hypertarget{scope-and-relation-to-kk}{}\label{scope-and-relation-to-kk}
+
+Transport means choosing one closed configuration in the first primitive space,\allowbreak{} following it through the Cu-induced homeomorphism,\allowbreak{} and using the induced maps of all closed quotients. Pullback along the transported shape gives the same constrained continuous-function models in the second algebra with its own embedding. The theorem gives isomorphism types and compatible diagrams; it does not designate a preferred semicircle in an unmarked space.
+
+For bootstrap endpoints,\allowbreak{} \hyperref[result-which-part-of-a-kk-class-is-determined-by-its-marked-mapping-cone]{Section~\ref*{result-which-part-of-a-kk-class-is-determined-by-its-marked-mapping-cone}} identifies the algebraic information of the marked cone extensions with the KK class modulo pre- and postcomposition by K-identical KK automorphisms. This computation recovers the marked cone diagram when endpoint K identifications and the scalar Bott operation are supplied. It introduces no distinguished lift through the square-zero UCT ghost ideal.
+
+\subsection{Primary sources}\hypertarget{primary-sources}{}\label{primary-sources}
+
+\href{https://arxiv.org/abs/0811.0958}{Brown and Ciuperca,\allowbreak{} Isomorphism of Hilbert modules over stably finite C*-algebras} · \href{https://arxiv.org/abs/0710.5800}{Ciuperca,\allowbreak{} Robert and Santiago,\allowbreak{} The Cuntz semigroup of ideals and quotients} · \href{https://msp.org/pjm/1982/98-2/pjm-v98-n2-p15-s.pdf}{Schochet,\allowbreak{} Topological methods for C*-algebras II,\allowbreak{} Theorem 4.1}.
+
+\hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Mapping-cone K-theory invisible to all coefficient Cu maps} · \href{../../supplements/relative-excision/main.pdf\#nameddest=result-sharp-interval-detection-of-mapping-cone-k-groups-by-unmarked-cu}{\emph{Sharp interval detection of mapping-cone K-groups by unmarked Cu}} · \href{../../supplements/relative-excision/main.pdf\#nameddest=result-all-positive-dimensional-compact-parameters-distinguish-the-pure-extension-cones}{\emph{All positive-dimensional compact parameters distinguish the pure-extension cones}}.
+
+\subsection{A closed-surface parameter removes the fiber-label hypothesis}\hypertarget{a-closed-surface-parameter-removes-the-fiber-label-hypothesis}{}\label{a-closed-surface-parameter-removes-the-fiber-label-hypothesis}
+
+Choose the coefficient sphere X=\allowbreak{}S². Its product with {[}0,\allowbreak{}1) is a three-manifold whose topological boundary is exactly X×\{0\}. Every homeomorphism obtained from an unmarked Cu isomorphism preserves this boundary. Since S² contains a closed annulus,\allowbreak{} the reconstruction applies to every unital injective map between simple separable unital stably finite algebras,\allowbreak{} even when the two Cu fibers are isomorphic. The same assertion holds with any closed connected surface. For the unsuspended returned arc and its four-term string,\allowbreak{} the one-dimensional closed manifold S¹ already has this property. Manifold boundary recognition supplies the bottom in these cases; no fiber classification is involved.
+
+\subsection{Geometrically marked restrictions for arbitrary maps}\hypertarget{geometrically-marked-restrictions-for-arbitrary-maps}{}\label{geometrically-marked-restrictions-for-arbitrary-maps}
+
+For any unital map φ:A→\allowbreak{}D of separable unital stably finite algebras,\allowbreak{} retain the canonical restriction ideals for the chosen spatial pieces. Simplicity and injectivity can then both be dropped. For compact V with bottom part L the quotient is the algebra of pairs (a,\allowbreak{}f) with a∈\allowbreak{}C(L,\allowbreak{}A),\allowbreak{} f∈\allowbreak{}C(V,\allowbreak{}D) and f\textbar L=\allowbreak{}φ(a). Extend a over the bottom first,\allowbreak{} prescribe zero at the top,\allowbreak{} and extend f on the remaining compact ambient product by the Banach-valued Tietze theorem. The algebra of pairs is stably finite inside a direct sum of stably finite function algebras. The arc,\allowbreak{} path,\allowbreak{} mirror,\allowbreak{} and collar constructions carry the A-coordinate through the corresponding restrictions or retractions. Their algebraic split extensions and K₀ computations continue to hold. In this formulation the restriction ideals are part of the input,\allowbreak{} even when primitive points cannot identify them.
+
+\subsection{A dimensional lower bound for compact-quotient projection data}\hypertarget{a-dimensional-lower-bound-for-compact-quotient-projection-data}{}\label{a-dimensional-lower-bound-for-compact-quotient-projection-data}
+
+Take a compact metrizable parameter W of covering dimension at most one. For every compact F⊂W×{[}0,\allowbreak{}1) write L=\allowbreak{}F∩\allowbreak{}(W×\{0\}),\allowbreak{} identified with its copy in W. If K₁(D)=\allowbreak{}0,\allowbreak{} the K₀ of the compact section quotient over F is the fiber product of K₀(C(F,\allowbreak{}D)) and K₀(C(L,\allowbreak{}A)) over K₀(C(L,\allowbreak{}D)). This identification is natural for every inclusion of compact subsets. The Mayer--Vietoris sequence for the pullback proves it once the restriction K₁(C(F,\allowbreak{}D))→\allowbreak{}K₁(C(L,\allowbreak{}D)) is surjective.
+
+For any compact metric V of dimension at most one,\allowbreak{} K⁰(V) is its locally constant integer functions and K¹(V) is Čech H¹(V;ℤ). Both are torsion-free,\allowbreak{} as follows by finite one-dimensional polyhedral approximation. Schochet's Künneth sequence therefore gives K₁(C(V,\allowbreak{}D))=\allowbreak{}H¹(V;ℤ)⊗\allowbreak{}K₀(D) under the assumption K₁(D)=\allowbreak{}0. Cohomological dimension gives surjectivity H¹(W;ℤ)→\allowbreak{}H¹(L;ℤ). Its tensor,\allowbreak{} the corresponding K₁ restriction,\allowbreak{} factors through K₁(C(F,\allowbreak{}D)) via the projection F→\allowbreak{}W. This supplies the required surjection,\allowbreak{} including disconnected L and arbitrary compact F.
+
+The bound already separates two explicit data sets. In the finite replacements from \href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}},\allowbreak{} take A=\allowbreak{}\(R_{S Q}\) and D=\allowbreak{}\(R_{ℂ}\),\allowbreak{} where Q denotes the universal UHF algebra. The groups are K₀(A)=\allowbreak{}ℚ,\allowbreak{} K₁(A)=\allowbreak{}ℚ,\allowbreak{} K₀(D)=\allowbreak{}ℚ⊕\allowbreak{}ℤ and K₁(D)=\allowbreak{}0. Realize every η∈\allowbreak{}Ext(ℚ,\allowbreak{}ℤ) by a unital embedding with marked KK matrix diag(\(1_{Q}\),\allowbreak{}η). All are approximately unitarily equivalent by equality of their KL classes,\allowbreak{} so their coefficient maps on K₀ agree for every L. The preceding fiber-product diagram identifies all compact-quotient K₀ groups and restriction maps for every coefficient W of dimension at most one. In the analytic cone K₀=\allowbreak{}0 and K₁ is the extension of ℚ by ℤ representing η up to the fixed cone sign. Continuum many such middle groups are pairwise nonisomorphic as in \hyperref[result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps]{Section~\ref*{result-mapping-cone-k-theory-invisible-to-all-coefficient-cu-maps}}. One coefficient sphere detects them. This proves optimality of dimension two for reconstruction from this whole system of compact-quotient Grothendieck groups. Whether the full Cu of one-dimensional coefficients distinguishes additional data in this reversed-parity example is open here.
+
+\href{../finite-kasparov-models/main.pdf\#nameddest=result-full-kk-from-unital-homotopy-of-marked-finite-embeddings}{\emph{Full KK from unital homotopy of marked finite embeddings}}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

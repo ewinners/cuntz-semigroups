@@ -1,0 +1,17 @@
+# Order zero realization
+
+[All subjects](../../RESULT_INDEX.md) · [Publication guide](../../PUBLICATIONS.md)
+
+The hypotheses and proof scope are those of the linked mathematical statement. “Document” means that the present index locates the containing work without asserting an exact theorem number.
+
+| Result | Location | Scope | Editable source |
+|---|---|---|---|
+| Approximate unitary classification at a full spectral collision | [Section 2](../../supplements/order-zero-realization/main.pdf#nameddest=result-approximate-unitary-classification-at-a-full-spectral-collision) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Exactness and primitive ideal geometry from Kirchberg-target bivariant Cu | [Section 3](../../supplements/order-zero-realization/main.pdf#nameddest=result-exactness-and-primitive-ideal-geometry-from-kirchberg-target-bivariant-cu) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Exact order-zero realization for every nuclear O∞-absorbing target | [Section 4](../../supplements/order-zero-realization/main.pdf#nameddest=result-exact-order-zero-realization-for-every-nuclear-o-absorbing-target) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Concrete Kirchberg-target comparison for every separable source | [Section 5](../../supplements/order-zero-realization/main.pdf#nameddest=result-concrete-kirchberg-target-comparison-for-every-separable-source) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Endpoint comparison and WW-equivalence for all nuclear O∞-absorbing targets | [Section 6](../../supplements/order-zero-realization/main.pdf#nameddest=result-endpoint-comparison-and-ww-equivalence-for-all-nuclear-o-absorbing-targets) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| A Cuntz-semigroup isomorphism whose inverse has no order-zero representative | [Section 7](../../supplements/order-zero-realization/main.pdf#nameddest=result-a-cuntz-semigroup-isomorphism-whose-inverse-has-no-order-zero-representative) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Amenable traces characterize noncompact order-zero realization for exact sources | [Section 8](../../supplements/order-zero-realization/main.pdf#nameddest=result-amenable-traces-characterize-noncompact-order-zero-realization-for-exact-sources) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Solidity obstructs every reverse order-zero map after Jiang–Su stabilization of the free group algebra | [Section 9](../../supplements/order-zero-realization/main.pdf#nameddest=result-solidity-obstructs-every-reverse-order-zero-map-after-jiangsu-stabilization-of-the-free-group-algebr) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |
+| Soft finite covering transfers and a collision with bounded-difference APT order | [Section 10](../../supplements/order-zero-realization/main.pdf#nameddest=result-soft-finite-covering-transfers-and-a-collision-with-bounded-difference-apt-order) | proof included at its stated hypotheses | [LaTeX](../../supplements/order-zero-realization/main.tex) |

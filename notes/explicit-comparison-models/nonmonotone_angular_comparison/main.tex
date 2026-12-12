@@ -1,0 +1,1040 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\title{Exact Cuntz comparison for finite angular flags\\
+\large Births, deaths, and common free summands}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute Cuntz comparison for a class of finite coordinate
+flags in canonical Bott bundles over even-dimensional spheres.
+The ranks may increase and decrease, and source and target
+may have different profiles.
+For unequal Bott indices the least free padding is
+\(\max\{0,R,d-T\}\), where \(R\) is the maximal rank deficit
+and \(T\) is an explicit capacity truncated by the target ranks
+that remain farther north.
+For equal indices the cost is \(\max\{0,R\}\).
+The proof combines rational frame-index transport with
+integral unitary constructions for every source cutoff.
+For equal profiles the bound is attained by an uncut module
+embedding and reduces to \((d-G)_+\), with
+\(G=\max_j\min\{g_j,\min_{i\geq j}r_i\}\).
+We also compute the exact effect of a common free summand
+and give non-Cuntz-equivalent modules which become
+isomorphic after adding the same rank-three free module.
+A finite state-path version includes mixed events and
+isolated zeros, giving an additive angular family with
+explicit order.
+For equal profiles, a common free summand of rank \(d\)
+gives an exact independent-product formula governed by
+the largest event; the unstabilized cost differs by at
+most \(d\).
+The results concern spherical fields and do not supply
+a two-parameter tube classification.
+\end{abstract}
+
+
+
+\section{The finite angular class}
+
+The clutching theory of Hilbert bundles goes back to
+Dupr\'e \cite{DupreI,DupreII}.
+Robert--Tikuisis express its consequences for Hilbert
+modules and Cuntz comparison; in particular, their
+Section~6.1 shows that constant-rank bundle restrictions
+do not determine the Cuntz class \cite{RT}.
+Their Section~6.2 also explains how group completion can
+discard clutching information.
+Here we compute an exact finite comparison formula for
+specified coordinate flags in Bott bundles.
+Deaths matter: the largest rank event alone does not
+control comparison, because a later low-rank band can
+prevent a clutching index from reaching the north pole.
+The formula records this obstruction and its precise
+dependence on a common free summand.
+
+Write \(Y=S^{2d}=\Sigma S^{2d-1}\), with latitude
+\(t\in[-1,1]\), where \(d\geq1\).
+Let \(E_k^m\) be the canonical rank-\(m\) bundle of
+stable Bott index \(k\).
+We assume \(m\geq d\) when \(k\ne0\), and take
+\(E_0^m\) to be trivial.
+Fix south and north frames with latitude-independent
+transition
+\[
+U_k:S^{2d-1}\longrightarrow U(m).
+\]
+North coordinates are \(U_k\) times south coordinates.
+The clutching and stable-range facts used below are
+standard consequences of Bott periodicity
+\cite{Hatcher}.
+
+A finite angular field on \(E_k^m\) is diagonal in its
+south frame, with continuous nonnegative coordinate
+eigenvalues, and equals the identity near the north pole.
+Near the south pole its active coordinate set is constant.
+There are finitely many event latitudes, with constant
+active sets on the intervening open bands.
+At each event a group of coordinates is born or dies;
+there are no other zeros.
+A coordinate may die and be born again at later events.
+All positive amplitudes are allowed.
+
+For source \(A\) on \(E_k^m\) and target \(B\) on
+\(E_l^{m'}\), use a common event grid
+\[
+-1<\tau_1<\cdots<\tau_s<1.
+\]
+At an event each field independently has a pure birth,
+a pure death, or no change.
+Source and target events may coincide.
+Write \(S_j,T_j\) for their active coordinate sets on
+band \(j\), ordered from south to north, and put
+\[
+a_j=|S_j|,\qquad b_j=|T_j|\qquad(0\leq j\leq s).
+\]
+The last ranks are \(a_s=m,b_s=m'\).
+At an event the active set is the smaller of the two
+adjacent sets for that field.
+
+Write \(H_A=\overline{A\Gamma(E_k^m)}\) and
+\(H_B=\overline{B\Gamma(E_l^{m'})}\).
+These finite Hilbert modules represent classes in
+\(\Cu(C(Y))\).
+A continuous section belongs to \(H_A\) precisely when
+its value at every point lies in the fiber range of \(A\).
+Indeed, the sections
+\(A(A+1/n)^{-1}\xi\) then converge uniformly to \(\xi\):
+the pointwise errors decrease to zero, so compactness
+and Dini's theorem give uniform convergence.
+Thus the modules depend on the prescribed coordinate
+supports, not on the positive amplitudes.
+
+Define the signed rank deficit and target tail ranks by
+\begin{equation}\hypertarget{eq:Rrho}{}\label{eq:Rrho}
+R=\max_{0\leq j\leq s}(a_j-b_j),
+\qquad \rho_j=\min_{j\leq i\leq s}b_i.
+\end{equation}
+At event \(j\) define
+\begin{equation}\hypertarget{eq:C}{}\label{eq:C}
+C_j=\max(b_{j-1},b_j)-\min(a_{j-1},a_j).
+\end{equation}
+The effective capacity is
+\begin{equation}\hypertarget{eq:T}{}\label{eq:T}
+T=\max\left\{
+\min\{b_0-a_0,\rho_0\},\quad
+\max_{1\leq j\leq s}\min\{C_j,\rho_j\}
+\right\}.
+\end{equation}
+With no events the second maximum is omitted, and
+\(T=b_0-a_0\).
+The quantities \(R,T\) may be negative.
+
+\begin{theorem}[Exact finite comparison]\hypertarget{thm:main}{}\label{thm:main}
+For every integer \(q\geq0\),
+\[
+[H_A]\leq[H_B]+[\thb^q]
+\quad\Longleftrightarrow\quad
+\begin{cases}
+q\geq R,&k=l,\\
+q\geq\max\{R,d-T\},&k\ne l.
+\end{cases}
+\]
+Consequently the least nonnegative padding is
+\(\max\{0,R\}\) for equal Bott indices and
+\(\max\{0,R,d-T\}\) for unequal indices.
+Whenever the inequality holds, every sufficiently small
+source cutoff has an isometric embedding into
+\(H_B\oplus\thb^q\).
+\end{theorem}
+
+For monotone birth profiles the target tail never
+truncates the relevant event capacity, so
+\[
+T=\max\{b_0-a_0,\max_j(b_j-a_{j-1})\}.
+\]
+For equal, possibly nonmonotone profiles,
+\(a_j=b_j=r_j\), put \(g_j=|r_j-r_{j-1}|\).
+Then \(R=0\) and
+\begin{equation}\hypertarget{eq:G}{}\label{eq:G}
+T=G:=\max_j\min\{g_j,\min_{i\geq j}r_i\},
+\end{equation}
+with \(G=0\) if there are no events.
+We will strengthen Theorem~\ref{thm:main} to an uncut
+embedding for this equal-profile case.
+
+\section{Frame indices and cutoff sections}
+
+We use the Hilbert-module interpretation of Cuntz
+comparison \cite{CEI}.
+An isometric module embedding implies Cuntz comparison.
+Conversely, if \([H_A]\leq[H_B]\), the module of every
+positive source cutoff embeds into \(H_B\).
+The arguments below work with one sufficiently small
+cutoff for necessity and with every sufficiently small
+cutoff for sufficiency.
+
+Put \(p=2d-1\), and let \(V_a(\C^N)\) denote the
+space of isometric \(a\)-frames in \(\C^N\).
+
+\begin{lemma}[Rational index transport]\hypertarget{lem:index}{}\label{lem:index}
+If \(0\leq N-a<d\), the rational homotopy group
+\(\pi_p(V_a(\C^N))\otimes\Q\) has a natural index
+normalized by the stable unitary generator when
+\(N\geq d\).
+It is zero when \(N<d\).
+These indices are preserved under coordinate ambient
+inclusions and forgetting frame columns whenever both
+relevant complements are below \(d\).
+\end{lemma}
+
+\begin{proof}
+Use the fibration
+\[
+U(N-a)\longrightarrow U(N)\longrightarrow V_a(\C^N).
+\]
+The rational homotopy groups of \(U(N)\) are one-dimensional
+in degrees \(1,3,\ldots,2N-1\) and zero otherwise
+\cite[Theorem~1.24 and Example~1.25]{HatcherSS}.
+Since \(N-a<d\), the groups of the fiber in degrees
+\(p\) and \(p-1\) vanish rationally.
+The exact sequence therefore identifies the indicated
+Stiefel group with \(\pi_pU(N)\otimes\Q\).
+This is \(\Q\) for \(N\geq d\) and zero otherwise.
+Naturality of the fibrations proves the stated
+compatibilities.
+\end{proof}
+
+Suppose a small source cutoff embeds into
+\(H_B\oplus\thb^q\).
+Choose a representative angular sphere inside each
+constant-rank band.
+Multiply each active source coordinate section by a
+latitude bump equal to one near that sphere.
+For a sufficiently small cutoff these are genuine
+cutoff-module sections.
+Their images give continuous frame maps
+\begin{equation}\hypertarget{eq:bandframes}{}\label{eq:bandframes}
+f_i:S^p\longrightarrow V_{a_i}(\C^{b_i+q}).
+\end{equation}
+This construction uses module sections and does not
+assume an extension of the embedding to all unused
+bundle coordinates.
+
+At event \(j\), the common source coordinates persist
+through a small collar and survive a small cutoff.
+Their images give a homotopy between the corresponding
+restrictions of the adjacent band frames in
+\begin{equation}\hypertarget{eq:eventframes}{}\label{eq:eventframes}
+V_{\min(a_{j-1},a_j)}
+\bigl(\C^{\max(b_{j-1},b_j)+q}\bigr).
+\end{equation}
+Its complement dimension is \(C_j+q\).
+Delaying newborn source coordinates or removing dying
+ones early does not affect these common sections.
+Thus the band index is preserved across event \(j\)
+when \(C_j+q<d\).
+It vanishes on a band with \(b_i+q<d\).
+
+The southern index, when defined, is zero because the
+frame extends over the southern cone.
+The northern index, when its complement is below \(d\),
+is \(k-l\).
+Indeed, the frame in north coordinates extends over the
+north pole and has zero index; converting to south
+coordinates introduces exactly the two clutching maps.
+
+\section{The lower bound}
+
+Pointwise comparison gives \(q\geq R\).
+Assume \(k\ne l\) and suppose, contrary to the remaining
+condition in Theorem~\ref{thm:main}, that
+\[
+T<c:=d-q.
+\]
+The integer \(c\) may be nonpositive; the argument uses
+actual complement dimensions and does not require
+\(q<d\).
+
+Call the initial band an opportunity if
+\(b_0-a_0\geq c\), and call event \(j\) an opportunity
+if \(C_j\geq c\).
+If there is no opportunity, all band and transition
+complements are below \(d\).
+The index transports from south zero to north
+\(k-l\ne0\), a contradiction.
+
+Otherwise take the last opportunity.
+Formula~\eqref{eq:T} gives a band on its north side
+whose target rank is below \(c\).
+Its target ambient dimension is below \(d\), so its
+index is zero.
+Every subsequent event has complement below \(d\),
+and hence transports this zero index to the north,
+again a contradiction.
+
+All indices in this final segment are defined.
+Every band complement is bounded above by the
+capacity of an adjacent event.
+Also the northern complement must be below \(d\):
+otherwise \(m'-m\geq c\), and the final event would
+have \(C_s\geq m'-m\) and \(\rho_s=m'\geq m'-m\),
+forcing \(T\geq c\).
+With no events, the same conclusion follows from the
+initial term.
+This proves \(q\geq d-T\).
+
+\section{Separating the source cutoff events}
+
+Fix a sufficiently small cutoff \(\eps>0\).
+At each source birth, continuity provides a nonempty
+interval immediately after the birth on which every
+changing source eigenvalue is at most \(\eps\).
+Choose a new birth latitude inside that interval.
+At each source death choose a new death latitude in
+the corresponding interval immediately before it.
+The finitely many event neighborhoods can be disjoint,
+so unrelated events keep their order.
+
+Let \(\widetilde A_\eps\) be an auxiliary source field
+with these delayed births and advanced deaths.
+Choose its supports to contain the actual cutoff
+supports, with all eigenvalues one near the north pole.
+Then
+\[
+H_{(A-\eps)_+}\subseteq H_{\widetilde A_\eps}.
+\]
+Additional cutoff zeros inside an otherwise positive
+band only make this inclusion easier.
+The unchanged coordinates have a positive minimum
+on each chosen event neighborhood.
+
+Source and target events are now separated.
+Between them are states \((a,b)\) in which only one
+rank changes at a time.
+Every new rank deficit \(a-b\) is at most \(R\):
+delaying a source birth or advancing a source death
+can only improve an intermediate deficit.
+
+Near original event \(j\), the largest value of
+\(b-a\) among the old, intermediate, and new states
+is exactly \(C_j\).
+For simultaneous births it occurs after the target
+birth and before the source birth.
+For simultaneous deaths it occurs after the source
+death and before the target death.
+For a source birth and target death it is the old
+state; for a source death and target birth it is the
+new state.
+If one side does not change, omit that step.
+
+Consequently \(T\) is exactly the maximum over all
+states in this separated path of
+\begin{equation}\hypertarget{eq:statecapacity}{}\label{eq:statecapacity}
+\min\{b-a,\ \text{minimum target rank from that state northward}\}.
+\end{equation}
+The current target rank never further truncates
+\(b-a\), because \(a\geq0\).
+Thus the shift distances do not affect this capacity.
+
+\section{Constructing the upper comparison}
+
+Assume \(q\geq R\).
+On a separated state write \(N=b+q\), so \(a\leq N\).
+Represent an isometry of the active source space by
+its designated \(a\) columns in a full unitary
+\[
+F:S^p\longrightarrow U(N).
+\]
+The other columns are only a convenient extension
+of the source frame.
+Constant coordinate permutations keep persistent
+source columns labeled, assign unused columns to
+newborn coordinates, and make dying columns unused.
+
+Initially choose all frames independent of the
+angular variable.
+A source birth assigns unused columns to the new
+source coordinates; their coefficients vanish at
+the birth.
+A source death unassigns the dying columns.
+A target birth extends the unitary by identity on
+the new target coordinates.
+At a target death, rank comparison lets the source
+fit in the remaining target space.
+Choose a constant unitary there, extend by identity
+on the dying directions, and connect the old and new
+constant unitaries inside the preceding band.
+This uses only connectedness of \(U(N)\).
+The persistent source images then lie in the
+surviving target space at the death.
+
+If \(k=l\), continue these zero-index frames to the
+north.
+The north-cap polar mismatch has stable index zero
+and can be filled.
+If its ambient rank is below \(d\), both full bundles
+were chosen trivial and the constant frame already
+fills it.
+This proves the equal-index case.
+
+Suppose \(k\ne l\) and \(q\geq d-T\).
+By~\eqref{eq:statecapacity}, choose a state with
+\[
+N-a=b+q-a\geq d
+\]
+and with all later target ambient dimensions at
+least \(d\).
+Put \(h=k-l\).
+Multiply the full unitary lift on the right by an
+index-\(h\) unitary supported on the unused columns.
+Its actual source columns do not change.
+Only the chosen full extension changes, now having
+index \(h\); this creates no discontinuity in the
+module map.
+
+Thereafter propagate index-\(h\) extensions.
+Source births and deaths assign and unassign columns,
+and target births extend by identity.
+At a target death choose an index-\(h\) unitary on
+the surviving target space, whose dimension remains
+at least \(d\), and extend it by identity on the
+dying directions.
+The old and new unitary maps have the same index,
+so they are homotopic, since
+\begin{equation}\hypertarget{eq:integralstable}{}\label{eq:integralstable}
+[S^{2d-1},U(N)]\cong\Z\qquad(N\geq d).
+\end{equation}
+Perform the homotopy strictly before the target
+death, keeping the final frame constant in latitude
+near the event.
+The actual persistent source columns therefore
+land in the surviving target space.
+
+At the north pole \(N=m'+q\geq m\).
+The source and target clutching maps extend to
+\(U_k\oplus I_{N-m}\) and \(U_l\oplus I_q\).
+The final unitary extension has index \(h\), so
+\begin{equation}\hypertarget{eq:north}{}\label{eq:north}
+(U_l\oplus I_q)F(U_k^{-1}\oplus I_{N-m})
+\end{equation}
+has index \(l+h-k=0\).
+Its ambient rank is at least \(d\); null-homotope
+it in a full-rank north collar and fill the pole.
+
+All pointwise maps are norm-one isometries.
+At source events changing coefficients vanish;
+at target deaths persistent images were placed in
+the surviving space.
+Thus every source section maps to a continuous
+target section, and the range characterization in
+Section~1 places it in \(H_B\oplus\thb^q\).
+We have constructed an isometric embedding of
+\(H_{\widetilde A_\eps}\), hence of
+\(H_{(A-\eps)_+}\), into that target.
+Taking the supremum over source cutoffs proves
+Theorem~\ref{thm:main}.
+
+\section{Uncut embeddings for equal profiles}
+
+The cutoff separation in the general proof is
+substantive: it is not being identified with an
+uncut embedding without a further argument.
+For equal profiles such an argument is explicit.
+
+\begin{theorem}\hypertarget{thm:equal}{}\label{thm:equal}
+Suppose source and target have the same coordinate
+on/off profile, of full rank \(m\).
+For distinct Bott indices the exact cost is
+\((d-G)_+\), with \(G\) as in~\eqref{eq:G}, and
+the comparison is realized by an uncut isometric
+module embedding.
+For equal indices the modules are isomorphic.
+When the exact cost is zero, the two modules are
+isomorphic even if their Bott indices differ.
+\end{theorem}
+
+\begin{proof}
+The lower bound is Theorem~\ref{thm:main}.
+If \(q<d\) and \(G\geq d-q\), choose event \(j\)
+of size \(g_j\geq d-q\) after which every band
+rank is at least \(d-q\).
+Use coordinate identity frames before that event,
+and put \(h=k-l\).
+
+For a selected birth, the complement of the old
+source coordinate space in the new target space
+plus padding has dimension \(g_j+q\geq d\).
+Insert an index-\(h\) unitary on this complement,
+fixing the old source columns pointwise.
+New source coefficients vanish at the event, so
+the resulting map on sections is continuous.
+
+For a selected death let \(A\) be the surviving
+coordinate set and \(B\) the old one.
+Choose an index-\(h\) unitary \(H\) on
+\(\C^A\oplus\C^q\), possible because
+\(|A|+q\geq d\), and extend it by identity on
+\(B\setminus A\), obtaining \(\widehat H\).
+Choose an index-\(-h\) unitary \(W\) on the
+complement of the persistent source subspace
+\(\C^A\) in \(\C^B\oplus\C^q\).
+That complement has dimension \(g_j+q\geq d\).
+Then \(V=\widehat H W\) has index zero and its
+persistent source columns are exactly those of
+\(H\), since \(W\) fixes \(\C^A\).
+Homotope the old identity unitary to \(V\) in a
+predeath collar using~\eqref{eq:integralstable}.
+At the death drop the dying columns, leaving the
+desired \(H\)-frame.
+
+After either selected event, all frames have
+index \(h\) and every target ambient rank is at
+least \(d\).
+At later births extend by identity.
+At later deaths homotope the current index-\(h\)
+unitary to an index-\(h\) unitary on the surviving
+space, extended by identity on the dying space.
+Do this in the predeath band and then drop the
+dying columns.
+All collars can be disjoint.
+The final polar mismatch is null-homotopic by
+\eqref{eq:north}, so the map fills the north cap.
+
+For \(q\geq d\), carry the coordinate identity
+through all events and correct its chosen full
+extension's index using an index-\(h\) unitary
+on the \(q\) unused columns in a final northern
+band.
+This leaves the actual source frame unchanged
+and again makes~\eqref{eq:north} null-homotopic.
+
+For \(q=0\), the constructed isometry is onto
+on every fiber, because the fiber ranks agree.
+Its range is closed.
+Fiberwise surjectivity gives local approximation
+of any target section by image sections; a finite
+partition of unity gives uniform approximation.
+The range is therefore dense and closed, hence
+the isometry is onto.
+Equal full indices are handled by a clutching
+homotopy in a full-rank north collar.
+\end{proof}
+
+\section{Common free summands and multiplicity}
+
+Adding a common free module \(\thb^B\) increases
+both source and target ranks on every band by
+\(B\).
+It leaves \(R\) and every \(C_j\) unchanged, but
+increases all target tail minima by \(B\).
+Thus the exact new capacity is
+\begin{equation}\hypertarget{eq:TB}{}\label{eq:TB}
+T(B)=\max\left\{
+\min\{b_0-a_0,\rho_0+B\},\quad
+\max_j\min\{C_j,\rho_j+B\}\right\}.
+\end{equation}
+Theorem~\ref{thm:main} gives the exact additional
+padding after this common addition.
+
+For equal profiles this simplifies to
+\begin{equation}\hypertarget{eq:GB}{}\label{eq:GB}
+G(B)=\max_j\min\{g_j,\min_{i\geq j}r_i+B\}.
+\end{equation}
+The least additional padding is \((d-G(B))_+\).
+For monotone births, the later ranks already
+dominate every birth size, so common free rank
+has no effect on this cost.
+Deaths allow a different behavior.
+
+Take \(d=3,m=3\), with ranks and event sizes
+\begin{equation}\hypertarget{eq:example}{}\label{eq:example}
+(r_0,r_1,r_2,r_3,r_4)=(3,0,1,2,3),
+\qquad (g_1,g_2,g_3,g_4)=(3,1,1,1).
+\end{equation}
+All three coordinates die, leaving an open zero
+band, and then are born one at a time.
+Let \(H_1,H_0\) have full Bott indices one and
+zero with this profile.
+The tail minima are \((0,1,2,3)\), so \(G(0)=1\).
+The least padding in either direction is two;
+in particular neither module is Cuntz below the
+other without padding.
+On the other hand,
+\[
+G(B)=\max\{\min(3,B),1\}.
+\]
+The additional padding is two for \(B=0,1\), one
+for \(B=2\), and zero for \(B\geq3\).
+Theorem~\ref{thm:equal} gives
+\begin{equation}\hypertarget{eq:cancellation}{}\label{eq:cancellation}
+H_1\oplus\thb^3\cong H_0\oplus\thb^3,
+\qquad [H_1]\ne[H_0].
+\end{equation}
+At the large death, the surviving three free
+coordinates carry index one, while an
+index-minus-one correction on the dying
+three-dimensional complement makes the
+preceding full unitary null-homotopic.
+The free coordinates carry the index across
+the zero band, and later births extend it.
+This describes the isomorphism concretely.
+
+For \(\nu\) repetitions of the same coordinate,
+all ranks and capacities multiply by \(\nu\),
+while a nonzero index difference remains nonzero.
+The exact cost is therefore
+\[
+\begin{cases}
+\max\{0,\nu R\},&k=l,\\
+\max\{0,\nu R,d-\nu T\},&k\ne l.
+\end{cases}
+\]
+For equal profiles this is \((d-\nu G)_+\).
+
+\section{Mixed events and an additive angular family}
+
+We now allow an arbitrary finite coordinate-support
+pattern at each event.
+In addition to the adjacent active sets
+\(S_{j-1},S_j\) and \(T_{j-1},T_j\), specify their
+actual active sets at the event:
+\[
+S_j^0\subseteq S_{j-1}\cap S_j,
+\qquad T_j^0\subseteq T_{j-1}\cap T_j.
+\]
+Set \(\alpha_j=|S_j^0|\) and
+\(\beta_j=|T_j^0|\).
+The inclusions may be strict: a coordinate can have
+an isolated zero and be present on both sides.
+Each positive field remains diagonal in its fixed
+south frame, with no zeros other than the prescribed
+finite events and inactive bands.
+
+Form a finite ordered path of rank states by starting
+with \((a_0,b_0)\) and replacing each event by
+\begin{equation}\hypertarget{eq:mixedpath}{}\label{eq:mixedpath}
+(a_{j-1},b_{j-1})\,,\quad
+(\alpha_j,b_{j-1})\,,\quad
+(\alpha_j,\beta_j)\,,\quad
+(\alpha_j,b_j)\,,\quad
+(a_j,b_j).
+\end{equation}
+Repeated adjacent states can be retained or deleted.
+Index its states by \(v\), writing their ranks
+\((a_v,b_v)\), and define
+\begin{equation}\hypertarget{eq:pathtools}{}\label{eq:pathtools}
+R_* = \max_v(a_v-b_v),\qquad
+T_* = \max_v\min\{b_v-a_v,\min_{w\geq v}b_w\}.
+\end{equation}
+The minimum includes every event-point state
+\((\alpha_j,\beta_j)\), even though it occupies
+zero latitude width.
+In particular,
+\[
+R_* = \max\{\max_j(a_j-b_j),\max_j(\alpha_j-\beta_j)\}.
+\]
+
+\begin{theorem}[Finite state-path criterion]\hypertarget{thm:mixed}{}\label{thm:mixed}
+For the preceding finite coordinate-support fields,
+Theorem~\ref{thm:main} holds with \(R_*,T_*\) in
+place of \(R,T\).
+Their classes form an additive submonoid of
+\(\Cu(C(S^{2d}))\), and this criterion computes
+its inherited order.
+\end{theorem}
+
+\begin{proof}
+The rank bound includes the actual event fibers,
+so it gives \(q\geq R_*\).
+For the index obstruction, obtain band frames
+from cutoff sections as before.
+The coordinates in \(S_j^0\) stay positive on
+a collar of the event and survive a sufficiently
+small cutoff.
+Their images at the event give a frame in
+\(V_{\alpha_j}(\C^{\beta_j+q})\).
+On the two half-collars they give homotopies in
+\(V_{\alpha_j}(\C^{b_{j-1}+q})\) and
+\(V_{\alpha_j}(\C^{b_j+q})\), respectively.
+These join the restrictions of the adjacent band
+frames to the ambient inclusions of the event frame.
+
+Thus rational index is preserved along each pair
+of adjacent states in~\eqref{eq:mixedpath} whenever
+both complements are below \(d\).
+For a source-column change this is naturality
+under forgetting columns; for a target change it
+is the just constructed half-collar homotopy.
+A state with \(b_v+q<d\) has index zero.
+The same last-opportunity argument as in Section~3,
+now with opportunity condition \(b_v-a_v\geq d-q\),
+proves \(q\geq d-T_*\) for unequal indices.
+In particular an event-point state of small target
+rank cannot be skipped in the argument.
+
+For sufficiency, fix a small source cutoff.
+At event \(j\), all source coordinates absent
+at that point are at most the cutoff on a
+sufficiently small collar.
+Choose an auxiliary source containing the cutoff
+whose old disappearing coordinates die before
+\(\tau_j\) and whose new or returning coordinates
+are born after \(\tau_j\).
+The surviving source set throughout the central
+collar is exactly \(S_j^0\).
+This also handles a coordinate with an isolated
+zero: it dies early and is reborn late.
+The state path of source and target is therefore
+\eqref{eq:mixedpath}, with the central target
+state existing precisely at the event point.
+
+Use the full-unitary construction of Section~5.
+Before a target death, prepare the persistent
+source columns in \(T_j^0\oplus\C^q\), using
+a homotopy in the positive-width band between
+the early source death and \(\tau_j\).
+At \(\tau_j\) this is the actual target space.
+Afterward extend its chosen unitary lift by
+identity on the newly present target coordinates;
+later assign unused columns to the returning
+source coordinates.
+Persistent columns agree exactly at the event.
+All preparations occur in adjacent bands of
+positive width.
+
+The index pivot is still valid if its chosen
+opportunity is the zero-width state
+\((\alpha_j,\beta_j)\).
+Before that point use a degree-zero full lift
+on its target space.
+At the point multiply it on the right by an
+index-\(k-l\) unitary on its unused columns,
+whose dimension is at least \(d\).
+The actual persistent source frame is unchanged.
+Use the new full lift for the subsequent target
+birth and later transitions.
+No homotopy in a zero-width interval is required.
+The tail condition in~\eqref{eq:pathtools} ensures
+that every subsequent target ambient dimension,
+including every event-point space, is at least
+\(d\).
+The integral stable-range homotopies and the
+north-cap filling therefore apply without change.
+Restrict to the actual cutoff module and take
+its supremum to obtain the asserted comparison.
+
+For additivity, take the block sum of two angular
+fields and the union of their finite event grids.
+The active coordinate sets and event-point sets
+concatenate, so mixed events and isolated zeros
+stay in the stated class.
+The full clutching map has index equal to the
+sum of the two indices.
+It can be homotoped to the canonical map of
+that index in a full-rank north collar.
+If either summand has a nonzero index the total rank is
+in the stable range; if both summands are trivial,
+their sum is already trivial.
+Thus the sum again has a representative in this
+class, up to module isomorphism.
+The comparison formula applies to every pair of
+its representatives and computes the inherited
+order.
+\end{proof}
+
+The finite state-path criterion is closed under
+finite addition; closure under arbitrary increasing
+suprema is not asserted.
+Normal cutoffs in a surrounding tube produce an
+additional parameter and fall outside this
+one-dimensional statement.
+
+\section{Exact stabilized products on spheres}
+
+Fix one equal source/target profile with distinct
+full Bott indices \(k,l\) on \(Y=S^{2d}\).
+Mixed events and isolated zeros are allowed.
+Let \(r_j\) be the band ranks and \(\alpha_j\) the
+actual event ranks, and set
+\begin{equation}\hypertarget{eq:M}{}\label{eq:M}
+M=\max_j\{r_{j-1}-\alpha_j,\ r_j-\alpha_j\},
+\end{equation}
+with \(M=0\) for no events.
+This counts the largest group dying into an event
+or born out of it.
+For pure events it is \(\max_j g_j\).
+
+On \(Y^C\), let \(A_C,B_C\) be external sums of
+the source and target modules, with coordinate
+multiplicities \(\nu_1,\ldots,\nu_C\).
+Put
+\[
+L_C=\sum_{i=1}^C(d-\nu_iM)_+.
+\]
+
+\begin{theorem}[Stabilized spherical products]\hypertarget{thm:products}{}\label{thm:products}
+For free ranks \(B\geq d\) and \(D\geq0\),
+\[
+[A_C]+[\thb^B]\leq[B_C]+[\thb^D]
+\quad\Longleftrightarrow\quad D-B\geq L_C.
+\]
+If \(q_C\) is the least padding without a common
+source free summand, then
+\[
+L_C\leq q_C\leq L_C+d.
+\]
+For unrepeated independent coordinates,
+\[
+\lim_{C\to\infty}\frac{q_C}{C}=(d-M)_+.
+\]
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Add a common free summand \(\thb^d\) to a single
+factor of multiplicity \(\nu\).
+Every target tail rank in the state path is now
+at least \(d\), and the largest source-target
+gap is \(\nu M\).
+The exact additional padding from
+Theorem~\ref{thm:mixed} is \((d-\nu M)_+\).
+
+Pull this comparison back to \(Y^C\), and apply it
+to the first factor using \(\thb^d\) inside the
+common \(\thb^B\).
+The resulting free part still contains
+\(\thb^d\), together with the new padding.
+Use that retained free summand with the second
+factor, and continue.
+All other factors remain unchanged at each step.
+This successive replacement uses a single common
+free summand and gives
+\[
+A_C\oplus\thb^B\precsim
+B_C\oplus\thb^{B+L_C}.
+\]
+It is composition and addition of comparisons,
+with no cancellation.
+Dropping \(\thb^d\) from the source gives
+\(q_C\leq L_C+d\).
+\end{proof}
+
+\begin{proof}[Lower bound]
+We give a full-bundle repair whose auxiliary
+images remain orthogonal across independent
+factors.
+Suppose a sufficiently small source cutoff
+embeds in the target, with free ranks \(B,D\).
+For each factor choose a continuous diagonal
+switch \(P\), zero on absent cutoff coordinates,
+one on active coordinates outside small event
+neighborhoods, and one near the north pole.
+On free source directions set \(P=1\).
+It sends full bundle sections into the cutoff
+module.
+Let \(\Phi\) denote the cutoff embedding.
+
+In the south coordinates, let \(J(1-P)\) be the
+coordinate identity to the full target bundle,
+multiplied by the complementary switches.
+It extends globally because it vanishes near
+the north pole.
+Record every coordinate for which the target
+coordinate is active and its switch is below
+one, using coefficient
+\(\rho_a=\lambda_a^{\rm target}(1-p_a)\).
+This is positive exactly when needed.
+At most \(\nu M\) coordinates need recording
+on either side of one event.
+Use a recorder into \(\thb^{\nu M}\), reusing
+its coordinates at different events.
+At a mixed event the dying and newborn groups
+can use the same recorder coordinates: all
+their coefficients tend to zero at the event,
+so the two half-collar definitions fit
+continuously, including at isolated zeros.
+Write the recorder map as \(L\).
+
+The repaired map is
+\begin{equation}\hypertarget{eq:recorder}{}\label{eq:recorder}
+\xi\longmapsto
+\bigl(\Phi P\xi+J(1-P)\xi,\ L\xi\bigr).
+\end{equation}
+If \(L\xi=0\), every target-active coordinate
+whose switch is below one vanishes.
+The remaining vector splits into switch-one
+coordinates, mapped by \(\Phi\), and
+target-inactive switch-zero coordinates,
+mapped by \(J\).
+Both maps are isometric on these subspaces
+and their images are orthogonal.
+For a product use a separate recorder for each
+factor.
+Every \(J\)-image is target-inactive and
+orthogonal to the entire image of \(\Phi\),
+so the same kernel argument applies.
+Compactness normalizes~\eqref{eq:recorder}
+to a bundle injection
+\[
+\bigoplus_i\operatorname{pr}_i^*(\nu_i E_k^m)
+ \oplus\thb^B
+\longrightarrow
+\bigoplus_i\operatorname{pr}_i^*(\nu_i E_l^m)
+ \oplus\thb^{D+\sum_i\nu_iM}.
+\]
+
+Retain only factors with \(\nu_iM<d\), and
+freeze all others at arbitrary sphere points.
+The frozen source and target fibers have equal
+rank and contribute equal free summands.
+For the retained factors the repaired
+complement has rank
+\[
+D-B+\sum_i\nu_iM.
+\]
+On one sphere, with generator \(z_i\),
+\[
+c(E_k^m)=1+\epsilon_d(d-1)!kz_i,
+\qquad\epsilon_d=\pm1.
+\]
+The complement's total Chern class is the
+ratio of the target and source classes.
+Its top product term is a nonzero multiple
+of \(\prod_i\nu_i(l-k)z_i\), in Chern index
+\(d\) times the number of retained factors.
+Thus its rank is at least that index, giving
+\(D-B\geq\sum_i(d-\nu_iM)=L_C\).
+If there are no retained factors, pointwise
+rank gives \(D\geq B\).
+This lower bound holds for arbitrary free
+ranks \(B,D\), so it also gives
+\(q_C\geq L_C\).
+The asymptotic formula follows from the two
+bounds.
+\end{proof}
+
+For the rank sequence~\eqref{eq:example},
+\(d=M=3\), whereas \(G=1\).
+The one-factor cost is two, but
+\[
+A_C\oplus\thb^3\sim_{\Cu}B_C\oplus\thb^3
+\quad\text{for every }C.
+\]
+Without the common summand, \(2\leq q_C\leq3\):
+the lower bound two follows by fixing all but
+one coordinate in a zero-rank band.
+The exact value between these bounds is not
+determined here, but the asymptotic cost is zero.
+
+\section{Scope and normal-boundary compatibility}
+
+The theorem computes a prescribed finite angular
+class, including arbitrary positive amplitudes,
+both directions of rank change, different source
+and target profiles, and source spectral cutoffs.
+It does not classify arbitrary projection-valued
+flags or torsion-only unstable clutching classes.
+It does not prove that this family generates the
+whole Cuntz semigroup of a higher-dimensional
+commutative algebra or of the diagonal AH limits
+in Gardella--Perera Problems~16.1--16.2.
+
+Theorem~\ref{thm:products} resolves stabilized
+products on spheres and their asymptotic cost.
+It does not make the exact unstabilized
+one-factor cost additive.
+Indeed, the example just given has one-factor
+cost two and uniformly bounded independent-product
+cost.
+The recorder lower bound uses the largest event
+size, while the one-factor formula can use a
+smaller effective capacity.
+
+Nor does the stabilized spherical comparison
+automatically localize to a tube in a cube.
+It can move the common free source summand,
+which remains present at the tube's zero boundary.
+Pulling the embedding along the normal parameter
+does not ensure continuity there.
+A source cutoff also creates a normal layer in
+which the angular source vanishes, so an argument
+that cancels the free summand near that boundary
+needs further uniform control.
+The product theorem therefore supplies no
+cube-stage or diagonal-AH threshold without a
+relative normal-boundary argument.
+
+The upper proof makes sequential choices of
+unitary homotopies along an interval.
+A simultaneous radial/angular parameter space
+has two-dimensional cells; compatibility around
+their boundaries is an additional problem.
+No such compatibility theorem is asserted here.
+
+\begin{thebibliography}{99}
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for \(C^*\)-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{DupreI}
+M. J. Dupr\'e, \emph{Classifying Hilbert bundles},
+J. Funct. Anal. \textbf{15} (1974), 244--278.
+\href{https://doi.org/10.1016/0022-1236(74)90035-4}{Publisher's article}.
+
+\bibitem{DupreII}
+M. J. Dupr\'e, \emph{Classifying Hilbert bundles. II},
+J. Funct. Anal. \textbf{22} (1976), 295--322.
+\href{https://doi.org/10.1016/0022-1236(76)90014-8}{Publisher's article}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and K-Theory},
+version 2.2, November 2017.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{Author's text}.
+
+\bibitem{HatcherSS}
+A. Hatcher, \emph{Spectral Sequences}, Chapter 1,
+Theorem 1.24 and Example 1.25, printed page 39.
+\href{https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf}{Author's text}.
+
+\bibitem{RT}
+L. Robert and A. Tikuisis,
+\emph{Hilbert \(C^*\)-modules over a commutative \(C^*\)-algebra},
+Proc. London Math. Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967v4}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

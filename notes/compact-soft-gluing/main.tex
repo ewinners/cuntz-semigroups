@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\usepackage{calc,graphicx,fvextra}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+\allowdisplaybreaks
+\providecommand{\Cu}{\operatorname{Cu}}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Ext}{\operatorname{Ext}}
+\providecommand{\Tor}{\operatorname{Tor}}
+\providecommand{\rank}{\operatorname{rank}}
+\providecommand{\id}{\operatorname{id}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+\providecommand{\K}{\mathcal{K}}
+\providecommand{\llbracket}{\lbrack\!\lbrack}
+\providecommand{\rrbracket}{\rbrack\!\rbrack}
+\providecommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
+\DeclareRobustCommand{\safeseqsplit}[1]{\seqsplit{#1}}
+
+\title{Compact/soft gluing for first-type Cuntz semigroups}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\bigskip
+\section{Scope and conventions}\hypertarget{editorial-scope}{}\label{editorial-scope}
+
+The complete compact/soft order, addition, compact-containment and supremum formulas are retained with their structural hypotheses. The largest-soft-predecessor map is distinguished from the rank retraction, and the actual projection monoid is retained outside the scalar Toms specialization. The older final-status paragraph is accompanied by a dated correction for the subsequently evaluated Moore-space cost. This AI-assisted editorial consolidation preserves the original mathematical arguments and awaits the independent repository audit.
+
+\section{Status, scope, and provenance}\hypertarget{status-scope-and-provenance}{}\label{status-scope-and-provenance}
+
+This supplement separates an exact compact/soft gluing theorem from the still unevaluated geometric cone in the soft sector. Its inputs are the two-colour theorem and the preceding thin-class structure. The compact/soft formulas below are proved here in full; they do not assert a new calculation of the thin positive cone. The effective thin-basis supplement is separate. The zero convention in (11) is made explicit below.
+
+The original questions ask for the Cuntz semigroup of the specified Toms algebra and of first-type Villadsen algebras. They explicitly include Cuntz-semigroup dimension as a concrete subsidiary target. The recovered manuscript already proves the full dimension theorem in its stated nonregular finite-CW scope. The recent rank-retract and distortion reconstructions therefore do not leave dimension as a new frontier.
+
+The dimension argument appears in \href{../../manuscripts/cu-dimension/main.pdf}{\emph{Cuntz-semigroup dimension}}. The older \href{../explicit-comparison-models/constant_rank_cu_completion/main.pdf}{constant-rank completion manuscript} and \href{../torsion-and-multipliers/canonical_multiplier_group/main.pdf}{thin multiplier-group manuscript} already contain the one-sided cost, abstract metric group, and constant-rank completion. Their results are antecedents here, not new claims.
+
+\section{The exact hypotheses}\hypertarget{the-exact-hypotheses}{}\label{the-exact-hypotheses}
+
+Let \(A\) be a simple, unital, infinite-dimensional, stably finite algebra in the accepted first-type scope, and put \(S=\mathrm{Cu}(A)\). We use stable rank one, the compact/soft dichotomy, the additive order-preserving largest-soft-predecessor map
+
+\[
+\sigma_{\mathrm{soft}}:S\longrightarrow S_{\mathrm{soft}},
+\]
+
+and its preservation of increasing suprema. Its restriction to the soft part is the identity. The inclusion of the soft part preserves the ambient way-below relation. A nonzero soft element absorbs addition with any other element in the sense that its sum is again soft.
+
+Scalar compact classes are coinitial among nonzero elements. The normalized scalar ranks form a dense ordered subgroup \(G\subseteq\mathbb Q\). For \(t>0\), write
+
+\[
+\beta_t=\sup\{q_{\mathrm c}:q\in G,\ 0\le q<t\},
+ \qquad
+ \beta_s+\beta_t=\beta_{s+t}.
+\]
+
+These are nonzero soft thin elements. Thin means \(w\ll w+z\) for every nonzero \(z\in S\). The soft part has a sup-dense thin basis. Thin elements compactly contained in a soft target have complements, and thinness passes to summands.
+
+These are the exact structural inputs established in the recovered sources. The notation \(\sigma_{\mathrm{soft}}\) is distinct from the genuine rank Cu-morphism \(\rho_{\mathrm{rank}}\). The latter occurs in the rank retraction \(P=\iota\rho_{\mathrm{rank}}\); it is not the largest-soft-predecessor map.
+
+\section{A compact class and its soft predecessor}\hypertarget{a-compact-class-and-its-soft-predecessor}{}\label{a-compact-class-and-its-soft-predecessor}
+
+Let \(p\) be compact and nonzero, and put \(s=\sigma_{\mathrm{soft}}(p)\). For every nonzero soft \(w\),
+
+\[
+p\le s+w. \tag{1}
+\]
+
+Here is the scalar proof, including the actual compact subtraction. Choose a nonzero scalar compact class \(q\le p,w\). Stable rank one and compact projection comparison give a compact complement \(p-q\), with \(p=(p-q)+q\). Choose a smaller nonzero scalar compact \(q_0\le q\). Then \((p-q)+\sigma_{\mathrm{soft}}(q_0)\) is soft and at most \(p\), hence at most \(s\). Consequently \(p-q\le s\), and
+
+\[
+p=(p-q)+q\le s+q\le s+w.
+\]
+
+This uses no comparison of arbitrary bundles by their trace ranks.
+
+The element \(s\) is thin. For example, choose a nonzero soft thin \(v\). The sum \(p+v\) is soft and thin, and additivity of softification gives
+
+\[
+p+v=s+v.
+\]
+
+Thinness passes to the summand \(s\). This is also Proposition 2.2 of the recovered multiplier-group manuscript.
+
+\section{The compact/soft gluing theorem}\hypertarget{the-compactsoft-gluing-theorem}{}\label{the-compactsoft-gluing-theorem}
+
+For a compact \(p\) and a nonzero soft \(x\), one has
+
+\[
+\begin{aligned}
+ x\le p
+   &\iff x\le \sigma_{\mathrm{soft}}(p),\\
+ p\le x
+   &\iff \sigma_{\mathrm{soft}}(p)\ll x,\\
+ p+x
+   &=\sigma_{\mathrm{soft}}(p)+x.
+ \end{aligned}                                                     \tag{2}
+\]
+
+For the first equivalence, apply the monotone softification map to \(x\le p\). The reverse follows from \(\sigma_{\mathrm{soft}}(p)\le p\).
+
+If \(p\le x\), compactness gives \(p\ll x\), so \(\sigma_{\mathrm{soft}}(p)\ll x\). Conversely, assume \(s=\sigma_{\mathrm{soft}}(p)\ll x\). Thin complementability gives \(s+y=x\). Softifying the equality replaces \(y\) by a soft complement. This complement is nonzero: otherwise \(s=x\) and \(s\ll s\), contradicting that \(s\) is nonzero soft. Formula (1) now gives \(p\le s+y=x\). The case \(p=0\) is immediate.
+
+Finally, \(p+x\) is soft, and additivity of \(\sigma_{\mathrm{soft}}\) gives
+
+\[
+p+x=\sigma_{\mathrm{soft}}(p+x)
+     =\sigma_{\mathrm{soft}}(p)+x.
+\]
+
+The restriction \(x\ne0\) matters for this last identity; a nonzero compact class is not equal to its soft predecessor.
+
+The corresponding mixed way-below formulas are
+
+\[
+\begin{aligned}
+ p\ll x
+   &\iff \sigma_{\mathrm{soft}}(p)\ll x,\\
+ x\ll p
+   &\iff x\le \sigma_{\mathrm{soft}}(p).
+ \end{aligned}                                                     \tag{3}
+\]
+
+The first uses \(p\ll x\iff p\le x\), and the second uses \(x\le p\iff x\ll p\), because \(p\ll p\). Between two compact classes, way-below is simply order. Between two soft classes it is the intrinsic soft relation.
+
+Thus \(S\), with its distinguished compact unit, is completely determined by \(V(A)\), \(S_{\mathrm{soft}}\), and the map
+
+\[
+V(A)\longrightarrow S_{\mathrm{soft}},
+                  \qquad p\longmapsto\sigma_{\mathrm{soft}}(p).
+                                                                  \tag{4}
+\]
+
+This is an exact gluing statement, not a claim that those three pieces have all been numerically evaluated.
+
+Addition is compact addition when every summand is compact. If at least one summand is nonzero soft, every compact summand may be replaced by its soft predecessor. An increasing sequence has a compact supremum exactly when it is eventually equal to that compact class. In every other case its supremum is soft and equals the supremum of the softifications of its terms. Indeed, a compact supremum is attained by a term; in the soft case preservation of increasing suprema by \(\sigma_{\mathrm{soft}}\) gives the formula. This is a mathematical description of suprema, not an algorithm deciding eventual constancy.
+
+\section{The specialization to the Toms cube system}\hypertarget{the-specialization-to-the-toms-cube-system}{}\label{the-specialization-to-the-toms-cube-system}
+
+For the Toms cube system, every compact projection class is scalar. Write its projection monoid as \(G_+\), with the scalar normalization just fixed. In the usual presentation whose dimension group is \(\mathbb Q\), this is \(\mathbb Q_+\). Retaining \(G\) makes the statement independent of a choice of denominator presentation.
+
+For a scalar compact \(g_{\mathrm c}\),
+
+\[
+\sigma_{\mathrm{soft}}(g_{\mathrm c})=\beta_g.
+                                                                  \tag{5}
+\]
+
+The inequality \(\beta_g\le g_{\mathrm c}\) is immediate. For the converse, let \(x'\ll x\le g_{\mathrm c}\), with \(x\) soft. Softness and scalar coinitiality supply a nonzero scalar compact \(q\) with \(x'+q\le g_{\mathrm c}\). Cancellation of the compact summand against \(g_{\mathrm c}=(g-q)_{\mathrm c}+q\) gives \(x'\le(g-q)_{\mathrm c}\le\beta_g\). Taking the supremum over \(x'\) proves that every soft element below \(g_{\mathrm c}\) is below \(\beta_g\).
+
+Accordingly, all mixed order and addition are
+
+\[
+\begin{aligned}
+ x\le g_{\mathrm c}&\iff x\le\beta_g,\\
+ g_{\mathrm c}\le x&\iff\beta_g\ll x,\\
+ g_{\mathrm c}+x&=\beta_g+x.
+ \end{aligned}                                                     \tag{6}
+\]
+
+There is no further independent compact/soft attachment parameter in this case. Once the soft ordered semigroup and its canonical scalar family are known, the full semigroup follows from (6).
+
+For a general first-type algebra with nontrivial projection bundles, formula (4) remains exact, but one must retain the actual projection monoid and its softification map. Formula (5) applies to scalar projections; it does not erase other bundle data.
+
+\section{What the old thin theory already reconstructs}\hypertarget{what-the-old-thin-theory-already-reconstructs}{}\label{what-the-old-thin-theory-already-reconstructs}
+
+Let \(M\) consist of zero and all soft thin elements, and let \(H=G(M)\). Thin cancellation makes \(M\to H\) injective. Its algebraic cone is stronger than unrestricted ambient Cu order. The old construction supplies
+
+\[
+H=J(\operatorname{Aff}(T(A)))\oplus K,\qquad
+ K=\ker\rho,\qquad b(t)=J(t).
+                                                                  \tag{7}
+\]
+
+The scalar gauge on \(H\) is a complete separated group metric. Abstract divisibility, torsion ranks, the Hilbert-space homeomorphism type, exact roots, and the metric diameter of \(K\) were already proved. None of those assertions identifies the cone \(M\).
+
+A useful way to name the full missing cone datum is
+
+\[
+\omega(h)=\inf\{t\in\mathbb R:h+b(t)\in M\},
+ \qquad h\in H.                                                   \tag{8}
+\]
+
+The set is nonempty and bounded below. It is upward closed; membership of a nonzero positive element persists after a small downward scalar translation. Consequently
+
+\[
+\begin{aligned}
+ h+b(t)\in M\setminus\{0\}&\iff t>\omega(h),\\
+ \omega(h+b(s))&=\omega(h)-s.
+ \end{aligned}                                                     \tag{9}
+\]
+
+A possible zero element at the endpoint is kept separate. For nonzero soft thin \(x,y\), the old scalar-limit cancellation and complement theorem give
+
+\[
+x\le y\iff\omega([y]-[x])\le0,\qquad
+ x\ll y\iff\omega([y]-[x])<0.                                     \tag{10}
+\]
+
+On \(K\), this is exactly the old one-sided cost \(\nu\). For general affine directions it retains more information than the restriction to \(K\).
+
+Every soft element is an increasing supremum of thin elements. Formula (11) is stated for nonzero soft \(x,y\) with cofinal nonzero rapid thin heads \(x_n,y_m\). Zero is handled separately: \(0\le y\) and \(0\ll y\) always, while \(x\le0\) or \(x\ll0\) forces \(x=0\). This matters because \(\omega(0)=0\), so a strict cost test alone does not encode \(0\ll0\). For the nonzero names, one has
+
+\[
+\begin{aligned}
+ x\le y
+   &\iff \forall n\,\exists m\ 
+          \omega([y_m]-[x_n])<0,\\
+ x\ll y
+   &\iff \exists m\,\forall n\
+          \omega([y_m]-[x_n])<0.
+ \end{aligned}                                                     \tag{11}
+\]
+
+The second equivalence uses the rapid target sequence: a fixed target head is compactly contained in the next head and hence in \(y\). Addition is termwise, and increasing suprema use a rapid diagonal sequence.
+
+These are structural reconstructions with a specified cone datum. They are not an evaluation of \(\omega\). The constant-rank manuscript already evaluates (11) in terms of \(\nu\) on that sector and explicitly leaves the geometric cost open.
+
+\section{The exact remaining distinction}\hypertarget{the-exact-remaining-distinction}{}\label{the-exact-remaining-distinction}
+
+\textbf{Editorial correction, 10 December 2026.} The historical paragraph below retains an earlier bound and its then-unresolved status for the order-two Moore-space cost. That status has been superseded: the later retained \href{../unstable-bundle-topology/mixed_moore_eight_twelve_rank_four/main.pdf}{actual rank-four mixed-Moore construction}, also cited by the accepted later all-elements presentation, gives \(L=2\) for this example. Thus the sentence ``Its exact value remains unevaluated'' describes the older source and is not a current claim of this repository. The compact/soft gluing theorem and its proof are unchanged. The general geometric evaluation of \(\omega\), with its stated first-type scope, is a separate question; this particular example must not be used to claim that \(L\) is still unknown.
+
+The accepted later finite-stage work does provide an all-elements computational presentation for ordinary first-type systems in its documented data scopes. Its finite semialgebraic stage predicates are evaluated, and its late-stage rapid-sequence formulas retain all stabilized elements, noninjective limits where relevant, addition, suprema, and ambient compact containment. Arbitrary compact-metrizable seeds and arbitrary Hausdorff seeds require their stated resolution or countably generated hull data. Effectivity is relative to those data. This is stronger than a bare formal inductive-limit restatement.
+
+That result does not turn every infinite limit-order quantifier into a terminating decision procedure, and it does not give a simple geometric parameter formula for the soft cone. The older papers' remaining geometric question is therefore precise: evaluate \(\omega\), or an equivalent actual ordered-thin model, on sufficient bundle and attachment data to replace its positivity test by explicit parameters. Even in the constant-rank sector, evaluating \(\nu\) is an additional task. In nonconstant affine directions the old trace-localized Hopf example rules out the proposed replacement by a minimum trace rank and the scalar cost alone. A concrete retained test is the second example in \href{../explicit-comparison-models/asymptotic_bundle_costs/main.pdf}{\emph{Asymptotic bundle embedding costs A stable reduction and an exact obstruction invisible to ordinary Chern classes}}: for the order-two class \(h\) over \(W=S^7\cup_2 e^8\), the external-sum cost \(L=\inf_C\operatorname{gd}(h_C)/C\) satisfies \(2\le L<9/4\), with no attained finite-block ratio above two. Its exact value remains unevaluated. The ordinary suspension-spectrum rank \(2C\) factorization is not an actual bundle lift, and the bracket supplement supplies no missing relative desuspension estimate.
+
+The new scalar-bracket supplement aims at a narrower constructive improvement: an explicit countable thin basis whose strict comparison is positively enumerable from buffered finite-stage certificates. This gives upper-semicomputable cost data on specified names; it is not automatically a two-sided computation of \(\omega\), a decidable equality relation on thin names, or a new geometric solution of the remaining cone problem.
+
+Finally, the rank retraction has unbounded distortion in the Toms example while the full Cuntz semigroup has dimension one. Thus finite Cuntz-semigroup dimension cannot supply a uniform domination bound \(P(x)\le Cx\). The recovered dimension theorem closes that speculative route; it does not eliminate the nontrivial thin kernel.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+
+\title{The full ordered-group and comparison-function range\\for AF--Villadsen algebras}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prescribe the full scaled ordered $K_0$ group and a strictly positive continuous affine comparison-radius function of an AF--Villadsen algebra. For every non-elementary countable simple scaled dimension group $(G,G^+,u)$, every continuous affine $\rho:S_u(G)\to(0,\infty)$, and every integer $d>2\max\rho$, an explicit cube-seed system has these data, $K_1=0$, and comparison radius $\max\rho$. The construction uses only telescoping of the chosen AF incidence system, so it preserves nondivisible groups without scalar amplification. Uniform finite-vertex estimates verify the hypotheses of Elliott--Niu's comparison and uniqueness theorems, to which those conclusions are attributed. The proof includes necessity of the group restriction and explicit equal-radius nonisomorphic families. The ordered-group state simplex is distinguished throughout from the full tracial simplex.
+\end{abstract}
+\tableofcontents
+\section{Exact target and source}\hypertarget{exact-target-and-source}{}\label{exact-target-and-source}
+
+Elliott--Niu, \emph{Remarks on Villadsen algebras, II: A generalized construction and the comparison radius function}, arXiv:2510.13695v2, https://arxiv.org/html/2510.13695v2, Remark 2.4 asks whether a metrizable Choquet simplex and a strictly positive continuous affine function can be realized by the ordered K0 state space and comparison function of an AF--Villadsen algebra. We use arXiv:2510.13695v2, deposited 4 December 2025; its displayed manuscript date is 5 December 2025. Its construction in Section 2 uses a coordinate incidence matrix \(M_{n}\), an evaluation incidence matrix \(E_{n}\), total incidence \(N_{n}\)=M\textsubscript{\ensuremath{n}}+\(E_{n}\), coordinate dimension vectors \(u_{n+1}\)=\(M_n u_n\), and matrix-size vectors \(v_{n+1}\)=\(N_n v_n\), with \(u_{1}\)=\(v_{1}\). For a seed X of dimension d, the finite comparison functions are (d/2)\(u_{n,j}\)/\(v_{n,j}\). Condition (2.2) is their uniform convergence on the ordered K0 state simplex to a strictly positive continuous affine function. Theorem 3.1 identifies the limit intrinsically; Theorem 4.3 supplies classification for a fixed K-contractible solid seed. All vectors below are columns and incidence matrices have target rows and source columns.
+
+\section{The realization statement}\hypertarget{the-realization-statement}{}\label{the-realization-statement}
+
+\textbf{Theorem RG (full range).} Let (G,\(G^{+}\),u) be a nonzero countable simple scaled dimension group not isomorphic to (Z,\(Z_{+}\),k) for any positive integer k. Write Δ=\(S_{u}\)(G), and let ρ:Δ→(0,∞) be continuous and affine. For every integer d\textgreater2 \(\operatorname{max}_{Δ}\)ρ, there is a simple unital AF--Villadsen algebra A with seed X={[}0,1{]}\ensuremath{^{d}} and an ordered-group isomorphism
+
+\[\Psi:(K_0(A),K_0(A)^+,[1_A])\longrightarrow(G,G^+,u)\]
+
+whose induced state-space identification carries r∞\ensuremath{^{(0)}}(A) to ρ. Moreover K1(A)=0 and rc(A)=\(\operatorname{max}_{Δ}\)ρ. The system has strictly positive coordinate and evaluation multiplicities on every retained edge, uniform finite-vertex comparison tails, and dense point evaluations ensuring simplicity. It satisfies the exact source conditions (2.2) and (2.6).
+
+Here a dimension group is directed, unperforated, and has Riesz interpolation; simplicity means every nonzero positive element is an order unit. No divisibility, finite rank, finite-dimensional simplex, or Archimedean hypothesis is assumed. The excluded cyclic groups are exactly the scaled ordered K0 groups of elementary simple unital AF algebras.
+
+\textbf{Corollary R (the source's range question).} Given a nonempty metrizable Choquet simplex Δ and a strictly positive continuous affine function ρ on Δ, the pair (Δ,ρ) is realized as (\(S_{u}\)(K0(A)),r∞\ensuremath{^{(0)}}(A)) by such an A. Choose any simple unital infinite-dimensional AF realization of Δ and apply Theorem RG to its scaled K0 group. Blackadar's AF simplex-range theorem supplies that realization; if necessary tensor an initial realization with an infinite UHF algebra, which preserves its trace simplex.
+
+Put θ=2ρ/d, so 0\textless m:=min θ≤max θ\textless1. The substance of the proof is the construction of coordinate submatrices \(M_{n}\) of an AF incidence system with limiting normalized dimension profile θ.
+
+\section{Finite-simplex facts}\hypertarget{finite-simplex-facts}{}\label{finite-simplex-facts}
+
+\textbf{Lemma 1 (affine approximation).} Suppose Δ=lim←(\(Δ_{k}\),\(p_{k}\)) is an inverse limit of nonempty finite-dimensional simplices. The union of the pullbacks Aff(\(Δ_{k}\)) is norm dense in Aff(Δ).
+
+\textbf{Proof.} The pullback union is a linear space L containing constants and separating points, since the coordinate projections separate points in the inverse limit. If its closure were proper in Aff(Δ), Hahn--Banach would give a nonzero bounded linear functional ℓ on Aff(Δ) annihilating L. Extend ℓ to C(Δ), represent the extension by a finite signed measure, and write its positive and negative parts as masses \(c_{+}\),\(c_{-}\) times probability measures. The barycenters \(x_{+}\),\(x_{-}\) of those probability measures exist in Δ and satisfy ℓ(f)=c\textsubscript{\ensuremath{+}}f(\(x_{+}\))-c\textsubscript{\ensuremath{-}}f(\(x_{-}\)) for every continuous affine f.~Since ℓ annihilates constants, \(c_{+}\)=\(c_{-}\). If this common number is zero then ℓ=0. Otherwise annihilation of L and separation of points imply \(x_{+}\)=\(x_{-}\), again giving ℓ=0. This contradiction proves density. ∎
+
+\textbf{Lemma 2 (eventual finite-stage positivity).} Let f∈Aff(\(Δ_{k}\)) and suppose f∘\(π_{k}\)\textgreater c on Δ. There is l≥k such that f∘\(p_{k,l}\)\textgreater c on all of \(Δ_{l}\).
+
+\textbf{Proof.} The compact sets \(p_{k,l}\)(\(Δ_{l}\)) decrease and their intersection is \(π_{k}\)(Δ). The assertion that the intersection is \(π_{k}\)(Δ) follows by compactness of the inverse-system fibers. If every \(p_{k,l}\)(\(Δ_{l}\)) met \{f≤c\}, their nested compact intersections with that set would have nonempty intersection, contradicting the strict inequality on \(π_{k}\)(Δ). ∎
+
+\textbf{Lemma 3 (integer submatrix rounding).} Let u=(\(u_{1}\),\ldots,\(u_{s}\)) have positive integer entries, let N=(\(N_{1}\),\ldots,\(N_{s}\)) have entries at least 2L, where L≥1 is an integer, and suppose
+
+\[L\sum_i u_i\le T\le \sum_i(N_i-L)u_i.\]
+
+There are integers \(M_{i}\) with L≤\(M_{i}\)≤N\textsubscript{\ensuremath{i}}-L such that
+
+\[0\le T-\sum_iM_iu_i<\max_i u_i.\]
+
+\textbf{Proof.} Start at \(M_{i}\)=L. Enumerate all of the allowed N\textsubscript{\ensuremath{i}}-2L unit increments of each \(M_{i}\) in any fixed order. The corresponding partial weighted sums start at \(LΣu_{i}\) and end at Σ(N\textsubscript{\ensuremath{i}}-L)\(u_{i}\); each step is at most max \(u_{i}\). Stop at the last partial sum not exceeding T. The next increment, if any, gives the strict error bound. If there is no next increment, the error is zero. ∎
+
+\section{Uniform incidence growth in a simple AF algebra}\hypertarget{uniform-incidence-growth-in-a-simple-af-algebra}{}\label{uniform-incidence-growth-in-a-simple-af-algebra}
+
+\textbf{Lemma 4.} Let F be a simple unital infinite-dimensional AF algebra, presented as an increasing union of unital finite-dimensional subalgebras \(F_{k}\)=\(⊕_{i}\) \(M_{w_{k}(i)}\). Fix a stage k. For every integer L there is \(l_{0}\)≥k such that every multiplicity \(B_{k,l}\)(j,i) is at least L for every l≥\(l_{0}\) and all source i and target j. Consequently \(\operatorname{min}_{j}\) \(w_{l}\)(j)→∞.
+
+\textbf{Proof.} Fix a minimal projection \(p_{i}\) of the ith source block. Its corner \(p_i Fp_i\) is an infinite-dimensional unital simple AF algebra. To see infinite-dimensionality, a finite-dimensional corner would contain a minimal projection of F; a simple unital C*-algebra with a minimal projection is a finite-dimensional matrix algebra, contradicting the hypothesis on F.
+
+The exact corner stages \(p_i F_m\) \(p_{i}\) have dense union in \(p_i Fp_i\). They therefore contain, at some common stage, L nonzero pairwise orthogonal projections \(q_{1}\),\ldots,\(q_{L}\) below \(p_{i}\). This can also be obtained by successive splitting: if a nonzero stage projection never split in a later corner stage, its corner in F would be one-dimensional, giving a minimal projection.
+
+Each \(q_{r}\) is full in F by simplicity. Choose finitely many elements \(x_{r,t}\),\(y_{r,t}\) in F with
+
+\[\left\|1-\sum_t x_{r,t}q_ry_{r,t}\right\|<1/2.\]
+
+Approximate those elements in one common later finite-dimensional stage. With sufficiently close approximations, the norm remains less than one. In a target summand where the image of \(q_{r}\) vanished, that approximate sum would vanish and its distance from the identity would be one. Therefore each \(q_{r}\) is nonzero in every summand at that stage and at every later stage. The images remain orthogonal. Thus the rank of \(p_{i}\) in each late target block is at least L. That rank is exactly \(B_{k,l}\)(j,i).
+
+There are finitely many source i, so take one common \(l_{0}\) for all of them. Since \(w_{l}\)(j)=\(Σ_{i}\) \(B_{k,l}\)(j,i)\(w_{k}\)(i), the minimum target matrix size tends to infinity as well. ∎
+
+\section{Choice of the total Bratteli system}\hypertarget{choice-of-the-total-bratteli-system}{}\label{choice-of-the-total-bratteli-system}
+
+Apply the AF scaled dimension-group range theorem to (G,\(G^{+}\),u). It gives a simple unital AF algebra F with precisely that scaled ordered K0 group. The non-elementary hypothesis implies F is infinite-dimensional. Choose an increasing unital finite-dimensional decomposition and write its incidence system as
+
+\[\mathbb Z^{s_k}\xrightarrow{B_k}\mathbb Z^{s_{k+1}},
+\qquad w_{k+1}=B_kw_k.\]
+
+The inverse limit of the finite state simplices \(Δ_{k}\)=\(S_{w_{k}}\)(\(Z^{s_{k}}\)) is Δ=\(S_{u}\)(G). All later changes are telescopings of this exact total system. At retained stages \(k_{n}\) set \(v_{n}\)=\(w_{k_{n}}\) and take total incidence
+
+\[N_n=B_{k_n,k_{n+1}}.\]
+
+There is no scalar amplification and no localization of G. Once \(k_{n}\) and its coordinate vector \(u_{n}\) are fixed, Lemma 4 permits \(k_{n+1}\) to be chosen sufficiently late that every entry of \(N_{n}\) and every coordinate of \(v_{n+1}\) is as large as any prescribed finite bound. Telescoping does not change the scaled dimension-group direct limit or its normalized state inverse limit.
+
+\section{Inductive choice of the coordinate matrices}\hypertarget{inductive-choice-of-the-coordinate-matrices}{}\label{inductive-choice-of-the-coordinate-matrices}
+
+Begin with any retained stage \(k_{1}\) and put \(u_{1}\)=\(v_{1}\)=\(w_{k_{1}}\). The affine profile \(f_{1}\) has value \(u_{1}\)(i)/\(v_{1}\)(i)=1 at each vertex, hence is constant one. Set
+
+\[\delta_1=(1-\max_\Delta\theta)/2>0,
+\qquad\delta_{n+1}=\delta_n/8.\]
+
+Inductively assume that \(u_{n}\) is a positive integer vector at stage \(k_{n}\) and the affine function \(f_{n}\) represented by \(u_{n}\)(i)/\(v_{n}\)(i) satisfies
+
+\[f_n|_\Delta-\theta\ge\delta_n.\]
+
+For n≥2 we will have the stronger bound
+
+\[\delta_n\le f_n|_\Delta-\theta\le2\delta_n.
+\tag{R1}\]
+
+Before choosing the next stage, choose a finite 1/n-net \(F_{n,i}\) in each current seed product \(X^{u_{n}(i)}\), using the maximum product metric. Let \(L_{n}\)≥1 exceed every cardinality \textbar \(F_{n,i}\)\textbar. These are mandatory evaluation copies; additional copies are permitted.
+
+By Lemma 1, choose a later-stage affine function g with
+
+\[\|g|_\Delta-(\theta+\tfrac32\delta_{n+1})\|_\infty
+ <\delta_{n+1}/8.\]
+
+Consequently g\textgreater m on Δ, and
+
+\[f_n-g\ge\delta_n-\tfrac{13}{8}\delta_{n+1}
+ =\tfrac{51}{64}\delta_n>\delta_n/2\]
+
+on Δ. By Lemma 2, after moving to a sufficiently late finite stage \(k_{n+1}\), all finite-stage vertices satisfy
+
+\[g_j>m/2,\qquad (f_n)_{k_{n+1},j}-g_j>\delta_n/3.
+\tag{R2}\]
+
+Moving further retains these strict inequalities, since the state transitions are affine and positive. All choices of \(k_{n+1}\) below can therefore be imposed after these inequalities have first been obtained.
+
+For n≥2 impose the additional finite-stage bound
+
+\[(f_n)_{k_{n+1},j}-g_j<3\delta_n
+\quad\text{for every target vertex }j.
+\tag{R2a}\]
+
+This is possible by Lemma 2: on Δ, (R1) gives f\textsubscript{\ensuremath{n}}−θ≤\(2δ_{n}\) and the chosen g satisfies g\textgreater θ. Applying that lemma to 3δ\textsubscript{\ensuremath{n}}−(f\textsubscript{\ensuremath{n}}−g) gives (R2a) after further telescoping.
+
+By Lemma 4 choose \(k_{n+1}\) still later so that the actual total incidence N=\(N_{n}\)=\(B_{k_{n},k_{n+1}}\) has N(j,i)≥\(2L_{n}\) for every i,j, and, with \(v_{n+1}\)=\(Nv_{n}\),
+
+\[\frac{L_n\sum_i u_n(i)}{\min_jv_{n+1}(j)}
+ <\min\{m/4,\delta_n/6\},
+\qquad
+\frac{\max_i u_n(i)}{\min_jv_{n+1}(j)}<\min\{\delta_{n+1}/8,m/4\}.
+\tag{R3}\]
+
+This is possible because \(\operatorname{min}_{j}\) \(v_{n+1}\)(j) and every incidence entry tend to infinity under further telescoping by Lemma 4. The finitely many quantities in the numerators were fixed at stage n before this choice. The pullback of \(f_{n}\) to the jth target vertex is
+
+\[(f_n)_{k_{n+1},j}=\frac{\sum_iN(j,i)u_n(i)}{v_{n+1}(j)}.\]
+
+Take \(T_{j}\)=\(g_j v_{n+1}\)(j). Inequalities (R2)--(R3) put \(T_{j}\) strictly between the lower and upper endpoints required in Lemma 3. Apply that lemma independently to each row. We obtain an integer matrix \(M_{n}\) with
+
+\[L_n\le M_n(j,i)\le N_n(j,i)-L_n,
+\qquad u_{n+1}=M_nu_n,\]
+
+and normalized profile \(f_{n+1}\)(j)=\(u_{n+1}\)(j)/\(v_{n+1}\)(j) satisfying
+
+\[0\le g_j-f_{n+1}(j)<\delta_{n+1}/8.\]
+
+The same estimate holds after pullback to Δ. Combined with the approximation of g, it yields
+
+\[\tfrac54\delta_{n+1}
+ <f_{n+1}|_\Delta-\theta
+ <\tfrac{13}{8}\delta_{n+1}.\]
+
+In particular (R1) holds at the next stage. Moreover \(M_{n}\)≤\(N_{n}\) gives the exact monotonicity
+
+\[f_{n+1}\le (f_n)_{k_{n+1}}\]
+
+already on the whole next finite simplex. Hence the profiles decrease and converge uniformly on Δ to θ. No assertion of eventual equality of coordinate vectors is used.
+
+\section{Direct control of every finite-stage tail}\hypertarget{direct-control-of-every-finite-stage-tail}{}\label{direct-control-of-every-finite-stage-tail}
+
+The strengthened rounding bound and \(g_{j}\)\textgreater m/2 give \(f_{n}\)(j)\textgreater m/4 at every vertex of every stage n≥2, while \(f_{1}\)=1 also satisfies this inequality. From (R2a), for n≥2 the one-step finite-stage drop obeys
+
+\[0\le (f_n)_{k_{n+1},j}-f_{n+1}(j)
+ <3\delta_n+\delta_{n+1}/8
+ =\frac{193}{64}\delta_n.
+\tag{R4}\]
+
+Pullback of an affine function along a state transition is a contraction for the finite-simplex sup norm. Telescoping (R4) therefore shows, at every vertex of every later retained stage l\textgreater n≥2,
+
+\[0\le (f_n)_{k_l,j}-f_l(j)
+ <\frac{193}{64}\sum_{r=n}^{l-1}\delta_r
+ \le\frac{193}{56}\delta_n.
+\tag{R5}\]
+
+Let \(N_{n,l}=N_{l-1}\cdots N_n\) and \(M_{n,l}=M_{l-1}\cdots M_n\).~The actual point-evaluation multiplicity matrix of the composite is \(E_{n,l}\)=\(N_{n,l}\)−\(M_{n,l}\); all compositions involving at least one evaluation are again evaluations. In these conventions
+
+\[(f_n)_{k_l,j}-f_l(j)
+ =\frac{(E_{n,l}u_n)_j}{v_l(j)}.\]
+
+Since \(u_{n}\)≥(m/4)\(v_{n}\) coordinatewise and \(E_{n,l}\) has nonnegative entries, (R5) gives
+
+\[\sup_{l>n}\max_j
+ \frac{(E_{n,l}v_n)_j}{(N_{n,l}v_n)_j}
+ \le\frac4m\frac{193}{56}\delta_n
+ \longrightarrow0.
+\tag{R6}\]
+
+This is exactly the source's condition (2.6). The proof does not identify the norm of a finite-stage affine vector with the norm of its pullback to the inverse limit. Bounds (R4)--(R6) establish the stronger finite-vertex statement independently.
+
+\section{The C*-algebra and simplicity}\hypertarget{the-c-algebra-and-simplicity}{}\label{the-c-algebra-and-simplicity}
+
+Define
+
+\[A_n=\bigoplus_{i=1}^{s_{k_n}}
+ M_{v_n(i)}\bigl(C(X^{u_n(i)})\bigr).\]
+
+In each target j, partition its \(u_{n+1}\)(j) seed coordinates into \(M_{n}\)(j,i) groups of size \(u_{n}\)(i) for each source i. Use the associated coordinate projections for these diagonal summands. Add \(E_{n}\)(j,i)=\(N_{n}\)(j,i)-\(M_{n}\)(j,i) point-evaluation summands from source i to target j. The total matrix size is exactly \(\sum_iN_n\)(j,i)\(v_{n}\)(i)=\(v_{n+1}\)(j), so the maps are unital. The coordinate partition exists because \(u_{n+1}\)=\(M_n u_n\).~The source's possible partition-system dependence is immaterial: these are genuine chosen partitions, and no canonical partition is assumed.
+
+Since \(E_{n}\)(j,i)≥\(L_{n}\)≥\textbar \(F_{n,i}\)\textbar, choose the evaluation points to include \(F_{n,i}\) for every i,j and enlarge to exactly \(E_{n}\)(j,i) distinct points. Each positive-dimensional cube product has infinitely many points, so this matches the source's literal finite-set convention; repeated evaluation points are not required. Since \(M_{n}\)(j,i)≥1, every retained connecting map contains coordinate copies of every earlier source in every later target. Those coordinate projections are onto and are 1-Lipschitz for the maximum product metric.
+
+For simplicity, fix a stage k and a nonzero positive element a in one of its summands. There is a point where a has positive norm and therefore an open ball U on which a is nonzero. At every later stage n, the image of a in each source summand contains a coordinate pullback of a along a surjective coordinate projection. The image of the 1/n-net \(F_{n,i}\) under that projection is a 1/n-net in the earlier spectrum. For n sufficiently large, one such point lies in U. The next connecting map includes this nonzero matrix as a constant evaluation block in every target summand. Consequently the image of a generates each target summand as an ideal, and its image is full from that stage onward. The standard inductive-limit simplicity criterion proves that A=lim \(A_{n}\) is simple. Each map is injective because coordinate copies are present.
+
+The compact cube is contractible, so K0(\(A_{n}\))=\(Z^{s_{k_{n}}}\) with its usual positive cone and unit \(v_{n}\), K1(\(A_{n}\))=0, and the K0 connecting maps are exactly \(N_{n}\).~The total incidence system is exactly a telescope of the chosen AF system, so (K0(A),K0(A)\ensuremath{^{+}},{[}\(1_{A}\){]}) is the prescribed (G,\(G^{+}\),u), and \(S_{u}\)(K0(A)) is Δ. The actual finite-stage comparison profile is (d/2)\(f_{n}\).~It converges uniformly to ρ, which is strictly positive. This verifies precisely Elliott--Niu condition (2.2). Their Theorem 3.1 identifies this limit with r∞\ensuremath{^{(0)}}(A). This proves Theorem RG conditional only on the explicitly cited classical AF range theorem and Elliott--Niu comparison theorem. The previously stated Corollary R follows as explained there. ∎
+
+\section{Exact range and uniqueness with the same fixed seed}\hypertarget{exact-range-and-uniqueness-with-the-same-fixed-seed}{}\label{exact-range-and-uniqueness-with-the-same-fixed-seed}
+
+Theorem RG prescribes the full scaled ordered K0 group and the continuous strictly positive comparison function simultaneously. Elliott--Niu Theorem 4.3 supplies uniqueness up to isomorphism within their fixed-seed rapid-growth AF--Villadsen class. The following paragraph checks necessity of the group condition, rather than leaving it as an unexplained restriction on the existence theorem.
+
+\textbf{Proposition (necessary invariant conditions).} A simple unital AF--Villadsen algebra with fixed cube seed of dimension d and the source's positive uniform comparison hypothesis has a non-elementary countable simple scaled dimension group, K1=0, and continuous affine comparison function 0\textless ρ\textless d/2.
+
+\textbf{Proof.} The K0 diagram is the unital AF dimension-group diagram with total incidence matrices \(N_{n}\), so it is a countable scaled dimension group; K1=0 because every cube-product stage has trivial K1. Simplicity of the AH limit makes this dimension group simple. Explicitly, a nonzero positive dimension-group class is represented by a nonzero projection p in the constant matrix part of a matrix amplification \(M_{r}\)(\(A_{n}\)) of a stage. Its image in \(M_{r}\)(A) is nonzero, since vanishing of its constant projection image in the AH system and in the total AF system is the same condition. Since p is full in \(M_{r}\)(A), approximate \(1_{M_{r}(A)}\) by finite sums xpy and move the approximations to a sufficiently late amplified stage, also moving further until the stage norm approximates the limit norm to less than one. The image of p must then be nonzero in every amplified target block. Its constant rank vector is therefore strictly positive in every late AF summand. Since there are finitely many target blocks, some integer multiple of that rank vector dominates the unit vector. Thus {[}\(1_{A}\){]}≤N{[}p{]} for some N, proving that its K0 class is an order unit.
+
+Suppose the scaled group were (Z,\(Z_{+}\),k). The associated total AF limit would be \(M_{k}\) by AF classification. At every AH stage \(A_{n}\), the induced unital representation of its constant finite-dimensional subalgebra into \(M_{k}\) extends to a unital representation \(A_{n}\)→\(M_{k}\) by choosing point evaluations in each homogeneous summand with the same multiplicities. Thus \(\operatorname{Hom}_{1}\)(\(A_{n}\),\(M_{k}\)) is nonempty at every stage. Each such space is point-norm compact: it is a closed subset of the product of compact bounded sets in the finite-dimensional target, with linearity, multiplication, involution and the unit condition closed. For any finite collection of compatibility requirements one can choose a representation at the latest stage and restrict it. Compactness therefore produces a compatible family, hence a unital representation A→\(M_{k}\). Simplicity makes it injective, so A is finite-dimensional. This contradicts its strictly positive comparison radius, supplied by the source's comparison theorem. Hence the dimension group is non-elementary.
+
+Continuity and positivity are the defining source hypothesis (2.2). The strict upper bound ρ\textless d/2 is recorded immediately following Elliott--Niu Lemma 2.5. Since the state space is compact and ρ continuous, this is equivalent to maxρ\textless d/2. ∎
+
+Therefore, for a fixed cube {[}0,1{]}\ensuremath{^{d}}, the invariant range of the stated simple rapid-growth source class is exactly the non-elementary countable simple scaled dimension groups together with continuous affine functions ρ satisfying 0\textless ρ\textless d/2, up to ordered scaled group isomorphisms carrying the function by the induced state-space homeomorphism. Theorem RG gives existence and the cited theorem gives uniqueness. The new necessity argument uses only the group's AF interpretation, simplicity and the established positive-radius conclusion.
+
+This does not say that every simple algebra having this invariant belongs to the source class. It is a range-and-classification statement inside that specified class, and the uniqueness theorem remains Elliott--Niu's. In particular, it does not classify arbitrary non-Z-stable simple nuclear algebras.
+
+\section{Explicit finite-simplex moduli and equal-radius families}\hypertarget{explicit-finite-simplex-moduli-and-equal-radius-families}{}\label{explicit-finite-simplex-moduli-and-equal-radius-families}
+
+For k≥1 consider the countable scaled dimension group
+
+\[G_k=\mathbb Q^k,\qquad
+G_k^+=\{0\}\cup\{(x_1,\ldots,x_k):x_i>0\text{ for every }i\},
+\qquad u=(1,\ldots,1).\]
+
+It is simple and has Riesz interpolation. For interpolation, if a lower and upper endpoint agree, that common endpoint works. Otherwise all required lower-to-upper inequalities are coordinatewise strict, and one can choose rational coordinates strictly between the largest lower and smallest upper coordinate. Its state simplex is the standard (k−1)-simplex: each state is a convex combination of coordinate evaluations.
+
+Every order-unit automorphism of \(G_{k}\) is a coordinate permutation. Indeed a group automorphism is Q-linear, hence extends to a real linear automorphism of \(R^{k}\). Preservation of the strict positive cone and its inverse implies preservation of the closed positive orthant. Such an automorphism permutes its extreme rays and is a permutation times a positive diagonal matrix. Preservation of u forces every diagonal entry to equal one.
+
+Therefore, for a fixed cube dimension d, Theorem RG and the source classification realize a family of algebras whose complete invariant parameters are exactly the unordered k-tuples
+
+\[\{a_1,\ldots,a_k\}\in\operatorname{Sym}^k((0,d/2)),
+\qquad
+\rho(t_1,\ldots,t_k)=\sum_i a_i t_i.\]
+
+Within this family two algebras are isomorphic if and only if their multisets of parameters coincide. Their scaled ordered K0 groups are all \(G_{k}\), their K1 groups are zero, and their comparison radii are \(\operatorname{max}_{i}\) \(a_{i}\).
+
+In particular, fix r\textgreater0, choose d\textgreater2r and k=2, and let 0\textless s\textless r. There are continuum many pairwise nonisomorphic algebras \(A_{s}\) with the same scaled ordered K0 group \(G_{2}\), the same K1=0, and the same radius rc(\(A_{s}\))=r, whose comparison functions have endpoint values \{s,r\}. Scaled Cu distinguishes them. This statement does not assert that their full Elliott invariants coincide or that their unscaled Cu semigroups are pairwise nonisomorphic; those are different assertions.
+
+\section{Consequences and limits}\hypertarget{consequences-and-limits}{}\label{consequences-and-limits}
+
+The constructed A is separable, unital, nuclear and satisfies the UCT because it is an AH inductive limit. It is stably finite because simplicity and a tracial state give faithful traces. More precisely,
+
+\[\operatorname{rc}(A)=\max_{\tau\in\Delta}\rho(\tau)>0.\]
+
+This follows from Elliott--Niu Corollary 3.6 with p=1, or directly from the optimality and comparison statements in Theorem 3.1. The restriction map T(A)→\(S_{u}\)(K0(A)) is onto here: for a fixed compatible sequence of ordered-K0 states, at any last finite stage choose arbitrary probability measures on each summand spectrum with the prescribed weights, pull the trace backward, and use compactness to obtain a compatible infinite trace family with those weights. Therefore taking the supremum over actual traces gives the maximum over Δ. Positive radius implies failure of Z-stability. For fixed d, every continuous strictly positive affine ρ with max ρ\textless d/2 is obtained. Varying d removes that harmless upper bound.
+
+It does not classify arbitrary seeds or solve the cases of discontinuous comparison functions or functions that vanish at some traces. It also does not identify the actual trace simplex T(A) with Δ: Δ is \(S_{u}\)(K0(A)), as required by the source's range question.
+
+The distinction between T(A) and \(S_{u}\)(K0(A)) is essential. The final construction preserves the whole chosen scaled ordered K0 group by using only telescoping. An isomorphism class of Δ together with ρ is not asserted to classify A without the full ordered K0 invariant.
+
+\section{References}\hypertarget{references}{}\label{references}
+
+Elliott--Niu, arXiv:2510.13695v2: Section 2.1--2.2, condition (2.2), Remark 2.4, Theorem 3.1, Theorem 4.3. Direct primary text: https://arxiv.org/html/2510.13695v2 .
+
+The AF trace-simplex range input is Blackadar, \emph{Traces on simple AF \(C^*\)-algebras}, Journal of Functional Analysis \textbf{38} (1980), 156--168, \href{https://doi.org/10.1016/0022-1236(80)90062-2}{doi:10.1016/0022-1236(80)90062-2}. The scaled dimension-group realization used in Theorem~RG is the classical Elliott--Effros--Handelman--Shen range theorem; see Blackadar, \emph{K-Theory for Operator Algebras}, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{Sections~7.3--7.4, especially Theorems~7.4.1 and~7.4.3}. All subsequent matrix choices, approximation, rounding, simplicity and preservation arguments are given above.
+
+\section*{AI assistance}
+The research and mathematical exposition were developed with AI assistance.
+Responsibility for the eventual author byline and release rests with the owner.
+Literature attributions distinguish the construction proved here from the classification and range inputs it uses.
+\end{document}

@@ -1,0 +1,625 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A simple stably finite C*-algebra with noncancellative projections},pdfsubject={An affirmative solution to weak-cancellation Question 16.5 of Gardella and Perera},pdfcreator={LaTeX}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\drr}{\operatorname{drr}}
+\newcommand{\rc}{\operatorname{rc}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\thetaB}[1]{\theta^{#1}}
+\newcommand{\mvn}{\sim_{\mathrm{MvN}}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{2em}
+\title[Noncancellation in a simple stably finite algebra]{A simple stably finite $C^*$-algebra\texorpdfstring{\\}{} with noncancellative projections}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\begin{abstract}
+We construct a separable, nuclear, simple, unital, stably finite approximately homogeneous $C^*$-algebra $A$ and projections $p,q,s\in A$ such that
+\[
+ [p]+[s]=[q]+[s]=[1_A]\quad\text{in }\Cu(A),
+ \qquad [p]\not\leq[q].
+\]
+Consequently $\Cu(A)$ fails weak cancellation. In fact, the Murray--von Neumann semigroup $V(A)$ is already noncancellative. The construction uses endomorphism algebras of vector bundles over $S^5$ times products of complex projective spaces. Point-evaluation summands are tensored with hyperplane line bundles. A clutching argument and an integral parity consequence of Bott periodicity show that a fixed obstruction to cancellation survives all connecting maps. We prove the topological obstruction, simplicity, stable finiteness, and persistence of projection inequivalence explicitly. We also compute the stable rank, dimension--rank ratio, and radius of comparison:
+\[
+ \sr(A)=2,\qquad \drr(A)=\frac43,\qquad \rc(A)=\frac23.
+\]
+An explicit relation $4a\leq3b$ with $a\nleq b$ shows that the Cuntz semigroup is not almost unperforated.
+\end{abstract}
+\maketitle
+
+\section{The result and the cancellation relation}
+
+A positively ordered Cuntz semigroup has \emph{weak cancellation} if
+\begin{equation}\hypertarget{eq:weak}{}\label{eq:weak}
+ x+z\ll y+z \quad\Longrightarrow\quad x\ll y.
+\end{equation}
+Here $\ll$ is the way-below relation. A projection defines a compact element of the Cuntz semigroup: $[e]\ll[e]$. The question whether weak cancellation can fail for a simple, unital, stably finite $C^*$-algebra is Question 16.5 of Gardella--Perera [GP, p.~206]. We give an affirmative answer.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There is a separable, nuclear, simple, unital, stably finite AH algebra $A$ with projections $p,q,s\in A$ such that
+\begin{equation}\hypertarget{eq:mainv}{}\label{eq:mainv}
+ [p]+[s]=[1_A]=[q]+[s]\quad\text{in }V(A),
+ \qquad p\not\mvn q.
+\end{equation}
+Moreover, in $\Cu(A)$ one has
+\begin{equation}\hypertarget{eq:maincu}{}\label{eq:maincu}
+ [p]+[s]\ll[q]+[s],\qquad [p]\not\leq[q].
+\end{equation}
+In particular, $\Cu(A)$ does not have weak cancellation.
+The same algebra satisfies $\sr(A)=2$, $\drr(A)=4/3$, and $\rc(A)=2/3$.
+\end{theorem}
+
+The proof begins with a vector-bundle obstruction. It is essential to preserve an \emph{unstable} distinction: the two bundles used below become isomorphic after adjoining a trivial line. Their ordinary stable $K$-classes therefore agree. The obstruction is detected by clutching a hypothetical isomorphism to produce a bundle with an impossible top Chern number.
+
+The same finite bundle obstruction and a related parity argument appear in the posted manuscript [S, Lemmas 2--3], where they are applied to a question about $K_1$-injectivity. We give a complete sphere-clutching proof of the obstruction here and use it in an inductive system with different ambient bundles to obtain noncancellation of projections. The proof below does not require the $K_1$-injectivity conclusions of that manuscript.
+
+Throughout, $\theta^r$ denotes a trivial complex vector bundle of rank $r$. All bundle direct sums, tensor products, and isomorphisms are complex. A pullback is suppressed when its base is unambiguous. The only topological inputs are the standard computations of the $K$-theory of spheres and projective spaces, the Chern character, and the identification of the top Chern class with the Euler class. Precise references for the $K$-theory computations are [H, Proposition 2.24, Theorem 2.25, and Proposition 4.3].
+
+\section{An integral parity obstruction}
+
+Let
+\begin{equation}\hypertarget{eq:Y}{}\label{eq:Y}
+ Y=\prod_{j=1}^{\ell}\CP^{d_j},\qquad
+ m=\sum_{j=1}^{\ell}d_j,
+\end{equation}
+where the $d_j$ are positive integers. The empty product is permitted; then $Y$ is a point and $m=0$. Integral cohomology of $Y$ is torsion-free, is concentrated in even degrees, and vanishes above degree $2m$.
+
+Choose a generator $u\in H^6(S^6;\Z)$. Bott periodicity, with the usual Chern-character normalization, gives a class
+\begin{equation}\hypertarget{eq:bott}{}\label{eq:bott}
+ b\in\widetilde K^0(S^6),\qquad \ch(b)=u.
+\end{equation}
+The normalization in \eqref{eq:bott} is integral: [H, Proposition 4.3] states that the image of the reduced Chern character of an even-dimensional sphere is precisely its integral top cohomology.
+
+The projective-space computation and the $K$-theoretic Leray--Hirsch theorem imply that $K^0(Y)$ is additively generated over $\Z$ by classes of line bundles. More explicitly, products of powers of the line bundles pulled back from the projective factors give an integral basis. The same computation over $S^6$ gives
+\begin{equation}\hypertarget{eq:kdecomp}{}\label{eq:kdecomp}
+ K^0(S^6\times Y)
+ =\pr_Y^*K^0(Y)\oplus b\,\pr_Y^*K^0(Y).
+\end{equation}
+Restriction to a slice $\{*\}\times Y$ is projection onto the first summand.
+
+\begin{lemma}[Parity of mixed Chern classes]\hypertarget{lem:parity}{}\label{lem:parity}
+For every $w\in K^0(Y)$ there is an integral, inhomogeneous even cohomology class $P\in H^{\mathrm{even}}(Y;\Z)$ such that
+\begin{equation}\hypertarget{eq:paritytotal}{}\label{eq:paritytotal}
+ c(bw)=1+2uP.
+\end{equation}
+Consequently, if $W$ is a complex vector bundle of rank $m+3$ over $S^6\times Y$, then
+\begin{equation}\hypertarget{eq:evenchern}{}\label{eq:evenchern}
+ \big\langle c_{m+3}(W),[S^6\times Y]\big\rangle\in2\Z.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a virtual complex bundle $v$, the splitting principle gives the identity
+\begin{equation}\hypertarget{eq:logc}{}\label{eq:logc}
+ \log c(v)
+ =\sum_{k\geq1}(-1)^{k-1}(k-1)!\,\ch_k(v)
+ \quad\text{in rational cohomology}.
+\end{equation}
+Indeed, this is the identity $\log(1+t)=\sum_{k\geq1}(-1)^{k-1}t^k/k$ applied to the Chern roots. All series truncate in the cohomology of the finite-dimensional spaces under consideration.
+
+Let $L$ be a line bundle on $Y$ and put $t=c_1(L)$. Multiplicativity of the Chern character and \eqref{eq:bott} give
+\[
+ \ch(b[L])=ue^t,
+ \qquad
+ \ch_k(b[L])=
+ \begin{cases}
+ 0,&k<3,\\[2pt]
+ \displaystyle\frac{u\,t^{k-3}}{(k-3)!},&k\geq3.
+ \end{cases}
+\]
+Substituting into \eqref{eq:logc}, we obtain
+\begin{equation}\hypertarget{eq:evenformula}{}\label{eq:evenformula}
+ \log c(b[L])
+ =u\sum_{k\geq3}(-1)^{k-1}(k-1)(k-2)t^{k-3}.
+\end{equation}
+Every coefficient $(k-1)(k-2)$ is even. Also $u^2=0$, so exponentiation adds no higher powers of the right-hand side. Thus
+\[
+ c(b[L])
+ =1+u\sum_{k\geq3}(-1)^{k-1}(k-1)(k-2)t^{k-3}
+ =1+2uP_L
+\]
+for an integral polynomial $P_L$ in $t$. This equality, initially computed rationally, is an equality in integral cohomology: $H^*(S^6\times Y;\Z)$ is torsion-free, and the displayed right-hand side is integral.
+
+Write $w=\sum_\nu a_\nu[L_\nu]$ with integers $a_\nu$ and line bundles $L_\nu$ on $Y$. Total Chern classes are multiplicative for addition of virtual bundles. Using $u^2=0$, including for negative integral powers, gives
+\[
+ c(bw)=\prod_\nu(1+2uP_{L_\nu})^{a_\nu}
+ =1+2u\sum_\nu a_\nu P_{L_\nu}.
+\]
+This proves \eqref{eq:paritytotal}.
+
+For the last assertion, let $W_0$ be the restriction of $W$ to a slice $\{*\}\times Y$. By \eqref{eq:kdecomp},
+\[
+ [W]=[\pr_Y^*W_0]+bw
+\]
+for some $w\in K^0(Y)$. Therefore
+\[
+ c(W)=\pr_Y^*c(W_0)(1+2uP).
+\]
+There is no component of degree $2m+6$ pulled back from $Y$. Every component of that degree is consequently divisible by $2$, proving \eqref{eq:evenchern}.
+\end{proof}
+
+\section{Bundles whose noncancellation persists under twisting}
+
+Regard $S^5$ as the unit sphere in $\C^3$, and define the rank-two bundle
+\begin{equation}\hypertarget{eq:xi}{}\label{eq:xi}
+ \xi_z=\{v\in\C^3:\langle v,z\rangle=0\},\qquad z\in S^5.
+\end{equation}
+The line bundle spanned by $z$ is trivial, with nowhere-zero section $z\mapsto z$. Thus
+\begin{equation}\hypertarget{eq:stablexi}{}\label{eq:stablexi}
+ \xi\oplus\theta^1\cong\theta^3.
+\end{equation}
+Let $L_j$ be the pullback to $Y$ of the hyperplane bundle $\mathcal O(1)$ on $\CP^{d_j}$, and put
+\begin{equation}\hypertarget{eq:G}{}\label{eq:G}
+ G=\bigoplus_{j=1}^{\ell}L_j^{\oplus d_j}.
+\end{equation}
+The bundle $G$ has rank $m$.
+
+\begin{lemma}[Persistent bundle inequivalence]\hypertarget{lem:bundle}{}\label{lem:bundle}
+On $S^5\times Y$ one has
+\begin{equation}\hypertarget{eq:noniso}{}\label{eq:noniso}
+ \xi\oplus G\not\cong\theta^2\oplus G.
+\end{equation}
+Both sides become isomorphic after adjoining $\theta^1$.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows immediately from \eqref{eq:stablexi}. Suppose, for a contradiction, that an isomorphism in \eqref{eq:noniso} exists.
+
+Put $H=\theta^3\oplus G$ over $Y$ and pull it back to $S^5\times Y$. Let $e_3=(0,0,1)\in\C^3$. The orthogonal complement of the constant section $e_3$ in $H$ is $\theta^2\oplus G$, whereas the orthogonal complement of the section $z$ is $\xi\oplus G$. The assumed isomorphism, made unitary by polar decomposition, extends by $e_3\mapsto z$ to a unitary bundle automorphism
+\begin{equation}\hypertarget{eq:U}{}\label{eq:U}
+ U:H\longrightarrow H\quad\text{over }S^5\times Y,
+ \qquad U(z,y)e_3=z.
+\end{equation}
+One can take this automorphism smooth: an isomorphism of smooth bundles over a compact smooth manifold can be smoothly approximated while remaining invertible, and polar decomposition and the prescribed map between the two line summands preserve smoothness.
+
+Write $S^6=D^6_+\cup_{S^5}D^6_-$. Glue the pullbacks of $H$ over $D^6_+\times Y$ and $D^6_-\times Y$ by $U$, with the convention that the boundary vector on the positive hemisphere is $U$ times the boundary vector on the negative hemisphere. This produces a rank-$(m+3)$ complex bundle $W$ over $S^6\times Y$.
+
+There is an explicit section $t$ of $G$ with exactly one transverse zero. On $\CP^{d_j}$, with homogeneous coordinates $[z_0:\cdots:z_{d_j}]$, use the section
+\[
+ (z_1,\ldots,z_{d_j})\quad\text{of }\mathcal O(1)^{\oplus d_j}.
+\]
+It vanishes precisely at $[1:0:\cdots:0]$. In the affine chart $z_0\neq0$, with the usual trivialization, its derivative there is the identity on $\C^{d_j}$. Taking the direct sum over all factors gives $t$ with one transverse zero $y_0\in Y$, of positive complex index. For the empty product, this statement means the rank-zero section over the one-point space.
+
+Choose a smooth map $f:D^6\to\C^3$ which equals $x$ near $0$, equals $x/\norm{x}$ near the boundary, and has no zero away from $0$. Choose a smooth function $\rho:D^6\to[0,1]$ which equals $1$ near $0$ and $0$ near the boundary. On the positive hemisphere set
+\begin{equation}\hypertarget{eq:section}{}\label{eq:section}
+ \sigma_+(x,y)=\bigl(f(x),\rho(x)t(y)\bigr),
+\end{equation}
+and on the negative hemisphere set $\sigma_-(x,y)=e_3$. At a boundary point $z\in S^5$, these sections satisfy
+\[
+ \sigma_+(z,y)=z=U(z,y)e_3=U(z,y)\sigma_-(z,y).
+\]
+They therefore define a global section $\sigma$ of $W$. The sections are constant in the normal collar coordinate near the gluing boundary, so this construction is smooth there.
+
+The section is nowhere zero on the negative hemisphere. On the positive hemisphere its only zero is $(0,y_0)$. Near that point it is $(x,t(y))$, whose derivative is an isomorphism of the underlying oriented real vector spaces. The zero has index $1$ or $-1$, depending on the choice of orientation for the hemisphere. The Euler-class interpretation of the top Chern class therefore gives
+\begin{equation}\hypertarget{eq:oddchern}{}\label{eq:oddchern}
+ \big\langle c_{m+3}(W),[S^6\times Y]\big\rangle=\pm1.
+\end{equation}
+This contradicts Lemma~\ref{lem:parity}. Hence the assumed isomorphism does not exist.
+\end{proof}
+
+\begin{remark}
+The parity computation concerns the bundle $W$ obtained from a hypothetical isomorphism. It does not attempt to distinguish $\xi\oplus G$ and $\theta^2\oplus G$ by their own Chern classes; those classes agree. This is the reason the argument can detect a failure of cancellation between stably isomorphic bundles.
+\end{remark}
+
+\section{The inductive system}
+
+For $i\geq1$ define
+\begin{equation}\hypertarget{eq:ranks}{}\label{eq:ranks}
+ r_i=2^i,\qquad h_i=3\cdot2^{i-1},\qquad
+ X_i=S^5\times\prod_{j=1}^{i-1}\CP^{r_j}.
+\end{equation}
+In particular $X_1=S^5$. Write $\pi_i:X_{i+1}\to X_i$ for the coordinate projection, and for $j\geq i$ write $\pi_{i,j}:X_j\to X_i$ for the composite projection; $\pi_{i,i}$ is the identity. Let $L_i$ on $X_{i+1}$ be the pullback of $\mathcal O(1)$ from its new factor $\CP^{r_i}$. On later spaces the same symbol denotes its further pullback.
+
+We choose points $x_i\in X_i$ with the property
+\begin{equation}\hypertarget{eq:dense}{}\label{eq:dense}
+ \text{for every }n\geq1,\quad
+ \{\pi_{n,i}(x_i):i\geq n\}\text{ is dense in }X_n.
+\end{equation}
+Here is one explicit way to make the choice. The countable product
+\[
+ X_\infty=S^5\times\prod_{j=1}^{\infty}\CP^{r_j}
+\]
+is compact metrizable and has a countable dense set. Enumerate such a set in a sequence $(d_i)$ in which every chosen point occurs infinitely often, and take $x_i$ to be the projection of $d_i$ to $X_i$. Every tail of $(d_i)$ is dense, which proves \eqref{eq:dense}.
+
+Start with $H_1=\theta^3$ and define Hermitian vector bundles recursively by
+\begin{equation}\hypertarget{eq:H}{}\label{eq:H}
+ H_{i+1}=\pi_i^*H_i\oplus L_i^{\oplus h_i}.
+\end{equation}
+Then $\rank(H_i)=h_i$. Set
+\[
+ A_i=\Gamma(X_i,\End(H_i)).
+\]
+Fix a unitary identification $(H_i)_{x_i}\cong\C^{h_i}$. Relative to the decomposition in \eqref{eq:H}, define
+\begin{equation}\hypertarget{eq:connecting}{}\label{eq:connecting}
+ \phi_i(a)(x,\ell)
+ =a(x)\oplus\bigl(a(x_i)\otimes\id_{(L_i)_\ell}\bigr),
+ \qquad (x,\ell)\in X_i\times\CP^{r_i}.
+\end{equation}
+This is a well-defined unital $*$-homomorphism. Its first summand is pullback along the surjective map $\pi_i$, so $\phi_i$ is injective. Let
+\begin{equation}\hypertarget{eq:limit}{}\label{eq:limit}
+ A=\varinjlim(A_i,\phi_i).
+\end{equation}
+All canonical maps into $A$ are therefore injective and isometric.
+
+Each $A_i$ is a unital homogeneous $C^*$-algebra over a compact metrizable finite CW complex. Equivalently, $A_i$ is the corner determined by $H_i$ in a matrix algebra over $C(X_i)$. Thus $A$ is unital, separable, nuclear, and approximately homogeneous.
+
+\section{Simplicity and stable finiteness}
+
+\begin{proposition}\hypertarget{prop:simple}{}\label{prop:simple}
+The algebra $A$ in \eqref{eq:limit} is simple.
+\end{proposition}
+
+\begin{proof}
+Fix $n$ and a nonzero positive element $a\in A_n$. There is a nonempty open subset $O\subseteq X_n$ on which $a$ is nonzero. By \eqref{eq:dense}, choose $i\geq n$ with $\pi_{n,i}(x_i)\in O$.
+
+The composite $\phi_{n,i}=\phi_{i-1}\circ\cdots\circ\phi_n$ retains a coordinate-pullback block at every stage. Consequently $\phi_{n,i}(a)(x_i)$ has $a(\pi_{n,i}(x_i))$ as one of its blocks, and is nonzero. In the next connecting map, the point-evaluation block
+\[
+ \phi_{n,i}(a)(x_i)\otimes\id_{L_i}
+\]
+is nonzero at every point of $X_{i+1}$. Hence $\phi_{n,i+1}(a)$ is nonzero in every fibre of $\End(H_{i+1})$.
+
+Ideals in the section algebra of a full matrix bundle correspond to open subsets of its base, as follows directly from local matrix trivializations. A positive section nonzero in every fibre is therefore full. We have proved that every nonzero positive element of every stage becomes full at a later stage.
+
+To conclude, let $J$ be a nonzero proper ideal of $A$, and let $\rho:A\to A/J$ be the quotient map. If the restriction of $\rho$ to each embedded $A_n$ were injective, it would be isometric on each $A_n$, hence on their dense union and on $A$. This would imply $J=0$. Thus some $A_n$ meets $J$ nontrivially, and that intersection contains a nonzero positive $a$. Its later full image lies in $J$, so $1_A\in J$, a contradiction.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:finite}{}\label{prop:finite}
+The algebra $A$ has a faithful tracial state and is stably finite.
+\end{proposition}
+
+\begin{proof}
+We construct compatible traces explicitly. Let $\tr_{h_i}$ denote the normalized matrix trace on each fibre of $\End(H_i)$, and set
+\begin{equation}\hypertarget{eq:trace}{}\label{eq:trace}
+ \tau_i(a)
+ =\sum_{j=i}^{\infty}2^{-(j-i+1)}
+ \tr_{h_i}\bigl(a(\pi_{i,j}(x_j))\bigr).
+\end{equation}
+This is a tracial state, since its positive coefficients sum to $1$. The two blocks in \eqref{eq:connecting} have the same dimension $h_i$, so
+\begin{equation}\hypertarget{eq:traceblocks}{}\label{eq:traceblocks}
+ \tr_{h_{i+1}}(\phi_i(a)(x,\ell))
+ =\frac12\tr_{h_i}(a(x))
+  +\frac12\tr_{h_i}(a(x_i)).
+\end{equation}
+Substitution in \eqref{eq:trace} gives $\tau_{i+1}\circ\phi_i=\tau_i$. The $j=i$ term has coefficient $1/2$, and all terms with $j>i$ come from the first term of \eqref{eq:traceblocks}. Thus the $\tau_i$ define a tracial state $\tau$ on $A$.
+
+The null ideal $\{a\in A:\tau(a^*a)=0\}$ of a tracial state is a closed two-sided ideal. Simplicity and $\tau(1)=1$ imply that this ideal is zero; hence $\tau$ is faithful. The matrix extension $\tau\otimes\Tr_k$ is faithful on every $M_k(A)$. If $v\in M_k(A)$ satisfies $v^*v=1$, then
+\[
+ (\tau\otimes\Tr_k)(1-vv^*)
+ =(\tau\otimes\Tr_k)(1-v^*v)=0.
+\]
+Faithfulness gives $vv^*=1$. Therefore every $M_k(A)$ is finite, as required.
+\end{proof}
+
+\section{The projections and their persistence in the limit}
+
+In $A_1=C(S^5,M_3)$ put
+\begin{equation}\hypertarget{eq:initialproj}{}\label{eq:initialproj}
+ p_1(z)=1_3-zz^*,\qquad
+ q_1=\operatorname{diag}(1,1,0),\qquad
+ s_1=\operatorname{diag}(0,0,1).
+\end{equation}
+The range bundles of $p_1$ and $q_1$ are $\xi$ and $\theta^2$, respectively. The continuous partial isometry $v(z)=ze_3^*$ satisfies
+\[
+ v(z)^*v(z)=s_1,\qquad v(z)v(z)^*=1_3-p_1(z).
+\]
+Since $q_1+s_1=1_3$, it follows that
+\begin{equation}\hypertarget{eq:initialV}{}\label{eq:initialV}
+ [p_1]+[s_1]=[1_{A_1}]=[q_1]+[s_1]
+ \quad\text{in }V(A_1).
+\end{equation}
+The first equality is an equality of projection classes under direct sum; it does not assert that $p_1$ and $s_1$ are orthogonal.
+
+Let $p_i,q_i,s_i$ be the images of these projections in $A_i$, and let $p,q,s$ be their images in $A$. Equality \eqref{eq:initialV} persists under every connecting map and proves the equalities in \eqref{eq:mainv}.
+
+The ranks of $p_i$ and $q_i$ are both $r_i=2^i$, since each connecting map doubles them. More precisely, let
+\begin{equation}\hypertarget{eq:Gi}{}\label{eq:Gi}
+ Y_i=\prod_{j=1}^{i-1}\CP^{r_j},\qquad
+ G_i=\bigoplus_{j=1}^{i-1}L_j^{\oplus r_j}.
+\end{equation}
+The range bundles $E_i$ of $p_i$ and $F_i$ of $q_i$ satisfy
+\begin{equation}\hypertarget{eq:EFi}{}\label{eq:EFi}
+ E_i\cong\xi\oplus G_i,\qquad
+ F_i\cong\theta^2\oplus G_i
+ \quad\text{over }X_i=S^5\times Y_i.
+\end{equation}
+This follows by induction: a point-evaluation block of a rank-$r_i$ projection contributes $r_i$ copies of the new line bundle $L_i$, regardless of the particular fibre subspace at $x_i$.
+
+The exponents in \eqref{eq:Gi} agree with the dimensions of the corresponding projective factors. In particular,
+\[
+ \rank(G_i)=\sum_{j=1}^{i-1}2^j=2^i-2
+ =\dim_{\C}(Y_i).
+\]
+Lemma~\ref{lem:bundle}, applied with $d_j=r_j$, gives $E_i\not\cong F_i$ for every $i$. A Murray--von Neumann equivalence of projections in a matrix algebra over $A_i$ is an isomorphism between their range bundles in a direct sum of copies of $H_i$. Hence
+\begin{equation}\hypertarget{eq:stageineq}{}\label{eq:stageineq}
+ p_i\not\mvn q_i
+ \quad\text{even after matrix stabilization, for every }i.
+\end{equation}
+
+\begin{lemma}\hypertarget{lem:lift}{}\label{lem:lift}
+The limit projections satisfy $p\not\mvn q$.
+\end{lemma}
+
+\begin{proof}
+Suppose a partial isometry $v$ implements an equivalence. One may take $v\in A$: if an implementing partial isometry is initially in a stabilization, compression by $q\otimes e_{11}$ and $p\otimes e_{11}$ places it in the corresponding copy of $qAp$. Thus $v^*v=p$ and $vv^*=q$.
+
+Approximate $v$ sufficiently closely by the image of an element $w\in A_j$. Set $b=q_jwp_j$. After mapping to $A$, the element $b$ is as close to $v$ as desired. Injectivity and isometry of the stage maps imply, already in $A_j$, that
+\[
+ \norm{b^*b-p_j}<1,\qquad \norm{bb^*-q_j}<1.
+\]
+The elements $b^*b$ and $bb^*$ are therefore invertible in the unital corners $p_jA_jp_j$ and $q_jA_jq_j$. Functional calculus gives
+\[
+ u=b(b^*b)^{-1/2},\qquad u^*u=p_j,\qquad uu^*=q_j.
+\]
+This contradicts \eqref{eq:stageineq}.
+\end{proof}
+
+\section{Failure of weak cancellation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The structural properties of $A$ were proved in Sections 4 and 5. The equality of projection classes in \eqref{eq:mainv} follows from \eqref{eq:initialV}, and Lemma~\ref{lem:lift} proves their inequivalence.
+
+We check that this inequivalence also obstructs Cuntz comparison. Let $\tau$ be the faithful trace from Proposition~\ref{prop:finite}. Equality \eqref{eq:mainv} gives $\tau(p)=\tau(q)$; equivalently, \eqref{eq:trace} and the ranks give
+\[
+ \tau(p)=\tau(q)=\frac23,\qquad\tau(s)=\frac13.
+\]
+Suppose $[p]\leq[q]$ in $\Cu(A)$. Cuntz subequivalence of projections yields a partial isometry $w$ with
+\begin{equation}\hypertarget{eq:sub}{}\label{eq:sub}
+ w^*w=p,\qquad ww^*\leq q.
+\end{equation}
+For completeness, one obtains \eqref{eq:sub} directly from the definition: choose $a$ with $\norm{p-aqa^*}<1$, compress to $p$, and put $b=q a^*p$. Then $b^*b$ is invertible in the $p$-corner, and $w=b(b^*b)^{-1/2}$ has the required properties. If the comparison is expressed in $A\otimes\K$, the same argument applies there, and its compressed partial isometry lies in the indicated corners.
+
+By traciality and faithfulness,
+\[
+ \tau(q-ww^*)=\tau(q)-\tau(p)=0
+ \quad\Longrightarrow\quad ww^*=q.
+\]
+Thus $p\mvn q$, contrary to Lemma~\ref{lem:lift}. We have proved $[p]\not\leq[q]$.
+
+Finally, a projection class is compact in $\Cu(A)$. This follows, for example, from the standard cutdown relation $[(a-\varepsilon)_+]\ll[a]$, since $(e-\varepsilon)_+$ is Cuntz equivalent to a projection $e$ whenever $0<\varepsilon<1$; see [GP, Section 4]. Set
+\[
+ x=[p],\qquad y=[q],\qquad z=[s].
+\]
+Then
+\[
+ x+z=[1_A]=y+z,\qquad [1_A]\ll[1_A],
+\]
+so $x+z\ll y+z$, while $x\not\leq y$ and hence $x\not\ll y$. This is an explicit failure of \eqref{eq:weak}.
+\end{proof}
+
+\begin{remark}
+The construction uses twisted point evaluations for both required purposes. Their evaluations at a tail-dense family of points force simplicity. Their hyperplane-line factors preserve the vector-bundle obstruction through Lemma~\ref{lem:bundle}. Untwisted point evaluations would supply trivial summands and would erase the initial distinction in \eqref{eq:stablexi}. No assertion that high stable rank alone implies noncancellation is used.
+\end{remark}
+
+\section{Exact dimension and comparison invariants}\hypertarget{sec:exact-invariants}{}\label{sec:exact-invariants}
+
+The construction also allows exact quantitative calculations. The radius
+of comparison is normalized at the unit: $\rc(B)$ is the infimum of the
+numbers $r\geq0$ such that
+\[
+ d_\tau(a)+r<d_\tau(b)\quad\text{for every normalized $2$-quasitrace $\tau$}
+ \quad\Longrightarrow\quad a\precsim b
+\]
+for positive elements in matrix algebras over $B$. In the present nuclear
+algebras all the quasitraces are traces. The dimension--rank ratio
+$\drr(B)$ is the infimum, over AH decompositions of $B$, of the limiting
+upper bounds of the ratios of base dimensions to the ranks of the
+homogeneous units; see [T1, Definition~2.1].
+
+\begin{proposition}\hypertarget{prop:stable-rank-drr}{}\label{prop:stable-rank-drr}
+The algebra constructed above has
+\[
+ \sr(A)=2,\qquad \drr(A)=\frac43.
+\]
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:ranks},
+\[
+ \dim X_i=5+2\sum_{l<i}2^l=2^{i+1}+1,
+ \qquad \rank H_i=h_i=3\cdot2^{i-1}.
+\]
+Nistor's stable-rank formula for a homogeneous algebra, reproduced in
+[T1, equation~(7)], gives
+\[
+ \sr(A_i)=
+ \left\lceil\frac{\lfloor\dim X_i/2\rfloor}{h_i}\right\rceil+1=2.
+\]
+Stable rank does not increase beyond a uniform bound under unital
+inductive limits. Hence $\sr(A)\leq2$. Stable rank one implies
+cancellation of projections, whereas \eqref{eq:mainv} gives
+noncancellation. Thus $\sr(A)=2$.
+
+The displayed decomposition gives
+\[
+ \drr(A)\leq\lim_i\frac{\dim X_i}{h_i}=\frac43.
+\]
+Every connected homogeneous stage has a unique normalized state on
+its ordered $K_0$-group, given by normalized fibre rank. Restricting
+states to the stages shows that $K_0(A)$ also has a unique normalized
+state; this observation is used in [T1, Proposition~3.7]. The
+projections $p,q$ have the same $K_0$-class and normalized rank $2/3$.
+By [T1, Theorem~3.10(i)], a unital AH algebra with a unique
+$K_0$-state and finite dimension--rank ratio has
+$\drr(A)/2$-cancellation. The definition uses the strict inequality
+$\tau(p)>\drr(A)/2$. If $\drr(A)<4/3$, that result would imply
+$p\mvn q$, a contradiction. This proves the reverse inequality.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:chern-comparison}{}\label{lem:chern-comparison}
+Fix $i\geq2$, set $d_i=2^i-2$ and $\delta_i=d_i-1$, and let
+\[
+ L=\bigotimes_{l<i}L_l\quad\text{over }X_i.
+\]
+There are projections $a_i,b_i$ in a matrix algebra over $A_i$ with
+range bundles $L$ and $\theta^{d_i}$, respectively. Their limit
+images $a,b$ satisfy
+\[
+ [a]\nleq[b],\qquad
+ \tau(b)-\tau(a)=\frac{2^i-3}{3\cdot2^{i-1}}
+ \quad\text{for every normalized trace }\tau.
+\]
+\end{lemma}
+
+\begin{proof}
+The bundle $H_i$ contains $\theta^3$. Every complex vector bundle
+on a compact base embeds in a finite trivial bundle, so a sufficiently
+large direct sum of $H_i$ contains both $L$ and $\theta^{d_i}$.
+This gives the projections. Put $t_l=c_1(L_l)$. At stage $j\geq i$,
+the virtual difference between the image range bundles has rank
+$D=\delta_i2^{j-i}$ and total Chern class
+\begin{equation}\hypertarget{eq:comparison-chern}{}\label{eq:comparison-chern}
+ c(b_j-a_j)=
+ \left(1+\sum_{l<i}t_l\right)^{-1}
+ \prod_{l=i}^{j-1}(1+t_l)^{\delta_i2^{l-i}}.
+\end{equation}
+Indeed, the coordinate part preserves the old virtual bundle and
+the point-evaluation part adds its current rank times $L_l$.
+
+On $Y_i=\prod_{l<i}\CP^{2^l}$ the first factor in
+\eqref{eq:comparison-chern} has top nonzero component
+\[
+ (-1)^{d_i}\left(\sum_{l<i}t_l\right)^{d_i}
+ =(-1)^{d_i}\frac{d_i!}{\prod_{l<i}(2^l)!}
+       \prod_{l<i}t_l^{2^l}\neq0.
+\]
+This is a nonzero integral class. Multiplying it by the top term
+of every later factor gives a nonzero Chern class in degree
+\[
+ d_i+\sum_{l=i}^{j-1}\delta_i2^{l-i}
+ =d_i+\delta_i(2^{j-i}-1)=D+1.
+\]
+No later power vanishes, because
+$\delta_i2^{l-i}<2^l=\dim_{\C}\CP^{2^l}$. No cancellation is
+possible: the maximum total degree is attained only by taking the
+maximum degree from each separate factor.
+
+If $a_j$ were Murray--von Neumann subequivalent to $b_j$, the
+orthogonal complement would be an actual vector bundle of rank
+$D$ representing $[b_j]-[a_j]$. Its $(D+1)$st Chern class would
+vanish, contradicting the calculation. Thus comparison fails at
+every stage. Projection subequivalence in an inductive limit
+lifts to a sufficiently late stage, by the same approximation and
+polar-decomposition argument as Lemma~\ref{lem:lift}, using only
+$\|b^*b-a_j\|<1$. Hence $[a]\nleq[b]$ in the limit.
+
+Every tracial state on a homogeneous stage evaluates a projection
+of constant rank $k$ as $k/h_i$, irrespective of its associated
+probability measure on the base. Restricting a limit trace gives
+the asserted common trace gap.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:radius}{}\label{prop:radius}
+The radius of comparison of $A$ is exactly $2/3$.
+\end{proposition}
+
+\begin{proof}
+The gaps in Lemma~\ref{lem:chern-comparison} tend to $2/3$ from
+below. For each $r<2/3$, one can therefore choose a pair with
+$\tau(a)+r<\tau(b)$ for every normalized trace, yet $a\not\precsim b$.
+This proves $\rc(A)\geq2/3$.
+
+For the upper bound, the homogeneous comparison theorem
+[T2, Corollary~5.2] gives
+\[
+ \rc(A_i)\leq\frac{\dim X_i-1}{2h_i}=\frac23.
+\]
+The algebraic radius of comparison is lower semicontinuous under
+unital inductive limits [BRTTW, Proposition~3.2.4(iii)]. It agrees
+with the tracial radius for algebras whose quotients are stably
+finite [BRTTW, Proposition~3.2.3]. Every homogeneous stage has
+this property, as does the simple stably finite limit. Consequently
+$\rc(A)\leq2/3$.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:perforation}{}\label{prop:perforation}
+There are compact elements $x,y\in\Cu(A)$ with
+\[
+ 4x\leq3y\qquad\text{and}\qquad x\nleq y.
+\]
+Thus $\Cu(A)$ is not almost unperforated.
+\end{proposition}
+
+\begin{proof}
+At stage $2$, take the projections onto $L_1$ and $\theta^2$,
+which are actual subbundles of
+$H_2=\theta^3\oplus L_1^{\oplus3}$. The classical vector-bundle
+embedding theorem over $\CP^2$ embeds $4L_1$ into $\theta^6$:
+the rank difference is $2$, half the real dimension of the base.
+Pullback to $S^5\times\CP^2$ and passage to the limit give
+$4x\leq3y$. These are the $i=2$ projections in
+Lemma~\ref{lem:chern-comparison}, which proves $x\nleq y$.
+\end{proof}
+
+\begin{remark}
+The cancellation obstruction and the comparison obstruction are
+different. The first is an unstable distinction between projections
+with identical $K_0$-classes; the second is detected by a nonzero
+Chern class of a virtual complement. The exact equality
+$\drr(A)/2=\rc(A)=2/3$ also places the noncancellative projections
+at the boundary of the general AH cancellation estimate.
+\end{remark}
+
+\section*{References}
+
+\noindent
+\textbf{[GP]} Eusebio Gardella and Francesc Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surveys in Mathematical Sciences \textbf{13} (2026), no.~1, 133--214, DOI \href{https://doi.org/10.4171/EMSS/84}{10.4171/EMSS/84}. The definition of weak cancellation is Definition 10.1, and the question answered here is Question 16.5. The published text is available at \url{https://ems.press/content/serial-article-files/52386}.
+\quad
+\textbf{[H]} Allen Hatcher, \emph{Vector Bundles \& $K$-Theory}, version 2.2, November 2017, \url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}. Proposition 2.24 computes $K^0(\CP^n)$, Theorem 2.25 is the $K$-theoretic Leray--Hirsch theorem, and Proposition 4.3 gives the integral normalization of the Chern character on even-dimensional spheres. Characteristic and Euler classes are treated in Chapter 3.
+\quad
+\textbf{[S]} SauersML repository, \emph{A twisted AH algebra with a stably trivial, non-null-homotopic unitary}, posted manuscript dated 5 September 2026, Lemmas 2--3, in \emph{Group approximation}. Available at \href{https://github.com/SauersML/group-approximation/blob/b4cbab68177c23556f0db49f8a45a431729f6e23/research/artifacts/stw59-simple-ah-k1-counterexample-manuscript-2026-09-05.md}{the manuscript's GitHub page}; consulted 4 November 2026; immutable snapshot at commit \texttt{b4cbab68177c} verified 10 December 2026.
+\quad
+\textbf{[T1]} Andrew S. Toms, \emph{Flat dimension growth for $C^*$-algebras},
+Journal of Functional Analysis \textbf{238} (2006), 678--708,
+\href{https://doi.org/10.1016/j.jfa.2006.01.010}{DOI 10.1016/j.jfa.2006.01.010}.
+Author text: \url{https://www.math.purdue.edu/~atoms/flatdim.pdf}.
+The homogeneous stable-rank formula is credited there to V.~Nistor,
+\emph{Stable rank for a certain class of type I $C^*$-algebras},
+Journal of Operator Theory \textbf{17} (1987), 365--373.
+\quad
+\textbf{[T2]} Andrew S. Toms, \emph{Comparison theory and smooth minimal
+$C^*$-dynamics}, Communications in Mathematical Physics \textbf{289}
+(2009), 401--433; the numbering cited is that of
+\href{https://arxiv.org/abs/0805.1688}{arXiv:0805.1688v1}, Corollary~5.2.
+\quad
+\textbf{[BRTTW]} Bruce Blackadar, Leonel Robert, Aaron P. Tikuisis,
+Andrew S. Toms, and Wilhelm Winter, \emph{An algebraic approach to the
+radius of comparison}, Transactions of the American Mathematical
+Society \textbf{364} (2012), 3657--3674; the numbering cited is that of
+\href{https://arxiv.org/abs/1008.4024}{arXiv:1008.4024v1},
+Propositions~3.2.3 and~3.2.4.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,1606 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\setlength{\parskip}{0.12em}
+\setlength{\parindent}{1.2em}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\KSp}{\operatorname{KSp}}
+\newcommand{\one}{\mathbf1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\hypersetup{pdftitle={Rank-two bundles and localized comparison on three two-spheres}}
+\title{Rank-two bundles and localized comparison\\on three two-spheres\\
+\large Local clutching, four-field buffers and actual cost limits}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We apply the twisted symplectic theory of Atiyah and Rees to classify
+complex rank-two bundles on $(S^2)^3$. For admissible first and second
+Chern classes, there are exactly two actual bundles when the first Chern
+class is even, and exactly one otherwise. A top-filtration calculation
+in the real $K$-theory of a Thom space gives the precise ambiguity; an
+explicit mod-two invariant evaluates split bundles.
+We then compute every single-coordinate localized Cuntz comparison cost,
+including arbitrary small angular ranks and every common global free
+summand. The stable Chern cost requires one additional column exactly
+when a specified rank-two test fails. This defect occurs only at
+multiplicity one. A relative form of the companion four-field theorem
+lets four arbitrary rank-two defects share one global target column,
+even over nontrivial background bundles. The independent comparison
+cost therefore lies between its Chern lower bound and that bound plus
+one quarter of the number of defective coordinates, rounded upwards.
+Consequently, when the normalized unrepeated frequency tends to zero, exact
+ordinary order and ambient compact containment in the corresponding
+simple diagonal AH limits follow for angular bundles of every rank.
+For positive frequency we give precise necessary and sufficient bands,
+and identify the branches where the formulas remain exact. Actual
+normalized costs always converge; their numerically unevaluated limits
+give exact comparison criteria, and one residual free-target constant
+is isolated.
+The classification mechanism is classical; the localized cost and
+asymptotic comparison are its applications here.
+\end{abstract}
+
+
+
+\section{Statement and stable background}
+
+Throughout,
+\[
+ Y=(S^2)^3,\qquad
+ H^*(Y;\Z)=\Z[x_1,x_2,x_3]/(x_1^2,x_2^2,x_3^2),\qquad |x_i|=2.
+\]
+Write $L_i$ for the line bundle with first Chern class $x_i$ and
+$\alpha_i=[L_i]-1$. The product form of Bott periodicity gives
+\begin{equation}\hypertarget{eq:K}{}\label{eq:K}
+ K^0(Y)=\Z[\alpha_1,\alpha_2,\alpha_3]/(\alpha_1^2,\alpha_2^2,\alpha_3^2),
+ \qquad \ch(\alpha_i)=x_i.
+\end{equation}
+In particular the Chern character is injective. We use
+\cite[Theorem 2.2 and Corollary 2.3]{Hatcher} for this standard
+product calculation.
+
+For a rank-zero class $\xi$, write
+\[
+ c_1(\xi)=\sum_i a_i x_i,
+ \qquad c_2(\xi)=\sum_{i<j}b_{ij}x_ix_j,
+ \qquad c_3(\xi)=c\,x_1x_2x_3,
+\]
+and put
+\[
+ p=a_1a_2a_3,\qquad s=a_1b_{23}+a_2b_{13}+a_3b_{12}.
+\]
+Its Chern-character coefficients in the square-free basis are
+\begin{equation}\hypertarget{eq:character}{}\label{eq:character}
+ a_i,\qquad a_i a_j-b_{ij},\qquad p-s/2+c/2.
+\end{equation}
+Thus an integral Chern tuple is realizable by a stable class precisely
+when $c\equiv s\pmod2$.
+
+\begin{lemma}\hypertarget{lem:g}{}\label{lem:g}
+Every stable reduced class on $Y$ has a rank-three representative.
+Stabilization is injective for actual bundles of rank at least three.
+The minimum rank $g(\xi)$ of an actual representative of the reduced
+class is
+\begin{equation}\hypertarget{eq:g}{}\label{eq:g}
+ g(\xi)=
+ \begin{cases}
+ 0,&c_1=c_2=c_3=0,\\
+ 1,&c_1\ne0,\ c_2=c_3=0,\\
+ 2,&c_2\ne0,\ c_3=0,\\
+ 3,&c_3\ne0.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The fibration $U(r)\to U(r+1)\to S^{2r+1}$ shows that
+$BU(r)\to BU$ is $(2r+1)$-connected. For $r\ge3$, its homotopy
+fiber is at least six-connected, so obstruction theory gives both
+existence and uniqueness of stable lifts on the six-dimensional
+base. This proves realization and the cancellation endpoint.
+
+The unit sphere bundle of a rank-three representative has fiber
+$S^5$. Its only section obstruction over $Y$ is the primary Euler
+class, which equals $c_3$; see \cite[Propositions 3.13(c) and
+3.22]{Hatcher}. When $c_3=0$, a section splits a trivial complex
+line, leaving a rank-two representative. If $c_2=c_3=0$, the line
+with first Chern class $c_1$ has the same Chern character as
+$\xi+1$, so \eqref{eq:K} identifies its reduced class with $\xi$.
+If $c_1$ also vanishes, $\xi=0$. Nonzero Chern classes give all
+matching lower bounds.
+\end{proof}
+
+The lemma concerns a minimum among representatives of a stable
+class. It does not classify every actual rank-two representative.
+That distinction produces the correction studied here.
+
+\begin{theorem}\hypertarget{thm:classification}{}\label{thm:classification}
+Given $a=\sum_i a_i x_i$ and $b=\sum_{i<j}b_{ij}x_ix_j$, a complex
+rank-two bundle with $(c_1,c_2)=(a,b)$ exists if and only if
+\begin{equation}\hypertarget{eq:parity}{}\label{eq:parity}
+ a_1b_{23}+a_2b_{13}+a_3b_{12}\equiv0\pmod2.
+\end{equation}
+For every admissible pair, the number of isomorphism classes is two
+if $a\in2H^2(Y;\Z)$ and one otherwise. In the even case, a
+concrete invariant $\alpha\in\Z/2$, defined in Section~\ref{sec:alpha},
+distinguishes the two bundles.
+\end{theorem}
+
+The proof uses the general twisted symplectic machinery developed
+by Atiyah--Rees \cite[Section 3]{AR}, not an extension of their
+projective-space theorem by analogy. The top KO filtration and
+the common-frame issue will be made explicit.
+
+\section{The top Thom-space filtration}
+
+Necessity of \eqref{eq:parity} follows from \eqref{eq:character}
+with $c_3=0$. Conversely, that parity condition defines an integral
+stable class with the prescribed $c_1,c_2$ and vanishing $c_3$.
+Lemma~\ref{lem:g} gives a rank-two representative. It remains to
+count actual representatives.
+
+Fix a line bundle $L$ with $c_1(L)=a$. An $L$-symplectic bundle
+has a nondegenerate alternating $L$-valued form. Every rank-two
+bundle has such a form with $L$ its determinant. Atiyah--Rees
+\cite[p.~136]{AR} prove that on a space of dimension at most six,
+rank-two $L$-symplectic bundles are stable for this theory. If
+$H^1(X;\Z)=0$, changing the chosen determinant identification
+introduces no extra homotopy ambiguity. Their reduced twisted
+group therefore classifies rank-two bundles with fixed determinant.
+Their Proposition 3.1 gives the natural identification
+\begin{equation}\hypertarget{eq:thom}{}\label{eq:thom}
+ \KSp_L(X)\cong\widetilde{KO}^{-2}(\Th(L)).
+\end{equation}
+Both assertions apply to $Y$. One may also see the stability
+from the six-connected space $Sp(n)/Sp(1)$; the twisted
+section argument is given in the cited proof.
+
+Let $Y^{(4)}$ be the standard four-skeleton. Since $Y$ has cells
+only in even dimensions, it is also the five-skeleton. Over this
+skeleton, rank-two bundles are determined by their first two
+Chern classes. Indeed, the Chern map
+$BU(2)\to K(\Z,2)\times K(\Z,4)$ is five-connected: it is an
+isomorphism on homotopy groups through degree four, with $c_2$
+detected by the quaternionic line on $S^4$, and the target
+$\pi_5$ is zero. The fiber is four-connected, giving the
+classification on a four-dimensional complex.
+
+Two rank-two bundles with the same $a,b$ therefore differ in
+\eqref{eq:thom} by the kernel of restriction to
+$\Th(L|_{Y^{(4)}})$. The full Thom space $T=\Th(L)$ has reduced
+cells in dimensions $2,4,6,8$; the restricted Thom space is its
+seven-skeleton. Hence this kernel is the top filtration
+$F^8\widetilde{KO}^{-2}(T)$, equal to the single associated-graded
+term $E_\infty^{8,-10}$.
+
+At the second page of the KO Atiyah--Hirzebruch spectral sequence,
+\[
+ E_2^{8,-10}=\widetilde H^8(T;\Z/2)=H^6(Y;\Z/2)=\Z/2.
+\]
+The only possibly nonzero incoming differential is
+\begin{equation}\hypertarget{eq:d2}{}\label{eq:d2}
+ d_2:E_2^{6,-9}=\widetilde H^6(T;\Z/2)
+ \longrightarrow E_2^{8,-10}.
+\end{equation}
+Odd-length incoming differentials have odd-dimensional source
+cohomology. The $d_4$ source has coefficient $KO^{-7}=0$, and
+the $d_6$ source has coefficient $KO^{-5}=0$. All further
+sources lie below the bottom reduced cell. There is no outgoing
+differential from the top cell, and there is no higher
+filtration that could conceal an extension. Thus the kernel
+is exactly the cokernel of \eqref{eq:d2}.
+
+On a coefficient row congruent to $-1$ modulo eight, the KO
+$d_2$ is $Sq^2$; see \cite[Proposition 18]{GS} or
+\cite[p.~28]{Zib}. If $t$ is the mod-two Thom class, the Cartan
+identity and the Thom identity give
+\begin{equation}\hypertarget{eq:thomsquare}{}\label{eq:thomsquare}
+ Sq^2(ut)=\bigl(Sq^2u+\rho_2(a)u\bigr)t.
+\end{equation}
+Here $Sq^1t=0$ because the real two-plane bundle underlying
+$L$ is oriented. Formula~\eqref{eq:thomsquare} is also
+\cite[Lemma I.2.11]{Zib}. On $Y$, the identities
+$Sq^2x_i=x_i^2=0$ and $Sq^1x_i=0$ show that $Sq^2$ vanishes
+on $H^4(Y;\Z/2)$. Consequently
+\begin{equation}\hypertarget{eq:ambiguity}{}\label{eq:ambiguity}
+ F^8\widetilde{KO}^{-2}(T)=
+ \frac{H^6(Y;\Z/2)}{\rho_2(a)\smile H^4(Y;\Z/2)}.
+\end{equation}
+The denominator is the image of
+$(Sq^2+\rho_2(a)\smile)\rho_2H^4(Y;\Z)$, since all degree-four
+mod-two classes lift integrally. Multiplication by $a$ sends
+$x_jx_k$ to $a_i x_1x_2x_3$ for the complementary index $i$.
+It is surjective exactly when at least one $a_i$ is odd.
+
+Adding a class in \eqref{eq:ambiguity} to a fixed rank-two
+twisted symplectic class preserves its rank, determinant,
+and restriction to the four-skeleton. Stable realization in
+the twisted theory gives an actual rank-two bundle, and its
+stability theorem distinguishes different classes. Thus the
+fiber has exactly the asserted cardinality, completing the
+proof of Theorem~\ref{thm:classification}.
+
+\section{The invariant and its value on split bundles}
+\hypertarget{sec:alpha}{}\label{sec:alpha}
+
+Suppose $c_1(E)=2l$, and let $L_l$ be the line with first
+Chern class $l$. The rank-two bundle
+$E_0=E\otimes L_l^{-1}$ has trivial determinant and defines a
+symplectic line. Since $H^1(Y;\Z)=0$, the homotopy class of
+this reduction is unambiguous. The stable splitting of the
+pointed product of spheres gives
+\begin{equation}\hypertarget{eq:KSp}{}\label{eq:KSp}
+ \KSp^0(Y)\cong\Z\oplus\Z^3\oplus\Z/2.
+\end{equation}
+The summands arise from the point, the three smash spheres
+$S^4$, and the full smash sphere $S^6$. The single-sphere
+summands vanish because $\KSp^{-2}(\mathrm{pt})=0$.
+The three reduced integral coordinates are detected by $c_2$.
+The last is $\KSp^{-6}(\mathrm{pt})=KO^{-10}(\mathrm{pt})=\Z/2$.
+Define $\alpha(E)$ to be that last coordinate of $[E_0]$.
+Together with $c_1,c_2$, it classifies the even-determinant
+rank-two bundles. We fix the usual product orientations
+and basepoints for this displayed splitting.
+
+\begin{proposition}\hypertarget{prop:split}{}\label{prop:split}
+If $B=L_u\oplus L_v$ and $u+v=2l$, put
+$t=u-l=(u-v)/2=\sum_i t_i x_i$. Then
+\begin{equation}\hypertarget{eq:splitalpha}{}\label{eq:splitalpha}
+ \alpha(B)=t_1t_2t_3\pmod2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+After twisting by $L_l^{-1}$, the bundle is the hyperbolic
+symplectic line $L_t\oplus L_t^{-1}$. Symplectification
+$h:KU^0\to\KSp^0$ is an additive stable natural transformation.
+Under the Bott shift by four, it is realification. On the
+$S^6$ coefficient it is the nonzero homomorphism
+\[
+ KU^{-6}(\mathrm{pt})=\Z\longrightarrow
+ \KSp^{-6}(\mathrm{pt})=\Z/2.
+\]
+For precision, the shifted realification is
+$KU^{-10}(\mathrm{pt})\to KO^{-10}(\mathrm{pt})$.
+Its following term in the Bott--Wood exact sequence is
+$KO^{-11}(\mathrm{pt})=0$, so it is surjective and is
+reduction modulo two. The sequence is recorded in
+\cite[equation (2.2)]{AR}.
+
+Naturality and stability make the splitting
+\eqref{eq:KSp} compatible with this additive operation;
+lower smash summands do not contribute to the top one.
+In the square-free KU basis,
+\[
+ [L_t]=\prod_{i=1}^3(1+t_i\alpha_i).
+\]
+Its top coefficient is $t_1t_2t_3$, proving the formula.
+\end{proof}
+
+The trivial rank-two bundle has $\alpha=0$. The other rank-two
+bundle with all Chern classes zero, denoted $T_0$, has
+$\alpha=1$. It can be obtained by pulling the nonzero rank-two
+class on $S^6$ back along the full smash quotient. The top
+$\Z/2$ summand in \eqref{eq:KSp} proves that this pullback is
+nontrivial. Its stabilization by one line is trivial, by
+Lemma~\ref{lem:g}.
+
+\section{Every single-coordinate actual cost}
+
+For arbitrary actual bundles $E,F$ on $Y$, including zero,
+write $e=\rank E$, $f=\rank F$, $R=e-f$, and
+\[
+ \xi=[F]-[E]+R[1],\qquad
+ k_n(E,F)=\max\{0,nR+g(n\xi)\},\qquad n\ge1.
+\]
+The function $g(n\xi)$ is explicit. With the coefficients
+of Section 1, its Chern classes are
+\begin{equation}\hypertarget{eq:cn}{}\label{eq:cn}
+ \begin{split}
+ c_1(n\xi)&=n\sum_i a_i x_i,\\
+ c_2(n\xi)&=n\sum_{i<j}\bigl(b_{ij}+(n-1)a_i a_j\bigr)x_ix_j,\\
+ c_3(n\xi)&=nP(n)x_1x_2x_3,\\
+ P(n)&=c+(n-1)s+(n-1)(n-2)p.
+ \end{split}
+\end{equation}
+Equation~\eqref{eq:g} now gives $g(n\xi)$ by finite arithmetic.
+Define the actual cost
+\[
+ \kappa_n(E,F)=\min\{q\in\Z_{\ge0}:
+ E^{\oplus n}\hookrightarrow F^{\oplus n}\oplus\theta^q\}.
+\]
+
+\begin{theorem}\hypertarget{thm:actual}{}\label{thm:actual}
+One has
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ \kappa_n(E,F)=k_n(E,F)+\delta_n(E,F),\qquad
+ \delta_n(E,F)\in\{0,1\},\qquad \delta_n(E,F)=0\quad(n\ge2).
+\end{equation}
+The correction at any $n$ is given by the following explicit
+test. At $q=k_n$, put
+\[
+ A=E^{\oplus n},\qquad B=F^{\oplus n}\oplus\theta^{k_n},
+ \qquad N=\rank B.
+\]
+The correction is zero unless $N=2$, $A\ne0$, and $c_1(B)$
+is even. In that remaining case, if $\rank A=2$, the correction
+is one exactly when $\alpha(A)\ne\alpha(B)$. If $\rank A=1$,
+put $M=\det(B)\otimes A^{-1}$; the correction is one exactly
+when $\alpha(A\oplus M)\ne\alpha(B)$, with the left-hand
+invariant evaluated by \eqref{eq:splitalpha}.
+\end{theorem}
+\begin{proof}
+A complement in any such embedding has reduced class $n\xi$
+and rank $q-nR$. Hence $q\ge k_n$. At that baseline, a
+minimum representative of $n\xi$, supplemented by trivial
+lines, has exactly the required complementary rank.
+If $N\ge3$, its sum with $A$ is stably isomorphic to $B$,
+and Lemma~\ref{lem:g} makes this an actual isomorphism.
+If $N\le1$, the same conclusion uses the classification
+of lines by $c_1$, with zero cases immediate.
+
+Suppose $N=2$. For $A=0$ there is nothing to prove.
+If $\rank A=2$, its complementary rank is zero, so $A,B$
+have the same stable class. They are isomorphic precisely
+as stated by Theorem~\ref{thm:classification}. If $\rank A=1$,
+the only possible line complement is $M$. The stable
+baseline says that $B$ and $A\oplus M$ have the same
+Chern data; actual isomorphism is again exactly the
+stated parity test. When a test fails, adding one free
+line raises the target rank to three. The complementary
+stable class still has a representative of the available
+rank, so stable cancellation now produces the embedding.
+This proves the correction formula.
+
+For $n\ge3$, a nonzero target bundle already gives $N\ge3$.
+If $F=0$ and $E\ne0$, the baseline target has rank at least
+$ne\ge3$. Thus only $n=2$, $N=2$ could be exceptional.
+If $f=1$, then $k_n=0$, and a nonzero source is a line
+repeated twice. Equality of first Chern classes forces
+$2c_1(E)=2c_1(F)$; torsion-freeness makes the lines
+isomorphic. If $f=0$, then $k_n=2$ and a nonzero source
+is again a repeated line; stable triviality forces
+$2c_1(E)=0$, so it is trivial. Source zero is immediate.
+Thus no exceptional case occurs for $n\ge2$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:split}{}\label{lem:split}
+Two split rank-two bundles on $Y$ with the same first and second
+Chern classes are actually isomorphic.
+\end{lemma}
+\begin{proof}
+An odd common first Chern class gives uniqueness by
+Theorem~\ref{thm:classification}. For an even common first Chern
+class $2l$, normalize the two splits to
+$L_t\oplus L_{-t}$ and $L_h\oplus L_{-h}$.
+Equality of second Chern classes says $t^2=h^2$, hence
+$t_it_j=h_ih_j$ for every pair. Modulo two,
+\[
+t_1t_2t_3=(t_1t_2)(t_1t_3)(t_2t_3)
+=(h_1h_2)(h_1h_3)(h_2h_3)=h_1h_2h_3.
+\]
+Their invariants in \eqref{eq:splitalpha} agree, so the even case
+of the same classification proves the assertion.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:onlyexotic}{}\label{cor:onlyexotic}
+No line-to-line comparison has a defective rank-two baseline.
+For an arbitrary actual bundle $E$,
+\begin{equation}\hypertarget{eq:onlyexotic}{}\label{eq:onlyexotic}
+\delta_1(E,0)=1\quad\Longleftrightarrow\quad E\cong T_0.
+\end{equation}
+\end{corollary}
+\begin{proof}
+In a line-to-line comparison, both rank-two baseline bundles
+are split, so Lemma~\ref{lem:split} applies. For a free target
+the baseline rank is $e+g(e[1]-[E])$. Ranks $e\ge3$ cannot be
+exceptional. If $e=2$, a rank-two baseline forces the reduced
+class of $E$ to vanish; exactly $T_0$ fails the resulting
+comparison with $\theta^2$. If $e=1$, an exceptional baseline
+compares $E\oplus E^{-1}$ with $\theta^2$, so the split lemma
+again applies. The zero bundle is immediate.
+\end{proof}
+
+For comparison, the ordinary angular embedding with a common
+free summand satisfies the particularly simple formula
+\begin{equation}\hypertarget{eq:angularcommon}{}\label{eq:angularcommon}
+ \min\{q:E^{\oplus n}\oplus\theta^L
+       \hookrightarrow F^{\oplus n}\oplus\theta^{L+q}\}
+ =
+ \begin{cases}
+ k_n+\delta_n,&L=0,\\
+ k_n,&L\ge1.
+ \end{cases}
+\end{equation}
+Indeed, a possibly defective rank-two baseline becomes a
+rank-three equality after one common line is added.
+The stable lower bound is unchanged. The localized
+comparison below retains the correction for every $L$.
+
+\section{Localization retains the unstable correction}
+
+On $P=(CS^2)^3$, put $H=r_1r_2r_3$. Pull an angular
+projection $p_E$ back where all radial coordinates are
+positive, and define
+\[
+ a_{E,s}=(H-s)_+p_E,\qquad 0\le s<1,
+\]
+with zero extension to the collapsed faces. Norm convergence
+to zero makes the field continuous. We use the stabilized
+Cuntz semigroup and its Hilbert-module description
+\cite{CEI}.
+
+\begin{lemma}[Cone frame]\hypertarget{lem:frame}{}\label{lem:frame}
+Let $Z$ be a finite complex. On $CZ$, suppose that the
+nonfree source and target fields vanish at the cone vertex,
+the target is contained in a fixed angular bundle $F$, and
+the full source bundle $E$ is present at radial coordinate
+one. If the source plus $L$ free columns is Cuntz below the
+target plus $D$ free columns, then $D\ge L$ and
+\[
+ E\hookrightarrow F\oplus\theta^{D-L}.
+\]
+\end{lemma}
+\begin{proof}
+Evaluation at the vertex gives $D\ge L$. Retain a source
+spectral cutoff smaller than every positive endpoint
+coefficient and smaller than one, with a further
+compact-containment margin. Module comparison gives an
+isometric copy of that cut source, including its entire
+free summand, in the target module.
+
+The images of its $L$ free basis vectors form a continuous
+orthonormal frame. Pull back to $Z\times[0,1]$, and view
+the frame in the full bundle $F\oplus\theta^D$. At zero,
+all angular components vanish and the frame is one
+constant frame in $\C^D$. Its orthogonal complement is
+a bundle on the cylinder, initially isomorphic to
+$F\oplus\theta^{D-L}$. Homotopy invariance gives the
+same isomorphism type at one, where it contains the
+source angular bundle orthogonally to the free frame.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:localized}{}\label{thm:localized}
+For all nonnegative integers $L,D$,
+\begin{equation}\hypertarget{eq:localized}{}\label{eq:localized}
+ n[a_{E,s}]+L[1]\le n[a_{F,t}]+D[1]
+ \quad\Longleftrightarrow\quad
+ D-L\ge
+ \begin{cases}
+ \kappa_n(E,F),&s\ge t,\\
+ \kappa_n(E,0),&s<t.
+ \end{cases}
+\end{equation}
+The formula also holds after standard independent round-tube
+localization in products of cubes.
+\end{theorem}
+\begin{proof}
+For sufficiency, pull an actual angular embedding back
+radially over the source support. In the ordered case
+that support is contained in the target support; in the
+reverse case use only the allocated free columns.
+A norm-preserving angular map extends continuously by
+zero on source sections. Adjoin the identity on the
+$L$ common columns.
+
+For necessity restrict to a synchronized cone on $Y$,
+using radial coordinates $H(r)^{1/3}$. In the ordered
+case take $H(r)=r$. In the reverse case choose
+$s<c'<t$ and take $H(r)=c'r$, so the source is present
+at the endpoint and the target is zero on the whole
+cone. Lemma~\ref{lem:frame} gives the actual angular
+embedding measured by the stated $\kappa_n$.
+
+For the cube realization, choose a round sphere in a
+three-ball and a scalar $h$ that vanishes on an inner
+ball, rises nondecreasingly to one at the core sphere,
+and returns to zero outside a larger ball. Map to
+$CS^2$ by angular direction and cone radius $h$.
+On the enclosed core ball, after normalization,
+$h_j(r)=(1-j^{-1})h(r)+j^{-1}r$ gives homeomorphisms
+converging uniformly to this map. Their pullbacks
+converge in point norm and reflect Cuntz order; their
+limit reflects order as well. To verify the last
+assertion, fix one finite Cuntz witness for the
+limiting images and a positive source tolerance;
+for sufficiently large $j$, the source error plus
+$\|v\|^2$ times the target error is smaller than that
+tolerance. Reflect the comparison of the cut source,
+then let its tolerance decrease to zero. The same
+argument works in products. Restriction to the core
+therefore reflects the full cube comparison. This
+is the familiar localization mechanism of
+\cite[pp.~1035--1036 and Lemma 5.1]{Toms}.
+\end{proof}
+
+For the stably trivial exotic bundle $T_0$,
+\begin{equation}\hypertarget{eq:exoticexample}{}\label{eq:exoticexample}
+ [a_{T_0,s}]+L[1]\le D[1]
+ \quad\Longleftrightarrow\quad D-L\ge3.
+\end{equation}
+Its stable Chern baseline is two, although
+$T_0\oplus\theta^1\cong\theta^3$ as angular bundles.
+The cone frame explains why this ordinary stabilization
+cannot remove the localized correction. In particular
+\eqref{eq:angularcommon} must not be substituted into
+\eqref{eq:localized}.
+
+\section{Independent factors and their proved bounds}
+
+For finitely many independent copies of $P$, allow
+arbitrary $E_\ell,F_\ell$, multiplicities $n_\ell$,
+and thresholds $s_\ell,t_\ell$. Define their stable
+costs by
+\[
+ K_\ell=
+ \begin{cases}
+ k_{n_\ell}(E_\ell,F_\ell),&s_\ell\ge t_\ell,\\
+ k_{n_\ell}(E_\ell,0),&s_\ell<t_\ell.
+ \end{cases}
+\]
+Let $K=\sum_\ell K_\ell$, and let $U$ count those
+coordinates of multiplicity one for which the
+corresponding test in Theorem~\ref{thm:actual} fails.
+
+\begin{proposition}\hypertarget{prop:bounds}{}\label{prop:bounds}
+The minimum excess global free target rank in the
+independent localized comparison is between $K$ and
+$K+U$, for every common free source rank. In particular
+it equals $K$ if all multiplicities are at least two,
+or if all the individual parity tests pass.
+\end{proposition}
+\begin{proof}
+The actual single-coordinate embeddings, using separate
+free allocations, give the upper bound $K+U$.
+For the lower bound first evaluate at the common
+vertex, and set every zero stable-cost coordinate
+at its vertex. Synchronize all remaining factors
+on a cone over their angular product, as in the
+proof of Theorem~\ref{thm:localized}. Each reverse
+target remains inactive, and every retained source
+is present at the endpoint. Remove the common
+free frame by Lemma~\ref{lem:frame}.
+
+For an ordered factor, the complementary reduced
+class is $n_\ell\xi_\ell$ with rank contribution
+$-n_\ell(e_\ell-f_\ell)$; for a reverse factor it is
+$n_\ell(e_\ell[1]-[E_\ell])$ with rank contribution
+$-n_\ell e_\ell$. Let $g_\ell$ be its minimum stable
+representative rank from \eqref{eq:g}. Its highest
+nonzero Chern component is $c_{g_\ell}$, with
+$c_0=1$. On the independent angular product, the
+Chern component of index $\sum g_\ell$ is exactly
+the external product of those components. It is
+nonzero by integral K\"unneth. Thus the complement
+rank is at least $\sum g_\ell$. Rearranging its
+rank formula gives $D-L\ge\sum K_\ell$, as every
+retained stable cost is positive.
+
+All source cutoffs in this cone argument can be
+fixed below the positive endpoint coefficients,
+independently of multiplicities. The argument
+never classifies a bundle or cancels stable
+classes over the growing angular product.
+\end{proof}
+
+When several unrepeated torsion defects occur, this
+proposition gives bounds, not an additive torsion
+formula. There is a tempting but invalid shortcut:
+on the angular product, a single common trivial
+line can be reused to cancel several stably trivial
+rank-two summands successively. The resulting
+angular embeddings can depend on other angular
+coordinates, and need not extend when those
+coordinates collapse in a cone factor. It does
+not produce an independent localized embedding.
+The next section supplies the additional relative
+normalization needed to share one column among
+four arbitrary rank-two defects. It does not solve
+the higher-factor problem.
+
+\section{Local clutching and a shared four-field buffer}
+\hypertarget{sec:fourblocks}{}\label{sec:fourblocks}
+
+We use one explicit companion input: the four-field
+theorem of \cite{Four}. For
+$T=\eta_5^\perp$ on $S^6$, with
+$\eta_5:S^6\to S^5\subset\C^3$ based, the specified
+map
+\[
+\sigma:T\oplus\C\longrightarrow\C^3,
+\qquad \sigma(e,z)=e+z\eta_5,
+\]
+gives actual embeddings of four independently
+localized copies of $T$ into their trivial
+rank-two counterparts plus one global line, and
+also in the reverse direction. The companion
+contains a complete proof, including the classical
+unitary-group inputs. We state its precise relative
+normalization and prove the transfer needed here;
+none of the previous sections depends on this input.
+
+\begin{lemma}\hypertarget{lem:localclutch}{}\label{lem:localclutch}
+If rank-two bundles $A,B$ on $Y$ have the same
+first and second Chern classes but are not
+isomorphic, $A$ can be obtained from $B$ by the
+standard $\eta$ clutch in an embedded six-ball.
+There is a specified isomorphism
+$A\oplus\theta^1\cong B\oplus\theta^1$ equal to
+the identity outside that ball.
+\end{lemma}
+\begin{proof}
+Their common determinant is even by
+Theorem~\ref{thm:classification}. Trivialize $B$
+on a ball slightly larger than a closed ball $D$.
+Replace the trivial rank-two part on $D$ by the
+pullback of $T$ under $D/\partial D\cong S^6$,
+choosing the seed constant near its basepoint.
+The based frame identifies it with $B$ on an
+outer collar; retain $B$ elsewhere.
+
+This is the standard action of
+$\pi_6BU(2)=\pi_5U(2)=\Z/2$ on the top cell.
+It preserves $c_1,c_2$ and changes the top
+twisted symplectic filtration in \eqref{eq:ambiguity}
+by its nonzero element. More explicitly, after
+determinant normalization the local modification
+is the top $KSp^{-6}(\mathrm{pt})=\Z/2$ class;
+the even determinant leaves that class nonzero
+in the calculated quotient. Thus it gives the
+other actual class with these Chern data, namely $A$.
+This verifies nontriviality of the top-cell action
+rather than merely assuming a pinch action is
+injective.
+
+On $D$ use the specified $\sigma$, which is the
+identity on the based collar. Patch it with the
+identity on $B\oplus\theta^1$ outside. Equivalently,
+the clutch becomes null under
+$\pi_5U(2)\to\pi_5U(3)=\Z$; the explicit $\sigma$
+fixes the relative choice. No global trivialization
+of $B$ is required.
+\end{proof}
+
+\begin{lemma}[The relative companion input]\hypertarget{lem:basedfour}{}\label{lem:basedfour}
+The four-field embeddings in \cite{Four} preserve
+a based angular rank-two block by the identity,
+with the fixed lower-factor construction on the
+remaining blocks. These restrictions agree
+exactly on all intersections of based angular
+faces, in both comparison directions.
+\end{lemma}
+\begin{proof}
+We specify the construction property used here;
+its full homotopy-theoretic existence proof is in
+\cite[Lemma 2.1 and Sections 6--8]{Four}.
+The ordered-scale parameter space is the
+permutohedron $P_4$, a three-ball. Label deletion
+gives continuous maps $d_i:P_4\to P_3$, and
+multiple deletions commute. On $x_i=*$ the
+prescribed family is the identity on block $i$
+plus the fixed three-field family pulled back
+by $d_i$. The latter has the corresponding
+strict pair and single-factor restrictions.
+Thus the prescriptions agree on the entire
+angular fat wedge.
+
+The corrected boundary is constructed relative
+to these prescribed families. Its final
+unused-complement gauge is supported away from
+the angular fat wedge, and the central filling
+is relative to it. Hence the full resulting
+family has exactly the stated based restrictions.
+For the reverse comparison the companion uses
+a separate inverse-radii parameter and mirrored
+correction routes; it retains the same deletion
+prescriptions. It does not simply invert an
+arbitrary forward family.
+
+After radial blowdown these assertions concern
+the actual surviving source columns. Their
+images are independent of collapsed variables,
+while all other source sections tend to zero.
+The norm-one bounds supply continuity. These
+are precisely the relative and support properties
+required in the following patching argument.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:backgroundfour}{}\label{thm:backgroundfour}
+For between one and four independent rank-two
+pairs $(A_i,B_i)$ on $Y$ with equal Chern data
+and different actual classes, the least extra
+global target rank in either localized comparison
+is one. This holds under every common global
+free rank and ordered coordinatewise cutoffs.
+\end{theorem}
+\begin{proof}
+Use $B_i$ as the background in
+Lemma~\ref{lem:localclutch}. On the product of
+defect balls, use the universal construction of
+Lemma~\ref{lem:basedfour}. When an angular
+variable exits its ball, its seed is based and
+its entire background block is the identity.
+Thus no frame or coordinate of that possibly
+nontrivial background bundle enters a cross-block
+term. On a chart with fewer defect variables
+use the prescribed lower-factor construction
+and the identity on the other backgrounds.
+The strict deletion restrictions agree on all
+collars and their intersections, giving global maps.
+
+At a collapsed radial face the corresponding
+source sections vanish and their target block
+is zero. Inactive-angle independence is exactly
+the universal support property; outside a defect
+ball, background transition maps only conjugate
+an identity block. Norm preservation proves
+continuity and gives actual Hilbert-module
+embeddings. The reverse construction has the
+same properties. Append the identity on any
+common free source.
+
+For the model $P=(CS^2)^3$, pull this construction
+back under the map to $CY$ with cone radius
+$r_1r_2r_3$. Its vertex convention makes the map
+continuous on every collapsed face. Use the source
+cutoff on both sides, then include the target
+support in any larger ordered target support.
+Standard tube pullback preserves the construction.
+
+A zero-excess comparison restricted to a slice
+where all other factors are at their vertices
+would, by Lemma~\ref{lem:frame}, give an isomorphism
+$A_i\cong B_i$. This contradiction proves the
+matching lower bound, including every common
+global free rank.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:fourbound}{}\label{thm:fourbound}
+With the notation of Proposition~\ref{prop:bounds},
+the minimum independent comparison cost satisfies
+\begin{equation}\hypertarget{eq:fourbound}{}\label{eq:fourbound}
+K\ \le\ \text{minimum excess free target rank}
+\ \le\ K+\lceil U/4\rceil.
+\end{equation}
+\end{theorem}
+\begin{proof}
+At a defective baseline the multiplicity is one.
+Write $F_{\rm eff}=F$ in an ordered coordinate
+and $F_{\rm eff}=0$ in a reverse coordinate,
+and let $k$ be its stable cost. The bundle
+$B=F_{\rm eff}\oplus\theta^k$ has rank two.
+If $E$ has rank two put $A=E$; if it has rank
+one put $A=E\oplus M$, where $M$ is the forced
+complementary line from Theorem~\ref{thm:actual}.
+The failed baseline test says that $A,B$ have
+the same Chern data and different actual classes.
+
+Group the defective coordinates in sets of at
+most four. Apply Theorem~\ref{thm:backgroundfour},
+and restrict each completed source $A$ back to
+its original $E$ summand. The local trivial part
+$\theta^k$ of $B$ embeds in its separately allocated
+global $k$ columns. Ordered target supports contain
+the source supports; in a reverse coordinate
+all of $B$ is supplied by the allocated global
+columns. Thus the construction gives a comparison
+of the original fields. Nondefective coordinates
+use their exact baseline embeddings. Direct sum
+uses one extra global line per group and proves
+the upper bound. The lower bound is
+Proposition~\ref{prop:bounds}.
+\end{proof}
+
+The theorem is a bound, not additivity of torsion
+costs. It does not assert that an extra buffer is
+necessary when the stable cost is already nonzero,
+or that five defects share one column.
+
+
+\section{Diagonal limits with vanishing unrepeated frequency}
+\hypertarget{sec:diagonal}{}\label{sec:diagonal}
+
+Fix $A_i=M_r(C(X))$ in an injective unital diagonal
+AH system with simple limit $A$, where the cube
+$X$ contains the preceding three-tube localization.
+Assume that the later matrix sizes are
+$r_j=rM_j\to\infty$, and that each composite from
+stage $i$ has independent whole-$X$ coordinate
+projections, of distinct multiplicities
+$n_{j,1},\ldots,n_{j,C_j}$, together with constant
+eigenvalue maps. Put
+\[
+ \eta_j=\frac{\sum_\ell n_{j,\ell}}{M_j},\quad
+ \zeta_j=\frac{C_j}{M_j},\quad
+ \gamma_{j,n}=\frac{\#\{\ell:n_{j,\ell}=n\}}{M_j}.
+\]
+Assume their limits $\eta,\zeta,\gamma_n$ exist and
+\begin{equation}\hypertarget{eq:gammaone}{}\label{eq:gammaone}
+ \gamma_1=0.
+\end{equation}
+These limits exist in the usual repeated independent
+whole-stage towers: normalized total counts,
+distinct counts, and cumulative counts of weights
+at most a fixed integer decrease under composition.
+The hypothesis on the displayed limits is sufficient
+for everything below.
+
+Let $\sigma_j$ be the measure of constant evaluation
+values, normalized by $M_j$. Old constants retain
+their normalized masses under every later map, so
+\begin{equation}\hypertarget{eq:measure}{}\label{eq:measure}
+ \sigma_j\uparrow\sigma,\qquad
+ \sigma(X)=1-\eta,\qquad
+ \|\sigma-\sigma_j\|\longrightarrow0.
+\end{equation}
+The measure $\sigma$ has full support. Indeed, if a
+nonempty open set were missed, take a nonzero
+positive scalar function supported there and
+vanishing somewhere on $X$. All constant branches
+annihilate it, and coordinate independence gives
+a zero fiber of its image at every later stage.
+Its nonzero image in the simple injective limit
+is full; finitely many conjugates dominate a
+positive multiple of the unit. Approximate those
+conjugating elements at a late stage, preserving
+a strict lower bound, to contradict the zero fiber.
+
+For the common scalar $H$, set
+\[
+ \mu(s)=\sigma(\{H>s\}),\qquad 0\le s<1.
+\]
+Its open bands are nonempty, since $H$ traverses
+$[0,1]$. Thus, for small $\varepsilon>0$,
+\begin{equation}\hypertarget{eq:loss}{}\label{eq:loss}
+ \mu(s)-\mu(s+\varepsilon)>0,
+ \qquad \mu(s+\varepsilon)\longrightarrow\mu(s).
+\end{equation}
+Write $x_{E,s}=[\phi_{i,\infty}(a_{E,s})]$.
+
+The scalar value group
+$\Lambda=\bigcup_{j\ge i}r_j^{-1}\Z$ is dense.
+For $a\in\Lambda_+$ let $p_a$ be the scalar
+projection class of normalized trace $a$; for
+real $a>0$, let
+\[
+ \beta_a=\sup\{p_c:c\in\Lambda,\ 0\le c<a\},
+ \qquad \beta_0=p_0=0.
+\]
+A scalar class means $p_a$ or $\beta_a$, with its
+type retained. The class $x_{E,s}+\lambda$ is
+compact exactly when $E=0$ and $\lambda$ is a
+projection. To see necessity, restrict a trace of
+$A$ to the fixed stage; its underlying probability
+measure dominates every $\sigma_j$ and hence
+$\sigma$. If $e>0$, a source cutoff loses at least
+$e(\mu(s)-\mu(s+\varepsilon))/r>0$ in dimension
+value. A positive soft scalar instead has
+strictly smaller scalar projection approximants.
+Neither increasing approximation can attain the
+original class, which compactness would force.
+Projection classes, including zero, are compact.
+
+Define the fully evaluated stable cost by
+\[
+ C(E,F)=\lim_j\frac1{M_j}\sum_\ell k_{n_{j,\ell}}(E,F),
+ \qquad \Gamma(\xi)=\sum_{n\ge1}\gamma_ng(n\xi).
+\]
+It has the formula
+\begin{equation}\hypertarget{eq:cost}{}\label{eq:cost}
+ C(E,F)=
+ \begin{cases}
+ \eta R+\Gamma(\xi),&R\ge0,\\
+ (g(\xi)-1)_+\gamma_1+(g(2\xi)-2)_+\gamma_2,&R=-1,\\
+ (g(\xi)-2)_+\gamma_1,&R=-2,\\
+ 0,&R\le-3.
+ \end{cases}
+\end{equation}
+Indeed $0\le g(n\xi)\le3$, and
+$\sum_{n>K}\gamma_{j,n}\le\eta_j/(K+1)\le1/(K+1)$,
+which proves both $\zeta=\sum_n\gamma_n$ and convergence
+of the correction. For negative $R$, only the displayed
+small multiplicities can contribute. Formula
+\eqref{eq:cn} makes $\Gamma$ finite arithmetic beyond
+$\zeta$: if $P\ne0$, subtract
+$\sum_{P(n)=0,\,n\ge1}(3-g(n\xi))\gamma_n$ from
+$3\zeta$; if $P\equiv0$, the affine second-Chern
+vector is constant in its vanishing behavior or
+has at most one positive integer zero. Also
+$C(E,0)=e\eta+\Gamma(e[1]-[E])$ and $C(0,F)=0$.
+
+For arbitrary angular ranks, Proposition~\ref{prop:bounds}
+places the actual finite comparison cost between
+this stable sum and the same sum plus the number
+of unrepeated coordinates. After division by
+$M_j$, the discrepancy is at most $\gamma_{j,1}$.
+Condition~\eqref{eq:gammaone} therefore makes both
+bounds converge to the same value. No exact
+finite-stage torsion-sum formula is needed.
+
+For
+\[
+ X=x_{E,s}+\lambda,\qquad Y=x_{F,t}+\nu,
+\]
+with scalar values $a,b$, set
+\[
+ B(X,Y)=r(b-a)+f\mu(t)-e\mu(s),
+\]
+\[
+ H_{s,t}=
+ \begin{cases}C(E,F),&s\ge t,\\C(E,0),&s<t,\end{cases}
+ \qquad
+ H^+_{s,t}=
+ \begin{cases}C(E,F),&s>t,\\C(E,0),&s\le t.\end{cases}
+\]
+The two branches coincide if $F=0$, and all costs
+vanish if $E=0$.
+
+\begin{theorem}\hypertarget{thm:diagonal}{}\label{thm:diagonal}
+Under \eqref{eq:gammaone}, these formulas apply to
+actual angular bundles of every rank. If $X$ is
+compact and $Y$ noncompact, then
+\[
+ X\le Y\quad\Longleftrightarrow\quad B(X,Y)>0.
+\]
+In every other case,
+\[
+ X\le Y\quad\Longleftrightarrow\quad B(X,Y)\ge H_{s,t}.
+\]
+If $Y$ is compact, then $X\ll Y$ exactly when
+$X\le Y$. If $Y$ is noncompact, then
+\[
+ X\ll Y\quad\Longleftrightarrow\quad B(X,Y)>H^+_{s,t}.
+\]
+The way-below relation is the ambient relation in $\Cu(A)$.
+\end{theorem}
+\begin{proof}
+Suppose first that $X\le Y$. Approximate a soft source
+scalar by $p_{a'}$, $a'<a$, while retaining compact
+scalar values exactly. For $E\ne0$, choose a small
+source cutoff $s+\varepsilon$ and reserve the
+intermediate cutoff $s+\varepsilon/2$ as a
+compact-containment margin. In a reverse regime
+require $\varepsilon<t-s$. If $E=0$, the source
+projection approximant is already compact.
+For a soft target scalar, its increasing projection
+supremum permits a target value $b'\le b$; retain
+compact scalar values exactly. Continuity of $\Cu$
+\cite{CEI} reflects the smaller source comparison
+to a finite stage. The reserved margin fixes the
+source tolerance independently of all multiplicities.
+Every later stage inherits comparison.
+
+Constant eigenvalue blocks are free projections of
+their ranks. The normalized excess free budget is
+\[
+ r(b'-a')+
+ \int_X\bigl(f\one_{\{H>t\}}-e\one_{\{H>s+\varepsilon\}}\bigr)
+ \,d\sigma_j.
+\]
+The lower bound in Proposition~\ref{prop:bounds}
+therefore bounds this quantity below by the
+appropriate stable coordinate sum. Let $j$ tend
+to infinity, use $b'\le b$, and then let
+$\varepsilon\downarrow0$, $a'\uparrow a$ where
+needed. Equations~\eqref{eq:measure} and
+\eqref{eq:loss} give $B(X,Y)\ge H_{s,t}$.
+
+For a noncompact source satisfying this inequality,
+test a cofinal sequence of the same source
+approximants. If $E\ne0$, its positive spectral
+cutoff supplies strictly positive limiting slack
+$e(\mu(s)-\mu(s+\varepsilon))$. If $E=0$, a positive
+soft scalar source instead supplies $r(a-a')>0$.
+Choose a sufficiently close target scalar
+projection if the target scalar is soft. This
+preserves some positive slack, even when the
+original inequality is equality. At all sufficiently
+late stages it exceeds both the convergence error
+in the stable cost and the extra upper cost
+$\gamma_{j,1}\to0$. The actual upper bound in
+Proposition~\ref{prop:bounds} proves comparison at
+that stage. Taking source suprema gives $X\le Y$.
+
+A compact source is a scalar projection. Compared
+with a noncompact target, it must lie below a
+strictly smaller target approximant. An outer
+field cutoff or a strict soft-scalar approximation
+loses positive limiting budget by
+\eqref{eq:loss}; at least one loss occurs.
+The already proved necessity gives $B(X,Y)>0$.
+Conversely this strict budget supplies the slack
+for the same finite-stage upper argument, without
+a source cutoff. Two compact elements are scalar
+projections and compare precisely by their values.
+
+For a compact target, $Y\ll Y$ gives the stated
+way-below assertion. For noncompact $Y$, take
+cofinal $Y_j\ll Y$ by increasing its field cutoff
+to $t_j>t$, when the field is nonzero, and
+approximating any positive soft scalar from below
+by a projection of value $b_j<b$. If $X\ll Y$,
+then $X\le Y_j$ for some $j$. At a sufficiently
+late term the regime is $s\ge t_j$ if $s>t$,
+and $s<t_j$ if $s\le t$. The cost is thus $H^+_{s,t}$,
+while
+\[
+ B(X,Y)-B(X,Y_j)
+ =r(b-b_j)+f\bigl(\mu(t)-\mu(t_j)\bigr)>0.
+\]
+Ordinary necessity yields the required strict
+inequality. Conversely a strict margin survives
+at a sufficiently close such approximant; ordinary
+sufficiency gives $X\le Y_j\ll Y$. If the target
+field is zero, scalar approximation alone applies
+and the branches coincide. This includes all
+scalar and zero boundary cases.
+\end{proof}
+
+\section{Positive unrepeated frequency: bands and exact branches}
+\hypertarget{sec:bands}{}\label{sec:bands}
+
+Retain the tower, measures, scalar conventions and
+limits of Section~\ref{sec:diagonal}, but now omit
+the hypothesis $\gamma_1=0$. The stable quantities
+$C(E,F)$ and $H_{s,t},H^+_{s,t}$ remain exactly
+those already evaluated. Put
+\[
+d_{s,t}=
+\begin{cases}
+\delta_1(E,F),&s\ge t,\\
+\delta_1(E,0),&s<t,
+\end{cases}
+\qquad
+d^+_{s,t}=
+\begin{cases}
+\delta_1(E,F),&s>t,\\
+\delta_1(E,0),&s\le t.
+\end{cases}
+\]
+Let $\Delta_{s,t}=d_{s,t}\gamma_1/4$ and
+$\Delta^+_{s,t}=d^+_{s,t}\gamma_1/4$.
+
+For clarity, if $a_j$ denotes an actual finite
+comparison cost divided by $M_j$, the conclusion
+of Theorem~\ref{thm:fourbound} is
+\begin{equation}\hypertarget{eq:limbands}{}\label{eq:limbands}
+C\le\liminf_j a_j\le\limsup_j a_j
+\le C+\delta\gamma_1/4,
+\end{equation}
+for the appropriate branch $C$ and its indicator
+$\delta$. Section~\ref{sec:actual} will prove that the actual
+normalized costs do converge, by an independent
+renormalization argument; the bands themselves
+do not require that argument.
+
+\begin{theorem}\hypertarget{thm:bands}{}\label{thm:bands}
+For a noncompact source $X$,
+\begin{equation}\hypertarget{eq:orderbands}{}\label{eq:orderbands}
+B(X,Y)\ge H_{s,t}+\Delta_{s,t}
+\quad\Longrightarrow\quad X\le Y
+\quad\Longrightarrow\quad B(X,Y)\ge H_{s,t}.
+\end{equation}
+A compact source and noncompact target still
+satisfy the exact criterion $B(X,Y)>0$; two
+compact elements compare by their scalar values.
+For a noncompact target $Y$,
+\begin{equation}\hypertarget{eq:waybands}{}\label{eq:waybands}
+B(X,Y)>H^+_{s,t}+\Delta^+_{s,t}
+\quad\Longrightarrow\quad X\ll Y
+\quad\Longrightarrow\quad B(X,Y)>H^+_{s,t}.
+\end{equation}
+For compact $Y$, one still has $X\ll Y$ if and
+only if $X\le Y$.
+\end{theorem}
+\begin{proof}
+At stage $j$ the number of defective coordinates
+is exactly $\delta M_j\gamma_{j,1}$, an integer.
+The upper error in Theorem~\ref{thm:fourbound},
+after division by $M_j$, is at most
+$\delta\gamma_{j,1}/4+1/M_j$; the lower error
+is zero. This proves \eqref{eq:limbands}.
+
+The necessity proof of Theorem~\ref{thm:diagonal}
+used only the stable lower bound, so it remains
+valid without $\gamma_1=0$. For sufficiency in
+\eqref{eq:orderbands}, fix a source approximant.
+A nonzero source field loses a strictly positive
+amount $e(\mu(s)-\mu(s+\varepsilon))$; a positive
+soft scalar source instead gains the strict
+budget $r(a-a')$. The branch and its defect
+indicator remain fixed for sufficiently small
+cutoffs. After a sufficiently close target scalar
+approximation, this slack beats the convergence
+error in the stable cost, the difference between
+$\delta\gamma_{j,1}/4$ and its limit, and the
+rounding term $1/M_j$. The actual upper construction
+therefore proves finite-stage comparison. Taking
+the source supremum proves sufficiency, including
+equality at the displayed upper endpoint.
+
+For compact sources the field is zero and both
+defect indicators vanish. The same strict
+outer-target argument from
+Theorem~\ref{thm:diagonal} gives the exact assertion.
+Finally, use its cofinal outer target approximants
+to obtain \eqref{eq:waybands}. Their branch is
+$d^+_{s,t}$, not necessarily $d_{s,t}$.
+Ordinary necessity and the positive target loss
+give the strict lower implication; a strict
+margin above the upper threshold survives at
+one approximant, where \eqref{eq:orderbands}
+gives $X\le Y_j\ll Y$.
+\end{proof}
+
+Thus an ordinary branch is exact whenever
+$d_{s,t}\gamma_1=0$, with the same compact-source
+exception as before. The ambient way-below branch
+is exact whenever $d^+_{s,t}\gamma_1=0$. In
+particular Corollary~\ref{cor:onlyexotic} proves
+the following useful statement without any
+restriction on unrepeated frequency: if
+$E\not\cong T_0$, every reverse-cut ordinary
+comparison $s<t$ has its exact stable threshold,
+and every outer-target way-below regime $s\le t$
+has its exact strict stable threshold.
+Line-to-line comparisons have no defective
+ordered branch either. All other cases are
+decided by the explicit single-coordinate
+test in Theorem~\ref{thm:actual}; an unresolved
+positive-width band is not called an exact
+formula.
+
+\section{Actual limiting costs and the remaining numerical invariant}
+\hypertarget{sec:actual}{}\label{sec:actual}
+
+The bounds above leave a numerical interval when
+unrepeated defects persist. The actual normalized
+finite costs nevertheless have a limit. This is
+an elementary consequence of common-free cone
+reflection and unitality, rather than a new
+evaluation of that interval.
+
+\begin{lemma}\hypertarget{lem:freeexact}{}\label{lem:freeexact}
+For a compact space $Z$, stabilized positive
+fields $\alpha,\beta$ on $Z$, and the cone
+coordinate $r$,
+\[
+[r\alpha]+L[1]\le[r\beta]+D[1]
+\quad\Longleftrightarrow\quad
+D\ge L,\quad[\alpha]\le[\beta]+(D-L)[1].
+\]
+Consequently the least excess target rank of
+homogeneous external fields on a product of
+compact cones is independent of every common
+global free rank.
+\end{lemma}
+\begin{proof}
+Evaluation at the vertex gives $D\ge L$.
+Retain a product cutoff of $r\alpha$ and its
+full free source frame. Module comparison
+embeds it into $\mathcal H_{r\beta}\oplus\theta^D$.
+Along the radial cylinder that frame gives a
+norm-continuous path of compact range projections
+in the fixed Hilbert $C(Z)$-module
+$\mathcal H_\beta\oplus C(Z)^D$.
+At zero its image is a constant complex
+$L$-frame in the free part. Local unitary
+conjugacy of nearby projections and a finite
+subdivision identify the complementary modules
+at the two endpoints. At the core that
+complement therefore contains
+$\mathcal H_{(\alpha-\varepsilon)_+}$ in
+$\mathcal H_\beta\oplus C(Z)^{D-L}$.
+Let $\varepsilon$ decrease to zero.
+Conversely, apply the base cutoff embeddings
+radially and extend vanishing source sections
+by zero at the vertex, then append the common
+free frame.
+
+A product of cones is a cone with global radius
+$\rho=\max r_i$ and compact link $\max r_i=1$,
+retaining each angular collapse. The fields
+$\bigoplus r_i\alpha_i$ and
+$\bigoplus r_i\beta_i$ equal $\rho\alpha$ and
+$\rho\beta$ on that link. The first assertion
+therefore gives the second. This is the general
+reflection argument of \cite{Three}, included
+here to specify its exact use.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:allcuts}{}\label{lem:allcuts}
+For independent constant-shape cone fields,
+arbitrary ordered coordinatewise source and
+target cutoffs have the same excess cost as
+their uncut pair. In a reverse coordinate
+$s_i<t_i$, its target may instead be replaced
+by zero. These assertions include every common
+global free rank.
+\end{lemma}
+\begin{proof}
+First let all target cutoffs be zero. Pull back
+by endpoint-preserving radial homeomorphisms
+sending a small $\varepsilon$ to each positive
+source cutoff. The uncut target modules and
+global free modules are unchanged, while the
+source has the cozero set of its $\varepsilon$
+cutoff. Let $\varepsilon$ decrease to zero;
+the opposite implication is source restriction.
+For ordered nonzero target cutoffs, apply the
+radial collapse
+$(r-t_i)_+/(1-t_i)$ and rescale the source cutoff.
+This collapse is a uniform limit of radial
+homeomorphisms, whose pullbacks reflect order;
+the limiting pullback also reflects order by
+the fixed-witness argument in
+Theorem~\ref{thm:localized}. Thus the preceding
+case applies.
+
+In each reverse coordinate restrict the radius
+to $[0,c_i]$, where $s_i<c_i<t_i$. Its target
+vanishes and the rescaled source has cutoff
+$s_i/c_i<1$. Apply the ordered assertion with
+zero target there and leave the other
+coordinates unchanged. This proves necessity
+of the uncut comparison with those targets
+removed. For sufficiency apply the ordered
+assertion to that pair and add back the ignored
+targets. The proof works for arbitrary positive
+angular fields; it is not a Chern calculation.
+\end{proof}
+
+The triple-cone model used here maps to $CY$
+by radius $H=r_1r_2r_3$. It has the synchronized
+section $r_1=r_2=r_3=H^{1/3}$, so its pullback
+reflects comparison of these fields. Together
+with the tube reflection already proved, the
+two lemmas apply to our actual cube fields.
+
+Let $q_j(E,F)$ be the least excess global target
+rank for the coordinate-only uncut pair at stage
+$j$, with its actual multiplicities. It is
+finite and is a nonnegative integer. The lemmas
+identify all ordered-cut costs with this one,
+and all reverse-cut costs with $q_j(E,0)$.
+
+\begin{theorem}\hypertarget{thm:actual_limit}{}\label{thm:actual_limit}
+The limit
+\[
+L(E,F)=\lim_j\frac{q_j(E,F)}{M_j}
+\]
+exists. Its existence needs neither convergence
+of the multiplicity frequencies nor simplicity.
+For $e\ge f$ the sequence itself is decreasing.
+When the frequency limits used above exist,
+\begin{equation}\hypertarget{eq:actualband}{}\label{eq:actualband}
+C(E,F)\le L(E,F)\le
+C(E,F)+\delta_1(E,F)\gamma_1/4.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use equal zero normal cutoffs. Let $c_j,d_j$
+be the ranks of the constant source and target
+blocks, so
+\[
+c_j/M_j=e\,\sigma_j(\{H>0\}),\qquad
+d_j/M_j=f\,\sigma_j(\{H>0\}).
+\]
+Choose an integer $P>f$. Let $m_j$ be the least
+integer for which the full-stage comparison
+\[
+[\phi_{i,j}(a_{E,0})]+PM_j[1]
+\le[\phi_{i,j}(a_{F,0})]+m_j[1]
+\]
+holds. Point blocks are constant finite-rank
+projections in Cuntz equivalence.
+Lemma~\ref{lem:freeexact} gives exactly
+\begin{equation}\hypertarget{eq:renormalization}{}\label{eq:renormalization}
+m_j=q_j(E,F)+c_j+PM_j-d_j.
+\end{equation}
+There is no missing positive part: $d_j\le fM_j$
+and $P>f$. Evaluation at the common coordinate
+vertex forces the total target free rank to
+dominate the total source free rank; the
+remaining minimum is precisely $q_j(E,F)$.
+
+For $k\ge j$, unital diagonal composition sends
+a rank-one global projection to rank
+$N=M_k/M_j$. Applying it to a minimizing
+comparison gives $m_k\le Nm_j$. Thus $m_j/M_j$
+decreases to a finite nonnegative limit.
+The constant-branch measures increase and
+converge in total variation, independently
+of simplicity. Subtracting their convergent
+ranks in \eqref{eq:renormalization} proves
+\[
+L(E,F)=\lim_j m_j/M_j-P-(e-f)\sigma(\{H>0\}).
+\]
+If $e-f\ge0$, the last subtracted finite-stage
+term is increasing, so $q_j(E,F)/M_j$ itself
+decreases. Finally
+Theorem~\ref{thm:fourbound} gives
+\eqref{eq:actualband}.
+\end{proof}
+
+Define
+\[
+\mathcal H_{s,t}=
+\begin{cases}L(E,F),&s\ge t,\\L(E,0),&s<t,\end{cases}
+\qquad
+\mathcal H^+_{s,t}=
+\begin{cases}L(E,F),&s>t,\\L(E,0),&s\le t.\end{cases}
+\]
+
+\begin{corollary}\hypertarget{cor:exactactual}{}\label{cor:exactactual}
+In the simple tower of Section~\ref{sec:diagonal},
+with no restriction on $\gamma_1$, a noncompact
+source satisfies
+\[
+X\le Y\quad\Longleftrightarrow\quad
+B(X,Y)\ge\mathcal H_{s,t}.
+\]
+A compact source against a noncompact target
+still requires exactly $B(X,Y)>0$.
+For a noncompact target,
+\[
+X\ll Y\quad\Longleftrightarrow\quad
+B(X,Y)>\mathcal H^+_{s,t}.
+\]
+Compact-target compact containment is ordinary
+order, and two compact elements compare by
+their scalar values.
+\end{corollary}
+\begin{proof}
+Use the actual finite minimum $q_j$ on both
+sides of the finite-stage argument in
+Theorem~\ref{thm:diagonal}. Necessity reflects
+a compactly contained source approximation
+to one stage, propagates it, and uses
+Theorem~\ref{thm:actual_limit}.
+For sufficiency a noncompact source
+approximation has the same strictly positive
+point-evaluation or soft-scalar budget as before.
+Convergence of $q_j/M_j$ makes this budget
+dominate the actual cost error, including at
+equality. The compact-source argument is unchanged.
+Outer target approximants use
+Lemma~\ref{lem:allcuts} and the branch
+$\mathcal H^+_{s,t}$; their strict positive
+budget loss proves necessity, and a strict
+margin above that branch survives at one
+approximant for sufficiency.
+\end{proof}
+
+This is an exact reduction to a well-defined
+actual limit, not a numerical evaluation of
+$L(E,F)$. Equation~\eqref{eq:actualband}
+recovers every evaluated zero-defect branch
+and the positive-width bands of
+Section~\ref{sec:bands}.
+
+\subsection{The exceptional free-target constant}
+
+For $C$ independent copies of the exotic
+bundle $T_0$, let $u_C$ be their minimum global
+free target rank and put
+\[
+a_C=u_C-2C,\qquad a_0=0.
+\]
+Direct sum makes $a_C$ subadditive. Fixing $D$
+coordinates at angular core points gives
+a common free rank $2D$ over the remaining
+cone product, so Lemma~\ref{lem:freeexact}
+gives
+\[
+u_{C+D}\ge u_C+2D,\qquad a_{C+D}\ge a_C.
+\]
+In particular $a_C\ge1$ for $C>0$.
+The four-field embedding pulls back from
+$S^6$ along the map realizing $T_0$, so
+\[
+a_C\le\lceil C/4\rceil,\qquad
+a_1=a_2=a_3=a_4=1.
+\]
+Subadditivity gives a number
+\[
+\lambda_{\mathrm{free}}
+=\lim_{C\to\infty}a_C/C
+=\inf_{C\ge1}a_C/C\in[0,1/4].
+\]
+
+Let $C_{j,1}$ count unrepeated coordinates.
+Since $T_0^{\oplus n}$ is actually trivial
+for $n\ge2$, the exact free-target cost is
+\begin{equation}\hypertarget{eq:freefactor}{}\label{eq:freefactor}
+q_j(T_0,0)=2\sum_\ell n_{j,\ell}+a_{C_{j,1}}.
+\end{equation}
+The upper bound uses the minimizing embedding
+on the unrepeated coordinates and the actual
+trivializations on the repeated ones.
+For the lower bound, fix every repeated
+coordinate at a core point. Its source becomes
+a global free rank equal to twice its
+multiplicity. Common-free reflection subtracts
+that rank and leaves exactly $u_{C_{j,1}}$.
+Setting the repeated coordinates at their
+zero vertices would not give this additive
+lower bound.
+
+If $\eta,\gamma_1$ exist, \eqref{eq:freefactor}
+therefore proves
+\begin{equation}\hypertarget{eq:freeslope}{}\label{eq:freeslope}
+L(T_0,0)=2\eta+\gamma_1\lambda_{\mathrm{free}}.
+\end{equation}
+For $\gamma_1>0$, $C_{j,1}\to\infty$ and the
+subadditive limit applies; for $\gamma_1=0$
+the displayed linear upper bound gives the
+same formula. No equality with the companion's
+equal-rank forward or reverse torsion slopes
+is asserted. The value of
+$\lambda_{\mathrm{free}}$ remains unresolved.
+It cannot be obtained from a finite zero block:
+$a_C\ge1$ excludes that route. Bounded or
+sublinear positive $a_C$ would still give
+a zero slope.
+
+
+\section{Scope and attribution}
+
+The rank-two classification is an explicit application
+of Atiyah--Rees twisted symplectic stability and Thom
+identification, together with the standard KO differential.
+The ordinary bundle classification method and the
+symplectic parity phenomenon are not claimed as new.
+The cone localization is rooted in Toms's construction.
+The repeated-coordinate Chern and diagonal comparison
+context is developed in \cite{ELN,EN}.
+The specific consequences here are the evaluated
+small-rank localized correction, its persistence under
+common global free frames, its disappearance at every
+repeated multiplicity, and the all-ranks diagonal
+criterion under vanishing unrepeated frequency.
+Section~\ref{sec:fourblocks} explicitly uses the proved
+companion four-field theorem \cite{Four}; its strict
+relative normalization transfers that construction
+to arbitrary local rank-two defects over nontrivial
+background bundles. The classification, single-coordinate results and the
+$\gamma_1=0$ diagonal criterion are proved here
+independently of that companion. The sharper positive-width
+upper bands use its construction through Section~\ref{sec:fourblocks}.
+
+The independent torsion bounds remain distinct from
+an exact independent torsion-sum theorem. The actual-cost
+convergence in Section~\ref{sec:actual} is an elementary
+consequence of unitality and common-free reflection.
+Earlier work already established decreasing normalized
+stable geometric-dimension costs and total-variation
+limits of the constant branches \cite{OldCone,OldCost};
+we retain that attribution and distinguish actual
+localized costs from global stable-bundle costs. The diagonal
+hypothesis $\gamma_1=0$ removes the remaining finite
+ambiguity after normalization; Section~\ref{sec:bands}
+quantifies that ambiguity and gives exact branches
+without the hypothesis.
+The limits $L(E,F)$ and $\lambda_{\mathrm{free}}$
+are not numerically evaluated in the remaining torsion
+cases. Their existence is not a complete solution of
+the underlying Cuntz-semigroup computation.
+No claim is made that the described bundle fields
+exhaust the full Cuntz semigroup, or that an unmarked
+algebra isomorphism preserves the selected seed fields.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.2em}
+\raggedright
+
+\bibitem{AR}
+M. F. Atiyah and E. Rees,
+\emph{Vector bundles on projective 3-space},
+Inventiones Mathematicae \textbf{35} (1976), 131--153.
+\href{https://ncatlab.org/nlab/files/AtiyahReesVectorBundlesOnCP3.pdf}{Primary paper}.
+
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik
+\textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{ELN}
+G. A. Elliott, C. Li, and Z. Niu,
+\emph{Remarks on Villadsen algebras},
+Journal of Functional Analysis \textbf{287} (2024), 110547.
+\href{https://doi.org/10.1016/j.jfa.2024.110547}{doi:10.1016/j.jfa.2024.110547}.
+
+\bibitem{EN}
+G. A. Elliott and Z. Niu,
+\emph{Remarks on Villadsen algebras, II: A generalized construction
+and the comparison radius function}, preprint, 2025.
+\href{https://arxiv.org/abs/2510.13695v2}{arXiv:2510.13695v2}.
+
+\bibitem{GS}
+D. Grady and H. Sati,
+\emph{Twisted differential KO-theory}, preprint, 2019,
+Proposition 18.
+\href{https://arxiv.org/abs/1905.09085}{arXiv:1905.09085}.
+
+\bibitem{Hatcher}
+A. Hatcher,
+\emph{Vector Bundles and $K$-Theory}, version 2.2,
+November 2017.
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{Toms}
+A. S. Toms,
+\emph{On the classification problem for nuclear $C^*$-algebras},
+Annals of Mathematics \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\bibitem{Three}
+Gardella--Perera Section 16 research program,
+\emph{Three independent localized unitary torsion fields:
+One free target coordinate, secondary coherence,
+and radial reflection}, companion preprint,
+6 November 2026, Sections 2--4.
+Complete source and proof are included in the
+cumulative research archive.
+
+\bibitem{Four}
+Gardella--Perera Section 16 research program,
+\emph{Four independent localized unitary torsion fields:
+Relative permutohedral coherence and one free target coordinate},
+companion preprint, 6 November 2026,
+Theorem 1.1, Lemma 2.1 and Sections 6--8.
+Complete source and proof are included in the cumulative research archive.
+
+\bibitem{OldCone}
+Gardella--Perera Section 16 research program,
+\emph{Asymptotic geometric dimension and projection cones:
+The entire algebraic Cuntz subsemigroup of diagonal AH limits},
+prior research manuscript, 5 November 2026, Section 1.
+
+\bibitem{OldCost}
+Gardella--Perera Section 16 research program,
+\emph{Asymptotic bundle embedding costs:
+A stable reduction and an exact obstruction invisible to ordinary Chern classes},
+prior research manuscript, 5 November 2026, Sections 1 and 4.
+
+\bibitem{Zib}
+M. Zibrowius,
+\emph{Witt Groups of Complex Varieties},
+Ph.D. thesis, University of Cambridge, April 2011,
+pp.~28--29 and Lemma I.2.11.
+\href{https://www.math.uni-duesseldorf.de/~zibrowius/Research/Zibrowius_Thesis.pdf}{Author's thesis}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,898 @@
+\documentclass[11pt,a4paper]{article}
+
+
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Divisible torsion in multiplier K-theory at constant tracial scale},pdfsubject={Reduced products from finite rank buffers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Her}{Her}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\triv}{\theta}
+\newcommand{\aprt}{\hyperref[ref:aprt]{[APRT]}}
+\newcommand{\blackadar}{\hyperref[ref:blackadar]{[B]}}
+\newcommand{\cei}{\hyperref[ref:cei]{[CEI]}}
+\newcommand{\eht}{\hyperref[ref:eht]{[EHT]}}
+\newcommand{\gp}{\hyperref[ref:gp]{[GP]}}
+\newcommand{\hatcher}{\hyperref[ref:hatcher]{[H]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\DeclareMathOperator{\Fr}{Fr}
+\newcommand{\cyc}{\mathbb T}
+\title{Divisible torsion in multiplier $K$-theory\newline
+at constant tracial scale\newline
+\large Reduced products from finite rank buffers}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We construct a full hereditary subalgebra $B$ of a simple unital
+ordinary diagonal AH algebra $A$ with cube spectra such that
+$K_0(B)=\Q$, $K_1(B)=0$, and $K_0(\M(B))$ contains
+$\Q/\Z$. The algebra $B$ has constant finite tracial scale.
+More precisely, for any sequence of nontrivial prime powers $m_n$,
+the construction embeds
+$(\prod_n\Z/m_n)/(\bigoplus_n\Z/m_n)$ in $K_0(\M(B))$.
+The local torsion bundles come from joins of unitary groups.
+A finite trivializing cover gives an exact Hilbert-module buffer
+that kills each individual coordinate after finitely many
+stabilizations. Its rank is small compared with the replicated
+Chern obstruction, so every infinite-support sequence survives
+each fixed stabilization. Supersoft infima make the tracial scale
+constant while preserving the relevant module identities.
+All finite-coefficient $K$-groups of $B$ vanish, whereas those
+of its multiplier need not. The construction supplies explicit
+positive module representatives of the reduced-product group,
+but does not assert the compact-unit relations or coherent
+positive roots required for a Jiang--Su Cuntz-semigroup morphism.
+\end{abstract}
+
+
+
+\section{The result and its scope}
+
+Write $\overline\N=\N\cup\{\infty\}$. For a tracial state $\tau$
+on a unital algebra, $d_\tau$ denotes its dimension function,
+and $\widehat x(\tau)=d_\tau(x)$ for $x\in\Cu(A)$.
+All traces are normalized at $1_A$.
+The tracial scale of a hereditary algebra $\K_A(W)$ is the
+function $\widehat{[W]}$; constant scale below means this
+numerical function is constant.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $(m_n)_{n\geq1}$ be any sequence of prime powers at least two.
+There exist a simple, separable, unital, nuclear, stably finite
+ordinary diagonal AH algebra $A$ with cube spectra and stable
+rank one, and a full hereditary subalgebra $B\subset A$, such that
+\[
+ V(A)=\Q_+,\qquad K_0(B)=K_0(A)=\Q,\qquad
+ K_1(B)=K_1(A)=0,
+\]
+and
+\begin{equation}\hypertarget{eq:mainembedding}{}\label{eq:mainembedding}
+ \frac{\prod_{n\geq1}\Z/m_n}{\bigoplus_{n\geq1}\Z/m_n}
+ \ \hookrightarrow\ K_0(\M(B)).
+\end{equation}
+The tracial scale of $B$, on the normalized traces of $A$,
+is the constant $1/2$. The algebra $B$ is simple, separable,
+nuclear, stably finite, and of stable rank one.
+\end{theorem}
+
+\begin{corollary}\hypertarget{cor:divisible}{}\label{cor:divisible}
+The algebra $B$ can be chosen so that
+\[
+ \Q/\Z\hookrightarrow K_0(\M(B)),\qquad
+ K_*(B;\Z/k)=0\quad(k\geq2),\qquad
+ K_1(\M(B);\Z/k)\ne0\quad(k\geq2).
+\]
+\end{corollary}
+
+The proof combines published circle-index and Cuntz-semigroup
+results with an explicit common-core construction. The join
+index input is stated precisely in Section~\ref{sec:join}; its
+even-index hypothesis is essential. The supersoft and Hilbert-module
+ingredients are recalled in Section~\ref{sec:cu}.
+The theorem concerns multiplier $K$-theory. Constant numerical
+scale does not supply a Jiang--Su Cu-morphism: the additional
+unit and positivity conditions are discussed in
+Section~\ref{sec:scope}.
+
+\section{Circle joins and torsion bundles}\hypertarget{sec:join}{}\label{sec:join}
+
+For a free $C_p$-space $Z$, use the cohomological index
+\[
+ \operatorname{ind}_{C_p}(Z)
+ =\dim_{\F_p}\operatorname{im}
+ \bigl(H^*(BC_p;\F_p)\longrightarrow H^*(Z/C_p;\F_p)\bigr).
+\]
+The degree-zero class is included. We use the exact join
+formula when either index is even, as stated in
+\hyperref[ref:gg]{[GG]}, Theorem~1.1, citing
+\hyperref[ref:gkps]{[GKPS]}, Proposition~3.9(v).
+For $p=2$ the formula holds without a parity restriction;
+see \hyperref[ref:gkps]{[GKPS]}, Remarks~3.11 and~B.23.
+
+\begin{lemma}\hypertarget{lem:join}{}\label{lem:join}
+Let $Z$ be a finite free circle CW space admitting an equivariant
+embedding in a finite-dimensional standard complex sphere.
+If the mod-$p$ Euler class $h$ of $Z\to Z/\cyc$ satisfies
+$h^{r-1}\ne0$ and $h^r=0$, then the corresponding class on
+$Z^{*m}/\cyc$ satisfies
+\[
+ h^{mr-1}\ne0,\qquad h^{mr}=0.
+\]
+\end{lemma}
+
+\begin{proof}
+The map $\pi:Z/C_p\to Z/\cyc$ is an oriented circle bundle
+whose integral Euler class is $p$ times that of $Z\to Z/\cyc$.
+Its mod-$p$ Euler class is zero, so the Gysin sequence makes
+$\pi^*$ injective. For odd $p$, let $u$ be the degree-one
+class of the covering $Z\to Z/C_p$, and $v$ its Bockstein.
+Naturality gives $v=\pi^*h$, up to a nonzero normalization.
+The restriction of $u$ to the circle fibre is its generator,
+because the restricted covering has degree $p$. Hence
+\[
+ \pi_!\bigl(u\pi^*h^j\bigr)=h^j.
+\]
+The classes $v^j$ and $uv^j$ are nonzero for $0\leq j<r$
+and vanish for $j=r$. Thus the cyclic index is $2r$.
+For $p=2$, $u^2=\pi^*h$, and the same argument gives
+$u^{2r-1}\ne0$ and $u^{2r}=0$, again index $2r$.
+
+The quoted join theorem applies inductively, since every
+intermediate index is even. It gives index $2mr$ for $Z^{*m}$.
+Apply the same Gysin argument to its circle quotient.
+The nonzero degree-$(2mr-1)$ class forces $h^{mr-1}\ne0$;
+the zero degree-$2mr$ class and injectivity of $\pi^*$ give
+$h^{mr}=0$. The sphere embeddings and their joins meet the
+embedding hypotheses of the cited index theorem.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:core}{}\label{lem:core}
+Fix a prime $p$ and powers $r=p^b$, $m=p^a$, with $a,b\geq1$.
+There is a connected compact finite polyhedron $Y$, a line
+bundle $L$ over $Y$, and a rank-$r$ bundle $E=rL$ such that
+$mE\cong\triv^{mr}$ and $[E]-r$ has exact order $m$ in $K^0(Y)$.
+The bundle $E$ is trivial on an open cover of size $m$.
+There is a specified point belonging to just one member of
+that cover. If $h=c_1(L)\bmod p$, then
+\begin{equation}\hypertarget{eq:height}{}\label{eq:height}
+ h^{rm-1}\ne0,\qquad h^{rm}=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First set $J=U(r)^{*m}$, with diagonal central circle action,
+and $X=J/\cyc$. The standard projective-unitary calculation
+gives Euler height $r-1$ on $U(r)/\cyc$ when $r$ is a
+$p$-power; see \hyperref[ref:duan]{[D]}, Corollaries~5.4--5.5.
+Indeed the Euler subring is an additive direct summand, and
+its degree-$2j$ cyclic order is
+$\gcd\{\binom r1,\ldots,\binom rj\}$, divisible by $p$
+for $j<r$; reduction modulo $p$ therefore remains nonzero.
+The first-column map gives $h^r=0$.
+The equivariant embedding $u\mapsto r^{-1/2}u$ in the
+Hilbert--Schmidt sphere and Lemma~\ref{lem:join} give
+\eqref{eq:height} on $X$.
+
+Let $L$ be the associated line and put $E=rL$.
+On the open where the $j$th join weight is positive, its
+unitary coordinate trivializes $E$. These $m$ opens cover $X$.
+Pass to the unitary frame bundle $Y'=\Fr(mE)$ and pull back
+the data. Now $mE$ is actually trivial. Its total mod-$p$
+Chern class before pullback is
+\[
+ c(mE)=(1+h)^{mr}=1+h^{mr}=1.
+\]
+Pullback to $Y'$ is injective on mod-$p$ cohomology.
+To see this without a collapse assumption, choose frame
+vectors one at a time. At each sphere-bundle step the Euler
+class is the top Chern class of the remaining bundle, hence
+zero, so Gysin gives injectivity. The remaining orthogonal
+bundle still has total Chern class one. Induction proves
+the assertion and preserves \eqref{eq:height}.
+
+The join $J$ is $2$-connected. The circle fibration gives
+$\pi_2(X)=\Z$, $\pi_1(X)=0$, with $c_1(L)$ a generator.
+In the integral frame-bundle spectral sequence the only
+incoming differential to $H^2(X)=\Z$ is $d_2$ of the
+degree-one fibre generator, equal to $mr\,c_1(L)$.
+Thus its pullback has exact order $mr$.
+Consequently $c_1(E)=r c_1(L)$ has order $m$; together with
+the actual triviality of $mE$, this proves the order assertion.
+
+These compact spaces have finite CW type. Choose a finite
+polyhedral model of $Y'$ and pull back the bundles and cover.
+Use a pointed model whose distinguished point maps to a
+chosen join vertex and one of its frames. It retains a point
+in exactly one cover member. Homotopy invariance preserves
+the cohomology, the actual bundle trivialization, and the
+order assertion. Compact polyhedra admit neighborhood
+retract embeddings in Euclidean spaces.
+\end{proof}
+
+\section{An exact buffer and its complementary rank cost}
+
+For an open subset $U$ of a compact space and a bundle $E$,
+write $E_U=C_0(U,E)$, viewed as a Hilbert module over the
+ambient compact space.
+
+\begin{lemma}\hypertarget{lem:buffer}{}\label{lem:buffer}
+If a rank-$r$ bundle $E$ on $Y$ is trivial on
+$U_1,\ldots,U_m$, put $W_j=U_1\cup\cdots\cup U_j$ and
+\[
+ H=\bigoplus_{j=2}^m C_0(W_{j-1}\cap U_j).
+\]
+Then $H$ has fibre rank at most $m-1$, and there is an
+actual unitary Hilbert-module isomorphism
+\begin{equation}\hypertarget{eq:buffer}{}\label{eq:buffer}
+ E\oplus H^{\oplus r}\cong\triv^r\oplus H^{\oplus r}.
+\end{equation}
+If a point belongs to only one cover member, $H$ is zero there.
+\end{lemma}
+
+\begin{proof}
+For two opens $U,V$, choose a partition of unity $f+g=1$
+subordinate to them on $U\cup V$. The map
+\[
+ E_U\oplus E_V\longrightarrow E_{U\cup V},\qquad
+ (\xi,\eta)\longmapsto\sqrt f\,\xi+\sqrt g\,\eta
+\]
+is an adjointable coisometry, with adjoint
+$\xi\mapsto(\sqrt f\,\xi,\sqrt g\,\xi)$.
+Its kernel is $E_{U\cap V}$ via
+$\zeta\mapsto(-\sqrt g\,\zeta,\sqrt f\,\zeta)$.
+The coefficients and the vanishing at the boundaries of
+the opens make these maps well defined in both directions.
+Hence
+\[
+ E_U\oplus E_V\cong E_{U\cup V}\oplus E_{U\cap V}.
+\]
+Iterate to obtain
+\[
+ E\oplus\bigoplus_{j=2}^m E_{W_{j-1}\cap U_j}
+ \cong\bigoplus_{j=1}^m E_{U_j}.
+\]
+Every restricted bundle on the right and in the extra
+left summands is trivial, since each relevant intersection
+lies in $U_j$. Apply the same identity to $\triv^r$.
+This proves \eqref{eq:buffer}.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:cost}{}\label{lem:cost}
+Use the core in Lemma~\ref{lem:core}. If $0<\ell<m$, write
+$\ell=p^s u$ with $p\nmid u$, and put $d=rp^s$.
+On $Y^C$, let $E_j$ be the independent pullbacks of $E$.
+If $\bigoplus_{j=1}^C\ell E_j$, together with any trivial
+summands, embeds in a trivial bundle, its complement has
+rank at least $dC$. In particular, the bound $rC$ is
+uniform over all nonzero residues $\ell$ modulo $m$.
+\end{lemma}
+
+\begin{proof}
+Modulo $p$, $c(E)=(1+h)^r=1+h^r$, and
+\[
+ c(\ell E)^{-1}=(1+h^{rp^s})^{-u}.
+\]
+Its first positive coefficient is $-u h^d\ne0$, since
+$d<rm$. On $Y^C$ the inverse total Chern class has
+nonzero multidegree $(2d,\ldots,2d)$ component
+\begin{equation}\hypertarget{eq:cherncost}{}\label{eq:cherncost}
+ (-u)^C h_1^d\cdots h_C^d\ne0.
+\end{equation}
+Field K\"unneth proves nonvanishing. This is a component
+of the degree-$2dC$ Chern class of the complement, which
+therefore cannot have rank below $dC$.
+\end{proof}
+
+The contrast in the two estimates is the mechanism of the
+construction: the scalar buffer has ambient rank at most
+$m-1$, whereas every nonzero residue has complementary
+rank cost at least $r$. The rank $r$ can be an arbitrarily
+large power of the same prime. Identity \eqref{eq:buffer}
+still kills an individual defect after finitely many
+copies of the buffer.
+
+\section{Cuntz-semigroup tools}\hypertarget{sec:cu}{}\label{sec:cu}
+
+For a simple unital stable-rank-one algebra in the construction,
+$\Cu(A)$ has infima and addition distributes over them.
+The supersoft rank section of \aprt\ supplies a class
+$\sigma_t$ of constant rank $t>0$ satisfying
+\begin{equation}\hypertarget{eq:supersoft}{}\label{eq:supersoft}
+ \sigma_t+x=\alpha(t+\widehat x),\qquad
+ \widehat x\leq(1-\eps)t\ \Longrightarrow\ x\leq\sigma_t.
+\end{equation}
+The infimum preserves the infimum of ranks. We use
+\aprt, Theorems~3.8 and~6.12, Proposition~7.4(ii),
+Theorem~8.4 and Corollary~8.5, with the indicated arXiv
+numbering. No assertion that $t\mapsto\sigma_t$ is a
+Cu-morphism is needed.
+
+If $\widehat x\geq s$ and $\widehat y\geq t$, write
+$T_s(x)=\sigma_s\wedge x$. Distributing the two infima
+and using \eqref{eq:supersoft} gives
+\begin{equation}\hypertarget{eq:cap}{}\label{eq:cap}
+ \widehat{T_s(x)}=s,\qquad
+ T_s(x)+T_t(y)=T_{s+t}(x+y).
+\end{equation}
+Indeed the mixed terms $\sigma_s+y$ and $x+\sigma_t$
+dominate $\sigma_{s+t}$, so are redundant in the infimum.
+
+When $V(A)=\Q_+$, let $q_a$ denote its compact class of
+rational rank $a$, and put
+\[
+ \beta_t=\sup_{a\in\Q,\,0\leq a<t}q_a.
+\]
+It follows from \eqref{eq:supersoft} that
+$\beta_t\leq\sigma_t$. We also use the stable-rank-one
+Hilbert-module theorem of \cei: equality in $\Cu(A)$ is
+isomorphism of countably generated Hilbert modules, and
+an ordered class can be represented by a closed submodule
+of a module representing the larger class.
+
+\section{The cube system and its common cores}\hypertarget{sec:system}{}\label{sec:system}
+
+Start with $X_0=[0,1]^6$ and, for $i\geq1$, put
+\[
+ n_i=i(i+2),\quad C_i=\prod_{j=1}^i n_j,\quad
+ Q_i=\prod_{j=1}^i(n_j+1),\quad R_i=12Q_i,
+ \qquad C_0=Q_0=1.
+\]
+Then
+\begin{equation}\hypertarget{eq:proportions}{}\label{eq:proportions}
+ Q_i=((i+1)!)^2,\qquad
+ \theta_i=C_i/Q_i=\frac{i+2}{2(i+1)}\downarrow\theta=\frac12.
+\end{equation}
+Set $X_i=X_0^{C_i}$, $A_i=M_{R_i}(C(X_i))$, and
+\[
+ \phi_{i-1,i}(a)
+ =\operatorname{diag}(a\circ\pi_1,\ldots,a\circ\pi_{n_i},a(\xi_i)),
+\]
+with the independent coordinate projections and evaluation
+points to be chosen below.
+
+For the prescribed $m_n=p_n^{a_n}$ choose powers
+$r_n=p_n^{b_n}$ so that
+\begin{equation}\hypertarget{eq:growth}{}\label{eq:growth}
+ \frac{r_n}{m_n-1}\longrightarrow\infty.
+\end{equation}
+Let $Y_n,E_n$ and its $m_n$-set cover be supplied by
+Lemma~\ref{lem:core}; write $H_n^{\rm buf}$ for its scalar
+buffer. Fix a distinguished point where that buffer vanishes.
+
+Insert these cores at stages $j_1<j_2<\cdots$, retaining
+all previous factors. To make the bookkeeping explicit,
+write the current core as $K_{n-1}=F_{n-1}^{\rm core}
+\times[0,1]^{f_{n-1}}$. At stage $j_n$, replicate it in
+$C_{j_n}/C_{j_{n-1}}$ independent copies, use $D_n$ free
+coordinates for a neighborhood-retract embedding of $Y_n$,
+and set
+\begin{align}
+ F_n^{\rm core}
+ &= (F_{n-1}^{\rm core})^{C_{j_n}/C_{j_{n-1}}}\times Y_n,
+ \hypertarget{eq:core}{}\label{eq:core}\\
+ f_n&=f_{n-1}C_{j_n}/C_{j_{n-1}}-D_n,
+ \qquad K_n=F_n^{\rm core}\times[0,1]^{f_n}.
+ \nonumber
+\end{align}
+At the first stage all coordinates are free. Impose
+$D_n/(6C_{j_n})<2^{-n-2}$. Then more than half the coordinates
+remain free forever. Every earlier $Y_a$ occurs as a full
+independent factor, with exactly $C_{j_n}/C_{j_a}$ copies.
+All other factors may be fixed at their distinguished points.
+
+The embeddings are chosen with empty interior. Each later
+evaluation point avoids the finitely many coordinate pullbacks
+of already inserted cores. Their complement is dense open,
+so this restriction is compatible with the usual tail-dense
+simplicity schedule: enumerate bases of the $X_i$ and ensure
+that a later coordinate image of some evaluation point meets
+each prescribed basic open set. Every nonzero positive
+finite-stage element then acquires a full constant block
+at a later stage. Hence the limit $A$ is simple. The maps
+are injective because they include coordinate maps.
+
+The algebra is separable and nuclear. Compactness of the
+finite-stage trace spaces supplies a tracial state; simplicity
+makes it faithful, giving stable finiteness. Stable rank one
+is \eht, Theorem~4.1. Projection lifting and contractibility
+give
+\begin{equation}\hypertarget{eq:k}{}\label{eq:k}
+ V(A)=\bigcup_iR_i^{-1}\N_0=\Q_+,\qquad
+ K_0(A)=\Q,\qquad K_1(A)=0.
+\end{equation}
+The homogeneous comparison estimate
+\hyperref[ref:toms]{[T]}, Corollary~5.2, and the limit
+estimates \hyperref[ref:brttw]{[BRTTW]}, Propositions~3.2.3--3.2.4,
+give
+\begin{equation}\hypertarget{eq:radius}{}\label{eq:radius}
+ \operatorname{rc}(A)
+ \leq\lim_i\frac{6C_i-1}{2R_i}=\frac18.
+\end{equation}
+
+Fix an insertion stage $j$. Its coordinate proportion at
+stage $i$ is
+\[
+ \eta_{j,i}=\frac{C_i/C_j}{Q_i/Q_j},\qquad
+ \eta_j=\lim_i\eta_{j,i}=\theta/\theta_j>0.
+\]
+If $\nu_{j,i}$ is the normalized counting measure of its
+constant branches, old constant branches retain their
+mass and new ones add a positive measure. Thus
+\begin{equation}\hypertarget{eq:measure}{}\label{eq:measure}
+ \nu_{j,i}\uparrow\nu_j,\qquad
+ \nu_j(X_j)=1-\eta_j,\qquad
+ \|\nu_j-\nu_{j,i}\|=\eta_{j,i}-\eta_j.
+\end{equation}
+Every limiting trace restricts on $A_j$ to integration
+against $\eta_j\mu+\nu_j$, for a probability measure $\mu$.
+For each $x\in X_j$, there is a limiting trace with
+$\mu=\delta_x$: at later stages evaluate at the point
+whose coordinate blocks all equal $x$, then take a diagonal
+weak-star cluster point of the restrictions. This observation
+will identify the exact minimum tracial ranks below.
+
+\section{Local fields and constant-rank caps}\hypertarget{sec:blocks}{}\label{sec:blocks}
+
+Fix block $n$ and abbreviate its insertion matrix size by
+$R=R_{j_n}$, bundle rank by $r=r_n$, and order by $m=m_n$.
+Take a retract neighborhood $O$ of $K_n$ in $X_{j_n}$,
+with retraction $\rho$. Choose continuous scalar functions
+$f,g$ such that $f>0$ exactly on $O$, $f=1$ on $K_n$,
+and $g=0$ exactly on $K_n$. Pull $E_n$ from its new factor
+to $O$. After a finite matrix embedding, define
+\begin{equation}\hypertarget{eq:fields}{}\label{eq:fields}
+ a_1=fp_E,\quad a_0=f1_r,\qquad
+ b_1=a_1\oplus g1_r,\quad b_0=a_0\oplus g1_r.
+\end{equation}
+The first fields extend by zero off $O$; the $g$ blocks
+are global. The insertion stage can be chosen large enough
+for all matrices to fit. The number of matrix coordinates
+needed to embed $E_n$ depends only on its new factor, not
+on all previous factors of $K_n$.
+
+Both $b_j$ have the rank function
+\begin{equation}\hypertarget{eq:rankfield}{}\label{eq:rankfield}
+ h=r1_O+r1_{X_{j_n}\setminus K_n},\qquad r\leq h\leq2r.
+\end{equation}
+The scalar $b_0$ contains a trivial rank-$r$ submodule
+globally, through the normalized pair $(\sqrt f,\sqrt g)$,
+since $f+g>0$ everywhere.
+
+Pull the cover buffer of Lemma~\ref{lem:buffer} to $O$ and
+extend each scalar summand by zero. A positive diagonal
+matrix $V$ represents it; its rank function $v$ satisfies
+$0\leq v\leq m-1$ and vanishes at the distinguished core
+points. The upper-module identity \eqref{eq:buffer},
+after adding the same scalar ideal
+$C_0(X_{j_n}\setminus K_n)^r$ to both sides, gives
+\begin{equation}\hypertarget{eq:rawrelations}{}\label{eq:rawrelations}
+ m[b_1]=m[b_0],\qquad [b_1]+r[V]=[b_0]+r[V].
+\end{equation}
+Thus no ambient extension of a variable-rank unitary
+is required.
+
+Write $\eta_i=\eta_{j_n,i}$, $\eta=\eta_{j_n}$,
+$\nu_i=\nu_{j_n,i}$ and $\nu=\nu_{j_n}$. Put
+\begin{equation}\hypertarget{eq:ts}{}\label{eq:ts}
+ \begin{aligned}
+ t_i&=R^{-1}\left(r\eta_i+\int h\,d\nu_i\right),&
+ t&=R^{-1}\left(r\eta+\int h\,d\nu\right),\\
+ s_i&=R^{-1}\int v\,d\nu_i,&
+ s&=R^{-1}\int v\,d\nu.
+ \end{aligned}
+\end{equation}
+Since $h\geq r$, the sequence $t_i$ increases to $t$.
+Every $t_i<t$: tail density supplies a later point branch
+in the nonempty open $O\setminus K_n$, where $h=2r$.
+Also $s_i\uparrow s$ and $s>0$, since some point branch
+meets a nonempty buffer support. The surviving point traces
+and \eqref{eq:rankfield} show that $t$ and $s$ are precisely
+the minimum normalized tracial ranks of $b_j$ and $V$.
+The minima occur on $K_n$ and at a distinguished vertex,
+respectively. In particular,
+\begin{equation}\hypertarget{eq:localbounds}{}\label{eq:localbounds}
+ 0<t\leq2r/R,\qquad0<s\leq(m-1)/R.
+\end{equation}
+
+Define the constant-rank classes
+\begin{equation}\hypertarget{eq:caps}{}\label{eq:caps}
+ c_1=\sigma_t\wedge[b_1],\qquad
+ c_0=\sigma_t\wedge[b_0],\qquad
+ d_0=\sigma_s\wedge[V].
+\end{equation}
+By \eqref{eq:cap} and \eqref{eq:rawrelations},
+\begin{equation}\hypertarget{eq:caprelations}{}\label{eq:caprelations}
+ \widehat c_1=\widehat c_0=t,\quad\widehat d_0=s,\qquad
+ mc_1=mc_0,\quad c_1+r d_0=c_0+r d_0.
+\end{equation}
+
+At stage $i$, each coordinate block of $b_0$ supplies a
+trivial rank-$r$ submodule, and its old point blocks supply
+their full support projections. Hence $q_{t_i}\leq[b_0]$.
+The old point support projections of $V$ give
+$q_{s_i}\leq[V]$. Passing to suprema and using
+$\beta_t\leq\sigma_t$ yields
+\begin{equation}\hypertarget{eq:scalarbelow}{}\label{eq:scalarbelow}
+ \beta_t\leq c_0,\qquad\beta_s\leq d_0.
+\end{equation}
+
+There are explicit twisted approximants $z_i\leq c_1$.
+In each coordinate block retain $f'p_E$, where $f'=1$
+on $K_n$ and has support in $O$; replace every old point
+block by its full support projection. This field has
+maximum normalized rank $t_i<t$, so it lies below
+$\sigma_t$ by \eqref{eq:supersoft}, as well as below
+$[b_1]$. On every later common core, a cutoff with
+parameter less than one retains every coordinate $E$
+and all old point supports. Its normalized rank is at least
+\begin{equation}\hypertarget{eq:approximants}{}\label{eq:approximants}
+ t-\epsilon_i,\qquad
+ 0\leq\epsilon_i\leq\frac{2r}{R}(\eta_i-\eta)
+ \longrightarrow0.
+\end{equation}
+Indeed the missing point mass has rank at most $2r$,
+and the remaining coordinate loss is bounded by
+$r(\eta_i-\eta_j)$. This estimate is uniform on all later
+common cores. On those cores the finite-stage rank of
+$b_0$ is $t_j\leq t$. The point part of $V$ has normalized
+rank $s_j\leq s$, while its coordinate part has rank at
+most $m-1$ per independent factor.
+
+\section{Balanced modules and a product homomorphism}
+
+Restore the block indices. The insertion stages may satisfy
+all previous conditions and also
+\begin{equation}\hypertarget{eq:summability}{}\label{eq:summability}
+ \sum_{n\geq1}\frac{2m_n r_n+m_n-1}{R_{j_n}}<\frac1{16}.
+\end{equation}
+Set $T=1/2$ and
+$b=T-\sum_n(m_n t_n+s_n)>0$.
+For a residue sequence $\ell=(\ell_n)$, with
+$0\leq\ell_n<m_n$, put
+\begin{equation}\hypertarget{eq:balanced}{}\label{eq:balanced}
+ w_\ell=\beta_b+
+ \sum_{n\geq1}\bigl(\ell_n c_{1,n}
+ +(m_n-\ell_n)c_{0,n}+d_{0,n}\bigr),\qquad w=w_0.
+\end{equation}
+These are suprema of increasing finite sums. Their tracial
+ranks are all the constant $T$.
+
+\begin{lemma}\hypertarget{lem:family}{}\label{lem:family}
+With addition of residues coordinatewise modulo $m_n$,
+\begin{equation}\hypertarget{eq:family}{}\label{eq:family}
+ w_\ell+w_{\ell'}=w+w_{\ell+\ell'},\qquad
+ w_\ell+w_{-\ell}=2w.
+\end{equation}
+Moreover $\beta_T\leq w\leq[1_A]$.
+\end{lemma}
+
+\begin{proof}
+The first identity follows block by block from
+$m_n c_{1,n}=m_n c_{0,n}$, including the carry when
+$\ell_n+\ell'_n\geq m_n$. The two buffer summands and
+two copies of $\beta_b$ agree on both sides. Suprema
+preserve the equality. The second identity follows by
+taking opposite residues. Inequality $\beta_T\leq w$
+comes from \eqref{eq:scalarbelow}. Since every normalized
+trace gives $\widehat w=T=1/2$ and
+$\operatorname{rc}(A)\leq1/8$, comparison gives
+$w\leq[1_A]$.
+\end{proof}
+
+Represent $w$ by a Hilbert submodule $W$ of $A$ and set
+$B=\K_A(W)$. The second identity in \eqref{eq:family}
+gives an actual isomorphism $W_\ell\oplus W_{-\ell}\cong W^2$.
+Let $P_\ell\in M_2(\M(B))$ be the projection onto the
+first summand. Define
+\begin{equation}\hypertarget{eq:Delta}{}\label{eq:Delta}
+ \Delta:\prod_n\Z/m_n\longrightarrow K_0(\M(B)),\qquad
+ \Delta(\ell)=[P_\ell]-[1_{\M(B)}].
+\end{equation}
+Isomorphic complemented range modules give equivalent
+multiplier projections, so this class is independent of
+the chosen realization. The first identity in
+\eqref{eq:family} proves additivity.
+
+\begin{lemma}\hypertarget{lem:finitekernel}{}\label{lem:finitekernel}
+Every finite-support sequence belongs to $\ker\Delta$.
+\end{lemma}
+
+\begin{proof}
+The second relation in \eqref{eq:caprelations} replaces
+one $c_{1,n}$ by $c_{0,n}$ after adding $r_n$ copies of
+$d_{0,n}$. This buffer is an actual summand of a module
+for $w$. For finitely many nonzero coordinates, finitely
+many such replacements give
+$w_\ell+kw=(k+1)w$ for some finite $k$. This is an actual
+stable module isomorphism and makes \eqref{eq:Delta} zero.
+\end{proof}
+
+\section{Every infinite-support sequence survives}
+
+\begin{proposition}\hypertarget{prop:kernel}{}\label{prop:kernel}
+The kernel of $\Delta$ is exactly $\bigoplus_n\Z/m_n$.
+\end{proposition}
+
+\begin{proof}
+Suppose $\Delta(\ell)=0$ and $\ell$ has infinite support.
+The definition of Grothendieck equivalence supplies a
+projection range $V$ in a finite amplification of $W$
+with $W_\ell\oplus V\cong W\oplus V$.
+Add the complementary range of that projection. Then
+\begin{equation}\hypertarget{eq:stabilization}{}\label{eq:stabilization}
+ w_\ell+kw=(k+1)w
+\end{equation}
+for a finite $k\geq0$. No noncompact summand is cancelled.
+
+By \eqref{eq:growth}, choose $n_0$ in the support so large that
+$r_{n_0}>(k+1)(m_{n_0}-1)$.
+Write $r,m,R,\eta$ for this block's data and let $d\geq r$
+be its inverse-Chern degree from Lemma~\ref{lem:cost},
+for the nonzero residue $\ell_{n_0}$. Put
+\begin{equation}\hypertarget{eq:kappa}{}\label{eq:kappa}
+ \kappa=\frac{(d-(k+1)(m-1))\eta}{R}>0.
+\end{equation}
+Choose $M\geq n_0$ so that the omitted constant-rank
+source tail in \eqref{eq:stabilization} is less than
+$\kappa/8$. For each nonzero $\ell_n$, $n\leq M$,
+choose $z_{n,i_n}$ from \eqref{eq:approximants} so that
+the total weighted rank loss is less than $\kappa/8$.
+Every other source summand in this finite prefix is a
+copy of $c_{0,n}$, $d_{0,n}$, or $\beta_b$.
+Use \eqref{eq:scalarbelow} to choose scalar compact
+submodules in them with total rank loss below $\kappa/8$.
+Their sum is one scalar compact $q_s$. All multiplicities
+from the left side of \eqref{eq:stabilization}, including
+the $k$ extra baseline copies, are included.
+
+A fixed cutoff, with parameter less than one, of
+\begin{equation}\hypertarget{eq:source}{}\label{eq:source}
+ \sum_{n\leq M}\ell_n z_{n,i_n}+q_s
+\end{equation}
+is compactly contained in the left side of
+\eqref{eq:stabilization}. On every later common core
+it has normalized rank at least
+\begin{equation}\hypertarget{eq:sourcerank}{}\label{eq:sourcerank}
+ (k+1)T-3\kappa/8.
+\end{equation}
+The retained bundle and point blocks have value one
+before cutoff, so their ranks are unchanged.
+
+The cutoff compares to a finite target approximant
+from the right side of \eqref{eq:stabilization}.
+Replace its finitely many $c_{0,n}$ and $d_{0,n}$ terms
+by $[b_{0,n}]$ and $[V_n]$, respectively, and lift the
+comparison to a finite homogeneous stage. Pass to a later
+insertion stage $J$ whose common core contains every
+factor used. A further sufficiently small cutoff, if
+needed for reflection, retains all selected bundle and
+point supports.
+
+Freeze every factor except the independent $Y_{n_0}$
+factors at its distinguished vertex. There are
+$C=C_J/C_{j_{n_0}}$ unfrozen factors. The source support
+contains $\ell_{n_0}$ copies of $E$ on each factor and
+is otherwise trivial: every other $E_n$ has been
+restricted to a point. Target baselines are trivial
+on the common core. For $n\ne n_0$, target coordinate
+buffers vanish at the chosen vertices; their point
+supports are constant. For $n=n_0$, enlarge its scalar
+coordinate buffer to a trivial bundle of rank $(m-1)C$.
+
+The resulting target support is a trivial bundle of
+normalized rank at most
+\begin{equation}\hypertarget{eq:targetrank}{}\label{eq:targetrank}
+ (k+1)T+(k+1)(m-1)C/R_J.
+\end{equation}
+Indeed its baseline rank is the finite-stage minimum
+$t_{n,J}\leq t_n$, each buffer's point rank is
+$s_{n,J}\leq s_n$, and the scalar background has rank
+at most $b$. These bounds include any target terms
+beyond the source prefix $M$.
+
+By \eqref{eq:sourcerank}--\eqref{eq:targetrank}, comparison
+would give a genuine complementary bundle of rank
+strictly less than
+\[
+ (k+1)(m-1)C+\frac{\kappa R_J}{2}<dC,
+\]
+because $C/R_J=\eta_{j_{n_0},J}/R\geq\eta/R$.
+This contradicts Lemma~\ref{lem:cost}.
+
+All support-bundle comparisons occur on the compact test
+core. Retained source spectra are uniformly positive
+there. The variable scalar target buffer was enlarged
+to an explicit trivial bundle. No bundle extraction
+for a general positive class is used. Together with
+Lemma~\ref{lem:finitekernel}, this proves the proposition.
+\end{proof}
+
+\section{The hereditary algebra and divisible torsion}
+
+Proposition~\ref{prop:kernel} proves the embedding
+\eqref{eq:mainembedding}. The hereditary algebra $B$ is
+full because $A$ is simple and $W\ne0$. It is strongly
+Morita equivalent to $A$, so \eqref{eq:k} gives its
+stated $K$-groups. Simplicity, separability, nuclearity,
+and stable rank one pass to the hereditary algebra.
+Stable finiteness also follows from its realization
+inside the stably finite unital algebra $A$.
+Its scale is $w$, with constant rank $T=1/2$.
+This completes Theorem~\ref{thm:main}.
+
+For $m_n=p^n$, the reduced product contains
+$\Z[1/p]/\Z$. Explicitly, send $a/p^j$ modulo $\Z$ to
+the class of the sequence that is zero for $n<j$ and
+is $a p^{n-j}$ modulo $p^n$ for $n\geq j$.
+Changing representatives or adding fractions changes
+only a finite prefix. A nonzero fraction has infinitely
+many nonzero coordinates, so the homomorphism is injective.
+
+To obtain all of $\Q/\Z$, choose the order sequence as
+an enumeration of pairs $(p,a)$, with every prime $p$
+occurring with $a\to\infty$ on its own infinite subsequence.
+Choose the corresponding $p$-power ranks so that
+\eqref{eq:growth} holds in the full sequence. The direct
+sum of the resulting Pr\"ufer subgroups injects into
+the reduced product, since a finite sum supported on
+disjoint prime subsequences cannot have finite support
+unless every summand vanishes. This direct sum is
+$\Q/\Z$.
+
+For any $C^*$-algebra $D$, the coefficient exact sequence
+contains
+\[
+ K_i(D)\xrightarrow{k}K_i(D)\longrightarrow K_i(D;\Z/k)
+ \longrightarrow K_{i-1}(D)\xrightarrow{k}K_{i-1}(D);
+\]
+see \blackadar. Multiplication by $k$ is an isomorphism
+on $K_0(B)=\Q$, and $K_1(B)=0$, so all finite-coefficient
+groups of $B$ vanish. The same sequence for $\M(B)$
+surjects from $K_1(\M(B);\Z/k)$ onto the nonzero
+$k$-torsion subgroup of $K_0(\M(B))$. This proves
+Corollary~\ref{cor:divisible}.
+
+\section{What the positive representatives provide}\hypertarget{sec:scope}{}\label{sec:scope}
+
+The construction gives more than an abstract subgroup.
+The balanced family \eqref{eq:balanced} consists of
+positive Hilbert-module classes of one constant rank,
+with the exact addition law \eqref{eq:family}.
+All corresponding multiplier projections lie in
+$M_2(\M(B))$. Finite prefixes vanish by explicit module
+isomorphisms after finitely many stabilizations.
+The required number of stabilizations is not uniform:
+the complementary rank cost at far coordinates exceeds
+every fixed multiple of the buffer rank. This is why
+an infinite sequence can survive while all its finite
+prefixes vanish.
+
+The scope stops at this multiplier result. The baseline
+satisfies $\beta_T\leq w$ and $w\leq[1_A]$; it has not
+been shown, after normalization to rank one, to satisfy
+the lower-unit relation $2w=[1_A]+w$ needed by the
+idempotent formulation of a unit-preserving Jiang--Su
+ray. A torsion class in $K_0(\M(B))$ does not by itself
+give compatible positive roots, the mixed compact-unit
+equalities, or preservation of the ambient way-below
+relation. Accordingly this paper does not claim a
+solution to \gp, Problem~16.3. It establishes that
+absence of divisible multiplier torsion cannot serve
+as a general obstruction in the constant finite-scale
+setting considered here.
+
+\section*{References}
+\begingroup\raggedright
+
+\paragraph{[APRT]}\hypertarget{ref:aprt}{}\label{ref:aprt}
+Ramon Antoine, Francesc Perera, Leonel Robert, and Hannes Thiel,
+\emph{$C^*$-algebras of stable rank one and their Cuntz semigroups},
+Duke Mathematical Journal \textbf{171} (2022), no.~1, 33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+Numbering follows
+\href{https://arxiv.org/abs/1809.03984v3}{arXiv:1809.03984v3},
+4 December 2024.
+
+\paragraph{[B]}\hypertarget{ref:blackadar}{}\label{ref:blackadar}
+Bruce Blackadar, \emph{$K$-Theory for Operator Algebras},
+second edition, Mathematical Sciences Research Institute
+Publications, vol.~5, Cambridge University Press, 1998.
+\href{https://bruceblackadar.com/Mathematics/book6.pdf}{Author's copy}.
+
+\paragraph{[BRTTW]}\hypertarget{ref:brttw}{}\label{ref:brttw}
+Bruce Blackadar, Leonel Robert, Aaron P.~Tikuisis, Andrew S.~Toms,
+and Wilhelm Winter, \emph{An algebraic approach to the radius
+of comparison}, Transactions of the American Mathematical
+Society \textbf{364} (2012), 3657--3674.
+\href{https://doi.org/10.1090/S0002-9947-2012-05538-3}{doi:10.1090/S0002-9947-2012-05538-3}.
+
+\paragraph{[CEI]}\hypertarget{ref:cei}{}\label{ref:cei}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik
+\textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\paragraph{[D]}\hypertarget{ref:duan}{}\label{ref:duan}
+Haibao Duan, \emph{The cohomology of projective unitary groups},
+\href{https://arxiv.org/abs/1710.09222v6}{arXiv:1710.09222v6},
+25 July 2024, especially Corollaries~5.4--5.5.
+
+\paragraph{[EHT]}\hypertarget{ref:eht}{}\label{ref:eht}
+George A.~Elliott, Toan M.~Ho, and Andrew S.~Toms,
+\emph{A class of simple $C^*$-algebras with stable rank one},
+Journal of Functional Analysis \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+
+\paragraph{[GG]}\hypertarget{ref:gg}{}\label{ref:gg}
+Rafael Gomes and Gustavo Granja,
+\emph{The cohomological index of free $\Z/p$-actions is not
+additive with respect to join}, Topology and its Applications
+\textbf{291} (2021), 107612.
+\href{https://doi.org/10.1016/j.topol.2021.107612}{doi:10.1016/j.topol.2021.107612}.
+\href{https://arxiv.org/abs/2012.06378v2}{arXiv:2012.06378v2},
+Theorem~1.1.
+
+\paragraph{[GKPS]}\hypertarget{ref:gkps}{}\label{ref:gkps}
+Gustavo Granja, Yael Karshon, Milena Pabiniak, and Sheila Sandon,
+\emph{Givental's non-linear Maslov index on lens spaces},
+\href{https://arxiv.org/abs/1704.05827v3}{arXiv:1704.05827v3},
+9 April 2020, Proposition~3.9(v), Remarks~3.11 and~B.23.
+
+\paragraph{[GP]}\hypertarget{ref:gp}{}\label{ref:gp}
+Eusebio Gardella and Francesc Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences \textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\paragraph{[H]}\hypertarget{ref:hatcher}{}\label{ref:hatcher}
+Allen Hatcher, \emph{Vector Bundles and $K$-Theory}, version~2.2,
+November 2017, Chapters~1--2.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VBpage.html}{Author's text}.
+
+\paragraph{[T]}\hypertarget{ref:toms}{}\label{ref:toms}
+Andrew S.~Toms, \emph{Comparison theory and smooth minimal
+$C^*$-dynamics}, Communications in Mathematical Physics
+\textbf{289} (2009), 401--433.
+\href{https://doi.org/10.1007/s00220-008-0665-4}{doi:10.1007/s00220-008-0665-4}.
+
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

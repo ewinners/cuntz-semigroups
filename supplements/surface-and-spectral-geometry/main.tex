@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Surface representations, spectral multiplicities and geometry — Supplementary mathematical notes}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+This volume preserves complete supplementary mathematical arguments on one subject. The primary manuscripts supply the main exposition; the notes retain independent constructions,\allowbreak{} counterexamples,\allowbreak{} sharp hypotheses and rigorous partial results. Source identifiers serve only to make the proof mapping unambiguous. A theorem keeps its stated assumptions,\allowbreak{} and a recorded unresolved extension remains unresolved.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Scope and notation}\hypertarget{scope-and-notation}{}\label{scope-and-notation}
+
+This volume preserves complete supplementary mathematical arguments on one subject. The primary manuscripts supply the main exposition; the notes retain independent constructions,\allowbreak{} counterexamples,\allowbreak{} sharp hypotheses and rigorous partial results. Source identifiers serve only to make the proof mapping unambiguous. A theorem keeps its stated assumptions,\allowbreak{} and a recorded unresolved extension remains unresolved.
+
+\section{Marked scalar Cu and the stable moduli of surface groups}\hypertarget{result-marked-scalar-cu-and-the-stable-moduli-of-surface-groups}{}\label{result-marked-scalar-cu-and-the-stable-moduli-of-surface-groups}
+
+Predecessor \href{../coefficient-and-index-tests/main.pdf\#nameddest=result-spectral-cutoffs-and-the-rank-two-failure-of-ww-descent}{\emph{Spectral cutoffs and the rank-two failure of WW descent}}. The representation geometry below supplies the input for the published Lawson and Ramras theorems.
+
+\subsection{From marked scalar APT to stable moduli of flat connections}\hypertarget{from-marked-scalar-apt-to-stable-moduli-of-flat-connections}{}\label{from-marked-scalar-apt-to-stable-moduli-of-flat-connections}
+
+Let Γ be a finitely generated discrete group and A=\allowbreak{}C*(Γ) its full group C*-algebra. Retain the scalar internal hom H=\allowbreak{}⟦Cu(A),\allowbreak{}ℕ̄⟧,\allowbreak{} the evaluation of its endpoints on Cu(A),\allowbreak{} and the marked unit of A. Let Hₙ be the compact arrows of value n at the unit,\allowbreak{} endowed with the topology generated by the conditions F(x)\textgreater r for x∈\allowbreak{}Cu(A),\allowbreak{} integer r≥\allowbreak{}0. Direct sum combines these spaces into a graded topological abelian monoid. Its associated connective spectrum is the homotopy cofiber of the Bott map Σ²Kdef(Γ)→\allowbreak{}Kdef(Γ). In particular this construction recovers the additive deformation representation spectrum from the specified APT data. If a ring-spectrum multiplication is requested,\allowbreak{} tensor products of representations also use the group diagonal as additional data.
+
+Scalar representation input. For a separable unital algebra,\allowbreak{} the compact scalar arrows of finite degree n are exactly finite-dimensional representations of total dimension n modulo unitary equivalence,\allowbreak{} up to the conventional empty representation for n=\allowbreak{}0. A quick reconstruction: a Cu morphism to ℕ̄ is finite on the unit. Its zero ideal gives a quotient on which the induced generalized morphism is faithful. Any collection of pairwise orthogonal nonzero positive elements there contributes at least its cardinality,\allowbreak{} bounded by n.~An infinite-dimensional C*-algebra has arbitrarily large such finite collections. The quotient is finite dimensional,\allowbreak{} and the integer values on rank-one elements are precisely the multiplicities. Conversely every such representation defines the compact arrow. A joint finite-dimensional quotient detects distinct multiplicities. The general nonunital scalar lifting theorem and its compact-operator realization criterion are proved in \href{../../manuscripts/scalar-targets/main.pdf}{Scalar realization and compact-operator targets}.
+
+The endpoint topology in this assertion is essential. For a unital representation π into Mₙ,\allowbreak{} the rank of (π⊗\allowbreak{}id)(a) is lower semicontinuous in point-norm topology on π,\allowbreak{} by norm continuity and spectral cutdown,\allowbreak{} also on stabilized inputs by finite-sum approximation. Conversely for a positive contraction a the ordinary unnormalized trace Tr π(a) is the integral from 0 to 1 of the ranks of π((a−t)₊). Lower sums express this trace as a supremum of finite positive linear combinations of lower semicontinuous functions. It is continuous since Tr π(1−a)=\allowbreak{}n−Tr π(a). Such traces separate finite-dimensional representations up to unitary equivalence,\allowbreak{} by passing to their joint finite-dimensional quotient. For completeness, the point-norm space \(\operatorname{Hom}_1(A,M_n)\) is compact: it is the closed subset, defined by the linearity, multiplicativity, adjoint and unit equations, of \(\prod_{a\in A}\{x\in M_n:\|x\|\leq\|a\|\}\). Each factor is compact, so Tychonoff's theorem applies; the induced product topology is precisely point-norm convergence. The quotient by the compact conjugation group U(n) therefore maps continuously and bijectively onto a Hausdorff Hₙ,\allowbreak{} hence homeomorphically. For A=\allowbreak{}C*(Γ) the strata become Hom(Γ,\allowbreak{}U(n))/U(n) with the usual strict orbit topology. Their addition agrees with block sum. Lawson's cofiber theorem for this monoid yields the asserted spectrum. It uses strict orbits here,\allowbreak{} whereas the definition of deformation K-theory itself retains homotopy orbits.
+
+For Γ=\allowbreak{}π₁(\(Σ_{g}\)) of a closed connected orientable surface g≥\allowbreak{}1,\allowbreak{} mark also the one-dimensional trivial character. Stabilize the strata by adding that character once at each step. The resulting stable character space is the stable unitary flat-connection moduli space; Ramras proves its homotopy type is Sym∞(\(Σ_{g}\)). Equivalently it has homotopy type (S¹)²ᵍ×ℂP∞. In particular π₁≅\allowbreak{}ℤ²ᵍ,\allowbreak{} π₂≅\allowbreak{}ℤ,\allowbreak{} and πⱼ=\allowbreak{}0 for j\textgreater2. This recovers the genus and a nontrivial second homotopy class. For genus g≥\allowbreak{}2 the scalar APT object of the reduced group algebra vanishes by the \href{../additional-results/dynamical-quotient-complements/main.pdf#nameddest=result-crossed-product-scalar-bivariant-cu-finite-orbits-and-amenability}{finite-dimensional amenability criterion}. To recall the argument,\allowbreak{} a nonzero path has a nonzero finite-dimensional representation σ weakly contained in the regular λ. The trivial representation is contained in σ⊗\allowbreak{}σ̄,\allowbreak{} and λ⊗\allowbreak{}σ̄ is a finite multiple of λ by absorption. Weak containment of the trivial representation in λ is equivalent to amenability,\allowbreak{} and the surface group is nonamenable for g≥\allowbreak{}2. At g=\allowbreak{}1 the group is amenable and full and reduced agree.
+
+\subsection{Sources and scope}\hypertarget{provenance-and-review}{}\label{provenance-and-review}
+
+The character-space topology is proved directly above. The finite-dimensional amenability argument is also included above and in \href{../additional-results/dynamical-quotient-complements/main.pdf#nameddest=result-crossed-product-scalar-bivariant-cu-finite-orbits-and-amenability}{Crossed-product scalar bivariant Cu: finite orbits and amenability}. The additional conclusion combines this marked APT input with \href{https://arxiv.org/abs/0809.0466}{Lawson's Bott-cofiber theorem} and \href{https://arxiv.org/pdf/0810.1784}{Ramras's Theorems 5.1 and 5.2}. The strict-orbit, homotopy-orbit and trivial-character stabilization conventions are retained.
+
+\subsection{Scope of closure}\hypertarget{scope-of-closure}{}\label{scope-of-closure}
+
+The full path and order-zero comparison on every irrational torus pair,\allowbreak{} the exact integral coefficient comparison and its sharp counterexamples,\allowbreak{} the geometric cutoff criterion,\allowbreak{} and the stable surface-moduli comparison give definitive answers for the comparison maps proposed in this assignment. The original survey asks for further connections,\allowbreak{} an open-ended program. The results here establish such connections and record exact hypotheses for each. Future passes can pursue different source or target classes.
+
+\section{Classification of finite spectral families on orientable surfaces}\hypertarget{result-classification-of-finite-spectral-families-on-orientable-surfaces}{}\label{result-classification-of-finite-spectral-families-on-orientable-surfaces}
+
+One coefficient algebra classifies finite-dimensional families of representations over every connected closed orientable surface,\allowbreak{} including arbitrarily many or arbitrarily complicated spectral collisions. Let X be a compact metric space,\allowbreak{} Y such a surface,\allowbreak{} and E a finite positive rank Hermitian vector bundle on Y. Two unital homomorphisms φ,\allowbreak{}ψ:C(X)→\allowbreak{}Γ(Y,\allowbreak{}End E) are approximately unitarily equivalent exactly when their compact APT arrows agree after spatial tensoring by the identity on C(Y). Equivalently,\allowbreak{} they have the same fiberwise spectral multiset and the same first Chern class for the total eigenbundle on each connected component of its support in Y×X. The conjugating unitaries are automorphisms of the original bundle E.
+
+\subsection{The finite geometric invariant}\hypertarget{the-finite-geometric-invariant}{}\label{the-finite-geometric-invariant}
+
+For y∈\allowbreak{}Y the representation decomposes as evaluations on X with positive multiplicities summing to r=\allowbreak{}rank E. Write \(μ_{y}\) for that multiset and Z=\allowbreak{}\{(y,\allowbreak{}x):x∈\allowbreak{}supp \(μ_{y}\)\}. The map y↦\allowbreak{}\(μ_{y}\) into Symʳ(X) is continuous. Indeed the traces of all a∈\allowbreak{}C(X) are continuous,\allowbreak{} and the map from the compact symmetric product into finite measures with the weak topology is a continuous injection into a Hausdorff space. The support Z is compact. Given closed D⊂Y and F∈\allowbreak{}C(D×X),\allowbreak{} the parameter-dependent fiber representation F(y,\allowbreak{}·) defines a continuous section on D by uniform approximation with sums of elementary tensors.
+
+Suppose D is compact connected. Every clopen subset W of \(Z_{D}\)=\allowbreak{}Z∩\allowbreak{}(D×X) carries a constant integer degree on D. Extend its indicator continuously from \(Z_{D}\) to D×X. Applying the parameter-dependent representation gives a projection whose fiber rank counts precisely the mass of W. This rank is continuous,\allowbreak{} hence constant. A nonempty clopen W has positive degree and meets every fiber. The intersection of any clopen set with one fixed fiber therefore determines the set,\allowbreak{} by taking its clopen symmetric difference with a second one. The Boolean algebra of clopen sets injects into the power set of that finite fiber. Its finitely many atoms are the connected components,\allowbreak{} since in a compact Hausdorff space components coincide with quasi-components. In particular there are at most r components,\allowbreak{} each clopen,\allowbreak{} each projecting onto D. This proof uses no local regularity of the support.
+
+For each component K of Z,\allowbreak{} write Eφ(K) for the range bundle of the projection just constructed with D=\allowbreak{}Y. Equivalence implies equality of the multisets by evaluating positive functions supported near each atom. It implies isomorphic bundles Eφ(K),\allowbreak{} Eψ(K),\allowbreak{} because an approximate conjugacy applies to any fixed parameter-dependent separator by finite tensor approximation. The same tests follow directly from equality of C(Y)-amplified APT arrows. First evaluate rank tests at each y. Next use a separator F(y,\allowbreak{}x) equal to one on K and zero on the other components. Evaluate the image under id⊗\allowbreak{}φ on the diagonal y↦\allowbreak{}(y,\allowbreak{}y). The resulting Cu projection class determines Eφ(K) up to bundle isomorphism,\allowbreak{} and analogously for ψ. On a surface the known rank and first Chern class classify each bundle. Conversely approximate conjugacy gives equality of the amplified homomorphisms on Cu and hence equality of their compact internal-hom elements.
+
+\subsection{Constructing a conjugating unitary from the invariants}\hypertarget{constructing-a-conjugating-unitary-from-the-invariants}{}\label{constructing-a-conjugating-unitary-from-the-invariants}
+
+Fix a finite test set of functions and η\textgreater0. At each y₀,\allowbreak{} choose pairwise disjoint neighborhoods of the distinct support points such that every test function has oscillation less than η within each one. On a neighborhood of y₀ all support points lie in these sets,\allowbreak{} by continuity in the symmetric product. Use a finite cover of Y by these neighborhoods and a sufficiently fine finite triangulation subordinate to it. For every closed simplex σ,\allowbreak{} each of the finitely many components of \(Z_{σ}\) lies over just one of the chosen source neighborhoods,\allowbreak{} since the different sets give a clopen partition there. In particular the oscillation of each test on each component is less than η. Every component on a face τ maps into one component on σ,\allowbreak{} by connectedness. The larger component's projection,\allowbreak{} restricted to the face,\allowbreak{} is the sum of the appropriate face projections.
+
+At every vertex choose a unitary taking the φ-eigenspaces to their ψ counterparts. Along each closed edge choose a unitary isomorphism between corresponding component bundles extending those endpoint maps. The bundles on an interval are trivial,\allowbreak{} and each U(k) is path connected. On each triangle Δ,\allowbreak{} choose for each component H of \(Z_{Δ}\) an arbitrary unitary reference isomorphism from Eφ(H) to Eψ(H),\allowbreak{} possible on a disk. Along the triangle boundary the edge unitaries also send every H-block to its mate. Relative to the reference isomorphism they give a loop in U(rank H),\allowbreak{} up to disk frame changes. Write d(Δ,\allowbreak{}H) for the winding of its determinant,\allowbreak{} using the positive boundary orientation of Δ. Such a loop extends across the triangle if and only if that integer is zero. Changes of disk frames contribute zero winding.
+
+Form a finite graph with one node (Δ,\allowbreak{}H) per triangle block. Each edge block along an edge e gives an edge of this graph between its two neighboring triangle blocks. Changing the chosen unitary on that edge block by a based determinant loop of winding k changes the two incident integers by +k and −k,\allowbreak{} because the surface is oriented. This is achieved by letting the phase act on one frame vector in a trivialization of the block on e. Contributions are added inside a larger triangle block by multiplicativity of determinant under direct sum,\allowbreak{} including when several edge blocks lie inside it.
+
+The connected components of this graph correspond exactly to the connected components K of Z. Indeed the connected triangle blocks form a finite closed cover of Z. Its intersection graph computes its components,\allowbreak{} since a union of members in one intersection component is connected and the separate unions are disjoint compact sets. If two blocks meet on a shared edge,\allowbreak{} the edge block containing their common point yields the corresponding link. If triangles meet only at a vertex,\allowbreak{} fix the shared point (y,\allowbreak{}x). The successive triangles in the circular star of that vertex are connected by the edge blocks containing (y,\allowbreak{}x). A higher-order contact or an accumulation of collisions introduces no additional case.
+
+For a fixed K the sum of the integers d(Δ,\allowbreak{}H) over its graph component is the obstruction to extending the determinant of the already chosen bundle isomorphism on the one-skeleton from Eφ(K) to Eψ(K). On each triangle use the direct sum of the reference block isomorphisms. The boundary determinant winding for K is the sum of the windings on its triangle blocks. The evaluation of this cellular obstruction on the fundamental cycle is the difference of the first Chern numbers,\allowbreak{} up to the common orientation convention,\allowbreak{} by the clutching definition for the line Hom(det Eφ(K),\allowbreak{}det Eψ(K)). It vanishes by hypothesis. On each connected finite graph the image of the ordinary integral incidence matrix is exactly the vectors of coordinate sum zero. For example,\allowbreak{} successive leaf elimination on a spanning tree solves for the required edge windings. Modify the edge isomorphisms accordingly. Every triangle-block loop now has winding zero and extends over its disk. Taking direct sums glues a continuous unitary v on E.
+
+Within a triangle,\allowbreak{} v matches the whole subspace corresponding to each H. Both vφ(a)v* and ψ(a) on this subspace differ by at most η from a common scalar,\allowbreak{} the value of a at one chosen point in the associated source neighborhood. Orthogonality of the blocks bounds the full difference by 2η. Arbitrarily small η and finite test sets prove approximate unitary equivalence. This also proves sufficiency without assuming either representation admits continuous eigenvectors across collisions.
+
+\subsection{Range at fixed spectrum}\hypertarget{range-at-fixed-spectrum}{}\label{range-at-fixed-spectrum}
+
+Fix one realization and orientation of Y. If Z has k components,\allowbreak{} the complete range of first Chern numbers for those components is every k-tuple whose sum is the first Chern number of E. To see attainability,\allowbreak{} take a point at which the number of distinct support points is maximal. On a small disk about that point each of its disjoint source neighborhoods contains exactly one distinct branch,\allowbreak{} of locally constant positive multiplicity. These branches are continuous there. Every global component K meets this disk and has a local eigenbundle of positive rank containing a frame line. Cut out a smaller disk and reglue the original bundles and actions using,\allowbreak{} in the commutant on the boundary circle,\allowbreak{} a loop on that frame line of any prescribed winding \(t_{K}\). This changes the Chern number for K by \(t_{K}\),\allowbreak{} with the sign fixed by the clutching orientation. Choosing the changes to sum to zero gives an ambient bundle of the original rank and Chern number,\allowbreak{} hence a bundle isomorphic to E. Transport the resulting representation across that isomorphism. The profile is fixed throughout. For a single component there is consequently one approximate unitary class on the fixed target. For more than one the set of classes is a torsor for \(ℤ^{(k-1)}\).
+
+\subsection{Comparisons and independent checks}\hypertarget{comparisons-and-independent-checks}{}\label{comparisons-and-independent-checks}
+
+The torus in \href{../coefficient-and-index-tests/main.pdf\#nameddest=result-recovering-eigenbundles-with-one-spatial-coefficient}{\emph{Recovering eigenbundles with one spatial coefficient}} has two separated components and an integral family invisible to the ordinary APT arrow. \href{../order-zero-realization/main.pdf\#nameddest=result-approximate-unitary-classification-at-a-full-spectral-collision}{\emph{Approximate unitary classification at a full spectral collision}} treats a common complete collision on possibly nonorientable surfaces. The triangulation proof here allows arbitrary partial collisions on orientable surfaces. Existing work on exact equivalence of multiplicity-free normal matrices and approximate diagonalization over two-dimensional bases provides related results with different hypotheses and conclusions. \href{https://arxiv.org/abs/1409.1905}{Friedman and Park} · \href{https://arxiv.org/abs/0909.1598}{Lin} · \href{https://arxiv.org/abs/1702.01588}{Antoine,\allowbreak{} Perera and Thiel}.
+
+Critical checks concern the finiteness of the clopen partition for wild spectra,\allowbreak{} connectivity through vertex-only contacts,\allowbreak{} and the opposite signs at an edge. The first follows from exact projection mass on a connected cell,\allowbreak{} the second from the vertex star,\allowbreak{} and the last from orientability. The winding criterion itself works with a signed graph on a nonorientable base. Identifying its obstruction requires an additional orientation-cover test.
+
+\section{Signed determinant classification on nonorientable surfaces}\hypertarget{result-signed-determinant-classification-on-nonorientable-surfaces}{}\label{result-signed-determinant-classification-on-nonorientable-surfaces}
+
+Let Y be a connected closed nonorientable surface,\allowbreak{} q:S→\allowbreak{}Y its connected orientation double cover,\allowbreak{} E a finite positive rank Hermitian bundle,\allowbreak{} and X a compact metric space. Approximate unitary equivalence of unital φ,\allowbreak{}ψ:C(X)→\allowbreak{}Γ(Y,\allowbreak{}End E) is equivalent to equality of their compact APT arrows after the single spatial coefficient C(Y⊔S). The integral information consists of a first Chern number for each spectral component that splits on the orientation cover,\allowbreak{} and a class modulo two for every other component. Together with the fiberwise multiset this is a complete invariant,\allowbreak{} including arbitrary collisions.
+
+\subsection{The signed determinant obstruction}\hypertarget{the-signed-determinant-obstruction}{}\label{the-signed-determinant-obstruction}
+
+Write Z⊂Y×X for the compact support of the common multiset. The clopen-component lemma of \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Classification of finite spectral families on orientable surfaces} applies over every closed simplex and over the whole surface. Every component K of Z determines a positive rank bundle Eφ(K) over Y. Pulling φ to S gives the same construction for every component of \(Z_{S}\)=\allowbreak{}\(S×_{Y}\) Z. The preimage \(K_{S}\) of a component K either is connected or consists of two components interchanged by the deck transformation. One way to see this for an arbitrary compact support is the graph argument below. In the split case fix an orientation of S and choose either lifted component L above K consistently when comparing φ and ψ.
+
+Use the fine triangulation,\allowbreak{} cluster projections and edge isomorphisms of \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Section~\ref*{result-classification-of-finite-spectral-families-on-orientable-surfaces}}. Give each triangle an arbitrary orientation and use this orientation to compute the determinant winding defect d(Δ,\allowbreak{}H) of each triangle block H. For each edge-block between nodes i,\allowbreak{}j of the dual graph,\allowbreak{} modification by a based unit determinant-winding loop adds \(ε_{i}\) to one defect and \(ε_{j}\) to the other,\allowbreak{} where \(ε_{i}\) and \(ε_{j}\) are the boundary incidence signs ±1 for the chosen edge direction. Adjustment by every integer multiple is possible on a single frame line. In the quotient of the free group on the nodes this is the relation \(e_{j}\)=\allowbreak{}−\(ε_{i}\) \(ε_{j}\) \(e_{i}\). The graph component for K is connected by the argument on finite closed covers and vertex stars in \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Section~\ref*{result-classification-of-finite-spectral-families-on-orientable-surfaces}}. After eliminating a spanning tree,\allowbreak{} all its generators equal ± one generator. Each remaining edge either imposes no further relation or identifies that generator with its own negative. The obstruction group is therefore ℤ when all cycles preserve sign and ℤ/2 otherwise. All relations used are implemented by actual unitary paths on edges.
+
+The graph on the lifted triangulation of S is the two-fold sign cover of this graph. Its nodes are a triangle block and one of the two triangle orientations. The orientations chosen for adjacent lifted triangles induce opposite directions on their common edge,\allowbreak{} exactly the transition sign −\(ε_{i}\) \(ε_{j}\). The projection from each lifted triangle to its underlying triangle is a homeomorphism,\allowbreak{} so no block is split within an individual cell by this pullback. The same finite closed cover argument as on Y identifies the graph components with the components of \(Z_{S}\). Thus \(K_{S}\) splits exactly in the sign-preserving case. This argument works independently of path lifting in a potentially irregular total support Z.
+
+If \(K_{S}\) splits,\allowbreak{} the oriented defect sum on one component L is the sum of the original node defects with the coherent signs of those lifted triangles. It is a generator-coordinate for the ℤ obstruction. It is also the difference of the first Chern numbers of Eψ(L) and Eφ(L) on S,\allowbreak{} by the disk clutching computation on the oriented cover. The complementary lifted component reverses the sign. If \(K_{S}\) is connected,\allowbreak{} the obstruction group is ℤ/2 and its coordinate is the sum of all defects in K modulo two. This is the mod-two evaluation of c₁(Eψ(K))−c₁(Eφ(K)) on the mod-two fundamental class of Y. Indeed the determinant on each triangle is the direct sum of its block maps on the boundary. The cellular obstruction to extending this determinant on Y gives its first Chern class,\allowbreak{} and the mod-two fundamental chain is the sum of the triangles irrespective of their chosen orientations. For a connected closed nonorientable surface H²(Y;ℤ)=\allowbreak{}ℤ/2,\allowbreak{} and reduction to H²(Y;ℤ/2) is an isomorphism by the coefficient sequence.
+
+Consequently the cluster Chern data just specified vanish for the difference of two realizations exactly when all triangle defects can be killed by edge loops. Fill the resulting zero-winding block loops across their triangles. As in \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Section~\ref*{result-classification-of-finite-spectral-families-on-orientable-surfaces}} the resulting unitary conjugates each finite set of tests within twice the chosen oscillation. Necessity follows from approximate conjugacy,\allowbreak{} including after pullback to S. For the coefficient formulation the two summands C(Y),\allowbreak{} C(S) of C(Y⊔S) separately recover all needed projection classes: pull their targets back along y↦\allowbreak{}(y,\allowbreak{}y) or s↦\allowbreak{}(s,\allowbreak{}q(s)),\allowbreak{} and apply a continuous separator equal to one on the selected compact clopen incidence component and zero on the others. Fiber spectra follow from ordinary scalar rank tests. Approximate conjugacy gives equality of the entire amplified Cu map by finite tensor approximation.
+
+\subsection{The exact range on a fixed ambient bundle}\hypertarget{the-exact-range-on-a-fixed-ambient-bundle}{}\label{the-exact-range-on-a-fixed-ambient-bundle}
+
+Choose a reference realization,\allowbreak{} an orientation of S,\allowbreak{} and one lifted component for each split K. Associate to each split K the integer change of its chosen Chern number and to each nonsplit K the change of its class in ℤ/2. The change of the underlying c₁(E(K)) on Y for a split K is the integer change reduced modulo two,\allowbreak{} since the signed defect sum becomes the ordinary sum modulo two. For a nonsplit K it is its specified residue. The sum of these residues vanishes because the direct sum of the bundles on K is E.
+
+Every tuple with this one parity condition occurs. Choose a disk in a region where the number of distinct support points attains its maximum. In a sufficiently small such disk the distinct eigenbranches have locally constant multiplicities and trivial eigenspaces. Every K meets the disk. Alter the clutching across its boundary by a phase winding on one local frame line for each K. For a split K its contribution upstairs on the chosen component is the winding up to a selectable sign. For a nonsplit K its contribution is the winding modulo two. All integers and parities can be prescribed independently before fixing the ambient. The parity condition gives the original total first Chern class on Y. Rank and that class classify complex bundles on a surface,\allowbreak{} so an isomorphism returns the constructed representation to E. The historical existence theorem supplies a reference realization on any prescribed rank-r bundle for every continuous μ:Y→\allowbreak{}Symʳ(X),\allowbreak{} including on nonorientable surfaces. \href{../../notes/geometric-realization/twisted_incidence_realisation/main.pdf}{Prescribed-bundle incidence realization and complete audit}.
+
+\subsection{Projective plane with antipodal sheets}\hypertarget{projective-plane-with-antipodal-sheets}{}\label{projective-plane-with-antipodal-sheets}
+
+Take Y=\allowbreak{}ℝP²,\allowbreak{} S=\allowbreak{}X=\allowbreak{}S²,\allowbreak{} and the support \{z,\allowbreak{}−z\} at {[}z{]}. It is connected and its pullback to S splits into two graphs. Give the graph over one lift the line bundle \(L_{n}\) of Chern number n.~Its pushforward gives a rank-two ambient \(E_{n}\) over ℝP² and a homomorphism C(S²)→\allowbreak{}Γ(End \(E_{n}\)) by the two evaluations. The preceding parity computation says \(E_{n}\) and \(E_{m}\) have the same first Chern class exactly when n−m is even. More explicitly,\allowbreak{} \(E_{0}\) is the trivial line plus the complex sign line. The latter has the nonzero first Chern class on ℝP²,\allowbreak{} by the integral Bockstein of the tautological real line. Hence for every odd n,\allowbreak{} \(E_{n}\) is trivial and these representations all sit in C(ℝP²,\allowbreak{}M₂). Different odd integers have different lifted Chern numbers,\allowbreak{} so are pairwise approximately unitarily inequivalent on that single target. Evaluation of the lifted compact projection distinguishes the integers even though their total Chern classes downstairs all agree.
+
+\subsection{Scope and checks}\hypertarget{scope-and-checks}{}\label{scope-and-checks}
+
+This continues \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Classification of finite spectral families on orientable surfaces} . The two principal checks are the effect of a one-sheet determinant loop on both adjacent triangle orientations and the detection of the surviving residue in top integral cohomology on a nonorientable base. Lifting the triangulation independently determines all signs. The theorem proves sufficiency of this fixed coefficient. Minimality among all possible coefficient algebras remains a separate question.
+
+\section{Realization and comparison of homogeneous representations on surfaces}\hypertarget{result-realization-and-comparison-of-homogeneous-representations-on-surfaces}{}\label{result-realization-and-comparison-of-homogeneous-representations-on-surfaces}
+
+Let A be the continuous sections of a complex matrix-algebra bundle of degree d over compact metrizable X. Let Y be compact metrizable of dimension at most two,\allowbreak{} E a complex vector bundle of rank dm,\allowbreak{} and μ:Y→\allowbreak{}Symᵐ(X) a continuous multiset of irreducible evaluation points counted with multiplicity. The ambient bundle E supports a unital representation A→\allowbreak{}ΓEnd(E) with this profile exactly when one explicitly defined line-bundle class is divisible by d in Pic(Y). On a closed surface,\allowbreak{} a single parameter algebra gives a complete approximate unitary classification of all such representations. No global labelling or regularity assumption on the collisions is required.
+
+\subsection{Norm line and the existence criterion}\hypertarget{norm-line-and-the-existence-criterion}{}\label{norm-line-and-the-existence-criterion}
+
+Let Z=\allowbreak{}\{(y,\allowbreak{}x):x∈\allowbreak{}supp μ(y)\} in Y×X with projections p to Y and q to X. The lifted profile ξ:Y→\allowbreak{}Symᵐ(Z) sends y to the same points paired with y. It is continuous by the finite quotient topology. Z is compact metrizable and dim Z≤\allowbreak{}dim Y by dimension lowering for the closed map p with finite fibers. In particular H³(Z;ℤ)=\allowbreak{}0. There is a rank-d complex bundle V on Z with q*A≅\allowbreak{}End(V). Fix such an identification. Any other splitting implementing the same algebra differs by tensoring V with a line bundle.
+
+For a line bundle L over Z write L⁽ᵐ⁾ for the line over Symᵐ Z obtained from the external tensor product of m copies under permutation of factors. At coincident points the stabilizers act trivially. Local trivializations over disjoint neighborhoods of the finitely many distinct points give line-bundle charts on the symmetric product,\allowbreak{} also through collisions. Define the norm line Nξ(L)=\allowbreak{}ξ*L⁽ᵐ⁾ on Y. The criterion,\allowbreak{} in additive notation for Pic(Y),\allowbreak{} is
+
+\[
+[\det E]-[N_\xi(\det V)]\in d\,\mathrm{Pic}(Y).
+\]
+
+Replacing V by V⊗\allowbreak{}L changes the norm term by d{[}Nξ(L){]},\allowbreak{} so the residue is intrinsic.
+
+A given representation extends to the C(Y)-linear representation of Γ(Z,\allowbreak{}End V) on E. Indeed C(Y)⊗\allowbreak{}A restricts onto the sections of q*A over Z. The original representation together with central multiplication by C(Y) kills sections vanishing on Z,\allowbreak{} fiber by fiber. Conversely the resulting representation restricts to A. Morita equivalence by V converts the C(Y)-linear representation to one of C(Z) on a rank-m bundle F with profile ξ. The inverse sends F to the bundle \(V⊗_{ρ}\) F through its representation ρ of C(Z). Concretely write V as the range of a matrix projection over C(Z); the inverse is the corresponding range projection after amplification of ρ.
+
+In local frames of V around distinct support points,\allowbreak{} the induced bundle identifies locally with d copies of F. A change of frames by g on Z has induced determinant at y equal to the product of det(g(z)) over ξ(y) with its multiplicities. Thus
+
+\[
+\det(V\otimes_\rho F)\cong (\det F)^{\otimes d}\otimes N_\xi(\det V).
+\]
+
+Equivalently compare two local frames of F as well,\allowbreak{} whose determinant contributes its d-th power. Tensor-factor permutations in the norm construction do not introduce extra signs. This proves necessity. Conversely the divisibility condition supplies a determinant for F. Choose a rank-m bundle with that determinant and realize ξ on F by the archived two-dimensional spectral-family existence theorem. Scalar functions pulled back from Y act by their values at the corresponding basepoint. The induced bundle then has the same rank and determinant as E,\allowbreak{} hence is isomorphic to E in dimension at most two. This proves sufficiency. For a finite sum of homogeneous source blocks of degrees dᵢ and fixed positive multiplicities on connected Y,\allowbreak{} subtract the sum of the norm-line classes. The allowed differences are exactly gcd(dᵢ)·Pic(Y),\allowbreak{} by choosing each determinant independently. Zero-multiplicity summands are omitted. \href{../../notes/geometric-realization/twisted_incidence_realisation/main.pdf}{Archived finite spectra in a prescribed bundle} · \href{https://arxiv.org/abs/1012.2512}{Karoubi on twisted bundles}.
+
+\subsection{Complete comparison over surfaces}\hypertarget{complete-comparison-over-surfaces}{}\label{complete-comparison-over-surfaces}
+
+For a closed connected orientable Y take P=\allowbreak{}Y. For closed connected nonorientable Y take P=\allowbreak{}Y⊔Ỹ where Ỹ→\allowbreak{}Y is its orientation double cover. Two unital representations of A on E are approximately unitarily equivalent exactly when the compact spatial APT arrows of \(id_{C}\)(P)⊗\allowbreak{}φ and \(id_{C}\)(P)⊗\allowbreak{}ψ agree. The center first determines the common spectral multiset by fiber dimension divided by d.~Form Z,\allowbreak{}V as above. Choose a projection e in a matrix algebra over End(V) selecting a trivial line in \(V^{⊕}\)\allowbreak{}N; one exists at sufficiently large N by the dimension bound. Its full corner identifies with C(Z). The range of the amplified representation on e is F. Multiplying e by the characteristic function of a clopen incidence component gives the corresponding subbundle \(F_{K}\).
+
+All these compact tests are accessible from the single stated spatial arrow. A corner projection over Z has a positive lift to the restriction algebra C(Y)⊗\allowbreak{}A after amplification; lift its square root and multiply. Apply the arrow then pull back to the diagonal in Y×Y. For an orientation-cover component use instead the restriction of C(Ỹ)⊗\allowbreak{}A to \(Z×_{Y}\) Ỹ and the graph of Ỹ→\allowbreak{}Y in Ỹ×Y. The projection classes obtained describe actual bundles. \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Section~\ref*{result-classification-of-finite-spectral-families-on-orientable-surfaces}} and \hyperref[result-signed-determinant-classification-on-nonorientable-surfaces]{Section~\ref*{result-signed-determinant-classification-on-nonorientable-surfaces}} now give approximate conjugacy of the reduced commutative representations. The whole bundles F can first be identified by the tested ranks and determinants. Conversely conjugacies for the reduced representations induce conjugacies for the original ones: amplify by a projection presenting V,\allowbreak{} then correct approximate equality of the two range projections to exact equality by a unitary tending to 1. The reverse Morita passage uses e the same way. Tests on Γ(Z,\allowbreak{}End V) and C(Y)⊗\allowbreak{}A correspond because the base functions act centrally; finite sums of elementary tensors are dense. Approximate unitary equivalence implies equality after all spatial amplifications. \hyperref[result-classification-of-finite-spectral-families-on-orientable-surfaces]{Classification of finite spectral families on orientable surfaces} · \hyperref[result-signed-determinant-classification-on-nonorientable-surfaces]{Signed determinant classification on nonorientable surfaces}.
+
+\subsection{A zero Brauer class with an arbitrarily large minimum}\hypertarget{a-zero-brauer-class-with-an-arbitrarily-large-minimum}{}\label{a-zero-brauer-class-with-an-arbitrarily-large-minimum}
+
+Take X=\allowbreak{}Y=\allowbreak{}S² and A=\allowbreak{}End(V) with rank d and c₁(V)=\allowbreak{}1,\allowbreak{} with diagonal evaluation of multiplicity m and prescribed trivial E of rank dm. Then Nξ(det V)=\allowbreak{}(det V)ᵐ,\allowbreak{} so the exact condition is d\textbar m. There is a unique geometric multiplicity-bundle isomorphism class at every admissible m. Its rank is m and first Chern number is −m/d.~The example has vanishing Dixmier--Douady class. It exhibits a finite-scale obstruction even when an unrestricted stable graph representation exists.
+
+The argument treats the determinant and permutation factors,\allowbreak{} positive lifts in the coefficient algebra,\allowbreak{} Morita correction for approximate conjugacies and the direct-sum congruence. The determinant identity and commutative existence theorem have earlier project proofs. The homogeneous-source divisibility test and comparison above use those facts. \href{../coefficient-and-index-tests/main.pdf\#nameddest=result-balanced-dual-coefficients-and-exact-brauer-multiplicities}{\emph{Balanced dual coefficients and exact Brauer multiplicities}} · \href{../coefficient-and-index-tests/main.pdf\#nameddest=result-recovering-eigenbundles-with-one-spatial-coefficient}{\emph{Recovering eigenbundles with one spatial coefficient}}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

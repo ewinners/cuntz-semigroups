@@ -1,0 +1,1073 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Symmetric root lifting in the thin Cuntz group},pdfsubject={Refinement, exact metric quotients, dense primary torsion, and prescribed thin Jiang--Su rays}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\rc}{\operatorname{rc}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Symmetric root lifting in the thin Cuntz group\\
+\large Exact metric quotients and prescribed thin Jiang--Su rays}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+An elementary common-refinement argument shows that exact divisibility
+in a refinement monoid can be performed inside a prescribed order
+interval: $x\leq ny$ admits a root $z\leq y$ with $nz=x$.
+Applied to the soft thin Cuntz classes of a simple nonregular
+first-type Villadsen algebra, this gives exact symmetric root control
+for every scalar or weighted gauge on their Grothendieck group.
+Multiplication by $n$ identifies its metric quotient by $n$-torsion
+with the original group after scaling distances by $n$.
+Every primary torsion subgroup is dense in the trace kernel, with
+an exact distance formula. Every root fibre has an exact finite-ball
+intersection criterion, and roots attain the optimal norm.
+Every group element lies on a one-parameter subgroup which realizes
+a minimizing geodesic from zero to that element, and every finite-order element lies on a
+compact circle. The trace kernel has a dense increasing union of
+finite-dimensional compact tori. Each subgroup $K[n]$ annihilated by a fixed integer
+is locally path connected. The trace kernel and its two-torsion
+subgroup are finitely hyperconvex for every weighted metric.
+For the scalar metric of a positive-tail Toms cube algebra,
+$K[n]$ fails finite hyperconvexity for every $n\geq3$.
+Positive roots can also be chosen inside two fixed
+scalar bounds. This extends every nonzero soft thin class to a
+positive continuous real ray, and every prescribed thin root of
+the canonical soft unit to a unital $\Cu(\mathcal Z)$ morphism
+whose finite soft values are all thin. These results strengthen
+the earlier one-sided root estimates; they do not compute the full
+thin-group metric or the entire Cuntz semigroup. A quantitatively
+buffered torsion example shows why constrained roots do not extend
+to arbitrary simultaneous order intervals.
+\end{abstract}
+
+
+
+\section{Setting and inputs}
+
+Let $A$ be a simple, infinite-dimensional, unital Villadsen algebra
+of the first type with a finite CW seed, and assume that $A$ is
+not $\mathcal Z$-stable. The terminology allows repeated coordinate
+projections and point evaluations, as in
+Toms--Winter \cite{TW}. Write $S=\Cu(A)$ and $u=[1_A]$.
+A class $x$ is \emph{thin} if $x\ll x+z$ for every nonzero $z\in S$.
+Set
+\[
+ M=\{0\}\cup\{x\in S:x\text{ is nonzero, soft and thin}\},
+ \qquad H=G(M).
+\]
+We regard $M$ as a submonoid of its Grothendieck group. The notation
+$\leq_{\alg}$ refers to this positive cone, and $\leq$ to the
+ambient Cuntz order.
+
+We use the following established inputs with their precise scope.
+Thiel--Vilalta's thin cancellation and refinement results
+\cite[Lemma~6.9 and Proposition~7.3]{TV} make $M$ a cancellative
+refinement monoid. The two-colour theorem of \cite{D} gives
+$\dim S_{\soft}=0$. The algebraic model in
+\cite[Theorem~7.8]{TV}, together with
+Ortus--Pardo \cite[Proposition~3.8]{OP}, gives exact divisibility
+of every soft class; the application and the interval hypotheses
+are proved in \cite{E}. Roots of thin classes are thin because
+thinness passes to summands \cite[Lemma~6.10]{TV}.
+Thus $M$ is exactly divisible.
+
+The companion paper \cite{G} constructs the additive scalar map
+$b:\R\to H$, with $b(t)=[\beta_t]_H$ for $t>0$, where
+\[
+ \beta_t=\sup\{qu: q\in G_0,\ 0\leq q<t\},\qquad
+ G_0=\bigcup_i r_i^{-1}\Z.
+\]
+Here $r_i$ is the matrix size at stage $i$.
+It also constructs the trace map and its additive section
+\[
+ \rho:H\longrightarrow\Aff(T(A)),\qquad
+ J:\Aff(T(A))\longrightarrow H,\qquad \rho J=\mathrm{id},
+ \qquad b(t)=J(t1).
+\]
+Write $K=\ker\rho$. For every strictly positive continuous affine
+function $f$, the formula
+\begin{equation}\hypertarget{eq:gauge}{}\label{eq:gauge}
+ \ell_f(h)=\inf\{r>0:J(rf)+h\in M,\ J(rf)-h\in M\}
+\end{equation}
+is a finite complete translation-invariant group metric through
+$d_f(h,k)=\ell_f(h-k)$. We write $\ell=\ell_1$.
+The same paper proves
+\begin{equation}\hypertarget{eq:stable}{}\label{eq:stable}
+ \lim_{n\to\infty}\frac{\ell_f(nh)}n
+   =\left\|\frac{\rho(h)}f\right\|_\infty,
+ \qquad
+ \sup_{k\in K}\ell_f(k)=r_f(A),
+\end{equation}
+where $r_f(A)$ is the weighted radius of comparison and may be
+infinite.
+
+Every nonzero member of $M$ contains a positive scalar summand,
+and every member is algebraically bounded above by some $b(N)$.
+Consequently $M\setminus\{0\}$ is open for the metric
+\eqref{eq:gauge}. In particular, if $r>\ell_f(h)$ then both
+$J(rf)\pm h$ are positive; conversely, if both are nonzero
+positive elements then $\ell_f(h)<r$.
+The proof of these assertions, including completeness, uses thin
+complements and cancellation of scalar compact classes; see
+\cite[Sections~3 and~9]{G}. None of the arguments below assumes
+unperforation or uniqueness of roots.
+
+\section{Dividing a prescribed decomposition}
+
+Recall that a commutative monoid is a refinement monoid if every
+equality $a_1+a_2=b_1+b_2$ has a $2\times2$ refinement matrix.
+Iteration gives refinement matrices for arbitrary finite sums.
+
+\begin{lemma}\hypertarget{lem:partition}{}\label{lem:partition}
+Let $P$ be a commutative refinement monoid in which every element
+has an $n$th root, for one fixed positive integer $n$.
+If
+\[
+ x_1+\cdots+x_m=ny,
+\]
+then there are $z_1,\ldots,z_m\in P$ such that
+\[
+ nz_i=x_i\quad(1\leq i\leq m),\qquad
+ z_1+\cdots+z_m=y.
+\]
+No cancellation or order-unperforation hypothesis is needed.
+\end{lemma}
+
+\begin{proof}
+Refine the displayed equality into elements $a_{ij}$ satisfying
+\[
+ x_i=\sum_{j=1}^n a_{ij},\qquad
+ y=\sum_{i=1}^m a_{ij}\quad(1\leq j\leq n).
+\]
+Take a common refinement of these $n$ decompositions of $y$.
+Explicitly, iterated finite refinement gives elements $e_\omega$,
+indexed by functions $\omega:\{1,\ldots,n\}\to\{1,\ldots,m\}$,
+with
+\[
+ y=\sum_\omega e_\omega,\qquad
+ a_{ij}=\sum_{\omega(j)=i}e_\omega.
+\]
+For each $\omega$, choose $d_\omega$ with $nd_\omega=e_\omega$,
+and let $c_i(\omega)$ be the number of indices $j$ for which
+$\omega(j)=i$. Put
+\[
+ z_i=\sum_\omega c_i(\omega)d_\omega.
+\]
+Then
+\[
+ nz_i=\sum_\omega c_i(\omega)e_\omega
+      =\sum_j a_{ij}=x_i,
+ \qquad
+ \sum_i z_i=\sum_\omega n d_\omega=y.
+\]
+This proves the claim, including zero entries.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:interval}{}\label{cor:interval}
+In a divisible refinement monoid, $x\leq_{\alg}ny$ implies
+that there is $z\leq_{\alg}y$ with $nz=x$.
+More generally, if $P$ is cancellative, $G(P)$ is its group,
+$a\leq_{\alg}b$, and
+\[
+ na\leq_{\alg}h\leq_{\alg}nb,
+\]
+then there is $v\in G(P)$ with $nv=h$ and
+$a\leq_{\alg}v\leq_{\alg}b$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:partition} to $x+w=ny$.
+For the second assertion, apply the first to
+$h-na\leq_{\alg}n(b-a)$ and put $v=a+z$.
+\end{proof}
+
+The refinement step is essential: choosing unrelated positive roots
+of $x$ and $ny-x$ would only produce a root of $ny$, and need
+not recover the prescribed element $y$.
+
+\begin{lemma}\hypertarget{lem:lower-root}{}\label{lem:lower-root}
+Fix an integer $n\geq1$. Let $P$ be a cancellative divisible refinement monoid and let
+$G=G(P)$. Given finite lower bounds $a_i$, upper bounds $b_j$,
+and $h\in G$, there is $v$ with $nv=h$ and
+$a_i\leq_{\alg}v\leq_{\alg}b_j$ for every $i,j$ if and only if
+$a_i\leq_{\alg}b_j$ for every $i,j$ and
+\[
+ a_{i_1}+\cdots+a_{i_n}\leq_{\alg}h
+       \leq_{\alg}b_{j_1}+\cdots+b_{j_n}
+\]
+for all $n$-tuples of lower and upper indices, allowing repetitions.
+In particular, a finite family $a_i$ has a common upper bound in
+$G[n]$ exactly when every $n$-fold sum of its members is nonpositive.
+\end{lemma}
+
+\begin{proof}
+Necessity follows by addition. Write $[A,B]$ for the common order
+interval between finite lower and upper families. Riesz interpolation
+in $G$ gives the Minkowski identity
+\[
+ [A,B]+[C,D]=[A+C,B+D],
+\]
+provided each lower endpoint in either interval lies below every
+upper endpoint of that interval. Indeed, for $h$ on the right,
+interpolate $z$ between the lower endpoints $a_i,h-d_l$ and upper
+endpoints $b_j,h-c_k$. The required cross inequalities follow
+from the interval hypotheses and $a_i+c_k\leq_{\alg}h
+\leq_{\alg}b_j+d_l$. Then $z\in[A,B]$ and $h-z\in[C,D]$.
+The converse inclusion follows by addition.
+
+Iterating the identity, the assumed $n$-fold inequalities give
+$h=z_1+\cdots+z_n$ with every $z_l\in[A,B]$.
+Interpolate $a$ above every $a_i$ and below every $z_l$;
+then interpolate $b$ above every $z_l$ and below every $b_j$.
+Thus $a\leq_{\alg}b$ and $na\leq_{\alg}h\leq_{\alg}nb$.
+Corollary~\ref{cor:interval} supplies the required root in $[a,b]$.
+For the final assertion, choose a common positive upper bound $B$
+for the $a_i$, possible since $G$ is directed, and apply the
+criterion with target zero and sole upper bound $B$.
+\end{proof}
+
+\section{Exact symmetric metric quotients}
+
+\begin{theorem}\hypertarget{thm:symmetric}{}\label{thm:symmetric}
+For every $h\in H$, strictly positive $f\in\Aff(T(A))$, and
+integer $n\geq1$,
+\begin{equation}\hypertarget{eq:quotient}{}\label{eq:quotient}
+ \ell_f(h)=n\min\{\ell_f(v):v\in H,\ nv=h\}.
+\end{equation}
+Every such root of an element of $K$ belongs to $K$.
+Equivalently, if $H[n]=\{v:nv=0\}$, then
+\begin{equation}\hypertarget{eq:distance}{}\label{eq:distance}
+ \operatorname{dist}_{d_f}(h,H[n])=\frac{\ell_f(nh)}n.
+\end{equation}
+Thus multiplication by $n$ induces a bijection $H/H[n]\to H$
+which multiplies the quotient metric by $n$.
+All these minima and distances are attained, as proved in
+Proposition~\ref{prop:root-fibres}.
+\end{theorem}
+
+\begin{proof}
+The inequality $\ell_f(h)\leq n\ell_f(v)$ follows from
+subadditivity whenever $nv=h$.
+For the reverse inequality, fix $r>\ell_f(h)$. The two
+elements $J(rf)+h$ and $J(rf)-h$ lie in $M$ and sum to
+$2J(rf)=nJ(2rf/n)$.
+Lemma~\ref{lem:partition} gives $z,w\in M$ such that
+\[
+ nz=J(rf)+h,\quad nw=J(rf)-h,\quad z+w=J(2rf/n).
+\]
+Set $v=z-J(rf/n)$. Then $nv=h$ and
+\[
+ J(rf/n)+v=z\in M,\qquad J(rf/n)-v=w\in M.
+\]
+It follows that $\ell_f(v)\leq r/n$. Letting $r$ decrease
+to $\ell_f(h)$ proves the formula with an infimum. Attainment
+follows from Proposition~\ref{prop:root-fibres}, whose proof uses
+only the order lemmas and completeness.
+The vector space $\Aff(T(A))$ is torsion-free, so
+$n\rho(v)=\rho(h)=0$ implies $v\in K$.
+
+The roots of $nh$ are exactly the coset $h+H[n]$.
+Applying \eqref{eq:quotient} to $nh$ proves
+\eqref{eq:distance}. Applying the same formula to differences
+of cosets proves the quotient-metric statement.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:dense-torsion}{}\label{cor:dense-torsion}
+For $k\in K$ and $n\geq1$,
+\[
+ \operatorname{dist}_{d_f}(k,K[n])=\frac{\ell_f(nk)}n.
+\]
+For every integer $p\geq2$, the subgroup
+$\bigcup_{j\geq1}K[p^j]$ is dense in $K$.
+In particular every primary torsion subgroup is dense.
+If $r_f(A)<\infty$, the quantitative estimate is
+\[
+ \operatorname{dist}_{d_f}(k,K[n])\leq\frac{r_f(A)}n
+ \qquad(k\in K).
+\]
+More generally,
+\[
+ \lim_{n\to\infty}\operatorname{dist}_{d_f}(h,H[n])
+   =\left\|\frac{\rho(h)}f\right\|_\infty.
+\]
+\end{corollary}
+
+\begin{proof}
+All torsion in $H$ lies in $K$, and a root of $nk$ also lies
+in $K$. The distance formula is therefore
+Theorem~\ref{thm:symmetric}. Its limits and the uniform bound
+follow from \eqref{eq:stable}. For the density assertion,
+take the subsequence $n=p^j$.
+\end{proof}
+
+\section{Coherent roots and one-parameter subgroups}
+
+\begin{theorem}\hypertarget{thm:paths}{}\label{thm:paths}
+For every $h\in H$ and $\varepsilon>0$ there is a continuous
+group homomorphism $F:\R\to H$ with $F(1)=h$ and
+\[
+ \ell_f(F(t)-F(s))\leq
+       (\ell_f(h)+\varepsilon)|t-s|\qquad(s,t\in\R).
+\]
+If $h\in K$, then $F(\R)\subseteq K$.
+Consequently the metrics $d_f$ on both $H$ and $K$ are length
+metrics. Every nonzero finite-order element of $K$ is contained
+in a compact subgroup isomorphic to the circle.
+\end{theorem}
+
+\begin{proof}
+Fix an integer $p\geq2$. Choose positive numbers
+$\varepsilon_j$ with $\sum_{j\geq0}\varepsilon_j<\varepsilon$.
+Starting with $h_0=h$, use Theorem~\ref{thm:symmetric} to choose
+$h_{j+1}$ so that
+\[
+ ph_{j+1}=h_j,\qquad
+ p^{j+1}\ell_f(h_{j+1})
+    <p^j\ell_f(h_j)+\varepsilon_j.
+\]
+Then $p^j\ell_f(h_j)<\ell_f(h)+\varepsilon$ for $j\geq1$.
+The formula
+\[
+ F_0(m/p^j)=mh_j\qquad(m\in\Z)
+\]
+defines a homomorphism on $\Z[1/p]$. The coherence relation
+makes the definition independent of representation, and
+\[
+ \ell_f(F_0(m/p^j))
+    \leq |m|\ell_f(h_j)
+    \leq (\ell_f(h)+\varepsilon)|m/p^j|.
+\]
+Completeness extends $F_0$ uniquely to a Lipschitz map
+$F:\R\to H$. Continuity of addition makes it a homomorphism.
+If $h\in K$, all $h_j$ lie in the closed group $K$, so the
+extension does as well.
+
+The path $F|_{[0,1]}$ joins zero to $h$ and has length at most
+$\ell_f(h)+\varepsilon$. Every path between these endpoints
+has length at least their distance $\ell_f(h)$. Letting
+$\varepsilon$ decrease to zero proves the length-metric assertion.
+Proposition~\ref{prop:root-fibres} below gives the exact bound
+and minimizing paths.
+
+If $h\ne0$ has finite order $m$, then $F(m)=mh=0$.
+Thus $F$ factors through $\R/m\Z$. Its image is a nontrivial
+compact connected subgroup of $K$. A proper closed subgroup
+of a circle is finite, so this image is itself a circle and
+contains $h=F(1)$.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:dense-tori}{}\label{cor:dense-tori}
+There is an increasing sequence of finite-dimensional compact tori
+\[
+ T_1\subseteq T_2\subseteq\cdots\subseteq K
+\]
+whose union is dense in $K$. Their dimensions are unbounded.
+The underlying group of this union is isomorphic to a countable
+direct sum of copies of $\R/\Z$. No identification with the
+standard direct-limit topology is asserted.
+\end{corollary}
+
+\begin{proof}
+The group $K$ is separable by \cite{G}, and its torsion is dense
+by Corollary~\ref{cor:dense-torsion}. Choose a countable dense
+sequence of torsion elements $k_j$. By Theorem~\ref{thm:paths},
+each nonzero $k_j$ lies in a compact circle $C_j\subseteq K$;
+take $C_j=\{0\}$ when $k_j=0$. Put
+$T_j=C_1+\cdots+C_j$. This is the continuous image of a finite
+product of circles, so it is compact. It is a quotient of that
+torus by a closed subgroup and is consequently a finite-dimensional
+compact torus. The sequence is increasing and its union contains
+every $k_j$, hence is dense.
+
+If the dimensions were bounded, they would eventually be constant.
+An inclusion of connected compact tori of the same dimension is
+surjective, so the sequence would stabilize. Density would then
+make $K$ itself a finite-dimensional torus. This is impossible:
+\cite[Section~4]{G} gives arbitrarily small nonzero elements of
+$K[p]$ for each prime $p$, whereas the $p$-torsion of a
+finite-dimensional torus is finite.
+
+Every inclusion of compact tori splits: on their integer
+character lattices it is a surjection between free abelian groups,
+which has a section. Successively choosing such splittings
+expresses the underlying increasing union as the direct sum of
+its finite-dimensional torus increments. Their total dimension
+is countably infinite. This proves the group statement without
+specifying the topology inherited from $K$.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:torsion-paths}{}\label{prop:torsion-paths}
+For every integer $n\geq2$, the closed subgroup $K[n]$ is
+Lipschitz path connected and locally path connected. More precisely,
+for $k\in K[n]$ and $\varepsilon>0$ there is a path
+$\gamma:[0,1]\to K[n]$ from zero to $k$ with Lipschitz constant
+at most
+\[
+ (n-1)(\ell(k)+\varepsilon).
+\]
+The restriction of $\ell$ to $K[2]$ is a length metric.
+These paths are not asserted to be group homomorphisms.
+\end{proposition}
+
+\begin{proof}
+Choose $\ell(k)<r<\ell(k)+\varepsilon$ and put
+$P=b(r)+k\in M$. Then $nP=b(nr)$. Apply
+Lemma~\ref{lem:partition} to the decomposition
+\[
+ b(nr)=b(nr/2)+b(nr/2),
+\]
+prescribing its root $P$. This gives $P_0+P_1=P$ with
+$nP_j=b(nr/2)$. Repeat this operation at every node of the
+binary tree. For a word $w$ of length $m$, the resulting
+positive class satisfies
+\[
+ P_{w0}+P_{w1}=P_w,\qquad nP_w=b(nr2^{-m}).
+\]
+Set $k_w=P_w-b(r2^{-m})$. Then
+\[
+ nk_w=0,\qquad k_{w0}+k_{w1}=k_w,
+ \qquad \ell(k_w)\leq(n-1)r2^{-m}.
+\]
+For the last inequality, use
+\[
+ b(r2^{-m})+k_w=P_w\in M,\qquad
+ b((n-1)r2^{-m})-k_w=(n-1)P_w\in M,
+\]
+and add a scalar summand to the first inequality when $n>2$.
+
+At a dyadic point $j2^{-m}$, define $\gamma(j2^{-m})$
+as the sum of the first $j$ increments $k_w$ of length $m$,
+in lexicographic order. The refinement equality makes this
+independent of the chosen level. Between two dyadic points
+at one level, the difference is a sum of the intervening
+increments. Its norm is at most $(n-1)r$ times the distance
+between the two parameters. Thus the map on dyadic points
+is $(n-1)r$-Lipschitz and extends by completeness to $[0,1]$.
+All values remain in the closed subgroup $K[n]$, and its
+endpoints are zero and $k$.
+
+Small endpoints therefore admit paths staying in arbitrarily
+small metric balls. Applying this observation after translation
+at each point of an open set shows that every path component
+of that open set is open. This proves local path connectivity.
+When $n=2$, the path length is at most $r$, and $r$ can
+decrease to $\ell(k)$. Translation gives the length-metric
+property for every pair of points of $K[2]$.
+\end{proof}
+
+Replacing $b(t)$ by $J(tf)$ throughout the preceding proof gives
+Proposition~\ref{prop:torsion-paths} for every weighted gauge $\ell_f$.
+In particular every weighted metric on $K[2]$ is a length metric.
+
+\begin{proposition}\hypertarget{prop:finite-hyperconvex}{}\label{prop:finite-hyperconvex}
+For every strictly positive $f\in\Aff(T(A))$, the metric space
+$(K[2],d_f)$ is finitely hyperconvex. Explicitly, if
+$k_1,\ldots,k_m\in K[2]$ and $r_1,\ldots,r_m\geq0$ satisfy
+\[
+ d_f(k_i,k_j)\leq r_i+r_j\qquad(1\leq i,j\leq m),
+\]
+then there is $x\in K[2]$ with $d_f(x,k_i)\leq r_i$ for
+every $i$. In particular every pair of points of $K[2]$ is
+joined by a minimizing geodesic for $d_f$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:lower-root}, any finite family $a_i\in H$
+with $a_i+a_j\leq_{\alg}0$ for all $i,j$ has a common upper
+bound in $H[2]$.
+
+For the asserted balls, fix $\varepsilon>0$ and set
+\[
+ a_i=k_i-J((r_i+\varepsilon)f).
+\]
+Because $k_i+k_j=k_i-k_j$ on two-torsion and
+$r_i+r_j+2\varepsilon>d_f(k_i,k_j)$, the gauge definition
+gives $a_i+a_j\leq_{\alg}0$. The order consequence just
+proved supplies $x\in H[2]=K[2]$ with $x\geq_{\alg}a_i$.
+Equivalently,
+\[
+ J((r_i+\varepsilon)f)+x-k_i\in M.
+\]
+Since $x-k_i=-(x-k_i)$, the same inequality gives both sides
+of the symmetric gauge. Therefore
+\begin{equation}\hypertarget{eq:approx-balls}{}\label{eq:approx-balls}
+ d_f(x,k_i)\leq r_i+\varepsilon\qquad(1\leq i\leq m).
+\end{equation}
+
+It remains to remove the errors without assuming compactness.
+Choose a positive summable sequence $\varepsilon_j$ tending to
+zero. Use \eqref{eq:approx-balls} to choose $x_1$ with errors
+at most $\varepsilon_1$. Given $x_j$, append to the original
+family the ball with centre $x_j$ and radius $\varepsilon_j$.
+This enlarged family still satisfies the pairwise distance
+conditions, since
+$d_f(x_j,k_i)\leq\varepsilon_j+r_i$. Apply
+\eqref{eq:approx-balls} to it with error
+$\varepsilon_{j+1}$. The resulting point $x_{j+1}\in K[2]$
+satisfies
+\[
+ d_f(x_{j+1},k_i)\leq r_i+\varepsilon_{j+1},\qquad
+ d_f(x_{j+1},x_j)\leq\varepsilon_j+\varepsilon_{j+1}.
+\]
+Summability makes $(x_j)$ Cauchy. Completeness of $H$ and
+closedness of $K[2]$ give a limit $x\in K[2]$. Taking limits
+gives $d_f(x,k_i)\leq r_i$ for every $i$.
+
+Finally, applying this result to two balls of radius one half
+the distance between their centres gives an exact midpoint.
+Recursively choose exact midpoints on dyadic subdivisions of
+an interval. The triangle inequality, first on adjacent
+subintervals and then between the original endpoints, shows
+that the distance between any two dyadic values is the original
+distance times their parameter difference. Completeness extends
+this isometric map to the entire interval, proving the geodesic
+assertion.
+\end{proof}
+
+Finite hyperconvexity gives simultaneous upper distance bounds.
+It does not supply the simultaneous lower distance bounds needed
+for an isometric extension of a finite valued group, and no such
+extension property is claimed here.
+
+\begin{proposition}\hypertarget{prop:root-fibres}{}\label{prop:root-fibres}
+Fix $n\geq1$, $h\in H$, centres $x_1,\ldots,x_m\in H$, and
+radii $r_i\geq0$. There is $v\in H$ with
+\[
+ nv=h,\qquad \ell_f(v-x_i)\leq r_i\quad(1\leq i\leq m)
+\]
+if and only if $\ell_f(x_i-x_j)\leq r_i+r_j$ for every $i,j$ and
+\begin{equation}\hypertarget{eq:root-fibre-criterion}{}\label{eq:root-fibre-criterion}
+ \ell_f(x_{i_1}+\cdots+x_{i_n}-h)
+       \leq r_{i_1}+\cdots+r_{i_n}
+\end{equation}
+for every $n$-tuple of indices, allowing repetitions. Consequently
+\[
+ \min_{nv=h}\ell_f(v)=\frac{\ell_f(h)}n.
+\]
+Every $h\in H$ belongs to a continuous homomorphism $F:\R\to H$
+with $F(1)=h$ and Lipschitz constant $\ell_f(h)$.
+Its restriction to $[0,1]$ is a minimizing geodesic from zero
+ to $h$. If $h\in K$, the entire image lies in $K$.
+\end{proposition}
+
+\begin{proof}
+Necessity follows by the triangle inequality, writing differences
+as $(x_i-v)-(x_j-v)$ and the expression in
+\eqref{eq:root-fibre-criterion} as $\sum_l(x_{i_l}-v)$.
+For sufficiency, fix $\varepsilon>0$ and use lower and upper bounds
+\[
+ a_i=x_i-J((r_i+\varepsilon)f),\qquad
+ b_i=x_i+J((r_i+\varepsilon)f).
+\]
+The pairwise distance inequalities give $a_i\leq_{\alg}b_j$.
+Equation~\eqref{eq:root-fibre-criterion} gives all the $n$-fold
+lower and upper inequalities of Lemma~\ref{lem:lower-root}.
+That lemma supplies an exact root $v$ with
+$\ell_f(v-x_i)\leq r_i+\varepsilon$ for every $i$.
+
+For $n=1$, the criterion already states that $v=h$ works.
+Assume $n\geq2$. Choose summable positive $\varepsilon_j\to0$
+and an approximate root $v_1$ with errors at most $\varepsilon_1$.
+Given such a root $v_j$, append its centre with radius
+$(n-1)\varepsilon_j$. Pairwise compatibility follows from
+$\ell_f(v_j-x_i)\leq r_i+\varepsilon_j$.
+Consider an $n$-tuple with $a\geq1$ occurrences of the new centre
+and $b=n-a$ old centres. Since $nv_j=h$, its expression in
+\eqref{eq:root-fibre-criterion} is a sum of $b$ old differences
+$x_i-v_j$. Its norm is at most the sum of their old radii plus
+$b\varepsilon_j$. This is at most the required total radius,
+since $b\leq a(n-1)$. Tuples with no new centre obey the
+original hypothesis. Thus the enlarged family is compatible.
+Applying the approximate construction with error
+$\varepsilon_{j+1}$ gives an exact root $v_{j+1}$ such that
+\[
+ \ell_f(v_{j+1}-x_i)\leq r_i+\varepsilon_{j+1},\qquad
+ \ell_f(v_{j+1}-v_j)\leq(n-1)\varepsilon_j+\varepsilon_{j+1}.
+\]
+Summability and completeness give a limit in the closed fibre
+$\{v:nv=h\}$, satisfying every exact ball inequality.
+For a single centre zero and radius $\ell_f(h)/n$, the criterion
+therefore gives a root attaining this norm; subadditivity proves
+that no smaller norm is possible. Applied to a translate of a
+root fibre, this also proves attainment of the distances in
+Theorem~\ref{thm:symmetric}.
+
+Starting with $h_0=h$, choose coherent exact halves
+$2h_{j+1}=h_j$ with $\ell_f(h_j)=2^{-j}\ell_f(h)$.
+The construction of Theorem~\ref{thm:paths}, now on dyadic
+rationals and with no errors, gives a homomorphism $F:\R\to H$
+with $F(1)=h$ and Lipschitz constant $L=\ell_f(h)$.
+For $0\leq s<t\leq1$, the endpoint triangle inequality gives
+\[
+ L\leq\ell_f(F(s))+\ell_f(F(t)-F(s))+\ell_f(h-F(t))
+   \leq sL+\ell_f(F(t)-F(s))+(1-t)L.
+\]
+Together with the Lipschitz upper bound this proves
+$\ell_f(F(t)-F(s))=(t-s)L$.
+All halves of an element of $K$ belong to $K$, so closedness
+places the full image there. No globally isometric real line
+is claimed; for torsion $h$ the homomorphism is periodic.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:directional-minima}{}\label{cor:directional-minima}
+For $k\in K$ define
+$\nu_f(k)=\inf\{r>0:J(rf)+k\in M\}$.
+For every $n\geq1$ there is $v\in K$ with $nv=k$ such that
+\[
+ \nu_f(v)=\frac{\nu_f(k)}n,\qquad
+ \nu_f(-v)=\frac{\nu_f(-k)}n.
+\]
+Thus both one-sided optimal costs are attained by the same root.
+\end{corollary}
+
+\begin{proof}
+Put $a=\nu_f(k)$ and $b=\nu_f(-k)$. Directly from the
+definitions, for every real $t$,
+\[
+ \ell_f(k-J(tf))=\max\{a+t,b-t\}.
+\]
+Set $x=J((b-a)f/(2n))$ and $r=(a+b)/(2n)$.
+Then $\ell_f(nx-k)=nr$. The one-ball case of
+Proposition~\ref{prop:root-fibres} supplies a root $v$ of $k$
+with $\ell_f(v-x)\leq r$. It lies in $K$ by torsion-freeness
+of the trace target. The displayed shift formula gives
+$\nu_f(v)\leq a/n$ and $\nu_f(-v)\leq b/n$.
+Subadditivity and $nv=k$ give the reverse inequalities.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:kernel-finite-hyperconvex}{}\label{cor:kernel-finite-hyperconvex}
+For every weighted metric $d_f$, the trace kernel $K$ is finitely
+hyperconvex. Moreover, a finite pairwise-compatible family of
+closed balls in $K$ with strictly positive radii has a common
+centre in $K[n]$ for every sufficiently large integer $n$.
+\end{corollary}
+
+\begin{proof}
+Let the centres be $k_1,\ldots,k_m\in K$ and the radii be
+$r_i>0$, with $\ell_f(k_i-k_j)\leq r_i+r_j$.
+Put $r_* =\min_i r_i$ and $\eta=r_*/2$.
+The zero stable gauge in \eqref{eq:stable} gives constants
+$C_i\geq0$ such that
+\[
+ \ell_f(a k_i)\leq\eta a+C_i
+       \qquad(a\in\Z_{\geq0}).
+\]
+For any $n$-tuple of centres with multiplicities $a_i$,
+subadditivity yields
+\[
+ \ell_f\left(\sum_i a_i k_i\right)
+   \leq\eta n+\sum_iC_i
+   \leq nr_*\leq\sum_i a_i r_i
+\]
+whenever $n\geq2\sum_iC_i/r_*$.
+Thus Proposition~\ref{prop:root-fibres}, with target zero,
+supplies a common centre in $H[n]=K[n]$ for every sufficiently
+large $n$. If one radius is zero, its centre belongs to all
+the other balls by pairwise compatibility. This proves finite
+hyperconvexity in the remaining case as well.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:higher-torsion-not-hyperconvex}{}\label{prop:higher-torsion-not-hyperconvex}
+Suppose $A$ is a simple positive-tail cube limit with stages
+\[
+ A_i=M_{4Q_i}(C([0,1]^{6C_i})),\qquad
+ C_i/Q_i\longrightarrow\theta>0,
+\]
+and ordinary diagonal maps formed from independent whole-coordinate
+projections, each once, and point evaluations. For the scalar metric
+$d_1$, the subgroup $K[n]$ fails finite hyperconvexity for every
+integer $n\geq3$. The failure persists under a fixed positive
+relaxation of all the radii. Thus among integers $n\geq2$,
+finite hyperconvexity holds exactly at $n=2$ in these cube systems.
+\end{proposition}
+
+\begin{proof}
+Write $R=3\theta/4=\rc(A)>0$ and
+$\nu(k)=\inf\{t>0:b(t)+k\in M\}$, so
+$\ell(k)=\max\{\nu(k),\nu(-k)\}$.
+Fix $c>0$ with $(n-1)c\leq R$. The simultaneous finite-table
+theorem \cite[Theorem~1.2]{F}, applied to $n-1$ cyclic factors
+of order $n$ and capacities all equal to $c$, gives elements
+$k_1,\ldots,k_{n-1}\in K[n]$ such that
+\begin{equation}\hypertarget{eq:higher-torsion-table}{}\label{eq:higher-torsion-table}
+ \left|\nu\left(\sum_{i=1}^{n-1}a_i k_i\right)
+       -\frac{c}{n}\sum_{i=1}^{n-1}a_i\right|<\varepsilon
+ \qquad(0\leq a_i<n).
+\end{equation}
+That theorem is valid for every integer order $n$, including
+composite orders, and supplies an injective map from
+$(\Z/n\Z)^{n-1}$. Choose its accuracy so small that
+\[
+ \Delta:=\frac{c(n-2)^2}{2n}-(n+1)\varepsilon>0.
+\]
+Set $k_0=0$ and take the $n$ radii
+\[
+ r_0=\frac{c(n-2)}{2n}+\varepsilon,\qquad
+ r_i=\frac c2+\varepsilon\quad(1\leq i<n).
+\]
+The table gives
+\[
+ d_1(0,k_i)<\frac{c(n-1)}n+\varepsilon<r_0+r_i,
+ \qquad
+ d_1(k_i,k_j)<c+\varepsilon<r_i+r_j\quad(i\ne j>0).
+\]
+Thus the balls satisfy strict pairwise compatibility.
+
+If a point $x\in K[n]$ lay in all these balls, subadditivity
+of $\nu$ and $nx=0$ would imply
+\[
+ \nu\left(-\sum_{i=1}^{n-1}k_i\right)
+  =\nu\left(\sum_{i=0}^{n-1}(x-k_i)\right)
+  \leq\sum_{i=0}^{n-1}\ell(x-k_i)
+  \leq\sum_{i=0}^{n-1}r_i
+  =\frac{c(n^2-2)}{2n}+n\varepsilon.
+\]
+But \eqref{eq:higher-torsion-table}, with every residue equal
+to $n-1$, gives
+\[
+ \nu\left(-\sum_{i=1}^{n-1}k_i\right)
+    >\frac{c(n-1)^2}{n}-\varepsilon.
+\]
+The latter lower bound exceeds the preceding upper bound by
+$\Delta$. This contradiction proves the assertion. Replacing
+every $r_i$ by $r_i+\delta$ adds only $n\delta$ to the upper
+bound, so every $0\leq\delta<\Delta/n$ still gives an empty
+intersection. Proposition~\ref{prop:finite-hyperconvex} supplies
+the positive assertion at exponent two.
+\end{proof}
+
+For the one-parameter construction of Theorem~\ref{thm:paths},
+factorial denominators are also possible, but fixed $p$ already
+gives a dense rational subgroup. No continuous choice
+of a root as a function of $h$, and no simultaneous isometric
+extension of a finite cost table, is asserted.
+
+\section{Positive rays through prescribed thin elements}
+
+\begin{theorem}\hypertarget{thm:positive-ray}{}\label{thm:positive-ray}
+Every $x\in M\setminus\{0\}$ belongs to a continuous positive
+real ray: there is a continuous group homomorphism $F:\R\to H$
+such that $F(1)=[x]_H$ and $F(t)\in M\setminus\{0\}$ for
+every $t>0$. Its positive restriction preserves increasing
+suprema and the way-below relation of $(0,\infty]$, with the
+value at infinity defined as the supremum of its finite values.
+\end{theorem}
+
+\begin{proof}
+Choose real numbers $0<a<b$ such that
+\[
+ b(a)\leq_{\alg}[x]_H\leq_{\alg}b(b).
+\]
+The lower bound follows from a positive scalar summand of $x$;
+the upper bound follows from scalar cofinality and thin
+complementability. Fix $p\geq2$. We construct elements
+$x_j\in M$ with $x_0=x$ and
+\begin{equation}\hypertarget{eq:positive-bounds}{}\label{eq:positive-bounds}
+ px_{j+1}=x_j,\qquad
+ b(a/p^j)\leq_{\alg}[x_j]_H\leq_{\alg}b(b/p^j).
+\end{equation}
+Given $x_j$, apply Corollary~\ref{cor:interval} to
+\[
+ [x_j]_H-b(a/p^j)
+   \leq_{\alg}p\,b((b-a)/p^{j+1}).
+\]
+If $z$ is the resulting constrained root, set
+$[x_{j+1}]_H=z+b(a/p^{j+1})$. This gives
+\eqref{eq:positive-bounds}.
+
+Define $F_0(m/p^j)=m[x_j]_H$ on $\Z[1/p]$.
+For $q>0$ in this subgroup,
+\begin{equation}\hypertarget{eq:rational-bounds}{}\label{eq:rational-bounds}
+ b(aq)\leq_{\alg}F_0(q)\leq_{\alg}b(bq).
+\end{equation}
+In particular $F_0$ is $b$-Lipschitz for $\ell$, and
+completeness gives a continuous homomorphism $F:\R\to H$.
+We verify positivity without treating $M$ as a closed cone.
+Fix $t>0$ and a rational $q\in\Z[1/p]$ sufficiently close to
+$t$ that $aq>at/2$ and
+\[
+ \ell(F(t)-F_0(q))<aq-at/2.
+\]
+Then $b(aq-at/2)+F(t)-F_0(q)$ is positive, and
+\eqref{eq:rational-bounds} shows that
+\[
+ F(t)-b(at/2)
+  =\bigl(F_0(q)-b(aq)\bigr)
+    +\bigl(b(aq-at/2)+F(t)-F_0(q)\bigr)\in M.
+\]
+Thus $F(t)$ is a nonzero positive thin class.
+
+For $0<s<t$, additivity gives
+$F(t)=F(s)+F(t-s)$. Thinness therefore implies
+$F(s)\ll F(t)$ in $S$. To prove left continuity, set
+$v=\sup_{s<t}F(s)\leq F(t)$. Given $v'\ll F(t)$,
+softness and scalar coinitiality give a nonzero scalar compact
+$qu$ such that
+\[
+ v'+qu\leq F(t).
+\]
+Metric continuity gives $s<t$ and $0<\delta<q$ with
+$F(t)\leq_{\alg}F(s)+b(\delta)$. Since
+$\beta_\delta\leq qu$, we have
+\[
+ v'+qu\leq F(t)\leq F(s)+qu.
+\]
+Cancellation of the compact summand gives $v'\leq F(s)\leq v$.
+Taking the supremum over $v'$ proves
+$F(t)=\sup_{s<t}F(s)$.
+Increasing suprema with infinite endpoint are preserved by the
+definition of $F(\infty)$. This proves the stated Cu properties
+of the positive real ray.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:prescribed-root}{}\label{cor:prescribed-root}
+Suppose $x\in M$ and $m\geq1$ satisfy $mx=\beta_1$.
+There is a unital Cu morphism
+\[
+ \alpha:\Cu(\mathcal Z)\longrightarrow\Cu(A)
+\]
+whose value at the soft number $1/m$ is $x$, whose soft unit
+value is $\beta_1$, and whose every finite positive soft value
+is thin. If $x\ne\beta_{1/m}$, this morphism is distinct from
+the canonical scalar morphism.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:positive-ray} to $x$ and set
+$\alpha(s_t)=F(mt)$ for finite soft $t>0$, where $s_t$ denotes
+the soft element of $\Cu(\mathcal Z)$ with value $t$.
+Set $\alpha(c_n)=nu$ for compact integers $n\geq0$, and set
+$\alpha(s_\infty)=\sup_tF(mt)$.
+Since $mF(1)=\beta_1$, additivity gives
+\[
+ F(m)=\beta_1,\qquad \alpha(s_n)=\beta_n
+ \quad(n\geq1).
+\]
+The trace profile of $F(mt)$ is the constant $t$.
+For $t<n$, additivity gives
+$\alpha(s_t)+\alpha(s_{n-t})=\beta_n\leq nu$.
+For $t>n$,
+$\alpha(s_t)=\beta_n+\alpha(s_{t-n})\geq nu$:
+indeed, the positive second summand contains a scalar
+$\beta_\varepsilon$, and $nu\leq\beta_{n+\varepsilon}$.
+At equality $t=n$, the soft value is $\beta_n\leq nu$,
+whereas $nu\nleq\beta_n$ by compactness and the definition
+of $\beta_n$.
+Together with the trace pairing, these are precisely the
+mixed order relations in $\Cu(\mathcal Z)$.
+
+Mixed addition is also preserved. For every nonzero soft $y$,
+$nu+y=\beta_n+y$, since additive softification replaces the
+compact summand by its soft predecessor. Thus
+$nu+F(mt)=F(m(n+t))$.
+Way-below relations between finite soft values follow from
+Theorem~\ref{thm:positive-ray}; those with a compact value
+follow from compactness and the mixed order relations.
+Left continuity proves the finite soft supremum relations.
+An increasing unbounded sequence of compact integers has
+supremum $s_\infty$, and its image has supremum
+$\sup_nnu=\sup_n\beta_n=\alpha(s_\infty)$.
+All remaining increasing sequences reduce to these cases.
+Therefore $\alpha$ is a unital Cu morphism.
+Its value at $s_{1/m}$ is $F(1)=x$, proving the final claim.
+\end{proof}
+
+The noncanonical thin roots constructed in \cite{J} therefore
+admit extensions with canonical soft unit and thin finite
+values. The conclusion concerns every prescribed thin root,
+and does not require a special small-norm torsion representative.
+The circle construction gives an alternative description in the
+order-two case: if $2x=\beta_1$, then
+$k=[x]_H-b(1/2)$ has order dividing two and $\ell(k)<1/2$.
+Theorem~\ref{thm:paths} yields a Lipschitz circle homomorphism
+$\kappa:\R/\Z\to K$ with $\kappa(1/2)=k$ and Lipschitz
+constant less than one. The formula
+$\alpha(s_t)=b(t)+\kappa(t)$ then gives such a thin ray directly.
+
+\section{A limitation: simultaneous buffered intervals}
+
+The constrained-root theorem concerns one prescribed interval.
+Neither Riesz interpolation nor strict scalar buffers permit its
+extension to arbitrary finite families of lower and upper bounds.
+The obstruction is already visible inside the torsion subgroup.
+Define the one-sided scalar cost by
+\[
+ \nu(k)=\inf\{r>0:b(r)+k\in M\},\qquad k\in K.
+\]
+Its symmetric maximum is $\ell(k)=\max\{\nu(k),\nu(-k)\}$.
+If $nk=0$, addition in $M$ gives
+\begin{equation}\hypertarget{eq:torsion-one-side}{}\label{eq:torsion-one-side}
+ \nu(-k)\leq(n-1)\nu(k).
+\end{equation}
+Indeed, $(n-1)(b(r)+k)=b((n-1)r)-k$ whenever $nk=0$;
+take the infimum over admissible $r$.
+Consequently a nonzero torsion element has strictly positive
+one-sided cost, since otherwise separation of $\ell$ would fail.
+
+\begin{proposition}\hypertarget{prop:simultaneous-fails}{}\label{prop:simultaneous-fails}
+Let $n\geq2$ and assume $H[n]\ne\{0\}$. There are
+$a_1,a_2,B,h\in H$ and a scalar $\eta>0$ such that
+\[
+ a_i+b(\eta)\leq_{\alg}B,\qquad
+ na_i+b(\eta)\leq_{\alg}h,\qquad
+ h+b(\eta)\leq_{\alg}nB\quad(i=1,2),
+\]
+but no $v\in H$ satisfies
+\[
+ nv=h,\qquad a_1,a_2\leq_{\alg}v\leq_{\alg}B.
+\]
+All four displayed endpoints $a_1,a_2,B,h$ can be chosen in
+$M\setminus\{0\}$. Moreover, the failure has a positive
+quantitative margin: allowing an arbitrarily small common
+scalar error in the two lower inequalities does not restore
+existence of a root.
+\end{proposition}
+
+\begin{proof}
+Choose $0\ne k\in H[n]$ and
+\[
+ 0<\varepsilon<\frac{\nu(k)}n,
+ \qquad R>\ell(k)+1.
+\]
+Initially set
+\[
+ a_1=-b(\varepsilon),\qquad
+ a_2=k-b(\varepsilon),\qquad h=0,\qquad B=b(R).
+\]
+The cross differences are
+$B-a_1=b(R+\varepsilon)$ and
+$B-a_2=b(R+\varepsilon)-k$; both are nonzero positive
+and contain a scalar summand. The scaled differences are
+\[
+ h-na_i=b(n\varepsilon),\qquad nB-h=b(nR).
+\]
+Thus one may choose a single sufficiently small $\eta>0$
+for all the asserted strict buffers.
+
+Suppose $nv=0$ and $v\geq_{\alg}a_1,a_2$. Then
+\[
+ P=b(\varepsilon)+v\in M,\qquad
+ Q=b(\varepsilon)+v-k\in M.
+\]
+Since $nv=nk=0$, their positive combination satisfies
+\[
+ P+(n-1)Q=b(n\varepsilon)+k\in M.
+\]
+This contradicts $n\varepsilon<\nu(k)$. In particular no
+root meeting the additional upper bound exists.
+If the lower bounds are relaxed to
+$v+b(\delta)\geq_{\alg}a_1,a_2$, the same argument gives
+\[
+ \nu(k)\leq n(\varepsilon+\delta).
+\]
+Hence a relaxation must satisfy
+$\delta\geq\nu(k)/n-\varepsilon>0$.
+
+Finally choose $A>\ell(k)+\varepsilon+1$ and replace
+$a_i,B,h$ by $a_i+b(A),B+b(A),h+nb(A)$, respectively.
+All these endpoints are now nonzero positive. Their cross
+and scaled differences are unchanged, and subtracting $b(A)$
+from a hypothetical root reduces to the preceding contradiction.
+\end{proof}
+
+In the present Cuntz setting $H[n]\ne0$ for every $n\geq2$:
+choose a prime divisor of $n$ and use the prime torsion in
+\cite[Section~4]{G}. Proposition~\ref{prop:simultaneous-fails}
+does not contradict the single-interval result, and does not
+assert failure of an approximate extension property for finite
+valued groups. Such an extension problem carries additional
+pairwise metric compatibility requirements that have not been
+checked for these order-interval data.
+The missing mixed $n$-fold inequalities are exactly the additional
+conditions in Lemma~\ref{lem:lower-root}.
+
+\section{Scope}
+
+Constrained roots use both refinement and positive exact divisibility;
+group divisibility alone is insufficient. The quotient formula computes
+distances to torsion subgroups, but not $\ell_f(k)$ for a specified
+$k$. The full metric, its interaction with nonconstant affine directions,
+and the whole Cuntz semigroup remain uncomputed. These results therefore
+do not settle the full computations in Gardella--Perera
+Problems~16.1 and~16.2.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{TV}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem[D]{D}
+\emph{Covering dimension one for the Cuntz semigroups of Toms and
+Villadsen algebras: Two-colour refinement and exact almost divisibility},
+companion proof paper, 5 November 2026,
+\href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+\bibitem[E]{E}
+\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups:
+An interval theorem and coherent rational roots}, companion proof
+paper, 5 November 2026, \href{../exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}.
+\bibitem[F]{F}
+\emph{Finite abelian patterns in the asymmetric scalar cost of
+a Cuntz semigroup}, companion proof paper, 5 November 2026,
+\href{../../torsion-and-multipliers/finite_abelian_thin_cost_patterns/main.pdf}{\emph{Finite abelian patterns in the asymmetric scalar cost of a Cuntz semigroup}}.
+\bibitem[G]{G}
+\emph{The abstract multiplier $K_0$ group of a nonregular Villadsen
+algebra: Thin Cuntz classes, completeness, and maximal divisible torsion},
+companion proof paper, 5 November 2026,
+\href{../../torsion-and-multipliers/canonical_multiplier_group/main.pdf}{\emph{The abstract multiplier K\_0 group of a nonregular Villadsen algebra Thin Cuntz classes, completeness, and maximal divisible torsion}}.
+\bibitem[J]{J}
+\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for
+Villadsen algebras of the first type}, companion proof paper,
+5 November 2026, \href{../../../manuscripts/jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}}.
+\bibitem[OP]{OP}
+F.~Ortus and E.~Pardo,
+\emph{Monoids of intervals of simple refinement monoids and
+non-stable K-theory of multiplier algebras},
+Comm. Algebra \textbf{31} (2003), 5011--5037,
+Proposition~3.8.
+\href{https://doi.org/10.1081/AGB-120023145}{doi:10.1081/AGB-120023145}.
+\href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y\&sequence=1}{Author manuscript}.
+\bibitem[TV]{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522v2}.
+\bibitem[TW]{TW}
+A.~S.~Toms and W.~Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J. Funct. Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

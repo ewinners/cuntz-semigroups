@@ -1,0 +1,1291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{enumitem}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\budget}{\mathcal D}
+\newcommand{\tht}{\theta}
+\hypersetup{pdftitle={Exact bundle padding and prescribed multiplicity patterns},pdfauthor={},pdfsubject={Exact localized Cuntz comparison, normal cutoffs, and marked diagonal multiplicity frequencies}}
+\title{Exact bundle padding and\\ prescribed multiplicity patterns}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+We compute exact comparison costs for localized complex vector bundles over
+\((S^2)^3\), assuming that every nonzero source and target bundle has rank at
+least three. The least representing rank of a reduced stable class is its
+highest nonzero Chern index. Consequently the cost at multiplicity \(n\) is
+an explicit function of a quadratic polynomial and three affine
+polynomials. Actual embeddings attain the resulting bounds, and independent
+localized factors have the sum of their positive costs, with arbitrary
+common free stabilization and every mixture of normal cutoffs.
+We transfer these formulas to simple diagonal limits with repeated
+independent coordinate maps, retaining all ordinary-order equality
+endpoints, compact scalar exceptions, and the ambient way-below relation.
+For any prescribed positive integers \(h,k\), an explicit integral
+\(K\)-class has representing rank two precisely at the distinct
+multiplicities in \(\{h,k\}\), and rank three elsewhere. Its normalized
+forward cost is \(3\zeta-\sum_{q\in\{h,k\}}\gamma_q\), whereas its reverse
+cost is \(3\zeta\). In arbitrary angular dimension, an explicit integral
+construction realizes every finitely supported nonnegative integer
+drop pattern \(w\), with minimum representing rank \(D-w(n)\), inverse
+rank \(D\), and normalized forward cost
+\(D\zeta-\sum_nw(n)\gamma_n\).
+The assertions concern a specified marked family;
+they do not classify arbitrary rank-two representatives or exhaust the
+Cuntz semigroup.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+Chern classes give effective lower bounds for comparison of localized
+bundle fields. To obtain an exact comparison formula, one must also
+construct a complement of the predicted rank, control common free
+summands, and retain the effect of source and target spectral cutoffs.
+Repeated coordinate maps introduce a further issue: a direct sum of
+several copies on one coordinate can have a different cost from the same
+number of independent coordinates.
+
+Here the angular space is
+\[
+Y=(S^2)^3,\qquad
+H^*(Y;\Z)=\Z[x_1,x_2,x_3]/(x_1^2,x_2^2,x_3^2),\quad |x_i|=2.
+\]
+For a reduced stable class \(\xi\), write
+\[
+c_1(\xi)=\sum_i a_ix_i,\quad
+c_2(\xi)=\sum_{i<j}b_{ij}x_ix_j,\quad
+c_3(\xi)=c\,x_1x_2x_3.
+\]
+The least rank \(g(\xi)\) of an actual representative is the largest
+nonzero Chern index, or zero for the zero class. At multiplicity \(n\),
+the third Chern class is \(nP(n)x_1x_2x_3\), where
+\[
+P(n)=c+(n-1)s+(n-1)(n-2)p,\qquad
+p=a_1a_2a_3,\quad s=a_1b_{23}+a_2b_{13}+a_3b_{12}.
+\]
+This elementary polynomial has at most two positive integer roots unless
+it vanishes identically. The lower Chern classes decide the exact rank at
+each root.
+
+For nonzero bundles \(E,F\) of ranks \(e,f\geq3\), set
+\(\xi=[F]-[E]+(e-f)[1]\). The exact extra trivial rank needed for
+\(E^{\oplus n}\) to embed into \(F^{\oplus n}\) is
+\[
+k_n(E,F)=\max\{0,n(e-f)+g(n\xi)\}.
+\]
+The rank assumption is used in actual cancellation. It is essential to
+distinguish this result from a classification of arbitrary rank-two
+bundles by stable data.
+
+The localized product-of-spheres mechanism is classical. Toms's
+construction on \(S^2\times S^2\) and his ordered embedding of bundle
+semigroups into positive-element semigroups of cubes are direct
+predecessors \cite[pp.~1035--1036 and Lemma~5.1]{Toms}. Repeated-coordinate
+Chern obstructions and comparison budgets occur in
+\cite{ELN,EN}; related positive-cone computations for sphere products
+appear in \cite{MS}. We use the Hilbert-module formulation and continuity of
+\(\Cu\) from \cite{CEI}. The additional calculation here is the fully
+evaluated six-dimensional cost, its actual upper embeddings, its
+two-exception multiplicity pattern, the arbitrary finite drop patterns
+of Section~8, and the complete cutoff and scalar
+endpoint formulas for the marked diagonal family. We make no first
+priority claim for the underlying bundle-theoretic mechanisms.
+
+\section{Integral stable classes and minimum representing ranks}
+
+Write \(L_i\) for the pullback of a line bundle on the \(i\)-th sphere with
+\(c_1(L_i)=x_i\), and put \(\alpha_i=[L_i]-1\).
+The product form of Bott periodicity gives
+\[
+K^0(Y)=\Z[\alpha_1,\alpha_2,\alpha_3]/
+(\alpha_1^2,\alpha_2^2,\alpha_3^2),\qquad
+\ch(\alpha_i)=x_i.
+\tag{2.1}\hypertarget{eq:Kring}{}\label{eq:Kring}
+\]
+For example, this follows by three applications of
+\cite[Theorem~2.2 and Corollary~2.3]{Hatcher}.
+In particular, the Chern character is injective.
+
+\begin{proposition}[Integral Chern data]\hypertarget{prop:parity}{}\label{prop:parity}
+The integers \(a_i,b_{ij},c\) above occur as the Chern coefficients of a
+reduced class in \(K^0(Y)\) if and only if
+\[
+c\equiv s\pmod2.
+\tag{2.2}\hypertarget{eq:parity}{}\label{eq:parity}
+\]
+When this holds, the class is uniquely determined, and its expression in
+the basis \eqref{eq:Kring} is
+\[
+\xi=\sum_i a_i\alpha_i+
+\sum_{i<j}(a_ia_j-b_{ij})\alpha_i\alpha_j+
+\left(p-\frac{s}{2}+\frac c2\right)\alpha_1\alpha_2\alpha_3.
+\tag{2.3}\hypertarget{eq:integralclass}{}\label{eq:integralclass}
+\]
+\end{proposition}
+
+\begin{proof}
+The degree-four and degree-six parts of the Chern character are
+\[
+\ch_2(\xi)=\frac{c_1^2-2c_2}{2}
+ =\sum_{i<j}(a_ia_j-b_{ij})x_ix_j,
+\]
+\[
+\ch_3(\xi)=\frac{c_1^3-3c_1c_2+3c_3}{6}
+ =\left(p-\frac{s}{2}+\frac c2\right)x_1x_2x_3.
+\]
+By \eqref{eq:Kring}, every coefficient of a Chern character in this
+monomial basis is integral. This proves necessity. Conversely,
+\eqref{eq:parity} makes every coefficient in \eqref{eq:integralclass}
+integral; its Chern character has the prescribed coefficients, and the
+displayed Chern-character identities recover the prescribed Chern
+classes. Injectivity gives uniqueness.
+\end{proof}
+
+For a reduced class \(\xi\), define
+\[
+g(\xi)=\min\{\rank G:[G]-\rank(G)[1]=\xi,\ G\text{ a complex bundle on }Y\}.
+\]
+
+\begin{lemma}[Stable realization and cancellation]\hypertarget{lem:stable}{}\label{lem:stable}
+Every reduced class on \(Y\) has a rank-three representative.
+Two stably isomorphic bundles of the same rank at least three on \(Y\)
+are isomorphic.
+\end{lemma}
+
+\begin{proof}
+The fibration \(U(3)\to U(4)\to S^7\) shows that
+\(U(3)\to U(4)\) is an isomorphism on homotopy groups through degree five
+and a surjection in degree six. Subsequent inclusions have larger
+ranges. Thus \(BU(3)\to BU\) is seven-connected; the analogous statement
+holds with \(3\) replaced by any larger rank.
+Its homotopy fiber is six-connected. Obstruction theory lifts a stable
+class of rank three from the six-dimensional complex \(Y\), and lifts
+a homotopy between two such classifying maps from \(Y\times[0,1]\).
+This proves both assertions.
+\end{proof}
+
+\begin{theorem}[Exact representing rank]\hypertarget{thm:gd}{}\label{thm:gd}
+For every reduced \(\xi\in K^0(Y)\),
+\[
+g(\xi)=
+\begin{cases}
+0,&c_1=c_2=c_3=0,\\
+1,&c_1\ne0,\ c_2=c_3=0,\\
+2,&c_2\ne0,\ c_3=0,\\
+3,&c_3\ne0.
+\end{cases}
+\tag{2.4}\hypertarget{eq:gd}{}\label{eq:gd}
+\]
+\end{theorem}
+
+\begin{proof}
+A rank-\(q\) bundle has \(c_j=0\) for \(j>q\), giving all lower
+bounds. Choose a rank-three representative by Lemma~\ref{lem:stable}.
+Its unit-sphere bundle has fiber \(S^5\). There are no section
+obstructions below dimension six, and the obstruction in dimension six
+is the Euler class of the underlying real bundle, which is \(c_3\);
+see \cite[Propositions~3.13(c) and 3.22]{Hatcher}.
+Since the base has dimension six, there is no further obstruction.
+When \(c_3=0\), a nonzero section splits a trivial complex line and gives
+a rank-two representative.
+
+If \(c_2=c_3=0\), choose a line bundle \(L\) with \(c_1(L)=c_1(\xi)\).
+The classes \(\xi\) and \([L]-1\) have the same Chern character in every
+degree, so \eqref{eq:Kring} identifies them. If also \(c_1=0\), the
+same argument identifies \(\xi\) with zero.
+\end{proof}
+
+\begin{remark}
+The theorem minimizes over all representatives of a stable class.
+It does not determine the isomorphism type of an arbitrary given
+rank-two representative. The obstruction to section splitting above
+is the ordinary Euler obstruction on a six-dimensional base;
+no assertion about a stable Euler class in a larger dimension is used.
+\end{remark}
+
+\begin{proposition}[All multiplicities]\hypertarget{prop:multiplicity}{}\label{prop:multiplicity}
+Let \(g_n=g(n\xi)\) for \(n\geq1\). Then
+\[
+c_1(n\xi)=n\sum_i a_ix_i,\qquad
+c_2(n\xi)=n\sum_{i<j}\bigl(b_{ij}+(n-1)a_ia_j\bigr)x_ix_j,
+\tag{2.5}\hypertarget{eq:secondn}{}\label{eq:secondn}
+\]
+and
+\[
+c_3(n\xi)=nP(n)x_1x_2x_3,\quad
+P(n)=p n^2+(s-3p)n+(c-s+2p).
+\tag{2.6}\hypertarget{eq:polynomial}{}\label{eq:polynomial}
+\]
+These formulas and \eqref{eq:gd} evaluate \(g_n\) for every \(n\).
+If \(P\ne0\), then \(g_n=3\) except at at most two positive integers.
+If \(P=0\) identically, then \(g_n\) is constant or has at most one
+exceptional positive multiplicity.
+\end{proposition}
+
+\begin{proof}
+In \(c(\xi)^n\), the degree-six terms are
+\(nc_3+n(n-1)c_1c_2+\binom n3c_1^3\).
+Here \(c_1^3=6p\,x_1x_2x_3\), giving \eqref{eq:polynomial}.
+The degree-four calculation gives \eqref{eq:secondn}.
+
+For \(P\ne0\), inspect its finite set of positive integral roots.
+At each root the vector
+\[
+V(n)=\bigl(b_{12}+(n-1)a_1a_2,\,
+b_{13}+(n-1)a_1a_3,\,
+b_{23}+(n-1)a_2a_3\bigr)
+\tag{2.7}\hypertarget{eq:vector}{}\label{eq:vector}
+\]
+decides whether \(g_n=2\), or whether the first Chern class must be used.
+For \(P\equiv0\), the vector \(V\) is either identically zero, has no
+positive integral zero, or has exactly one such zero: two distinct
+zeros force every affine coefficient to vanish.
+If \(\xi\ne0\), then \(n\xi\ne0\) because \eqref{eq:Kring} is
+torsion-free, so any exceptional drop is to one rather than zero.
+The zero class has \(g_n=0\) for all \(n\).
+\end{proof}
+
+The root calculation in Proposition~\ref{prop:multiplicity} is finite
+arithmetic. For \(p\ne0\), use the discriminant
+\((s-3p)^2-4p(c-s+2p)\) and retain the positive integral roots; for
+\(p=0\), the remaining equation is linear or constant.
+
+\section{Actual bundle padding}
+
+Let \(\cB\) consist of the zero bundle and all complex bundles on \(Y\)
+whose rank is at least three. For \(E,F\in\cB\), write
+\[
+e=\rank E,\quad f=\rank F,\quad R=e-f,\quad
+\xi=[F]-[E]+R[1],
+\]
+and define
+\[
+k_n(E,F)=\max\{0,nR+g(n\xi)\}.
+\tag{3.1}\hypertarget{eq:kn}{}\label{eq:kn}
+\]
+
+\begin{theorem}[Padding with arbitrary common free rank]\hypertarget{thm:bundle}{}\label{thm:bundle}
+For \(n\geq1\) and integers \(L,q\geq0\),
+\[
+E^{\oplus n}\oplus\tht^L
+\hookrightarrow F^{\oplus n}\oplus\tht^{L+q}
+\quad\Longleftrightarrow\quad q\geq k_n(E,F).
+\tag{3.2}\hypertarget{eq:bundlepadding}{}\label{eq:bundlepadding}
+\]
+The embedding can be chosen as the direct sum of an embedding
+\(E^{\oplus n}\hookrightarrow F^{\oplus n}\oplus\tht^q\)
+and the identity on \(\tht^L\).
+\end{theorem}
+
+\begin{proof}
+An orthogonal complement to an embedding has rank \(q-nR\) and reduced
+class \(n\xi\). It therefore has rank at least \(g(n\xi)\), proving
+necessity. If \(E=0\), the assertion is immediate; indeed
+\(g(n([F]-f))\leq nf\), so \eqref{eq:kn} is zero.
+
+Suppose \(E\ne0\) and \(q\geq k_n(E,F)\). Take a minimum-rank
+representative \(G\) of \(n\xi\) and add \(q-nR-g(n\xi)\) trivial lines.
+The resulting bundle \(G'\) satisfies
+\[
+E^{\oplus n}\oplus G'\ \simeq_{\mathrm{st}}\
+F^{\oplus n}\oplus\tht^q.
+\]
+If \(F\ne0\), the common total rank \(nf+q\) is at least three.
+If \(F=0\), the inequality forces \(q\geq ne\geq3\).
+Lemma~\ref{lem:stable} gives an actual isomorphism in either case.
+It supplies the required embedding, after which the common identity
+can be adjoined.
+\end{proof}
+
+In particular, for \(E\ne0\),
+\[
+k_n(E,0)=ne+g\bigl(n(e[1]-[E])\bigr).
+\tag{3.3}\hypertarget{eq:freetarget}{}\label{eq:freetarget}
+\]
+The theorem makes no assertion for arbitrary nonzero bundles of ranks
+one or two. Adding a common free summand is not used to suppress this
+restriction.
+
+\section{Localized fields and independent products}
+
+Write \(CZ\) for the compact cone on \(Z\), with radial coordinate in
+\([0,1]\). On
+\[
+P=(CS^2)^3
+\]
+put \(H=r_1r_2r_3\). A bundle \(E\) on \(Y\) is represented by a
+finite-matrix projection \(p_E\). For \(0\leq s<1\), define
+\[
+a_{E,s}=(H-s)_+p_E
+\tag{4.1}\hypertarget{eq:field}{}\label{eq:field}
+\]
+on the angular support and extend it by zero. This is continuous,
+since its norm tends to zero whenever an angular coordinate collapses.
+The symbol \(\tht^L\) in a Cu comparison denotes \(L\) copies of the
+global scalar projection.
+
+We first give the frame argument that retains the free-source
+information.
+
+\begin{lemma}[A radial free-frame test]\hypertarget{lem:frame}{}\label{lem:frame}
+Let \(Z\) be a compact finite complex. Consider positive bundle fields
+on \(CZ\) whose nonfree summands vanish at the cone vertex. Suppose
+every target field takes values in a fixed angular bundle \(F\), and
+at radial coordinate \(1\) the source has its full angular bundle
+\(E\). If
+\[
+[a]+\tht^L\leq[b]+\tht^D,
+\]
+then \(D\geq L\) and there is an actual embedding
+\[
+E\hookrightarrow F\oplus\tht^{D-L}.
+\tag{4.2}\hypertarget{eq:frameconclusion}{}\label{eq:frameconclusion}
+\]
+The same conclusion holds when the summands use different scalar
+radial coefficients.
+\end{lemma}
+
+\begin{proof}
+Evaluation at the vertex gives \(D\geq L\).
+Choose a positive source cutoff smaller than one and than every
+positive source coefficient at radial coordinate \(1\).
+The cut-down range module, including its full free summand, is
+compactly contained in the source range module. Hilbert-module
+Cuntz comparison \cite{CEI} gives an isometric copy inside the
+target range module.
+
+The images of the \(L\) free basis vectors are norm-continuous sections
+\(v_1,\ldots,v_L\). Pull back to \(Z\times[0,1]\), and view them as
+orthonormal vectors in the fixed bundle \(F\oplus\tht^D\).
+At coordinate \(0\) they form one constant \(L\)-frame in
+\(\C^D\), since all nonfree target summands vanish there.
+The projection
+\[
+1-\sum_{\ell=1}^L v_\ell v_\ell^*
+\]
+defines a bundle on the cylinder whose initial restriction is
+\(F\oplus\tht^{D-L}\). Its final restriction has the same isomorphism
+type by homotopy invariance of bundles. At coordinate \(1\), the
+source angular bundle is orthogonal to the free-source image and
+therefore embeds in this final complement.
+\end{proof}
+
+\begin{lemma}[Order reflection under norm limits]\hypertarget{lem:reflection}{}\label{lem:reflection}
+If \(*\)-homomorphisms \(\psi_j:B\to D\) induce order embeddings on
+\(\Cu\) and converge in point norm to \(\psi\), then \(\Cu(\psi)\)
+is an order embedding.
+\end{lemma}
+
+\begin{proof}
+Suppose \(\psi(a)\precsim\psi(b)\).
+For a prescribed \(\varepsilon>0\), choose a finite witness \(v\)
+with
+\(\|\psi(a)-v^*\psi(b)v\|<\varepsilon/2\).
+For sufficiently large \(j\), the source norm error plus
+\(\|v\|^2\) times the target norm error is less than
+\(\varepsilon/2\). The usual norm perturbation estimate gives
+\[
+\psi_j((a-\varepsilon)_+)\precsim\psi_j(b).
+\]
+Reflect this comparison through \(\psi_j\), and then let
+\(\varepsilon\downarrow0\).
+The argument works in matrix amplifications and hence in \(\Cu\).
+\end{proof}
+
+For a standard round tube in a three-ball, let \(h\) vanish on an
+inner ball, increase continuously and nondecreasingly to one on an
+inward annulus, and vanish outside a larger core. Map the tube to
+\(CS^2\) by its angular coordinate and radius \(h\), and collapse
+\(h=0\) to the vertex. On the enclosed core ball, normalized to radius
+one, this map is the uniform limit of radial homeomorphisms with
+radius
+\[
+h_j(r)=(1-j^{-1})h(r)+j^{-1}r.
+\]
+Its pullback reflects Cu order by Lemma~\ref{lem:reflection}.
+Restriction to the core shows that the full tube pullback reflects
+order as well. Finite products have the same property.
+For limits of isomorphism pullbacks this also follows from the
+sequential-splitting result \cite[Theorem~2.8(V)]{BS}.
+The direct witness proof makes the needed special case explicit.
+
+\begin{theorem}[Independent localized costs]\hypertarget{thm:localized}{}\label{thm:localized}
+Consider finitely many independent copies of \(P\), with allowed
+bundles \(E_t,F_t\in\cB\), multiplicities \(n_t\geq1\), source
+thresholds \(\varepsilon_t\) and target thresholds \(\delta_t\) in
+\([0,1)\). Define
+\[
+K_t=
+\begin{cases}
+k_{n_t}(E_t,F_t),&\varepsilon_t\geq\delta_t,\\
+k_{n_t}(E_t,0),&\varepsilon_t<\delta_t.
+\end{cases}
+\tag{4.3}\hypertarget{eq:mixedcost}{}\label{eq:mixedcost}
+\]
+For all integers \(L,D\geq0\),
+\[
+\bigoplus_t n_t[a_{E_t,\varepsilon_t}]+\tht^L
+\leq
+\bigoplus_t n_t[a_{F_t,\delta_t}]+\tht^D
+\quad\Longleftrightarrow\quad
+D-L\geq\sum_tK_t.
+\tag{4.4}\hypertarget{eq:localized}{}\label{eq:localized}
+\]
+The same formula holds in the standard independent round-tube
+realizations in cubes.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, Theorem~\ref{thm:bundle} supplies an actual
+angular embedding into \(F_t^{n_t}\oplus\tht^{K_t}\) in the ordered
+case, and into \(\tht^{K_t}\) in the reverse case.
+An isometric angular map acts on the source sections over its
+support. In the ordered case that support is contained in the
+target support; in the reverse case only the allocated free
+coordinates are used. Norm-one bounds make the maps continuous
+after extension by zero. Take their direct sum and adjoin the
+identity on the \(L\) free coordinates.
+
+For necessity first evaluate at the common vertex, obtaining
+\(D\geq L\). Retain only factors with \(K_t>0\), and set the others
+at their vertices. On one cone over the product of their angular
+spaces, choose \(H_t(r)=r\) for an ordered factor. For a reverse
+factor choose
+\(\varepsilon_t<c_t<\delta_t\) and \(H_t(r)=c_tr\).
+These coefficients are realized by using the three radii
+\(H_t(r)^{1/3}\).
+Every retained source has its full bundle at \(r=1\); every reverse
+target vanishes on the entire cone.
+
+Lemma~\ref{lem:frame} now embeds the total source bundle in the sum
+of the ordered target bundles plus \(\tht^{D-L}\).
+For an ordered factor put
+\[
+R_t=e_t-f_t,\quad
+\xi_t=[F_t]-[E_t]+R_t[1],
+\]
+and for a reverse factor put
+\(R_t=e_t\), \(\xi_t=e_t[1]-[E_t]\).
+Write \(g_t=g(n_t\xi_t)\).
+The complement has rank
+\[
+D-L-\sum_t n_tR_t
+\]
+and reduced class \(\sum_tn_t\xi_t\).
+In each independent factor its highest nonzero Chern component is
+\(c_{g_t}(n_t\xi_t)\), with \(c_0=1\).
+The total component in index \(\sum_tg_t\) is exactly their external
+product. It is nonzero by integral K\"unneth, since the cohomology
+groups are free and all selected factors are nonzero.
+Thus the complement rank is at least \(\sum_tg_t\).
+Every retained cost is positive, so
+\(K_t=n_tR_t+g_t\), yielding \eqref{eq:localized}.
+
+The further source cutoff used in Lemma~\ref{lem:frame} can be taken
+smaller than the minimum of the fixed endpoint source coefficients
+and one. For repeated identical thresholds, it is independent of
+the multiplicities and number of factors.
+The tube statement follows from the order-reflecting pullbacks
+above.
+\end{proof}
+
+\section{Diagonal systems and the evaluated limiting cost}
+
+Fix a stage \(A_i=M_r(C(X))\) in an injective unital diagonal system
+with simple limit \(A\), where the later matrix sizes are
+\(r_j=rM_j\to\infty\). The cube \(X\) carries the standard
+three-tube localization above; additional cube coordinates may be
+ignored. Suppose the nonconstant eigenvalue maps of
+\(\phi_{i,j}\) are independent whole-\(X\) coordinate projections.
+Let their distinct multiplicities be
+\(n_{j,1},\ldots,n_{j,C_j}\); every other eigenvalue map is a point
+evaluation. Set
+\[
+N_j=\sum_{\ell=1}^{C_j}n_{j,\ell},\quad
+\eta_j=N_j/M_j,\quad \zeta_j=C_j/M_j,\quad
+\gamma_{j,n}=\frac{\#\{\ell:n_{j,\ell}=n\}}{M_j}.
+\tag{5.1}\hypertarget{eq:counts}{}\label{eq:counts}
+\]
+Assume these quantities have limits \(\eta,\zeta,\gamma_n\).
+
+These limits exist in the usual repeated independent whole-stage
+towers. Indeed, old coordinate weights are multiplied by positive
+integer weights at the next stage. Each normalized cumulative count
+of weights at most a fixed \(K\) decreases, as do the normalized
+total and distinct coordinate counts. Differences of the cumulative
+limits give \(\gamma_n\). The assumption \eqref{eq:counts} also
+permits any system with the same limiting data and specified
+composite eigenvalue maps.
+
+\begin{lemma}[Tightness of distinct-coordinate counts]\hypertarget{lem:tail}{}\label{lem:tail}
+One has \(\zeta=\sum_{n\geq1}\gamma_n\). For every bounded sequence
+\(b_n\),
+\[
+\lim_j\sum_{n\geq1}\gamma_{j,n}b_n
+=\sum_{n\geq1}\gamma_nb_n.
+\tag{5.2}\hypertarget{eq:boundedlimit}{}\label{eq:boundedlimit}
+\]
+Moreover \(\sum_n n\gamma_n\leq\eta\), and equality need not follow
+from these hypotheses.
+\end{lemma}
+
+\begin{proof}
+Since coordinate eigenvalues are among the \(M_j\) total eigenvalues,
+\(\eta_j\leq1\), and
+\[
+\sum_{n>K}\gamma_{j,n}
+\leq\frac{\eta_j}{K+1}\leq\frac1{K+1}.
+\]
+Pass first to the limit on a finite initial segment, then let \(K\)
+increase. This proves both the equality for \(\zeta\) and
+\eqref{eq:boundedlimit}. Fatou's inequality applied to
+\(n\gamma_{j,n}\) gives the final assertion.
+\end{proof}
+
+For \(E,F\in\cB\), define
+\[
+\cost(E,F)=
+\lim_j\frac1{M_j}\sum_{\ell=1}^{C_j}k_{n_{j,\ell}}(E,F).
+\tag{5.3}\hypertarget{eq:costlimit}{}\label{eq:costlimit}
+\]
+
+\begin{proposition}[Explicit cost]\hypertarget{prop:cost}{}\label{prop:cost}
+The limit \eqref{eq:costlimit} exists. With the notation of
+\eqref{eq:kn}, put \(\Gamma(\xi)=\sum_n\gamma_ng(n\xi)\).
+Then
+\[
+\cost(E,F)=
+\begin{cases}
+\eta R+\Gamma(\xi),&R\geq0,\\
+(g_1-1)_+\gamma_1+(g_2-2)_+\gamma_2,&R=-1,\\
+(g_1-2)_+\gamma_1,&R=-2,\\
+0,&R\leq-3.
+\end{cases}
+\tag{5.4}\hypertarget{eq:costcases}{}\label{eq:costcases}
+\]
+If \(P\ne0\) and \(Z_P\) is its set of positive integer roots,
+\[
+\Gamma(\xi)=3\zeta-
+\sum_{n\in Z_P}(3-g_n)\gamma_n.
+\tag{5.5}\hypertarget{eq:rootcost}{}\label{eq:rootcost}
+\]
+If \(P\equiv0\) and \(V\) in \eqref{eq:vector} is not identically
+zero, then \(\Gamma=2\zeta\), except that a positive integral zero
+\(n_0\) of \(V\), if present, subtracts \(\gamma_{n_0}\).
+If both \(P,V\) vanish identically, then \(\Gamma=0\) for
+\(\xi=0\) and \(\Gamma=\zeta\) otherwise.
+Finally,
+\[
+\cost(E,0)=e\eta+\Gamma(e[1]-[E]),\qquad
+\cost(0,F)=0.
+\tag{5.6}\hypertarget{eq:freecostlimit}{}\label{eq:freecostlimit}
+\]
+\end{proposition}
+
+\begin{proof}
+For \(R\geq0\), \(k_n=nR+g_n\), and
+Lemma~\ref{lem:tail} applies to \(0\leq g_n\leq3\).
+For \(R=-1\), only \(n=1,2\) can contribute to
+\(\max(0,-n+g_n)\). For \(R=-2\), only \(n=1\) can contribute;
+for \(R\leq-3\), none can. This proves \eqref{eq:costcases}.
+Proposition~\ref{prop:multiplicity} evaluates the bounded term
+and gives the remaining formulas. A repeated root is included once.
+\end{proof}
+
+Let \(\sigma_j\) be the counting measure of the point-evaluation
+values of \(\phi_{i,j}\), normalized by \(M_j\).
+An old constant branch persists through every later branch with
+exactly its old normalized mass, so
+\[
+\sigma_j\uparrow\sigma,\qquad
+\sigma(X)=1-\eta,\qquad
+\|\sigma-\sigma_j\|\longrightarrow0.
+\tag{5.7}\hypertarget{eq:measure}{}\label{eq:measure}
+\]
+
+\begin{lemma}[Full support and strict spectral loss]\hypertarget{lem:fullsupport}{}\label{lem:fullsupport}
+The measure \(\sigma\) has full support. Put
+\[
+\mu(s)=\sigma(\{H>s\}),\qquad 0\leq s<1.
+\]
+For every sufficiently small \(\varepsilon>0\),
+\[
+\mu(s)-\mu(s+\varepsilon)>0,\qquad
+\lim_{\varepsilon\downarrow0}\mu(s+\varepsilon)=\mu(s).
+\tag{5.8}\hypertarget{eq:loss}{}\label{eq:loss}
+\]
+\end{lemma}
+
+\begin{proof}
+If a nonempty open set were missed, choose a nonzero positive scalar
+function supported there and vanishing somewhere on \(X\).
+Every constant branch evaluates it to zero.
+At every later stage, independence permits all coordinate values
+to be placed simultaneously at a zero of the function, so its
+image has a zero fiber.
+
+Its nonzero image in the injective simple limit is full. Finitely
+many conjugates of it therefore dominate a positive multiple of
+the unit. Approximate the finitely many conjugating elements at a
+sufficiently late stage. A small norm error preserves a strictly
+positive lower bound, contradicting the zero fiber. Thus
+\(\sigma\) has full support.
+
+The scalar \(H\) is continuous with range \([0,1]\).
+The band \(\{s<H<s+\varepsilon\}\) is nonempty and open, proving the
+strict inequality. Monotone convergence proves the limit.
+\end{proof}
+
+\section{Exact order and ambient compact containment}
+
+Write
+\[
+x_{E,s}=[\phi_{i,\infty}(a_{E,s})].
+\]
+The cutoffs are exact:
+\((a_{E,s}-\varepsilon)_+=a_{E,s+\varepsilon}\)
+when \(0<\varepsilon<1-s\).
+Let
+\[
+\Lambda=\bigcup_jr_j^{-1}\Z.
+\]
+For \(a\in\Lambda_+\), let \(p_a\) be the constant scalar projection
+class of normalized value \(a\). For real \(a>0\), set
+\[
+\beta_a=\sup\{p_c:c\in\Lambda,\ 0\leq c<a\},\qquad \beta_0=0.
+\tag{6.1}\hypertarget{eq:softscalar}{}\label{eq:softscalar}
+\]
+Matrix growth makes \(\Lambda\) dense, so the supremum is represented
+by an increasing sequence. A scalar class below means either
+\(p_a\) or \(\beta_a\), with its type retained.
+
+\begin{lemma}[Compact members of the family]\hypertarget{lem:compact}{}\label{lem:compact}
+For \(E\in\cB\), a class \(x_{E,s}+\lambda\), with \(\lambda\) a
+finite scalar class, is compact exactly when \(E=0\) and
+\(\lambda\) is a scalar projection. Zero is compact.
+\end{lemma}
+
+\begin{proof}
+Projection classes are compact. Every trace on \(A\), restricted
+to \(M_r(C(X))\), has an underlying probability measure dominating
+each \(\sigma_j\), hence \(\sigma\). Such traces exist for the unital
+AH limit. If \(E\ne0\), cutting \(s\) to \(s+\varepsilon\) lowers
+its dimension function by at least
+\[
+\frac{e}{r}\bigl(\mu(s)-\mu(s+\varepsilon)\bigr)>0.
+\]
+Scalar approximants never increase that function. Thus no cofinal
+source approximant attains \(x_{E,s}+\lambda\), which rules out
+compactness. If \(E=0\) and \(\lambda=\beta_a\) with \(a>0\), the
+projection approximants have dimension values strictly below \(a\);
+the same compactness argument applies.
+\end{proof}
+
+Take
+\[
+X=x_{E,s}+\lambda,\qquad Y=x_{F,t}+\nu,
+\]
+where the scalar values are \(a,b\). Define the normalized budget
+\[
+\budget(X,Y)=r(b-a)+f\mu(t)-e\mu(s).
+\tag{6.2}\hypertarget{eq:budget}{}\label{eq:budget}
+\]
+The factor \(r\) is required: a scalar projection of value \(a\)
+has rank \(ar_j=arM_j\), whereas an evaluation of the angular
+bundle \(E\) has rank \(e\).
+
+Define two threshold costs
+\[
+\cost_{s,t}(E,F)=
+\begin{cases}
+\cost(E,F),&s\geq t,\\
+\cost(E,0),&s<t,
+\end{cases}
+\qquad
+\cost^+_{s,t}(E,F)=
+\begin{cases}
+\cost(E,F),&s>t,\\
+\cost(E,0),&s\leq t.
+\end{cases}
+\tag{6.3}\hypertarget{eq:regimes}{}\label{eq:regimes}
+\]
+If \(F=0\), the two branches coincide; if \(E=0\), both vanish.
+
+\begin{theorem}[Ordinary order with all scalar types]\hypertarget{thm:order}{}\label{thm:order}
+If \(X\) is compact and \(Y\) is noncompact, then
+\[
+X\leq Y\quad\Longleftrightarrow\quad \budget(X,Y)>0.
+\tag{6.4}\hypertarget{eq:compactexception}{}\label{eq:compactexception}
+\]
+In every other case,
+\[
+X\leq Y\quad\Longleftrightarrow\quad
+\budget(X,Y)\geq\cost_{s,t}(E,F).
+\tag{6.5}\hypertarget{eq:order}{}\label{eq:order}
+\]
+In particular, the equality endpoint is attained whenever the
+source is noncompact.
+\end{theorem}
+
+\begin{proof}
+Suppose first \(X\leq Y\). If \(\lambda=\beta_a\), choose
+\(p_{a'}\) with \(a'<a\), using \(a'=0\) when \(a=0\);
+if \(\lambda=p_a\), keep \(a'=a\).
+For \(E\ne0\), choose a small \(\varepsilon>0\), with
+\(\varepsilon<t-s\) if \(s<t\).
+Retain the margin
+\(x_{E,s+\varepsilon/2}+p_{a'}\), and test the smaller source
+\(x_{E,s+\varepsilon}+p_{a'}\), which is compactly contained in
+that margin. If \(E=0\), the scalar source projection is already
+compact.
+
+If \(\nu\) is soft, comparison with its increasing scalar
+projection approximants gives some \(b'\leq b\);
+if \(\nu=p_b\), take \(b'=b\).
+Continuity of \(\Cu\) \cite{CEI}, using the reserved source-cut
+margin, reflects the smaller source comparison to a finite stage.
+All later stages inherit the comparison. Constant eigenvalue
+blocks are Cuntz-equivalent to constant projections of their
+finite ranks. The normalized free budget is therefore
+\[
+r(b'-a')+
+\int_X\bigl(
+\rank(a_{F,t})-\rank(a_{E,s+\varepsilon})
+\bigr)\,d\sigma_j.
+\tag{6.6}\hypertarget{eq:finitebudget}{}\label{eq:finitebudget}
+\]
+The remaining coordinate blocks have the exact costs of
+Theorem~\ref{thm:localized}.
+The choice of \(\varepsilon\) preserves the regime in
+\(\cost_{s,t}\); any further reflection cut can be absorbed in the
+reserved margin. Its size is independent of the multiplicities.
+
+Let \(j\to\infty\), use \(b'\leq b\), then let
+\(\varepsilon\downarrow0\) and \(a'\uparrow a\) when needed.
+Total-variation convergence in \eqref{eq:measure} handles the
+bounded rank functions, and \eqref{eq:loss} removes the source
+cutoff. This proves the necessary non-strict inequality.
+
+Suppose now that \(X\) is noncompact and the inequality in
+\eqref{eq:order} holds. Test a cofinal source approximant as above.
+If \(E\ne0\), its cutoff provides strictly positive additional
+limiting budget
+\[
+e\bigl(\mu(s)-\mu(s+\varepsilon)\bigr).
+\]
+If \(E=0\), noncompactness means a positive soft scalar source,
+and the scalar approximation provides \(r(a-a')>0\).
+There is thus positive slack even at equality in
+\eqref{eq:order}. If the target scalar is soft, choose \(b'<b\)
+close enough to retain this slack; preserve zero and exact compact
+scalar summands. For sufficiently late stages the actual
+normalized budget in \eqref{eq:finitebudget} strictly exceeds the
+normalized finite cost. Both unnormalized quantities are
+integers. Theorem~\ref{thm:localized} supplies comparison at that
+stage, including all common free source coordinates. Taking the
+supremum over source approximants proves sufficiency.
+
+It remains to treat compact sources. By Lemma~\ref{lem:compact},
+such a source is a pure scalar projection, so \(E=0\) and all
+topological costs vanish. If \(Y\) is noncompact, compactness
+places \(X\) below a target approximant. At least one of an
+outer field cutoff or a positive soft-scalar approximation
+strictly lowers the target's limiting budget. The already proved
+necessary inequality applied to that approximant gives
+\(\budget(X,Y)>0\). Conversely, this strict margin itself provides
+the slack needed for the finite-stage comparison; no source loss
+is necessary. If both elements are compact, they are scalar
+projections, and their order is exactly \(a\leq b\). This also
+covers zero.
+\end{proof}
+
+\begin{theorem}[Ambient way-below]\hypertarget{thm:waybelow}{}\label{thm:waybelow}
+If \(Y\) is compact, then \(X\ll Y\) exactly when \(X\leq Y\).
+If \(Y\) is noncompact, then
+\[
+X\ll Y\quad\Longleftrightarrow\quad
+\budget(X,Y)>\cost^+_{s,t}(E,F).
+\tag{6.7}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+\]
+This is the way-below relation in \(\Cu(A)\).
+\end{theorem}
+
+\begin{proof}
+For compact \(Y\), the assertion follows from \(Y\ll Y\).
+For noncompact \(Y\), choose an increasing sequence
+\[
+Y_j=x_{F,t_j}+\nu_j,\qquad Y_j\ll Y,\qquad \sup_jY_j=Y,
+\]
+where \(t_j>t\) decreases to \(t\) if \(F\ne0\), and positive soft
+scalar values are approximated by projection values \(b_j<b\).
+Preserve compact scalar summands and zero exactly.
+At least one of the field or scalar approximations is strict.
+
+If \(X\ll Y\), then \(X\leq Y_j\) for some \(j\).
+Pass to a later term so that the regime is stable.
+If \(s>t\), eventually \(s\geq t_j\); if \(s\leq t\), then
+\(s<t_j\) whenever the field is nonzero.
+Thus the cost is \(\cost^+_{s,t}\). Ordinary comparison gives the
+corresponding non-strict budget inequality for \(Y_j\), whereas
+\[
+\budget(X,Y)-\budget(X,Y_j)
+=r(b-b_j)+f\bigl(\mu(t)-\mu(t_j)\bigr)>0.
+\]
+This proves necessity.
+
+Conversely, a strict margin in \eqref{eq:waybelow} survives at a
+sufficiently close target approximant in the stable regime.
+Theorem~\ref{thm:order} gives \(X\leq Y_j\), hence \(X\ll Y\).
+If the source is compact and the approximant noncompact, the
+preserved margin is already strict as required by
+\eqref{eq:compactexception}. If \(F=0\), scalar approximation
+alone suffices and the two cost branches agree.
+\end{proof}
+
+\section{Two prescribed exceptional multiplicities}
+
+The parity condition in Proposition~\ref{prop:parity} must be
+respected when constructing examples. The following class is
+integral by construction.
+
+\begin{theorem}[An exact two-root pattern]\hypertarget{thm:tworoots}{}\label{thm:tworoots}
+For positive integers \(h,k\), set
+\[
+\xi_{h,k}=
+2\alpha_1+\alpha_2+\alpha_3+
+2\alpha_1\alpha_3+
+(h+k-1)\alpha_2\alpha_3+
+hk\,\alpha_1\alpha_2\alpha_3.
+\tag{7.1}\hypertarget{eq:example}{}\label{eq:example}
+\]
+There is a rank-three bundle \(F_{h,k}\) with reduced class
+\(\xi_{h,k}\). For \(n\geq1\),
+\[
+g(n\xi_{h,k})=
+\begin{cases}
+2,&n\in\{h,k\},\\
+3,&n\notin\{h,k\},
+\end{cases}
+\qquad
+g(-n\xi_{h,k})=3.
+\tag{7.2}\hypertarget{eq:tworootrank}{}\label{eq:tworootrank}
+\]
+Repeated roots are counted only once.
+\end{theorem}
+
+\begin{proof}
+Formula \eqref{eq:integralclass} gives
+\[
+(a_1,a_2,a_3)=(2,1,1),\quad
+b_{12}=2,\quad b_{13}=0,\quad b_{23}=2-h-k,
+\]
+\[
+c=2(h-1)(k-1),\qquad p=2,\qquad s=2(3-h-k).
+\]
+Thus
+\[
+c_3(n\xi_{h,k})=2n(n-h)(n-k)x_1x_2x_3.
+\]
+The \(x_1x_2\) coefficient of \(c_2(n\xi_{h,k})\) is
+\(2n^2\), which never vanishes. Theorem~\ref{thm:gd} gives the
+forward assertion, including \(h=1\), \(k=1\), and \(h=k\).
+Applying the polynomial identity to \(-n\) gives
+\[
+c_3(-n\xi_{h,k})=-2n(n+h)(n+k)x_1x_2x_3\ne0.
+\]
+Rank-three realization follows from Lemma~\ref{lem:stable}.
+\end{proof}
+
+Let \(E=\tht^3\), and use the same normal threshold \(s<1\).
+The two ranks are three, so their point-evaluation terms cancel.
+Theorems~\ref{thm:order} and \ref{thm:tworoots} give the attained
+ordinary scalar thresholds
+\[
+\inf\{a\geq0:x_{E,s}\leq x_{F_{h,k},s}+\beta_a\}
+=\frac{3\zeta-\sum_{q\in\{h,k\}}\gamma_q}{r},
+\tag{7.3}\hypertarget{eq:forwardthreshold}{}\label{eq:forwardthreshold}
+\]
+\[
+\inf\{a\geq0:x_{F_{h,k},s}\leq x_{E,s}+\beta_a\}
+=\frac{3\zeta}{r}.
+\tag{7.4}\hypertarget{eq:reversethreshold}{}\label{eq:reversethreshold}
+\]
+At the same threshold, outer target cutting instead gives
+\[
+x_{E,s}\ll x_{F_{h,k},s}+\beta_a
+\quad\Longleftrightarrow\quad ra>3\eta.
+\tag{7.5}\hypertarget{eq:threeeta}{}\label{eq:threeeta}
+\]
+The infimum \(3\eta/r\) in this compact-containment condition is
+not attained, even if it is zero.
+
+Taking \(h=k=q\), the difference between
+\eqref{eq:reversethreshold} and \eqref{eq:forwardthreshold}
+recovers \(\gamma_q/r\) for every positive integer \(q\).
+Together with \eqref{eq:threeeta}, the marked family determines
+\(\eta/r,\zeta/r\) and the escaped mass
+\[
+\frac1r\left(\eta-\sum_{q\geq1}q\gamma_q\right)\geq0.
+\]
+The marking includes the specified seed fields and scalar unit.
+No claim is made that an arbitrary algebra isomorphism preserves
+this presentation.
+
+\section{Arbitrary finite multiplicity patterns}
+
+The dimension-six theorem evaluates every reduced class, subject to the
+stated ranks for actual comparison. In larger dimensions we make a
+different, more specific assertion: an explicit family of classes can
+realize any prescribed finite pattern of drops in representing rank.
+We do not assert a highest-Chern-index formula for arbitrary classes in
+these dimensions.
+
+\begin{theorem}[Prescribed exceptional set]\hypertarget{thm:finite-set}{}\label{thm:finite-set}
+Fix \(d\geq2\) and positive integers \(q_1,\ldots,q_{d-1}\), with
+repetitions allowed. On \(Y_d=(S^2)^d\), put
+\[
+K=(d-1)!,\qquad
+\xi_Q=K\alpha_1+\sum_{i=2}^d\alpha_i+
+ \sum_{s=2}^d\frac{K e_{s-1}(q_1,\ldots,q_{d-1})}{(s-1)!}
+                   \alpha_1\cdots\alpha_s .
+\tag{8.1}\hypertarget{eq:generalclass}{}\label{eq:generalclass}
+\]
+Here \(e_j\) is the \(j\)-th elementary symmetric polynomial and
+\(Q=\{q_1,\ldots,q_{d-1}\}\) is a set of distinct values. Then
+\[
+g(n\xi_Q)=d-\mathbf1_Q(n),\qquad
+g(-n\xi_Q)=d\qquad(n\geq1).
+\tag{8.2}\hypertarget{eq:generalrank}{}\label{eq:generalrank}
+\]
+There is an actual rank-\(d\) bundle \(F_Q\) with reduced class
+\(\xi_Q\). For \(E=\tht^d\), the exact extra trivial ranks in
+\(E^{\oplus n}\hookrightarrow F_Q^{\oplus n}\oplus\tht^q\) and in the
+reverse embedding are respectively \(d-\mathbf1_Q(n)\) and \(d\).
+These costs remain exact after adding any common free summand.
+\end{theorem}
+
+\begin{proof}
+The product form of \eqref{eq:Kring} gives
+\[
+K^0(Y_d)=\Z[\alpha_1,\ldots,\alpha_d]/(\alpha_i^2),\qquad
+\ch(\alpha_{i_1}\cdots\alpha_{i_s})=x_{i_1}\cdots x_{i_s}.
+\]
+Every coefficient in \eqref{eq:generalclass} is integral, because
+\((s-1)!\) divides \(K\). The identity
+\[
+\log c(\xi)=\sum_{s\geq1}(-1)^{s-1}(s-1)!\ch_s(\xi)
+\tag{8.3}\hypertarget{eq:logchern}{}\label{eq:logchern}
+\]
+holds in the nilpotent positive-degree cohomology ring. Applied to
+\eqref{eq:generalclass}, it yields
+\[
+\log c(\xi_Q)=Kx_1+\sum_{i=2}^d x_i+
+ \sum_{s=2}^d(-1)^{s-1}K e_{s-1}(q_1,\ldots,q_{d-1})x_1\cdots x_s .
+\]
+Every term outside \(\sum_{i=2}^d x_i\) contains \(x_1\). Since
+\(x_1^2=0\), exponentiation is especially simple:
+\[
+c(n\xi_Q)=
+ \prod_{i=2}^d(1+nx_i)
+ \left[
+ 1+nKx_1\left(1+
+  \sum_{s=2}^d(-1)^{s-1}e_{s-1}(q_1,\ldots,q_{d-1})x_2\cdots x_s
+            \right)
+ \right].
+\tag{8.4}\hypertarget{eq:generalchern}{}\label{eq:generalchern}
+\]
+The coefficient of \(x_1\cdots x_d\) is therefore
+\[
+c_d(n\xi_Q)=K n\prod_{j=1}^{d-1}(n-q_j)\,x_1\cdots x_d.
+\tag{8.5}\hypertarget{eq:prescribedroots}{}\label{eq:prescribedroots}
+\]
+The coefficient of \(x_2\cdots x_d\) in \(c_{d-1}(n\xi_Q)\) is
+\(n^{d-1}\), nonzero for every positive \(n\).
+
+The stable-range argument in Lemma~\ref{lem:stable} works in every
+dimension: \(BU(d)\to BU\) is \((2d+1)\)-connected, so a reduced class
+on a \(2d\)-dimensional finite complex has a rank-\(d\) representative,
+and actual stabilization is injective at rank at least \(d\).
+A rank-\(d\) representative with \(c_d=0\) has a nowhere-zero section.
+Indeed its sphere fiber is \(S^{2d-1}\), so over a \(2d\)-dimensional
+base the only possible section obstruction is its Euler class
+\(c_d\); see \cite[Propositions~3.13(c) and 3.22]{Hatcher}.
+It consequently splits off a trivial line.
+
+At a root of \eqref{eq:prescribedroots}, this gives a rank-\((d-1)\)
+representative, and the nonzero \(c_{d-1}\) proves minimality.
+Away from a root, the nonzero \(c_d\) proves minimality at rank \(d\).
+Substituting \(-n\) in \eqref{eq:prescribedroots} shows
+\(c_d(-n\xi_Q)\ne0\) for every positive \(n\), proving the inverse
+formula. In particular a repeated root lowers the representing rank
+by one, regardless of its polynomial multiplicity.
+
+Choose \(F_Q\) of rank \(d\). A complement for either embedding has
+reduced class \(n\xi_Q\) or \(-n\xi_Q\); its rank gives the necessary
+bound. Conversely choose a representative of the asserted minimum
+rank and add trivial lines if needed. The resulting stable bundle
+equality is an actual equality, because the total rank is at least
+\(nd\geq d\) on \(Y_d\). This constructs the embedding before adding
+the common free summand.
+\end{proof}
+
+Every nonempty finite \(Q\subset\N\) is obtained by taking
+\(d=|Q|+1\) and listing its elements once. Larger \(d\) are possible
+by repeating roots. If \(Q\) is empty, the separate choice
+\(\xi=\sum_{i=1}^d\alpha_i\) has
+\(c_d(\pm n\xi)=(\pm n)^d x_1\cdots x_d\ne0\) and gives no
+exceptional positive multiplicity.
+
+The next result prescribes the sizes of the drops as well.
+
+\begin{theorem}[Prescribed finite drop pattern]\hypertarget{thm:weighted}{}\label{thm:weighted}
+Let \(w:\N\to\N\cup\{0\}\) be nonzero and finitely supported. Put
+\[
+J=\max_n w(n),\qquad
+Q_j=\{n:w(n)\geq j\},\qquad d_j=|Q_j|+1\quad(1\leq j\leq J),
+\]
+\[
+D=\sum_{j=1}^Jd_j=\sum_{n\geq1}w(n)+\max_n w(n).
+\tag{8.6}\hypertarget{eq:pattern-dimension}{}\label{eq:pattern-dimension}
+\]
+On \(Y=\prod_{j=1}^J(S^2)^{d_j}\cong(S^2)^D\), there is an
+explicit integral reduced class \(\xi_w\) such that
+\[
+g(n\xi_w)=D-w(n),\qquad g(-n\xi_w)=D\quad(n\geq1).
+\tag{8.7}\hypertarget{eq:weightedrank}{}\label{eq:weightedrank}
+\]
+It has an actual rank-\(D\) representative \(F_w\). With
+\(E=\tht^D\), the exact extra trivial ranks at multiplicity \(n\)
+are \(D-w(n)\) forward and \(D\) reverse, before and after any common
+free stabilization.
+\end{theorem}
+
+\begin{proof}
+Each \(Q_j\) is nonempty. On the \(j\)-th angular block use
+\eqref{eq:generalclass} with its distinct roots \(Q_j\), and denote
+the resulting class by \(\xi_j\). Define
+\[
+\xi_w=\sum_{j=1}^J\operatorname{pr}_j^*(\xi_j).
+\]
+This is an explicit integral class. By
+Theorem~\ref{thm:finite-set}, a minimum-rank representative of
+\(n\xi_j\) has rank \(d_j-\mathbf1_{Q_j}(n)\). Pulling back and taking
+their direct sum gives a representative of \(n\xi_w\) of rank
+\[
+\sum_j\bigl(d_j-\mathbf1_{Q_j}(n)\bigr)=D-w(n).
+\]
+The highest nonzero Chern component of this direct sum is the
+external product of the factors' highest components. Each factor
+has infinite order, and the integral cohomology K\"unneth theorem
+makes that product nonzero. Thus no smaller rank represents
+\(n\xi_w\). For the inverse, every factor has nonzero top class in
+index \(d_j\), so the same argument gives minimum rank \(D\).
+The equality for \(D\) in \eqref{eq:pattern-dimension} is the elementary
+identity \(\sum_j|Q_j|=\sum_nw(n)\).
+
+Take the external direct sum of the rank-\(d_j\) bundles from
+Theorem~\ref{thm:finite-set} to obtain \(F_w\) of rank \(D\).
+The complement argument and rank-\(D\) cancellation on the
+\(2D\)-dimensional base now prove the actual embedding assertions.
+\end{proof}
+
+\begin{corollary}[Localized and diagonal pattern tests]\hypertarget{cor:pattern}{}\label{cor:pattern}
+Use \(H=\prod_{i=1}^D r_i\) on \(\prod_{i=1}^D CS^2\), or its standard
+round-tube pullback in a product of cubes, and let \(E,F_w\) be as in
+Theorem~\ref{thm:weighted}. The exact costs for a coordinate of
+multiplicity \(n\) are
+\[
+\begin{array}{c|cc}
+ & \text{source level }\geq\text{target level}
+ & \text{source level }<\text{target level}\\ \hline
+E\longrightarrow F_w & D-w(n)&nD\\
+F_w\longrightarrow E & D&nD+D.
+\end{array}
+\tag{8.8}\hypertarget{eq:pattern-costs}{}\label{eq:pattern-costs}
+\]
+Costs add over independent coordinates, with every common free rank.
+In the diagonal systems of Section~5, with initial matrix size \(r\)
+and equal normal level \(s<1\), one has
+\[
+x_{E,s}\leq x_{F_w,s}+\beta_a
+\quad\Longleftrightarrow\quad
+ra\geq D\zeta-\sum_{n\geq1}w(n)\gamma_n,
+\tag{8.9}\hypertarget{eq:pattern-forward}{}\label{eq:pattern-forward}
+\]
+\[
+x_{F_w,s}\leq x_{E,s}+\beta_a
+\quad\Longleftrightarrow\quad ra\geq D\zeta,
+\tag{8.10}\hypertarget{eq:pattern-reverse}{}\label{eq:pattern-reverse}
+\]
+and both ordinary equality endpoints are attained. The ambient relations
+are instead
+\[
+x_{E,s}\ll x_{F_w,s}+\beta_a
+\quad\Longleftrightarrow\quad ra>D\eta,
+\tag{8.11}\hypertarget{eq:pattern-wb-forward}{}\label{eq:pattern-wb-forward}
+\]
+\[
+x_{F_w,s}\ll x_{E,s}+\beta_a
+\quad\Longleftrightarrow\quad ra>D\eta+D\zeta.
+\tag{8.12}\hypertarget{eq:pattern-wb-reverse}{}\label{eq:pattern-wb-reverse}
+\]
+The same formulas with \(D=d\) and \(w=\mathbf1_Q\) apply to
+Theorem~\ref{thm:finite-set}.
+\end{corollary}
+
+\begin{proof}
+The angular embedding costs have just been proved. With zero target,
+the trivial source has cost \(nD\), whereas the source \(F_w^{\oplus n}\)
+has cost \(nD+g(-n\xi_w)=nD+D\). The proof of the localized product
+theorem uses only actual angular embeddings and a nonzero external
+product of the highest Chern components. Both have been established
+here, so its synchronized mixed-cutoff path proves
+\eqref{eq:pattern-costs}, including common free summands. In particular
+one does not cancel stable bundles over the growing-dimensional product.
+The cone-to-tube order reflection is dimension independent.
+
+The analytic proof in Sections~5--6 uses these finite costs, the
+normalized multiplicity counts, and the point-evaluation measure.
+It is independent of the angular dimension. It therefore applies to
+the present whole-seed coordinates. A tube realization uses \(D\)
+independent three-dimensional radial blocks; this is a condition on
+the stage cubes, not an assertion that all patterns fit into one
+fixed smaller-dimensional cube.
+
+At equal levels the two angular ranks are \(D\), and hence all
+point-evaluation terms cancel. Dividing the sums of the first
+column of \eqref{eq:pattern-costs} by the multiplicity normalization
+gives \(D\zeta-\sum_nw(n)\gamma_n\) and \(D\zeta\). The source-cutoff
+slack used in Theorem~\ref{thm:order} retains equality in both cases.
+The strict outer target cutoff switches to the second column.
+Its normalized costs are \(D\eta\) and \(D\eta+D\zeta\), proving
+the two strict compact-containment formulas.
+\end{proof}
+
+Thus a single pair of actual bundles can test any prescribed finitely
+supported nonnegative integral function of the multiplicity. Its
+ordinary forward and reverse threshold difference is
+\[
+\frac1r\sum_n w(n)\gamma_n.
+\]
+The construction uses explicit representatives and a Chern-product lower
+bound; it does not assume additivity of an unevaluated geometric-dimension
+function.
+
+\section{Scope and unresolved comparisons}
+
+The arbitrary-class theorem over \((S^2)^3\) concerns zero bundles and
+bundles of rank at least three. A stable class does not determine every
+given rank-two representative, and the actual comparison of such
+representatives can retain additional unstable information. The
+high-dimensional results above concern the specially constructed classes
+and their explicitly evaluated inverse classes. They do not classify
+arbitrary high-dimensional reduced classes by Chern data.
+
+Likewise, the diagonal formulas compute the ambient order and way-below
+relation on the specified fields and scalar classes. They do not assert
+that these classes exhaust the full Cuntz semigroup, nor that an
+unmarked isomorphism must preserve the coordinate presentation.
+The contribution studied here is the explicit combination of the cited
+classical mechanisms into evaluated multiplicity patterns and exact
+ordinary and compact-containment thresholds. A bounded literature review
+does not establish a universal priority claim.
+
+\begin{thebibliography}{99}
+\raggedright
+\small
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{BS}
+S.~Barlak and G.~Szab\'o,
+Sequentially split \(*\)-homomorphisms between \(C^*\)-algebras,
+\emph{International Journal of Mathematics} \textbf{27} (2016),
+no.~12, 1650105, 48~pp.
+\href{https://doi.org/10.1142/S0129167X16501056}
+{doi:10.1142/S0129167X16501056}.
+
+\bibitem{CEI}
+K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for \(C^*\)-algebras,
+\emph{Journal f\"ur die reine und angewandte Mathematik}
+\textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{ELN}
+G.~A.~Elliott, C.~Li, and Z.~Niu,
+Remarks on Villadsen algebras,
+\emph{Journal of Functional Analysis} \textbf{287} (2024), 110547.
+\href{https://doi.org/10.1016/j.jfa.2024.110547}
+{doi:10.1016/j.jfa.2024.110547}.
+
+\bibitem{EN}
+G.~A.~Elliott and Z.~Niu,
+Remarks on Villadsen algebras, II: A generalized construction and the
+comparison radius function,
+preprint, 2025.
+\href{https://arxiv.org/abs/2510.13695v2}{arXiv:2510.13695v2}.
+
+\bibitem{Hatcher}
+A.~Hatcher,
+\emph{Vector Bundles and \(K\)-Theory},
+version~2.2, November 2017.
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\bibitem{MS}
+M.~Matthey and U.~Suter,
+The positive cone of spheres and some products of spheres,
+\emph{L'Enseignement Math\'ematique} \textbf{47} (2001), 131--160.
+
+\bibitem{Toms}
+A.~S.~Toms,
+On the classification problem for nuclear \(C^*\)-algebras,
+\emph{Annals of Mathematics} \textbf{167} (2008), 1029--1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}
+{doi:10.4007/annals.2008.167.1029}.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

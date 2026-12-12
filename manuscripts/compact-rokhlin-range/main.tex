@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Compact Rokhlin actions, coherent orbit data and integral range}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Compact Rokhlin reconstruction requires coherent coefficient orbit data. We retain the reconstruction theorem, the pointwise-to-coherent boundary for profinite groups, and the integral fixed-coefficient range for marked circle actions. The proof of the circle range includes moving point grids, both extension classes, mapping-torus clutching, the full real rotation, torsion and pure-extension compatibility. Separate conclusions cover compact connected groups and the necessary restrictions imposed by finite quotients.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+A compact group action has more coherent structure than the collection of automorphisms induced by its individual elements. The crossed product may remember extension classes and rotation data that disappear from pointwise Cu or abstract K-groups. Circle actions provide a concrete setting in which these missing classes can be constructed and measured. The theorem sequence therefore starts with coherent reconstruction and then derives an integral range statement for a fixed coefficient and marked data.
+
+The five circle-range arguments below are a single mathematical chain: moving point grids realize the two extensions, mapping-torus clutching controls the real rotation, a fixed-coefficient theorem identifies the realizable data, and torsion and pure-extension refinements finish the stated range. This organization keeps the actual construction and compatibility conditions together. It does not claim that an arbitrary compact action is determined by a pointwise invariant.
+
+\section{Marked inputs and scope}\hypertarget{marked-inputs-and-scope}{}\label{marked-inputs-and-scope}
+
+All compact groups are second countable and coefficients are separable. A marked range theorem fixes the coefficient identification, the unit where present, and the specified homomorphisms or extension classes. An object classification is not silently promoted to realization of every marked morphism. Pure extensions, ordinary unitary \(K_1\), Hausdorffized unitary groups and topological \(K_1\) remain distinct.
+
+Integral conclusions retain their coefficient class. Rational absorption simplifies some formulas but is not inserted into an integral realization problem. The finite-quotient obstruction and supplementary examples describe the boundary of the existence results.
+
+\section{Reconstructing every compact Rokhlin crossed Cuntz semigroup from the coherent coefficient orbit}\hypertarget{result-reconstructing-every-compact-rokhlin-crossed-cuntz-semigroup-from-the-coherent-coefficient-orbit}{}\label{result-reconstructing-every-compact-rokhlin-crossed-cuntz-semigroup-from-the-coherent-coefficient-orbit}
+
+Let a second-countable compact group G act continuously on a separable unital A with the ordinary Rokhlin property. Write Δ(a)(g)=\(α_{g}\)(a) for the orbit homomorphism and κ(a)(g)=a for the constant homomorphism into C(G,A). Then the entire Cuntz semigroup of A⋊G is naturally identified, using fixed points, with the equalizer of Cu(Δ) and Cu(κ) inside Cu(A). When G is finite the crossed-product unit corresponds there to \textbar G\textbar{[}\(1_{A}\){]}. When G is infinite its scale is the full equalizer, and the crossed product itself is isomorphic to Aᴳ⊗𝒦. All input diagrams here use only the coefficient and the given action.
+
+\subsection{Coherent orbits and descent of Cuntz classes}\hypertarget{coherent-orbits-and-descent-of-cuntz-classes}{}\label{coherent-orbits-and-descent-of-cuntz-classes}
+
+Let F=Aᴳ. A Rokhlin homomorphism ψ:C(G)→A∞∩A′ gives an equivariant multiplication homomorphism m:C(G)⊗A→A∞ by m(f⊗a)=ψ(f)a. The domain action is (h·b)(g)=\(α_{h}\)(b(h⁻¹g)). Thus mΔ takes values in (A∞)ᴳ, identified with F∞: average a bounded representing sequence, using pointwise norm convergence of its displacement for each h and dominated convergence for the integral. The map q=mΔ sends F to its constant copy, whereas mκ is constant on A.
+
+On an element {[}b{]} satisfying Cu(Δ){[}b{]}=Cu(κ){[}b{]}, applying m gives q(b)∼b in the stabilized sequence algebra, with q(b) lifted by positives from F⊗𝒦. The constant embedding reflects order on Cuntz classes by lifting a comparator for each buffered cutoff. In particular the inclusion Cu(F)→Cu(A) reflects order by applying q. For any ε choose δ so that a cut of b at ε is below a 3δ-cut of q(b). Use (q(b)−δ/2)₊≪{[}q(b){]}={[}b{]} to bound a δ-cut in the other direction by a positive cut of b. Coordinate comparison of lifted witnesses gives for late n a cut \(c_{n}\) from F with (b−2ε)₊≼\(c_{n}\)≼(b−η)₊ for some η\textgreater0. Using successively smaller ε makes an increasing cofinal sequence of such images; the preimages increase by order reflection. Their supremum in Cu(F) gives {[}b{]}. Conversely a fixed representative has literally constant orbit. This proves equality as sets, order, addition, increasing suprema and intrinsic compact containment. It is also a categorical equalizer, and this property is retained by any bivariant Cu internal hom in the second variable. \href{https://arxiv.org/abs/1802.01462}{Gardella, Theorems 3.1 and 3.16, for the fixed-point splitting and order embedding}
+
+If G is totally disconnected, comparing two elements of Cu(C(G,A)) requires only the comparisons at each point. Given a buffered cutoff and pointwise Cuntz subequivalence, choose local comparison witnesses by continuity, pass to a finite disjoint clopen refinement, and patch the witnesses. The converse follows by evaluation. Therefore for every compact metrizable profinite G the input reduces to the pointwise Cu action: the answer is exactly the common fixed subsemigroup, with the scale stated above. For positive-dimensional groups coherence matters even for a translation action. On C(𝕋²) translate the first coordinate by 𝕋. A line bundle with first Chern class the product of the two degree-one classes is individually fixed in Cu by all translations. The orbit family has an additional mixed circle Chern class, whereas the constant family does not. The line is absent from the fixed algebra C(𝕋).
+
+\subsection{The unamplified crossed product}\hypertarget{the-unamplified-crossed-product}{}\label{the-unamplified-crossed-product}
+
+For a saturated unital compact group action the algebraic Peter--Weyl space completes in ⟨a,b⟩=∫\(α_{g}\)(a∗b)dg to a Hilbert F-module E. The full Haar corner identifies A⋊G with \(𝒦_{F}\)(E). The isotypic projections Pπ are compact on E, since they are the integrated finite character kernels with coefficient \(1_{A}\). Thus for every saturated action the bare Cu is Cu(F), with its scale determined by the single class {[}E{]}=\(sup_{J}\) \(∑_{π∈J}\){[}PπE{]} over finite sets of irreducibles. The scale of a σ-unital hereditary algebra is the downward closed scale determined by its strictly positive class in this Morita identification. The modules are computed within the coefficient by Haar spectral projection. Freeness may be checked by the Ellwood density condition. \href{https://ems.press/content/serial-article-files/41213}{De Commer--Yamashita} · \href{https://doi.org/10.4171/jncg/11-4-11}{Gardella's Rokhlin saturation theorem}
+
+Under the Rokhlin hypothesis each irreducible π of dimension d has a matrix v∈\(M_{d}\)(A) which is unitary and satisfies \(α_{g}\)(v)=π(g)∗v. Indeed apply ψ to the coordinate matrix π and lift its entries; Haar-average the resulting nearly unitary matrices by b↦∫π(g)\(α_{g}\)(b)dg. Equivariance in the sequence algebra and dominated convergence make this change arbitrarily small. Polar decomposition of a late average is exactly covariant. The d² entries multiplied by √d form an orthonormal F-basis of the corresponding isotypic component (with the dual convention when appropriate). Schur orthogonality gives \(E_{F}\)(vᵢⱼ∗ vₖₗ)=δᵢₖδⱼₗ/d.~Every covariant column x of that type satisfies v∗x∈Fᵈ and x=v(v∗x); the Peter--Weyl matrix projections express every scalar isotypic vector as a finite sum of such entries. Orthogonal sum over π and Peter--Weyl density give the actual module E≅L²(G)⊗F. Its compact operators give M\textsubscript{\ensuremath{|G|}}(F) for finite G and F⊗𝒦 for infinite G. This deduction also applies whenever there is an equivariant unital copy of C(G) in the sequence algebra and the action is saturated, without using centrality in the eigenmatrix calculation. The centrality above is required for the coefficient-only equalizer.
+
+More generally for an arbitrary saturated action, genuine stability of the crossing is equivalent to the following elementary test on its spectral submodules. Outside each finite set of irreducibles there must be a finite sum of other isotypes containing ξ with invertible \(E_{F}\)(ξ∗ξ). Normalize ξ over F and repeat to obtain a complemented copy of ℓ²(F); the orthogonal sum is adjointable because its projections are dominated by disjoint finite Peter--Weyl bands. Kasparov stabilization absorbs the remaining countably generated summand. Conversely if 𝒦(E) is stable and E is full then E≅ℓ²(F). Indeed stability of 𝒦(E) allows a countable Cuntz family in its multiplier with strict sum one, giving E≅ℓ²(E); full Morita equivalence gives ℓ²(E)≅ℓ²(F), or use a finite family of inner products spanning the unit to embed F complementably in Eⁿ and stabilize. Since every finite isotypic projection is compact on this standard module, some normalized standard basis vector has arbitrarily small component in those isotypes. Finite Peter--Weyl approximation of its complement produces ξ with invertible inner product as required. \href{https://arxiv.org/abs/1508.07904}{Cleft actions and associated bundles}
+
+\section{Profinite groups are exactly the compact groups with universal pointwise-to-coherent descent for full bivariant Cu paths}\hypertarget{result-profinite-groups-are-exactly-the-compact-groups-with-universal-pointwise-to-coherent-descent-for-ful}{}\label{result-profinite-groups-are-exactly-the-compact-groups-with-universal-pointwise-to-coherent-descent-for-ful}
+
+Let G be a compact metrizable group, B a separable G-algebra and S any source Cu-semigroup. For x in the full bivariant semigroup ⟦S,Cu(B)⟧, being invariant under every individual g implies equality of the two full bivariant arrows \(Δ_{*}\)x=\(κ_{*}\)x for every such B,S exactly when G is profinite. Here Δ is the coherent orbit embedding and κ the constant embedding. The forward implication for profinite groups requires no Rokhlin hypothesis and the source can have infinitely many compact tests. For any group equality of the two arrows implies pointwise invariance by evaluation. This determines when omission of the group-parameter topology is universally harmless for the orbit test.
+
+Represent x by a cofinal sequence \(f_{n}\) in an APT path of generalized Cu maps, \(f_{n}\)≺\(f_{n+1}\). Define the closed set \(D_{nm}\) of group elements g with (\(α_{g}\))\ensuremath{_{∗}}\(f_{n}\)≤\(f_{m}\) pointwise on all of S. Closedness follows since for every single input the positive representative of \(f_{n}\) changes continuously in norm under g, and the norm closure of elements Cuntz below a fixed positive element still lies below it (cut at every positive tolerance). Take intersections over the inputs. The \(D_{nm}\) increase with m and cover G for each fixed n by full path invariance. They multiply by the rule \(D_{mk}\) \(D_{nm}\)⊂\(D_{nk}\).
+
+For fixed n, Baire supplies an open set g₀V⊂\(D_{nm}\) for some m, with V a neighbourhood of the identity. Choose k with g₀⁻¹∈\(D_{mk}\). Then V⊂\(D_{nk}\). Finitely many translates hᵢV cover G, and all hᵢ belong to \(D_{kl}\) for one l. Consequently \(D_{nl}\)=G: a single upper stage dominates all translates of this lower stage on all inputs at once. Applying the same bound at inverses gives \(f_{n}\)≤(\(α_{g}\))\ensuremath{_{∗}}\(f_{l}\) for every g as well. This uniformity addresses a different quantifier from separate comparisons on finitely many tests.
+
+For profinite G, Cu(C(G,B)) compares positive sections by pointwise order. Indeed strict cutoffs at a point admit a comparison witness on a neighbourhood by norm continuity, and a finite clopen partition pastes the local witnesses. Thus the uniform inequalities give (Cu Δ)\(f_{n}\)≤(Cu κ)\(f_{l}\) and (Cu κ)\(f_{n}\)≤(Cu Δ)\(f_{l}\). Inserting the next way-below stage yields the required auxiliary relations in each direction, proving equality in the full internal hom. For a translation action on C(G)⊗D, over any compact G, a coherently invariant class in the internal hom is exactly the constant image of its evaluation at identity. Apply the homomorphism evaluating the second group variable at identity to the coherent equality and, depending on the left/right convention, apply inversion. This gives full pointwise-invariance descent for profinite translation actions.
+
+\subsection{Failure for every compact group with nontrivial identity component}\hypertarget{failure-for-every-compact-group-with-nontrivial-identity-component}{}\label{failure-for-every-compact-group-with-nontrivial-identity-component}
+
+Write H=G° and P=G/H. The compact metrizable zero-dimensional space P has a continuous section s:P→G of the quotient; the open surjection onto this base admits a selection by recursively refining clopen partitions and choosing nested small open sets with closures in their predecessors and diameters tending to zero. Normalize s at the identity coset. The coordinates s(v)h identify G as a space with P×H. For fixed g, left translation permutes cosets and translates the H coordinate on the left by s(gv)⁻¹g s(v). Every left translation of the connected group H acts trivially on its K-theory.
+
+If H is nontrivial there exists a nonzero rational odd K-class of H. Indeed it has a nontrivial connected Lie quotient, and epimorphisms of compact connected Lie groups inject on rational cohomology: up to finite central covers their semisimple factors project and their central tori split rationally. Pass to the direct limit of Lie quotients and use the Chern character. Choose an integral odd class ξ with nonzero rational image. On G×𝕋 pull back from H×𝕋 the class ξ⊠{[}z{]} using the above coordinates. It is nonzero rationally, restricts to zero at the marked H-point, and all left translations preserve its K-class because K over P is locally constant with values in K(H×𝕋). Add a trivial bundle to obtain an honest finite-rank projection p with this reduced class. After one further finite free stabilization all translated projections are actually equivalent: each individual stable equivalence can be made an equivalence after adding a free complement; norm continuity of the translates and compactness of G allow one common bound.
+
+Take B=C(G×𝕋), with G translating the first factor, and the scalar source. Translation has actual central Rokhlin functions. The compact bivariant element given by p is fixed by every g, but its coherent orbit differs from the constant orbit even on K₀. Restrict the group variable to H and evaluate the G-coordinate of the coefficient at the identity: the mixed class on H×𝕋 survives on one side and vanishes on the other. The fixed inclusion from C(𝕋) cannot contain this reduced class. Both arrows in the failed comparison are the same specified orbit and constant maps that enter the universal implication. This test includes compact connected groups without paths between all their points. \hyperref[result-reconstructing-every-compact-rokhlin-crossed-cuntz-semigroup-from-the-coherent-coefficient-orbit]{Reconstructing every compact Rokhlin crossed Cuntz semigroup from the coherent coefficient orbit} · \href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-cofree-rational-orbit-k-theory-for-compact-connected-rokhlin-groups-and-realization-on-a-fixed-simpl}{Cofree rational K for the connected part}
+
+\section{Integral range of marked Rokhlin circle actions I. Building both extension classes with moving point grids}\hypertarget{result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-}{}\label{result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-}
+
+Fix countable torsion-free abelian groups U,W, a simple dimension-group order and unit u on U, and a metrizable Choquet simplex T identified with its states. Assume the order is strict positivity on T and ρ(U) is uniformly dense in Aff(T). Prescribe ANY extensions E₀ of W by U and E₁ of U by W, and any homomorphism R:E₀→Aff(T) extending ρ. We construct a simple unital nuclear finite graph-algebra inductive limit B and an approximately representable automorphism β with K₀(B)=U, K₁(B)=W and both prescribed extensions. Under the mapping-torus shift, R is exactly the rotation on K₁(Mβ). Here Mβ consists of paths f with f(1)=β(f(0)). This part gives the arithmetic and geometric construction; the path and index verification is in the companion proof. The method follows the mapping-torus programme of \href{https://doi.org/10.1090/S0002-9947-98-02326-5}{Kishimoto--Kumjian I} and \href{https://arxiv.org/abs/math/9805085}{II}.
+
+At stage n the even group Uₙ is simplicial with a distinguished vertex ∗, and Wₙ is a finite free group supported at that vertex. The fibre at ∗ is a matrix algebra over a bouquet Yₙ of bₙ circles and one extra attached interval, based at their common endpoint. Other fibres are matrices over a point. Vertex matrix sizes are the positive coordinates of the propagated unit. Write ξ⁰ₙ,ξ¹ₙ for maps to U,W. Choose lifts lₙ:Wₙ→E₀ and kₙ:Uₙ→E₁ of ξ¹ₙ,ξ⁰ₙ. The off-diagonal entries will represent cₙ=lₙ−lₙ₊₁χ¹ₙ∈Hom(Wₙ,U) and dₙ=kₙ−kₙ₊₁χ⁰ₙ∈Hom(Uₙ,W). All formulas use the natural kernel inclusions. Start at a unital simplicial stage in a Bratteli presentation of U; select any vertex with positive unit weight and, if desired, zero odd rank at the first stage. Use a simple infinite-dimensional unital AF realization of U. After telescoping all ordinary multiplicities from a fixed stage can grow arbitrarily large, as is seen by applying simplicity and the unbounded minimum matrix size separately after each vertex.
+
+Here is the stage order, which matters when neither extension splits. Given stage n, select a finitely generated free subgroup W′ of W containing ξ¹ₙ(Wₙ) and the next enumerated element. Express the old generators in a basis for W′; this is the live block of χ¹ₙ. Append exactly one extra free symbol for every old even vertex, with zero coefficients on all these symbols in χ¹ₙ. Later assign to each symbol the element dₙ(eⱼ) of W. At the next step the transition factors through its actual image in W, so every spurious relation is killed at once and the odd limit is W. The map of bouquets from Yₙ₊₁ to Yₙ traverses the indicated words on the W′ circles (transposed indices for pullback), sends extra circles to the basepoint and sends the attached interval along a fixed surjective path in Yₙ beginning at that point. Its pullback on odd K is exactly χ¹ₙ. A maximal-torus or commutativity assumption on those words is unnecessary.
+
+Factor the old even stage through an ordinary Bratteli stage \(P_{h}\) for U far enough to absorb its previous marked vertex and the next ordinary stage, with positive vertex images. Choose an integer N sufficiently large for the grids and finite test evaluations specified below. Choose a strictly positive a∈U with Nρ(a)\textless½\(min_{l}\) ρ(\(p_{l}\)) pointwise, where \(p_{l}\) are the finitely many generators of \(P_{h}\). This is possible by density and compactness. The next marked even vertex has weight a, already fixed BEFORE choosing small-rotation lifts of W′. Choose those lifts in E₀ so their R-values are as small as needed relative to ρ(a), to the old marked weight ξ⁰ₙ(\(e_{*}\)), and on the finitely many continued older generators via χ¹. This is possible by subtracting elements of U independently on each free basis vector. In particular choose them so that for each k≤n, the R-values on χ¹ₙ₊₁,ₖ(e) for all Wₖ basis vectors have uniform norm \textless{}\(2^{(−n)}\). Lift values on the extra symbols can be selected equally small once their names in W are known, without changing cₙ. Choose every lₙ from the outset this small also relative to the next permissible grid-motion tolerance for stage n.
+
+Select a much later ordinary stage \(P_{m}\) at which a and all cₙ(e) lift. Make Uₙ₊₁=ℤ\(e_{*}\)′⊕\(P_{m}\) and send each \(p_{l}\) to N \(e_{*}\)′ plus its usual \(P_{m}\)-image minus N times the chosen \(P_{m}\)-lift of a. Choose the lift at an earlier stage and pass on until all these differences are strictly positive with arbitrarily large entries. Map the new vertex \(e_{*}\)′ to a. The map back to any sufficiently late ordinary Bratteli stage recovers the original transition on \(P_{h}\) literally. These interposed simplicial groups therefore have limit U and propagate its unit. Put the \(e_{*}\)′ coefficient of cₙ(e) equal to zero. In \(P_{m}\) represent cₙ(e) with absolute values smaller than ηₙ times the available multiplicity from the old distinguished vertex, coordinate by coordinate. Indeed the latter column, after removing the new marked contribution, has trace at least half its old trace function; both R lₙ(e) and R lₙ₊₁χ¹ₙ(e) were chosen arbitrarily small relative to that trace. Use strict positivity in the dimension group to pass the two strict inequalities to one later finite stage (use a rational bound and clear denominators). This also explains why no division of an extension group is hidden in the choice. After fixing this stage choose any lifts kₙ₊₁ into E₁ and assign the extra odd symbols their dₙ values.
+
+Realize χ⁰ by block-diagonal unital embeddings φₙ. In the marked target take one live copy of the old marked block via the bouquet word map. All remaining copies are point evaluations; reserve one evaluation at the basepoint of each old vertex in the new marked target. On the old marked block inside each new vertex allocate a comparable fraction of its copies to an equally spaced grid on EACH old circle when bₙ\textgreater0, with length at least a fixed fraction 1/(2bₙ+4) of the available multiplicity after enlarging it. Also allocate finitely many point evaluations for the interval and for simplicity tests. The matrices and the auxiliary point branches carry only constant maps. These embeddings are injective because the live map is onto, and every old point vertex appears. To ensure simplicity enumerate nonzero stage positives from a countable basis of open supports, propagate one detected point along the surjective live branch and include evaluations there in all succeeding target vertices. A positive old test is then nonzero in every fibre of a stage, hence full. It is enough to impose finite initial sets at each step. The sole live block occupies vanishing relative rank (make every multiplicity ≥n²+2). Thus for each old element trace values on a stage differ from a scalar function of the vertex weights by an error tending uniformly to zero: at a distant stage only one composed live path is variable, in a vanishing fraction of the marked matrix. Traces restrict to states of U, separate there, and all such states extend from the nested constant-matrix heads by compatibility/compactness of the stage trace spaces. Consequently T(B)=T with its prescribed pairing. The simple AH limit has dimension at most one at each stage, hence finite nuclear dimension and is classifiable; the dense projection ranks also give real rank zero.
+
+On the grid for generator e within target i, choose the cyclic shift by the signed integer cₙ(i,e). This conjugates evaluation by moving each point through the fraction cₙ(i,e)/M of a circle of grid size M. On the reserved evaluation from old vertex j in the new marked target use the scalar coordinate function of the extra circle labelled j, or its inverse to give the chosen clutch sign. It winds once on that circle and is 1 on all others and on the interval. Tensor each permutation or scalar with the identity of the old matrix size, and use the identity on unused blocks. The resulting unitary vₙ is a direct sum on disjoint supports. Set u₁=1 and uₙ₊₁=vₙφₙ(uₙ). Translates along grid arcs yield a continuous homomorphism family Φₙ,t with Φₙ,₀=φₙ, Φₙ,₁=Ad(vₙ)φₙ: all variable branches stay fixed, since the reserve commutes with the old image at the basepoint. This exact endpoint relation is the reason to use moving point grids.
+
+For clarity on the tolerance order: at a given stage choose a finite net of the compact controls to be preserved, including the earlier cumulative implementing unitaries, the images of earlier dense tests, and the compact families of earlier time-dependent paths. For the next stage the variation of these propagated tests along its new circles is already bounded BEFORE selecting its final positive multiplicities, its cₙ, or its dₙ. Only the one live old block varies on those circles, by the already selected word map. The new implementing unitary has, in addition, reserve functions of degree one on the extra circles; all grid permutations are constant. Direct sums use the maximum norm, so the bound is independent of matrix ranks. Products with this new implementer have the sum of moduli of continuity on bounded tests. Thus choose a next-stage motion bound giving errors ≤\(2^{(−n−1)}\) on these families, as well as on its standard bouquet coordinate functions; then demand corresponding small R lₙ₊₁ relative to a. Newly chosen dense tests can always begin one step later. Raw path images tracked from earlier stages are compact because their time parameters are compact and the embeddings are contractive. At stage n, use ηₙ less than the required motion bound divided by 2bₙ+4 and, if necessary, enlarge the ordinary multiplicities for grid rounding. All estimates are simultaneous on the specified finite sets. The inverse and forward Ad(uₙ) maps therefore converge on a dense union, with inverse limits; explicitly control both a and uₙa uₙ∗ in the grid step and use successive summable errors. Also ‖β(uₙ)−uₙ‖→0 by including uₙ in its own and every later tail. These implementers give ordinary approximate representability. They need not be connected by a continuous implementing path.
+
+\section{Integral range of marked Rokhlin circle actions II. Exact mapping-torus clutching and the full real rotation}\hypertarget{result-integral-range-of-marked-rokhlin-circle-actions-ii-exact-mapping-torus-clutching-and-the-full-real-r}{}\label{result-integral-range-of-marked-rokhlin-circle-actions-ii-exact-mapping-torus-clutching-and-the-full-real-r}
+
+We verify the mapping-torus calculation for the \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-]{Integral range of marked Rokhlin circle actions I. Building both extension classes with moving point grids}. Let Bₙ be its graph block, φₙ its incidence embedding and γₙ=Ad(uₙ). The time-dependent grid embeddings Φₙ,t have Φₙ,₁γₙ=γₙ₊₁Φₙ,₀ exactly. Therefore f↦(t↦Φₙ,t(f(t))) is a unital homomorphism Tₙ:Mγₙ→Mγₙ₊₁. The mapping tori of the inner approximations form a genuine inductive system, including the evaluation maps and the vanishing-endpoint ideals. This removes any reliance on simultaneous realization of two extension classes by unrelated approximately inner automorphisms.
+
+There is a compatible map of its limit into Mβ. On a path f at stage n take the uniform limit in C({[}0,1{]},B) of φ∞,m((Tₘ₋₁⋯Tₙf)(t)). For a countable dense set at each early stage include the entire compact family of propagated values as tail controls on Φₘ,t−φₘ. The errors are summable; contractivity extends the limit to all paths and the same construction to all of C({[}0,1{]},Bₙ). At t=0 it is the usual inclusion into B. At t=1 the endpoint of the mth path is γₘ of its t=0 value, so in the limit it is β of that value. On the ideal limit the map is an isomorphism on K: each stage SBₙ→SB is homotopic to the ordinary suspended inclusion by replacing, in the iterates of Φ, every time argument t by s t, leaving the input f(t) unchanged. Uniform convergence on the square follows by tracking the same compact parameter families (or by initially using families with all time parameters independent, which are compact at every finite step and have the same source-variable modulus on the sole live block). At a vanishing endpoint the input is zero for every s. The corresponding finite connecting maps have exactly the same homotopy to Sφₙ. By continuity of K-theory and the six-term exact sequences, the limit map to Mβ induces an isomorphism on K, compatible with the evaluation and suspension maps.
+
+For an inner mapping torus over a matrix algebra over a compact graph Y, use the clutched module of matrix columns with endpoint ξ(1)=uξ(0). Its endomorphism algebra is the inner mapping torus. The resulting Morita identification gives Kⁱ(Y×𝕋)=Kⁱ(Y)⊕Kⁱ⁻¹(Y), with evaluation first and suspension second. In the odd group the horizontal lift of a graph generator x can be represented, after stabilization, by a conjugation path J(t)diag(x,1)J(t)∗ with J(0)=1, J(1)=diag(u,u∗). It evaluates to x and has determinant winding zero along the time circle in every target fibre, so it has zero vertical component. For any trace on Bₙ, its real logarithmic rotation is zero. A scalar loop on a minimal projection has rotation its projection rank. These give all odd classes because the graph has no reduced K⁰. In both parities the suspension summands transform by χ, either by the interior homotopy above or by scalar multiplication on the time circle.
+
+For an old horizontal odd generator, the determinant in a target fibre at time t is exactly the product of determinants of the input generator at the Φₙ,t samples. Conjugation by J(t) does not change this determinant. All stationary branches contribute constant factors. On a grid of size M, simultaneously moving its samples through c/M of a turn gives winding c on its own loop and zero on the other generator loops. This uses the generator placed in one old minimal matrix coordinate, so no extra matrix-size factor is present. At t=1 the permutation only reorders the samples. Thus on the horizontal odd lift the added vertical K⁰ is exactly the chosen coordinate lift of cₙ, with sign fixed by forward movement and positive complex-circle orientation.
+
+For an old horizontal even generator take a constant one-dimensional fibre in its Morita model. Its image bundle is the multiplicity bundle of that old matrix factor. On the time interval it is trivial, and gluing the endpoints gives the grid permutation on its evaluation summands and the reserved winding on its marked target summand, up to the uniform convention for clutching. This can be checked by writing the old and new column modules: the old uₙ on the image block cancels against the factor φₙ(uₙ) in uₙ₊₁, leaving vₙ on the multiplicity coordinates. Each point permutation has constant determinant in the target graph and yields zero odd class. The reserved scalar has winding exactly one on its assigned extra circle and zero elsewhere. Replacing it by its inverse if needed therefore realizes dₙ in the vertical K¹ with the same fixed suspension conventions used in the extension diagrams. The possible live pullback of a constant old line bundle is a trivial line, hence introduces no extra shear. The connecting matrices are now precisely (a,w)↦(χ⁰a+cₙ(w),χ¹w) on odd mapping-torus K and (b,s)↦(χ¹b+dₙ(s),χ⁰s) on even mapping-torus K. As cₙ,dₙ are the prescribed discrepancies, sending these pairs to the kernel element plus the chosen lift defines compatible isomorphisms on the limit extensions by exactness.
+
+It remains to determine the real rotation, since the extension alone leaves freedom to add Hom(W,Aff(T)). For an old odd horizontal generator, propagate its chosen conjugation path to level m. Its real rotation against a trace pulled back from B is the trace of its accumulated vertical K⁰ component: the horizontal odd basis has zero rotation for the finite inner action. The propagated paths, included in B, converge uniformly to its actual Mβ representative and have the same initial point. Real trace determinants converge uniformly as well. Indeed the pointwise quotient of two uniformly close paths has a continuous short logarithm; the difference of their trace integrals is the trace of the endpoint logarithm minus that of the initial logarithm, divided by 2πi. This argument also defines the determinant for continuous paths by piecewise smooth replacement. The accumulated vertical rank is exactly R(lₙ(e))−R(lₘ(χ¹ₘ,ₙ e)). The second term tends uniformly to zero by the propagated-generator choice in part I. It follows that the realized rotation on the whole E₀ is R, including its affine lift and any nonsplit extension. Testing only η or only a rotation coset would not give this last conclusion.
+
+A bound on current basis vectors need not survive rapid growth of the odd incidence matrices; the construction makes R uniformly small also on all protected ancestor images. The proof requires that uniform convergence on propagated path families is needed and that endpoint logarithms account for the real, as opposed to period-quotient, rotation.  The mapping-torus exact sequences, finite Bott calculations and rotation homomorphism used for comparison are developed by \href{https://doi.org/10.1090/S0002-9947-98-02326-5}{Kishimoto--Kumjian I} and \href{https://arxiv.org/abs/math/9805085}{II}.
+
+\section{Integral range of marked Rokhlin circle actions III. Exact fixed-coefficient theorem and ordinary K₁ criterion}\hypertarget{result-integral-range-of-marked-rokhlin-circle-actions-iii-exact-fixed-coefficient-theorem-and-ordinary-k1-}{}\label{result-integral-range-of-marked-rokhlin-circle-actions-iii-exact-fixed-coefficient-theorem-and-ordinary-k1-}
+
+Let A be a fixed infinite-dimensional simple separable unital nuclear stably finite UCT \(C^{*}\)-algebra in the Elliott class (in particular ℤ-stable), with real rank zero and both K-groups torsion-free. Write Gⱼ=Kⱼ(A), u={[}1{]}, T=T(A), and ρ:G₀→Aff(T). For an ordinary Rokhlin circle action take the oriented degree-one coefficient dⱼ:Gⱼ→G₁₋ⱼ of its orbit map. The complete integral marked range on this very A consists of the pairs of group homomorphisms for which ker d₀=im d₁=:U, ker d₁=im d₀=:W, u∈U and ρ(U) is uniformly dense in Aff(T). There is no assumption of split integral extensions, divisible groups, a UHF tensor factor or a finite set of extremal traces. This is a range theorem for the displayed invariant of actions.
+
+For necessity represent the action as the dual of an approximately representable automorphism of F=Aᵀ. Its induced actions on K are the identity. The two PV sequences give the surjections and identify fixed inclusion followed backwards with their kernels, and the mixed orbit term is boundary followed by fixed inclusion with the chosen orientation. F inherits simplicity, ℤ-stability and real rank zero. Its traces identify with all T, since connectedness fixes K₀ and K₀ separates traces in real rank zero. For a simple infinite-dimensional finite ℤ-stable algebra real rank zero is equivalent to uniform density of the projection periods in its affine trace functions. This gives the density condition. \href{https://doi.org/10.4171/jncg/11-4-11}{Rokhlin permanence} · \href{https://doi.org/10.1142/S0129167X04002661}{Real rank zero and ℤ-stability} · \href{../dirac-reconstruction/main.pdf\#nameddest=result-a-vertical-torus-dirac-index-from-coherent-orbit-data-and-its-precise-loss-at-a-free-fixed-inclusion}{Mixed orbit identity}
+
+For sufficiency give U its strict order from T and its unit u. It is a countable simple dimension group: use strict affine interpolation on the simplex, followed by uniform approximation from ρ(U), for strict gaps between the lower and upper bounds. An equality between comparable bounds gives that common interpolant. Torsion-freeness gives unperforation, u gives directedness and the separating dense range identifies the state simplex with T by continuous extension of positive homomorphisms. Apply \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-]{Integral range of marked Rokhlin circle actions I. Building both extension classes with moving point grids} and \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-ii-exact-mapping-torus-clutching-and-the-full-real-r]{Integral range of marked Rokhlin circle actions II. Exact mapping-torus clutching and the full real rotation} with E₀=G₀ as extension W by U via d₀, E₁=G₁ as extension U by W via d₁, and R=ρ on G₀. This gives B and β with exactly these oriented PV extension data, using the mapping-torus Thom isomorphism followed by Green imprimitivity. On K₁(Mβ) Connes's trace formula identifies the real rotation with the crossed-product trace pairing; evaluation there is the PV boundary. Fix compatible suspension orientations, or change the independent steering windings to their negatives when using the opposite convention. \href{https://doi.org/10.1016/0001-8708(81)90056-6}{Connes's Thom isomorphism and trace formula}
+
+To obtain a simple crossed algebra without changing ANY integral data, take a nonconstant selfadjoint in the Jiang--Su algebra ℤ and rescale its spectrum to a nontrivial real interval of length \textless2π (the spectrum is connected by projectionlessness). Put v=exp(ih) and σ=⊗ Ad(v) on \(ℤ^{(⊗∞)}\). All its finite partial implementers are fixed by σ. Every vᵏ for k≠0 is nonscalar in the faithful unique trace representation. Choose a unitary w with positive tracial 2-norm displacement by Ad(vᵏ). The copies of w on successively later tensor coordinates are central in 2-norm in the GNS von Neumann algebra for every trace on B⊗\(ℤ^{(⊗∞)}\), yet are moved by this fixed positive amount by βᵏ⊗σᵏ. Indeed every such trace is its B-trace times the unique ℤ-trace, because evaluation at a positive element of B gives a scalar multiple of the unique factor trace. This central-sequence argument works in every tracial factor, including each tracial direct summand; the tensor identification there makes the 2-norm displacement persist after cutting by a nonzero central projection. Finite-head approximation proves the centrality. An inner power on any such summand is impossible.
+
+Use θ=β⊗σ⊗id on B′=B⊗\(ℤ^{(⊗∞)}\)⊗ℤ. Partial product implementers give approximate representability, nonzero powers are outer and the crossed-by-ℤ algebra is simple; the last trivial factor guarantees ℤ-stability. Its traces are precisely the canonical extensions of T. To see uniqueness, a trace extending τ restricts on each nonzero Fourier coefficient to a tracially bounded functional. In the finite tracial GNS algebra its L² representative intertwines θᵏ with the identity; a nonzero polar part would implement θᵏ on a nonzero central summand, which the late-coordinate argument excludes. Since θ fixes all traces, τ∘E always exists. The unital equivariant embedding of B into B′ is a KK-equivalence on underlying algebras, by ℂ→ℤ and the Künneth theorem. Naturality of PV identifies both extensions and the canonical trace pairing is preserved by restriction. Nuclearity and UCT pass to the crossed-by-ℤ algebra. Its ordered K₀ is strict by trace comparison, its unit and trace simplex are as prescribed, and unital classification identifies it with A giving precisely the original markings. The dual action is consequently an actual strict Rokhlin action there. \href{https://arxiv.org/abs/1405.2469}{Circle duality}
+
+For each pair the compact part of Cu(A⋊𝕋) is U₊, with the induced strict trace order. Its soft part is the usual cone of lower semicontinuous affine rank functions on T, with the standard mixed comparisons; the invariant unit corner is u. This follows from compact-group Morita equivalence with F and regularity. Pointwise actions on Cu(A) and KK(A,A) are trivial. As in the \href{../../supplements/bivariant-realization-and-dynamics.pdf\#nameddest=result-strict-circle-action-range-on-a-fixed-rationally-stable-real-rank-zero-coefficient-with-prescribed-o}{rational angle calculation}, the full pointwise family on ordinary stabilized unitary abelianization and on algebraic general-linear K₁ is determined precisely by t=ρd₁. At time s its shear on x∈G₁ has determinant s t(x) modulo the actual countable period subgroup ρ(G₀). Equality at every time recovers the real t by countability; the Hausdorff quotient kills this shear by density.
+
+There is a fully integral group-extension test when only this family t is prescribed. Let P=im t and N=ker t. A candidate U⊂G₀ must contain u with ρ(U)=P dense. Put K=ker(ρ\textbar U). Let e be the class of 0→N→G₁→P→0 and f that of 0→K→U→P→0. The candidate occurs exactly if there is an epimorphism h:N→K with ker h isomorphic to G₀/U and \(h_{*}\)e=f in Ext¹(P,K). Necessity follows by restricting d₁ to N and pushing out the extension. Conversely identify the pushout with U over P and K. The canonical map G₁→U is onto because h is onto, has kernel ker h, and lifts t. Choose any isomorphism G₀/U→ker h to define d₀. The range theorem realizes these choices and the corresponding crossed Cu. This separates the object and map questions even when the integral extensions have no splittings. The torsion refinements are treated in the following sections; the general case without real rank zero remains unresolved.
+
+\section{Integral range of marked Rokhlin circle actions IV. Torsion in the odd group and finite-order sections}\hypertarget{result-integral-range-of-marked-rokhlin-circle-actions-iv-torsion-in-the-odd-group-and-finite-order-section}{}\label{result-integral-range-of-marked-rokhlin-circle-actions-iv-torsion-in-the-odd-group-and-finite-order-section}
+
+For every countable torsion-free distinguished even group U in \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-]{Integral range of marked Rokhlin circle actions I. Building both extension classes with moving point grids}, allow W to be any countable abelian group. Require E₀ to be a pure extension of W by U. There is no extra condition on the extension E₁ of U by W, which is automatically pure. Both prescribed extension groups and the full real R are still realizable. For a fixed real-rank-zero classifiable coefficient A and a candidate pair d with U torsion-free, \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-iii-exact-fixed-coefficient-theorem-and-ordinary-k1-]{Integral range of marked Rokhlin circle actions III. Exact fixed-coefficient theorem and ordinary K₁ criterion} therefore extends verbatim with purity of 0→U→G₀→W→0 added to its tests. Purity is necessary by the local splitting of Rokhlin fixed inclusion, equivalently by the index lifts which preserve finite order. A finitely generated subgroup of W may contain torsion; splitting on it is precisely the finite-stage lifting hypothesis used below.
+
+At the marked vertex use a connected based finite CW complex with one circle per free odd generator, a Moore space \(M_{m²}\)=S²∪ₘD³ per cyclic odd generator of order m, and a based interval. Its reduced K⁰ vanishes and its K¹ is the indicated group. This follows from the cofibre of degree m on S², or the cellular K computation. The new core W′ is now a finitely generated abelian subgroup of W. The extra free symbols for dₙ are unchanged. Lift torsion generators into E₀ with their orders by purity. Then cₙ on them is zero, since its value in U is annihilated by the same order. Thus only free old generators require rotation grids or small trace corrections. No unbounded division enters the construction.
+
+The odd transition maps now use finite matrix-valued representations. For an old circle generator send f(z) to f(V) for a matrix unitary on the new complex with the prescribed new odd class. Choose V on the core and extend it constantly over the extra dummy circles and interval using the wedge retraction; the basepoint value can be made the identity. For a generator of order m, each desired coefficient b mod s in a new cyclic factor of order s satisfies s\textbar mb. A based cellular map \(M_{s²}\)→\(M_{m²}\) with degrees a=mb/s on the bottom cell and b on the top realizes this pullback: the equality of attaching degrees sa=mb gives a commuting cofibre diagram up to pointed homotopy. Use those maps together on the new wedge, constant elsewhere. There is no homomorphism from a finite cyclic group to a torsion-free summand. These separate branches restrict the old wedge to the indicated old summand. Include an extra branch factoring through the new interval along a continuous path onto the old finite connected CW complex to retain injectivity, without adding reduced K. All nonconstant matrix ranks and their moduli on the finite controls are known before allocating the positive incidence and its marked weight.
+
+Allocate all these nonconstant branches to the new distinguished vertex using a vanishing fraction of the total multiplicity from the old distinguished vertex, enlarging N before selecting the next anchor. This preserves the trace argument: for every measurement of an element from an earlier stage, the normalized rank fraction carrying any nonconstant live ancestry is bounded by the last fraction, tending to zero. Diagonal point evaluations for fullness can still be inserted on every target vertex. The remaining proof of the \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-ii-exact-mapping-torus-clutching-and-the-full-real-r]{Integral range of marked Rokhlin circle actions II. Exact mapping-torus clutching and the full real rotation} applies because K∗(Y×𝕋)=K∗(Y)⊕K∗⁻¹(Y) naturally even on torsion; the circle K-groups are free. In particular the added vertical component of an odd torsion class in K⁰(Y′) is zero. Full EF sections need only respect integral K, and no independent prescription of the KK class of the whole orbit map is being made. Independent D and E reviews checked both the contravariance of the Moore degrees and the necessity of a matrix unitary for free-to-torsion odd transitions.
+
+\section{Integral range of marked Rokhlin circle actions V. Complete pure-extension range with arbitrary torsion}\hypertarget{result-integral-range-of-marked-rokhlin-circle-actions-v-complete-pure-extension-range-with-arbitrary-torsi}{}\label{result-integral-range-of-marked-rokhlin-circle-actions-v-complete-pure-extension-range-with-arbitrary-torsi}
+
+Let A be a fixed separable simple unital infinite-dimensional nuclear stably finite ℤ-stable UCT \(C^{*}\)-algebra of real rank zero. Both K-groups may have arbitrary countable torsion. The complete range of oriented integral mixed orbit maps of ordinary Rokhlin circle actions on A consists of all pairs dⱼ:Gⱼ→G₁₋ⱼ with ker d₀=im d₁=U, ker d₁=im d₀=W, {[}1{]}∈U, ρ(U) uniformly dense in Aff(T(A)), and both short exact sequences 0→U→G₀→W→0 and 0→W→G₁→U→0 pure as abelian groups. Necessity follows by the PV, trace and local splitting arguments of \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-iii-exact-fixed-coefficient-theorem-and-ordinary-k1-]{Integral range of marked Rokhlin circle actions III. Exact fixed-coefficient theorem and ordinary K₁ criterion}. We give the additional construction proving sufficiency when U itself has torsion. Throughout, the marking prescribed is on integral K-groups, their unit, traces and their two orbit coefficients. Extra KK extension coordinates of a homomorphism with those K-maps are a different invariant.
+
+Put T₀=Tor U and D=U/T₀. Give D the inherited strict trace order and unit. It is a simple dimension group by uniform density and torsion-freeness. At finite stages present U by Pₙ⊕Lₙ with simplicial Pₙ as in \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-i-building-both-extension-classes-with-moving-point-]{Integral range of marked Rokhlin circle actions I. Building both extension classes with moving point grids} for D, and a finitely generated abelian Lₙ mapping entirely to T₀. Choose arbitrary lifts of each positive Pₙ basis weight from D into U; all have the prescribed positive trace. Begin with an initial one-dimensional rank group mapping its generator to {[}1{]} in U, which factors through a unital ordinary Bratteli stage for D. Use Wₙ finitely generated for the odd group. At one distinguished vertex place a connected wedge of finite CW pieces with reduced K⁰=Lₙ and K¹=Wₙ. A free even symbol uses S², an order-m even symbol uses Mₘ¹=S¹∪ₘD², a free odd symbol uses S¹ and an order-m odd symbol uses Mₘ²=S²∪ₘD³. Attach a based interval and use point spaces at other vertices. Positive rank classes use trivial stable rank-one fibres, separately from the reduced even classes. Initially take the unit as the full rank-one projection at the first singleton stage.
+
+Choose the next even reduced core T′≤T₀ containing all old reduced images and the next enumerated torsion element, and an odd core W′≤W containing all old odd images and the next enumerated odd element. Both are finitely generated. Map old reduced classes and old odd classes into these actual groups by their values. To the next even reduced core append one FREE symbol for each old rank vertex, representing the discrepancy between its chosen U lift and the lift of its new P-incidence vector. Also append one symbol for each old odd generator for the torsion part of its vertical cₙ discrepancy, free for a free generator and of the old order for a finite one. To the next odd core append one symbol for each old even generator, including the rank vertices, for its vertical dₙ discrepancy; again use its old order, or a free symbol. These dummy symbols have fixed types and only their eventual images are assigned later. The horizontal even transition of an old rank vector is its positive incidence plus its designated free reduced symbol, while the reduced even and odd horizontal transitions land solely in the actual cores. The resulting limit even group is U: reduce modulo T₀ and use the interlaced simplicial presentation of D. Any kernel element eventually has zero P-component, and at the next step its remaining reduced component is sent through its actual value in T₀. Surjectivity follows from D and the exhaustions of T₀. The same core argument gives exactly W in odd degree.
+
+Choose horizontal lifts into E₀ and E₁ (the prescribed middle groups) preserving the orders of finite symbols, by purity. The only off-diagonal part with nonzero rank is cₙ on the FREE old odd symbols. It is realized in the positive unmarked fine-stage \(P_{m}\) rows exactly as in part I after reducing its value modulo T₀. The R-small lifts on W′ can be chosen before \(P_{m}\) is selected because the next marked D-weight has already been reserved. The cₙ image at the new marked rank vertex is zero. After lifting all new rank vertices into U, assign the named horizontal discrepancies in T₀. Lift the horizontal odd core to E₀; for cₙ subtract from its U-value the chosen U lift of its finite-stage rank vector and assign the residual T₀ element to its dummy. For old odd torsion there is no rank part, and the residual order divides its old order. Now choose all finite even lifts into E₁, compute dₙ on the old even group, and assign these W-values to the already reserved odd symbols. Torsion orders divide the stated orders by construction. The remaining odd lifts into E₀ are freely adjustable in their trace ranks on free symbols and order-preserving on cyclic symbols. Incoming horizontal odd images were in W′ only, so these choices do not alter cₙ. This resolves the dependence of the two extension prescriptions on each other.
+
+We give precise finite geometric realizations. Use stable matrix-function blocks over the wedges and take a full propagated corner at each stage, as detailed below. Summand restrictions and all indicated positive branches are amplified on matrix factors. In even reduced degree the transition S²→new reduced classes uses the Euler class: on a new even Moore surface use the collapse of its one-skeleton followed by the chosen degree map into S². Between two even Moore spaces use cellular cofibre maps with sa=mb for the indicated coefficient b mod s. From an old finite class there is no nonzero new free component. For odd horizontal transitions use matrix functional calculus and the analogous odd Moore cofibre maps of \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-iv-torsion-in-the-odd-group-and-finite-order-section]{Integral range of marked Rokhlin circle actions IV. Torsion in the odd group and finite-order sections}. On other wedge summands these maps are based, so they add no unintended reduced coordinates. A point evaluation from each old vertex with multiplicity the Hopf line on its named new S² realizes its rank-to-reduced horizontal correction; equivalently use a rank-one projection in a trivial two-plane together with the old evaluation representation on that line. The target stable corner need not have trivial determinant bundle. Add a live branch through a surjective path from the new interval, and retain the ordinary fullness evaluations. Positive multiplicities are those of the actual branches, so reserve their known ranks before filling the remainder by point evaluations.
+
+A general time-grid device supplies all reduced vertical terms. Let \(H_{s}\) be a based loop of finite-dimensional representations of C(X) over a new wedge Z, coming from a based family on S¹∧Z. On M copies put the time-zero map equal to \(⊕_{j=0}^{M−1}\) \(H_{j/M}\) and the time-t map equal to ⊕\(H_{(j+t)/M}\), ending at the cyclic permutation of the time-zero embedding. For large M this is arbitrarily close on the prescribed compact families over the full time interval. Its horizontal action is M times the pointed evaluation on K, since each fixed-time map is homotopic to the one at the basepoint. Its vertical class is exactly that of H, with no factor M. Indeed it is the finite-cover direct image along the M-fold time circle, as seen by ordering the consecutive sheets with the cyclic endpoint permutation. On K∗(S¹×Z) the transfer multiplies the time-constant part by M and is the identity on its time-suspension summand. This follows by exterior products from the point case where rank is multiplied by M and the determinant of the cyclic root of the coordinate has winding one. The time-independent clutch permutation on the image of a rank generator has zero odd winding. Distinct corrections use disjoint branch families.
+
+For old free odd to new free even dummy use a based unitary over ΣS²=S³ of Bott degree one and functional calculus from C(S¹). For old torsion odd to new even of the same order use ΣMₘ¹≃Mₘ² and the identity into that old Moore space. For old free reduced even to new free odd use ΣS¹=S² and identity. For old torsion reduced even to new torsion odd use the actual finite family on ΣMₘ²≃S²∧Mₘ¹ supplied by the \href{../../supplements/determinants-and-observations.pdf\#nameddest=result-one-reduced-cu-arrow-for-an-entire-connective-or-periodic-kk-fiber}{\emph{. One reduced Cu arrow for an entire connective or periodic KK fiber}} with X=Mₘ¹. It sends each reduced class to its exterior Bott product. It is based at a finite multiple of point evaluation; after padding it is a unital finite matrix-valued homomorphism. Thus its vertical component is the identity on the cyclic symbol in the chosen orientations. Reflection of the time variable reverses signs if needed. These families depend only on OLD generator types, not on the values yet to be assigned. Rank-to-odd dₙ is the scalar clutch on the reserved old point evaluation from part I. All rank-valued cₙ on free odd generators use the ordinary scalar point grids. Taken together the geometric maps have exactly the prescribed two horizontal and two vertical actions on integral K.
+
+To implement full corners, one may first apply each finite multiplicity branch to matrix functions and then compress by the image of the old full projection pₙ. Tensor a nontrivial multiplicity line as a summand bundle, or represent it as a projection in a larger trivial matrix. At time zero let pₙ₊₁ be the sum of the branch images of pₙ; this is full because every fibre has positive rank. At time t the transported projection is uniformly within distance \textless1 of pₙ₊₁, by including pₙ as a control. Conjugate it onto pₙ₊₁ by the continuous canonical close-projection unitary \(L_{t}\) from polar decomposition, starting at 1. In the endpoint relation use L₁vₙ as the new clutch. This gives an exact unital moving homomorphism family between the full corners; no periodicity of L is needed. Its mapping-torus class is precisely the compression of the original bundle transfer because \(L_{t}\) is the bundle identification on the interval WITH its matching endpoint clutch. At each stage the corrected family, its unitary and earlier controls have uniform spatial moduli on the new circles independent of the as-yet unknown positive incidence or rank-clock permutations. All nonconstant auxiliary branches and time meshes are chosen earlier, constant copies use maximum norms, and polar correction on projections within distance ≤1/2 has a uniform modulus in the two projection variables. Increase N before selecting the new anchor to fit all variable branches in a vanishing fraction of the new marked matrix. The trace simplex, simplicity, approximate representability, uniform ancestor control and exact-limit real rotation now follow by \hyperref[result-integral-range-of-marked-rokhlin-circle-actions-ii-exact-mapping-torus-clutching-and-the-full-real-r]{Integral range of marked Rokhlin circle actions II. Exact mapping-torus clutching and the full real rotation}. The wedges have dimension at most three; density of the rank pairings gives real rank zero in the simple regular limit. Use the Jiang--Su clock of part III and classifiability to identify the actual dual action on the fixed A. The coherent orbit is then the marked pair d, with every stated unit and trace.
+
+For a given ordinary K₁ angle t the integral pushout test in part III remains necessary and sufficient upon retaining purity of BOTH induced extensions for the resulting h and its kernel. This matters for divisible torsion. Neither rationalization nor testing a single prime records these two purity conditions. This construction uses genuine representations of Moore-space coefficients and testable integral clutching; only the requested integral pair is fixed. The case without real rank zero remains open in this generality.
+
+\section{Integral pure exterior filtrations and every finite modulus for Hodgkin group Rokhlin actions}\hypertarget{result-integral-pure-exterior-filtrations-and-every-finite-modulus-for-hodgkin-group-rokhlin-actions}{}\label{result-integral-pure-exterior-filtrations-and-every-finite-modulus-for-hodgkin-group-rokhlin-actions}
+
+Let G be a compact connected Lie group with torsion-free fundamental group, acting with the ordinary Rokhlin property on a separable unital \(C^{*}\)-algebra A, and put F=Aᴳ. For any separable nuclear parameter P, put M=K₍∗₎(P⊗A), S=\(i_{*}\)K₍∗₎(P⊗F). Take P=ℂ for ordinary K-theory. Hodgkin's integral Hopf algebra H=K∗(G)=Λℤ(V) has r odd primitive generators. This is Hodgkin’s integral theorem \cite{Hodgkin}; the representation generators and the torsion-free fundamental-group hypothesis are recalled explicitly in \cite[Remark~4.7]{input10}. The orbit coaction δ:M→H⊗M uses the integral Künneth isomorphism, since H is free. Write FⱼM for the elements with all coefficients of exterior length greater than j zero. This intrinsic increasing filtration has F₀M=S, FᵣM=M, and natural identifications FⱼM/Fⱼ₋₁M≅Λʲ(V)⊗S by the length-j symbols. Each quotient map has a section on every finitely generated subgroup. The symbols and filtration commute with parameter homomorphisms, equivariant homomorphisms and K-coefficient operations, with graded signs for odd operations.
+
+Fix an orientation of the primitive lattice. The integral K-homological vertical index followed by inclusion is the top contraction on δ up to its orientation sign. Indeed the group is parallelizable, so the Chern character index formula integrates the top ordinary cohomological component. The Chern characters of primitive K-generators are primitive in the rational exterior cohomology; products of fewer than r have zero integral because they contain no length-r component, regardless of how the primitives mix cohomological degrees. The top exterior word has integral ±1: the extension by zero of a coordinate-ball Bott class has index 1, and the top word is the only integral basis vector which can contribute. Since H is free the resulting index formula is integral even on torsion in the parameter or coefficient. The \href{../dirac-reconstruction/main.pdf\#nameddest=result-integral-local-sections-for-vertical-dirac-indices-of-every-compact-lie-rokhlin-action}{vertical lifting theorem} gives finite-subgroup sections in the sense of finitely generated subgroups of S, including finite-order elements. The coherent orbit equalizer identifies S with the length-zero subspace. For nonunital P apply the equalizer first to its forced unitization and then take the split evaluation kernel.
+
+For an ordered primitive basis let Dᵢ extract its single-letter coefficient in δ. Coassociativity gives Dᵢ²=0, DᵢDₖ=−DₖDᵢ and every higher coefficient is the iterated contraction up to the ordering sign. The length-j coefficients of x∈Fⱼ therefore lie in S; their kernel on Fⱼ is exactly Fⱼ₋₁. To lift eᴵ⊗s, choose y with full contraction s and apply all Dₖ for k outside I to y, with the orientation sign. Every length-j contraction other than I then vanishes by repetition, every longer one vanishes, and the I contraction gives s. If ms=0 the index lift y can be chosen with my=0. For a finite-order tuple use lifts coordinate by coordinate; each coordinate order divides the tuple order. The decomposition of a finitely generated abelian group into free and finite cyclic factors now gives the claimed local section. In particular all these extensions are pure over ℤ.
+
+If S is a direct sum of cyclic groups, lift each generator through the full contraction preserving order and use all its exterior translates. They are independent and span by the above filtration, highest symbol first; this identifies the entire marked comodule with H⊗S, noncanonically, by matching translates with the contractions of its top words. More generally a pure-projective S gives a section of the full contraction and the same proof. For P a coefficient algebra for ℤ/m K-theory, S is annihilated by m (its bootstrap Moore object has m times its identity zero in KK by the UCT). The bounded abelian group theorem then makes S a direct sum of cyclic groups, with no finite-generation requirement and no restriction to prime m. Thus K with EVERY finite modulus is cofree over the reduced exterior coaction, even when ordinary integral K is a nonsplit pure extension. The choices of splittings for different moduli need not be compatible; the filtration and top pushforward are compatible.
+
+For r\textgreater0, every finite cyclic multiplicity of either parity of K₍∗₎(A;ℤ/m) is \(2^{(r−1)}\) times the sum of that cyclic multiplicity in the two parities of K₍∗₎(F;ℤ/m). The same assertion includes the free integral multiplicity if S is a direct sum of cyclic groups. These are coefficient and dynamics obstructions for fixed A which point actions of connected groups on K-theory cannot see. Nontrivial pure nonsplit extensions for ordinary circle Rokhlin actions occur in Gardella's example, so integral global splitting is a genuine additional issue. Independent D review checked the complement contractions and the finite-order lifting step; only the filtration and symbols, not simultaneous choices of sections, are canonical. \href{https://academic.oup.com/imrn/article/2023/14/11701/6612200}{Carlson, Remark 4.7, recalling Hodgkin’s calculation} · \href{https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/kktheory-of-circle-actions-with-the-rokhlin-property/F432578676125FE65E787D33A85D6779}{Gardella on the circle extension} · \href{../../supplements/dynamics-compact-rokhlin/main.pdf\#nameddest=result-cofree-rational-orbit-k-theory-for-compact-connected-rokhlin-groups-and-realization-on-a-fixed-simpl}{Rational compact connected case}
+
+\section{A finite group quotient forces a Cantor algebra in a unital Rokhlin fixed algebra}\hypertarget{result-a-finite-group-quotient-forces-a-cantor-algebra-in-a-unital-rokhlin-fixed-algebra}{}\label{result-a-finite-group-quotient-forces-a-cantor-algebra-in-a-unital-rokhlin-fixed-algebra}
+
+Let a second-countable compact group G act with the ordinary Rokhlin property on a simple separable unital A. Suppose that G has a nontrivial finite quotient P, with kernel N. Then Aᴺ contains a unital equivariant copy of C(\(P^{ℕ}\)) on which P acts by diagonal left translation. Thus Aᴳ contains a unital copy of C(\(P^{ℕ}\)/P), whose spectrum is a Cantor set. The same conclusion holds inside every nonzero invariant projection corner, with its own unit. For every tracial state τ of Aᴳ, the subgroup τ₍∗₎K₀(Aᴳ) is dense in ℝ. A single faithful trace with discrete periods on the fixed algebra therefore forces G to be connected. This is a necessity theorem outside the real-rank-zero range.
+
+Compose the equivariant unital central sequence map C(G)→A∞∩A′ with pullback of C(P). The finitely many characteristic functions give approximately central, approximately permuted orthogonal projection partitions. Representatives can be taken in Aᴺ: the continuous central sequence action on this finite equivariant image permits Haar averaging over N without changing their classes. More explicitly the pointwise errors in norm tend to zero for every group element of N, so dominated convergence yields the same for the averaged representatives. In Aᴺ choose one lift of each element of P to control its permutation error on a fixed finite list. These errors can be made arbitrarily small while also enforcing centrality on any finite set from all of A. Initially one can obtain an exactly equivariant partition as follows. Lift the p-indexed approximate projections and correct to an ordinary projection partition. Permuting indices and acting gives nearby partitions. For close equivariant translates the standard finite-group stability of a commutative finite-dimensional partition gives an exactly equivariant partition close to it. An explicit correction is given in the next paragraph, so no equivariant lifting assumption on C(G) is needed.
+
+For that initial correction, let B=Aᴺ, with P acting on B, and choose positive approximate orbit pieces \(q_{p}\)=p(\(q_{e}\)) exactly equivariant by taking translates of one averaged representative. In \(M_{|P|}\)(B) form T as the single row with entries \(q_p^{1/2}\). Its positive row product TT∗ is near 1. Normalize on the left by (TT∗)\ensuremath{^{-1/2}} to a coisometry V. Under the simultaneous P-action on coefficients and permutation of the column labels, the row is invariant. The invariant projection V∗V is close to the diagonal matrix of \(q_{p}\) because the \(q_{p}\) are nearly orthogonal projections. Let \(D=\operatorname{diag}(1_{[1/2,\infty)}(q_p))\), also invariant. The canonical short polar unitary intertwining the two close projections is invariant. Multiplying the coisometry by this unitary gives W with WW∗=1 and W∗W=D. Its columns have mutually orthogonal range projections forming an exactly equivariant partition, close to the original \(q_{p}\). Errors in this argument tend to zero with the finite partition errors.
+
+Suppose a finite equivariant partition has already been constructed with atoms \(d_{x}\), on which P acts freely. For each \(d_{x}\) choose finitely many \(a_{i}\)∈A with ∑\(a_{i}\) \(d_{x}\) \(a_{i}\)∗=1, using simplicity and fullness. A fresh approximately central equivariant partition \(q_{p}\) can be made nearly commuting with the \(d_{x}\) and all those \(a_{i}\). Every product \(d_{x}\) \(q_{p}\) then has norm bounded below independently of the chosen fresh accuracy: compress the fullness identity on both sides by \(q_{p}\), commute \(q_{p}\) across the \(a_{i}\) with small error, and use ‖\(q_{p}\)‖=1. Because there are only finitely many x,p, all the lower bounds can be retained. In a representative corner \(d_{x}\) B \(d_{x}\) of each free orbit, correct the compressed approximate partition \(d_{x}\) \(q_{p}\) \(d_{x}\) to an exact ordinary projection partition. Choose small enough errors that no atom vanishes. Transport to the other corners by the P-action with the prescribed simultaneous permutation of labels. The action on the old orbit is free, so there is no stabilizer consistency condition. This gives the next exact refinement, with a distinct nonzero atom for EVERY old x and p.~New coordinates are close to the requested central tests whenever these were specified. Induction gives the required unital embedding by the inverse-limit description of \(P^{ℕ}\). For arbitrarily high finite products it can be made central to any prescribed finite set to any tolerance, by dividing the tolerances among the finitely many refinements.
+
+Pass to P-invariant functions. The quotient is explicitly \(P^{ℕ}\)/P≅\(P^{ℕ∖{1}}\), using ratios to the first coordinate. Every nonzero projection in the resulting finite clopen partitions has positive trace since the fixed algebra is simple. Partitions of arbitrarily large size give arbitrarily small positive periods for each trace; a subgroup of ℝ with this property is dense. A nonconnected compact group has a nontrivial finite quotient by the structure of its component group. Applying the same proof in pAp uses hereditary permanence of the Rokhlin property. The unital projection hypothesis matters: on stably projectionless nonunital algebras even arbitrary actions on the trace cone occur for totally disconnected compact G by the \href{../../supplements/bivariant-realization-and-dynamics.pdf\#nameddest=result-arbitrary-scale-projectionless-rokhlin-reconstruction-and-the-exact-range-of-trace-dynamics}{arbitrary-scale construction}. D independently gave the fullness compression that ensures all joint atoms survive.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Eusebio Gardella, \emph{Compact group actions with the Rokhlin property}, arXiv:1802.01462v1 (2018). \url{https://arxiv.org/abs/1802.01462v1}.
+
+\bibitem{input2} Kenny De Commer and Makoto Yamashita, \emph{A construction of finite index $C^*$-algebra inclusions from free actions of compact quantum groups}, Publ. Res. Inst. Math. Sci. 49 (2013), 709--735. \url{https://doi.org/10.4171/PRIMS/117}.
+
+\bibitem{input3} Eusebio Gardella, \emph{Crossed products by compact group actions with the Rokhlin property}, J. Noncommut. Geom. 11 (2017), 1593--1626. \url{https://doi.org/10.4171/jncg/11-4-11}.
+
+\bibitem{input4} Kay Schwieger and Stefan Wagner, \emph{Part II, Free Actions of Compact Groups on $C^*$-Algebras}, J. Noncommut. Geom. 11 (2017), 641-668; cited version arXiv:1508.07904v3. \url{https://arxiv.org/abs/1508.07904v3}.
+
+\bibitem{input5} Akitaka Kishimoto and Alex Kumjian, \emph{The Ext class of an approximately inner automorphism}, Trans. Amer. Math. Soc. 350 (1998), 4127--4148. \url{https://doi.org/10.1090/S0002-9947-98-02326-5}.
+
+\bibitem{input6} A. Kishimoto and A. Kumjian, \emph{The Ext class of an approximately inner automorphism, II}, arXiv:math/9805085v1 (1998). \url{https://arxiv.org/abs/math/9805085v1}.
+
+\bibitem{input7} Mikael Rørdam, \emph{The stable and the real rank of $\mathcal Z$-absorbing $C^*$-algebras}, Int. J. Math. 15 (2004), 1065--1084. \url{https://doi.org/10.1142/S0129167X04002661}.
+
+\bibitem{input8} Alain Connes, \emph{An analogue of the Thom isomorphism for crossed products of a $C^*$-algebra by an action of $\mathbb R$}, Adv. Math. 39 (1981), 31--55. \url{https://doi.org/10.1016/0001-8708(81)90056-6}.
+
+\bibitem{input9} Eusebio Gardella, \emph{KK-theory of circle actions with the Rokhlin property}, Can. J. Math.-J. Can. Math. 78 (2026) 1807-1835; cited version arXiv:1405.2469v3. \url{https://arxiv.org/abs/1405.2469v3}.
+
+\bibitem{input10} Jeffrey D. Carlson, \emph{$K$-theory and formality}, Int. Math. Res. Not. 2023 (2023), no. 14, 11701--11751. \url{https://doi.org/10.1093/imrn/rnac106}.
+
+\bibitem{input11} Eusebio Gardella, \emph{KK-theory of circle actions with the Rokhlin property}, Can. J. Math.-J. Can. Math. 78 (2026) 1807-1835; cited version arXiv:1405.2469v3. \url{https://arxiv.org/abs/1405.2469v3}.
+
+\bibitem{Hodgkin} Luke Hodgkin, \emph{On the $K$-theory of Lie groups}, Topology 6 (1967), 1--36. \url{https://doi.org/10.1016/0040-9383(67)90010-9}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

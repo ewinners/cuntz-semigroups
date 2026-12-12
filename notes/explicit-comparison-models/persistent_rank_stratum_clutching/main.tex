@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Persistent clutching beyond constant-rank bundle data},pdfsubject={A geometric obstruction to computing the Cuntz semigroup of Toms cube systems from rank-stratum restrictions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\triv}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{Persistent clutching beyond constant-rank bundle data\\
+\large A comparison obstruction in Toms cube systems}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+In simple diagonal AH algebras built from cubes with a positive surviving
+fraction of independent coordinate maps, we construct positive elements
+whose pointwise eigenvalue multisets agree at every stage and whose range
+bundles on every constant-rank stratum are trivial at every stage, but whose
+limit Cuntz classes are different.  The finite-space construction uses the
+quaternionic Hopf bundle over $S^4$ and the rank-changing clutching
+phenomenon studied by Dupr\'e and by Robert--Tikuisis.  A top Chern class on
+a product of four-spheres proves persistence.  One spectral cutoff controls
+the loss from all later point-evaluation blocks, so the obstruction passes
+to the simple limit.  Thus even the collection of all stagewise rank-stratum
+bundle restrictions omits essential gluing information.  This is an
+obstruction to a proposed geometric model, rather than a full computation
+of the Cuntz semigroup or its covering dimension.
+\end{abstract}
+
+
+
+\section{The system and the result}
+
+Consider the cube systems of Toms~\hyperref[ref:Toms]{[Toms]}, Section~3,
+with the following precise multiplicity convention.  For positive integers
+$n_i$, $i\geq2$, put
+\[
+ C_1=Q_1=1,\qquad
+ C_i=\prod_{h=2}^i n_h,\qquad
+ Q_i=\prod_{h=2}^i(n_h+h),\qquad r_i=4Q_i,
+\]
+and set
+\[
+ X_i=[0,1]^{6C_i},\qquad A_i=M_{r_i}(C(X_i)).
+\]
+Under $X_i=X_{i-1}^{n_i}$, the unital map
+$\phi_{i-1,i}:A_{i-1}\to A_i$ is diagonal with the $n_i$ independent
+coordinate projections, each once, and $i$ point evaluations.  Assume the
+evaluation points make the limit $A=\varinjlim A_i$ simple and that
+\begin{equation}\hypertarget{eq:theta}{}\label{eq:theta}
+ \theta:=\lim_i C_i/Q_i>0.
+\end{equation}
+These requirements are compatible.  The conclusions below apply to every
+system satisfying them, without a special choice of evaluation points.
+
+For a positive matrix field $d$ over a space $X$, write
+\[
+ X_k(d)=\{x\in X:\rank d(x)=k\}.
+\]
+The restriction of the range of $d$ to $X_k(d)$ is a continuous rank-$k$
+vector bundle, even when that stratum is not closed.  Indeed, near any
+point of the stratum the positive eigenvalues are bounded away from zero;
+constant rank then gives local continuity of the support projection.
+All assertions of bundle triviality below refer to this ordinary bundle
+over the stratum with its subspace topology.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+For every fixed stage $i$, there are positive contractions $a,b\in A_i$
+with the following properties.  At every stage $j\geq i$, the fields
+$a_j=\phi_{i,j}(a)$ and $b_j=\phi_{i,j}(b)$ have identical pointwise
+eigenvalue multisets, including multiplicities.  On each of their common
+exact-rank strata, both range bundles are trivial.  Nevertheless,
+\begin{equation}\hypertarget{eq:main}{}\label{eq:main}
+ [\phi_{i,\infty}(b)]\not\leq[\phi_{i,\infty}(a)]
+ \quad\text{in }\Cu(A).
+\end{equation}
+There is a single $\epsilon>0$ such that
+\begin{equation}\hypertarget{eq:all-stages}{}\label{eq:all-stages}
+ (b_j-\epsilon)_+\not\precsim a_j
+ \qquad\text{for every }j\geq i.
+\end{equation}
+In particular, the limit elements have equal spectral distributions at
+every tracial state, but different Cuntz classes.
+\end{theorem}
+
+The finite-space precedent is Robert--Tikuisis
+\hyperref[ref:RT]{[RT]}, Example~6.2 and Proposition~6.3, based on
+Dupr\'e's clutching construction.  It exhibits rank-one and rank-two
+modules over $S^4$ whose constant-rank restrictions are trivial but whose
+gluing is nontrivial.  Compatible rank-ordered families in
+\hyperref[ref:RT]{[RT]}, Proposition~2.3, retain that information.
+Theorem~4.4, Corollary~5.4 and Proposition~5.7 of that paper eliminate the
+compatibility problem under low-dimensional or large-rank-gap hypotheses.
+Here the new assertion is persistence through the specified simple
+independent-coordinate limits, including triviality of the restrictions
+at every later stage.  Cano--Toms~\hyperref[ref:CT]{[CT]}, Theorem~2,
+already establishes a spectral-data obstruction in these cube systems;
+the extra point here is the simultaneous failure of the rank-stratum
+bundle information to distinguish the classes.
+
+\section{A positive field carrying the clutching}
+
+Let $Y=S^4=\mathbb H P^1$, and let $E$ be its tautological quaternionic
+line bundle, considered as a complex rank-two bundle.  It is a subbundle
+of $Y\times\C^4$; let $P_E\in M_4(C(Y))$ denote its orthogonal
+projection.  Its Chern classes satisfy
+\begin{equation}\hypertarget{eq:Hopf}{}\label{eq:Hopf}
+ c_1(E)=0,\qquad c_2(E)=u,
+\end{equation}
+where $u$ generates $H^4(S^4;\Z)$.  One direct verification of the second
+claim uses the sphere bundle $S^7\to S^4$.  Its Gysin sequence makes the
+Euler class of the underlying real rank-four bundle a generator, and the
+top Chern class equals that Euler class with the complex orientation.
+The sign of $u$ is immaterial.  We use the usual Whitney product and
+rank-vanishing properties of Chern classes; see
+\hyperref[ref:Hatcher]{[Hatcher]}, Chapter~3.
+
+Let $t:Y\to[-1,1]$ be the height coordinate, and let $N$ be the north
+pole.  The bundle $E$ is trivial over $Y\setminus\{N\}\cong\mathbb R^4$.
+Choose a continuous unit section there, and write $e$ for its rank-one
+projection, so $e\leq P_E$.  Choose a continuous function $f:Y\to[0,1]$
+depending only on height, with
+\[
+ f=0\text{ for }t\leq0,\qquad
+ f>0\text{ for }t>0,\qquad
+ f=1\text{ for }t\geq1/2.
+\]
+Define
+\begin{equation}\hypertarget{eq:aY}{}\label{eq:aY}
+ a_Y=e+f(P_E-e)\quad\text{on }Y\setminus\{N\},
+ \qquad a_Y=P_E\quad\text{near }N,
+\end{equation}
+and put
+\begin{equation}\hypertarget{eq:bY}{}\label{eq:bY}
+ b_Y=\operatorname{diag}(1,f,0,0).
+\end{equation}
+The two definitions in~\eqref{eq:aY} agree on their overlap, so $a_Y$ is
+continuous.  Both fields have eigenvalues $1,f,0,0$.  Write
+$H_-:=\{t\leq0\}$ and $H_+:=\{t>0\}$.  On $H_-$ their ranks are one;
+the range of $a_Y$ is the trivial line chosen above.  On $H_+$ their ranks
+are two, and the range of $a_Y$ is $E|_{H_+}$, which is trivial because
+$H_+$ is contractible.  The corresponding bundles for $b_Y$ are trivial
+as well.
+
+The equality $f=1$ near $N$ matters: the two positive eigenvalues merge
+there.  Thus the construction does not produce a global eigenline in
+$E$, which would contradict~\eqref{eq:Hopf}.
+
+Embed a small round copy of $Y$ in the interior of $X_i$, using five
+coordinate directions.  Its normal bundle is trivial, consisting of the
+radial line in those directions and the remaining coordinate directions.
+There is therefore a tubular neighborhood
+\[
+ U\cong Y\times B^{6C_i-4}_\rho
+\]
+with retraction $\pi:U\to Y$.  Choose $h:U\to[0,1]$ depending only on
+the normal coordinate, equal to one near the zero section and positive
+exactly on
+\[
+ U_0\cong Y\times B^{6C_i-4}_{\rho/2}.
+\]
+Choose $h$ to vanish outside a compact subset of $U$.  In the fixed
+$M_4$ corner of $A_i$, define
+\begin{equation}\hypertarget{eq:tube}{}\label{eq:tube}
+ a(x)=h(x)a_Y(\pi(x)),\qquad
+ b(x)=h(x)b_Y(\pi(x))\quad(x\in U),
+\end{equation}
+and set both fields to zero off $U$.  These are continuous positive
+contractions, with possible nonzero eigenvalues $h$ and $hf$.
+
+Their rank-one stratum is
+$H_-\times B^{6C_i-4}_{\rho/2}$, and their rank-two stratum is
+$H_+\times B^{6C_i-4}_{\rho/2}$.  The preceding trivializations pull back
+to these strata.  The range bundle on the rank-zero stratum is zero.
+This proves the required properties at the initial stage.
+
+\section{Triviality after diagonal propagation}
+
+\begin{lemma}\hypertarget{lem:strata}{}\label{lem:strata}
+Suppose $d_1,\ldots,d_m$ are positive finite-matrix fields over a space
+$X$, and the range bundle of each $d_l$ is trivial on each of its
+exact-rank strata.  The block diagonal sum $d_1\oplus\cdots\oplus d_m$
+has the same property.  The property is also preserved by continuous
+pullback.
+\end{lemma}
+
+\begin{proof}
+On a fixed total-rank stratum
+\[
+ S_r=\bigl\{x:\textstyle\sum_l\rank d_l(x)=r\bigr\},
+\]
+each summand rank is lower semicontinuous.  It is upper semicontinuous
+there as well, since
+\[
+ \rank d_l=r-\sum_{v\ne l}\rank d_v\quad\text{on }S_r.
+\]
+Thus every summand rank is a continuous integer-valued function on
+$S_r$.  The finitely many subsets defined by a fixed rank vector are
+clopen in $S_r$.  On each such subset the range bundle is a direct sum
+of trivial bundles, hence is trivial of rank $r$.  The trivializations
+assemble across these clopen subsets.  For pullback, simply pull back
+the trivialization from the appropriate original rank stratum.
+\end{proof}
+
+Every summand in a connecting map is a pullback, including a constant
+pullback for a point evaluation.  Lemma~\ref{lem:strata} shows that all
+range bundles of $a_j$ and $b_j$ on their exact-rank strata are trivial,
+for every $j\geq i$.  Their eigenvalue multisets remain identical under
+the same maps, so these strata coincide as sets.  This verifies the
+all-stage assertion in Theorem~\ref{thm:main}; no compatibility of the
+trivializations across different strata is asserted.
+
+\section{Uniform control of the point blocks}
+
+For $j\geq i$, use the notation
+\[
+ c_{i,j}=C_j/C_i,\qquad M_{i,j}=Q_j/Q_i,\qquad
+ \eta_{i,j}=c_{i,j}/M_{i,j},\qquad
+ \eta_i=\lim_j\eta_{i,j}=\theta Q_i/C_i>0.
+\]
+Exactly $c_{i,j}$ of the $M_{i,j}$ diagonal eigenvalue maps are
+independent coordinate maps, and every remaining map is constant.
+The space $X_j$ is $X_i^{c_{i,j}}$.
+
+Let $\nu_{i,j}$ be the finite measure on $X_i$ assigning mass
+$M_{i,j}^{-1}$ to each constant eigenvalue map, with multiplicity.
+Its total mass is $1-\eta_{i,j}$.  These measures increase with $j$:
+every old constant path is repeated by the full next multiplicity,
+and new constant paths add positive mass.  Consequently there is a
+finite measure $\nu_i$ with
+\begin{equation}\hypertarget{eq:measure}{}\label{eq:measure}
+ \nu_{i,j}\leq\nu_i,\qquad
+ \|\nu_i-\nu_{i,j}\|=\eta_{i,j}-\eta_i\longrightarrow0.
+\end{equation}
+This total-variation statement also justifies integration of the bounded
+Borel rank functions used below.
+
+For $\epsilon>0$, put
+\[
+ \ell_\epsilon(x)=\rank a(x)-\rank((b(x)-\epsilon)_+).
+\]
+Because $a$ and $b$ have identical eigenvalues, $\ell_\epsilon$ counts
+their positive eigenvalues in $(0,\epsilon]$.  In particular,
+$0\leq\ell_\epsilon\leq2$, and $\ell_\epsilon\downarrow0$ pointwise
+as $\epsilon\downarrow0$.  Dominated convergence gives a single
+$0<\epsilon<1/2$ satisfying
+\begin{equation}\hypertarget{eq:cutoff}{}\label{eq:cutoff}
+ \int\ell_\epsilon\,d\nu_i<\eta_i.
+\end{equation}
+
+Let $B_j$ be the total rank of the constant blocks of $a_j$, and let
+$B'_j$ be the total rank of the constant blocks of
+$(b_j-\epsilon)_+$.  Equations~\eqref{eq:measure}--\eqref{eq:cutoff}
+give
+\[
+ \frac{B_j-B'_j}{M_{i,j}}
+ =\int\ell_\epsilon\,d\nu_{i,j}
+ \leq\int\ell_\epsilon\,d\nu_i
+ <\eta_i\leq\eta_{i,j}.
+\]
+Thus the same cutoff satisfies
+\begin{equation}\hypertarget{eq:loss}{}\label{eq:loss}
+ B_j-B'_j<c_{i,j}\qquad(j\geq i).
+\end{equation}
+The uniformity in $j$ is essential for passing to the limit.
+
+\section{The persistent Chern obstruction}
+
+Fix $j\geq i$, abbreviate $c=c_{i,j}$, and restrict the positive fields
+to the product core
+\[
+ Y^c\subset X_i^c=X_j.
+\]
+In each coordinate block of $b_j$, the first eigenvalue is one on this
+core.  Since $\epsilon<1$, the restricted field $(b_j-\epsilon)_+$
+contains, in Cuntz order, a trivial projection of rank $c+B'_j$.
+The coordinate contribution uses the fixed first basis line in every
+block.  The point contribution uses the support projections of finitely
+many constant matrices; their positive eigenvalues have a positive
+minimum.
+
+The support of $a_j$ on the core is contained in the continuous
+projection whose bundle is
+\begin{equation}\hypertarget{eq:ambient-bundle}{}\label{eq:ambient-bundle}
+ P_j=\bigoplus_{v=1}^{c}\pi_v^*E\ \oplus\triv^{B_j}.
+\end{equation}
+This uses $a_Y\leq P_E$, so it does not assume that the variable-rank
+support of $a_j$ itself is a bundle.  By~\eqref{eq:Hopf} and the
+integral K\"unneth formula,
+\begin{equation}\hypertarget{eq:chern}{}\label{eq:chern}
+ c(P_j)=\prod_{v=1}^{c}(1+u_v),\qquad
+ c_{2c}(P_j)=\prod_{v=1}^{c}u_v\ne0,
+ \qquad u_v=\pi_v^*u.
+\end{equation}
+
+Suppose $(b_j-\epsilon)_+\precsim a_j$.  Restriction to $Y^c$,
+followed by comparison into~\eqref{eq:ambient-bundle}, would embed
+$\triv^{c+B'_j}$ into $P_j$.  The orthogonal complement $F_j$ would
+therefore have
+\[
+ \rank F_j=c+B_j-B'_j,
+ \qquad c(F_j)=c(P_j).
+\]
+The nonzero class $c_{2c}(F_j)$ forces $\rank F_j\geq2c$.  Equivalently,
+$B_j-B'_j\geq c$, contradicting~\eqref{eq:loss}.  This proves
+\eqref{eq:all-stages}.
+
+To finish Theorem~\ref{thm:main}, suppose
+$\phi_{i,\infty}(b)\precsim\phi_{i,\infty}(a)$.  Finite-stage cutoff
+lifting in an injective C*-inductive limit gives a stage $j\geq i$ at
+which
+\[
+ \phi_{i,j}((b-\epsilon)_+)\precsim\phi_{i,j}(a).
+\]
+For clarity, this familiar consequence of inductive-limit continuity
+can also be obtained by approximating one Cuntz-comparison witness in
+the dense union of the stages and applying the norm-cutoff comparison
+lemma; see \hyperref[ref:CEI]{[CEI]} for the general continuity theorem.
+Functional calculus identifies the left-hand side with
+$(b_j-\epsilon)_+$, contradicting~\eqref{eq:all-stages}.
+
+Finally, for every continuous $F:[0,1]\to\C$, the pointwise normalized
+matrix traces of $F(a_j)$ and $F(b_j)$ agree.  Integrating against stage
+traces and restricting limit traces shows
+\[
+ \tau(F(\phi_{i,\infty}(a)))
+ =\tau(F(\phi_{i,\infty}(b)))\qquad(\tau\in T(A)).
+\]
+This proves the spectral-distribution assertion.
+
+\section{What the obstruction requires of a model}
+
+The theorem distinguishes two sorts of geometric information.  The
+exact-rank sets, their ranks, and the isomorphism class of the range
+bundle on each set agree for the two fields at every stage.  Their
+compatible embeddings across strata do not agree.  The latter
+information is retained by rank-ordered families, and the Chern
+calculation shows that it survives the point evaluations and the
+independent-coordinate amplification in the simple limit.
+
+Thus replacing each finite-stage class by its separate constant-rank
+bundle restrictions cannot produce a faithful model for this limit,
+even if those restrictions are recorded after every connecting map.
+An accurate computation must retain the compatibility data or replace
+them by an invariant that detects this example.  The result does not
+provide a complete criterion for that compatibility problem, a full
+description of $\Cu(A)$, or a value for its covering dimension.
+
+\clearpage
+\section*{References}
+
+\noindent\textbf{[CEI]}\hypertarget{ref:CEI}{}\label{ref:CEI}
+K.~T.~Coward, G.~A.~Elliott and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J.~Reine Angew.~Math. \textbf{623} (2008), 161--193.
+\url{https://arxiv.org/abs/0705.0341}.
+
+\medskip\noindent\textbf{[CT]}\hypertarget{ref:CT}{}\label{ref:CT}
+A.~Cano and A.~S.~Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint (2026), Theorem~2.
+\url{https://arxiv.org/abs/2610.38142}.
+
+\medskip\noindent\textbf{[Hatcher]}\hypertarget{ref:Hatcher}{}\label{ref:Hatcher}
+A.~Hatcher, \emph{Vector Bundles and K-Theory},
+version~2.2 (2017), Chapter~3.
+\url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}.
+
+\medskip\noindent\textbf{[RT]}\hypertarget{ref:RT}{}\label{ref:RT}
+L.~Robert and A.~Tikuisis,
+\emph{Hilbert C*-modules over a commutative C*-algebra},
+Proc.~London Math.~Soc. (3) \textbf{102} (2011), 229--256.
+\href{https://doi.org/10.1112/plms/pdq017}{doi:10.1112/plms/pdq017}.
+\url{https://arxiv.org/abs/0910.2967}.
+The theorem numbering used above is that of arXiv version~4.
+
+\medskip\noindent\textbf{[Toms]}\hypertarget{ref:Toms}{}\label{ref:Toms}
+A.~S.~Toms, \emph{On the classification problem for nuclear
+C*-algebras}, Ann.~of Math. (2) \textbf{167} (2008), 1029--1044,
+Section~3.  \href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

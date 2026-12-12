@@ -1,0 +1,462 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Topological comparison costs and their realization in one simple AH algebra}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Finite angular and Stiefel obstructions produce exact integer costs for ordinary Cuntz comparison, including after common free stabilization. Distinct chromatic heights at one prime can share spare columns, while repeated copies at one height retain additive lower bounds. One fixed unital AH algebra realizes every finite nonnegative monotone sublinear asymptotic cost with its compact unit. A diagonal construction transfers these exact costs to one fixed simple unital nuclear stably finite AH algebra and one automorphism, including the Euclidean two-variable profile.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+Rank comparison alone does not measure the number of free columns required to embed a varying range bundle. The construction in this paper turns topological obstruction classes into exact numerical comparison costs. Both directions of comparison are treated, and the lower bounds survive common finite free stabilization. The objective is an exact range theorem for these costs on one fixed algebra, with a genuine compact unit as the measuring class.
+
+The finite topological input is developed in the first sections and in the companion geometric-comparison notes. The realization argument then separates local obstructions on norm-null islands. Supporting linear forms encode an arbitrary monotone sublinear function, and factorial matrix dimensions turn them into integral column counts. The simple-limit step retains one half of the live coordinate mass and controls all evaluated spectral tails by a summable estimate. This last estimate is what preserves the endpoint when the required cost is an integer. The simple model constructed here is specified in the proof; it is not identified with Toms' original example.
+
+\section{Comparison costs and the range statement}\hypertarget{comparison-costs-and-the-range-statement}{}\label{comparison-costs-and-the-range-statement}
+
+For positive fields \(a_i,b_i\), independent translates, and \(n_i\) copies of each type, write \(a(n),b(n)\) for the orthogonal sums. The directed integer cost relative to the unit of \(S\) is \[
+c_{a,b}(n)=\inf\{s\in\mathbb N_0:[a(n)]\leq[b(n)]+s[1_S]\},
+\] with value infinity if there is no such integer. The constructions below have the same cost in both directions. Common stabilization adds the same finite multiple of \([1_S]\) to both sides.
+
+\begin{theorem}[One simple algebra with every sublinear profile]
+There exist one simple separable unital nuclear stably finite AH algebra \(S\) and one automorphism \(\sigma\) such that, for every finite \(d\) and finite nonnegative monotone sublinear \(F:\mathbb R_+^d\to\mathbb R_+\), there are \(d\) equal-spectrum pairs in a common finite matrix amplification with
+\[
+c_{a,b}(n)=c_{b,a}(n)=\lceil F(n)\rceil.
+\]
+The formula holds at arbitrary distinct integer translates and after every common finite free stabilization.
+\end{theorem}
+
+Supporting forms select positive linear weights. Cuntz comparison is then proved by finite cutoff witnesses and topological lower bounds; it is not inferred formally from a supremum of numerical inequalities. The angular one-column input and coherent face comparison are retained in the geometric-comparison supplement, including the generalized Euler and chromatic arguments cited below.
+
+The companion \href{../../supplements/chromatic-comparison/main.pdf}{Chromatic comparison note} contains the later overlapping-height and higher-order argument (\href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-higher-order-comparison-in-toms-algebra-from-overlapping-chromatic-heights}{\emph{Higher-order comparison in Toms’ algebra from overlapping chromatic heights}}) and the finite bounded-height, connective-window, genus-adjusted algorithm (\href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-finite-decision-of-maximal-stationary-comparison-via-bounded-chromatic-tests}{\emph{Finite decision of maximal stationary comparison via bounded chromatic tests}}). Its full proof and dependency table supply the comparison interface without being duplicated here.
+
+\section{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}\hypertarget{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{}\label{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}
+
+On a suspension X=ΣZ of a finite connected CW complex, write X as the union of its closed southern and northern cones with common base Z. A continuous n-frame φ in ℂʳ over Z defines Eφ using pairs of vector-valued sections of the two trivial bundles of ranks n and r whose restrictions satisfy v₊=φ v₋. Define Eψ similarly for an N-frame in ℂᴿ. All modules and comparisons are over C(X). A free column means one copy of C(X). \href{../../supplements/dynamics-comparison-geometry/main.pdf\#nameddest=result-exact-stable-real-obstructions-and-a-five-row-comparison-on-unsplit-mod-two-moore-products}{\emph{Exact stable real obstructions and a five-row comparison on unsplit mod-two Moore products}} \href{https://doi.org/10.1112/plms/pdq017}{Robert and Tikuisis}
+
+Let J(m)=U/U(m) with stabilization obtained by adding a persistent identity column. The finite Stiefel manifold Vₙ(ℂʳ)=U(r)/U(r−n) maps to J(r−n); write uφ for its class in {[}Z,J(r−n){]}. For an integer signed target budget s, compare Eφ⊕1ˡ with Eψ⊕1ˡ⁺ˢ for some l≥max(0,−s). Put k=R+s−n.~This comparison holds exactly when n≤N+s, r≤R+s, and the images of uφ and uψ coincide in {[}Z,J(k){]}. The maps into J(k) enlarge the complementary subspace through U(r−n)⊂U(k) and U(R−N)⊂U(k). The same criterion governs actual Hilbert-module isometric embedding and Cuntz comparison of any one fixed strictly buffered cut described below. No trivialization of either orthogonal complement is assumed.
+
+At a fixed legal l the exact test uses Vₙ₊ₗ(ℂᴿ⁺ˢ⁺ˡ). The two maps are the persistent restrictions of any constant full northern source-to-target isometry, and of any constant southern low-to-low isometry followed by the target seam frame. All choices give homotopic maps because a complex Stiefel manifold is connected. After adding identity columns these restrictions represent precisely the indicated maps to J(k): the first adds unused target coordinates, while the second forgets unused target persistent columns. Permutations of the columns and corresponding ambient coordinates change the identifications only by homotopy. Since U(d)→U is 2d-connected, U(d)/U(k)→J(k) is 2d-connected. Compactness and finite dimension yield the stated stabilization. If dim Z\textless2(R+s+l), the test at this particular l already uses J(k).
+
+For sufficiency, choose a homotopy between the two persistent frame maps in that finite target. Start with the constant northern full isometry on a contracted inner northern disk. Along a collar reaching the seam, use the frame homotopy to transport that full isometry by ambient target unitaries. For two close frames v and w the polar unitary of wv∗+(1−ww∗)(1−vv∗) carries v to w. Uniform subdivision in the path parameter and successive products give the continuous transport over all of Z. The seam equation now holds for every persistent vector, and the northern and southern section maps define a length-preserving C(X)-linear map. This argument also works relative to subspaces where the frame homotopy is held fixed.
+
+For necessity use the canonical positive compact endomorphism that is I on the low cone and, on a northern collar in its full trivialization, is Pφ(z)+h(t)(1−Pφ(z)), where h rises continuously from 0 at the equator to 1 before the inner disk and Pφ=φφ∗. Past that collar it is I. Use I on free summands. If any one cut by 0\textless ε\textless1 is Cuntz below the uncut target, take ε\textless ε′\textless1. The CEI module characterization gives an isometric copy of the further cut module inside the target. On a closed upper disk on which h\textgreater ε′, the map is between full trivial bundles, hence its full isometry on the bounding latitude is nullhomotopic as a map into that Stiefel space. On the south it likewise defines a low-to-low isometry over a cone. Across the collar the persistent source columns give continuous, orthonormal frames in the northern target coordinates, reaching the southern image at the seam. This yields exactly the finite-stage frame homotopy required above. Point evaluations impose both rank inequalities. Conversely the whole-module embedding compares every compactly contained source cut. \href{https://doi.org/10.1515/CRELLE.2008.075}{Coward, Elliott and Ivanescu}
+
+Take an odd prime p, let q=4p−2, choose r=2p and n=r−2, and take Z=Sᵠ. There is an order-p class δ∈πq J(2) whose image in πq J(k) has order p for 2≤k≤p and vanishes for k≥p+1. Thus two modules with exactly the same ranks n,r on S⁴ᵖ⁻¹ have minimum additional target columns p−1 in both comparison directions. It persists after common free stabilization, and every fixed ε-cut with 0\textless ε\textless1 detects the same threshold. At r=2p the finite-range estimate already applies with l=0 for every nonnegative budget.
+
+For the construction, Toda's α=α₁(3)∘α₁(2p) generates the p-primary summand of π₄ₚ₋₃ S³, of order p.~Indeed the low-stem formula of Toda XIII at i=n=2 gives exactly this composite; p=3 is included. Choose integral p-primary representatives, identifying p-local homotopy in these finite torsion sphere groups with the p-primary summand. Identify SU(2)=S³ and use its standard inclusion in U(2). From U(2)→U→J(2), Bott periodicity gives πq U=0 and πq₋₁ U=ℤ. The boundary is injective and identifies the unique lift of α with an order-p class δ. In particular the frame cannot be completed even to a stable unitary-valued clutch map. \href{https://doi.org/10.4310/HHA.2009.v11.n1.a4}{Kishimoto, Theorem 2.1(1,3), recalling Toda XIII}
+
+The p-local product decomposition SU(p)≃S³×S⁵×⋯×S²ᵖ⁻¹ gives the standard bottom SU(2)→SU(p) a p-local left inverse. Projection onto the first sphere has p-local unit degree on that bottom inclusion, since SU(2)→SU(p) is an isomorphism on π₃; compose with the inverse degree equivalence. Hence α survives in all U(k) for k≤p and k≥2. At k=p+1 the first factor α₁(3):S²ᵖ→SU(2) has zero composite into U(p+1), since π₂ₚ U(p+1)=π₂ₚ U=0. Naturality of the injective boundary in degree q proves the asserted exact death of δ. Choose a finite (r−2)-frame carrying it using 2r\textgreater q and compare with the constant frame. The reduced complex K⁰ of S⁴ᵖ⁻¹ vanishes, so no reduced stable bundle charge on the base records these costs. Rationalizing the frame also kills δ. \cite{Serre}; see also \cite[Introduction, equation~(1.1) and the type table]{input4}
+
+For w positive identical copies on a single angular coordinate, the stabilized block frame represents w times the image of δ in πq J(2w). Indeed block sum on the product of w Stiefel manifolds induces a group homomorphism on πq. Restricting to any single factor gives the same inclusion after conjugating by coordinate permutations, each path-connected to the identity. After s target columns this is w times the image at 2w+s. Consequently the exact cost is max(0,p+1−2w) in both directions. Below the death threshold one has w\textless p, so multiplication by w cannot annul the order-p class. This computes unbounded multiplicities individually; the repeat count is on one site.
+
+More generally every prescribed positive integer b occurs as an exact one-site cost. Choose an odd prime p with p−1≥b and start at complementary rank m=p+1−b. The image of δ in J(m) dies for the first time at m+b and is still representable at ambient rank 2p. Both actions on the row coordinates, increasing the scalar rank and amplifying the same physical clutch, therefore have explicit and different effects. The calculation concerns hemispherical Hilbert modules and their ordinary Cu comparisons. Determining a Toms or Villadsen limit from it requires the subsequent diagonal branch comparisons.
+
+\section{Different primes share arbitrarily large Stiefel costs, and two equal-prime sites share by an odd stable product}\hypertarget{result-different-primes-share-arbitrarily-large-stiefel-costs-and-two-equal-prime-sites-share-by-an-odd-sta}{}\label{result-different-primes-share-arbitrarily-large-stiefel-costs-and-two-equal-prime-sites-share-by-an-odd-sta}
+
+Fix finitely many angular sites indexed by i. Choose odd primes pᵢ and initial complements 2≤mᵢ≤pᵢ. On the (4pᵢ−1)-sphere take the pair of hemispherical modules in Section \ref{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres} with upper rank 2pᵢ and lower rank 2pᵢ−mᵢ. Pull each pair back to its coordinate in the product, take wᵢ≥1 copies at that coordinate, and form direct sums on both sides. Its individual cost in either direction is cᵢ=max(0,pᵢ+1−wᵢmᵢ). Swapping the source and target on any subset of sites is allowed. For pairwise distinct primes the exact total number of extra target columns is maxᵢ cᵢ. For two sites the same exact formula holds even when their primes agree. The equalities hold with or without adding arbitrary common free columns. \hyperref[result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres]{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}
+
+Fix one site, write p,m,q=4p−2 and K=p+1. Write δₘ for the Section \ref{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres} order-p class in πq J(m) with J(m)=U/U(m). The fibre F of J(m)→J(K) is U(K)/U(m). Since δₘ dies in J(K), lift it to πq F. This is finite, as follows from the homotopy sequence U(m)→U(K)→F: the positive even-degree rational homotopy of U(K) is zero and q−1\textgreater2m−1 is above all the rational generators of U(m). These compact Lie groups and their Stiefel quotient have finitely generated homotopy in this range. Take the p-primary component of any lift; its image is still δₘ. If this component has order pᵉ, extend a representative over the Moore space M=Sᵠ∪ₚᵉDᵠ⁺¹. We obtain M→F→J(m) whose restriction to Sᵠ is δₘ and whose composite to J(K) is identically constant. The model factors through actual finite frames in U(K)/U(m); add constant identity columns to achieve ambient dimension 2p.
+
+A block of w copies of this frame, after adding s target columns, gives w times its image in {[}M,J(wm+s){]}. M is a double suspension, so its based maps into every pointed target form a natural abelian group. The product of w frame maps represents the sum of the w coordinate inclusions in the group of maps into the Cartesian product. Postcomposition with block sum and stabilization is a homomorphism, and each of those inclusions agrees, up to fixed coordinate permutations and stabilization, with the same canonical map J(m)→J(wm+s). At wm+s≥K this class vanishes on the entire Moore space. Below K its restriction to the bottom sphere retains order p after multiplying by w, since w\textless p.~Thus the Moore extension has exactly the same bilateral comparison cost as its sphere restriction. The one-site proof by frame transport can be chosen relative to the basepoint and in the original finite ranks, as dim M=4p−1\textless4p.
+
+For distinct primes apply the meridian construction to the suspended Moore equators. In the angular product let K′ be the union of subspaces where only a single prime can leave its meridian. The inclusion of its intersection in each closed product of cones and equators into that face is a homotopy equivalence: cone factors can be contracted to their meridian basepoints, and mixed smash products of the remaining simply connected prime-primary equators have zero reduced integral homology by Künneth, hence are contractible. Gluing the inclusions on the boundaries and applying the cofibration homotopy extension property produces a deformation into K′ preserving closed faces. On K′ use the appropriate based one-site frame comparison in its own target rows plus a common pool of maxᵢ cᵢ columns. The frames agree exactly on mutual meridians. Pull them back along the face-preserving deformation, correcting each source and target seam by the path of short polar unitaries from Section \ref{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}. Thus an actual module embedding exists on the Moore product and on its bottom sphere product. Fixing all other sites at their upper poles leaves only common finite free summands; Section \ref{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres} supplies the matching lower bound. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-mixed-prime-interface-costs-share-the-same-free-ranks-in-toms-algebra}{\emph{Mixed-prime interface costs share the same free ranks in Toms’ algebra}} \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-nonliftable-order-two-clutch-shares-one-spare-across-two-independent-sites}{\emph{A nonliftable order-two clutch shares one spare across two independent sites}}
+
+For two sites of any odd primes there is a second upper proof. For each p choose δ₀∈π₂ₚ₊₁ J(2) with boundary α₁(3)∈π₂ₚ U(2); the latter is in the boundary image since π₂ₚ U=0. Its image in J(p+1) is null because J(p+1) is (2p+2)-connected. Let aₚ=α₁(2p):S⁴ᵖ⁻³→S²ᵖ. Boundary naturality gives δ₀∘Σaₚ=δ∈π₄ₚ₋₂ J(2), since the boundary in this latter degree is injective. Enlarge complement to m and take w copies. The universal sphere frame δ₀ on S²ᵖ⁺¹ admits the desired comparison at wm+s≥p+1, by the block-sum argument on a suspension source. The resulting clutch on S⁴ᵖ⁻² agrees up to based finite-frame homotopy with the original Section \ref{result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres} frame. Such a change induces actual module isomorphism by seam transport.
+
+The stable degree of aₚ is 2p−3, which is odd. For p≠p′ the stable smash aₚ∧aₚ′ vanishes, since its order divides both primes. For equal primes graded commutativity gives 2aₚ²=0, while p aₚ²=0. Freudenthal already identifies the unstable smash with its stable class here: its source has dimension 4p+4p′−6 and its target dimension 2p+2p′. Thus aₚ∧aₚ′ is null as an actual map. This is the step that allows two sites of the same odd prime to share a pool of arbitrarily large size.
+
+Write fᵢ=Σaₚᵢ and let jᵢ be the inclusions of their target spheres into the wedge. The map j₁f₁∨j₂f₂ extends over the product of the two source spheres: the image of the single attaching Whitehead product equals {[}j₁,j₂{]}∘Σ(aₚ₁∧aₚ₂) and vanishes. Its product projection can be made homotopic relative to the wedge to f₁×f₂. The ambiguity is the top-cell homotopy group of the product target, onto which the corresponding homotopy group of the target wedge surjects by taking the sum of the two inclusions. Use this choice on the double equator. On each other closed face some cone contracts onto its meridian, so the union where only one coordinate leaves its meridian is homotopy equivalent to the entire face. Facewise homotopy extension and the based polar transport of \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-nonliftable-order-two-clutch-shares-one-spare-across-two-independent-sites}{\emph{A nonliftable order-two clutch shares one spare across two independent sites}} give an embedding using only the larger of the two costs. Freezing the other site proves optimality. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-nonliftable-order-two-clutch-shares-one-spare-across-two-independent-sites}{\emph{A nonliftable order-two clutch shares one spare across two independent sites}}
+
+Each angular upper construction uses only the site's own target rows and the common spare pool. For common tapers one pulls back the comparison. With separate radial tapers the cutoff argument of \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-exact-unequal-rank-comparison-on-independently-tapered-moore-interfaces}{\emph{Exact unequal-rank comparison on independently tapered Moore interfaces}} applies in ordinary Cu. Contract outer radial cone sectors when a site is inactive; on each retained band above ε/2 the angular coordinates and seam gauges are continuous over all other cones. Insert the comparison on the ε-cut and extend its image by zero where that source vanishes. For the two-site construction the only nontrivial angular face on the retained double band is the double equator, treated by the relative extension above. For the mixed-prime construction all retained angular faces satisfy the Moore reduction. Freezing every other site at a positive full pole gives the same buffered lower tests. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-exact-unequal-rank-comparison-on-independently-tapered-moore-interfaces}{\emph{Exact unequal-rank comparison on independently tapered Moore interfaces}}
+
+For N independent identical odd-prime sites of the same weight, pairing bounds the cost above by ⌈N/2⌉c and freezing bounds it below by c.~The two formulas coincide for N=1,2. For a list of distinct primes the upper cost can stay fixed while its number of sites is arbitrarily large, even with the same prescribed positive cost b at every site by choosing mᵢ=pᵢ+1−b. Thus adding the individual torsion costs can overestimate ordinary Cu comparison by an arbitrarily large factor on odd-sphere products. These are concrete finite-head tests for the structural questions and do not determine the same-prime many-site asymptotic comparison constant.
+
+\section{Exact ordinary comparison costs at distinct chromatic heights of a single prime}\hypertarget{result-exact-ordinary-comparison-costs-at-distinct-chromatic-heights-of-a-single-prime}{}\label{result-exact-ordinary-comparison-costs-at-distinct-chromatic-heights-of-a-single-prime}
+
+Fix a prime p and any finite list of distinct chromatic heights at least two. There are finite suspended angular spaces Xᵢ and one-column frames fᵢ:Xᵢ→S²ᵏ⁻¹ such that nᵢ independent copies of type i require exactly maxᵢ nᵢ free target columns in either direction of ordinary Cuntz comparison. This includes arbitrary common stabilization. One type repeated alone requires all its columns. Every fᵢ induces the zero map on reduced ordinary integral cohomology and on reduced complex topological K-theory. All maps and comparisons are integral. The distinct obstructions arise at different Morava heights of the same prime. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-smash-nilpotence-criterion-for-maximal-stationary-ordinary-comparison-cost}{\emph{A smash-nilpotence criterion for maximal stationary ordinary comparison cost}} · \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-coherent-compression-of-p1-nonlinear-sites-and-arbitrarily-small-asymptotic-cost}{\emph{Coherent compression of p−1 nonlinear sites and arbitrarily small asymptotic cost}} · \hyperref[result-different-primes-share-arbitrarily-large-stiefel-costs-and-two-equal-prime-sites-share-by-an-odd-sta]{Different primes share arbitrarily large Stiefel costs, and two equal-prime sites share by an odd stable product}.
+
+\subsection{Periodic maps at one prime}\hypertarget{periodic-maps-at-one-prime}{}\label{periodic-maps-at-one-prime}
+
+For height h choose a nonzero finite p-primary type-h spectrum \(F_{h}\) with a periodic self-map \(v_{h}\):Σᵈʰ\(F_{h}\)→\(F_{h}\). Such finite spectra can be obtained inductively by taking a Moore spectrum and cofibers of periodic self-maps. Hopkins--Smith periodicity makes \(v_{h}\) an isomorphism in K(h)-homology and nilpotent in K(j)-homology for j≠h. Here K(j) denotes Morava K-theory at p.~Put \(T_{h}\)=\(DF_{h}\)∧\(F_{h}\), using its Spanier--Whitehead dual. Evaluation \(T_{h}\)→S⁰ induces the graded field pairing K(h)\ensuremath{_{∗}}(\(DF_{h}\))⊗K(h)\ensuremath{_{∗}}(\(F_{h}\))→K(h)\ensuremath{_{∗}}. It is nonzero. Precomposition on the second factor by any power of \(v_{h}\) preserves this property, with the appropriate source suspension. Take an initial power so large that the bottom degree of the shifted \(T_{h}\) is positive. The resulting stable map to S⁰ induces zero on reduced ordinary integral cohomology. The type at least two forces \(KU_{*}\)(\(F_{h}\))=0: the spectrum is finite p-primary and K(1)-acyclic, while KU/p is the sum of the periodic height-one Adams summands (at 2 it is height one itself). The coefficient exact sequence and finiteness then give vanishing for KU. Duality gives the same vanishing for the domain in KU-cohomology. \href{https://doi.org/10.2307/120991}{Hopkins--Smith, Nilpotence and stable homotopy theory II}.
+
+For each lower height h and each larger chosen height j, the suspended self-map \(v_{h}\)∧id of \(F_{h}\)∧\(F_{j}\) is nilpotent. At height h the second factor is acyclic. At every other height the first map acts nilpotently, and the rational and other-prime theories vanish. The nilpotence theorem for self-maps of finite spectra therefore kills a power under composition. Take one exponent \(a_{h}\) working simultaneously for every larger chosen j, and choose any positive exponent if there is none. Set \(e_{h}\)=\(id_{DF_h}\)∧\(v_{h}^{a_h}\) on the corresponding suspension of \(T_{h}\). For distinct chosen heights the smash \(e_{h}\)∧\(e_{j}\) is null: it factors, up to the sphere shifts and permutation of factors, through the already null map \(v_{h}^{a_h}\)∧\(id_{F_j}\). This is a statement about one pair of maps, with the exponents chosen before the construction of the angular spaces.
+
+\subsection{Coherent compression for arbitrarily many specified heights}\hypertarget{coherent-compression-for-arbitrarily-many-specified-heights}{}\label{coherent-compression-for-arbitrarily-many-specified-heights}
+
+Let m be the number of heights. First fix the periodic powers and at most m−1 further rounds, then choose one sufficiently large common odd sphere dimension b=2k−1. All stable maps in the preceding construction and their successive source shifts lift to maps of finite suspended pointed CW complexes with targets Sᵇ and angular sources \(X_{h}\)=Σ\(A_{h}\). Each required two-factor nullhomotopy holds before the last suspension as an actual nullhomotopy of the smash of the A-coordinate transition maps. Indeed only finitely many source/target pairs occur. Suspending all factors further increases twice their target connectivity faster than their source dimension, so Freudenthal identifies the relevant unstable and stable map sets. Take finite p-primary spectra integral by the Moore/cofiber construction. Their p-local mapping groups coincide with their integral mapping groups for the maps between p-primary spectra, and also for maps from a p-primary finite spectrum to a sphere.
+
+Use the finite Reedy category with an insertion of the basepoint and a deletion at each coordinate. At an object S the source \(P_{S}\) is the product of its angular suspensions, with latching space the fat wedge. The target is the wedge \(W_{S}\) of its universal spheres, with the natural insertion and deletion maps. Replace this diagram by a Reedy fibrant one. At degree one take the suspended evaluation maps already chosen. Induct on d=\textbar S\textbar. A lift on lower degrees gives on \(P_{S}\) a map to the matching object, together with a lift over the fat wedge. Porter's natural higher Whitehead attachment models this pair by attaching a single cone on \(L_{S}\)=\(\sum^{d−1}\)\(∧_{h∈S}\)\(A_{h}\). It applies because every coordinate is a suspension. Pull back the matching fibration over this cone and contract the cone. The restriction of the already prescribed lift to its boundary gives a map from \(L_{S}\) to the matching fibre. Its nullhomotopy is exactly the remaining relative lift condition. This uses the whole space \(L_{S}\), which need not be a sphere. A map of the individual desuspended coordinates induces the smash map on \(L_{S}\) and a map of these attaching cones up to natural homotopy. Fibration homotopy lifting transports the boundary data along that homotopy.
+
+Before extending all degree-d objects, precompose the existing lower-degree maps with \(e_{h}\) on every source coordinate, taking the correspondingly shifted sources at this round. The boundary obstructions pull back along \(\sum^{d−1}\)\(∧_{h∈S}\)\(e′_{h}\), where \(e′_{h}\) is the physical transition on the desuspended coordinate. For d≥2 this map is null since it contains a pair of distinct heights. Every matching problem at degree d now extends. Repeat for the fixed finite number of degrees. At the end each singleton \(f_{h}\) remains detected at height h because periodic precomposition is invertible in that theory. This gives coherent maps of all coordinate products to the sphere wedges under both deletion and insertion. The composite to the product of spheres is the coordinate product of the chosen \(f_{h}\) up to coherent homotopy, as can be checked by all singleton deletions. Porter's construction and the finite matching argument are needed here even though pairwise nullity supplies the periodic maps.
+
+\subsection{Ordinary comparison at the exact integer cost}\hypertarget{ordinary-comparison-at-the-exact-integer-cost}{}\label{ordinary-comparison-at-the-exact-integer-cost}
+
+Equip the suspension of \(X_{h}\) with the usual two-hemisphere interface. The low persistent column at the seam is \(f_{h}\)(x)∈S²ᵏ⁻¹⊂ℂᵏ on one side and a constant unit column on the other comparison field. The rank jump is k−1 in both fields. The universal one-frame interfaces over the suspension of S²ᵏ⁻¹ compare in both directions with one spare column, by passing to S²ᵏ⁺¹. The formal embedding can be chosen canonical at the base meridian. As in \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-coherent-compression-of-p1-nonlinear-sites-and-arbitrarily-small-asymptotic-cost}{\emph{Coherent compression of p−1 nonlinear sites and arbitrarily small asymptotic cost}}, the diagram of closed hemisphere/equator faces forgets each contractible cone to obtain the source coordinate-product diagram, the target product diagram, and on the union with at most one off-meridian site its wedge diagram. The coherent maps just constructed hence give a face-preserving deformation to that union in the derived diagram. Cellular latching inclusions give actual representatives and a facewise homotopy. Pull back the canonical one-column embeddings and transport their seam frames by unitary paths on the closed northern cones. This compares any subpacket with no repeated height using one spare free row. Independent positive tapers on physical birth sites follow on each fixed cutoff by the buffered-band argument. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-exact-unequal-rank-comparison-on-independently-tapered-moore-interfaces}{\emph{Exact unequal-rank comparison on independently tapered Moore interfaces}}.
+
+For the converse fix height h and restrict all the other sites to a pole, so their common contributions are free stabilizations. On the principal completion π:P→\(X_{h}\) of the map \(f_{h}\) into U(k)/U(k−1), the tautological lift g:P→U(k) clutches a rank-k bundle \(E_{g}\) over ΣP. In complex-oriented K(h), the top Chern class of \(E_{g}\) is up to a unit the suspension of π∗\(f_{h}\)∗ of the sphere generator: use the relative Thom class at the first column on the two caps. Pullback π∗ is injective because the universal unitary generators restrict to a Leray--Hirsch basis on U(k−1). Thus the top class is nonzero. Its external products over distinct coordinates are nonzero by field Künneth. For \(n_{h}\) such sites an ordinary comparison with s free rows gives, by the compact bundle sandwich on each buffered core, an actual complement of rank \(n_{h}\)(k−1)+s whose stable class is the signed sum of these reduced bundles with a trivial summand. The top total Chern coefficient of index k \(n_{h}\) is nonzero. A suspension has square-zero reduced products, so inverting the total Chern factors changes this coefficient only by sign in the reverse direction. Rank bounds force s≥\(n_{h}\), even with arbitrary common stabilization. \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-exact-stationary-linear-cost-for-nonliftable-odd-primary-moore-interfaces-in-toms-algebra}{\emph{Exact stationary linear cost for nonliftable odd-primary Moore interfaces in Toms’ algebra}} · \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-smash-nilpotence-criterion-for-maximal-stationary-ordinary-comparison-cost}{\emph{A smash-nilpotence criterion for maximal stationary ordinary comparison cost}}.
+
+For counts (\(n_{h}\)), form max \(n_{h}\) disjoint packets by taking at most one site of every height in each packet. Their embeddings give the opposite inequality. Therefore the exact integer margin is max \(n_{h}\). More generally, let a physical birth of kind i contain wᵢₕ independent type-h angular coordinates, for prescribed nonnegative integers wᵢₕ. With nᵢ independent births of each kind, the exact margin is maxₕ Σᵢ wᵢₕnᵢ. One may thicken finite simplicial models of these cores in product cubes as in \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-exact-stationary-linear-cost-for-nonliftable-odd-primary-moore-interfaces-in-toms-algebra}{\emph{Exact stationary linear cost for nonliftable odd-primary Moore interfaces in Toms’ algebra}}, using a common outer cutoff on a physical birth. The resulting finite rank-changing fields realize these polyhedral comparison costs without using several torsion primes.
+
+\section{Every monotone sublinear comparison cost on one algebra with its compact unit}\hypertarget{result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit}{}\label{result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit}
+
+One fixed separable unital nuclear type-I AH algebra B, one fixed automorphism σ and the compact order unit {[}\(1_{B}\){]} realize all finite nonnegative monotone sublinear functions F on finite orthants. For every d and every such F:ℝ₊ᵈ→ℝ₊ there are d pairs of equal-spectrum positive contractions in a common finite matrix algebra over B. Take nᵢ copies of pair i, put all copies at distinct integer translates under σ, and add their Cu classes. The least integer s giving ordinary comparison in either direction with s copies of {[}\(1_{B}\){]} on the target is exactly ⌈F(n)⌉. Adding any common finite number of unit projections preserves that cost. In particular two stationary families on one fixed coefficient require exactly ⌈√(m²+n²)⌉ units. Neither a growing set of coefficient algebras nor a noncompact measuring class is required. \hyperref[result-exact-ordinary-comparison-costs-at-distinct-chromatic-heights-of-a-single-prime]{Exact ordinary comparison costs at distinct chromatic heights of a single prime} · \href{../../supplements/geometric-comparison/main.pdf\#nameddest=result-a-smash-nilpotence-criterion-for-maximal-stationary-ordinary-comparison-cost}{\emph{A smash-nilpotence criterion for maximal stationary ordinary comparison cost}}.
+
+\subsection{The fixed coefficient and stationary slots}\hypertarget{the-fixed-coefficient-and-stationary-slots}{}\label{the-fixed-coefficient-and-stationary-slots}
+
+Choose one finite compact angular-core space T from the single height-two construction of Section \ref{result-exact-ordinary-comparison-costs-at-distinct-chromatic-heights-of-a-single-prime}, and fix its two comparison fields a,b∈\(M_{t}\)(C(T))₊. Their spectra agree pointwise. Independent copies on Tᴸ require exactly L spare trivial columns in both directions, even with arbitrary common free stabilization. One spare per copy always suffices. Use this same pair throughout the construction, including the particular case of the Euclidean norm. The angular map has zero reduced KU and ordinary integral cohomology pullbacks.
+
+For q≥1 let \(d_{q}\)=q!, \(ℓ_{q}\)=q \(d_{q}\), and \(Z_{q}\)=\(T^{(ℤ/qℤ)×{1,…,ℓ_q}}\). Set B=(\(⊕_{q≥1}\) \(M_{d_q}\)(C(\(Z_{q}\))))⁺, the minimal unitization of the norm-null direct sum. The automorphism σ rotates the first coordinate cyclically in every qth summand. Both B and σ are independent of d and F. The unit in block q is exactly \(d_{q}\) trivial columns. Each \(Z_{q}\) is a finite CW complex, up to the finite simplicial models for T. Finite prefix direct sums with a scalar last summand exhibit B as a unital AH algebra; the irreducible representations are the finite-dimensional fibre evaluations and the character at infinity. It is separable, nuclear and stably finite. This coefficient has unbounded finite-dimensional fibres and is generally outside simple-coefficient comparisons.
+
+\subsection{Realizing the supporting inequalities}\hypertarget{realizing-the-supporting-inequalities}{}\label{realizing-the-supporting-inequalities}
+
+Extend F to ℝᵈ by x↦F(x₊). This is finite and sublinear by monotonicity and the pointwise inequality (x+y)₊≤x₊+y₊. Supporting linear forms are nonnegative since the extension vanishes on the negative orthant. The closed positive dual set C=\{u≥0 : u·x≤F(x) for all x≥0\} is downward closed, lies in the compact box with side bounds F(eᵢ), and satisfies F(x)=\(max_{u∈C}\)u·x for x≥0 by the supporting form theorem. Rounding each coordinate of u downward gives elements of C. Choose a sequence of elements of C with every tail dense, and round its qth vector downward to mesh 1/\(d_{q}\). Write the resulting vector as (wᵢq/\(d_{q}\))ᵢ with integral wᵢq≥0. For the finitely many small q where a numerator exceeds \(ℓ_{q}\) set the whole vector to zero. Every tail of the resulting sequence still has supremum F(x) when paired with x≥0.
+
+On island q let Aᵢ and Bᵢ have blocks 2⁻ᑫa and 2⁻ᑫb respectively on the first wᵢq independent T coordinates in slot zero. Complete the matrices by zero. Their fibre spectra agree. The norm bound 2⁻ᑫ ensures they define elements of the direct-sum ideal. The size bound t wᵢq≤tF(eᵢ)\(d_{q}\) puts all generators for any finite family in a fixed \(M_{L}\)(B), with L large enough. The stabilizing zero corner is available even when F vanishes.
+
+\subsection{Exact order and mixed multiplicities}\hypertarget{exact-order-and-mixed-multiplicities}{}\label{exact-order-and-mixed-multiplicities}
+
+Apply σ at distinct integer offsets to the chosen copies, allowing any permutation of the kinds. On every island q the one-column constructions in orthogonal spare rows compare the two total fields in either direction using Σᵢ wᵢq nᵢ columns. This upper bound remains valid when two offsets meet modulo q because it compares the summands separately. Consequently whenever s≥F(n), the s \(d_{q}\) columns supplied by s{[}\(1_{B}\){]} suffice in every block. For every ε\textgreater0 the ε-cut of the source vanishes off a finite prefix of islands. Use the local comparisons in those finitely many direct summands and then take the supremum over ε. This proves global ordinary Cuntz comparison, including with the compact unit on the target. Adding the common t{[}\(1_{B}\){]} on each side preserves this implication.
+
+If s\textless F(n), choose arbitrarily large q with Σᵢ (wᵢq/\(d_{q}\))nᵢ\textgreater s. At sufficiently large q the finitely many distinct offsets remain distinct modulo q. All angular coordinates of the nonzero local slots are then independent. Restrict the unused coordinates to a point. The single-height Euler calculation forces at least Σᵢ wᵢq nᵢ true free columns in either direction, including after arbitrary common finite free stabilization. The positive scalar 2⁻ᑫ does not alter the local class. Restriction to this block is a genuine quotient homomorphism; since s{[}\(1_{B}\){]} supplies only s \(d_{q}\) columns, the proposed global comparison fails. This proves the exact integer formula, including equality at integral endpoints, with a fixed ordinary compact order unit.
+
+Dividing the cost for kn by k gives precisely F(n) in the limit. There is also a general necessary condition for such normalized profiles. Suppose independent slots may be permuted and concatenated, the free resource is invariant under those identifications, and forgetting slots by specialization to equal free fields preserves lower bounds after common stabilization. When finite symmetric costs c(n) satisfy these conditions, independent juxtaposition gives c(n+m)≤c(n)+c(m) and specialization gives monotonicity. Fekete's lemma yields c̄(n)=\(lim_{k}\) c(kn)/k, positively homogeneous on lattice dilates and subadditive. Extension to rational points respects these properties, and the bounds by c(eᵢ) make the extension Lipschitz on the positive orthant, hence continuous on ℝ₊ᵈ. Thus the finite monotone sublinear functions are exactly the possible asymptotic profiles under those hypotheses. The fixed construction satisfies the properties even though its finite q slots repeat periodically, since block restrictions at arbitrarily large q detect every finite test.
+
+\section{One simple AH algebra realizes every monotone sublinear comparison rate with its unit}\hypertarget{result-one-simple-ah-algebra-realizes-every-monotone-sublinear-comparison-rate-with-its-unit}{}\label{result-one-simple-ah-algebra-realizes-every-monotone-sublinear-comparison-rate-with-its-unit}
+
+The exact unit costs of Section \ref{result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit} also occur in one fixed simple, separable, unital, nuclear and stably finite AH algebra S. There is one automorphism σ of S. For every finite d and finite nonnegative monotone sublinear F on ℝ₊ᵈ, there are equal-spectrum birth pairs (aᵢ,bᵢ) in a fixed finite matrix amplification for the family. After putting nᵢ copies at any distinct integer translates, the two directed ordinary comparison costs in units {[}\(1_{S}\){]} are both ⌈F(n)⌉, even with common finite free stabilization. In particular the two-variable Euclidean cost occurs exactly with a compact unit in a simple algebra. The inductive limit is a specific new AH model. The statement about arbitrary F concerns this model, without identifying it with Toms' original example. \hyperref[result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit]{Every monotone sublinear comparison cost on one algebra with its compact unit} · \hyperref[result-exact-ordinary-comparison-costs-at-distinct-chromatic-heights-of-a-single-prime]{Exact ordinary comparison costs at distinct chromatic heights of a single prime}.
+
+\subsection{The coefficient and the simple limit}\hypertarget{the-coefficient-and-the-simple-limit}{}\label{the-coefficient-and-the-simple-limit}
+
+Fix the finite angular carrier T and equal-spectrum pair A,B from Section \ref{result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit}. The cost of L independent angular copies is L in both directions after arbitrary common stabilization, and the lower bound holds for all sufficiently small positive source cutoffs. Write Y=\(T^{ℤ×ℕ}\). Let B₀ be the scalar unitization of \(⊕_{q≥1}\) \(M_{q!}\)(C(Y)). The bilateral shift on the ℤ coordinate of Y defines σ₀ on B₀. At stage j use \(M_{kⱼ}\)(B₀), with k₁=1. After earlier maps have been selected, choose a finite-dimensional unital representation πⱼ of B₀ of dimension dⱼ formed from complete finite orbits of periodic point evaluations, permitting also the scalar quotient. Rotation of each whole orbit implements σ₀ under πⱼ by a constant unitary. Periodic configurations are dense in Y since a prescribed finite set of slots can always be assigned distinct residues modulo a sufficiently large period. These representations norm B₀ and all its matrix algebras.
+
+Set mⱼ=dⱼj(j+2). The bonding map has mⱼ endomorphism blocks preserving q, matrix entries, and the integer slot, but pulling back through disjoint infinite families of the ℕ coordinates. For example take the mⱼ disjoint arithmetic progressions of that coordinate. Add one scalar matrix block obtained by applying id⊗πⱼ and tensoring its matrix with \(1_{B₀}\). Then kⱼ₊₁=kⱼdⱼ(j+1)². Every bonding map is injective because a reindexing on one infinite family induces a surjection of spectra. For compatibility of the shift, if the jth stage action is Ad(Uⱼ)⊗σ₀, use the diagonal head unitary with mⱼ copies of Uⱼ and one copy of Uⱼ tensored with the implementing unitary for πⱼ. This induces one automorphism on S. Each reindexing preserves constants and all coordinate blocks of any iterated composition use disjoint coordinate families. The normalized live fraction through n steps is θₙ=\(∏_{j≤n}\)j(j+2)/(j+1)²=(n+2)/(2(n+1)), decreasing to γ=1/2.
+
+Select πⱼ to norm stages cofinally: schedule countably many tests from dense subsets in every previous matrix stage and include a finite periodic evaluation achieving, for example, three quarters of the norm of each scheduled nonzero image. At each step only finitely many tests are needed and they may be combined by direct sums. Approximation of an arbitrary positive nonzero element by a sufficiently close scheduled element forces one scalar embedding block to be nonzero in all fibres thereafter. Each such block generates the unit ideal since it is a nonzero constant matrix tensored with the unit. If a limit quotient were isometric on all stages it would be isometric on their dense union; otherwise the intersecting stage contains a nonzero positive element and becomes full. This proves simplicity. The stages are local unions of finite island-prefix, finite-coordinate homogeneous algebras, including the scalar remainder. Each bond sends such a subalgebra inside another of this form. A diagonal exhaustion makes the limit AH. Compatible normalized traces exist by compactness of the inverse system of nonempty trace simplexes of the unital stages, and simplicity makes each limit trace faithful. Thus S is stably finite.
+
+\subsection{Preparing the desired comparisons}\hypertarget{preparing-the-desired-comparisons}{}\label{preparing-the-desired-comparisons}
+
+Write C for the compact downward-closed positive support set for 2F from Section \ref{result-every-monotone-sublinear-comparison-cost-on-one-algebra-with-its-compact-unit}. Take a sequence \(u_{q}\)∈C in which every tail is dense in C. Reduce it by the strict factor 1−1/(q+1), then round downward entrywise to numerators wᵢq with denominator q!. Write \(T_{q}\)(n)=Σᵢ nᵢwᵢq/q!. For F(n)\textgreater0 we have \(T_{q}\)(n)\textless2F(n) for every q and \(sup_{q≥q₀}\)\(T_{q}\)(n)=2F(n) for every q₀. For F(n)=0 each numerator used in n is zero. In the qth block of B₀ form kind i out of wᵢq independent A,B copies at integer slot zero and multiply by 2⁻ᑫ. The size bound wᵢq≤2F(eᵢ)q! places each pair in a common finite matrix amplification of B₀, and the norm vanishes at infinity. Use any distinct integer translates for the desired copies. At every point the two matrices have the same eigenvalues. Thus their evaluation blocks have unitarily equivalent scalar outputs, also through every composite map.
+
+For the upper bound take a fixed ε-cut of the birth source. Only finitely many islands survive on the live branches. If s≥F(n)\textgreater0, strictness of the finitely many \(T_{q}\)(n)\textless2F(n) implies θⱼ\(T_{q}\)(n)≤s at some finite stage simultaneously for all surviving islands. The genuine one-row upper embeddings at the live sites can therefore use the s{[}1{]} block. All point-evaluated terms are constant equivalent matrices and can be compared separately without spending a spare row. Coordinate terms of the cutoff live on the finite direct sum of the selected islands, so the local witnesses combine there. The case F(n)=0 gives zero fields for this occupation. Passing to the supremum of all cuts gives the asserted order, including integral F(n).
+
+\subsection{Controlling the rank lost at all evaluations}\hypertarget{controlling-the-rank-lost-at-all-evaluations}{}\label{controlling-the-rank-lost-at-all-evaluations}
+
+Fix n and its translates and let L be a finite outer matrix size containing their orthogonal sum. At any stage partition the constant summands according to the first bonding step j at which a purely coordinate branch was evaluated. Once a block is constant, every subsequent reindexing replicates it and every subsequent evaluation also replicates it. It therefore has constant normalized spectral distribution at every later stage. The mass introduced at step j, normalized by the scalar head size, is at most L θⱼ₋₁(1−θⱼ/θⱼ₋₁), where θ₀=1. For each j the introduced distribution has finite support. These masses are summable by telescoping. Consequently the normalized rank difference between the uncut scalar target blocks and the ε-cut scalar source blocks tends to zero as ε↓0, uniformly in all stages. Indeed that difference is the sum over introduced blocks of their spectral mass in (0,ε{]}, by the exact same-spectrum pairing. Apply dominated convergence to the summable family of finite distributions. No global lower bound on positive evaluation eigenvalues is required.
+
+If s\textless F(n), choose one q with \(T_{q}\)(n)/2\textgreater s. Fix ε below the buffered angular obstruction scale on this island, with the preceding uniform normalized rank loss below \(T_{q}\)(n)/2−s. If global comparison held, approximate a compressing operator in the dense union of finite stages. The norm perturbation lemma would give finite-stage domination of the ε-cut by the uncut target plus s units. Restrict to the qth component. Its live summands have independent angular coordinates even after arbitrarily many bonds; both their integer slots and their reindexing subcoordinates remain independent. Their normalized spare requirement is θⱼ\(T_{q}\)(n). The constant blocks can increase available spare only by their uniform normalized cut loss, since common live-free stabilizations leave the Euler obstruction intact. This gives θⱼ\(T_{q}\)(n)≤s+loss\textless{}\(T_{q}\)(n)/2, impossible because θⱼ≥1/2. The same proof applies to a specified common stabilizing t{[}1{]}, taking ε\textless1. Interchanging the two fields proves the second direction. This explains the need for infinitely many independent subcoordinates on each fixed island even though each individual field still uses only finitely many columns there.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Leonel Robert and Aaron Tikuisis, \emph{Hilbert $C^*$-modules over a commutative $C^*$-algebra}, Proc. Lond. Math. Soc. 102 (2011), 229--256. \url{https://doi.org/10.1112/plms/pdq017}.
+
+\bibitem{input2} Kristofer T. Coward, George A. Elliott, and Cristian Ivanescu, \emph{The Cuntz semigroup as an invariant for $C^*$-algebras}, J. Reine Angew. Math. 623 (2008), 161--193. \url{https://doi.org/10.1515/CRELLE.2008.075}.
+
+\bibitem{input3} Daisuke Kishimoto, \emph{Homotopy nilpotency in localized $SU(n)$}, Homology Homotopy Appl. 11 (2009), 61--79. Theorem 2.1(1,3). \url{https://doi.org/10.4310/HHA.2009.v11.n1.a4}.
+
+\bibitem{input4} Shizuo Kaji and Daisuke Kishimoto, \emph{Homotopy nilpotency in $p$-regular loop spaces}, Math. Z. 264 (2010), 209--224. \url{https://doi.org/10.1007/s00209-008-0459-6}. The formulation cited here is equation (1.1) and the type table on p. 1 of the earlier version, \emph{Homotopy nilpotency in localized groups}, Kyoto University preprint (2007). \url{https://www.math.kyoto-u.ac.jp/preprint/2007/04KajiKishi-nil.pdf}.
+
+\bibitem{input5} Michael J. Hopkins and Jeffrey H. Smith, \emph{Nilpotence and stable homotopy theory II}, Ann. of Math. 148 (1998), 1--49. \url{https://doi.org/10.2307/120991}.
+
+\bibitem{Serre} Jean-Pierre Serre, \emph{Groupes d’homotopie et classes de groupes abéliens}, Ann. of Math. 58 (1953), 258--294. \url{https://doi.org/10.2307/1969789}. \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/serre2.pdf}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,943 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{DejaVu Sans}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\usepackage{xurl}
+\setcounter{tocdepth}{1}
+
+\title{Geometric order, low-trace cones and real-rank bounds\\Mathematical supplement}
+\author{}
+\date{December 2026}
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+\maketitle
+\tableofcontents
+\section{Editorial introduction}\hypertarget{editorial-introduction}{}\label{editorial-introduction}
+
+This supplement preserves complete historical deductions about property (SP), noninjective homogeneous inductive limits, rank-stratified divisibility, finite exterior-power obstructions and a four-manifold parity correction. Each source retains the precise finite geometric input on which it depends. Upper real-rank bounds are not converted into equality claims, and a failed parity shortcut remains an explicit counterexample.
+
+The sources were developed in an AI-assisted research program and retain their stated mathematical assumptions. Internal acceptance is not external peer review. These supplementary proofs are assembled for an independent repository audit; no new mathematical audit was performed during editorial consolidation. The current overview governs the final Section 16 status.
+
+\section{Property (SP), exact common kernels, and the integer real-rank bound for simple homogeneous limits}\hypertarget{result-property-sp-exact-common-kernels-and-the-integer-real-rank-bound-for-simple-homogeneous-limits}{}\label{result-property-sp-exact-common-kernels-and-the-integer-real-rank-bound-for-simple-homogeneous-limits}
+
+ The finite controlled-disjunction theorem used below is Theorem 3 of integer real rank via controlled selfadjoint disjunction, fixed SHA \seqsplit{2007a9b03363d7625ddb8f350d824138ac31aa28158c5f051f83d3ebf6d0317d}. That core theorem has been accepted in the current research program after independent exact-version audits. This manuscript proves a broader operator-algebraic consequence. It does not assume that the connecting maps are diagonal or that their non-evaluation multiplicities are negligible.
+
+The additional hypothesis is property (SP): every nonzero hereditary C*-subalgebra contains a nonzero projection. The proof explains precisely where this hypothesis is used. It does not infer real rank zero from (SP).
+
+\subsection{1. The theorem}\hypertarget{the-theorem}{}\label{the-theorem}
+
+Let \[
+A=\varinjlim(A_i,\phi_i)
+\tag{1}
+\] be a simple, unital, infinite-dimensional C*-algebra with injective unital connecting maps. Suppose \[
+A_i=\bigoplus_{t=1}^{s_i}
+ \Gamma\!\left(\operatorname{End}(P_{i,t})\right),
+\tag{2}
+\] where each \(P_{i,t}\) is a complex vector bundle of constant positive rank \(R_{i,t}\) over a nonempty connected compact smooth manifold \(X_{i,t}\), possibly with boundary. The bundles and maps may initially be continuous. Write \[
+d_{i,t}=\dim X_{i,t},\qquad
+R_i^{\min}=\min_tR_{i,t},\qquad
+\Delta_i=\max_t\frac{d_{i,t}}{2R_{i,t}}.
+\tag{3}
+\] Assume \[
+R_i^{\min}\longrightarrow\infty.
+\tag{4}
+\]
+
+\textbf{Theorem S1.} If \(A\) has property (SP) and \[
+\liminf_{i\to\infty}\Delta_i\le n
+\qquad\text{for an integer }n\ge1,
+\tag{5}
+\] then \[
+\boxed{\operatorname{RR}(A)\le n.}
+\tag{6}
+\]
+
+The maximum in (3) and the lower limit in (5) are part of the hypothesis. A bound on an average of the summand ratios would not suffice for the proof. Likewise, (4) is stated explicitly rather than being silently inferred from a general presentation convention.
+
+For a fixed presentation with finite \[
+\delta=\liminf_i\Delta_i,
+\] the consequence is \[
+\operatorname{RR}(A)\le
+ \max\{1,\lceil\delta\rceil\}.
+\tag{7}
+\] If an invariant is defined as an infimum over presentations, the endpoint in (7) cannot automatically be passed through that infimum unless a presentation meeting the relevant bound is available. This manuscript makes no such extra assertion.
+
+\subsection{2. The finite geometric input in the zero-block case}\hypertarget{the-finite-geometric-input-in-the-zero-block-case}{}\label{the-finite-geometric-input-in-the-zero-block-case}
+
+We record exactly the consequence of the accepted finite theorem that is needed. Let \(X\) be a closed compact smooth \(d\)-manifold, \(P\) a rank-\(R\) complex bundle, and \[
+c=(c_0,\ldots,c_n)
+\in\Gamma(\operatorname{End}P)_{\mathrm{sa}}^{\,n+1}.
+\] Suppose \(p\) is a projection of rank \(K\) such that \[
+c_\ell p=pc_\ell=0
+\qquad(0\le\ell\le n).
+\tag{8}
+\] The Gram operator \(\sum c_\ell^2\) is zero on the genuine subbundle \(S=pP\).
+
+Set \[
+c_R=n(2R-1)+1,\qquad
+e=d-c_R,
+\] \[
+c_R^{(2)}=4nR+4-4n,\qquad
+c_{R-1}=n(2R-3)+1.
+\tag{9}
+\] If \(e<0\), elementary transversality already gives arbitrarily small perturbations to generating selfadjoint tuples. If \(e\ge0\), the finite controlled-disjunction theorem applies when \[
+c_R^{(2)}>d+1,\qquad c_R>e+2,\qquad
+2K>e+1,
+\tag{10}
+\] \[
+2R>e+2,\qquad c_{R-1}>e+2.
+\tag{11}
+\] Its distance estimate is \[
+\operatorname{dist}\!\left(
+c,\operatorname{Lg}_{n+1,\mathrm{sa}}
+  (\Gamma(\operatorname{End}P))
+\right)
+\le
+2\sqrt{\left\|\left.\sum c_\ell^2\right|_S\right\|}
+=0.
+\tag{12}
+\] Thus (8), (10), and (11) imply that \(c\) can be approximated arbitrarily closely by a tuple \(b\) with \(\sum b_\ell^2\) invertible.
+
+The statement is uniform over finitely many summands once the numerical inequalities hold in every summand. No uniform choice of an actual perturbation across different manifolds is needed; a finite direct sum is given its maximum norm.
+
+The geometric proof of this input uses the common-kernel stratification, an actual normal-bundle transport, relative section transversality, and a time-graph construction that removes every residual kernel component inside the prescribed norm neighborhood. Its relationship with Hatcher--Quinn fiberwise disjunction is documented in the fixed core manuscript and its audit. The present deduction adds no new disjunction assumption.
+
+\subsection{3. Continuous bundles and boundary bases}\hypertarget{continuous-bundles-and-boundary-bases}{}\label{continuous-bundles-and-boundary-bases}
+
+We explain two harmless regularity reductions so that they are not hidden in the application of (12).
+
+First suppose \(P\), \(p\), and \(c\) in (8) are only continuous over a compact smooth manifold. A continuous complex bundle admits a smooth representative in its isomorphism class. After a fixed bundle identification, approximate the continuous projection \(p\) by a smooth selfadjoint section, and apply spectral functional calculus near the spectrum \(\{0,1\}\). This gives a smooth projection \(q\) with \(\|p-q\|<1\), as close to \(p\) as desired. The usual polar-decomposition formula for two close projections gives a bundle unitary \(u\), close to the identity, with \[
+upu^*=q.
+\] The tuple \(ucu^*\) vanishes on \(qP\). Approximate it within the complementary smooth endomorphism bundle \[
+\operatorname{End}((1-q)P),
+\] and extend the approximation by zero on \(qP\). This gives a smooth tuple with an exact smooth common-kernel bundle of rank \(K\). Apply (12), and then undo the unitary. Since every preliminary approximation can be arbitrarily small, the same distance-zero conclusion holds for the original continuous data.
+
+Second, if \(X\) has boundary, let \(DX\) be its double and \[
+r:DX\longrightarrow X
+\] the continuous folding retraction. The dimension stays \(d\). Pull back \(P,p,c\) along \(r\); equation (8) holds exactly, and the ranks remain \(R,K\). Smooth the pulled-back data in the preceding fashion, apply (12) on \(DX\), and restrict the final generating tuple to the original copy of \(X\). Restriction preserves invertibility of the Gram operator and does not increase the norm error. The result need not descend along \(r\); only its restriction to \(X\) is used.
+
+A finite product of discs, which is a manifold with corners, can be handled directly by folding a product of spheres onto it, as in the classical Villadsen corollary. More general corner bases may be treated after the usual rounding, provided the specified bundle and data are transported through the resulting homeomorphism. The main statement (2) only requires manifolds with boundary.
+
+\subsection{4. Finding a small common-kernel projection from (SP)}\hypertarget{finding-a-small-common-kernel-projection-from-sp}{}\label{finding-a-small-common-kernel-projection-from-sp}
+
+We regard the stages in (1) as nested unital C*-subalgebras of \(A\), using injectivity.
+
+Fix a selfadjoint tuple \[
+a=(a_0,\ldots,a_n)
+\] from a single stage, and put \[
+G=\sum_{\ell=0}^n a_\ell^2.
+\tag{13}
+\] If \(G\) is invertible in \(A\), it is invertible in that source stage by spectral permanence for unital C*-subalgebras, and the tuple is already generating.
+
+Suppose \(G\) is not invertible. Fix a small number \(\zeta>0\), and choose a continuous positive function \(f\) on \([0,\|G\|]\) with \[
+f(0)>0,\qquad
+f(t)=0\quad(t\ge\zeta^2).
+\tag{14}
+\] Because \(0\in\sigma(G)\), the element \(f(G)\) is nonzero. Property (SP) gives a nonzero projection \[
+e\in\operatorname{Her}(f(G))\subset A.
+\tag{15}
+\] In the enveloping von Neumann algebra, the support projection of \(e\) is dominated by the spectral support of \(f(G)\), which lies in the spectral interval \([0,\zeta^2)\) for \(G\). Therefore \[
+eGe\le\zeta^2 e.
+\tag{16}
+\] Since \(a_\ell^2\le G\), \[
+\|a_\ell e\|^2=\|ea_\ell^2e\|\le\zeta^2,
+\qquad
+\|a_\ell e\|\le\zeta.
+\tag{17}
+\] No commutation between \(e\) and \(G\) is asserted or needed.
+
+The projection \(e\) can be approximated in norm by a projection \(p\) from a finite stage. Indeed, approximate \(e\) by a selfadjoint element of the union of the stages and use a spectral cut near \(1/2\). Its functional-calculus projection remains in that stage and converges in norm to \(e\). Taking \(\|p-e\|<1\) ensures \(p\ne0\). Move to a common stage containing \(a\) and \(p\).
+
+For any prescribed \(\eta>0\), choose this approximation so close that \[
+\|a_\ell p\|
+\le\zeta+\|a_\ell\|\|p-e\|
+<\zeta+\eta
+\qquad(0\le\ell\le n).
+\tag{18}
+\] Define the selfadjoint source-stage tuple \[
+c_\ell=(1-p)a_\ell(1-p).
+\tag{19}
+\] Then \[
+c_\ell p=pc_\ell=0
+\tag{20}
+\] and \[
+\|a_\ell-c_\ell\|
+\le
+\|pa_\ell\|+\|(1-p)a_\ell p\|
+\le2\|a_\ell p\|
+<2(\zeta+\eta).
+\tag{21}
+\] The projection \(p\) need not belong to \(\operatorname{Her}(f(G))\). Only its norm closeness to \(e\) and the resulting estimate (18) are used.
+
+This is the complete operator-algebraic replacement for the evaluation-block reservoir. Once (19) is formed, every future image has an exact zero block.
+
+\subsection{5. Fullness gives a uniform positive rank fraction}\hypertarget{fullness-gives-a-uniform-positive-rank-fraction}{}\label{fullness-gives-a-uniform-positive-rank-fraction}
+
+We need a uniform lower bound for the fiber ranks of the future images of \(p\). It follows from simplicity, without a trace argument.
+
+\textbf{Lemma S2.} For every nonzero projection \(p\) from a stage of (1), there are a later stage \(i_0\) and an integer \(M\ge1\) such that, for all \(j\ge i_0\), every target summand satisfies \[
+\operatorname{rank}(\phi_{ij}(p)|_{X_{j,t}})
+\ge\frac{R_{j,t}}{M}.
+\tag{22}
+\]
+
+\textbf{Proof.} The projection \(p\) is full in the simple unital algebra \(A\). Hence one can find finitely many \(z_1,\ldots,z_M\in A\) such that \[
+\sum_{\nu=1}^M z_\nu^*p z_\nu
+\] is invertible. One standard proof is to use that the closed span of \(ApA\) is \(A\): approximate the unit by a finite sum \(x_\nu p y_\nu\), collect it into a row-column product, and apply the resulting full row's positive square to obtain a finite positive sum bounded below by a positive scalar. Equivalently, \(1_A\) is Cuntz subequivalent to a finite direct sum of copies of the full projection \(p\).
+
+Approximate the \(z_\nu\) at a common finite stage so that the positive sum remains invertible. Since that stage embeds unitally into \(A\), spectral permanence makes the sum invertible in the stage itself. All its images at later stages are invertible.
+
+In a fiber of a target summand, each matrix \(z_\nu^*p z_\nu\) has rank at most the rank of \(p\). An invertible sum has rank \(R_{j,t}\). Consequently, \[
+R_{j,t}\le
+\sum_{\nu=1}^M\operatorname{rank}(z_\nu^*p z_\nu)
+\le M\operatorname{rank}(p),
+\] which is (22). The rank is constant on the connected target base. \(\square\)
+
+For clarity, the elementary positive-sum step can also be obtained directly from a finite expression \(a=\sum_{\nu=1}^M x_\nu p y_\nu\) satisfying \(\|a-1\|<1/2\). Put \(x=(x_1p,\ldots,x_Mp)\) and \(y=(py_1,\ldots,py_M)^T\), so \(a=xy\). The inequality \[
+aa^*=xyy^*x^*\le\|y\|^2xx^*
+\] and invertibility of \(aa^*\) show that \[
+xx^*=\sum_\nu x_\nu p x_\nu^*
+\] is bounded below. Replacing \(z_\nu\) by \(x_\nu^*\) yields the exact form used above.
+
+\subsection{6. Verifying every geometric inequality}\hypertarget{verifying-every-geometric-inequality}{}\label{verifying-every-geometric-inequality}
+
+Choose a subsequence \(j\to\infty\) along which \[
+\Delta_j\le n+\varepsilon_j,\qquad
+\varepsilon_j\longrightarrow0,\qquad \varepsilon_j\ge0.
+\tag{23}
+\] It may be taken beyond the stage supplied by Lemma S2. For a target summand, abbreviate \[
+R=R_{j,t},\qquad d=d_{j,t},\qquad
+K=\operatorname{rank}(\phi_{ij}(p)|_{X_{j,t}}).
+\] By (22), \[
+K\ge\kappa R,\qquad \kappa=\frac1M>0.
+\tag{24}
+\] Set \(e=d-n(2R-1)-1\). If \(e\ge0\), (23) gives \[
+0\le e\le2\varepsilon_jR+n-1.
+\tag{25}
+\] Thus \(e/R\to0\), uniformly over the summands, because of (4).
+
+The simple-kernel codimension satisfies \[
+\frac{c_R}{R}=2n-\frac{n-1}{R}\longrightarrow2n.
+\] The complementary-tuple codimension satisfies \[
+\frac{c_{R-1}}{R}
+=2n-\frac{3n-1}{R}\longrightarrow2n.
+\] Consequently \(c_R>e+2\), \(c_{R-1}>e+2\), and \(2R>e+2\) hold uniformly for all sufficiently late stages in the subsequence. Equation (24) and (25) give \[
+2K-e-1
+\ge
+(2\kappa-2\varepsilon_j)R-n,
+\] which is positive eventually. Finally, \[
+c_R^{(2)}-(d+1)
+\ge
+(2n-2\varepsilon_j)R+3-4n,
+\tag{26}
+\] which is also positive eventually. These are exactly (10) and (11).
+
+There is no positive lower bound on \(\kappa\) uniform over all initial tuples or all tolerances. None is required. The tuple, the cutoff, the projection \(p\), and hence \(\kappa>0\) are fixed before the target stage is allowed to tend to infinity.
+
+\subsection{7. Completion of the proof}\hypertarget{completion-of-the-proof}{}\label{completion-of-the-proof}
+
+Start with an arbitrary selfadjoint \((n+1)\)-tuple in \(A\) and an arbitrary tolerance \(\epsilon>0\). Approximate it within \(\epsilon/4\) by a selfadjoint tuple \(a\) at a finite stage. If its Gram operator is invertible, this already gives a generating approximation.
+
+Otherwise choose \(\zeta,\eta>0\) so that \(2(\zeta+\eta)<\epsilon/4\). Sections 4 and 5 give a source-stage projection \(p\ne0\) and a tuple \(c\) satisfying (20), with \[
+\max_\ell\|a_\ell-c_\ell\|<\epsilon/4.
+\] Move to a sufficiently late stage in (23), so that every summand satisfies the inequalities verified in Section 6. The image of \(c\) has the exact common-kernel bundle given by the image of \(p\), and hence (12) applies in each summand, with the continuous-data and boundary reductions of Section 3.
+
+Perturb these finitely many summand tuples by less than \(\epsilon/4\) to make every Gram operator invertible. Their direct sum is a selfadjoint generating tuple at that stage. Its image in \(A\) remains generating because the map is unital. The total error from the original tuple is less than \(3\epsilon/4\), hence less than \(\epsilon\).
+
+Generating selfadjoint \((n+1)\)-tuples are therefore dense in \(A_{\mathrm{sa}}^{\,n+1}\). This is precisely \(\operatorname{RR}(A)\le n\), proving Theorem S1.
+
+\subsection{8. What the result does and does not add}\hypertarget{what-the-result-does-and-does-not-add}{}\label{what-the-result-does-and-does-not-add}
+
+The theorem removes the explicit coordinate-versus-evaluation decomposition from the operator-algebraic part of the accepted integer endpoint argument. A single nonzero projection in a small spectral hereditary subalgebra creates the genuine zero block needed by the finite geometry; fullness then makes that block occupy a positive fraction of every sufficiently late fiber.
+
+The result is compatible with real rank one for simple slow-dimension-growth examples having property (SP). The argument requires \(n\ge1\), and nothing in it proves real rank zero, uniqueness of trace, projection cancellation, or a complete K0 positive cone. Conversely, no implication from finite real rank to property (SP) is used.
+
+The theorem also does not identify the smallest possible real rank of a general simple AH limit. Its conclusion is an upper bound. In the factorial twisted family, the independently established Euler lower bound supplies equality; in the classical \(V_k\) unit case, the published lower bound supplies equality once the applicable upper argument is used. Those lower bounds remain separate inputs.
+
+\section{Removing injectivity and minimum-rank hypotheses from the property-(SP) real-rank theorem}\hypertarget{result-removing-injectivity-and-minimum-rank-hypotheses-from-the-property-sp-real-rank-theorem}{}\label{result-removing-injectivity-and-minimum-rank-hypotheses-from-the-property-sp-real-rank-theorem}
+
+ This note strengthens property sp and integer real rank bounds for simple homogeneous limits, fixed SHA \seqsplit{cac08fff763052a8da76beda5d52717da9ddf0a9288df35e76131dd27b7d121c}. The finite controlled-disjunction input remains the accepted Theorem 3 of integer real rank via controlled selfadjoint disjunction, fixed SHA \seqsplit{2007a9b03363d7625ddb8f350d824138ac31aa28158c5f051f83d3ebf6d0317d}.
+
+The original property-(SP) manuscript states injectivity and minimum-rank growth explicitly. Neither is needed for the following theorem. This note keeps the original proof version fixed and verifies the two additional limit-theoretic gates.
+
+\subsection{1. The strengthened statement}\hypertarget{the-strengthened-statement}{}\label{the-strengthened-statement}
+
+Let \[
+A=\varinjlim(A_i,\phi_i)
+\tag{1}
+\] be a simple, unital, infinite-dimensional C*-algebra. The connecting maps are unital; they need not be injective. Suppose \[
+A_i=\bigoplus_{t=1}^{s_i}
+\Gamma(\operatorname{End}P_{i,t}),
+\tag{2}
+\] where \(P_{i,t}\) has positive constant rank \(R_{i,t}\) over a nonempty connected compact smooth manifold \(X_{i,t}\), possibly with boundary. Continuous bundles and continuous connecting maps are allowed. Set \[
+\Delta_i=
+\max_{1\le t\le s_i}
+\frac{\dim X_{i,t}}{2R_{i,t}}.
+\tag{3}
+\]
+
+\textbf{Theorem N1.} If \(A\) has property (SP) and \[
+\liminf_i\Delta_i\le n
+\qquad(n\in\mathbb N,\ n\ge1),
+\tag{4}
+\] then \[
+\boxed{\operatorname{RR}(A)\le n.}
+\tag{5}
+\]
+
+There is no separate minimum-matrix-size hypothesis, no injectivity hypothesis, and no diagonal-map hypothesis. The ratio in (3) is computed on all the original stage summands. We do not replace a stage by its image in the limit, whose primitive base might be an arbitrary closed subset of a manifold.
+
+\subsection{2. Eventual norm and invertibility facts}\hypertarget{eventual-norm-and-invertibility-facts}{}\label{eventual-norm-and-invertibility-facts}
+
+For a sequential C*-inductive limit, write \(\phi_{i,\infty}:A_i\to A\). The standard limit norm formula is \[
+\|\phi_{i,\infty}(a)\|
+=\lim_{j\to\infty}\|\phi_{ij}(a)\|.
+\tag{6}
+\] The right side is a decreasing limit. Consequently, any strict upper norm bound valid in \(A\) holds at every sufficiently late stage for the corresponding image. This applies simultaneously to finitely many elements.
+
+We will also use the following elementary consequence, with a proof included to avoid spectral-permanence assumptions.
+
+\textbf{Lemma N2.} If \(a\in A_i\) has invertible image in \(A\), then \(\phi_{ij}(a)\) is invertible in \(A_j\) for some \(j\ge i\), and hence at all later stages.
+
+\textbf{Proof.} Approximate the inverse of \(\phi_{i,\infty}(a)\) by an element from a stage, and pass to a common stage \(k\ge i\). There is \(b\in A_k\) such that both \[
+\|\phi_{k,\infty}(\phi_{ik}(a)b-1)\|<1/2,\qquad
+\|\phi_{k,\infty}(b\phi_{ik}(a)-1)\|<1/2.
+\] By (6), both products are within distance \(1\) of the unit at a later stage \(j\). They are invertible there by the Neumann series. The element \(\phi_{ij}(a)\) therefore has both a right inverse and a left inverse, which agree. Unitality preserves invertibility at every subsequent stage. \(\square\)
+
+No conclusion about invertibility at the first source stage is drawn.
+
+\subsection{3. Approximating a limit projection by a genuine stage projection}\hypertarget{approximating-a-limit-projection-by-a-genuine-stage-projection}{}\label{approximating-a-limit-projection-by-a-genuine-stage-projection}
+
+\textbf{Lemma N3.} If \(e\in A\) is a projection and \(\epsilon>0\), there are a stage \(i\) and a projection \(p\in A_i\) such that \[
+\|\phi_{i,\infty}(p)-e\|<\epsilon.
+\tag{7}
+\] If \(e\ne0\) and \(\epsilon<1\), the image of \(p\) in \(A\) is nonzero.
+
+\textbf{Proof.} Choose a selfadjoint element \(b\) from a stage whose image is sufficiently close to \(e\). In the limit, both the norm of \(b\) and the defect \(b^2-b\) are then bounded, with the latter as small as desired. By (6), at some later stage the selfadjoint image \(b_j\) has \[
+\|b_j^2-b_j\|<\delta<1/4.
+\] Its spectrum lies in disjoint small neighborhoods of \(0\) and \(1\). Functional calculus gives \[
+p=\chi_{(1/2,\infty)}(b_j)\in A_j,
+\] where the characteristic function is continuous on the spectrum. The elementary scalar estimate gives \[
+\|p-b_j\|\le2\|b_j^2-b_j\|
+\] when the defect is sufficiently small. Choosing the first approximation and \(\delta\) small enough proves (7). A projection within norm less than one of a nonzero projection cannot be zero. \(\square\)
+
+The projection is produced in an original stage algebra. Its image need not lie in a prescribed hereditary subalgebra; norm approximation is all that will be required.
+
+\subsection{4. Minimum irreducible dimensions automatically diverge}\hypertarget{minimum-irreducible-dimensions-automatically-diverge}{}\label{minimum-irreducible-dimensions-automatically-diverge}
+
+\textbf{Lemma N4.} For a unital inductive system with simple infinite-dimensional limit, if every \(A_i\) has at least one finite-dimensional irreducible representation, then the dimensions of its smallest finite-dimensional irreducible representations tend to infinity whenever all irreducible representations of the stages have finite dimension. In particular, for (2), \[
+\min_t R_{i,t}\longrightarrow\infty.
+\tag{8}
+\]
+
+\textbf{Proof.} Suppose there is a finite bound \(R\) and arbitrarily late stages with an irreducible representation of dimension at most \(R\). Passing to a subsequence, a single dimension \(r\le R\) occurs at arbitrarily late stages.
+
+For each \(i\), let \[
+\mathcal R_i=\operatorname{Hom}_1(A_i,M_r)
+\] with the point-norm topology. It is compact: a unital *-homomorphism is contractive, so \(\mathcal R_i\) is a closed subset of the product \[
+\prod_{a\in A_i}\{x\in M_r:\|x\|\le\|a\|\}.
+\] Every factor is compact because \(M_r\) is finite dimensional, and all the homomorphism relations and the unit relation are closed in the product topology. This topology is precisely point-norm convergence.
+
+Each \(\mathcal R_i\) is nonempty, because a sufficiently late representation of dimension \(r\) can be precomposed with \(\phi_{ij}\). In the compact product \(\prod_i\mathcal R_i\), impose the closed compatibility conditions \[
+\rho_i=\rho_{i+1}\circ\phi_i.
+\tag{9}
+\] Any finite set of these conditions is satisfiable by precomposing a representation from one sufficiently late stage, and choosing arbitrary representations at the remaining coordinates. Compactness therefore gives a compatible family \((\rho_i)\). The universal property of the inductive limit produces a unital homomorphism \[
+\rho:A\longrightarrow M_r.
+\] It is nonzero and hence injective by simplicity, contradicting infinite dimensionality of \(A\). This proves (8). \(\square\)
+
+The argument uses neither injectivity of the connecting maps nor surjectivity of the restriction maps \(\mathcal R_{i+1}\to\mathcal R_i\). Only finite compatibility is used.
+
+\subsection{5. Creating the exact zero block in a noninjective system}\hypertarget{creating-the-exact-zero-block-in-a-noninjective-system}{}\label{creating-the-exact-zero-block-in-a-noninjective-system}
+
+Fix a selfadjoint \((n+1)\)-tuple in \(A\) and a norm tolerance. Approximate it by the image of a selfadjoint tuple \(a=(a_0,\ldots,a_n)\) in a stage \(A_i\), and write \[
+G=\sum_{\ell=0}^n a_\ell^2.
+\] If the image \(G_\infty\) is invertible, the image tuple is already generating; Lemma N2 can also realize invertibility at a later original stage.
+
+Otherwise choose a continuous function \(f\ge0\) with \(f(0)>0\), supported in \([0,\zeta^2)\), where \(\zeta>0\) is small. The element \(f(G_\infty)\) is nonzero. Property (SP) gives a nonzero projection \[
+e\in\operatorname{Her}(f(G_\infty)).
+\] Spectral support in the enveloping von Neumann algebra gives \[
+eG_\infty e\le\zeta^2e,
+\qquad
+\|a_{\ell,\infty}e\|\le\zeta.
+\tag{10}
+\]
+
+By Lemma N3, choose a genuine projection \(p\) in a common later stage whose limit image \(p_\infty\) is close to \(e\). Choose it so close that \[
+p_\infty\ne0,\qquad
+\|a_{\ell,\infty}p_\infty\|<\zeta+\eta
+\quad(0\le\ell\le n)
+\tag{11}
+\] for a prescribed small \(\eta>0\). By (6), after one more stage advance we may require \[
+\|a_\ell p\|<\zeta+2\eta
+\quad(0\le\ell\le n)
+\tag{12}
+\] in that original stage algebra. Rename this the source stage.
+
+Put \[
+c_\ell=(1-p)a_\ell(1-p).
+\tag{13}
+\] Then, in the source algebra and in every later image, \[
+c_\ell p=pc_\ell=0.
+\tag{14}
+\] Moreover, \[
+\|a_\ell-c_\ell\|
+\le2\|a_\ell p\|
+<2(\zeta+2\eta).
+\tag{15}
+\] This is an exact common-kernel projection, with an arbitrarily small norm cost. No injectivity or hereditary containment of the lifted projection was used.
+
+\subsection{6. Fullness on every original target summand}\hypertarget{fullness-on-every-original-target-summand}{}\label{fullness-on-every-original-target-summand}
+
+The projection \(p_\infty\ne0\) is full in the simple unital algebra \(A\). Hence there are finitely many \(z_1,\ldots,z_M\in A\) such that \[
+T=\sum_{\nu=1}^M z_\nu^*p_\infty z_\nu
+\] is positive and invertible. The finite positive-sum argument is proved explicitly in Lemma S2 of the fixed property-(SP) manuscript.
+
+Approximate the \(z_\nu\) by images of stage elements, passing to a common stage containing \(p\). The resulting positive sum has invertible image in \(A\). Lemma N2 then makes its image invertible at some later original stage, and it remains invertible thereafter.
+
+At every fiber of every summand at every subsequent stage, \[
+R_{j,t}
+\le
+M\,\operatorname{rank}(\phi_{ij}(p)|_{X_{j,t}}).
+\tag{16}
+\] Thus \[
+K_{j,t}:=\operatorname{rank}(\phi_{ij}(p)|_{X_{j,t}})
+\ge\kappa R_{j,t},\qquad \kappa=1/M>0,
+\tag{17}
+\] uniformly over all target summands.
+
+This step is also why one cannot simply discard an arbitrary collection of summands by appealing to the eventual kernel. All original sufficiently late summands satisfy (16), as a consequence of actual stage invertibility.
+
+\subsection{7. Applying the accepted finite theorem}\hypertarget{applying-the-accepted-finite-theorem}{}\label{applying-the-accepted-finite-theorem}
+
+Choose a subsequence with \[
+\Delta_j\le n+\epsilon_j,\qquad
+\epsilon_j\ge0,\qquad \epsilon_j\to0.
+\tag{18}
+\] For a target summand put \(R=R_{j,t}\), \(d=\dim X_{j,t}\), and \[
+c_R=n(2R-1)+1,\qquad
+e=d-c_R.
+\] When \(e\ge0\), \[
+e\le2\epsilon_jR+n-1.
+\tag{19}
+\] By Lemma N4, \(R\to\infty\) uniformly over the summands. By (17), \(K\ge\kappa R\). Therefore all inequalities \[
+4nR+4-4n>d+1,\qquad
+c_R>e+2,\qquad
+2K>e+1,
+\tag{20}
+\] \[
+2R>e+2,\qquad
+n(2R-3)+1>e+2
+\tag{21}
+\] hold in every summand at all sufficiently late stages in the subsequence. The detailed estimates are identical to (25)--(26) of the fixed property-(SP) manuscript. Summands with \(e<0\) need only the elementary transversality case.
+
+The tuple \(\phi_{ij}(c)\) has the genuine common-kernel subbundle \(\phi_{ij}(p)\), with Gram operator identically zero on that subbundle. The finite controlled-disjunction estimate therefore gives distance zero to the selfadjoint generating tuples in every target summand. Continuous bundles and tuples are smoothed while retaining the exact zero block; boundary bases are handled by same-dimensional doubles. These reductions are verified in Section 3 of the fixed property-(SP) manuscript.
+
+Perturb by an arbitrarily small amount in each of the finitely many summands and take the direct sum. Its Gram operator is invertible in the original stage algebra and hence has invertible image in \(A\), because the connecting maps and limit maps are unital. Combining this perturbation with (15) and the initial source approximation proves density of generating selfadjoint \((n+1)\)-tuples. Thus (5) holds.
+
+\subsection{8. Scope and provenance}\hypertarget{scope-and-provenance}{}\label{scope-and-provenance}
+
+The theorem assumes property (SP), not real rank zero. These are distinct properties in the relevant literature. For historical context and precise no-dimension-growth criteria, see N. Christopher Phillips, ``Real rank and property (SP) for direct limits of recursive subhomogeneous algebras,'' arXiv:math/0405265: \url{https://arxiv.org/pdf/math/0405265}. The present result is a deduction from the separately proved controlled-disjunction theorem; it is not attributed to Phillips's real-rank-zero criterion.
+
+The proof uses ordinary properties of C*-inductive limits, elementary functional calculus, compactness of finite-dimensional representation spaces, and the finite geometric input already audited. It does not require stable rank one, projection cancellation, a trace hypothesis, UCT, or an unproved implication from property (SP) to real rank zero.
+
+The conclusion remains an upper bound for the stated class. Its equality applications still require separate lower bounds.
+
+\section{An exact divisibility family of rank-stratified positive fields}\hypertarget{result-an-exact-divisibility-family-of-rank-stratified-positive-fields}{}\label{result-an-exact-divisibility-family-of-rank-stratified-positive-fields}
+
+\textbf{Status.} Complete author reconstruction of the root branch's proposed family,  on 7 November 2026. The ordinary comparison and all target-cutoff statements below are proved directly. The family has identical ranks and identical bundle types on its separate rank strata, while the attachment changes the Cuntz comparison.
+
+\subsection{1. The fixed bundle and its boundary sections}\hypertarget{the-fixed-bundle-and-its-boundary-sections}{}\label{the-fixed-bundle-and-its-boundary-sections}
+
+Let \(X=D^2\times S^2\). For \(p\in\mathbb Z\), let \(L_p\to S^2\) be the complex line bundle with \(c_1(L_p)=p v\), where \(\langle v,[S^2]\rangle=1\). Put \[
+ E=\theta\oplus L_p,
+\] viewed as a fixed finite-rank projection bundle in an ambient trivial complex bundle. Choose an algebraic semialgebraic projection \(P_E\) realizing it; such a choice follows, for example, by pulling a Bott line projection back along a degree-\(p\) semialgebraic map of \(S^2\). The first summand has its fixed global unit section \(e_0\).
+
+Write \(A=S^1\times S^2\), the boundary of \(X\). For every \(c\in\mathbb Z\), choose a unit section \(v_c\) of \(E|_A\) with \[
+ e(E,v_c)=c\,u\smile v
+       \in H^4(D^2\times S^2,S^1\times S^2;\mathbb Z),
+ \tag{1}
+\] where \(u\) is the positive disk relative generator. Such sections exist for every integer. Start with \(v_0=e_0\), trivialize \(E\) on one small three-ball in \(A\) with first frame vector \(e_0\), and modify the section inside that ball by a based degree-\(c\) map \(D^3/\partial D^3\to S^3\), choosing the orientation to give (1). Keep the section equal to \(e_0\) on a neighborhood of the ball's boundary and outside it. The sphere fiber is two-connected, so its section homotopy classes on the three-dimensional \(A\), relative to a reference, form the torsor \(H^3(A;\mathbb Z)=\mathbb Z\).
+
+The local modifications and all projections may be chosen semialgebraic with real algebraic coefficients by relative approximation and polar normalization. The line \(\mathbb Cv_c\) is globally trivial, since \(v_c\) itself is a global unit section. Its orthogonal complement in \(E|_A\) is a line bundle with first Chern class \(p v\), independent of \(c\).
+
+\subsection{2. Literal positive representatives}\hypertarget{literal-positive-representatives}{}\label{literal-positive-representatives}
+
+Choose \(0<r_1<r_0<1\), and let \(h(r)\) equal one on \(r\le r_1\), be positive on \(r_1<r<r_0\), and be zero on \(r\ge r_0\). It can be chosen piecewise linear in \(r^2\), with values in \([0,1]\). Extend \(v_c\) radially over \(r\ge r_1\), using its angular \(S^1\) coordinate. Define \[
+ b_{c,p}(z,s)=
+ \begin{cases}
+ P_E(s),&|z|\le r_1,\\
+ P_{v_c}(z/|z|,s)
+       +h(|z|)\bigl(P_E(s)-P_{v_c}(z/|z|,s)\bigr),
+                      &|z|\ge r_1.
+ \end{cases}
+ \tag{2}
+\] At \(r=r_1\) both formulas give \(P_E\), so there is no undefined angular dependence at the disk center. This is a continuous positive contraction. Its nonzero eigenvalues are one and \(h(r)\).
+
+Let \(a=P_\theta\) be the fixed global projection onto the first trivial summand. The rank of (2) is two on \(r<r_0\) and one on \(r\ge r_0\), for every \(c\). Its actual closed support markers are \(P_E\) on the inner closed disk and \(P_{v_c}\) on the outer closed annulus. They are nested on the common boundary. The rank-two bundle is always \(E\), and the rank-one bundle is always trivial. Thus neither the rank profile nor the separate stratum bundle isomorphism types record \(c\).
+
+\subsection{3. Exact phase-change coefficient}\hypertarget{exact-phase-change-coefficient}{}\label{exact-phase-change-coefficient}
+
+For any phase map \(f:A\to S^1\), let \(m\in\mathbb Z\) be its class under \(H^1(A;\mathbb Z)\cong\mathbb Z\). Then \[
+ \boxed{\quad e(E,fv_c)=(c+pm)\,u\smile v.\quad}
+ \tag{3}
+\] There is no factor two in this formula.
+
+First take the canonical section \(v_0=e_0\). A phase of winding \(m\) on the boundary extends to a complex-valued disk map with total zero index \(m\). Pair that map with a radial bump times a transverse section of \(L_p\), whose zero indices sum to \(p\). The product zero count gives \(e(E,fv_0)=pm\,u\smile v\), exactly as in \texttt{hopf line determinant period counterexample audit}.
+
+For the general \(v_c\), take its modification ball from Section 1 inside a small angular interval. Every phase class \(m\) has a representative depending only on the circle coordinate and identically one on that interval. Use this representative. Multiplication by the phase leaves the local degree-\(c\) modification untouched. Outside the ball it is the canonical phase-twisted section. The relative obstruction difference is therefore exactly \(c\), proving (3). An arbitrary phase in the same class is homotopic to this representative; multiplying the section by that homotopy does not change its relative Euler class. This proves (3) for every \(f\), including phases that depend on the \(S^2\) coordinate.
+
+\subsection{4. Necessity for arbitrary Cuntz comparison}\hypertarget{necessity-for-arbitrary-cuntz-comparison}{}\label{necessity-for-arbitrary-cuntz-comparison}
+
+Suppose \([a]\le[b_{c,p}]\). Since \(a\) is a projection, one sufficiently accurate Cuntz implementer gives an actual unit section in the target hereditary module. Concretely, choose \(x\) with \(a x^* b_{c,p}x a\) invertible in the corner \(aAa\), and set \[
+ \xi=b_{c,p}^{1/2}xa
+           (a x^*b_{c,p}xa)^{-1/2}.
+ \tag{4}
+\] Then \(\xi^*\xi=a\), so its nonzero column is a continuous unit section. It takes values in the range of \(b_{c,p}\). Since that range is contained in the finite bundle \(E\), arbitrary ambient stabilization does not create extra target directions in this construction.
+
+On the outer annulus the range is the one-dimensional line \(\mathbb Cv_c\), so the section must be \(f v_c\) for a continuous unitary phase \(f\). Restrict to its inner boundary and let its winding be \(m\). The inner part of (4) is a nowhere-zero extension in \(E\) over the disk product. Its relative Euler class must vanish. Equation (3) therefore gives \[
+ c+pm=0.
+ \tag{5}
+\] This argument allows every target section and every possible source/target mixing; it does not impose a diagonal ansatz on an arbitrary comparison.
+
+\subsection{5. Sufficiency with an eigenvalue-one image}\hypertarget{sufficiency-with-an-eigenvalue-one-image}{}\label{sufficiency-with-an-eigenvalue-one-image}
+
+Conversely suppose (5) holds. The sphere bundle of \(E\) has fiber \(S^3\), and the base pair is four-dimensional. Its relative Euler class is the only obstruction to extending the prescribed boundary section. Thus \(f_m v_c\) extends to a continuous unit section over \(D_{r_1}^2\times S^2\), where \(f_m\) is any phase representative of class \(m\). Extend it radially as the literal section \(f_m v_c\) for all \(r\ge r_1\).
+
+The result \(\xi\) is a global continuous unit section satisfying \[
+ b_{c,p}\xi=\xi.
+ \tag{6}
+\] Inside the smaller disk this follows from \(b=P_E\); on the whole collar it follows because \(v_c\) is the eigenvalue-one direction. Consequently \(P_\xi\) is a continuous projection equivalent to \(a\), and is contained in the eigenvalue-one part of the positive field. This gives the comparison directly and supplies a uniform cutoff margin.
+
+Combining necessity and sufficiency proves the exact formula \[
+ \boxed{\quad [\theta]\le[b_{c,p}]
+        \quad\Longleftrightarrow\quad p\mid c,\quad}
+ \tag{7}
+\] where \(0\mid c\) means \(c=0\). Because \([\theta]\) is compact, (7) is also equivalent to \([\theta]\ll[b_{c,p}]\).
+
+\subsection{6. Exact target and source cutoff statements}\hypertarget{exact-target-and-source-cutoff-statements}{}\label{exact-target-and-source-cutoff-statements}
+
+For every \(0\le\varepsilon<1\), \[
+ \boxed{\quad [\theta]\le[(b_{c,p}-\varepsilon)_+]
+          \quad\Longleftrightarrow\quad p\mid c.\quad}
+ \tag{8}
+\] If the divisibility holds, the section in (6) remains in the positive spectral subspace of every such cutoff, with eigenvalue \(1-\varepsilon\); hence (8) follows directly. If it fails, comparison with a cutoff would imply comparison with the original field and contradict (7). At \(\varepsilon\ge1\) the cutoff is zero, so the nonzero source projection does not compare with it.
+
+For \(0\le t<1\), the source cutoff \((a-t)_+\) has the same Cuntz class as \(a\). Thus (7)--(8) also give the entire two-cutoff test in that source range. At \(t\ge1\) the source is zero.
+
+The literal target rank-stratum description under a small cutoff is also transparent: the second eigenvalue is retained exactly where \(h(r)>\varepsilon\), so its radial interface moves inward while the outer retained line remains \(\mathbb Cv_c\). The relative Euler calculation is unchanged by this radial rescaling. The construction above is stronger than a limiting argument, since the same source projection works in every cutoff with \(\varepsilon<1\).
+
+\subsection{7. What this evaluates in the full-Cu problem}\hypertarget{what-this-evaluates-in-the-full-cu-problem}{}\label{what-this-evaluates-in-the-full-cu-problem}
+
+For fixed \(p\), all fields in (2) have exactly the same rank function and the same bundle isomorphism types on the rank-one and rank-two strata. Their attachment nevertheless changes the exact projection comparison (7). For example, with \(p=2\), the source projection compares with \(b_{0,2}\) and does not compare with \(b_{1,2}\). Those two positive fields therefore give different Cuntz classes despite those identical reduced stratum invariants.
+
+The obstruction is the actual closed-flag determinant-class function \(\kappa(m)=c+pm\), already taken modulo the full third-cell image. The unrestricted comparison is its evaluated integer solvability condition, not a request to decide an unspecified bundle embedding. This supplies a concrete rank-stratum attachment calculation beyond rank-only and separately classified stratum bundles.
+
+No assertion about the order between arbitrary pairs \([b_{c,p}]\) and \([b_{d,p}]\), or about all positive fields on this space, is included in this theorem. Those comparisons require their own cutoff and attachment analysis.
+
+\section{Full mutual order and ambient compact containment in the divisibility family}\hypertarget{result-full-mutual-order-and-ambient-compact-containment-in-the-divisibility-family}{}\label{result-full-mutual-order-and-ambient-compact-containment-in-the-divisibility-family}
+
+\textbf{Status.} Root independently reconstructed and accepted the complete proof on 7 November 2026. The original author submission is retained here, with three display terminators corrected after that audit. This extends \texttt{exact divisibility family of rank stratified positive fields} to the order between every pair in the same-p family and all its scalar cutoffs. Addition of unrelated family members is not classified here.
+
+\subsection{1. Fixed representatives and statement}\hypertarget{fixed-representatives-and-statement}{}\label{fixed-representatives-and-statement}
+
+Use the actual fields \(b_{c,p}\) from the preceding note on \(X=D^2\times S^2\). The fixed maximum bundle is \(E=\theta\oplus L_p\). The common radial profile equals one on an inner disk, is strictly decreasing through every value in \((0,1)\) on the intervening collar, and is zero on the outer annulus. Its rank-one section \(v_c\) has relative Euler class \(c\). Put \[
+ b_{c,p}^{\eta}=(b_{c,p}-\eta)_+.
+\] For \(0\le\eta,\zeta<1\), the exact formulas are \[
+ \boxed{\quad[b_{c,p}^{\eta}]\le[b_{d,p}^{\zeta}]
+       \quad\Longleftrightarrow\quad
+       \eta\ge\zeta\ \text{ and }\ c-d\in p\mathbb Z,\quad}
+ \tag{1}
+\] and \[
+ \boxed{\quad[b_{c,p}^{\eta}]\ll[b_{d,p}^{\zeta}]
+       \quad\Longleftrightarrow\quad
+       \eta>\zeta\ \text{ and }\ c-d\in p\mathbb Z.\quad}
+ \tag{2}
+\] Here \(p\mathbb Z=\{0\}\) when \(p=0\). A source threshold at least one gives zero, which is below and way below every element. A target threshold at least one gives zero and admits no nonzero source comparison.
+
+In particular, at each fixed threshold the distinct classes are indexed exactly by \(\mathbb Z/p\mathbb Z\), with the convention \(\mathbb Z/0\mathbb Z=\mathbb Z\).
+
+\subsection{2. Equal residues give an actual unitary conjugacy}\hypertarget{equal-residues-give-an-actual-unitary-conjugacy}{}\label{equal-residues-give-an-actual-unitary-conjugacy}
+
+Suppose \(c=d+pm\). On the boundary \(A=S^1\times S^2\), choose a phase map \(f\) of winding \(m\). The preceding phase calculation gives \[
+ e(E,fv_d)=d+pm=c=e(E,v_c).
+ \tag{3}
+\] The sphere bundle of \(E|_A\) has fiber \(S^3\), which is two-connected, and \(A\) has dimension three. Its section homotopy classes, relative to a reference, form the torsor \(H^3(A;\mathbb Z)\). The boundary-to-relative connecting map \[
+ H^3(A;\mathbb Z)\longrightarrow H^4(X,A;\mathbb Z)
+\] is an isomorphism, since \(X\) retracts to \(S^2\). Thus (3) implies that \(v_c\) and \(fv_d\) are homotopic through actual unit sections.
+
+Lift this section homotopy to a path \(U_t\) of unitary bundle automorphisms of \(E|_A\), starting at the identity, with \[
+ U_1v_c=fv_d.
+ \tag{4}
+\] This is an actual path-lifting statement: the unitary action on unit sections has local polar sections. Compactness allows subdividing the homotopy into uniformly close steps, taking the corresponding polar unitaries, and composing them. It requires no global frame for \(L_p\).
+
+Use the radial identification of \(E\) with its pullback from \(S^2\). Choose a small annulus entirely inside the plateau where the field is \(P_E\). Let a radial parameter run from zero to one across that annulus, set the automorphism equal to the identity inside, and use \(U_1\) outside. Since the path starts at the identity, this defines a continuous global unitary automorphism \(U\) of \(E\) over \(X\). Extend it by the identity on the ambient orthogonal complement of \(E\).
+
+In the plateau every unitary of \(E\) preserves the positive field. Outside the plateau (4) sends the eigenvalue-one line of \(b_{c,p}\) to that of \(b_{d,p}\), and therefore also sends its orthogonal complement in \(E\) to the corresponding complement. Both fields use the same eigenvalues. Consequently \[
+ U b_{c,p}U^*=b_{d,p}
+ \tag{5}
+\] \textbf{literally as positive fields}. All their scalar cutoffs are conjugate by the same unitary.
+
+If also \(\eta\ge\zeta\), functional calculus gives \((b_{d,p}-\eta)_+\le(b_{d,p}-\zeta)_+\). This proves the sufficient direction of (1), including its actual cutoff order.
+
+\subsection{3. Pointwise ranks force the threshold inequality}\hypertarget{pointwise-ranks-force-the-threshold-inequality}{}\label{pointwise-ranks-force-the-threshold-inequality}
+
+If \(\eta<\zeta<1\), the strict radial profile has a nonempty annulus on which \(\eta<h(r)\le\zeta\). The source cutoff has rank two there, and the target cutoff rank one. Evaluation at any such point preserves Cuntz comparison, so comparison is impossible. Therefore a comparison in (1) must satisfy \(\eta\ge\zeta\).
+
+This argument also shows that distinct thresholds in the nonzero range give distinct Cuntz classes, even when the attachment residues agree.
+
+\subsection{4. A genuine source-cutoff embedding extracts the attachment residue}\hypertarget{a-genuine-source-cutoff-embedding-extracts-the-attachment-residue}{}\label{a-genuine-source-cutoff-embedding-extracts-the-attachment-residue}
+
+Assume now \([b_{c,p}^{\eta}]\le[b_{d,p}^{\zeta}]\), with both thresholds below one. Choose a small additional source cutoff \(\varepsilon>0\), with \(\eta+\varepsilon<1\). The Hilbert-module characterization of Cuntz comparison gives an actual isometric module embedding \[
+ V:H_{b_{c,p}^{\eta+\varepsilon}}
+          \longrightarrow H_{b_{d,p}^{\zeta}}.
+ \tag{6}
+\] Indeed the displayed source cutoff module is compactly contained in the original source module, so the definition of the order supplies an isomorphic submodule of the target. This is not an assumption that the whole uncut modules are isomorphic whenever their Cuntz classes compare.
+
+Let \(r_t\) be the radial interface determined by \(h(r_t)=t\), for \(0<t<1\), and let \(r_0\) denote the uncut interface. By Section 3, \(\eta\ge\zeta\). Choose a radius \(r_*\) strictly between the inner plateau boundary and \(r_{\eta+\varepsilon}\). On the entire closed smaller disk \(D_{r_*}^2\times S^2\), both the source in (6) and its target have their full rank-two range \(E\), with positive spectral margins. Local frame sections multiplied by a cutoff supported in this full-rank region belong to the source module. Applying (6) to them gives a continuous bundle isometry \[
+ T:E\longrightarrow E
+       \quad\text{over }D_{r_*}^2\times S^2.
+ \tag{7}
+\] It is unitary because the two fiber ranks are equal. The strict radius reserve is essential: no normalized newborn complement column is asserted to extend across its own rank-drop boundary.
+
+On the whole collar \(r\ge r_*\), the retained source section \(v_c\) has the constant positive eigenvalue \(1-\eta-\varepsilon\). Multiply it by a radial cutoff that is one on this collar and vanishes before its angular expression is needed. It is then a genuine source-module section. Its image under (6) is a continuous unit section \(w\) on the collar. At its inner boundary, \[
+ w=T v_c.
+\] At the target interface and on the outer annulus, the target range is \(\mathbb Cv_d\), so \[
+ w=f v_d
+\] there for a continuous unitary phase \(f\), with some winding \(m\in\mathbb Z\). The section \(w\) across the entire intervening collar is an actual homotopy between these two boundary unit sections, using the radial pullback identification of \(E\).
+
+The inner unitary (7) extends over the whole smaller disk product. Naturality of the relative Euler class under that complex bundle automorphism gives \[
+ e(E,Tv_c)=e(E,v_c)=c.
+\] The collar homotopy and the phase formula then give \[
+ c=e(E,fv_d)=d+pm.
+ \tag{8}
+\] This proves the necessary congruence in (1). It applies to arbitrary initial module embeddings and arbitrary interior mixing, and uses two actual source margins to avoid any boundary-frame oscillation.
+
+\subsection{5. Ambient compact containment}\hypertarget{ambient-compact-containment}{}\label{ambient-compact-containment}
+
+For any positive element \(t\), its functional-calculus cutoffs have supremum \([t]\) and are compactly contained in that class. Hence \[
+ x\ll[t]
+   \quad\Longleftrightarrow\quad
+   \exists\delta>0\quad x\le[(t-\delta)_+].
+\] Apply this with \(t=(b_{d,p}-\zeta)_+\). Its next cutoff is exactly \((b_{d,p}-(\zeta+\delta))_+\). Formula (1) now gives (2): a positive \(\delta\) can be chosen with \(\eta\ge\zeta+\delta\) precisely when \(\eta>\zeta\), and the same residue congruence is still necessary. If the target cutoff reaches one, it is zero and cannot dominate the nonzero source.
+
+Thus every nonzero member of this family is noncompact. The fact that some of them contain a global projection does not make the whole rank-stratified positive element compact.
+
+\subsection{6. Suprema within the cutoff family and its exact scope}\hypertarget{suprema-within-the-cutoff-family-and-its-exact-scope}{}\label{suprema-within-the-cutoff-family-and-its-exact-scope}
+
+For a fixed residue and a decreasing sequence of thresholds \(\eta_n\downarrow\eta\), \[
+ \sup_n[b_{c,p}^{\eta_n}]=[b_{c,p}^{\eta}].
+\] This follows directly from functional calculus. Conversely, an increasing sequence of nonzero members must have one fixed residue and nonincreasing thresholds by (1). Thus all increasing suprema that stay in this family are evaluated by the infimum of the thresholds. A strictly decreasing sequence of positive thresholds tending to zero is an actual ambient rapidly increasing approximation to the uncut class.
+
+The resulting description is an exact cutoff and order family, with a separate chain for every residue in \(\mathbb Z/p\mathbb Z\) and a common zero. It is not being called an additive Cu subsemigroup: addition of fields with unrelated thresholds can create several radial interfaces and has not been classified by this note. The comparison and compact-containment statements are ambient statements in \(Cu(C(D^2\times S^2))\), not merely an internally chosen auxiliary relation.
+
+\section{The entire low-trace K0 cone: a finite exterior-power obstruction and exact source ranges}\hypertarget{result-the-entire-low-trace-k0-cone-a-finite-exterior-power-obstruction-and-exact-source-ranges}{}\label{result-the-entire-low-trace-k0-cone-a-finite-exterior-power-obstruction-and-exact-source-ranges}
+
+ This note concerns the fixed factorial twisted algebra \(A_\alpha\), with the stage data and selected-ray positivity theorem in ../k0 positivity thresholds and exact perforation depth. It does not claim a complete description of its positive cone. It gives a representative-independent outer cone with a finite algebraic test in each specified trace regime, identifies its exact relationship with Chern classes, and proves sufficiency on two precisely stated source ranges.
+
+The distinction matters. A formal exterior-power condition is not, by itself, an unstable vector-bundle realization theorem. No such theorem is assumed in the statements below.
+
+\subsection{1. Stage notation and the geometric problem}\hypertarget{stage-notation-and-the-geometric-problem}{}\label{stage-notation-and-the-geometric-problem}
+
+Write \[
+h_i=N_0i!,\qquad q_i=i+1,\qquad
+d_i=\lfloor\alpha h_{i+1}\rfloor-\lfloor\alpha h_i\rfloor .
+\] The stage space \(X_i\) is a finite product of complex projective spaces and odd-dimensional spheres. The unit is the bundle \[
+H_i=\mathbf1^{N_0}\oplus
+\bigoplus_{\ell<i}L_\ell^{\oplus(q_\ell-1)h_\ell},
+\qquad \operatorname{rank}H_i=h_i,
+\] and \(A_i=\Gamma(\operatorname{End}H_i)\). Under the standard Morita identification \(K_0(A_i)=K^0(X_i)\), the connecting map sends a class \(x\) of virtual rank \(R\) to \[
+x_j=\pi_{ij}^{*}x+
+ \sum_{i\le\ell<j}m_\ell[L_\ell],
+\qquad
+m_\ell=\frac{R}{h_i}(q_\ell-1)h_\ell .
+\tag{1}
+\] Its rank is \(R_j=Rh_j/h_i\), and the limit trace is \[
+\beta=\frac{R}{h_i}.
+\tag{2}
+\] All \(m_\ell\) are nonnegative integers when \(R>0\). When \(0<\beta\le\alpha\), \[
+m_\ell\le d_\ell .
+\tag{3}
+\] Indeed, \(\beta h_\ell\) is integral and at most \(\lfloor\alpha h_\ell\rfloor\), while \[
+d_\ell\ge(q_\ell-1)\lfloor\alpha h_\ell\rfloor.
+\]
+
+The K-groups of the finite products \(X_i\) are torsion free. This follows from the usual K-theory of complex projective spaces and spheres and the torsion-free Künneth formula. In particular, \[
+\operatorname{ch}:K^0(X_i)\longrightarrow
+H^{\mathrm{even}}(X_i;\mathbb Q)
+\tag{4}
+\] is injective. Their integral cohomology is also torsion free.
+
+For a class \(x\in K^0(X_i)\) of rank \(R>0\), call the finite condition \[
+c_k(x)=0
+\quad
+\left(R<k\le\left\lfloor\frac{\dim X_i}{2}\right\rfloor\right)
+\tag{5}
+\] *Chern admissibility at its rank*. The classes above the displayed range vanish for dimensional reasons. The terminology in this note only names a test; it does not assert that \(x\) is a rank-\(R\) bundle.
+
+\subsection{2. Exterior powers and Chern admissibility}\hypertarget{exterior-powers-and-chern-admissibility}{}\label{exterior-powers-and-chern-admissibility}
+
+The standard exterior-power operation on topological K-theory is written \[
+\lambda_t(x)=\sum_{k\ge0}\lambda^k(x)t^k.
+\] For a virtual difference of bundles it is defined by the quotient of their total exterior powers, so \[
+\lambda_t(x+y)=\lambda_t(x)\lambda_t(y).
+\tag{6}
+\] If \(x\) is represented by a genuine bundle of rank \(R\), then \(\lambda_t(x)\) is a polynomial of degree \(R\).
+
+\textbf{Lemma 1.} Let \(X\) be a finite CW complex for which \(K^0(X)\) and \(H^{\mathrm{even}}(X;\mathbb Z)\) are torsion free, and let \(x\in K^0(X)\) have rank \(R\ge1\). Then \[
+\lambda^k(x)=0\quad(k>R)
+\quad\Longleftrightarrow\quad
+c_k(x)=0\quad(k>R).
+\tag{7}
+\]
+
+\textbf{Proof.} Put \[
+\gamma_t(x-R)
+=\lambda_{t/(1-t)}(x-R)
+=(1-t)^R\lambda_{t/(1-t)}(x).
+\tag{8}
+\] The substitution in (8), and its inverse, show that \(\lambda_t(x)\) has degree at most \(R\) if and only if \(\gamma_t(x-R)\) has degree at most \(R\).
+
+For every \(k\), the lowest nonzero possible cohomological degree of \(\operatorname{ch}(\gamma^k(x-R))\) is \(2k\), and its degree-\(2k\) component is \(c_k(x)\). This is the usual universal identity obtained from the formal Chern roots: a root \(a\) is replaced by \(e^a-1\). Consequently, vanishing of every \(\gamma^k(x-R)\), \(k>R\), implies rational vanishing of every \(c_k(x)\), \(k>R\). Torsion-free integral cohomology gives integral vanishing.
+
+For the converse, one may work degree by degree in the completed ring of symmetric functions over \(\mathbb Q\). The homogeneous-degree components of \[
+\prod_\nu\bigl(1+(e^{a_\nu}-1)t\bigr)
+\tag{9}
+\] are universal symmetric polynomials in the \(a_\nu\). For \(k>R\), the coefficient of \(t^k\) vanishes when there are only \(R\) variables. The kernel of specialization to \(R\) variables is the ideal generated by the elementary symmetric functions of indices \(R+1,R+2,\ldots\). Thus every homogeneous-degree component of the coefficient of \(t^k\), \(k>R\), is a polynomial in the Chern classes lying in the ideal generated by \(c_{R+1},c_{R+2},\ldots\). The same universal identities apply to virtual bundles, by taking quotients of the corresponding generating functions. If these higher Chern classes vanish, then \[
+\operatorname{ch}(\gamma^k(x-R))=0\quad(k>R).
+\] The Chern character is rationally injective for every finite CW complex; torsion-freeness of \(K^0(X)\) therefore makes it injective as in (4). Hence all these \(\gamma^k\) vanish integrally. Equation (8) proves the converse. \(\square\)
+
+This lemma makes an important scope correction explicit. On the particular spaces \(X_i\), exterior-power truncation does not give an obstruction stronger than the simultaneous vanishing of all Chern classes above the virtual rank. Its advantage below is the exact coefficient extraction and transport through the diagonal system.
+
+The operations and the algebraic splitting principle are classical. A primary reference is M. F. Atiyah and D. O. Tall, ``Group representations, \(\lambda\)-rings and the J-homomorphism,'' *Topology* 8 (1969), 253--297, Part I, especially §§4--6: \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/atiyahtall.pdf}. Their Theorem 6.1 is an algebraic splitting principle in an extension \(\lambda\)-ring. It is not a theorem realizing a formally finite-dimensional K-class by a bundle of that rank on the original space.
+
+\subsection{3. Exact reflection of the formal rank condition}\hypertarget{exact-reflection-of-the-formal-rank-condition}{}\label{exact-reflection-of-the-formal-rank-condition}
+
+\textbf{Theorem 2.} Fix \(x\in K^0(X_i)\) of rank \(R>0\) with \(R/h_i\le\alpha\). For every \(j\ge i\), \[
+\lambda_t(x)\text{ has degree at most }R
+\quad\Longleftrightarrow\quad
+\lambda_t(x_j)\text{ has degree at most }R_j .
+\tag{10}
+\] Equivalently, Chern admissibility is preserved and reflected by every future connecting map at this trace.
+
+If the limit class \(g\) of \(x\) is positive in \(K_0(A_\alpha)\), then \(x\) satisfies these equivalent conditions.
+
+\textbf{Proof.} New odd-sphere factors can be restricted to chosen basepoints. The remaining K-theory ring contains the projective-factor subring \[
+K^0(X_i)[z_i,\ldots,z_{j-1}]
+  /(z_i^{d_i+1},\ldots,z_{j-1}^{d_{j-1}+1}),
+\qquad z_\ell=[L_\ell]-1,
+\tag{11}
+\] and it is free as a \(K^0(X_i)\)-module on the indicated truncated monomials. The projective bundle formula gives (11); it is independent of a choice between the two conventional signs of the tautological generator, since \([L_\ell]-1\) has the same nilpotence order.
+
+By (1) and (6), \[
+\lambda_t(x_j)
+=\lambda_t(x)
+ \prod_{\ell=i}^{j-1}\bigl(1+(1+z_\ell)t\bigr)^{m_\ell}.
+\tag{12}
+\] If the source series has degree at most \(R\), the right side has degree at most \[
+R+\sum_\ell m_\ell=R_j.
+\] This proves preservation.
+
+For reflection, extract the coefficient of \[
+z_i^{m_i}\cdots z_{j-1}^{m_{j-1}}.
+\] It exists as a basis coefficient in (11) because of (3). In (12) that coefficient is exactly \[
+t^{\sum_\ell m_\ell}\lambda_t(x).
+\tag{13}
+\] There is no other term contributing to that monomial, since the degree in each \(z_\ell\) is at most \(m_\ell\). If (12) is a polynomial of degree at most \(R_j\), then (13) has that degree bound. It follows that \(\lambda_t(x)\) has degree at most \(R_j-\sum m_\ell=R\). Lemma 1 gives the Chern-class version.
+
+Finally, if \(g\) is positive in the K0 direct limit, there is some \(j\ge i\) for which \(x_j\) is represented by a genuine vector bundle of its rank. To see this precisely, represent \(g\) by a projection at a finite stage and pass to a common later stage where its K0 class equals the image of \(x\). A positive class at that stage is an actual bundle class under the Morita identification. Its exterior powers vanish above its rank, and reflection proves the desired source condition. \(\square\)
+
+The last conclusion also follows from the existing persistent Chern-class argument, but (10) is an exact two-way transport theorem for the formal rank condition itself. It treats every low-trace K0 element.
+
+It does not assert that the connecting maps are \(\lambda\)-ring homomorphisms. They are not being used as such. Equation (12) is the calculation for a fixed class and its explicit diagonal image. No canonical \(\lambda\)-ring structure on \(K_0(A_\alpha)\) is introduced here.
+
+\subsection{4. An outer cone with a finite test in each trace regime}\hypertarget{an-outer-cone-with-a-finite-test-in-each-trace-regime}{}\label{an-outer-cone-with-a-finite-test-in-each-trace-regime}
+
+Let \(G_\alpha=K_0(A_\alpha)\) and \(t_\alpha\) be its normalized trace pairing. Define \[
+\mathcal C_\alpha
+=\{0\}
+ \ \cup\ \{g:t_\alpha(g)>\alpha\}
+ \ \cup\ \left\{
+ \begin{array}{l}
+ g:0<t_\alpha(g)\le\alpha,\ \text{and a finite-stage}\\
+ \text{representative is Chern-admissible at its rank}
+ \end{array}\right\}.
+\tag{14}
+\]
+
+\textbf{Corollary 3.} The condition in (14) is independent of the finite-stage representative. The set \(\mathcal C_\alpha\) is an additive pointed cone, and \[
+G_\alpha^+\subseteq\mathcal C_\alpha
+\subsetneq \{0\}\cup\{g:t_\alpha(g)>0\}.
+\tag{15}
+\] The two cones \(G_\alpha^+\) and \(\mathcal C_\alpha\) agree on all trace fibers strictly above \(\alpha\), on the zero trace fiber, and on negative trace fibers.
+
+\textbf{Proof.} Two representatives of the same class agree at some common later stage. Theorem 2 transports and reflects admissibility, so it is independent of representatives. For additivity, it is enough to consider two nonzero elements with sum of traces at most \(\alpha\). Represent them at a common stage, with ranks \(R,S\). Their total Chern classes have degrees at most \(R,S\), respectively, so the total Chern class of their sum has degree at most \(R+S\). If the sum of traces exceeds \(\alpha\), it belongs to (14) by definition. Pointedness follows from positivity of the trace on every nonzero element of \(\mathcal C_\alpha\).
+
+The inclusion of the genuine cone follows from Theorem 2 at low trace and from the definition at high trace. The previously proved persistent Chern examples have positive trace at most \(\alpha\) but a nonzero Chern class above their rank. They lie outside \(\mathcal C_\alpha\), proving strictness of its containment in the strict trace cone. The inherited comparison-radius argument proves that every class of trace greater than \(\alpha\) is genuinely positive. Faithfulness of the trace on projections handles zero and negative traces. \(\square\)
+
+Once the class is known to satisfy \(0<t_\alpha(g)\le\alpha\), the additional condition in (14) is a finite algebraic test from its finite K-theory coordinates. The stage cohomology ring is an explicitly truncated polynomial algebra on the projective generators, tensored with the exterior algebra on the odd-sphere fundamental classes. The Chern character and Newton identities compute every Chern class through degree \(\lfloor\dim X_i/2\rfloor\). Exact rational arithmetic suffices for the zero tests, since these integral cohomology groups have no torsion. Comparing the rational trace with a completely arbitrary real parameter \(\alpha\) is a separate input requirement; no uniform algorithm for equality or order comparison with an unspecified real number is asserted.
+
+No claim is made that the first inclusion in (15) is equality or is strict. Determining that is the remaining full-cone problem.
+
+\subsection{5. Exact positivity for source rank one}\hypertarget{exact-positivity-for-source-rank-one}{}\label{exact-positivity-for-source-rank-one}
+
+\textbf{Theorem 4.} Let \(x\in K^0(X_i)\) have virtual rank one. Then its image in \(G_\alpha\) is positive if and only if \(x\) is the class of a line bundle on \(X_i\). Equivalently, \[
+g\in G_\alpha^+
+\quad\Longleftrightarrow\quad
+c_k(x)=0\quad(k\ge2)
+\quad\Longleftrightarrow\quad
+x=[\det x].
+\tag{16}
+\] Here \(1/h_i\le\alpha\), as follows from the fixed construction's choice \(\alpha N_0\ge2\).
+
+\textbf{Proof.} Positivity implies Chern admissibility by Theorem 2. If \(c_k(x)=0\) for \(k\ge2\), the Newton identities give \[
+\operatorname{ch}(x)=e^{c_1(x)}.
+\] The determinant line of a virtual bundle is an actual line bundle and has this same Chern character. Injectivity of (4) gives \(x=[\det x]\). A line bundle is positive already at stage \(i\), which proves the converse. \(\square\)
+
+In the present product spaces all degree-two cohomology comes from the projective factors. Thus the positive classes in this source rank-one slice are exactly \[
+\prod_{\ell<i}[L_\ell]^{a_\ell},
+\qquad a_\ell\in\mathbb Z.
+\tag{17}
+\] This describes the whole rank-one slice at each fixed source stage. It does not describe the entire limit trace fiber \(1/h_i\), because classes first represented at later stages at that trace have larger virtual ranks and can involve additional sphere factors.
+
+\subsection{6. Exact positivity in the first obstruction range}\hypertarget{exact-positivity-in-the-first-obstruction-range}{}\label{exact-positivity-in-the-first-obstruction-range}
+
+\textbf{Lemma 5.} Let \(X\) be a finite CW complex of dimension at most \(2R+2\), and let \(x\in K^0(X)\) have rank \(R\ge1\). Then \[
+x\in K^0(X)^+
+\quad\Longleftrightarrow\quad
+c_{R+1}(x)=0.
+\tag{18}
+\] No torsion-freeness assumption is needed for this lemma.
+
+\textbf{Proof.} Necessity holds for every rank-\(R\) bundle. For sufficiency, first represent \(x+1\) by an actual rank-\((R+1)\) bundle \(E\). Here is the standard stable-range argument with the endpoint included. Write \(x+1=[E_0]-[\mathbf1^m]\). Starting with \(E_0\), split off \(m\) trivial lines successively. At each split the current complex rank \(k\) satisfies \(k>R+1\), so its unit sphere has dimension \(2k-1>\dim X\), and elementary obstruction theory provides a nowhere-zero section. The final rank is \(R+1\).
+
+The unit sphere bundle of \(E\) has fiber \(S^{2R+1}\). Since \(\dim X\le2R+2\), its only possible obstruction to a section is the Euler class of the underlying oriented real bundle, namely \[
+c_{R+1}(E)=c_{R+1}(x).
+\] The local coefficient system is trivial because a complex bundle has its canonical orientation. If this class vanishes, a section exists over all of \(X\), and \(E\cong\mathbf1\oplus F\) for a rank-\(R\) complex bundle \(F\). Thus \(x=[F]\). \(\square\)
+
+For the obstruction identification, see Allen Hatcher, *Vector Bundles and K-Theory*, version 2.2, §3.3, especially Proposition 3.22, printed pp.105--106; the same book treats the top complex Chern class as the Euler class: \url{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}. The dimension cutoff in Lemma 5 is exactly why there are no higher obstruction groups to check.
+
+\textbf{Corollary 6.} Suppose \(x\in K^0(X_i)\) has rank \(R>0\), \(R/h_i\le\alpha\), and \[
+\dim X_i\le2R+2.
+\tag{19}
+\] Then the following are equivalent: its limit image is positive; \(x\) is Chern-admissible; \(c_{R+1}(x)=0\); and \(x\) is positive already at its source stage.
+
+\textbf{Proof.} Theorem 2 gives the necessary condition, and Lemma 5 gives sufficiency at the source. \(\square\)
+
+The source qualification is essential. Passing to later stages at a low trace generally enlarges the difference \(\dim X_j-2R_j\), so one cannot impose (19) by stabilization in this particular diagonal system.
+
+\subsection{7. The exact remaining problem}\hypertarget{the-exact-remaining-problem}{}\label{the-exact-remaining-problem}
+
+For a low-trace representative \(x\) satisfying (5) outside the source ranges just treated, the outstanding question is \[
+\exists j\ge i:
+\quad
+\pi_{ij}^{*}x+
+ \sum_{i\le\ell<j}
+ \frac{\operatorname{rank}x}{h_i}(q_\ell-1)h_\ell[L_\ell]
+\text{ is an actual bundle of its virtual rank?}
+\tag{20}
+\] The calculations above remove every possible Chern-class obstruction from (20) once (5) holds. They do not remove the higher unstable lifting obstructions for the classifying map into \(BU(R_j)\).
+
+An affirmative theorem for all such \(x\) would prove \[
+G_\alpha^+=\mathcal C_\alpha.
+\tag{21}
+\] A counterexample would have to be a Chern-admissible virtual class whose nonrealizability survives every explicitly prescribed addition in (20). Either outcome requires information beyond the algebraic \(\lambda\)-ring splitting principle. In particular, the formal extension ring in Atiyah--Tall Theorem 6.1 does not supply a vector bundle over \(X_i\) or over any of the target spaces in (20).
+
+The exact trace saturation theorem and the selected-ray thresholds remain valid, but they do not settle (20). Nor does the newly proved integer real-rank theorem imply such a bundle-realization assertion: real-rank approximation concerns tuples in an endomorphism algebra and supplies a canonical unrestricted generating tuple, whereas the embedding or rank-realization problem in (20) has no corresponding canonical section.
+
+Accordingly, this manuscript advances the full-cone computation by a finite, representation-independent test and two exact membership ranges. It leaves the actual whole low-trace cone open at the specified unstable lifting gate.
+
+\section{M4 four-manifold parity correction and actual counterexample}\hypertarget{result-m4-four-manifold-parity-correction-and-actual-counterexample}{}\label{result-m4-four-manifold-parity-correction-and-actual-counterexample}
+
+This addendum rejects one specific inference in the earlier M4 recipient-attempt note: the claim that the mod-two primitive coordinates necessarily satisfy a=b. The integral characteristic-number congruence does not imply that equality, and the actual counterexample below disproves it. The original files are preserved. No D4 endpoint was accepted using this inference.
+
+\subsection{Exact correction}\hypertarget{exact-correction}{}\label{exact-correction}
+
+Retain the M4 virtual bundle \[
+\zeta_4=\big((E-1)H_t+4H_yH_t-6H_x-9H_y+9\big)_{\mathbb R}
+\] over \(X=\mathbb {CP}^5_x\times\mathbb {CP}^8_y\times\mathbb {CP}^8_t\). It has \[
+w_2(\zeta_4)=y,\qquad
+p_1(\zeta_4)=-12x^2+6t^2+8ty-5y^2.
+\] For an oriented closed four-manifold with \(TM+f^*\zeta_4\) stably trivial, put \[
+X_2=\langle x^2,[M]\rangle,\quad
+T_2=\langle t^2,[M]\rangle,\quad
+T_Y=\langle ty,[M]\rangle,\quad
+Y_2=\langle y^2,[M]\rangle .
+\] The signature theorem gives \[
+3\sigma(M)=12X_2-6T_2-8T_Y+5Y_2.
+\] The integral class y is characteristic because \(y\bmod2=w_2(TM)\). The characteristic-vector congruence is \[
+Y_2\equiv\sigma(M)\pmod8.
+\] Subtracting three times this congruence from the signature identity yields \[
+6X_2-3T_2-4T_Y+Y_2\equiv0\pmod{12}.
+\] In particular, \[
+2X_2+T_2+Y_2\equiv0\pmod4,
+\] or equivalently \(2X_2+3(T_2+Y_2)\equiv0\pmod4\).
+
+The mod-two primitive equations alone give \[
+\begin{aligned}
+a&=T_2\bmod2=T_Y\bmod2=Y_2\bmod2,\\
+b&=X_2\bmod2=\langle xy,[M]\rangle\bmod2,\\
+c&=\langle xt,[M]\rangle\bmod2.
+\end{aligned}
+\] They do not determine \(T_2+Y_2\) modulo four from a. Thus the preceding congruence does not imply a=b.
+
+\subsection{An actual counterexample, not just compatible numbers}\hypertarget{an-actual-counterexample-not-just-compatible-numbers}{}\label{an-actual-counterexample-not-just-compatible-numbers}
+
+Let \[
+M=\mathbb {CP}^2\mathbin{\#}6\,\overline{\mathbb {CP}}^{\,2}.
+\] Write \(e_0,e_1,\ldots,e_6\) for the integral degree-two basis with intersection form \[
+\langle e_0^2,[M]\rangle=1,\qquad
+\langle e_i^2,[M]\rangle=-1\ (1\le i\le6),
+\qquad
+\langle e_ie_j,[M]\rangle=0\ (i\ne j).
+\] Choose the classifying map f by \[
+x=0,\qquad t=e_0,\qquad y=3e_0+e_1+\cdots+e_6.
+\] These line-bundle classifying maps land in the stated finite projective factors, since M has dimension four. The characteristic numbers are \[
+X_2=0,\qquad T_2=1,\qquad T_Y=3,\qquad Y_2=3,
+\qquad \sigma(M)=-5.
+\] The class y reduces to the characteristic element of the diagonal odd intersection form, hence \(w_2(TM)=y\bmod2\). Therefore \(TM+f^*\zeta_4\) is Spin. Its first Pontryagin class is zero: \[
+\langle p_1(TM)+p_1(f^*\zeta_4),[M]\rangle
+=-15+(6+24-15)=0.
+\] Since \(H^4(M;\mathbb Z)\cong\mathbb Z\), its Spin class \(q_1=p_1/2\) is zero as well. The four-type of \(BSpin\) is \(K(\mathbb Z,4)\), detected by q1, so this rank-four stable Spin bundle is stably trivial over M. A choice of stable trivialization gives an actual Pontryagin--Thom map \[
+F_{\rm odd}:S^4\longrightarrow X^{\zeta_4}=B_4.
+\] Its primitive coordinates are \[
+(a,b,c)=(1,0,0).
+\] Consequently the rejected equation a=b fails for actual normal data.
+
+\subsection{Dependency audit}\hypertarget{dependency-audit}{}\label{dependency-audit}
+
+The diagonal \(\mathbb {CP}^2\) construction in the older note remains valid independently. There \(x=y=t=h\), the total stable bundle is Spin with p1 zero, and its primitive coordinates are \((1,1,1)\). It never needed the asserted general parity condition.
+
+The exact epsilon product computation also remains valid. It was a full Steenrod comparison on the three independent formal degree-four primitive maps and proved \((a,b,c)\mapsto aT\). Its current script and report already state the corrected integral congruence and explicitly avoid a mod-two inference. Hence both the old diagonal map and the new map \(F_{\rm odd}\) have formal epsilon image T. Neither statement by itself proves that T survives: an incoming Adams boundary could still kill this associated class in the target.
+
+The actual tmf-unit comparison is entirely independent of the four-manifold parity argument. It uses the actual map \(B_4\to tmf\wedge B_4\), the full Cartan module, and its chain comparison. The source row maps \((r_1,r_2,r_3)\mapsto(r_1,r_2)\), and T has nonzero image. Naturality therefore still proves \(d_2(r_3)=0\). No characteristic-number restriction was used by that script or proof.
+
+The failed twisted-KO recipient, the point-source comparison, the h1-product rows, and the retained CP7-to-M4 residual Gysin gate are also unaffected.
+
+\subsection{Version disposition}\hypertarget{version-disposition}{}\label{version-disposition}
+
+The recipient-attempt main-note versions with hashes \seqsplit{3b951fff8b4442611c9bdc69b71095ac7a3c9c48b98afb6c44faccfcc07cd72b}, \seqsplit{a18ad0e3b99717f12594f7fa4406bdc6cf92125ed6e5d9b350d77f5f17aaaa39} and \seqsplit{97c10498a5eb0a4f0222aba817b9a47b429c2bc30ac4516899bd8ecacd2c38a3} all retain the invalid a=b inference. They are superseded only for that inference and preserved under versions. The current main entrypoint is corrected and points to this addendum.
+
+The precise corrected dependency and its hypotheses are stated here; the verification metadata alone does not establish the conclusion.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

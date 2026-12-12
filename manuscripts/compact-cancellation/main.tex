@@ -1,0 +1,671 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sc}{S_{\mathrm c}}
+\setlength{\emergencystretch}{2em}
+
+\title{Additional axioms for weak cancellation:\newline
+compact cancellation, infima, and the concrete pure case}
+\author{}
+\date{December 2026}
+
+\bibcite{APT}{APT}
+\bibcite{APRT}{APRT}
+\bibcite{GP}{GP}
+\bibcite{Lin}{Lin}
+\bibcite{TV}{TV}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newcommand{\texorpdfstringfix}[2]{#1}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a simple, almost unperforated Cu-semigroup satisfying (O5), weak
+cancellation is equivalent to cancellation in the submonoid of compact
+elements.  This reduction, implicit in Antoine--Perera--Thiel's
+near-unperforation argument, yields a sufficient order axiom: in the
+stably finite case, binary infima preserved by addition force weak
+cancellation.  Mere existence of infima is insufficient.  We verify
+that Antoine--Perera--Thiel's counterexample $\mathcal Z'$ has binary
+infima and satisfies (O6$^+$), (O7), and (O8), as well as (O5), almost
+unperforation, and almost divisibility, but still fails weak
+cancellation.  Thus even these strengthened decomposition axioms do
+not suffice.  In the concrete separable simple unital stably finite
+pure case, Lin's published theorem supplies stable rank one and hence
+weak cancellation.  Established results and elementary deductions
+from them are identified explicitly, with no claim to a complete
+axiomatization of the range of the Cuntz-semigroup functor.
+\end{abstract}
+
+\section{Definitions and the reduction}
+
+A Cu-semigroup is a positively ordered abelian monoid $S$ in which
+increasing sequences have suprema, every element is the supremum of a
+rapidly increasing sequence, and addition preserves increasing suprema
+and the way-below relation.  The notation $a'\ll a$ means that whenever
+$a\leq\sup_n b_n$ for an increasing sequence $(b_n)$, one has
+$a'\leq b_n$ for some $n$.  An element is compact if $a\ll a$.  The
+compact elements form a submonoid
+\[
+ \Sc=\{a\in S:a\ll a\}.
+\]
+The zero element is compact.  An ideal is a hereditary submonoid closed
+under increasing suprema; $S$ is simple if its only ideals are
+$\{0\}$ and $S$.
+
+We use the standard axiom (O5) of almost algebraic order in the following
+form: if
+\[
+ a+b\leq c,\qquad a'\ll a,\qquad b'\ll b,
+\]
+then there is $d\in S$ with
+\[
+ a'+d\leq c\leq a+d,\qquad b'\ll d.
+\]
+In particular, if $a$ is compact and $a\leq c$, then $c=a+d$ for some
+$d\in S$.  Almost unperforation means that, for $n\geq1$,
+\begin{equation}\hypertarget{eq:au}{}\label{eq:au}
+ (n+1)a\leq nb\quad\Longrightarrow\quad a\leq b.
+\end{equation}
+Weak cancellation means
+\begin{equation}\hypertarget{eq:wc}{}\label{eq:wc}
+ a+c\ll b+c\quad\Longrightarrow\quad a\ll b.
+\end{equation}
+Almost divisibility means that for $a'\ll a$ and $k\geq1$ there is
+$b\in S$ such that
+\[
+ kb\leq a,\qquad a'\leq(k+1)b.
+\]
+Gardella--Perera's Question~16.6 asks for additional axioms, alongside
+(O5) and (O6), forcing weak cancellation for simple almost
+unperforated and almost divisible Cu-semigroups
+\cite[Question~16.6]{GP}.  The arguments below give a sufficient
+condition involving infima, and show why several familiar
+decomposition axioms do not suffice.
+
+The condition studied here is ordinary cancellation of the monoid
+$\Sc$:
+\begin{equation}\hypertarget{eq:cc}{}\label{eq:cc}
+ a+c=b+c,\quad a,b,c\in\Sc
+ \quad\Longrightarrow\quad a=b.
+ \tag{$\mathrm C_{\mathrm c}$}
+\end{equation}
+All three variables in \eqref{eq:cc} are compact.  This should be
+distinguished from the stronger use of the phrase ``cancellation of
+compact elements'' in which a compact summand is cancelled from an
+inequality involving arbitrary elements of $S$.
+
+\begin{theorem}\hypertarget{thm:reduction}{}\label{thm:reduction}
+Let $S$ be a simple, almost unperforated Cu-semigroup satisfying (O5).
+Then
+\[
+ S\text{ is weakly cancellative}
+ \quad\Longleftrightarrow\quad
+ \Sc\text{ is a cancellative monoid}.
+\]
+If these conditions hold, $S$ is stably finite.
+\end{theorem}
+
+Theorem~\ref{thm:reduction} is extracted from the argument of
+Antoine--Perera--Thiel \cite[Theorem~5.6.10]{APT}.  In its compact case,
+that argument only needs cancellation of an equality among compact
+elements.  We give the extraction explicitly, including the finiteness
+and zero-element issues.
+
+\section{Structural input from Antoine--Perera--Thiel}
+
+An element $a$ is finite if $a+x=a$ forces $x=0$.  For a Cu-semigroup,
+stable finiteness means that every element which is way below some
+element is finite.  If $S$ is nonzero and simple, it has a largest
+element, written $\infty$, and
+\begin{equation}\hypertarget{eq:infinity}{}\label{eq:infinity}
+ \infty=\sup_{n\geq1}nx
+ \quad\text{for each }x\ne0.
+\end{equation}
+In this setting, $S$ is stably finite exactly when $\infty$ is
+noncompact \cite[Proposition~5.2.10]{APT}.
+
+An element $a$ is soft when for every $a'\ll a$ there is $k\geq1$ such
+that
+\begin{equation}\hypertarget{eq:soft}{}\label{eq:soft}
+ (k+1)a'\leq ka.
+\end{equation}
+In a simple stably finite Cu-semigroup satisfying (O5), every nonzero
+element is either compact or soft, exclusively
+\cite[Proposition~5.3.16]{APT}.  Finite sums of soft elements are soft
+\cite[Theorem~5.3.11]{APT}.  More generally, if $a$ is soft and $b$
+belongs to the ideal generated by $a$, then $a+b$ is soft
+\cite[Theorem~5.3.11(2)]{APT}.  In a simple semigroup this applies
+to every $b$ whenever $a$ is nonzero and soft.
+
+Write $a\leq_p b$ if $na\leq nb$ for all sufficiently large positive
+integers $n$.  A semigroup is nearly unperforated when
+$a\leq_p b$ implies $a\leq b$.  Equivalently, it suffices to require
+\begin{equation}\hypertarget{eq:near-two-test}{}\label{eq:near-two-test}
+ 2a\leq2b\text{ and }3a\leq3b
+ \quad\Longrightarrow\quad a\leq b
+\end{equation}
+for all $a,b$ \cite[Lemma~5.6.2]{APT}.  The structural theorem we use is
+\begin{equation}\hypertarget{eq:apt-criterion}{}\label{eq:apt-criterion}
+ \begin{gathered}
+ S\text{ simple and satisfying (O5)}
+ \quad\Longrightarrow\\[2pt]
+ \bigl(S\text{ stably finite and nearly unperforated}\bigr)\\
+ \Longleftrightarrow\
+ \bigl(S\text{ weakly cancellative and almost unperforated}\bigr).
+ \end{gathered}
+\end{equation}
+This is \cite[Theorem~5.6.10]{APT}.  The role of the next proof is to
+show that, once almost unperforation is given, \eqref{eq:cc} supplies the
+two conditions on the left of \eqref{eq:apt-criterion}.
+
+\section{Proof of the reduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+If $S=\{0\}$, every assertion is immediate.  Suppose henceforth that
+$S\ne\{0\}$.
+
+Assume first that $\Sc$ is cancellative.  The largest element
+$\infty$ cannot be compact: otherwise
+\[
+ \infty+\infty=0+\infty
+\]
+would be an equality in $\Sc$, and cancellation would give
+$\infty=0$.  Hence $S$ is stably finite by the criterion above.
+
+We will prove near unperforation.  Let $a,b\in S$ satisfy
+$a\leq_p b$.  If $a=0$, then $a\leq b$.  If $b=0$, choose a positive
+integer $N$ with $Na\leq Nb=0$; positivity gives $a\leq Na=0$, reducing
+to the same case.  We may assume $a,b\ne0$.
+
+Suppose first that $a$ is soft.  Given $a'\ll a$, choose $k\geq1$
+with $(k+1)a'\leq ka$.  Choose $N\geq1$ sufficiently large that
+$Na\leq Nb$.  Then
+\[
+ (Nk+1)a'
+ \leq N(k+1)a'
+ \leq Nka
+ \leq Nkb.
+\]
+Almost unperforation, with $Nk$ in place of $n$ in
+\eqref{eq:au}, gives $a'\leq b$.  Taking the supremum over a rapidly
+increasing sequence with supremum $a$ yields $a\leq b$.
+
+Suppose next that $b$ is soft.  Fix $N\geq1$ with $Na\leq Nb$.
+For $a'\ll a$ we have $Na'\ll Na\leq Nb$.  Since $Nb$ is soft, there
+is $k\geq1$ with
+\[
+ (Nk+1)a'\leq(k+1)Na'\leq kNb.
+\]
+Almost unperforation again gives $a'\leq b$, and the supremum gives
+$a\leq b$.
+
+It remains that $a$ and $b$ are compact.  Suppose that $Na<Nb$ for
+some sufficiently large $N$, where the strict inequality means
+$Na\leq Nb$ and $Na\ne Nb$.  Since $Na$ is compact, (O5) gives
+$d\in S$ with
+\[
+ Na+d=Nb.
+\]
+The inequality was strict, so $d\ne0$.  Simplicity and
+\eqref{eq:infinity} give $a\leq\sup_{k\geq1}kd$; compactness of $a$
+therefore gives $a\leq kd$ for some $k\geq1$.  Consequently,
+\[
+ (kN+1)a\leq kNa+kd=kNb.
+\]
+Almost unperforation gives $a\leq b$.
+
+In the remaining situation, $na=nb$ for every sufficiently large $n$.
+Choose $N\geq1$ so that both
+\[
+ Na=Nb,
+ \qquad
+ (N+1)a=(N+1)b.
+\]
+The common element $c=Na=Nb$ is compact and satisfies $a+c=b+c$.
+Ordinary cancellation in $\Sc$ gives $a=b$, as required.
+
+Thus $a\leq_p b$ always implies $a\leq b$.  We have proved both stable
+finiteness and near unperforation.  The implication from left to right in
+\eqref{eq:apt-criterion} now gives weak cancellation.
+
+Conversely, assume weak cancellation and let $a,b,c\in\Sc$ satisfy
+$a+c=b+c$.  Addition preserves compactness, so the common sum is
+compact.  Hence
+\[
+ a+c\ll b+c,
+ \qquad
+ b+c\ll a+c.
+\]
+Weak cancellation yields $a\ll b$ and $b\ll a$, whence $a=b$.
+This proves cancellation in $\Sc$ and completes the proof.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:convention}{}\label{rem:convention}
+If weak cancellation is formulated with the conclusion $a\leq b$
+instead of $a\ll b$, the two formulations agree for Cu-semigroups.
+Indeed, from $a+c\ll b+c$, rapidly increasing approximations of $b$
+and $c$ give $b'\ll b$ with $a+c\ll b'+c$.  The weaker formulation
+then gives $a\leq b'\ll b$.  Thus the use of
+\cite[Theorem~5.6.10]{APT} is independent of this notational convention.
+\end{remark}
+
+\section{Infima preserved by addition}
+
+\begin{corollary}\hypertarget{cor:no-compacts}{}\label{cor:no-compacts}
+If $S$ is simple, almost unperforated, satisfies (O5), and has no nonzero
+compact elements, then $S$ is weakly cancellative.
+\end{corollary}
+
+\begin{proof}
+The monoid $\Sc=\{0\}$ is cancellative, so
+Theorem~\ref{thm:reduction} applies.
+\end{proof}
+
+The preceding corollary requires neither a compact full element nor a
+nonelementary hypothesis.  For example, $\overline{\N}$ also fits
+Theorem~\ref{thm:reduction}, with compact submonoid $\N$.
+We now give an order-theoretic sufficient condition for the compact
+submonoid to be cancellative.
+
+A positively ordered monoid is \emph{inf-semilattice ordered} if every
+pair has an infimum and addition preserves these infima:
+\begin{equation}\hypertarget{eq:meet-distribution}{}\label{eq:meet-distribution}
+ (a\wedge b)+c=(a+c)\wedge(b+c)
+ \qquad(a,b,c\in S).
+\end{equation}
+This is the terminology of \cite[Definition~11.6]{GP}.  Existence of
+binary infima alone is a strictly weaker requirement.
+
+\begin{proposition}\hypertarget{prop:meet-compact}{}\label{prop:meet-compact}
+Let $S$ be a simple, stably finite Cu-semigroup satisfying (O5).
+If $S$ is inf-semilattice ordered, then $\Sc$ is cancellative.
+\end{proposition}
+
+\begin{proof}
+Let $a,b,c$ be compact and suppose $a+c=b+c=p$.  Write $m=a\wedge b$.
+By \eqref{eq:meet-distribution},
+\[
+ m+c=(a+c)\wedge(b+c)=p.
+\]
+We first show that $m$ is compact.  If $m=0$, this is automatic.
+If $m\ne0$ were noncompact, the compact--soft dichotomy would make
+$m$ soft.  Simplicity implies that $c$ belongs to the ideal generated
+by $m$, so $m+c$ would be soft by
+\cite[Theorem~5.3.11(2)]{APT}.  But $p=m+c$ is nonzero and compact,
+contrary to the same dichotomy.  Thus $m$ is compact.
+
+Since $m\leq a$, (O5) gives $d\in S$ with $a=m+d$.  It follows that
+\[
+ p+d=m+c+d=a+c=p.
+\]
+The element $p$ is compact and hence finite, so $d=0$ and $a=m$.
+The same argument gives $b=m$, proving $a=b$.  No compactness of
+the complement $d$ is required.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:meet-weak}{}\label{thm:meet-weak}
+Let $S$ be a simple, stably finite, almost unperforated Cu-semigroup
+satisfying (O5).  If binary infima exist and addition preserves them,
+then $S$ is weakly cancellative.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:meet-compact} supplies cancellation in $\Sc$;
+Theorem~\ref{thm:reduction} then applies.
+\end{proof}
+
+This sufficient axiom does not require almost divisibility or (O6).
+It is a familiar property of concrete Cuntz semigroups: if $A$ is
+separable and has stable rank one, then $\Cu(A)$ is inf-semilattice
+ordered \cite[Theorem~11.17]{GP}.  Our proof uses the order property
+directly, without assuming stable rank one or weak cancellation.
+
+Stable finiteness cannot be deleted from
+Theorem~\ref{thm:meet-weak}.  The simple semigroup $\{0,\infty\}$,
+with $\infty$ compact and $2\infty=\infty$, is almost unperforated,
+almost divisible, satisfies (O5), and has infima preserved by
+addition.  Nevertheless,
+\[
+ \infty+\infty=0+\infty\ll0+\infty,
+ \qquad \infty\not\ll0.
+\]
+For nonzero simple semigroups, the finiteness hypothesis can instead
+be stated as noncompactness of the largest element, by
+\eqref{eq:infinity} and \cite[Proposition~5.2.10]{APT}.
+
+\section{The decomposition axioms \texorpdfstring{(O6$^+$)}{(O6+)}, (O7), and (O8)}
+
+We recall the precise axioms used to test the strength of
+Theorem~\ref{thm:meet-weak}.  Axiom (O6) says that whenever
+$x'\ll x\leq y+z$, there are $s,t$ such that
+\[
+ x'\leq s+t,\qquad s\leq x,y,\qquad t\leq x,z.
+\]
+Here and below, $s\leq x,y$ means both $s\leq x$ and $s\leq y$.
+The stronger axiom (O6$^+$) says that whenever
+\[
+ x\leq y+z,\qquad u'\ll u\leq x,y,\qquad v'\ll v\leq x,z,
+\]
+there are $s,t$ with
+\begin{equation}\hypertarget{eq:o6plus}{}\label{eq:o6plus}
+ x\leq s+t,\qquad u'\ll s\leq x,y,\qquad v'\ll t\leq x,z.
+\end{equation}
+We use the equivalent one-sided formulation from
+\cite[Lemma~11.2]{GP}: given $x\leq y+z$ and $u'\ll u\leq x,y$,
+there is $s$ such that
+\begin{equation}\hypertarget{eq:o6-one-sided}{}\label{eq:o6-one-sided}
+ x\leq s+z,\qquad u'\ll s\leq x,y.
+\end{equation}
+Indeed, (O6$^+$) implies this by taking $v'=v=0$.  Conversely,
+first obtain $s$ from \eqref{eq:o6-one-sided}, and then apply it to
+$x\leq z+s$ and $v'\ll v\leq x,z$ to obtain $t$.  These choices
+satisfy \eqref{eq:o6plus}.
+
+Axiom (O7), introduced in \cite[Definition~2.1]{APRT}, requires
+that from
+\[
+ x'_1\ll x_1\leq w,\qquad x'_2\ll x_2\leq w
+\]
+one can find $v$ with
+\begin{equation}\hypertarget{eq:o7}{}\label{eq:o7}
+ x'_1,x'_2\ll v\leq w,x_1+x_2.
+\end{equation}
+Axiom (O8), from \cite[Definition~7.2]{TV}, requires that from
+\[
+ 2w=w,\qquad x+y\ll z+w,\qquad x'\ll x,\qquad y'\ll y
+\]
+one can find $z_1,z_2$ with
+\begin{equation}\hypertarget{eq:o8}{}\label{eq:o8}
+ \begin{gathered}
+ z_1+z_2\ll z,\qquad x'\ll z_1+w,\qquad y'\ll z_2+w,\\
+ z_1\ll x+w,\qquad z_2\ll y+w.
+ \end{gathered}
+\end{equation}
+The Cuntz semigroup of every $C^*$-algebra satisfies (O5), (O6),
+(O7), and (O8); the two latter assertions are
+\cite[Proposition~2.2]{APRT} and \cite[Theorem~7.4]{TV}.
+Stable rank one additionally implies (O6$^+$)
+\cite[Theorem~11.3]{GP}.
+
+\begin{lemma}\hypertarget{lem:o8-simple}{}\label{lem:o8-simple}
+Every simple Cu-semigroup satisfies (O8).
+\end{lemma}
+
+\begin{proof}
+The zero semigroup is immediate.  In a nonzero simple semigroup,
+an idempotent $w$ is either zero or the largest element $\infty$:
+if $w\ne0$, then simplicity and $2w=w$ give
+$\infty=\sup_n nw=w$.
+
+If $w=0$, interpolate to choose
+$x'\ll z_1\ll x$ and $y'\ll z_2\ll y$.
+Then $z_1+z_2\ll x+y\ll z$, and all the remaining conditions in
+\eqref{eq:o8} hold.  If $w=\infty$, choose $z_1=z_2=0$.
+The hypotheses imply $x',y'\ll\infty$; the other conditions
+follow from $0\ll z$ and $0\ll\infty$.
+\end{proof}
+
+Thus (O8) imposes no extra restriction in the simple setting of
+Question~16.6.  The next section also rules out using (O6$^+$) and
+(O7), even together, to supply the missing cancellation.
+
+\section{The strengthened counterexample \texorpdfstring{$\mathcal Z'$}{Z'}}
+
+Antoine--Perera--Thiel's example in \cite[Chapter~9, item~(8)]{APT}
+is the Cu-semigroup
+\[
+ \mathcal Z'
+ =\{0,c_1,c'_1,c_2,c_3,\ldots\}
+   \sqcup\{s_t:0<t\leq\infty\}.
+\]
+The symbols $c_n,c'_1$ distinguish compact elements from the soft
+elements $s_t$.  Define their ranks by
+$\rho(c_n)=n$, $\rho(c'_1)=1$, and $\rho(s_t)=t$, with
+$\rho(0)=0$.  Among the nonzero compact elements, a smaller rank
+means a smaller element, and equal ranks are comparable only when
+the elements agree.  Thus $c_1$ and $c'_1$ are incomparable.
+Soft elements are ordered by their ranks.  For a nonzero compact
+element $c$, the mixed order is
+\begin{equation}\hypertarget{eq:zprime-order}{}\label{eq:zprime-order}
+ s_t\leq c\iff t\leq\rho(c),
+ \qquad
+ c\leq s_t\iff\rho(c)<t.
+\end{equation}
+Zero is the least element.  Compact elements add by their ranks;
+in particular,
+\[
+ c'_1+c'_1=c_2,\qquad c'_1+c_n=c_{n+1}\quad(n\geq1).
+\]
+Mixed and soft sums satisfy
+\[
+ c+s_t=s_{\rho(c)+t},\qquad s_t+s_u=s_{t+u}.
+\]
+Zero is the additive identity.
+
+Antoine--Perera--Thiel verify that this is a Cu-semigroup satisfying
+(O5) and (O6), and that it has $\Cu(\mathcal Z)$-multiplication,
+where $\mathcal Z$ is the Jiang--Su algebra.
+It is simple and stably finite.  These latter properties are also
+visible directly: every nonzero element generates $s_\infty$, and
+every finite-rank element is finite, while $s_\infty$ is
+noncompact.  It is countably based: the compact elements together
+with the soft elements of positive rational rank form a countable
+basis for the way-below relation.  In particular, between any
+$a'\ll a$ one can find a member $b$ of that set with
+$a'\ll b\ll a$.
+
+For completeness, its regularity properties can be read off from
+the rank as well.  If $(n+1)a\leq nb$ and $a$ has nonzero finite
+rank, then $\rho(a)<\rho(b)$, which implies $a\leq b$.
+The cases $a=0$ and $a=s_\infty$ are immediate.  Thus
+$\mathcal Z'$ is almost unperforated.  If $a$ has finite positive
+rank $r$, take $b=s_{r/k}$; then $kb=s_r\leq a$ and
+$a\leq(k+1)b$.  Taking $b=0$ when $a=0$ and $b=s_\infty$
+when $a=s_\infty$ proves almost divisibility.
+
+The only incomparable pair in $\mathcal Z'$ is $c_1,c'_1$.
+Consequently every pair has an infimum: the smaller element when
+the pair is comparable, and
+\begin{equation}\hypertarget{eq:zprime-meet}{}\label{eq:zprime-meet}
+ c_1\wedge c'_1=s_1
+\end{equation}
+otherwise.
+
+\begin{proposition}\hypertarget{prop:zprime-axioms}{}\label{prop:zprime-axioms}
+The semigroup $\mathcal Z'$ satisfies (O6$^+$), (O7), and (O8).
+It has binary infima but addition does not preserve them, and it
+is not weakly cancellative.
+\end{proposition}
+
+\begin{proof}
+For (O6$^+$), use \eqref{eq:o6-one-sided}.  Suppose
+$x\leq y+z$ and $u'\ll u\leq x,y$.  If $x,y$ are comparable,
+set $s=\min\{x,y\}$.  Then $u'\ll s\leq x,y$, and
+$x\leq s+z$ follows either from $s=x$ or from the hypothesis
+$x\leq y+z$.
+
+If $x,y$ are incomparable, they are $c_1,c'_1$ in some order.
+The hypothesis forces $z\ne0$, since $z=0$ would give $x\leq y$.
+Set $s=s_1$.  This is the greatest common lower bound of $x,y$,
+so $u'\ll u\leq s$ gives $u'\ll s$.  For every nonzero $z$,
+the element $s_1+z$ is soft and has rank strictly greater than
+one.  It therefore dominates both $c_1$ and $c'_1$ by
+\eqref{eq:zprime-order}.  This proves \eqref{eq:o6-one-sided}.
+
+For (O7), take the data in \eqref{eq:o7}.  If $x_1,x_2$ are
+comparable, choose $v=\max\{x_1,x_2\}$.  Then $v\leq w$,
+$v\leq x_1+x_2$, and $x'_1,x'_2\ll v$.
+In the incomparable case, the pair is $c_1,c'_1$, and
+$x_1+x_2=c_2$.  A common upper bound $w$ is either compact of
+rank at least two or soft of rank $t>1$.  In the compact case
+choose $v=c_2$.  In the soft case choose a real number
+$1<r<\min\{2,t\}$ and set $v=s_r$; when $t=\infty$, any
+$1<r<2$ works.  In either case, $v\leq w,c_2$ and
+$c_1,c'_1\leq v$.  Since $c_1,c'_1$ are compact, they are
+way below $v$, and the requirements in \eqref{eq:o7} follow.
+
+Axiom (O8) follows from Lemma~\ref{lem:o8-simple} and simplicity.
+Although all infima exist, \eqref{eq:zprime-meet} gives
+\[
+ (c_1\wedge c'_1)+c_1=s_2
+ \ne c_2=(c_1+c_1)\wedge(c'_1+c_1),
+\]
+so addition does not preserve them.  Finally,
+\[
+ c_1+c'_1=c_2=c'_1+c'_1.
+\]
+This common sum is compact, while $c_1\not\leq c'_1$.
+Consequently weak cancellation fails.
+\end{proof}
+
+The example is the established APT example; the proposition records
+direct checks of its additional properties.  In particular, even
+for countably based, simple, stably finite semigroups, the combined
+assumptions (O5), (O6$^+$), (O7), (O8), almost unperforation,
+almost divisibility, and existence of binary infima do not imply
+weak cancellation.  The compatibility condition
+\eqref{eq:meet-distribution} supplies precisely the additional
+information used in Proposition~\ref{prop:meet-compact}.
+
+\section{The concrete pure case: Lin's theorem}
+
+A $C^*$-algebra is called pure when its Cuntz semigroup is almost
+unperforated and almost divisible, as defined in Section~1.
+The following is the specialization of Lin's theorem that is needed here.
+
+\begin{theorem}[Lin]\hypertarget{thm:lin}{}\label{thm:lin}
+Let $A$ be a separable, simple, unital, stably finite $C^*$-algebra.
+If $A$ is pure, then $A$ has stable rank one.
+\end{theorem}
+
+Lin proves the stronger statement that a separable simple pure
+$C^*$-algebra which is not purely infinite has stable rank one;
+see \cite[Corollary~4.5]{Lin} in arXiv version~2, and its
+Corollary~1.3 for the finite formulation.  The published version is
+\emph{Journal of Functional Analysis} \textbf{289} (2025), no.~9,
+111065.  Its Corollary~1.3 permits $\sigma$-unital finite simple
+algebras, and Theorem~1.4 states the simple pure dichotomy.
+We only use the separable unital specialization above, for which the
+full arXiv proof is available.  No nuclearity or UCT assumption is
+part of this result.
+
+\begin{corollary}\hypertarget{cor:concrete-pure}{}\label{cor:concrete-pure}
+Let $A$ be a separable, simple, unital, stably finite $C^*$-algebra
+such that $\Cu(A)$ is almost unperforated and almost divisible.
+Then $\Cu(A)$ is weakly cancellative.  In particular, its compact
+submonoid $V(A)$ is cancellative.
+\end{corollary}
+
+\begin{proof}
+The two semigroup hypotheses say exactly that $A$ is pure.
+Theorem~\ref{thm:lin} gives stable rank one.  The Cuntz semigroup
+of every stable-rank-one $C^*$-algebra is weakly cancellative;
+see \cite[Theorem~10.3]{GP}.  Cancellation of $V(A)$ follows
+either from stable rank one or from the compact-element implication
+in Theorem~\ref{thm:reduction}.
+\end{proof}
+
+Thus an extra projection-cancellation hypothesis is unnecessary in
+this concrete pure setting.  This conclusion must not be extrapolated
+to an arbitrary simple abstract Cu-semigroup satisfying (O5), (O6),
+almost unperforation, and almost divisibility: Lin's theorem is a
+theorem about $C^*$-algebras and uses their analytic structure.
+Proposition~\ref{prop:zprime-axioms} shows explicitly that adding
+(O6$^+$), (O7), and (O8) still does not bridge this gap.  By contrast,
+Theorem~\ref{thm:meet-weak} gives a sufficient abstract order axiom,
+with stable finiteness stated explicitly.  These are distinct
+conclusions concerning Gardella--Perera Question~16.6.
+
+\begin{corollary}\hypertarget{cor:zprime-range}{}\label{cor:zprime-range}
+There is no separable, simple, unital, stably finite $C^*$-algebra
+$A$ with $\Cu(A)\cong\mathcal Z'$.
+\end{corollary}
+
+\begin{proof}
+Such an algebra would be pure, so
+Corollary~\ref{cor:concrete-pure} would give weak cancellation,
+contradicting Proposition~\ref{prop:zprime-axioms}.
+\end{proof}
+
+This rules out the indicated finite separable realization of the
+specific APT example using Lin's theorem.  It is not a statement
+that every Cu-semigroup satisfying the stronger order axiom is
+realizable.
+
+The finiteness qualification is necessary.  The simple pure algebra
+$\mathcal O_2$ has Cuntz semigroup $\{0,\infty\}$, which fails
+weak cancellation as checked above.  Equally, a stably finite
+counterexample to weak cancellation without purity would not
+contradict Corollary~\ref{cor:concrete-pure}.
+
+\section*{References}
+
+\noindent\hypertarget{cite.APT}{\textbf{[APT]}}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1199.
+\href{https://doi.org/10.1090/memo/1199}{doi:10.1090/memo/1199}.
+\href{https://arxiv.org/abs/1410.0483}{arXiv:1410.0483}.
+Numbered results cited above agree with version~3 of the preprint.
+
+\medskip
+\noindent\hypertarget{cite.APRT}{\textbf{[APRT]}}
+R.~Antoine, F.~Perera, L.~Robert, and H.~Thiel,
+\emph{Edwards' condition for quasitraces on $C^*$-algebras},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{151} (2021), 525--547.
+\href{https://doi.org/10.1017/prm.2020.26}{doi:10.1017/prm.2020.26}.
+
+\medskip
+\noindent\hypertarget{cite.GP}{\textbf{[GP]}}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), no.~1, 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\medskip
+\noindent\hypertarget{cite.Lin}{\textbf{[Lin]}}
+H.~Lin,
+\emph{Strict comparison and stable rank one},
+J. Funct. Anal. \textbf{289} (2025), no.~9, 111065.
+\href{https://doi.org/10.1016/j.jfa.2025.111065}{doi:10.1016/j.jfa.2025.111065}.
+\href{https://arxiv.org/abs/2301.09250v2}{arXiv:2301.09250v2}.
+The full preprint version dated 20 February 2024 proves the
+separable simple pure case in Corollaries~1.3 and~4.5;
+the published version has different numbering and stronger scope.
+
+\medskip
+\noindent\hypertarget{cite.TV}{\textbf{[TV]}}
+H.~Thiel and E.~Vilalta,
+\emph{Nowhere scattered $C^*$-algebras},
+J. Noncommut. Geom. \textbf{18} (2024), 231--263.
+\href{https://doi.org/10.4171/JNCG/526}{doi:10.4171/JNCG/526}.
+
+\clearpage
+\appendix
+\input{separativity-addendum.tex}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

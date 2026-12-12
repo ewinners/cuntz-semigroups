@@ -1,0 +1,698 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\CP}{\mathbb CP}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\tmf}{\mathrm{tmf}}
+\newcommand{\ch}{\operatorname{ch}}
+\hypersetup{pdftitle={A surjective unitary inclusion in degree thirty-three},pdfauthor={},pdfsubject={Stunted projective spectra, the fourteen-stem, and explicit tmf Adams certificates}}
+\title{A surjective unitary inclusion\\in degree thirty-three\\\large Stunted projective spectra and explicit \(\tmf\) detection}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+We give an explicit proof that the standard inclusion
+\(U(9)\to U(11)\) is surjective on \(\pi_{33}\).
+A natural reflection map to a finite complex Stiefel manifold identifies
+its cokernel with the kernel of the bottom-cell map on the stable
+fourteen-stem of \(\CP^{17}/\CP^8\).
+A three-term ordinary Adams functional detects \(\sigma^2\).
+The other generator, \(\kappa\), is detected by connective topological
+modular forms: two possible incoming groups in the \(\A(2)\) cobar
+complex vanish, and a finite dual certificate proves that the bottom
+\(d_0\) class is nonzero. All finite algebra is specified by an explicit
+coaction, four rank minors, and cocycle and dual-functional certificates,
+with a short standard-library verifier supplied separately.
+We also prove that precomposition by \(\eta^2\) annihilates the image
+of \(\pi_{30}U(9)\to\pi_{30}U(11)\), using exact stable James
+indices and the actual torsion generator.
+Both conclusions are integral. The proof uses no asserted orientation
+of a multiple of the canonical line bundle.
+Classical complex-projectivity calculations may already imply the
+inclusion result; no priority claim is made.
+\end{abstract}
+
+
+
+\section{The inclusion and its projective formulation}
+
+All spaces are based, \(U(r)\) denotes the complex unitary group, and
+\(\pi_k^S(Z)=\pi_k(\Sigma^\infty Z)\). We write \(\pi_k^S\) for the
+stable stem of the sphere. Standard inclusions fix the added coordinates.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The standard inclusion induces an integral surjection
+\[
+ \pi_{33}U(9)\longrightarrow\pi_{33}U(11).
+\]
+More precisely, the bottom-cell map
+\[
+ i:S^{18}\longrightarrow X=\CP^{17}/\CP^8
+\]
+induces an injection
+\[
+ i_*:\pi_{14}^S\longrightarrow\pi_{32}^S(X).
+\]
+\end{theorem}
+
+The statements are connected by a natural Stiefel-space calculation,
+proved in Section~\ref{sec:stiefel}. The relevant classical stems are
+\begin{equation}\hypertarget{eq:stems}{}\label{eq:stems}
+ \pi_{12}^S=0,\qquad \pi_{13}^S=\Z/3,\qquad
+ \pi_{14}^S=\Z/2\{\sigma^2\}\oplus\Z/2\{\kappa\}.
+\end{equation}
+We use the standard Adams detectors \(h_3^2\) and \(d_0\) for the last
+two elements. These conventions and groups are recorded in
+\cite[Table A3.3]{Ravenel}, \cite[pp.~524--525]{Oshima}, and
+\cite[Table~1]{IWX}.
+
+Section~\ref{sec:kervaire} gives a small functional detecting the
+image of \(h_3^2\). Sections~\ref{sec:algebra}--\ref{sec:tmf} detect
+the image of \(\kappa\) using \(\tmf\). The finite algebra is fully
+specified and reproducible; its certificates form the supplement
+described in Section~\ref{sec:certificates}.
+
+This calculation arose as a numerical obstruction in a problem about
+compatible unitary families. Surjectivity alone supplies no such
+family, and no comparison theorem for five localized bundle fields
+is asserted here. The historical connection with complex
+projectivity is discussed in Section~\ref{sec:history}.
+
+\section{A natural Stiefel-space reduction}\hypertarget{sec:stiefel}{}\label{sec:stiefel}
+
+For \(r=9,11\), put
+\[
+ X_r=\CP^{17}/\CP^{r-1},\qquad V_r=U(18)/U(r).
+\]
+The usual reflection construction gives a map
+\begin{equation}\hypertarget{eq:reflection}{}\label{eq:reflection}
+ b_r:\Sigma X_r\longrightarrow V_r,\qquad
+ (z,\ell)\longmapsto I+(z-1)p_\ell\pmod{U(r)},
+\end{equation}
+where \(p_\ell\) is orthogonal projection onto the complex line
+\(\ell\subset\C^{18}\). The expression is constant when \(z=1\),
+and is the identity coset when \(\ell\subset\C^r\), so it factors
+through the displayed reduced suspension. Using the same reflection
+in both ranks makes the square with \(X_9\to X_{11}\) and
+\(V_9\to V_{11}\) strictly commute.
+
+\begin{lemma}\hypertarget{lem:stiefel}{}\label{lem:stiefel}
+There are natural isomorphisms
+\[
+ \pi_{33}U(r)\cong\pi_{34}V_r\cong\pi_{33}^S(X_r),
+ \qquad r=9,11,
+\]
+under which the unitary inclusion corresponds to the projective
+quotient \(X_9\to X_{11}\).
+\end{lemma}
+\begin{proof}
+We recall the normalization of the reflection model, rather than
+using only abstract group isomorphisms. Integral cohomology of
+\(V_r\) is exterior on generators in degrees
+\(2r+1,2r+3,\ldots,35\). Reflection pulls the primitive generator
+in degree \(2k+1\) back to a unit multiple of the suspended monomial
+\(x^k\), for \(r\le k\le17\). This is the unitary reflection
+calculation underlying the Bott--Toda model \cite{Bott,TodaBott}.
+Its coefficient can also be checked directly. The odd Chern
+character of the reflection class is the suspension of
+\(\ch(L)-1=\exp(x)-1\). Cohomology suspension kills products, and
+the coefficient of \(c_{k+1}\) in \(\ch_{k+1}\) is
+\((-1)^k/k!\). Comparing the coefficient \(x^k/k!\) shows that the
+integral primitive coefficient is \((-1)^k\), hence a unit.
+
+For \(r=9\), the first exterior product has degree \(19+21=40\).
+Consequently \(b_9\) is an integral homology isomorphism through
+degree thirty-nine. Both spaces are simply connected. Relative
+Hurewicz, applied to the mapping cylinder, implies in particular
+that it induces an isomorphism on \(\pi_{34}\). At rank eleven the
+first product has still greater degree, so the same conclusion
+holds. The space \(\Sigma X_9\) is eighteen-connected; Freudenthal
+is an isomorphism through degree thirty-six. The rank-eleven
+space is more highly connected. Thus
+\[
+ \pi_{34}V_r\cong\pi_{34}(\Sigma X_r)
+                  \cong\pi_{33}^S(X_r).
+\]
+
+In the fibration \(U(r)\to U(18)\to V_r\), the relevant part of the
+exact sequence is
+\[
+ 0=\pi_{34}U(18)\longrightarrow\pi_{34}V_r
+ \longrightarrow\pi_{33}U(r)\longrightarrow
+ \pi_{33}U(18)=\Z\longrightarrow\pi_{33}V_r.
+\]
+The last homomorphism is injective. Indeed, evaluation against the
+primitive degree-thirty-three cohomology generator after projecting
+to \(V_r\) is multiplication by the nonzero Bott integer \(16!\),
+up to sign. The boundary is therefore an isomorphism.
+Every construction used the same reflection and standard inclusion,
+which proves naturality.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:kernel}{}\label{prop:kernel}
+The cokernel of \(\pi_{33}U(9)\to\pi_{33}U(11)\) is naturally
+isomorphic to
+\[
+ \ker\bigl(i_*:\pi_{14}^S\longrightarrow\pi_{32}^S(X)\bigr).
+\]
+\end{proposition}
+\begin{proof}
+The cofibration
+\[
+ A=\CP^{10}/\CP^8\longrightarrow X_9\longrightarrow X_{11}
+\]
+and Lemma~\ref{lem:stiefel} identify the cokernel with
+\(\ker(\pi_{32}^S(A)\to\pi_{32}^S(X_9))\).
+The complex \(A\) has cells in dimensions eighteen and twenty.
+The formula \(\operatorname{Sq}^2x^9=x^{10}\) detects the nonzero
+attaching map \(\eta_{18}\in\pi_{19}S^{18}\), so
+\(A\simeq\Sigma^{18}C\eta\) stably. The Hopf cofiber gives
+\[
+ \pi_{13}^S\xrightarrow{\eta}\pi_{14}^S
+ \longrightarrow\pi_{14}(C\eta)\longrightarrow\pi_{12}^S.
+\]
+By \eqref{eq:stems}, the middle map is an isomorphism: its preceding
+map is zero, since its source has order three and its target has
+exponent two. The composite of its bottom cell with \(A\to X_9\)
+is precisely \(i\).
+\end{proof}
+
+\section{The filtration-two class}\hypertarget{sec:kervaire}{}\label{sec:kervaire}
+
+Set \(Z=\Sigma^{-18}X\) and \(M=H_*(Z;\F)\). Its basis
+\(b_9,\ldots,b_{17}\) has degrees \(|b_n|=2(n-9)\).
+Let \(\zeta_j=\chi(\xi_j)\) be the conjugate Milnor generators
+of the dual Steenrod algebra, with degree \(2^j-1\).
+We use the right homology coaction obtained from the usual left
+homology coaction by switching the tensor factors and applying the
+antipode. Thus coefficients in the left coaction are retained with
+\(\xi_j\) replaced by \(\zeta_j\). This is not a change of
+polynomial generators inside a fixed right coaction. In this convention
+\[
+ \Delta\zeta_j=\sum_{k=0}^j\zeta_k\otimes\zeta_{j-k}^{\,2^k},
+ \qquad \zeta_0=1;
+\]
+for example \(\Delta\zeta_2=\zeta_2\otimes1+
+\zeta_1\otimes\zeta_1^2+1\otimes\zeta_2\).
+
+Write \(C^{s,t}(M)\) for the normalized cobar complex, with
+\(b_n[a_1|\cdots|a_s]\) of total internal degree \(t\).
+Its differential is the sum of the reduced coaction on \(b_n\)
+and the reduced coproduct on each \(a_j\).
+
+\begin{lemma}\hypertarget{lem:h3}{}\label{lem:h3}
+The bottom-cell image of \(h_3^2\) is nonzero in
+\(\Ext_{\A_*}^{2,16}(\F,M)\).
+\end{lemma}
+\begin{proof}
+It is represented by \(z=b_9[\zeta_1^8|\zeta_1^8]\).
+Define a functional on \(C^{2,16}(M)\) to be one on exactly
+\[
+ b_9[\zeta_1^4|\zeta_1^{12}],\qquad
+ b_9[\zeta_1^8|\zeta_1^8],\qquad
+ b_9[\zeta_1^{12}|\zeta_1^4],
+\]
+and zero on all other monomial tensors. Its value on \(z\) is one.
+We verify that it vanishes on every boundary.
+
+A coaction term can contribute only from \(b_{9+s}\), for
+\(s=2,4,6\). The coefficient of
+\(b_9\otimes\zeta_1^{2s}\) is \(\binom9s\), which is even for
+each of these values. A coproduct term can contribute only from
+\(b_9[a]\), where
+\(a=\zeta_1^{16-3b}\zeta_2^b\), \(0\le b\le5\).
+Any higher Milnor generator leaves a higher generator in at least
+one tensor factor. For the displayed monomial, the functional's
+value on its reduced coproduct is
+\begin{equation}\hypertarget{eq:parities}{}\label{eq:parities}
+ \binom{16-3b}{4-b}+\binom{16-3b}{8-b}
+             +\binom{16-3b}{12-b}=0\pmod2.
+\end{equation}
+For \(b=0,1,2,3,4,5\), the three summands modulo two are
+\[
+ (0,0,0),\ (0,0,0),\ (1,0,1),\ (1,1,0),\ (1,1,0),\ (0,0,0).
+\]
+An out-of-range binomial coefficient is zero. This proves the claim.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:sigma}{}\label{prop:sigma}
+Both \(i_*(\sigma^2)\) and \(i_*(\sigma^2+\kappa)\) are nonzero.
+\end{proposition}
+\begin{proof}
+The only possible incoming Adams differential to \((s,t)=(2,16)\)
+is a \(d_2\) from \((0,15)\); that source is zero because \(M\)
+is concentrated in even degrees. Later sources have negative
+filtration. Naturality from the permanent sphere class \(h_3^2\)
+excludes outgoing differentials as long as its image is nonzero.
+Lemma~\ref{lem:h3} therefore gives a nonzero filtration-two
+associated-graded image of \(\sigma^2\).
+The class \(\kappa\) has filtration four, so its image cannot
+cancel that filtration-two class. The conclusion holds in completed
+stable homotopy, and hence in stable homotopy itself.
+\end{proof}
+
+\section{The finite \texorpdfstring{$\A(2)$}{A(2)} calculation}\hypertarget{sec:algebra}{}\label{sec:algebra}
+
+The quotient dual Hopf algebra is
+\begin{equation}\hypertarget{eq:A2}{}\label{eq:A2}
+ \A(2)_*=\F[\zeta_1,\zeta_2,\zeta_3]/
+                    (\zeta_1^8,\zeta_2^4,\zeta_3^2).
+\end{equation}
+In this quotient the right projective coaction on \(M\) is given by
+Table~\ref{tab:coaction}, where \(\bar\rho(b)=\rho(b)-b\otimes1\).
+Only even powers occur. Equivalently, it is reconstructed from
+\begin{equation}\hypertarget{eq:rho}{}\label{eq:rho}
+ [b_k\otimes\zeta_1^{2a}\zeta_2^{2b}]\rho(b_n)
+ =\binom{k}{a,b,k-a-b}\pmod2,
+ \quad k+a+3b=n,
+\end{equation}
+with \(9\le k\le n\le17\), \(0\le a\le3\), and \(0\le b\le1\).
+All other coefficients vanish. This is the ordinary projective
+Steenrod coaction in the right-coaction convention fixed above;
+the Milnor coproduct is as in \cite{Milnor}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c l}
+\toprule
+\(n\)&\(\bar\rho(b_n)\)\\
+\midrule
+9&\(0\)\\
+10&\(b_9\otimes\zeta_1^2\)\\
+11&\(0\)\\
+12&\(b_9\otimes\zeta_2^2+b_{10}\otimes\zeta_1^4+b_{11}\otimes\zeta_1^2\)\\
+13&\(b_{11}\otimes\zeta_1^4\)\\
+14&\(b_{11}\otimes(\zeta_2^2+\zeta_1^6)+b_{13}\otimes\zeta_1^2\)\\
+15&\(0\)\\
+16&\(b_{11}\otimes\zeta_1^4\zeta_2^2+b_{13}\otimes\zeta_2^2
+       +b_{14}\otimes\zeta_1^4+b_{15}\otimes\zeta_1^2\)\\
+17&\(b_{15}\otimes\zeta_1^4\)\\
+\bottomrule
+\end{tabular}
+\caption{The full reduced right \(\A(2)_*\)-coaction.}
+\hypertarget{tab:coaction}{}\label{tab:coaction}
+\end{table}
+
+\begin{lemma}[Exact finite algebra]\hypertarget{lem:finite}{}\label{lem:finite}
+For the comodule in Table~\ref{tab:coaction},
+\[
+ \Ext_{\A(2)_*}^{1,16}(\F,M)=0,\qquad
+ \Ext_{\A(2)_*}^{2,17}(\F,M)=0.
+\]
+The bottom map carries \(d_0\) to a nonzero element of
+\(\Ext_{\A(2)_*}^{4,18}(\F,M)\).
+\end{lemma}
+\begin{proof}
+Write \(D_s^t:C^{s,t}(M)\to C^{s+1,t}(M)\) for the differential.
+The explicit minors in the supplement certify the rank lower
+bounds in Table~\ref{tab:ranks}. Each is square and nonsingular
+over \(\F\). The verifier also checks
+\(D_1^{16}D_0^{16}=0\) and \(D_2^{17}D_1^{17}=0\).
+Since \(1+25=26\) and \(28+452=480\), these lower bounds are exact
+and prove both Ext vanishings.
+
+The supplement specifies a seventy-one-term sphere cocycle in
+length four and internal degree eighteen. Its cobar differential
+in the full dual Steenrod algebra is zero. Projection to
+\eqref{eq:A2} leaves thirty-four terms.
+The supplement also specifies a thirty-eight-term functional on
+\(C^{4,18}(M)\). It takes value one on the projected bottom cycle,
+and value zero on the differential of each of the 4,449 monomial
+basis elements of \(C^{3,18}(M)\). Hence the projected cycle is
+not a boundary, and the original sphere cycle is nonzero.
+The classical sphere group \(\Ext_{\A_*}^{4,18}(\F,\F)\) is
+one-dimensional, generated by \(d_0\); see
+\cite[Figure A3.1a]{Ravenel} and \cite[Figure~2.1]{BHHM}.
+The original cycle therefore represents \(d_0\), whose bottom
+image is nonzero as asserted.
+
+Section~\ref{sec:certificates} specifies the exact proof format,
+basis ordering, verification algorithm, and preserved files.
+These are finite arithmetic certificates, with no floating-point
+or sampled calculation.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c r r}
+\toprule
+Differential&Source dimension&Certified rank\\
+\midrule
+\(D_0^{16}\)&1&1\\
+\(D_1^{16}\)&26&25\\
+\(D_1^{17}\)&28&28\\
+\(D_2^{17}\)&480&452\\
+\bottomrule
+\end{tabular}
+\caption{Nonsingular minors sufficient for both Ext vanishings.}
+\hypertarget{tab:ranks}{}\label{tab:ranks}
+\end{table}
+
+\section{Detection by connective topological modular forms}\hypertarget{sec:tmf}{}\label{sec:tmf}
+
+Let \(\tmf\) denote connective topological modular forms at two.
+We use the primary facts
+\[
+ H^*(\tmf;\F)\cong\A//\A(2)
+\]
+and the natural Adams spectral sequence for connective finite \(Z\),
+\begin{equation}\hypertarget{eq:tmfass}{}\label{eq:tmfass}
+ E_2^{s,t}=\Ext_{\A(2)_*}^{s,t}(\F,H_*Z)
+ \ \Longrightarrow\ \pi_{t-s}(\tmf\wedge Z)^\wedge_2.
+\end{equation}
+The unit carries the sphere element \(\kappa\) to the nonzero
+\(\tmf\) class detected by \(d_0\).
+These facts appear explicitly in \cite[Section~5, Figure~5.1]{BHHM};
+the detector dictionary is in its Section~2.
+In the preserved author version, the cohomology and change-of-rings
+formula occur on page~15, and the named sphere images on pages~15--16.
+
+\begin{proposition}\hypertarget{prop:kappa}{}\label{prop:kappa}
+The image of \(\kappa\) under
+\(i_*:\pi_{14}^S\to\pi_{32}^S(X)\) is nonzero.
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:tmfass} to \(Z=\Sigma^{-18}X\). By
+Lemma~\ref{lem:finite}, the bottom image of \(d_0\) in \((4,18)\)
+is nonzero. An incoming \(d_r\) would have source
+\((4-r,19-r)\). For \(r=2,3\), these are \(\Ext^{2,17}\) and
+\(\Ext^{1,16}\), both zero. For \(r=4\), the source is
+\(\Ext^{0,15}=0\), since \(M\) has only even degrees.
+For \(r\ge5\), the source has negative filtration.
+
+Naturality from the permanent class detecting \(\kappa\) in
+\(\tmf\) excludes outgoing differentials. Inductively its image
+is a nonzero permanent cycle, so the bottom image of \(\kappa\)
+is nonzero in \(\pi_{14}(\tmf\wedge Z)^\wedge_2\). Its image in
+\(\pi_{14}(Z)=\pi_{32}^S(X)\) is therefore nonzero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:sigma} and \ref{prop:kappa} show that every
+nonzero element of \(\pi_{14}^S\) has nonzero bottom image.
+Thus \(i_*\) is injective. Proposition~\ref{prop:kernel} proves
+integral surjectivity of the unitary inclusion.
+\end{proof}
+
+\begin{remark}
+The top cell of \(X\) has dimension thirty-four, so removing it
+does not change \(\pi_{32}^S(X)\). Its coaction nevertheless
+matters on the Adams \(E_2\)-page: omitting \(b_{17}\) can create
+potential incoming classes. The certificate deliberately retains
+\(\CP^{17}/\CP^8\).
+\end{remark}
+
+\section{Reproducible finite certificates}\hypertarget{sec:certificates}{}\label{sec:certificates}
+
+The computation uses only \eqref{eq:A2}, the conjugate Milnor
+coproduct, and Table~\ref{tab:coaction}. The supplementary file
+\nolinkurl{c5_a2_certificates.json} contains the four rank minors,
+the full and projected cocycles, and the complete dual functional.
+Its SHA-256 is
+\begin{center}\scriptsize\ttfamily
+3c105a80c96dd0676085099d5f45407024ebb552bf4b52ac9bdbcb776eb50b87.
+\end{center}
+The file \nolinkurl{verify_c5_a2_certificates.py} uses only the
+Python standard library and imports no discovery programs.
+Its SHA-256 is
+\begin{center}\scriptsize\ttfamily
+d70679a14b9653feaf0143c85c81b2ec52d63c32e5baa43e910ead584af303cf.
+\end{center}
+Place both files together and run
+\begin{center}
+\nolinkurl{python verify_c5_a2_certificates.py}.
+\end{center}
+
+A monomial is encoded by its exponents \((a_1,a_2,a_3,a_4)\), of
+degree \(a_1+3a_2+7a_3+15a_4\). In the quotient their ranges are
+\(0\le a_1<8\), \(0\le a_2<4\), \(0\le a_3<2\), and \(a_4=0\).
+The last coordinate permits verification of the sphere cocycle
+before truncation; no higher generator occurs in degree eighteen.
+The monomial list is the lexicographic Cartesian product of these
+ranges, with degree sublists retaining that order.
+Words of length \(s\) and degree \(t\) are ordered first by the
+degree of their first factor, increasing from one, then by the
+monomial order within that degree, then recursively by the remaining
+word. The comodule basis is ordered first by \(n=9,\ldots,17\),
+then by these words. Every certificate index is thus unambiguous.
+
+The verifier reconstructs the coproduct by multiplying polynomial
+coproducts, and reconstructs the coaction from the factorial
+multinomial formula \eqref{eq:rho}. It checks coassociativity on
+every monomial of \(\A(2)_*\) and the comodule identity on all nine
+\(b_n\). Each prescribed square minor is formed explicitly and
+its full rank is checked by binary Gaussian elimination. The two
+needed differential compositions are computed directly.
+
+It then expands the differential of the sphere cocycle before
+truncation, projects its terms, and checks the differential of its
+bottom image. The dual functional is evaluated on that image and
+on every one of the 4,449 length-three boundaries. Successful
+output records the two Ext vanishings, the seventy-one-term sphere
+cocycle, its thirty-four-term projection, and the thirty-eight-term
+dual certificate.
+
+The certificates witness finite linear identities and nonzero
+minors; their validity does not depend on the discovery algorithm.
+An independently written coproduct, coaction, and linear-algebra
+implementation reproduced the same vanishing ranks and nonboundary
+result, with a different fifty-seven-term annihilating functional.
+That audit is preserved with the research record. Both
+implementations use exact arithmetic throughout.
+
+\section{Eta-square on a related inclusion image}\hypertarget{sec:etaimage}{}\label{sec:etaimage}
+
+The same natural model gives a second useful vanishing. It is a
+statement about an inclusion image; no assertion about arbitrary
+classes in the target is needed.
+
+\begin{theorem}\hypertarget{thm:etaimage}{}\label{thm:etaimage}
+For the standard inclusion \(j:U(9)\to U(11)\), the composite
+\[
+ \pi_{30}U(9)\xrightarrow{j_*}\pi_{30}U(11)
+                 \xrightarrow{\eta^2}\pi_{32}U(11)
+\]
+is zero. The second homomorphism is actual precomposition with
+\(\eta_{30}\eta_{31}:S^{32}\to S^{30}\).
+\end{theorem}
+
+\begin{proof}
+Put \(P_r=\CP^{15}/\CP^{r-1}\), for \(r=9,11\), and let \(h_r\)
+be the positive generator of the image of its stable top-cell map
+\[
+ \pi_{30}^S(P_r)\longrightarrow\pi_{30}^S(S^{30})=\Z.
+\]
+The stable James-number duality formula
+\cite[Proposition~4.5]{OshimaJames} identifies these indices with
+\(C\{n,7\}\) and \(C\{n',5\}\), respectively, where
+\(n=jM_7-16\) and \(n'=j'M_5-16\) for sufficiently large positive
+multiples of the relevant James periods. Choose those multiples
+divisible by a common multiple of the fixed polynomial denominators
+below. The denominator calculations can then be performed at the
+congruent integer \(-16\); no numerical period table is required.
+
+For even \(n\), \cite[Theorem~3.1]{OshimaJames} gives
+\begin{align*}
+ C\{n,4\}&=\frac{24}{\gcd(n,24)},\\
+ C\{n,5\}&=C\{n,4\}\operatorname{den}
+                         (C\{n,4\}\alpha_C(n,4)),\\
+ C\{n,6\}&=C\{n,5\},\\
+ C\{n,7\}&=C\{n,6\}\operatorname{den}
+                         (C\{n,6\}\alpha_C(n,6)),
+\end{align*}
+where \(\operatorname{den}\) denotes the positive reduced
+denominator. The polynomials in \cite[Lemma~1.16]{OshimaJames} are
+\begin{align*}
+ \alpha_C(n,4)&=
+ \frac{n(15n^3+150n^2+485n+502)}{2^7\,3^2\,5},\\
+ \alpha_C(n,6)&=
+ \frac{n(63n^5+1575n^4+15435n^3+73801n^2+171150n+152696)}
+ {2^{10}\,3^4\,5\cdot7}.
+\end{align*}
+At \(n=-16\), they give
+\[
+ C\{-16,4\}=3,\qquad
+ \alpha_C(-16,4)=\frac{15149}{180},\qquad
+ \alpha_C(-16,6)=\frac{135493}{2520}.
+\]
+Consequently
+\begin{equation}\hypertarget{eq:etaindices}{}\label{eq:etaindices}
+ h_{11}=3\cdot60=180,\qquad h_9=180\cdot14=2520.
+\end{equation}
+
+The original group-and-generator calculation
+\cite[Lemma~2(iv), \(m=11\)]{OshimaStems} states
+\begin{equation}\hypertarget{eq:etatarget}{}\label{eq:etatarget}
+ \pi_{30}^S(P_{11})=\Z\{z\}\oplus\Z/4\{t\},
+ \qquad t=i_{3*}[\nu]_2\nu.
+\end{equation}
+Here \(z\) has top-cell degree \(180\), and \([\nu]_2\) denotes
+the lift of \(\nu\) to the bottom two-cell projective quotient.
+The notation \(i_3\) denotes inclusion of that quotient into
+\(P_{11}\). The explicit generator matters: since the stable
+five-stem is zero, \(\nu\eta^2=0\), and hence
+\begin{equation}\hypertarget{eq:torsionetakill}{}\label{eq:torsionetakill}
+ t\eta^2=i_{3*}[\nu]_2(\nu\eta^2)=0.
+\end{equation}
+
+Let \(q:P_9\to P_{11}\) be the quotient. Write
+\(q_*a=kz+\ell t\) for \(a\in\pi_{30}^S(P_9)\).
+Naturality of the top-cell map and \eqref{eq:etaindices} imply
+\(180k\in2520\Z\), so \(14\mid k\).
+Since \(\eta^2\) has order two, \eqref{eq:torsionetakill} gives
+\begin{equation}\hypertarget{eq:stableetakill}{}\label{eq:stableetakill}
+ (q_*a)\eta^2=0\quad\text{in }\pi_{32}^S(P_{11})
+ \quad\text{for every }a\in\pi_{30}^S(P_9).
+\end{equation}
+We do not need to determine \(\pi_{32}^S(P_{11})\) or
+\(z\eta^2\) separately.
+
+To pass to actual unitary groups, use the fibrations with \(U(18)\)
+and the maps \(b_r:\Sigma X_r\to V_r\) from
+Section~\ref{sec:stiefel}. They induce isomorphisms in both degrees
+thirty-one and thirty-three, within the same homology and
+Freudenthal ranges proved there. Since \(\pi_{30}U(18)=0\),
+every \(\delta\in\pi_{30}U(9)\) is the boundary of an element of
+\(\pi_{31}V_9\), hence has a stable lift in \(\pi_{30}^S(X_9)\).
+The inclusion \(P_9\to X_9\) is an isomorphism on \(\pi_{30}^S\):
+its cofiber has only cells in degrees thirty-two and thirty-four.
+Thus the lift is represented by some \(a\in\pi_{30}^S(P_9)\).
+
+Equation~\eqref{eq:stableetakill} says that the included lift,
+precomposed with \(\eta^2\), is already zero in the smaller
+projective skeleton, hence in \(\pi_{32}^S(X_{11})\).
+The reflection isomorphism makes the corresponding element of
+\(\pi_{33}V_{11}\) actually zero. Finally the fibration boundary
+commutes with precomposition by a suspension:
+\[
+ \partial(\widetilde a\circ\Sigma\eta^2)
+                  =(\partial\widetilde a)\circ\eta^2.
+\]
+Naturality in the rank therefore gives \((j_*\delta)\eta^2=0\),
+as claimed. The proof kills every stable source lift, so its
+conclusion is independent of the choice of lift modulo the
+Bott class.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:etaimage} gives a nullhomotopy after inclusion
+in \(U(11)\). It does not give a nullhomotopy in \(U(9)\), or one
+fixing an additional prescribed rank-two block. Such relative
+requirements must be established separately in any geometric
+application.
+\end{remark}
+
+\section{Historical scope and limitations}\hypertarget{sec:history}{}\label{sec:history}
+
+The unitary/Stiefel/projective method is classical
+\cite{Bott,TodaBott}. The sphere generators and their ordinary and
+\(\tmf\) detectors are classical inputs \cite{Ravenel,Oshima,BHHM}.
+This account provides an explicit natural reduction for the stated
+inclusion, together with reproducible detection certificates.
+Recent work of Chatham--Hu--Opie \cite[Introduction and Section~3]{CHO}
+uses generalized cohomology, including topological modular forms,
+to detect unstable unitary classes through stunted projective spectra.
+That general detection method is an antecedent of the present
+calculation; the specific finite cobar witnesses are recorded here
+for direct verification.
+
+Oshima \cite[p.~505, footnote]{Oshima} points to Snow's 1978
+dissertation \cite{Snow} as determining two-primary complex
+projectivity through stem fifteen. The bottom-cell kernel here is
+of that classical type. A primary University of Washington catalog
+record was located, but the dissertation text was not obtained.
+It may already imply the numerical inclusion theorem. No
+uninspected result from it is used, and no first-computation claim
+is made.
+
+A direct full-\(\A\) calculation detects a nonzero bottom \(d_0\)
+on the \(E_2\)-page, but leaves a possible secondary incoming
+differential. The filtration-one group in internal degree sixteen
+contains both \(h_4\) and a class represented by
+\[
+ b_{11}[\zeta_2^4]+b_{13}[\zeta_1^8].
+\]
+Both representatives project to zero in \(\A(2)_*\), and the
+finite calculation proves that no replacement class occurs there.
+Thus the proof uses \(\tmf\) detection without deciding the
+unnecessary ordinary Adams differential, or assuming an orientation
+for a projective Thom spectrum.
+
+An application requiring compatible unitary families must still
+construct its boundary family and exact relative conditions before
+using the surjection. This paper settles the group-theoretic
+obstruction, and infers no such construction from stable detection.
+
+\begin{thebibliography}{99}
+\bibitem{BHHM} M.~Behrens, M.~Hill, M.~J.~Hopkins, and M.~Mahowald,
+Detecting exotic spheres in low dimensions using coker \(J\),
+\emph{J. London Math. Soc.} \textbf{101} (2020), 1173--1218;
+\href{https://doi.org/10.1112/jlms.12301}{doi:10.1112/jlms.12301}.
+Author version:
+\href{https://academicweb.nd.edu/~mbehren1/papers/exotic3.pdf}{exotic3.pdf}.
+\bibitem{Bott} R.~Bott, The stable homotopy of the classical groups,
+\emph{Ann. of Math.} \textbf{70} (1959), 313--337.
+\bibitem{CHO} H.~Chatham, Y.~Hu, and M.~Opie,
+High-corank torsion in homotopy of unitary groups via topological
+modular forms and higher real K-theories,
+\href{https://arxiv.org/abs/2608.19411}{arXiv:2608.19411v1} (2026).
+\bibitem{IWX} D.~C.~Isaksen, G.~Wang, and Z.~Xu,
+Stable homotopy groups of spheres,
+\href{https://arxiv.org/abs/2001.04247}{arXiv:2001.04247} (2020).
+\bibitem{Milnor} J.~Milnor, The Steenrod algebra and its dual,
+\emph{Ann. of Math.} \textbf{67} (1958), 150--171.
+\bibitem{Oshima} H.~Oshima, On F-projective stable stems,
+\emph{Osaka J. Math.} \textbf{16} (1979), 505--528;
+\href{https://doi.org/10.18910/8046}{doi:10.18910/8046}.
+\bibitem{OshimaJames} H.~Oshima, On stable James numbers of stunted
+complex or quaternionic projective spaces,
+\emph{Osaka J. Math.} \textbf{16} (1979), 479--504;
+\href{https://doi.org/10.18910/3855}{doi:10.18910/3855}.
+\bibitem{OshimaStems} H.~Oshima, On C-projective 8 and 10 stems,
+\emph{Osaka J. Math.} \textbf{17} (1980), 619--623;
+\href{https://doi.org/10.18910/12326}{doi:10.18910/12326}.
+\bibitem{Ravenel} D.~C.~Ravenel,
+\emph{Complex Cobordism and Stable Homotopy Groups of Spheres},
+second edition, AMS Chelsea Publishing, Providence, 2004.
+\bibitem{Snow} R.~E.~Snow, \emph{The complex projectivity of
+coextensions}, doctoral dissertation, University of Washington,
+1978, 81 leaves. Primary catalog: OCLC~19720101;
+University of Washington Mathematics Library, QA3.Th~26046.
+Text not inspected.
+\bibitem{TodaBott} H.~Toda, A topological proof of theorems of Bott
+and Borel--Hirzebruch for homotopy groups of unitary groups,
+\emph{Mem. Coll. Sci. Univ. Kyoto Ser. A Math.} \textbf{32}
+(1959), 103--119;
+\href{https://doi.org/10.1215/KJM/1250776701}{doi:10.1215/KJM/1250776701}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

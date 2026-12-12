@@ -1,0 +1,1712 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,needspace}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\mathrm{Cu}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lf}{\mathrm{lf}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HomCu}{\operatorname{Hom}_{\Cu}}
+\newcommand{\HH}[2]{\left[\!\left[#1,#2\right]\!\right]}
+\newcommand{\down}[1]{\mathord\downarrow #1}
+\newcommand{\eps}{\varepsilon}
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Lsc}{Lsc}
+\DeclareMathOperator{\KK}{KK}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Nb}{\Nbar}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ih}[2]{\HH{#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{Order-zero realization and scalar bivariant geometry\\
+\large Compact-operator targets, cycle spaces and twisting}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A$ be any separable $C^*$-algebra, and let $B$ be a
+separable $c_0$ sum of compact-operator algebras. Every
+$\Cu$-morphism $\Cu(A)\to\Cu(B)$ is induced by a
+$*$-homomorphism $A\to B\otimes\K$, and every element
+of the abstract internal hom $\HH{\Cu(A)}{\Cu(B)}$ is
+induced by a completely positive contractive order-zero map
+$A\to B\otimes\K$. No exactness or stable
+rank hypothesis is required. Realization in $B$ itself holds
+exactly when the endpoint satisfies the natural scale bound.
+The proof identifies the quotient
+seen by an actual scalar morphism as a $c_0$ sum of elementary
+algebras, and constructs order-zero maps from successive
+integer-multiplicity increments. We give an interval model using elementary irreducible
+representations with a norm finiteness condition. For unital
+$A$ it becomes a formula using finite-dimensional irreducible
+representations tagged by target summands. For a continuous-trace source with locally
+compact spectrum $X$, the internal hom is the countable
+interval completion of the monoid of locally finite integer
+cycles on $X$, independently of the Dixmier--Douady class.
+Its isomorphism type records precisely the underlying set
+with its family of relatively compact subsets.
+For compact spectra, finite-degree evaluation spaces are symmetric products.
+Their stabilization recovers ordinary homology, whereas an explicit twisted
+three-sphere calculation shows that these cycle data do not determine analytic
+K-homology. In particular,
+it detects compactness of $X$, while pointwise path endpoints
+need not determine internal-hom classes.
+\end{abstract}
+
+\section{Introduction and statement}
+
+The internal hom constructed by Antoine, Perera, and Thiel
+\cite{APT} is an object of the category $\Cu$ and is adjoint
+to its tensor product. They associate an abstract bivariant
+class to every completely positive contractive order-zero
+map and ask when this assignment is surjective
+\cite[Problem~6.7]{APT}. We prove surjectivity for arbitrary
+separable sources and every stabilized $c_0$ sum of
+compact-operator algebras as target. The scalar case is the
+main structural step. The lifting of actual
+$\Cu$-morphisms to $*$-homomorphisms is proved first, by an
+elementary compact-operator quotient argument. The scalar
+internal hom is algebraic, and successive differences of its
+compact stages can then be realized and assembled into a
+weighted direct sum.
+For an unstabilized target, we also characterize the precise
+image of the realization map by a bound at a strictly positive
+element.
+
+All double brackets below refer to the abstract internal hom
+of \cite{APT}. This object is distinct from the order-zero
+equivalence construction of Bosa, Tornetta, and Zacharias
+\cite{BTZ}. Surjectivity from actual order-zero maps does not
+assert factorization through that separate equivalence relation.
+
+We also give two explicit computations. For unital domains,
+the answer consists of countably supported extended integer
+cycles on the set of finite-dimensional irreducible
+representations. For continuous-trace domains, the compact
+monoid consists of locally finite cycles on the spectrum.
+The compact-spectrum specialization was obtained in earlier
+notes of this research program. The present extension permits
+noncompact spectra, where an actual scalar morphism may have
+infinitely many atoms escaping every compact set. Its interval
+completion retains information absent from the pointwise
+endpoint of a path. All proofs needed for this computation
+are included here.
+
+Throughout, $\Nbar=\{0,1,2,\ldots,\infty\}$ has its usual
+$\Cu$-structure. Let $X$ be second countable, locally compact,
+and Hausdorff. Define the positively ordered monoid
+\begin{equation}\hypertarget{eq:Mlf}{}\label{eq:Mlf}
+ M_{\lf}(X)=
+ \left\{m:X\to\N_0:
+       \sum_{x\in K}m(x)<\infty
+       \text{ for every compact }K\subseteq X\right\},
+\end{equation}
+with pointwise order and addition. Its elements will be called
+locally finite integer cycles. Their supports meet every
+compact set in finitely many points. In particular their
+supports are countable, since $X$ is $\sigma$-compact.
+
+For a positively ordered monoid $M$, write $\Lambda_\sigma M$
+for its countably generated directed lower intervals. The
+zero interval is $\{0\}$, order is inclusion, and
+\begin{equation}\hypertarget{eq:interval-operations}{}\label{eq:interval-operations}
+ I+J=\{z\in M:z\le x+y\text{ for some }x\in I,y\in J\},
+ \qquad \sup_j I_j=\bigcup_j I_j
+\end{equation}
+for increasing sequences. This is an algebraic
+$\Cu$-semigroup. Its compact elements are the principal
+intervals, and
+\begin{equation}\hypertarget{eq:interval-wb}{}\label{eq:interval-wb}
+ I\ll J\quad\Longleftrightarrow\quad
+ I\subseteq\down m\subseteq J
+ \quad\text{for some }m\in M.
+\end{equation}
+Indeed, an increasing cofinal sequence $m_j$ in $I$ gives
+$I=\sup_j\down{m_j}$; principal intervals are compact
+because increasing suprema are unions. These observations
+prove \eqref{eq:interval-wb}, and also verify the remaining
+$\Cu$ axioms directly from \eqref{eq:interval-operations}.
+
+Let $A$ be a separable continuous-trace $C^*$-algebra with
+spectrum $X$. For $x\in X$, let
+\[
+ r_x:\Cu(A)\longrightarrow\Nbar
+\]
+denote the fiber-rank morphism. Equivalently, use an
+irreducible representation $\pi_x:A\to\K(H_x)$ and its
+stabilization. The rank is independent of the chosen
+representative of the irreducible representation. For
+$m\in M_{\lf}(X)$ put
+\begin{equation}\hypertarget{eq:rank-sum}{}\label{eq:rank-sum}
+ \varphi_m(s)=\sum_{x\in X}m(x)r_x(s),
+ \qquad s\in\Cu(A),
+\end{equation}
+with $0\cdot\infty=0$.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+The assignment $m\mapsto\varphi_m$ is an isomorphism of
+positively ordered monoids
+\begin{equation}\hypertarget{eq:actual}{}\label{eq:actual}
+ M_{\lf}(X)\cong\HomCu(\Cu(A),\Nbar).
+\end{equation}
+It induces a canonical $\Cu$-isomorphism
+\begin{equation}\hypertarget{eq:main}{}\label{eq:main}
+ \HH{\Cu(A)}{\Nbar}\cong\Lambda_\sigma M_{\lf}(X).
+\end{equation}
+Every actual morphism in \eqref{eq:actual} is induced by a
+$*$-homomorphism $A\to\K$, and every class in
+\eqref{eq:main} is induced by a c.p.c. order-zero map
+$A\to\K$ in the sense of \cite[Theorem~6.3 and
+Definition~6.4]{APT}.
+\end{theorem}
+
+The general lifting and realization theorems are proved in
+Section~\ref{sec:general-scalar-target}, following the path
+observation in Section~\ref{sec:paths}. The explicit
+continuous-trace classification is proved in
+Section~\ref{sec:morphisms}. The result imposes no
+restriction on the Dixmier--Douady class. The final
+geometric classification appears in
+Theorem~\ref{thm:bornology}.
+
+\section{Scalar targets and algebraic internal homs}\hypertarget{sec:paths}{}\label{sec:paths}
+
+For $\Cu$-semigroups $S,T$, a generalized $\Cu$-morphism
+preserves zero, addition, order, and increasing suprema,
+but need not preserve $\ll$. On their monoid, the
+internal-hom auxiliary relation is
+\begin{equation}\hypertarget{eq:auxiliary}{}\label{eq:auxiliary}
+ f\prec g\quad\Longleftrightarrow\quad
+ f(a')\ll g(a)\text{ whenever }a'\ll a.
+\end{equation}
+The internal hom consists of cofinal-equivalence classes
+of paths $(f_\lambda)_{\lambda\in(0,1)\cap\Q}$ with
+$f_\lambda\prec f_\mu$ for $\lambda<\mu$; see
+\cite[Definitions~5.1 and~5.3]{APT}.
+
+\begin{proposition}\hypertarget{prop:scalar-path}{}\label{prop:scalar-path}
+For every $\Cu$-semigroup $S$, every stage of a path from
+$S$ to $\Nbar$ is an actual $\Cu$-morphism. Consequently
+there is a canonical $\Cu$-isomorphism
+\begin{equation}\hypertarget{eq:general-scalar}{}\label{eq:general-scalar}
+ \HH{S}{\Nbar}\cong
+ \Lambda_\sigma\HomCu(S,\Nbar),
+\end{equation}
+where the morphism monoid has pointwise order. In
+particular, every scalar internal hom is algebraic.
+\end{proposition}
+
+\begin{proof}
+Fix a stage $f_\lambda$ and elements $a'\ll a$ in $S$.
+Choose $\mu>\lambda$. The path condition gives
+$f_\lambda(a')\ll f_\mu(a)$ in $\Nbar$, so
+$f_\lambda(a')$ is finite. Monotonicity gives
+$f_\lambda(a')\le f_\lambda(a)$, and a finite integer
+is way below every larger element of $\Nbar$. Thus
+$f_\lambda(a')\ll f_\lambda(a)$, proving that this
+stage is a $\Cu$-morphism.
+
+If $f,g$ are actual $\Cu$-morphisms, then $f\le g$
+implies $f\prec g$. Conversely, if $f\prec g$, take a
+rapidly increasing approximation $a_j$ to $a$. Then
+$f(a_j)\le g(a)$ for every $j$, and passage to the
+supremum gives $f(a)\le g(a)$. Hence $\prec$ agrees
+with pointwise order on the actual morphisms.
+
+A path therefore determines the countably generated
+interval
+\[
+ I_f=\{g\in\HomCu(S,\Nbar):g\le f_\lambda
+                     \text{ for some }\lambda\}.
+\]
+Path domination is exactly inclusion of these intervals.
+Every countably generated interval admits an increasing
+cofinal sequence, which gives a rationally indexed path
+by repetition on subintervals tending to $1$. Addition
+of paths agrees with interval addition: two distinct
+indices can always be dominated by a single later
+index. Thus the correspondence is an additive order
+isomorphism. Since both sides are $\Cu$-semigroups,
+it preserves increasing suprema and $\ll$.
+\end{proof}
+
+The general compact-element theorem
+$\HH{S}{T}_{\mathrm c}\cong\HomCu(S,T)$ is due to
+\cite[Proposition~5.12]{APT}. Proposition
+\ref{prop:scalar-path} uses the special elementary
+order structure of $\Nbar$ to show that these compact
+elements are sup-dense. We make no separate priority
+claim for this path observation.
+
+\section{Scalar targets for arbitrary separable algebras}
+\hypertarget{sec:general-scalar-target}{}\label{sec:general-scalar-target}
+
+The scalar target admits a realization theorem that does not require
+commutativity, nuclearity, exactness, or stable rank one of the domain.
+The key point is that a faithful integer-valued Cu-morphism forces
+every spectral-cutoff hereditary algebra to be finite-dimensional.
+We use the ideal correspondence and quotient theorem for the Cuntz
+semigroup \cite[Theorems~1 and~5]{CRS}: a Cu ideal in $\Cu(A)$ is $\Cu(I)$ for
+an ideal $I\triangleleft A$, and
+$\Cu(A/I)\cong\Cu(A)/\Cu(I)$ with the usual quotient
+universal property. Separability makes all ideals used here
+$\sigma$-unital.
+
+\begin{lemma}\hypertarget{lem:scalar-orthogonal-bound}{}\label{lem:scalar-orthogonal-bound}
+If a $C^*$-algebra $D$ has no family of $N+1$ nonzero
+pairwise orthogonal positive elements, then $D$ is
+finite-dimensional.
+\end{lemma}
+
+\begin{proof}
+The zero algebra is harmless. Otherwise choose a pairwise
+orthogonal family of nonzero positive elements of maximum
+cardinality, say $b_1,\ldots,b_s$, where $s\le N$.
+No hereditary algebra $\overline{b_jDb_j}$ can contain two
+orthogonal nonzero positive elements, since they could replace
+$b_j$ and enlarge the family. Functional calculus therefore
+shows that the nonzero spectrum of $b_j$ consists of one
+point, so $b_j$ is a scalar multiple of a projection $p_j$.
+In the unital corner $p_jDp_j$, any nonscalar selfadjoint
+element would, again by functional calculus, give two
+orthogonal nonzero positive elements. Hence $p_j$ is minimal.
+
+Let $p=\sum_jp_j$. Maximality gives
+$(1-p)D(1-p)=0$, with the calculation performed in the
+unitization. Applying this equality to $aa^*$ and $a^*a$
+shows $(1-p)a=a(1-p)=0$ for every $a\in D$; thus $p$ is
+a unit of $D$. Each space $p_iDp_j$ has dimension at most
+one. Indeed, any nonzero member normalizes to a partial
+isometry between the two minimal projections, and every
+other member is a scalar multiple of it. Consequently
+$\dim D\le s^2<\infty$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:scalar-compact-quotient}{}\label{lem:scalar-compact-quotient}
+Let $B$ be a separable $C^*$-algebra admitting a faithful
+Cu-morphism $\lambda:\Cu(B)\to\Nbar$, where faithful means
+$\lambda(x)=0$ only for $x=0$. Then
+\begin{equation}\hypertarget{eq:scalar-compact-decomposition}{}\label{eq:scalar-compact-decomposition}
+ B\cong\bigoplus_{j\in J}^{c_0}\K(H_j)
+\end{equation}
+for a countable set $J$ and separable nonzero Hilbert spaces
+$H_j$.
+\end{lemma}
+
+\begin{proof}
+Let $b\in B_+$ and $\eps>0$, and put
+$c=(b-\eps)_+$. Since $[c]\ll[b]$, its value
+$N=\lambda([c])$ is finite. Every positive element of
+$\operatorname{Her}(c)$ is Cuntz below $c$, because $c$
+is strictly positive in that hereditary algebra. If
+$b_1,\ldots,b_{N+1}$ were nonzero orthogonal positive
+elements there, faithfulness and integrality would give
+\[
+ N+1\le\sum_{j=1}^{N+1}\lambda([b_j])
+ =\lambda\left(\left[\sum_{j=1}^{N+1}b_j\right]\right)
+ \le\lambda([c])=N,
+\]
+a contradiction. Lemma~\ref{lem:scalar-orthogonal-bound}
+therefore makes $\operatorname{Her}(c)$ finite-dimensional.
+
+Every minimal projection of this hereditary algebra is
+minimal in $B$: its compression of $B$ equals its
+compression of the hereditary algebra. The element $c$
+is a finite linear combination of such minimal projections.
+Since $(b-\eps)_+\to b$ in norm, the closed linear span
+of the minimal projections of $B$ is all of $B$.
+
+Here is the standard elementary decomposition argument,
+included to specify its scope. For a minimal projection
+$e$, the right ideal $Be$ is a Hilbert space, with inner
+product determined by $e x^*y e\in\C e$. The ideal
+$I_e=\overline{BeB}$ identifies with $\K(Be)$: the
+products $xy^*$ act as the rank-one operators on $Be$.
+For two minimal projections $e,f$, either $eBf=0$, or
+a nonzero member of $eBf$ normalizes to a partial
+isometry and gives $I_e=I_f$. In the former case the
+two ideals are orthogonal. Thus the ideals associated
+to the different equivalence classes of minimal
+projections are mutually orthogonal compact-operator
+algebras. Their algebraic direct sum is dense in $B$,
+so its norm closure is the $c_0$ direct sum
+\eqref{eq:scalar-compact-decomposition}. Separability
+makes the set of nonzero summands countable and each
+$Be$ separable.
+\end{proof}
+
+\begin{theorem}[Lifting every actual scalar Cu-morphism]
+\hypertarget{thm:scalar-general-lifting}{}\label{thm:scalar-general-lifting}
+For every separable $C^*$-algebra $A$ and every
+Cu-morphism $\varphi:\Cu(A)\to\Nbar$, there exists a
+$*$-homomorphism $\pi:A\to\K$ such that
+\begin{equation}\hypertarget{eq:scalar-general-lifting}{}\label{eq:scalar-general-lifting}
+ \Cu(\pi)=\varphi.
+\end{equation}
+More precisely, if $I\triangleleft A$ corresponds to
+$\ker\varphi$, then $A/I$ is a $c_0$ direct sum of
+compact-operator algebras, and the faithful descended
+morphism assigns a positive finite integer multiplicity
+to each summand's minimal projection.
+\end{theorem}
+
+\begin{proof}
+The zero map is induced by the zero homomorphism. In
+general $\ker\varphi$ is a Cu ideal: it is hereditary,
+additive, and closed under increasing suprema. Let
+$I\triangleleft A$ be its corresponding ideal. The
+quotient theorem gives a faithful Cu-morphism
+\[
+ \overline\varphi:\Cu(B)\longrightarrow\Nbar,
+ \qquad B=A/I.
+\]
+Faithfulness follows directly: if a class in $\Cu(B)$
+has value zero, lift it to $\Cu(A)$; the lift lies in
+$\ker\varphi=\Cu(I)$, so its quotient class is zero.
+Apply Lemma~\ref{lem:scalar-compact-quotient} to obtain
+$B=\bigoplus_{j\in J}^{c_0}\K(H_j)$.
+
+Let $e_j$ be a rank-one projection in the $j$th summand.
+Its image $n_j=\overline\varphi([e_j])$ is a positive
+finite integer, since $[e_j]$ is compact and the map
+is faithful. Under the familiar rank-coordinate
+description
+\[
+ \Cu(B)\cong\Nbar^J,
+\]
+with pointwise order and addition, every element is the
+increasing supremum of finite sums of finite multiples of
+$[e_j]$. Here $x\ll y$ exactly when $x\le y$ and $x$ has finite
+support and finite coordinates. The displayed power is not
+a categorical product in $\Cu$ when $J$ is infinite. Consequently
+\begin{equation}\hypertarget{eq:scalar-weight-formula}{}\label{eq:scalar-weight-formula}
+ \overline\varphi((r_j)_{j\in J})
+     =\sum_{j\in J}n_jr_j,
+\end{equation}
+where the sum denotes the supremum of finite
+subsums.
+
+Represent $B$ on the separable Hilbert space
+$H=\bigoplus_{j\in J}(H_j\otimes\C^{n_j})$ by the
+direct sum of $n_j$ copies of its $j$th canonical
+representation. Every image operator is compact:
+each block is compact and its norm tends to zero
+through the $c_0$ sum. Embedding $H$ in the fixed
+separable infinite-dimensional Hilbert space places
+the representation in $\K$. Its rank function is
+\eqref{eq:scalar-weight-formula}. Composition with
+$A\to B$ gives \eqref{eq:scalar-general-lifting}.
+\end{proof}
+
+\begin{proposition}[Order is algebraic on actual scalar maps]
+\hypertarget{prop:scalar-algebraic-order}{}\label{prop:scalar-algebraic-order}
+Let $\varphi,\psi:\Cu(A)\to\Nbar$ be Cu-morphisms,
+where $A$ is separable. Then
+\begin{equation}\hypertarget{eq:scalar-algebraic-order}{}\label{eq:scalar-algebraic-order}
+ \varphi\le\psi\quad\Longleftrightarrow\quad
+ \psi=\varphi+\chi
+ \quad\hbox{for some Cu-morphism }\chi:\Cu(A)\to\Nbar.
+\end{equation}
+The increment $\chi$ can be realized by a
+$*$-homomorphism $A\to\K$.
+\end{proposition}
+
+\begin{proof}
+The reverse implication is immediate. If
+$\varphi\le\psi$, then $\ker\psi\subseteq\ker\varphi$.
+Both maps factor through the quotient
+$B=A/I_\psi$, which is a compact-operator algebra by
+Theorem~\ref{thm:scalar-general-lifting}. On a minimal
+projection in its $j$th summand the two values are
+integers $0\le m_j\le n_j<\infty$. Define the
+increment by multiplicities $n_j-m_j$. The same
+direct-sum construction as in that theorem realizes
+these multiplicities by a homomorphism into $\K$.
+Finite-rank approximation in $\Cu(B)$ proves
+$\psi=\varphi+\chi$ on every class, without
+subtracting an indeterminate expression $\infty-\infty$.
+\end{proof}
+
+\begin{theorem}[General scalar order-zero realization]
+\hypertarget{thm:scalar-general-orderzero}{}\label{thm:scalar-general-orderzero}
+For every separable $C^*$-algebra $A$, the assignment
+from c.p.c. order-zero maps to the abstract scalar
+internal hom is surjective:
+\begin{equation}\hypertarget{eq:scalar-general-surjectivity}{}\label{eq:scalar-general-surjectivity}
+ \{\theta:A\to\K:\theta\text{ is c.p.c. order zero}\}
+ \longrightarrow\HH{\Cu(A)}{\Nbar}.
+\end{equation}
+Every element of this internal hom is an increasing
+supremum of compact elements induced by actual
+Cu-morphisms $\Cu(A)\to\Nbar$.
+\end{theorem}
+
+\begin{proof}
+Let $(f_\lambda)_\lambda$ represent a prescribed internal-hom
+element. By Proposition~\ref{prop:scalar-path}, every stage of
+this scalar path is an actual $\Cu$-morphism,
+and its auxiliary order is pointwise order.
+Choose a cofinal increasing sequence of parameters,
+and denote the corresponding maps by
+$f_1\le f_2\le\cdots$. Set $f_0=0$. By
+Proposition~\ref{prop:scalar-algebraic-order}, choose
+Cu-morphisms $\chi_j$ with
+$f_j=f_{j-1}+\chi_j$, and use
+Theorem~\ref{thm:scalar-general-lifting} to realize
+each $\chi_j$ by $\pi_j:A\to\K(H_j)$. Define
+\begin{equation}\hypertarget{eq:scalar-weighted-orderzero}{}\label{eq:scalar-weighted-orderzero}
+ \theta(a)=\bigoplus_{j=1}^{\infty}2^{-j}\pi_j(a)
+ \quad\hbox{on }\bigoplus_jH_j.
+\end{equation}
+The map is completely positive and contractive,
+and preserves orthogonality of positive elements
+blockwise. Each block is compact and the norms of
+the tail blocks tend to zero uniformly on bounded
+sets, so $\theta(a)$ is compact for every $a\in A$.
+
+The order-zero cutoff of \eqref{eq:scalar-weighted-orderzero}
+at $\eps>0$ is
+\[
+ \theta_\eps(a)=
+ \bigoplus_j(2^{-j}-\eps)_+\pi_j(a).
+\]
+Only finitely many summands survive. A positive
+scalar coefficient does not change the Cuntz
+class, so its induced generalized Cu-morphism is
+\[
+ \sum_{2^{-j}>\eps}\Cu(\pi_j)=f_N
+\]
+for the appropriate $N$. As $\eps\downarrow0$,
+these are precisely a cofinal sequence of the
+original path stages. Thus the abstract class of
+$\theta$ is the prescribed internal-hom element.
+
+Finally, an actual Cu-morphism satisfies
+$f\prec f$, so its constant path is compact in
+the path completion. The original path is the
+increasing supremum of these constant-stage
+classes, giving the last assertion.
+\end{proof}
+
+The statement concerns the map from actual
+order-zero maps to the abstract internal hom.
+It does not assert that this map factors through
+concrete bivariant Cuntz equivalence. No factorization through that equivalence relation is used.
+
+\begin{corollary}\hypertarget{cor:scalar-no-elementary-quotient}{}\label{cor:scalar-no-elementary-quotient}
+For a separable $C^*$-algebra $A$,
+\[
+ \HH{\Cu(A)}{\Nbar}=0
+ \quad\Longleftrightarrow\quad
+ A\text{ has no nonzero elementary quotient}.
+\]
+Here elementary means isomorphic to $\K(H)$ for a
+nonzero Hilbert space $H$.
+\end{corollary}
+
+\begin{proof}
+A nonzero actual scalar map gives a nonzero
+compact-operator quotient by
+Theorem~\ref{thm:scalar-general-lifting}, and any
+one of that quotient's summands is an elementary
+quotient of $A$. Conversely, an elementary
+quotient gives a nonzero scalar Cu-morphism.
+Theorem~\ref{thm:scalar-general-orderzero} shows
+that every nonzero internal-hom element has a
+nonzero actual path stage, proving the equivalence.
+\end{proof}
+
+\section{Targets that are sums of compact-operator algebras}
+\hypertarget{sec:compact-operator-targets}{}\label{sec:compact-operator-targets}
+
+The scalar realization theorem extends to every separable algebra of
+compact operators. Stabilization is essential in the unrestricted
+statement: the Cuntz semigroup of a nonzero finite matrix algebra
+does not record its matrix size.
+
+Fix
+\[
+ B=\bigoplus_{j\in J}^{c_0}\K(H_j),
+ \qquad
+ B^{\mathrm{st}}=B\otimes\K
+       \cong\bigoplus_{j\in J}^{c_0}\K,
+\]
+where $J$ is countable and the Hilbert spaces $H_j$ are nonzero
+and separable. The zero algebra is allowed by taking $J=\varnothing$.
+We write $T=\Cu(B)=\Cu(B^{\mathrm{st}})$.
+
+\begin{lemma}\hypertarget{lem:compact-target-waybelow}{}\label{lem:compact-target-waybelow}
+Under the rank identification
+\[
+ T\cong\Nbar^J,
+\]
+order, addition, and increasing suprema are coordinatewise.
+Moreover,
+\[
+ u\ll v
+ \quad\Longleftrightarrow\quad
+ u\le v,\quad
+ \#\operatorname{supp}(u)<\infty,\quad
+ u_j<\infty\ \text{for every }j.
+\]
+In particular, every element way below another element is compact,
+and every element below a compact element is compact.
+\end{lemma}
+
+\begin{proof}
+A positive element of $B^{\mathrm{st}}\otimes\K$ has a compact
+operator in every coordinate, with coordinate norms tending to zero;
+its Cuntz class is determined by the sequence of its ranks.
+Every sequence of ranks occurs: choose positive compact operators
+with those ranks and multiply the $j$th one by a positive scalar
+tending to zero. Comparison and the stated operations are
+coordinatewise. These assertions can also be read directly from
+the Hilbert modules over the discrete spectrum $J$.
+
+For completeness, exhaust $J$ by finite sets $F_n$ and, for
+$v\in T$, let
+\[
+ v^{(n)}_j=
+ \begin{cases}
+ \min\{v_j,n\},&j\in F_n,\\
+ 0,&j\notin F_n.
+ \end{cases}
+\]
+Then $v=\sup_n v^{(n)}$. Every finite-support finite-valued
+element is compact, because domination of its finitely many
+integer coordinates occurs at one common stage of any increasing
+sequence. Thus $u\ll v$ forces $u\le v^{(n)}$ for some $n$,
+and the converse follows from compactness of $u$.
+\end{proof}
+
+\begin{theorem}[Actual morphisms and their differences]
+\hypertarget{thm:compact-target-actual}{}\label{thm:compact-target-actual}
+Let $A$ be any separable $C^*$-algebra. Every Cu-morphism
+$\phi:\Cu(A)\to\Cu(B)$ is induced by a $*$-homomorphism
+\[
+ \pi:A\longrightarrow B\otimes\K.
+\]
+If $\phi,\psi:\Cu(A)\to\Cu(B)$ are Cu-morphisms with
+$\phi\le\psi$, there is a Cu-morphism $\chi$ with
+$\psi=\phi+\chi$, and $\chi$ is also induced by a
+$*$-homomorphism into $B\otimes\K$.
+\end{theorem}
+
+\begin{proof}
+Coordinate evaluation $T\to\Nbar$ is a Cu-morphism.
+Apply Theorem~\ref{thm:scalar-general-lifting} to each coordinate
+$\phi_j$ and obtain a $*$-homomorphism
+$\pi_j:A\to\K$ inducing $\phi_j$.
+
+These independently chosen lifts automatically have the norm decay
+needed for the $c_0$ direct sum. Indeed, let $a\in A_+$ and
+$\eps>0$. Since $[(a-\eps)_+]\ll[a]$, the element
+$\phi([(a-\eps)_+])$ is compact in $T$, hence has finite
+support. Outside that finite support,
+\[
+ [\pi_j((a-\eps)_+)]=
+ \phi_j([(a-\eps)_+])=0,
+\]
+so $\pi_j((a-\eps)_+)=0$. Functional calculus gives
+$\|\pi_j(a)\|\le\eps$. Consequently
+$\|\pi_j(a)\|\to0$ as $j$ leaves finite subsets of $J$.
+The same conclusion for arbitrary $a\in A$ follows by applying
+the positive case to $a^*a$. Thus
+\[
+ \pi(a)=(\pi_j(a))_{j\in J}
+\]
+belongs to $\bigoplus_J^{c_0}\K$ and defines the required
+$*$-homomorphism. Its coordinate rank maps are exactly $\phi_j$,
+so $\Cu(\pi)=\phi$.
+
+Now suppose $\phi\le\psi$. Proposition~\ref{prop:scalar-algebraic-order}
+gives, for every $j$, an actual Cu-morphism
+$\chi_j:\Cu(A)\to\Nbar$ such that
+$\psi_j=\phi_j+\chi_j$. Define
+$\chi(x)=(\chi_j(x))_{j\in J}$. It preserves zero, addition,
+order, and increasing suprema coordinatewise.
+If $x'\ll x$, then
+\[
+ \chi(x')\le\psi(x'),
+\]
+and $\psi(x')$ is compact by
+Lemma~\ref{lem:compact-target-waybelow}.
+Thus $\chi(x')$ is compact; since
+$\chi(x')\le\chi(x)$, it follows that
+$\chi(x')\ll\chi(x)$. Therefore $\chi$ is a
+Cu-morphism. The first part supplies its lift.
+This argument never subtracts two infinite coordinate values.
+\end{proof}
+
+\begin{theorem}[Order-zero realization for compact-operator targets]
+\hypertarget{thm:compact-target-orderzero}{}\label{thm:compact-target-orderzero}
+For any separable $A$ and $B$ as above, every element of
+\[
+ \HH{\Cu(A)}{\Cu(B)}
+\]
+is induced by a completely positive contractive order-zero map
+$A\to B\otimes\K$.
+Every internal-hom element is an increasing supremum of compact
+elements represented by actual Cu-morphisms.
+\end{theorem}
+
+\begin{proof}
+Let $(f_\lambda)_\lambda$ be a path of generalized Cu-morphisms
+representing an internal-hom element. If $x'\ll x$, choose
+$\mu>\lambda$. The path relation gives
+\[
+ f_\lambda(x')\ll f_\mu(x).
+\]
+Lemma~\ref{lem:compact-target-waybelow} makes
+$f_\lambda(x')$ compact. Monotonicity then gives
+$f_\lambda(x')\ll f_\lambda(x)$.
+Every path stage is therefore an actual Cu-morphism.
+For actual Cu-morphisms the path auxiliary relation is precisely
+pointwise order: the forward implication follows by approximating
+any $x$ by a rapidly increasing sequence, and the reverse implication
+uses preservation of $\ll$.
+
+Choose an increasing cofinal sequence of path stages
+$f_1\le f_2\le\cdots$ and set $f_0=0$.
+Theorem~\ref{thm:compact-target-actual} supplies actual
+Cu-morphisms $\chi_n$ and $*$-homomorphisms
+$\pi_n:A\to B\otimes\K$ such that
+\[
+ f_n=f_{n-1}+\chi_n,
+ \qquad
+ \Cu(\pi_n)=\chi_n.
+\]
+Define
+\[
+ \theta(a)
+   =\sum_{n=1}^{\infty}2^{-n}\pi_n(a)\otimes e_{nn}
+   \ \in\ (B\otimes\K)\otimes\K
+   \cong B\otimes\K.
+\]
+The sum converges in norm, with tail bounded by
+$2^{-N}\|a\|$ after $N$ terms. Each finite partial sum
+belongs to $(B\otimes\K)\otimes\K$.
+Block orthogonality proves that $\theta$ is completely positive,
+contractive, and order zero.
+
+Its order-zero functional-calculus cutoffs are
+\[
+ \theta_\eps(a)
+   =\sum_{n=1}^{\infty}
+        (2^{-n}-\eps)_+\pi_n(a)\otimes e_{nn}.
+\]
+For every $\eps>0$ this is a finite sum. Multiplying a
+$*$-homomorphism by a positive scalar does not change the
+induced generalized Cu-morphism; consequently the map induced
+by $\theta_\eps$ is
+\[
+ \chi_1+\cdots+\chi_{N(\eps)}=f_{N(\eps)},
+ \qquad
+ N(\eps)=\max\{n:2^{-n}>\eps\},
+\]
+with the sum zero if this set is empty.
+These maps are cofinal in the chosen path, so the internal-hom
+class of $\theta$ is the prescribed element.
+
+An actual Cu-morphism $f$ satisfies $f\prec f$.
+Its constant path is therefore compact in the path completion,
+and the original path is the increasing supremum of its
+cofinal constant stages. This proves the final assertion.
+\end{proof}
+
+\subsection{An explicit model using elementary representations}
+
+Let $\mathcal E(A)$ denote the unitary-equivalence classes of
+nonzero irreducible representations $\pi$ of $A$ satisfying
+\[
+ \pi(A)=\K(H_\pi).
+\]
+The equality is part of the definition: merely containing the
+compact operators is not sufficient. These classes may also
+be identified with primitive ideals having elementary quotient.
+For countable $J$, define $\mathcal M_J(A)$ to be the set of
+functions $m:\mathcal E(A)\times J\to\N_0$ such that
+\begin{equation}\hypertarget{eq:tagged-finiteness}{}\label{eq:tagged-finiteness}
+ \#\{(\pi,j)\in\supp m:\|\pi(a)\|\ge\eps\}<\infty
+ \quad\text{for every }a\in A_+\text{ and }\eps>0.
+\end{equation}
+Its order and addition are pointwise. A strictly positive
+$h_A\in A_+$ has $\|\pi(h_A)\|>0$ for every $\pi\in
+\mathcal E(A)$. Applying \eqref{eq:tagged-finiteness} at
+$\eps=1/n$ shows that every such support is countable.
+The zero algebra gives the zero monoid.
+
+For $m\in\mathcal M_J(A)$ define
+\begin{equation}\hypertarget{eq:tagged-map}{}\label{eq:tagged-map}
+ \Phi_m(s)_j=
+     \sum_{\pi\in\mathcal E(A)}m(\pi,j)\Cu(\pi)(s).
+\end{equation}
+Here $\Cu(\pi)$ is identified with the ordinary rank map
+on $\K(H_\pi)$.
+
+\begin{theorem}\hypertarget{thm:tagged-model}{}\label{thm:tagged-model}
+For $A,B,J$ as in Section~\ref{sec:compact-operator-targets},
+there are canonical isomorphisms
+\begin{equation}\hypertarget{eq:tagged-actual}{}\label{eq:tagged-actual}
+ \mathcal M_J(A)\cong
+       \HomCu(\Cu(A),\Cu(B))
+\end{equation}
+of positively ordered monoids, and
+\begin{equation}\hypertarget{eq:tagged-internal}{}\label{eq:tagged-internal}
+ \HH{\Cu(A)}{\Cu(B)}
+       \cong\Lambda_\sigma\mathcal M_J(A)
+\end{equation}
+of $\Cu$-semigroups. The first isomorphism is
+$m\mapsto\Phi_m$. In particular, actual morphisms have
+algebraic order and are determined uniquely by their tagged
+finite integer multiplicities.
+\end{theorem}
+
+\begin{proof}
+Given $m\in\mathcal M_J(A)$, form in each target coordinate
+the direct sum of $m(\pi,j)$ copies of $\pi$. Condition
+\eqref{eq:tagged-finiteness} ensures compactness of each
+coordinate image and norm convergence to zero through the
+target coordinates. Indeed, for any $a\ge0$ and $\eps>0$
+there are only finitely many irreducible blocks of norm at
+least $\eps$ across all tags; each such block is compact
+and has finite multiplicity. The resulting representation
+$A\to\bigoplus_J^{c_0}\K$ induces \eqref{eq:tagged-map}.
+
+Conversely, let $\phi:\Cu(A)\to\Cu(B)$ be actual.
+The scalar lifting theorem decomposes every coordinate
+$\phi_j$ into finite integer multiplicities of distinct
+irreducible representations with elementary image. Denote
+these multiplicities by $m(\pi,j)$. For $a\in A_+$ and
+$\eps>0$, the element
+$\phi([(a-\eps/2)_+])$ is compact and has finite target
+support. A pair $(\pi,j)$ with $m(\pi,j)>0$ and
+$\|\pi(a)\|\ge\eps$ belongs to one of these finitely many
+target coordinates. In each such coordinate, compactness
+of the scalar lifting representation at $a$ leaves only
+finitely many irreducible blocks of norm at least $\eps$.
+This proves \eqref{eq:tagged-finiteness}.
+
+To check uniqueness and order, consider two scalar coordinate
+maps at a fixed tag. Their sum has a compact-operator quotient
+by Theorem~\ref{thm:scalar-general-lifting}. Both maps
+factor through that quotient, and its minimal projections
+test the multiplicities of each elementary irreducible
+representation separately. Consequently comparison of the
+two maps is precisely coordinatewise comparison of their
+integer weights. Applying this at every tag proves
+\eqref{eq:tagged-actual}. Addition is immediate, and if
+$m\le n$ the difference $n-m$ still satisfies
+\eqref{eq:tagged-finiteness}.
+
+The proof of Theorem~\ref{thm:compact-target-orderzero}
+shows that every internal-hom path stage is actual and that
+the auxiliary relation on such stages is their pointwise
+order. The same interval argument as in
+Proposition~\ref{prop:scalar-path} therefore gives
+\eqref{eq:tagged-internal}.
+\end{proof}
+
+For a scalar target we write $\mathcal M(A)$ for
+$\mathcal M_{\{1\}}(A)$. Formula
+\eqref{eq:tagged-internal} is then a complete interval
+description of the scalar internal hom for every separable
+source. The continuous-trace calculation below translates
+its norm condition into ordinary local finiteness on a
+Hausdorff spectrum.
+
+\begin{corollary}[A matrix formula for a unital domain]
+\hypertarget{cor:compact-target-unital}{}\label{cor:compact-target-unital}
+Let $A$ be separable and unital, and let
+$\operatorname{Irr}_{\mathrm{fd}}(A)$ denote the set of unitary
+equivalence classes of irreducible finite-dimensional representations
+of $A$. Then
+\[
+ \HH{\Cu(A)}{\Cu(B)}
+ \cong
+ \left\{
+ m:\operatorname{Irr}_{\mathrm{fd}}(A)\times J\to\Nbar:
+ \operatorname{supp}(m)\text{ is countable}
+ \right\}.
+\]
+Order, addition, and increasing suprema are pointwise.
+An element is compact exactly when it has finite support and
+finite values, and $m\ll n$ exactly when $m$ is compact and
+$m\le n$.
+\end{corollary}
+
+\begin{proof}
+For a unital source, every $\pi\in\mathcal E(A)$ has
+finite-dimensional representation space, because the
+identity of $\pi(A)=\K(H_\pi)$ is compact. Hence
+$\mathcal E(A)=\operatorname{Irr}_{\mathrm{fd}}(A)$.
+Moreover $\|\pi(1_A)\|=1$, so
+\eqref{eq:tagged-finiteness} applied to $1_A$ forces
+finite total support. Conversely every finite tagged
+integer cycle satisfies that condition. The compact
+monoid in Theorem~\ref{thm:tagged-model} is therefore
+the free commutative monoid on
+$\operatorname{Irr}_{\mathrm{fd}}(A)\times J$.
+
+Its countable interval completion is the stated space
+of countably supported extended integer functions.
+Indeed, finite cycles below a pointwise supremum are
+captured at one common stage, and every countably
+supported function is the supremum of finite,
+finite-valued truncations. The same argument proves
+the asserted way-below relation. The generator at
+$(\pi,j)$ takes $[1_A]$ to $\dim H_\pi$ in the
+$j$th coordinate and to zero elsewhere.
+\end{proof}
+
+\subsection{The exact scale bound}
+
+Choose strictly positive elements $h_A\in A_+$ and $h_B\in B_+$.
+The pointwise endpoint of an internal-hom class $\xi$ will be
+denoted by
+\[
+ \sigma_\xi(s)=\sup_n f_n(s),
+ \qquad s\in\Cu(A),
+\]
+where $(f_n)$ is any increasing cofinal sequence of path
+stages. This generalized Cu-morphism is independent of the
+representative path. Under the rank identification of
+Lemma~\ref{lem:compact-target-waybelow},
+\[
+ [h_B]_j=\dim H_j\in\Nbar .
+\]
+
+\begin{theorem}[Realization in the original target]
+\hypertarget{thm:compact-target-scale}{}\label{thm:compact-target-scale}
+An actual Cu-morphism $f:\Cu(A)\to\Cu(B)$ is induced by a
+$*$-homomorphism $A\to B$ if and only if
+\begin{equation}\hypertarget{eq:actual-scale}{}\label{eq:actual-scale}
+ f([h_A])\le[h_B].
+\end{equation}
+An internal-hom class $\xi\in\HH{\Cu(A)}{\Cu(B)}$ is induced
+by a completely positive contractive order-zero map $A\to B$
+if and only if
+\begin{equation}\hypertarget{eq:orderzero-scale}{}\label{eq:orderzero-scale}
+ \sigma_\xi([h_A])\le[h_B].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f$ satisfies \eqref{eq:actual-scale}.
+Use Theorem~\ref{thm:compact-target-actual} to obtain
+coordinate representations $\pi_j:A\to\K(\ell^2)$, and
+restrict $\pi_j$ to its essential Hilbert space
+\[
+ L_j=\overline{\pi_j(A)\ell^2}.
+\]
+Strict positivity of $h_A$ implies that $\pi_j(h_A)$ has
+dense range and zero kernel on $L_j$: an approximate identity
+formed by functions of $h_A$ acts strongly as the identity
+on every nondegenerate representation. Thus
+\[
+ \dim L_j=\rank\pi_j(h_A)=f([h_A])_j\le\dim H_j.
+\]
+Embed $L_j$ isometrically into $H_j$ and extend the
+representation by zero on its orthogonal complement. These
+embeddings leave the coordinate norms unchanged, so the
+$c_0$ decay proved in
+Theorem~\ref{thm:compact-target-actual} is preserved. The
+result is a $*$-homomorphism $A\to B$ inducing $f$.
+Conversely, any such homomorphism has
+$\rank\pi_j(h_A)\le\dim H_j$ in every coordinate, proving
+necessity.
+
+Now suppose that \eqref{eq:orderzero-scale} holds. Choose
+increasing cofinal actual stages $f_n$ for $\xi$, put
+$f_0=0$, and choose actual increments $\chi_n$ and lifts
+$\pi_n:A\to B\otimes\K$ with
+$f_n=f_{n-1}+\chi_n$ and $\Cu(\pi_n)=\chi_n$, as in the
+proof of Theorem~\ref{thm:compact-target-orderzero}.
+For each coordinate $j$, restrict $\pi_{n,j}$ to its
+essential space $L_{n,j}$. The preceding argument gives
+\[
+ \dim L_{n,j}=\chi_n([h_A])_j .
+\]
+Consequently
+\[
+ \sum_{n=1}^{\infty}\dim L_{n,j}
+   =\sup_N\sum_{n=1}^N\chi_n([h_A])_j
+   =\sigma_\xi([h_A])_j
+   \le\dim H_j.
+\]
+We may therefore embed all the $L_{n,j}$ orthogonally into
+$H_j$. On their direct sum, define
+\[
+ \theta_j(a)=\bigoplus_{n=1}^{\infty}2^{-n}\pi_{n,j}(a),
+\]
+and extend by zero on the remaining part of $H_j$.
+Each coordinate is compact, because the blocks are compact
+and the tails have norm at most $2^{-N}\|a\|$ after $N$
+terms. The family $(\theta_j(a))_j$ belongs to the $c_0$
+sum: each finite collection of increment families has $c_0$
+decay, while the same tail bound is uniform in $j$.
+Thus $\theta:A\to B$ is a completely positive contractive
+order-zero map.
+
+Its supporting-operator cutoffs replace each coefficient
+$2^{-n}$ by $(2^{-n}-\eps)_+$. They consequently induce the
+cofinal maps $f_{N(\eps)}$, exactly as in
+Theorem~\ref{thm:compact-target-orderzero}. Hence $\theta$
+represents $\xi$. These are functional-calculus cutoffs of
+the order-zero map, rather than the pointwise expressions
+$(\theta(a)-\eps)_+$.
+
+Finally, if $\xi$ is represented by an order-zero map
+$\theta:A\to B$, the endpoint of its cutoff path sends
+$[h_A]$ to $[\theta(h_A)]$. The latter has coordinate rank
+at most $\dim H_j$. This proves necessity of
+\eqref{eq:orderzero-scale}.
+\end{proof}
+
+In the unital formula of
+Corollary~\ref{cor:compact-target-unital}, the criterion is
+particularly explicit: a cycle
+$m:\operatorname{Irr}_{\mathrm{fd}}(A)\times J\to\Nbar$
+is realizable by an order-zero map to $B$ precisely when
+\[
+ \sum_{\pi\in\operatorname{Irr}_{\mathrm{fd}}(A)}
+       m(\pi,j)\dim H_\pi\le\dim H_j
+ \qquad\text{for every }j\in J .
+\]
+
+\begin{remark}[The role of stabilization]\hypertarget{rem:compact-target-scale}{}\label{rem:compact-target-scale}
+The scale bound cannot be omitted:
+for $A=\C$ and $B=M_2$, the Cu-morphism sending $1$ to $3$
+has no $*$-homomorphic lift into $M_2$, and the corresponding
+compact internal-hom element has no order-zero representative
+into $M_2$. If every nonzero $H_j$ is infinite-dimensional,
+then \eqref{eq:orderzero-scale} is automatic, in accordance
+with $B\cong B\otimes\K$.
+For a nonunital domain, the norm finiteness condition in
+Theorem~\ref{thm:tagged-model} replaces finite support.
+The unital matrix formula is not asserted without that
+hypothesis.
+\end{remark}
+
+
+\section{Locally finite scalar morphisms}\hypertarget{sec:morphisms}{}\label{sec:morphisms}
+
+We now specialize the general lifting theorem to continuous-trace
+sources and prove the explicit computation in
+Theorem~\ref{thm:main}. We may stabilize $A$ when computing
+its Cuntz semigroup. The stable algebra is a section algebra
+of a locally trivial compact-operator bundle over $X$, by
+Dixmier--Douady theory \cite{DD}. No global finite-rank
+projection or restriction on the Dixmier--Douady class is
+needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\varphi:\Cu(A)\to\Nbar$ be a $\Cu$-morphism. Theorem
+\ref{thm:scalar-general-lifting} provides a representation
+whose irreducible summands have positive finite integer
+multiplicities. For a continuous-trace algebra, those
+irreducible summands are fiber evaluations at pairwise
+distinct points $x_j\in X$. Thus
+\[
+ \varphi(s)=\sum_j n_jr_{x_j}(s),\qquad
+                    n_j\in\N_{>0}.
+\]
+The same representation, after stabilization if required,
+takes values in compact operators.
+
+We show that its support is locally finite. Around any
+$x\in X$, choose a trivializing open set $U$ and a
+rank-one local projection $p$. Choose $g\in C_c(U)$ with
+$0\le g\le1$ and $g=1$ on a neighborhood $V$ of $x$.
+For every support point $x_j\in V$, the operator
+$\pi_{x_j}(gp)$ has an eigenvalue equal to one. Infinitely
+many such points would give infinitely many orthogonal
+unit eigenvectors in the compact image of $gp$, which
+is impossible. Hence $V$ meets the support in finitely
+many points. A finite neighborhood cover of any compact
+set proves that $m=\sum_jn_j\delta_{x_j}$ belongs to
+$M_{\lf}(X)$.
+
+Conversely, if $m\in M_{\lf}(X)$, form the representation
+\begin{equation}\hypertarget{eq:lf-star-realization}{}\label{eq:lf-star-realization}
+ \pi_m(a)=\bigoplus_{x\in\supp m}
+                   \pi_x(a)^{\oplus m(x)}.
+\end{equation}
+It acts on a separable Hilbert space. Given $a\in A$
+and $\eps>0$, the set
+$\{x:\|a(x)\|\ge\eps\}$ is compact and meets
+$\supp m$ in finitely many points. Each representation
+block is compact and has finite multiplicity. Therefore
+$\pi_m(a)$ is compact. The induced $\Cu$-morphism is
+exactly $\varphi_m$ in \eqref{eq:rank-sum}.
+
+The implication $m\le n\Rightarrow\varphi_m\le\varphi_n$
+is immediate. Conversely, the union of two locally finite
+supports admits, around each $x$, a trivializing neighborhood
+containing no other support points. A rank-one bump supported
+there and nonzero at $x$ tests exactly $m(x)$ and $n(x)$.
+Thus $\varphi_m\le\varphi_n$ implies $m\le n$ pointwise.
+Addition is given by sums of multiplicities. This proves
+\eqref{eq:actual}. Proposition~\ref{prop:scalar-path}
+gives \eqref{eq:main}, and
+Theorem~\ref{thm:scalar-general-orderzero} gives realization
+of every internal-hom class.
+\end{proof}
+
+For clarity, the order-zero realization has a direct geometric
+form in this case. If $m_j$ is an increasing cofinal sequence
+in an interval $I$, put $m_0=0$ and $d_j=m_j-m_{j-1}$.
+Then
+\begin{equation}\hypertarget{eq:weighted-realization}{}\label{eq:weighted-realization}
+ \phi(a)=\bigoplus_{j\ge1}\ \bigoplus_{x\in X}
+       \bigl(2^{-j}\pi_x(a)\bigr)^{\oplus d_j(x)}
+\end{equation}
+is a c.p.c. order-zero map to $\K$. Each fixed $j$ block
+is compact by \eqref{eq:lf-star-realization}, and the
+weights make the block norms tend to zero. If $h$ is the
+diagonal supporting operator with value $2^{-j}$ on the
+$j$th group and $\pi$ is the unweighted representation,
+its order-zero cutoff is
+\begin{equation}\hypertarget{eq:oz-cutoff}{}\label{eq:oz-cutoff}
+ \phi_\eps(a)=(h-\eps)_+\pi(a).
+\end{equation}
+For $2^{-(n+1)}<\eps<2^{-n}$ its induced scalar map is
+$\varphi_{m_n}$. These are cutoffs of the supporting
+operator of the map, not pointwise spectral cutoffs of
+$\phi(a)$.
+
+\section{Endpoints and the compact specialization}
+
+If $I=\bigcup_j\down{m_j}$, its endpoint as a
+generalized morphism is
+\begin{equation}\hypertarget{eq:endpoint}{}\label{eq:endpoint}
+ \sigma_I(s)=\sup_j\varphi_{m_j}(s)
+   =\sum_{x\in X}m_I(x)r_x(s),
+ \qquad m_I(x)=\sup_jm_j(x).
+\end{equation}
+The last equality is monotone convergence for
+nonnegative countable sums. The support of $m_I$
+is countable, but $m_I$ need not be locally finite
+and may take the value $\infty$.
+
+If $X$ is compact, $M_{\lf}(X)$ consists exactly
+of finite cycles. In that case the assignment
+$I\mapsto m_I$ identifies its interval completion
+with
+\[
+ D(X)=\{m:X\to\Nbar:\supp m\text{ is countable}\},
+\]
+with pointwise order and addition. To verify
+injectivity, a finite cycle below $m_I$ is
+dominated by one sufficiently late stage: only
+finitely many points and finitely many integer
+inequalities need to be met. Conversely, enumerate
+the support of an element of $D(X)$ and truncate
+both support and multiplicities to obtain an
+increasing finite-cycle approximation. In this
+model $m\ll n$ means that $m$ is finite and
+$m\le n$.
+
+For noncompact $X$, the interval generally cannot
+be replaced by $m_I$. This distinction is already
+visible for $X=\N$ with the discrete topology.
+Then $M_{\lf}(X)=\N_0^{\N}$. Let
+$u=(1,1,\ldots)$ and let $u_j$ be its truncation
+to the first $j$ coordinates. The two intervals
+\[
+ I=\down u,
+ \qquad J=\bigcup_j\down{u_j}
+\]
+have the same pointwise supremum $u$, but $J$ is
+strictly smaller than $I$. The first is compact;
+the second is not. Their endpoint morphisms
+nevertheless agree by \eqref{eq:endpoint}.
+
+For $A=c_0(\N)$, these two classes are realized
+respectively by
+\[
+ \pi((a_j))=\operatorname{diag}(a_j),
+ \qquad
+ \phi((a_j))=\operatorname{diag}(2^{-j}a_j).
+\]
+The first is a $*$-homomorphism with constant
+internal-hom path; the second has finite-support
+cutoff paths. This also illustrates why the
+supporting-operator cutoffs in
+\eqref{eq:oz-cutoff} matter.
+
+The discrete example is an instance of established
+categorical product theory. By
+\cite[Theorem~6.1]{APTprod}, $\Cu(c_0(\N))$ is the
+categorical coproduct of copies of $\Nbar$.
+Closedness of $\Cu$ makes its scalar internal hom
+the categorical product of those copies. The
+general product construction is
+\cite[Theorem~3.8 and Corollary~3.9]{APTprod}.
+Here its explicit form is
+$\Lambda_\sigma(\N_0^{\N})$; it is not the naive
+coordinatewise product with the ordinary product
+order's sequential way-below relation. We use the
+example to explain the noncompact formula, without
+claiming a new construction of $\Cu$-products.
+
+\section{The geometric information retained}
+
+The compact monoid in Theorem~\ref{thm:main}
+admits a precise intrinsic interpretation. A
+subset is called relatively compact when its
+closure is compact.
+
+\begin{lemma}\hypertarget{lem:relcompact}{}\label{lem:relcompact}
+For a subset $B$ of a second-countable locally
+compact Hausdorff space $X$, the following are
+equivalent: $B$ is relatively compact, and $B$
+contains no infinite subset meeting every compact
+set in finitely many points.
+\end{lemma}
+
+\begin{proof}
+If $\overline B$ is compact, an infinite subset
+of $B$ cannot have the stated property. Conversely,
+choose a compact exhaustion
+$K_j\subseteq\operatorname{int}K_{j+1}$ of $X$.
+If $B$ is not relatively compact, choose distinct
+$x_j\in B\setminus K_j$, avoiding the finitely
+many previously chosen points. This is possible
+because their union with $K_j$ is compact and
+cannot contain $B$. Every compact set is
+contained in some $K_N$, and hence meets
+$\{x_j:j\ge1\}$ only in its first $N-1$ points.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:bornology}{}\label{thm:bornology}
+Let $A_X,A_Y$ be separable continuous-trace
+$C^*$-algebras with spectra $X,Y$. Then
+\begin{equation}\hypertarget{eq:classification}{}\label{eq:classification}
+ \HH{\Cu(A_X)}{\Nbar}\cong
+ \HH{\Cu(A_Y)}{\Nbar}
+\end{equation}
+if and only if there is a bijection $p:X\to Y$
+such that $B\subseteq X$ is relatively compact
+exactly when $p(B)$ is relatively compact.
+Every isomorphism in \eqref{eq:classification}
+is induced on compact elements by pushforward
+of cycles along such a bijection, and this
+determines the whole isomorphism.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, a $\Cu$-isomorphism
+restricts on compact elements to an ordered
+monoid isomorphism
+$M_{\lf}(X)\to M_{\lf}(Y)$. The atoms of
+$M_{\lf}(X)$, meaning its nonzero elements that
+are not sums of two nonzero elements, are exactly
+the one-point cycles $\delta_x$. Indeed, any
+other nonzero cycle admits subtraction of one
+copy of a point mass and has a nonzero remainder.
+The isomorphism therefore induces a bijection
+$p:X\to Y$ on these atoms.
+
+For every $m\in M_{\lf}(X)$ its multiplicity
+at $x$ is recovered intrinsically as
+\begin{equation}\hypertarget{eq:recover-weight}{}\label{eq:recover-weight}
+ m(x)=\max\{n\in\N_0:n\delta_x\le m\}.
+\end{equation}
+Thus the monoid isomorphism must be pushforward
+along $p$. Applying this to indicator cycles
+shows that $p$ and $p^{-1}$ preserve the subsets
+meeting every compact set in finitely many
+points. Lemma~\ref{lem:relcompact} now shows
+that they preserve all relatively compact
+subsets.
+
+Conversely, suppose $p$ preserves relative
+compactness in both directions. If a locally
+finite subset $D\subseteq X$ had infinitely
+many image points in a compact $K\subseteq Y$,
+then $D$ would meet the relatively compact set
+$p^{-1}(K)$ infinitely often, a contradiction.
+Thus $p(D)$ is locally finite, and the same
+holds for $p^{-1}$. Pushforward is therefore an
+ordered monoid isomorphism
+$M_{\lf}(X)\cong M_{\lf}(Y)$. Passing to
+countably generated intervals gives
+\eqref{eq:classification}. Every interval is
+an increasing supremum of principal intervals,
+so the action on compact elements uniquely
+determines the resulting $\Cu$-isomorphism.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:compactness}{}\label{cor:compactness}
+The scalar internal hom detects whether $X$ is
+compact. Intrinsically, $X$ is compact if and
+only if every compact element of
+$\HH{\Cu(A)}{\Nbar}$ is a finite sum of atoms
+of its compact-element monoid.
+\end{corollary}
+
+\begin{proof}
+For compact $X$, every locally finite cycle is
+finite. If $X$ is noncompact,
+Lemma~\ref{lem:relcompact} produces an infinite
+locally finite subset $D$. Its indicator cycle
+defines a compact internal-hom element which is
+not a finite sum of point atoms.
+\end{proof}
+
+Theorem~\ref{thm:bornology} identifies the family
+of relatively compact subsets, not the topology
+of the spectrum. For example, for compact spectra
+every subset is relatively compact, so only the
+underlying cardinality remains in this scalar
+invariant. No Dixmier--Douady information is
+retained. Parameterized realization problems,
+nonscalar targets, and the full bivariant
+questions in \cite[Problem~16.11]{GP} can carry
+additional information and are not addressed
+by this calculation.
+
+
+\section{Finite-rank sections over a compact spectrum}\hypertarget{ct:sec:compact-cycle-topology}{}\label{ct:sec:compact-cycle-topology}
+In this section \(A\) is a separable stable continuous-trace algebra
+with nonempty compact metrizable spectrum \(X\).
+Theorem~\ref{thm:main} identifies its scalar internal hom with
+\[
+ \D(X)=\{m:X\to\Nbar:\operatorname{supp}m\text{ is countable}\}.
+\]
+Its compact monoid \(M(X)\) is the monoid of finite effective
+point cycles. In particular, every actual scalar Cu-morphism
+is a finite sum of the fibre-rank maps \(r_x\).
+The following finite-rank construction is useful when the
+Dixmier--Douady class prevents the existence of a full projection.
+The compact-operator bundle description is classical
+\cite[Theorem~1.1]{Rosenberg}.
+\begin{lemma}\hypertarget{ct:lem:full}{}\label{ct:lem:full}
+There are an integer $M\ge1$ and $h\in A_+$ such that
+\[
+ \Tr(h(x))=1,\qquad 1\le\rank(h(x))\le M
+ \quad(x\in X).
+\]
+For $0<\varepsilon<1/M$, the element
+$h_\varepsilon=(h-\varepsilon)_+$ is full and satisfies
+$[h_\varepsilon]\ll[h]$.
+\end{lemma}
+\begin{proof}
+Choose a finite trivializing cover $U_1,\ldots,U_M$ and a
+partition of unity $f_1,\ldots,f_M$ with
+$\supp(f_i)\subset U_i$. Choose a constant rank-one projection
+$p_i$ in the local trivialization over $U_i$. Extend $f_ip_i$
+by zero and put $h=\sum_i f_ip_i$. These are continuous sections;
+the support condition ensures continuity at the patch boundaries.
+The ordinary trace is invariant under the transition
+automorphisms, so $\Tr(h(x))=\sum_i f_i(x)=1$. The sum has rank
+at most $M$, and hence $\|h(x)\|\ge1/M$. Thus
+$h_\varepsilon(x)\ne0$ for every $x$. Ideals of a continuous-trace
+algebra correspond to open subsets of the spectrum, so this is
+fullness. The asserted compact containment is the usual cutdown
+property of the Cuntz semigroup.
+\end{proof}
+
+
+\section{Evaluation topology and continuous families}
+
+For $n\in\N_0$, let $M_n(A)$ be the finite-cycle morphisms of
+total multiplicity $n$. Give it the initial topology for the
+maps
+\[
+ \varphi\longmapsto\varphi(a),\qquad a\in\Cu(A),
+\]
+where $\Nb$ has its Scott topology. Thus the subbasic open sets
+are $\{\varphi:\varphi(a)\ge k\}$ for positive integers $k$.
+The degree is the sum of the atomic multiplicities; it is not
+defined by evaluation at a unit. Across degrees we use the
+coproduct topology, so degree is discrete.
+
+\begin{theorem}\hypertarget{ct:thm:topology}{}\label{ct:thm:topology}
+The canonical bijection
+\[
+ \Sym^n(X)\longrightarrow M_n(A),\qquad
+ [x_1,\ldots,x_n]\longmapsto\sum_{i=1}^n r_{x_i},
+\]
+is a homeomorphism. These homeomorphisms respect the addition
+maps between degrees.
+\end{theorem}
+\begin{proof}
+The rank function of a positive section is lower
+semicontinuous, by local triviality and continuity of the
+eigenvalues of compact operators. Hence its sum over an
+$n$-tuple is lower semicontinuous and symmetric. Every
+evaluation-open set is therefore open in $\Sym^n(X)$.
+
+For the reverse inclusion, take a cycle with distinct support
+points $x_1,\ldots,x_l$ and multiplicities $m_1,\ldots,m_l$.
+Its usual symmetric-product neighborhoods have a basis given
+by disjoint open neighborhoods $U_i$ of the $x_i$ and the
+requirement that exactly $m_i$ points lie in each $U_i$.
+We may shrink these neighborhoods to trivializing patches.
+A rank-one positive section with cozero set $U_i$ tests
+exactly the number of points in $U_i$. Requiring this count to
+be at least $m_i$ is evaluation-open; since $\sum_i m_i=n$,
+the inequalities force equality and no points outside the
+union. This proves the reverse inclusion. Addition is the
+usual addition of cycles on both sides.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{theorem}\hypertarget{ct:thm:families}{}\label{ct:thm:families}
+Let $Y$ be compact and metrizable. Cu-morphisms
+\[
+ \Phi:\Cu(A)\longrightarrow\Lsc(Y,\Nb)
+\]
+whose composite with evaluation at every $y$ has total
+multiplicity $n$ correspond bijectively to continuous maps
+$F:Y\to\Sym^n(X)$. The correspondence is
+\[
+ \Phi([a])(y)=\sum_{x\in F(y)}\rank(a(x)),
+\]
+with multiplicities in the sum.
+\end{theorem}
+\begin{proof}
+Evaluation at $y$ is a Cu-morphism on $\Lsc(Y,\Nb)$.
+Theorem~\ref{thm:main} therefore produces a unique
+cycle $F(y)$. The lower semicontinuity of every $\Phi(a)$
+is precisely continuity of $F$ for the evaluation topology,
+which is the topology in Theorem~\ref{ct:thm:topology}.
+
+Conversely, a continuous $F$ gives lower semicontinuous
+functions by that theorem. Zero, order, addition, and
+increasing suprema are preserved pointwise. It remains to
+verify $\ll$, which is not a consequence of pointwise
+preservation alone. If $a'\ll[a]$, choose $\delta>0$ such
+that $a'\le[(a-\delta)_+]$.
+Over the compact base, the number of eigenvalues of $a(x)$
+above $\delta$ is uniformly bounded. This follows from
+local compact-operator trivializations and a finite cover;
+in each chart it is the familiar uniform finite-rank
+approximation of a norm-compact set of compact operators.
+
+Write $R_b$ for the rank-sum function of $b$ on $\Sym^n(X)$.
+The ordered eigenvalue functions are continuous in each
+trivialization and invariant under transition automorphisms,
+so they are globally continuous. For every $k\ge1$,
+\[
+ \overline{\{R_{(a-\delta)_+}\ge k\}}
+       \subseteq\{R_a\ge k\}.
+\]
+To see this, work on $X^n$. The set on the left before closure
+is a finite union of conditions that at least $k$ eigenvalues,
+counted over the $n$ fibers, exceed $\delta$. In its closure
+these eigenvalues are at least $\delta$, and therefore are
+positive. The quotient by the finite symmetric group preserves
+this conclusion. The function $R_{(a-\delta)_+}$ is bounded.
+After pullback by $F$, the same level-set closure inclusions
+hold on $Y$. The compact-containment criterion for bounded
+integer-valued lower semicontinuous functions now gives
+\[
+ \Phi([(a-\delta)_+])\ll\Phi([a]).
+\]
+For completeness, that criterion follows by covering each
+of the finitely many compact closed level sets with the open
+level sets from a proposed increasing approximation and
+choosing a common stage. It follows that
+$\Phi(a')\ll\Phi([a])$, as required.
+\end{proof}
+
+\begin{corollary}\hypertarget{ct:cor:homology}{}\label{ct:cor:homology}
+If $X$ is a connected pointed finite CW complex, stabilizing
+the spaces $M_n(A)$ by addition of the point cycle at the
+basepoint gives $\operatorname{SP}^{\infty}(X)$. For $k\ge1$,
+\[
+ \pi_k\left(\varinjlim_n M_n(A)\right)
+       \cong\widetilde H_k(X;\Z).
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{ct:thm:topology} identifies the system with the
+infinite symmetric-product system. The conclusion is the
+Dold--Thom theorem \cite{DT}.
+\end{proof}
+
+The homology in this corollary is ordinary integral homology
+of the spectrum. It is independent of the Dixmier--Douady
+class. The next calculation shows why it cannot in general
+be periodized to recover the twisted analytic $K$-homology
+of the continuous-trace algebra.
+
+\section{A complete twisting calculation on the three-sphere}
+
+Let $A_h$ be the stable continuous-trace algebra with spectrum
+$S^3$ and Dixmier--Douady class $h$ times a fixed generator of
+$H^3(S^3;\Z)$, where $h\in\Z$. Such algebras exist for every
+$h$ by \cite[Theorem~1.1]{Rosenberg}. A fiber evaluation gives
+a $*$-homomorphism $A_h\to\K$, and hence an even analytic
+$K$-homology class. Define
+\[
+ \eta_h:\Z^{(S^3)}\longrightarrow\KK^0(A_h,\C),
+ \qquad [x]\longmapsto[\operatorname{ev}_x]_{\KK}.
+\]
+The domain is the group completion of the compact part of
+the computed internal hom. Morita equivalence identifies
+$\KK(A_h,\K)$ with $\KK(A_h,\C)$.
+
+\begin{theorem}\hypertarget{ct:thm:twist}{}\label{ct:thm:twist}
+For $h\ne0$,
+\[
+ K_0(A_h)=0,\qquad K_1(A_h)=\Z/|h|,
+ \qquad
+ \KK^0(A_h,\C)=\Z/|h|,\qquad
+ \KK^1(A_h,\C)=0.
+\]
+After choosing the generator represented by any fiber
+evaluation, the map $\eta_h$ is
+\[
+ \eta_h\left(\sum_xn_x[x]\right)=\sum_x n_x\pmod {|h|}.
+\]
+For $h=0$, both analytic $K$-homology groups are $\Z$,
+and $\eta_0$ is ordinary augmentation into the even group.
+\end{theorem}
+\begin{proof}
+The twisted Atiyah--Hirzebruch spectral sequence has
+$d_3(z)=\operatorname{Sq}^3_{\Z}(z)-h\smile z$
+\cite[Proposition~4.6]{AS}. On $S^3$ the only possible
+nonzero differential is multiplication by $-h$ from
+$H^0(S^3;\Z)$ to $H^3(S^3;\Z)$.
+There are no higher differentials or extension ambiguities.
+This gives the asserted $K$-groups, and gives $K_0=K_1=\Z$
+when $h=0$.
+
+To identify the evaluation class as well as the abstract
+$K$-homology group, remove a point $x_0$ and use the extension
+\begin{equation}\hypertarget{ct:eq:extension}{}\label{ct:eq:extension}
+ 0\longrightarrow C_0(\mathbb R^3)\otimes\K
+ \longrightarrow A_h\xrightarrow{\operatorname{ev}_{x_0}}
+ \K\longrightarrow0.
+\end{equation}
+The ideal is as displayed because the twist restricts
+trivially to the contractible complement of the point.
+The connecting map
+$K_0(\K)\to K_1(C_0(\mathbb R^3)\otimes\K)$ is
+multiplication by $h$, up to orientation. This is the same
+boundary differential computed above; alternatively its
+absolute value follows at once from the exact sequence
+and the $K$-groups just computed.
+
+Apply contravariant $\KK(-,\C)$ to \eqref{ct:eq:extension}.
+The extension is semisplit since its quotient is nuclear.
+By Bott periodicity, the two groups associated to the ideal
+are $\KK^0(C_0(\mathbb R^3),\C)=0$ and
+$\KK^1(C_0(\mathbb R^3),\C)=\Z$.
+The boundary map from the latter group to
+$\KK^0(\K,\C)=\Z$ is multiplication by $h$, up to sign.
+Indeed, the extension class lies in
+$\KK^1(\K,C_0(\mathbb R^3)\otimes\K)\cong\Z$,
+where it is determined by the already computed $K$-theory
+boundary map. The six-term sequence therefore becomes
+\[
+ 0\longrightarrow\KK^1(A_h,\C)
+ \longrightarrow\Z\xrightarrow{\,h\,}\Z
+ \xrightarrow{\operatorname{ev}_{x_0}^*}
+ \KK^0(A_h,\C)\longrightarrow0.
+\]
+This proves the group calculations and identifies the image
+of $1$ under $\operatorname{ev}_{x_0}^*$ as a generator of
+the cyclic quotient. These computations also follow from
+the universal coefficient theorem \cite{RS}.
+
+All fiber evaluations give the same $\KK$-class. A path
+between two points pulls the compact-operator bundle back
+to a trivial bundle over $[0,1]$, and a trivialization gives
+a homotopy of the evaluations into $\K$. Different endpoint
+trivializations act by automorphisms of $\K$, which act
+identically on $\KK$. Thus $\eta_h$ is augmentation modulo
+$|h|$. The case $h=0$ follows from the same exact sequence
+with zero boundary map.
+\end{proof}
+
+\begin{corollary}\hypertarget{ct:cor:failure}{}\label{ct:cor:failure}
+The scalar internal hom, even together with all finite-degree
+evaluation topologies and addition maps, does not determine
+analytic $K$-homology for stable continuous-trace algebras.
+It does not determine rational analytic $K$-homology either.
+\end{corollary}
+\begin{proof}
+For every $h$, Theorems~\ref{thm:main} and~\ref{ct:thm:topology}
+identify these data with $\D(S^3)$ and the graded symmetric
+products of $S^3$. For $h=0$, analytic $K$-homology is $\Z$
+in both parities. For $h=1$, it vanishes in both parities.
+The discrepancy survives rationalization.
+\end{proof}
+
+There is a specific positive connection as well as the
+limitation. For nonzero $h$, the kernel of the cycle-to-
+$K$-homology map is exactly
+\[
+ \ker\eta_h=
+ \left\{\sum_xn_x[x]:\sum_xn_x\in |h|\Z\right\},
+\]
+and its image is all of even analytic $K$-homology.
+The scalar cycle spaces therefore support the usual
+ordinary-homology construction, while their natural map to
+analytic $K$-homology has a twist-dependent kernel.
+The full source semigroup and complete evaluation pairing
+have not been identified across twists, so no conclusion
+about information loss by the entire Cuntz semigroup follows
+from this example. The results settle these explicit
+computations and comparisons; the broader development
+requested by Gardella--Perera Problem~16.11 \cite{GP}
+remains a research program.
+
+\section{Attribution and scope}
+
+The internal-hom construction, its compact-element description,
+and its association to order-zero maps are from \cite{APT}.
+Their realization question appears as Problem~6.7 in the
+current arXiv version cited here, and as Problem~8.7 in the
+earlier February 2017 version. The quotient input is from
+\cite{CRS}, and the product construction and discrete product
+phenomenon are from \cite{APTprod}. The continuous-trace
+bundle picture is classical \cite{DD}. The compact-spectrum
+specialization was already obtained in earlier notes of this
+research program.
+The relation between elementary quotients and integer-valued
+functionals is also established in the literature:
+\cite[Proposition~7.1]{APRT} constructs such functionals
+from elementary ideal-quotients, and densely finite ones
+from elementary quotients. The elementary-quotient obstruction
+itself is therefore not presented as a new observation.
+
+The lifting and order-zero realization theorems here concern
+arbitrary separable sources and stabilized compact-operator
+targets, together with the exact scale criterion for the
+original targets. The scalar case is their structural input.
+The explicit
+tagged-representation model, the unital formula, the locally
+finite interval model for
+continuous-trace sources, and the classification by relatively
+compact subsets explain the scope of this scalar case.
+Targeted primary-source searches did not locate an earlier
+statement of the combined result; this is a limited literature
+check rather than an assertion of exhaustive priority
+verification. These results do not settle realization for
+arbitrary targets or the entire bivariant program in
+\cite[Problem~16.11]{GP}.
+
+\begin{thebibliography}{99}
+
+\bibitem{APT}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Abstract bivariant Cuntz semigroups},
+Int. Math. Res. Not. IMRN \textbf{2020}, no.~17,
+5342--5386.
+\href{https://doi.org/10.1093/imrn/rny143}{doi:10.1093/imrn/rny143}.
+\href{https://arxiv.org/abs/1702.01588}{arXiv:1702.01588v2}.
+The numbered references in the text use this
+21 November 2018 arXiv version.
+
+\bibitem{APTprod}
+R.~Antoine, F.~Perera, and H.~Thiel,
+\emph{Cuntz semigroups of ultraproduct $C^*$-algebras},
+J. London Math. Soc. (2) \textbf{102} (2020), no.~3,
+994--1029.
+\href{https://doi.org/10.1112/jlms.12343}{doi:10.1112/jlms.12343}.
+\href{https://arxiv.org/abs/1905.03208}{arXiv:1905.03208v2}.
+
+\bibitem{APRT}
+R.~Antoine, F.~Perera, L.~Robert, and H.~Thiel,
+\emph{$C^*$-algebras of stable rank one and their Cuntz
+semigroups},
+Duke Math. J. \textbf{171} (2022), no.~1, 33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+\href{https://arxiv.org/abs/1809.03984}{arXiv:1809.03984}.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta, and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+J. Funct. Anal. \textbf{277} (2019), no.~4,
+1061--1111.
+\href{https://doi.org/10.1016/j.jfa.2019.05.002}{doi:10.1016/j.jfa.2019.05.002}.
+
+\bibitem{DD}
+J.~Dixmier and A.~Douady,
+\emph{Champs continus d'espaces hilbertiens et de
+$C^*$-alg\`ebres},
+Bull. Soc. Math. France \textbf{91} (1963), 227--284.
+\href{https://doi.org/10.24033/bsmf.1596}{doi:10.24033/bsmf.1596}.
+
+\bibitem{CRS}
+A.~Ciuperca, L.~Robert, and L.~Santiago,
+\emph{The Cuntz semigroup of ideals and quotients and a
+ generalized Kasparov Stabilization Theorem},
+J. Operator Theory \textbf{64} (2010), no.~1, 155--169.
+\href{https://arxiv.org/abs/0710.5800}{arXiv:0710.5800}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups of
+$C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), no.~1,
+133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{AS}
+M.~Atiyah and G.~Segal, \emph{Twisted $K$-theory and cohomology},
+in \emph{$N$-Noncommutative Geometry and Physics},
+World Scientific, 2006, 5--43.
+\url{https://arxiv.org/abs/math/0510674}.
+
+\bibitem{DT}
+A.~Dold and R.~Thom,
+\emph{Quasifaserungen und unendliche symmetrische Produkte},
+Annals of Mathematics (2) 67 (1958), 239--281.
+\href{https://doi.org/10.2307/1970005}{doi:10.2307/1970005}.
+
+\bibitem{Rosenberg}
+J.~Rosenberg,
+\emph{Continuous-trace algebras from the bundle theoretic point
+of view}, Journal of the Australian Mathematical Society
+(Series A) 47 (1989), 368--381.
+\url{https://www.math.umd.edu/~jmr/CTAlgebrasBundles.pdf}.
+
+\bibitem{RS}
+J.~Rosenberg and C.~Schochet,
+\emph{The K\"unneth theorem and the universal coefficient theorem
+for Kasparov's generalized $K$-functor},
+Duke Mathematical Journal 55 (1987), 431--474.
+\href{https://doi.org/10.1215/S0012-7094-87-05524-4}{doi:10.1215/S0012-7094-87-05524-4}.
+\end{thebibliography}
+
+\section*{Related results}
+Order-zero realization of the abstract internal-hom does not imply descent through concrete bivariant Cuntz equivalence. Explicit stabilized comparison witnesses and distinct rapid-path classes are given in \href{../../notes/geometric-realization/full_path_realisation/main.pdf\#nameddest=part-v.-concrete-ww-equivalence-and-the-finite-spectrum-dichotomy}{Full path realization, Part V}.
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,736 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{Spatial endpoint fibres and one-sided comparison groups}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The full generalized endpoint of a bivariant Cuntz class can conceal an ordered family of distinct spatial arrows. This paper constructs one-sided phase groups in the Toms comparison geometry, realizes Boolean ideal orders inside one endpoint fibre, and extends the construction through AF traces to faithful amenable trace probes, including projectionless sources. The criterion retains the ordinary first-type and trace-image hypotheses; the zero-radius converse concerns the specified soft scalar unit value.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+The full generalized endpoint of a bivariant Cuntz class can conceal an
+ordered family of distinct spatial arrows. This paper constructs
+one-sided phase groups in the Toms comparison geometry,\allowbreak{} realizes Boolean
+ideal orders inside one endpoint fibre,\allowbreak{} and extends the construction
+through AF traces to faithful amenable trace probes,\allowbreak{} including
+projectionless sources. The criterion retains the ordinary first-type
+and trace-image hypotheses; the zero-radius converse concerns the
+specified soft scalar unit value.
+
+
+
+\section{Continuous circles in Toms' thin Cuntz group with finite
+forward cost and unbounded reverse
+cost}\hypertarget{result-continuous-circles-in-toms-thin-cuntz-group-with-finite-forward-cost-and-unbounded-reverse-cost}{}\label{result-continuous-circles-in-toms-thin-cuntz-group-with-finite-forward-cost-and-unbounded-reverse-cost}
+
+Fix the actual positive-radius Toms cube algebra A and its group U of
+thin Cuntz classes with zero trace rank. In the complete ordered group
+the mark u is the soft scalar unit,\allowbreak{} Λ is the largest signed scalar lower
+margin,\allowbreak{} and N(g)=\allowbreak{}max\{−Λ(g),\allowbreak{}−Λ(−g)\} on U. For an additive real or
+rational one-parameter function χ into U put c(χ)=\allowbreak{}\(\operatorname{sup}_{q∈ℚ,
+q>0}\)−Λ(χ(q))/q. There is a single arbitrarily small compact
+subgroup of U and an injective linear assignment s↦\allowbreak{}\(χ_{s}\) of all bounded
+real sequences to continuous one-parameter homomorphisms into this
+subgroup such that c(\(χ_{s}\)) is finite precisely when every \(s_{j}\)≥\allowbreak{}0. For
+s≥\allowbreak{}0 it is bounded by C‖s‖∞,\allowbreak{} with C arbitrarily small. Every \(χ_{s}\) for
+bounded integer s is periodic of period one. In particular a continuous
+circle can have bounded forward comparison cost and infinite reverse
+cost. Linearity here uses addition of homomorphisms and scalar
+reparametrization of time.
+
+We give the geometric estimates because two-sided continuity alone does
+not give this phenomenon. The metric and order facts used below are the
+\href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-all-elements-ordered-group-computation-for-ordinary-first-type-villadsen-systems-at-arbitrary-radius}{thin-group
+construction},\allowbreak{}
+\href{../../supplements/comparison/trace-fibres-and-metric-structure.pdf\#nameddest=result-a-real-l1-quotient-and-the-abstract-infinitesimal-group-of-the-cuntz-semigroup}{controlled
+division} and
+\href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-exact-torsion-approximation-a-dyadic-root-basis-and-the-comparison-radius}{exact
+approximation by n-torsion}. In particular Λ is 1-Lipschitz and
+superadditive,\allowbreak{} the supremal phase norm is the comparison radius,\allowbreak{} and the
+sublevel test for a positive thin element (f,\allowbreak{}g) is Λ(f,\allowbreak{}g)\textgreater0.
+The trace functions f embed by the diagonal rank section.
+
+\subsection{Arbitrarily small radii with retained directed
+costs}\hypertarget{arbitrarily-small-radii-with-retained-directed-costs}{}\label{arbitrarily-small-radii-with-retained-directed-costs}
+
+At a late birth of matrix size \(r_{i}\) project its cube onto a fixed
+four-dimensional coordinate cube. Keep this coordinate block at every
+independent live copy in every later stage. The resulting homogeneous
+subsystem B has stages over products of the smaller cube,\allowbreak{} with the
+original matrix sizes,\allowbreak{} coordinate maps,\allowbreak{} and point evaluations projected
+to the retained coordinates. Its stage maps into A are pullback by
+coordinate projections with continuous sections. The induced map on Cu
+is an order embedding: for a buffered comparison of finite heads which
+holds in A,\allowbreak{} move the cut to one common finite stage and apply its
+section. The induced finite-head comparison then holds in B. Extra cuts
+and increasing suprema give order reflection for arbitrary classes.
+Point-evaluation coordinates agree exactly in the two systems under
+these projections. Simplicity follows by fullness at each late stage
+since each projection onto the retained tuple is surjective. Compact
+scalars,\allowbreak{} their soft shadows,\allowbreak{} the diagonal ranks and two-sided scalar
+margins are respected. Thinness passes via its arbitrarily small scalar
+reserve. Thus U(B) embeds in U(A) preserving N and BOTH signed margins.
+Compare the
+\href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-concentration-and-extreme-amenability-of-the-group-of-thin-rank-differences}{coordinate
+subsystems}.
+
+The radius \(R_{B}\) of B is positive and tends to zero for these successive
+late births,\allowbreak{} by the cube radius formula \(R_{B}\)=\allowbreak{}\(4γ_{i}\)/(\(2r_{i}\)) with
+surviving coordinate fraction \(γ_{i}\)\textgreater0. Inside each B choose a
+soft e≤\allowbreak{}β₁ of constant rank 1 with scalar clearance I(e)=\allowbreak{}1−J for some
+J\textgreater0. The
+\href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-genuine-jiangsu-rays-with-every-jump-below-the-comparison-radius}{low-rank
+bundle construction} applies to this cube system: at a later birth there
+are five coordinates supporting the Moore line mask,\allowbreak{} and the surviving
+coordinate fraction tends to one. Equivalently one uses the same
+positive-radius cube classification and that construction. Here β₁
+denotes the soft scalar of rank one. Take increasing thin heads
+\(h_{n}\)=\allowbreak{}(\(f_{n}\),\allowbreak{}\(g_{n}\)) cofinal below e. Their continuous affine ranks increase
+uniformly to 1 by compactness of the trace simplex. Put \(ε_{n}\)=\allowbreak{}‖1−\(f_{n}\)‖.
+From \(h_{n}\)≤\allowbreak{}β₁ obtain −Λ(−\(g_{n}\))≤\allowbreak{}\(ε_{n}\).~From I(\(h_{n}\))≤\allowbreak{}I(e) and the scalar
+rank bound obtain −Λ(\(g_{n}\))≥\allowbreak{}J−\(ε_{n}\).~Consequently z=\allowbreak{}−\(g_{n}\) can have
+arbitrarily small forward loss while its backward loss stays bounded
+away from zero.
+
+Given arbitrarily large m,\allowbreak{} take \(ε_{n}\)\textless R\_B/m,\allowbreak{} then approximate z
+by an m-torsion phase z′ to within 2R\_B/m as in \href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-exact-torsion-approximation-a-dyadic-root-basis-and-the-comparison-radius}{\emph{Exact torsion approximation, a dyadic root basis and the comparison radius}}. It satisfies
+−Λ(z′)\textless4R\_B/m and −Λ(−z′)\textgreater J/2 for large m. The
+controlled division argument admits different bounds on the two sides:
+if a\textgreater−Λ(z′) and b\textgreater−Λ(−z′),\allowbreak{} divide the two positive
+thin elements au+z′,\allowbreak{} bu−z′ on factorial denominators with prescribed
+roots of their sum (a+b)u. Subtract the scalar aq at rational time q.
+The resulting additive ψ satisfies −aqu≤\allowbreak{}ψ(q)≤\allowbreak{}bqu for q\textgreater0 and
+ψ(1)=\allowbreak{}z′. Extend to ℝ by two-sided Lipschitz continuity. Taking a=\allowbreak{}5R\_B/m
+and any b\textgreater \(R_{B}\) gives a continuous circle χ(t)=\allowbreak{}ψ(mt) with
+c(χ)≤\allowbreak{}\(5R_{B}\),\allowbreak{} χ(1/m)=\allowbreak{}z′,\allowbreak{} and \(\operatorname{sup}_{t}\) N(χ(t))≤\allowbreak{}\(R_{B}\),\allowbreak{} because the entire
+circle lies in U(B). The backward loss at 1/m is \textgreater J/2.
+
+\subsection{Combining the estimates without
+cancellation}\hypertarget{combining-the-estimates-without-cancellation}{}\label{combining-the-estimates-without-cancellation}
+
+Give the positive integers colours j∈\allowbreak{}ℕ so every colour occurs infinitely
+often. Choose subsystems and circles consecutively. At step l write
+their radius,\allowbreak{} backward lower scale and denominator as \(R_{l}\),\allowbreak{}\(J_{l}\),\allowbreak{}\(m_{l}\).
+The initial radii can be chosen as small as desired and recursively
+decreasing so that \(ΣR_{l}\) is as small as prescribed and
+\(Σ_{h> l}\)\(R_{h}\)\textless J\_l/8 for every l. One may
+constrain each future radius by a geometric fraction of the minimum of
+all previous J values. After fixing \(R_{l}\),\allowbreak{}\(J_{l}\),\allowbreak{} choose \(m_{l}\) so large that
+\(m_{l}\) \(J_{l}\)\textgreater l²(1+\(Σ_{h< l}\)Lip \(χ_{h}\)),\allowbreak{} and satisfying
+the preceding torsion estimates. The Σ here is finite at the moment of
+choice.
+
+For s∈\allowbreak{}ℓ∞ put \(χ_{s}\)(t)=\allowbreak{}\(Σ_{l}\) \(χ_{l}\)(\(s_{colour(l)}\)t). These sums converge
+uniformly for all t since each range has norm at most \(R_{l}\). They form
+continuous homomorphisms and lie in the compact image of the product of
+the individual circles by the uniformly convergent group addition map.
+When all \(s_{j}\)≥\allowbreak{}0,\allowbreak{} superadditivity of Λ and the individual bounds give
+c(\(χ_{s}\))≤\allowbreak{}\(5ΣR_{l}\)‖s‖∞ (continuous extension permits real arguments). If
+\(s_{j}\)\textless0,\allowbreak{} use l of that colour and time
+\(t_{l}\)=\allowbreak{}1/(\(m_{l}\)\textbar \(s_{j}\)\textbar). Its own summand is −z′\ensuremath{_{l}} with
+forward loss \textgreater J\_l/2. Earlier summands have total norm
+≤\allowbreak{}‖s‖∞(\(Σ_{h< l}\)Lip \(χ_{h}\))\(t_{l}\),\allowbreak{} and later ones have total norm
+\textless J\_l/8. By the 1-Lipschitz margin the full loss at \(t_{l}\) is
+≥\allowbreak{}J\_l/4 for sufficiently large l. Its ratio to \(t_{l}\) is unbounded.
+Rational times suffice by continuity near each positive \(t_{l}\). Either s
+or −s has a negative coordinate if s≠\allowbreak{}0,\allowbreak{} so \(χ_{s}\) is nonzero. This proves
+all the assertions,\allowbreak{} including period one for bounded integer coefficient
+sequences and the uniform smallness of the ambient compact subgroup.
+
+\section{An ordered family of genuine bivariant Cu arrows into Toms'
+algebra invisible on all finite matrix stages and the entire
+endpoint}\hypertarget{result-an-ordered-family-of-genuine-bivariant-cu-arrows-into-toms-algebra-invisible-on-all-finite-matrix-st}{}\label{result-an-ordered-family-of-genuine-bivariant-cu-arrows-into-toms-algebra-invisible-on-all-finite-matrix-st}
+
+Let Q be the universal UHF algebra and A the simple positive-radius Toms
+cube example. At any prescribed constant trace λ\textgreater0 there is a
+single generalized endpoint Cu(Q)→\allowbreak{}Cu(A) whose full bivariant fibre
+contains the ordered set of all countably generated (nonempty) ideals of
+the Boolean algebra of subsets of ℕ,\allowbreak{} ordered by inclusion. Every
+displayed arrow is realized by a c.p.c. order-zero map Q→\allowbreak{}A⊗\allowbreak{}𝒦. All these
+maps have the same induced endpoint on every Cuntz class,\allowbreak{} send the unit
+to the soft scalar βλ,\allowbreak{} and have identical full bivariant restrictions to
+every finite matrix stage of Q. For principal ideals,\allowbreak{} normalized
+addition is intersection,\allowbreak{} while precomposition with the soft slope-one
+endomorphism of Q collapses the whole displayed family to its least
+arrow. This uses a nonregular target and detects a distinction invisible
+both to endpoint comparisons and to all finite-stage bivariant tests.
+
+Write H for the ordered group of thin classes in Cu(A),\allowbreak{} u for its scalar
+unit direction,\allowbreak{} and U for its zero-rank subgroup. For \(\chi:\mathbb Q\to U\) additive
+define \(c(\chi)=\sup_{q\in\mathbb Q,\ q>0}[-\Lambda(\chi(q))/q]\in[0,\infty]\). Fix
+\(\lambda>c(\chi)\). At time n send the positive compact rational q to
+the thin class \(\lambda_nqu+\chi(q)\),\allowbreak{} where \(c(\chi)<\lambda_n\) strictly
+increases to λ. This is positive,\allowbreak{} additive and increasing on the compact
+monoid,\allowbreak{} with a positive scalar margin between any two distinct values in
+increasing q. Extend to each soft input of slope r by taking the
+supremum over compact rationals \(q<r\),\allowbreak{} also for \(r=\infty\). These
+extensions,\allowbreak{} with zero at zero,\allowbreak{} are generalized Cu morphisms. This
+follows directly from algebraicity of Cu(Q): every element is the
+supremum of its compact lower approximants. Way-below tests for
+auxiliary domination of two generalized maps reduce exactly to all the
+compact rationals,\allowbreak{} because compact interpolation supplies one such input
+between any way-below pair. With time increasing the scalar margin at
+each positive rational q is strictly positive,\allowbreak{} so the maps form an APT
+path. One can equally use rational time or insert any strictly
+increasing interpolation of the scalar parameters. Denote the resulting
+class by \(F(\lambda,\chi)\).
+
+Its comparison law is \(F(\lambda,\chi)\le F(\mu,\psi)\) exactly when \(\mu-\lambda\ge c(\psi-\chi)\),\allowbreak{} whenever
+\(\lambda>c(\chi)\) and \(\mu>c(\psi)\). At given lower stage choose
+one later upper stage with \(\mu_m-\lambda_n>c(\psi-\chi)\),\allowbreak{} giving a
+positive margin simultaneously at every positive q. Necessity follows by
+testing each compact q in one cofinal domination and taking the supremum
+of the resulting normalized inequalities before letting n tend to
+infinity. The endpoint on q is the thin pair \(\lambda qu+\chi(q)\),\allowbreak{} by scalar
+approximation from below. Positive compact endomorphisms \(P_r\) of Q,\allowbreak{} r
+rational,\allowbreak{} precompose by \(q\mapsto rq\). For continuous χ with bounded costs in
+both directions,\allowbreak{} the same formula extends to soft endomorphisms of
+arbitrary positive finite real slope r,\allowbreak{} using the Lipschitz extension to
+ℝ and bounding the two phase errors uniformly by a constant times q
+times the change of slope.
+\href{../rotation-bivariant/main.pdf\#nameddest=result-the-full-bivariant-cu-of-irrational-rotation-algebras}{The
+two-label internal hom}
+
+\subsection{The ordered fibre}\hypertarget{the-ordered-fibre}{}\label{the-ordered-fibre}
+
+Use the \hyperref[result-continuous-circles-in-toms-thin-cuntz-group-with-finite-forward-cost-and-unbounded-reverse-cost]{one-sided
+circles constructed in the actual Toms algebra}. Write \(\chi_a(t)\) for their
+combined function indexed by a bounded real sequence a. It is additive
+in a. Its forward cost is infinite whenever one coordinate of a is
+negative,\allowbreak{} and is at most \(C\|a\|_\infty\) on the positive cone. Take C as small as
+desired in comparison with λ,\allowbreak{} and fix \(C<L<\lambda-C\). Put
+\(r_n\uparrow1\) with \(r_n\) rational and \(0<r_n<1\). For \(S\subset\mathbb N\) set
+\(a_j^{S,n}=1\) if \(j\in S\) and \(r_n\) otherwise. Use the generalized stage
+\(F_n^S\) on compact q given by \((\lambda-L(1-r_n))qu+\chi_{a^{S,n}}(q)\),\allowbreak{}
+with the same extension on soft inputs. For two times the change in a is
+coordinatewise positive or zero and its norm is at most the time
+difference. The change of scalar slope is L times that difference. Hence
+the strict auxiliary inequalities hold. The whole increasing family in
+rational r defines the path \(\alpha_S\); any sequence \(r_n\) chosen as above is
+cofinal.
+
+At each fixed q the phase converges in norm to \(χ_{1}\)(q),\allowbreak{} where 1 is the
+sequence of ones. Indeed the circle-series tails converge uniformly and
+each finite part is continuous. The slope tends to λ. The values
+increase to the thin element λqu+\(χ_{1}\)(q): they lie below it by the
+forward bound,\allowbreak{} and every smaller thin test with a strict scalar margin
+is captured by norm convergence. Thus all endpoints agree,\allowbreak{} including on
+soft inputs by suprema. All component circles are period one,\allowbreak{} giving βλ
+at the unit. For \(M_{k}\) at any finite stage,\allowbreak{} its Cu is the tensor unit
+with generator a minimal projection; evaluation there determines its
+entire bivariant arrow. Its images are endpoint values at the
+corresponding rational rank,\allowbreak{} proving equality of every finite-stage
+restriction.
+
+If S⊂T,\allowbreak{} to dominate a stage n take m large so
+L(r\textsubscript{\ensuremath{m}}−\(r_{n}\))\textgreater C(1−\(r_{n}\)). Every coordinate change from
+\(a^{S,n}\) to \(a^{T,m}\) is nonnegative and at most 1−\(r_{n}\),\allowbreak{} yielding
+auxiliary comparison on every rational input simultaneously. If some
+j∈\allowbreak{}S∖T then at every pair of indices the target coefficient in that
+coordinate is \(r_{m}\)\textless1 against 1. The resulting difference has
+infinite forward cost. No finite scalar slope difference can give
+domination. It follows that \(α_{S}\)≤\allowbreak{}\(α_{T}\) precisely for S⊂T.
+
+For a countably generated ideal I choose an increasing cofinal generator
+sequence \(S_{n}\) in I and set \(α_{I}\)=\allowbreak{}\(\operatorname{sup}_{n}\) \(α_{S_{n}}\). These are increasing
+by the inclusion calculation. A cofinal path for the supremum uses
+interlaced actual stages whose saturated coordinates equal one of the
+\(S_{n}\); choose successive times strictly far enough forward so the
+previous scalar margin dominates C times its remaining slack. This also
+captures every prescribed stage of every earlier generator,\allowbreak{} by the
+uniform forward bound. If \(α_{S}\)≤\allowbreak{}\(α_{I}\),\allowbreak{} a single lower path stage tests all
+of S simultaneously. Its dominating stage would have a negative
+difference on every missed coordinate,\allowbreak{} so some \(S_{n}\) must contain S. The
+converse follows from order. Consequently \(α_{I}\)≤\allowbreak{}\(α_{J}\) exactly when I⊂J,\allowbreak{}
+and the endpoints and finite-stage restrictions still agree by the
+explicit path or by suprema. This includes continuum many mutually
+incomparable physical classes as well as properly increasing limits.
+
+\subsection{Addition and composition}\hypertarget{addition-and-composition}{}\label{addition-and-composition}
+
+Let P\textsubscript{1/2} be the compact half-slope self-arrow of Q. Then
+(α\textsubscript{\ensuremath{S}}+\(α_{T}\))∘P\textsubscript{1/2}=\allowbreak{}\(α_{S∩T}\). On compact q the normalized sum has
+coefficient 1 on S∩T,\allowbreak{} (1+\(r_{n}\))/2 where exactly one set contains j,\allowbreak{} and
+\(r_{n}\) elsewhere,\allowbreak{} with the same slope λ−L(1−\(r_{n}\)). One inequality follows
+at once from inclusion; for the reverse take \(r_{m}\) sufficiently close to
+one so all coefficient changes are nonnegative,\allowbreak{} and
+L(r\textsubscript{\ensuremath{m}}−\(r_{n}\))\textgreater C(1−\(r_{n}\)). This also shows α\textsubscript{\ensuremath{S}}+\(α_{∅}\)=\allowbreak{}\(2α_{∅}\).
+Thus cancellation fails among these noncompact bivariant arrows even
+though the inputs and outputs are simple,\allowbreak{} finite and nuclear.
+
+Let S₁ denote the noncompact slope-one self-arrow of Q,\allowbreak{} approximated by
+soft rational slopes \(s_{k}\)↑1. On rationals,\allowbreak{} composition with the S₁ path
+multiplies each time coefficient \(a_j^{S,n}\) and the scalar slope by
+\(s_{k}\). This uses continuity in the rational input: the image of a soft
+finite slope is its thin value by norm continuity of each chosen
+combined circle and by the strict forward margin. All new coefficients
+are strictly below one. The composition is bounded above by \(α_{∅}\): for
+each stage select \(r_{m}\) larger than their maximum and sufficiently close
+to one. The available limiting scalar gap is λ(1−\(s_{k}\))+\(s_{k}\) L(1−\(r_{n}\)),\allowbreak{}
+which exceeds C(1−\(s_{k}\) \(r_{n}\)),\allowbreak{} the largest possible forward cost.
+Conversely \(α_{∅}\) is below the composition: for any \(r_{m}\)\textless1 choose
+n,\allowbreak{}k so \(s_{k}\) \(r_{n}\)\textgreater \(r_{m}\) and the new slope is as close as
+needed to λ; the forward cost is at most C(1−\(r_{m}\)). Hence \(α_{S}\)∘S₁=\allowbreak{}\(α_{∅}\),\allowbreak{}
+and the formula passes to \(α_{I}\) by increasing suprema. It follows,\allowbreak{}
+already for S=\allowbreak{}ℕ,\allowbreak{} that softening the source unit can strictly decrease an
+actual arrow while preserving its entire Cu endpoint.
+
+Every path used here has a physical order-zero representative by the
+\href{../../supplements/realization-complexity/main.pdf\#nameddest=result-full-path-realization-for-af-sources-and-its-subhomogeneous-converse}{\emph{Full path realization for AF sources and its subhomogeneous converse}},\allowbreak{} since the actual Toms algebra has stable rank
+one. The comparison calculations concern the full abstract bivariant Cu
+classes of these representatives. Equality after finite-stage
+restriction is equality of those full bivariant classes,\allowbreak{} with no
+assertion of approximate unitary equivalence of the restricted concrete
+maps.
+
+\section{Physical bivariant Cu endpoint fibres for arbitrary AF traces
+and the exact probe
+criterion}\hypertarget{result-physical-bivariant-cu-endpoint-fibres-for-arbitrary-af-traces-and-the-exact-probe-criterion}{}\label{result-physical-bivariant-cu-endpoint-fibres-for-arbitrary-af-traces-and-the-exact-probe-criterion}
+
+Let A be the positive-radius simple cube algebra of Toms and D a
+separable unital AF algebra with a specified tracial state τ. For any
+λ\textgreater0 the construction below gives,\allowbreak{} in one bivariant endpoint
+fibre,\allowbreak{} a family αᴰ,\allowbreak{}\(τ_{I}\) indexed by the countably generated nonempty
+ideals of the Boolean algebra 𝒫(ℕ). This family is order-isomorphic to
+the ideal poset precisely when the GNS image of τ is infinite
+dimensional. When its GNS image is finite dimensional the whole family
+is a singleton. All the arrows are spatial c.p.c. order-zero classes and
+agree on every finite-dimensional subalgebra. In particular this applies
+to every infinite-dimensional simple unital AF algebra at every trace,\allowbreak{}
+and to C(X) for every infinite compact metrizable zero-dimensional X and
+every measure with infinite support.
+
+For a stabilized compact projection p,\allowbreak{} put t=\allowbreak{}(τ⊗\allowbreak{}Tr)(p). At a time
+r∈\allowbreak{}(0,\allowbreak{}1) give p the value (λ−L(1−r))t u+χₐ(t) in the ordered thin group,\allowbreak{}
+with aⱼ=\allowbreak{}1 on S and aⱼ=\allowbreak{}r elsewhere,\allowbreak{} and give p value zero when t=\allowbreak{}0. The
+\hyperref[result-continuous-circles-in-toms-thin-cuntz-group-with-finite-forward-cost-and-unbounded-reverse-cost]{Toms phase
+estimates} ensure positivity and monotonicity on projection classes:
+their difference for an ordered pair is the value at the nonnegative
+trace difference,\allowbreak{} and a positive scalar margin is available for any
+positive difference. Use the same C\textless L\textless λ−C and small
+circles as in the
+\hyperref[result-an-ordered-family-of-genuine-bivariant-cu-arrows-into-toms-algebra-invisible-on-all-finite-matrix-st]{universal UHF
+computation}. Extend each generalized map to all of Cu(D) by increasing
+suprema of compact approximants. Additivity,\allowbreak{} well-definedness and
+preservation of increasing suprema follow from compact interpolation in
+an algebraic Cu-semigroup. Auxiliary domination is equivalent to
+simultaneous compact containment on all compact inputs. At a zero-trace
+projection this is 0≪0. At the unit the common endpoint is βλ; for all
+other inputs the full endpoint depends only on τ and λ,\allowbreak{} by the pointwise
+circle limit on projections and compact approximation.
+
+The possible projection values form an additive semigroup T⊂ℝ₊. If there
+are arbitrarily small positive members,\allowbreak{} their integer multiples
+approximate every real t\textgreater0. For any forbidden negative
+coordinate the continuous function t↦\allowbreak{}−Λ(χₐ(t))/t therefore has unbounded
+supremum on T just as on (0,\allowbreak{}∞). A single proposed upper path stage fails
+on some ACTUAL projection. If S⊂S′ the upper scalar margin
+L(r′−r)\textgreater C(1−r) for sufficiently late r′ controls all
+projections at once. Thus equality of the entire endpoint is compatible
+with \(α_{S}\)≤\allowbreak{}\(α_{S}\)′ exactly for inclusion. Taking increasing cofinal unions
+of generators produces \(α_{I}\); a stage saturated on S can be dominated iff
+one upper generator contains all of S. This gives exactly ideal
+inclusion. For principal ideals α\textsubscript{\ensuremath{S}}+\(α_{T}\)=\allowbreak{}\(2α_{(S∩T)}\),\allowbreak{} with no
+divisibility of the source: on mixed coordinates the sum has coefficient
+1+r,\allowbreak{} on the intersection 2 and elsewhere 2r. Compare to the doubled
+intersection stage in either direction by moving the later parameter
+toward one; the largest remaining forward cost is bounded by 2C(1−r),\allowbreak{}
+while the limiting scalar margin is 2L(1−r). Addition commutes with
+suprema,\allowbreak{} giving the same identity for α\textsubscript{\ensuremath{I}}+\(α_{J}\)=\allowbreak{}\(2α_{(I∩J)}\),\allowbreak{} since
+intersections of two countable generator chains are cofinal in the ideal
+intersection.
+
+To verify the trace dichotomy take increasing finite-dimensional unital
+stages Dₙ with dense union. If every positive projection trace is
+≥\allowbreak{}η\textgreater0,\allowbreak{} then at every stage there are at most 1/η orthogonal
+minimal projections of positive trace. The finite-dimensional algebra
+πτ(Dₙ) has dimension at most (1/η)² and these algebras increase,\allowbreak{} hence
+eventually stabilize. Conversely a finite-dimensional tracial quotient
+has a strictly positive least nonzero projection weight. In that case τ
+factors through this quotient and so does the constructed family,\allowbreak{} by its
+projection formula and compact approximation. An APT arrow from a
+finite-dimensional source is determined by its finitely many endpoint
+evaluations at minimal projections,\allowbreak{} so the family collapses. The same
+observation proves equality on all finite-dimensional subalgebras in the
+infinite case. Every arrow has a spatial representative by
+\href{../../supplements/realization-complexity/main.pdf\#nameddest=result-full-path-realization-for-af-sources-and-its-subhomogeneous-converse}{\emph{Full path realization for AF sources and its subhomogeneous converse}}.
+
+The construction is functorial under unital homomorphisms f:D′→\allowbreak{}D of
+separable AF algebras. Its precomposition is exactly the construction at
+τ∘f,\allowbreak{} by the same formula on projections and paths. Thus a single such
+probe preserves the entire Boolean ideal order exactly when πτ(f(D′)) is
+infinite dimensional,\allowbreak{} and otherwise loses every distinction. The
+criterion uses the actual GNS image of the restriction,\allowbreak{} equivalently the
+increasing dimensions of its finite-stage images,\allowbreak{} since τ on the tracial
+representation is faithful. Independent E review checked the
+projection-density test,\allowbreak{} the auxiliary quantifiers and the doubled
+addition formula. The dichotomy classifies this family; the structure of
+the full endpoint fibre in general remains open.
+
+\section{One-sided phase groups and a spatial bivariant criterion for
+positive radius in every ordinary first-type
+system}\hypertarget{result-one-sided-phase-groups-and-a-spatial-bivariant-criterion-for-positive-radius-in-every-ordinary-first}{}\label{result-one-sided-phase-groups-and-a-spatial-bivariant-criterion-for-positive-radius-in-every-ordinary-first}
+
+Let A be any simple infinite-dimensional unital metrizable ordinary
+one-block first-type Villadsen limit with the whole-block coordinate
+maps and trivial evaluation bundles of \href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-a-scalar-comparison-margin-for-every-element-of-the-toms-semigroup}{\emph{A scalar comparison margin for every element of the Toms semigroup}}. Repeated coordinate paths
+and unused factors are allowed. If rc(A)\textgreater0,\allowbreak{} including
+infinite radius,\allowbreak{} the zero-rank part of its ordered group of thin Cu
+elements admits the entire one-sided circle construction of the Toms
+cube. At each fixed λ\textgreater0 this gives an order embedding of the
+countably generated nonempty ideals of 𝒫(ℕ) into one bivariant endpoint
+fibre from the universal UHF algebra Q,\allowbreak{} by spatial order-zero maps,\allowbreak{} with
+common soft unit value βλ. Conversely at radius zero ALL bivariant paths
+from Q with that soft scalar unit value agree. In particular the
+cardinality of that fibre detects strict comparison in the whole class.
+
+Write rᵢ for the matrix size,\allowbreak{} nᵢ for the number of seed factors,\allowbreak{} Mᵢⱼ for
+the total multiplicity and Dᵢⱼ for the number of distinct live i-blocks
+at stage j. By the
+\href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-the-radius-of-every-ordinary-first-type-schedule-factors-through-one-seed-invariant}{free-frame
+radius formula},\allowbreak{} positivity gives δᵢ=\allowbreak{}limⱼDᵢⱼ/Mᵢⱼ→\allowbreak{}1 and nᵢ→\allowbreak{}∞. It also
+gives k and a finite matrix field h∈\allowbreak{}C(Xᵏ,\allowbreak{}\(M_{N}\))₊ with minimum rank m and
+stable asymptotic free-frame count S(h)\textless m. Let Y=\allowbreak{}h(Xᵏ),\allowbreak{} a
+compact subset of a finite-dimensional real vector space,\allowbreak{} and let
+H(y)=\allowbreak{}y. The map Xᵏ→\allowbreak{}Y need not have a section.
+
+At an arbitrarily late i with nᵢ≥\allowbreak{}k keep the first k seed coordinates of
+each distinct live i-block and apply h to them. The resulting subsystem
+Bᵢ has stage spaces Y raised to Dᵢⱼ independent factors,\allowbreak{} original matrix
+sizes and multiplicities,\allowbreak{} and evaluation constants projected by the same
+map. Whole-block maps and literal repetitions make the squares commute
+exactly,\allowbreak{} also when unused coordinates first appear later. All maps
+\(X^{n_j}\to Y^{D_{ij}}\) are onto. Their pullbacks give a unital
+embedding Bᵢ→\allowbreak{}A. Simplicity follows from simplicity of A: an old positive
+head nonzero on an open set pulls back to a nonzero head,\allowbreak{} which becomes
+full at a later stage,\allowbreak{} and surjectivity descends that fullness. At birth
+the subsystem has one Y factor. Its coordinate density tends to δᵢ/rᵢ,\allowbreak{}
+so Rᵢ=\allowbreak{}rc(Bᵢ)=\allowbreak{}(δᵢ/rᵢ)T(Y)→\allowbreak{}0 by the same formula and finite covering
+dimension of Y. No comparison reflection under Bᵢ→\allowbreak{}A is needed.
+
+Let hᵢ denote the copy of h in the original birth stage. Bound the
+scalar clearance \(I_{A}\)(hᵢ),\allowbreak{} the supremum of the compact free ranks below
+its class. At j retain one copy per distinct i-block and enlarge every
+remaining summand,\allowbreak{} including evaluations,\allowbreak{} to N free columns. The
+retained field is exactly h on Dᵢⱼ independent copies of Xᵏ with extra
+original coordinates ignored. That coordinate projection DOES have a
+section,\allowbreak{} by fixing the ignored X coordinates. Its stabilized free span
+is ≤\allowbreak{}DᵢⱼS(h),\allowbreak{} by the superadditive definition of S. Adding a free module
+of rank l adds exactly l to stabilized free span. Finite-stage detection
+of compact comparison and passage to j→\allowbreak{}∞ yield
+\(I_{A}\)(hᵢ)≤\allowbreak{}{[}δᵢS(h)+(1−δᵢ)N{]}/rᵢ. Put t=\allowbreak{}m/rᵢ and
+Jᵢ=\allowbreak{}t−{[}δᵢS(h)+(1−δᵢ)N{]}/rᵢ\textgreater0 for every sufficiently late i.
+
+Inside Cu(Bᵢ) form e=\allowbreak{}\(β_{t}\)∧{[}H{]},\allowbreak{} with H at its birth matrix
+normalization. It has constant rank t: every rank of H is at least t,\allowbreak{}
+and infima at extreme traces give the rank of this meet,\allowbreak{} hence give it
+on the entire simplex. Its image in A is bounded by both \(β_{t}\) and
+{[}hᵢ{]},\allowbreak{} so \(I_{A}\)(image(e))≤\allowbreak{}t−Jᵢ. Use
+\href{../../supplements/comparison/all-elements-models.pdf\#nameddest=result-all-elements-ordered-group-computation-for-ordinary-first-type-villadsen-systems-at-arbitrary-radius}{\emph{All-elements ordered-group computation for ordinary first-type Villadsen systems at arbitrary radius}} to write e as a supremum of increasing soft
+thin heads xₙ=\allowbreak{}(fₙ,\allowbreak{}gₙ); soft heads suffice since e≤\allowbreak{}\(β_{t}\) has rank t and
+cannot be compact. The continuous fₙ converge uniformly to t. Let
+εₙ=\allowbreak{}‖fₙ−t‖ and zₙ=\allowbreak{}−gₙ. The ordered-group map induced by the embedding
+respects scalar units,\allowbreak{} is nonexpansive for signed scalar comparisons,\allowbreak{}
+and carries thin elements to thin elements. Indeed thinness can be
+tested by compact free classes of arbitrarily small scalar rank,\allowbreak{}
+coinitial among nonzero positive classes here. Additive extension to the
+group thus preserves order and scalar bounds. From xₙ≤\allowbreak{}\(β_{t}\) the forward
+loss −Λ(zₙ) in Bᵢ is at most εₙ. The image of (fₙ,\allowbreak{}0) is between (t±εₙ)u
+by scalar bounds. The clearance of the image of xₙ hence forces backward
+loss −Λ(−image(zₙ))≥\allowbreak{}Jᵢ−εₙ. This proves the direction that a small
+subsystem radius by itself would not imply. In particular
+Rᵢ\textgreater0.
+
+Choose εₙ\textless Rᵢ/l for a large integer l.
+\href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-exact-torsion-approximation-a-dyadic-root-basis-and-the-comparison-radius}{\emph{Exact torsion approximation, a dyadic root basis and the comparison radius}}
+gives l-torsion within 2Rᵢ/l of zₙ in the subsystem. Its image therefore
+still has backward loss \textgreater Jᵢ/2 for large l. Apply the
+asymmetric division in
+\href{../../supplements/comparison/trace-fibres-and-metric-structure.pdf\#nameddest=result-a-real-l1-quotient-and-the-abstract-infinitesimal-group-of-the-cuntz-semigroup}{\emph{A real ℓ¹ quotient and the abstract infinitesimal group of the Cuntz semigroup}}
+and reparametrize by l,\allowbreak{} exactly as in the
+\hyperref[result-continuous-circles-in-toms-thin-cuntz-group-with-finite-forward-cost-and-unbounded-reverse-cost]{one-sided circle
+proof}. This gives a circle in the target with forward cost ≤\allowbreak{}5Rᵢ,\allowbreak{}
+backward loss \textgreater Jᵢ/2 at time 1/l,\allowbreak{} and range of norm at most
+Rᵢ. Select subsystems in succession with tail radius sum \textless Jᵢ/8,\allowbreak{}
+then take each denominator lᵢ with lᵢJᵢ larger than i² times one plus
+the sum of preceding Lipschitz bounds. Colour indices by positive
+integers with every colour recurring infinitely often. For bounded real
+sequences s the sum of the circles reparametrized by s at each colour
+converges uniformly and has compact group range. Its forward cost is
+bounded by 5‖s‖∞∑Rᵢ for nonnegative s and is infinite at every s with a
+negative coordinate,\allowbreak{} by testing times 1/(lᵢ\textbar sⱼ\textbar) on the
+indices of that colour. Integer coefficient sequences give periods one.
+All estimates concern finite small subsystems and work also if the
+ambient radius is infinite.
+
+The \hyperref[result-an-ordered-family-of-genuine-bivariant-cu-arrows-into-toms-algebra-invisible-on-all-finite-matrix-st]{Boolean fibre
+construction} now applies verbatim. The arrows agree on their entire
+generalized endpoint and on every finite-dimensional restriction,\allowbreak{} and
+normalized addition in the displayed family is ideal intersection. For
+the converse take rc(A)=\allowbreak{}0 and two APT paths f,\allowbreak{}g with common soft scalar
+endpoint βλ at 1. For a lower f-stage its value at 1 is compactly
+contained in βλ and hence bounded by \(β_{a}\) for some a\textless λ. Choose
+a\textless b\textless λ. The upper path eventually dominates \(β_{b}\) at 1
+by compact containment in βλ. For any positive compact rational q∈\allowbreak{}Cu(Q)
+additivity implies that all normalized trace ranks of fₙ(q) are ≤\allowbreak{}qa,\allowbreak{} and
+all ranks of gⱼ(q) are ≥\allowbreak{}qb,\allowbreak{} with the SAME upper j for every q. Strict
+comparison with two scalar ranks strictly between qa and qb gives
+fₙ(q)≪gⱼ(q). Algebraicity of Cu(Q) gives auxiliary comparison on all
+inputs. Interchange paths to prove equality. A scalar path exists,\allowbreak{}
+giving exactly one arrow with this unit value. The conclusion uses
+strict comparison on this branch as proved in
+\href{../../supplements/comparison/dimension-and-jiang-su.pdf\#nameddest=result-strict-comparison-the-number-of-jiangsu-morphisms-and-a-contractible-boundary-example}{\emph{Strict comparison, the number of Jiang–Su morphisms and a contractible boundary example}}.
+
+\section{Faithful amenable trace probes,\allowbreak{} including projectionless
+sources,\allowbreak{} detect the spatial Villadsen endpoint
+fibre}\hypertarget{result-faithful-amenable-trace-probes-including-projectionless-sources-detect-the-spatial-villadsen-endpoin}{}\label{result-faithful-amenable-trace-probes-including-projectionless-sources-detect-the-spatial-villadsen-endpoin}
+
+Let C be separable exact UCT with a faithful amenable tracial state τ.
+It may be nonunital and stably projectionless. For any ordinary
+first-type target A of positive comparison radius covered by the
+\hyperref[result-one-sided-phase-groups-and-a-spatial-bivariant-criterion-for-positive-radius-in-every-ordinary-first]{one-sided phase
+theorem},\allowbreak{} the countably generated nonempty ideals of 𝒫(ℕ) occur as an
+ordered family of genuine spatial bivariant Cu arrows from C to A,\allowbreak{}
+within one full generalized endpoint fibre,\allowbreak{} provided πτ(C) is infinite
+dimensional. Their common unit value is βλ for any prescribed
+λ\textgreater0 if C is unital. This includes the Jiang--Su and
+Razak--Jacelon sources. All restrictions to finite-dimensional
+subalgebras agree. For any actual homomorphism φ:C′→\allowbreak{}C from a separable
+source,\allowbreak{} precomposition preserves the entire ordered family precisely
+when πτ(φ(C′)) is infinite dimensional; otherwise it collapses the
+family to one arrow.
+
+Schafhauser's trace-preserving embedding theorem supplies j:C→\allowbreak{}F for a
+simple monotracial AF algebra F. For unital C choose it unital,\allowbreak{} or cut F
+by j(1) and normalize there. Use the
+\hyperref[result-physical-bivariant-cu-endpoint-fibres-for-arbitrary-af-traces-and-the-exact-probe-criterion]{AF trace
+construction} with the circles in the present target. Its generalized
+maps at time r send a compact projection of trace t to
+Hᵣˢ(t)=\allowbreak{}(λ−L(1−r))tu+χₐ(t),\allowbreak{} with aⱼ=\allowbreak{}1 on S and r elsewhere. Here u is the
+soft scalar direction and the forward bound C₀ for the circle assignment
+satisfies C₀\textless L\textless λ−C₀. Its arrows are represented by
+c.p.c. order-zero maps F→\allowbreak{}A⊗\allowbreak{}𝒦 by
+\href{../../supplements/realization-complexity/main.pdf\#nameddest=result-full-path-realization-for-af-sources-and-its-subhomogeneous-converse}{\emph{Full path realization for AF sources and its subhomogeneous converse}},\allowbreak{}
+since simple diagonal AH limits have stable rank one. Composition with j
+gives spatial arrows on C. Arbitrary countably generated ideals are
+represented by cofinal interlaced paths as in the AF proof before taking
+the spatial representative on F.
+\href{https://annals.math.princeton.edu/2020/192-2/p01}{Trace-preserving
+AF embedding} · \href{https://arxiv.org/abs/2005.00148}{Stable rank of
+simple diagonal systems}
+
+For clarity,\allowbreak{} actual positive elements without any compact support class
+suffice for the order obstruction. On x∈\allowbreak{}Cu(C′) with
+0\textless t=\allowbreak{}\(d_{τ∘φ}\)(x)\textless∞ the pullback stage equals the same
+thin class Hᵣˢ(t). Indeed in F an increasing sequence of compact
+projections approximating the image of x has traces tᵢ↗t. Common
+finite-corner normalization and norm continuity of χ imply convergence
+to Hᵣˢ(t) in the order-unit group norm. The positive scalar padding from
+the forward estimate gives Hᵣˢ(tᵢ)≤\allowbreak{}Hᵣˢ(t). Every smaller thin test with
+a strict scalar margin belongs below a sufficiently late term; scalar
+translates Hᵣˢ(t)−εu increasing to Hᵣˢ(t) suffice. A compact image is
+covered by the projection formula. The value at zero trace is zero by
+faithfulness on the AF image. At infinite trace the scalar ranks
+increase without bound and the phases lie in one bounded subgroup; the
+supremum dominates all finite free ranks and is the largest Cu class.
+
+If the restriction has infinite-dimensional tracial image,\allowbreak{} choose a
+selfadjoint of infinite spectrum there,\allowbreak{} lifting to C′ or its
+unitization. Continuous positive functions with disjoint supports give
+infinitely many orthogonal nonzero positive elements in the image;
+supports can be chosen away from the scalar value in the nonunital case.
+Their positive support dimensions tend to zero along a subsequence
+because the restricted trace is bounded. Stabilized orthogonal sums give
+integer multiples of each available value,\allowbreak{} so the finite positive t
+arising from actual elements are dense in ℝ₊. If an auxiliary comparison
+between two stages held,\allowbreak{} it would imply pointwise order at every x by
+approximating x from below by x′≪x. When a lower saturated coordinate is
+absent from the upper generator,\allowbreak{} the difference of the two phase
+functions has unbounded loss divided by t. A failed strict scalar bound
+persists on an open t-interval by continuity. The dense values from the
+actual restriction therefore disprove even pointwise order for this pair
+of stages. This argument applies to each possible upper generator at
+each time,\allowbreak{} so the interlaced ideal path has the precise inclusion order
+calculated in the Boolean proof. Positive inclusions and the addition
+law α\textsubscript{\ensuremath{I}}+\(α_{J}\)=\allowbreak{}\(2α_{(I∩J)}\) follow by functoriality from F. A
+finite-dimensional tracial image factors the composition through a
+finite-dimensional algebra because F has faithful trace. There all APT
+arrows are determined by their values at the minimal projections. This
+proves the dichotomy without needing a projection in the source.
+
+Thus for the Jiang--Su source and for projectionless bounded-trace
+sources such as 𝒲 this bivariant phenomenon persists even with all
+compact-domain tests removed. The negative comparison results use actual
+order-zero representatives with indistinguishable complete endpoints.
+They do not assert approximate unitary classification of all such
+representatives. The proof addresses the supremum step on soft AF
+images and the open-interval density test.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

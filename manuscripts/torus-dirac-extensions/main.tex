@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array,graphicx}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Noto Sans Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,seqsplit}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{4em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\KK}{\operatorname{KK}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\providecommand{\llbracket}{[\![}
+\providecommand{\rrbracket}{]\!]}
+\makeatletter\renewcommand{\@pnumwidth}{2.5em}\renewcommand{\@tocrmarg}{3.5em}\makeatother
+\setcounter{tocdepth}{1}
+\newunicodechar{←}{\ensuremath{\text{\symbolfont\char"2190}}}
+\newunicodechar{↑}{\ensuremath{\text{\symbolfont\char"2191}}}
+\newunicodechar{→}{\ensuremath{\text{\symbolfont\char"2192}}}
+\newunicodechar{↓}{\ensuremath{\text{\symbolfont\char"2193}}}
+\newunicodechar{↗}{\ensuremath{\text{\symbolfont\char"2197}}}
+\newunicodechar{↔}{\ensuremath{\text{\symbolfont\char"2194}}}
+\newunicodechar{↠}{\ensuremath{\text{\symbolfont\char"21A0}}}
+\newunicodechar{↦}{\ensuremath{\text{\symbolfont\char"21A6}}}
+\newunicodechar{↪}{\ensuremath{\text{\symbolfont\char"21AA}}}
+\newunicodechar{∀}{\ensuremath{\text{\symbolfont\char"2200}}}
+\newunicodechar{∂}{\ensuremath{\text{\symbolfont\char"2202}}}
+\newunicodechar{∃}{\ensuremath{\text{\symbolfont\char"2203}}}
+\newunicodechar{∅}{\ensuremath{\text{\symbolfont\char"2205}}}
+\newunicodechar{∈}{\ensuremath{\text{\symbolfont\char"2208}}}
+\newunicodechar{∉}{\ensuremath{\text{\symbolfont\char"2209}}}
+\newunicodechar{∏}{\ensuremath{\text{\symbolfont\char"220F}}}
+\newunicodechar{∑}{\ensuremath{\text{\symbolfont\char"2211}}}
+\newunicodechar{−}{\ensuremath{\text{\symbolfont\char"2212}}}
+\newunicodechar{∖}{\ensuremath{\text{\symbolfont\char"2216}}}
+\newunicodechar{∗}{\ensuremath{\text{\symbolfont\char"2217}}}
+\newunicodechar{∘}{\ensuremath{\text{\symbolfont\char"2218}}}
+\newunicodechar{√}{\ensuremath{\text{\symbolfont\char"221A}}}
+\newunicodechar{∞}{\ensuremath{\text{\symbolfont\char"221E}}}
+\newunicodechar{∣}{\ensuremath{\text{\symbolfont\char"2223}}}
+\newunicodechar{∤}{\ensuremath{\text{\symbolfont\char"2224}}}
+\newunicodechar{∥}{\ensuremath{\text{\symbolfont\char"2225}}}
+\newunicodechar{∧}{\ensuremath{\text{\symbolfont\char"2227}}}
+\newunicodechar{∨}{\ensuremath{\text{\symbolfont\char"2228}}}
+\newunicodechar{∩}{\ensuremath{\text{\symbolfont\char"2229}}}
+\newunicodechar{∪}{\ensuremath{\text{\symbolfont\char"222A}}}
+\newunicodechar{∫}{\ensuremath{\text{\symbolfont\char"222B}}}
+\newunicodechar{∼}{\ensuremath{\text{\symbolfont\char"223C}}}
+\newunicodechar{≃}{\ensuremath{\text{\symbolfont\char"2243}}}
+\newunicodechar{≅}{\ensuremath{\text{\symbolfont\char"2245}}}
+\newunicodechar{≈}{\ensuremath{\text{\symbolfont\char"2248}}}
+\newunicodechar{≠}{\ensuremath{\text{\symbolfont\char"2260}}}
+\newunicodechar{≡}{\ensuremath{\text{\symbolfont\char"2261}}}
+\newunicodechar{≤}{\ensuremath{\text{\symbolfont\char"2264}}}
+\newunicodechar{≥}{\ensuremath{\text{\symbolfont\char"2265}}}
+\newunicodechar{≪}{\ensuremath{\text{\symbolfont\char"226A}}}
+\newunicodechar{≫}{\ensuremath{\text{\symbolfont\char"226B}}}
+\newunicodechar{≰}{\ensuremath{\text{\symbolfont\char"2270}}}
+\newunicodechar{≲}{\ensuremath{\text{\symbolfont\char"2272}}}
+\newunicodechar{≺}{\ensuremath{\text{\symbolfont\char"227A}}}
+\newunicodechar{≼}{\ensuremath{\text{\symbolfont\char"227C}}}
+\newunicodechar{⊂}{\ensuremath{\text{\symbolfont\char"2282}}}
+\newunicodechar{⊃}{\ensuremath{\text{\symbolfont\char"2283}}}
+\newunicodechar{⊄}{\ensuremath{\text{\symbolfont\char"2284}}}
+\newunicodechar{⊆}{\ensuremath{\text{\symbolfont\char"2286}}}
+\newunicodechar{⊇}{\ensuremath{\text{\symbolfont\char"2287}}}
+\newunicodechar{⊊}{\ensuremath{\text{\symbolfont\char"228A}}}
+\newunicodechar{⊔}{\ensuremath{\text{\symbolfont\char"2294}}}
+\newunicodechar{⊕}{\ensuremath{\text{\symbolfont\char"2295}}}
+\newunicodechar{⊖}{\ensuremath{\text{\symbolfont\char"2296}}}
+\newunicodechar{⊗}{\ensuremath{\text{\symbolfont\char"2297}}}
+\newunicodechar{⊙}{\ensuremath{\text{\symbolfont\char"2299}}}
+\newunicodechar{⊠}{\ensuremath{\text{\symbolfont\char"22A0}}}
+\newunicodechar{⊥}{\ensuremath{\text{\symbolfont\char"22A5}}}
+\newunicodechar{⊲}{\ensuremath{\text{\symbolfont\char"22B2}}}
+\newunicodechar{⊳}{\ensuremath{\text{\symbolfont\char"22B3}}}
+\newunicodechar{⋁}{\ensuremath{\text{\symbolfont\char"22C1}}}
+\newunicodechar{⋂}{\ensuremath{\text{\symbolfont\char"22C2}}}
+\newunicodechar{⋃}{\ensuremath{\text{\symbolfont\char"22C3}}}
+\newunicodechar{⋅}{\ensuremath{\text{\symbolfont\char"22C5}}}
+\newunicodechar{⋆}{\ensuremath{\text{\symbolfont\char"22C6}}}
+\newunicodechar{⋊}{\ensuremath{\text{\symbolfont\char"22CA}}}
+\newunicodechar{⋐}{\ensuremath{\text{\symbolfont\char"22D0}}}
+\newunicodechar{⋯}{\ensuremath{\text{\symbolfont\char"22EF}}}
+\newunicodechar{⌈}{\ensuremath{\text{\symbolfont\char"2308}}}
+\newunicodechar{⌉}{\ensuremath{\text{\symbolfont\char"2309}}}
+\newunicodechar{⌊}{\ensuremath{\text{\symbolfont\char"230A}}}
+\newunicodechar{⌋}{\ensuremath{\text{\symbolfont\char"230B}}}
+\newunicodechar{⌢}{\ensuremath{\text{\extramathfont\char"2322}}}
+\newunicodechar{♯}{\ensuremath{\text{\symbolfont\char"266F}}}
+\newunicodechar{⟨}{\ensuremath{\text{\symbolfont\char"27E8}}}
+\newunicodechar{⟩}{\ensuremath{\text{\symbolfont\char"27E9}}}
+\newunicodechar{⟦}{\ensuremath{\text{\symbolfont\char"27E6}}}
+\newunicodechar{⟧}{\ensuremath{\text{\symbolfont\char"27E7}}}
+\newunicodechar{⨁}{\ensuremath{\text{\symbolfont\char"2A01}}}
+\newunicodechar{𝑤}{\ensuremath{\text{\symbolfont\char"1D464}}}
+\newunicodechar{𝜏}{\ensuremath{\text{\symbolfont\char"1D70F}}}
+\newunicodechar{𝒜}{\ensuremath{\text{\symbolfont\char"1D49C}}}
+\newunicodechar{𝒞}{\ensuremath{\text{\symbolfont\char"1D49E}}}
+\newunicodechar{𝒟}{\ensuremath{\text{\symbolfont\char"1D49F}}}
+\newunicodechar{𝒥}{\ensuremath{\text{\symbolfont\char"1D4A5}}}
+\newunicodechar{𝒦}{\ensuremath{\text{\symbolfont\char"1D4A6}}}
+\newunicodechar{𝒪}{\ensuremath{\text{\symbolfont\char"1D4AA}}}
+\newunicodechar{𝒫}{\ensuremath{\text{\symbolfont\char"1D4AB}}}
+\newunicodechar{𝒬}{\ensuremath{\text{\symbolfont\char"1D4AC}}}
+\newunicodechar{𝒯}{\ensuremath{\text{\symbolfont\char"1D4AF}}}
+\newunicodechar{𝒱}{\ensuremath{\text{\symbolfont\char"1D4B1}}}
+\newunicodechar{𝒲}{\ensuremath{\text{\symbolfont\char"1D4B2}}}
+\newunicodechar{𝒵}{\ensuremath{\text{\symbolfont\char"1D4B5}}}
+\newunicodechar{𝒸}{\ensuremath{\text{\symbolfont\char"1D4B8}}}
+\newunicodechar{𝓛}{\ensuremath{\text{\symbolfont\char"1D4DB}}}
+\newunicodechar{𝓜}{\ensuremath{\text{\symbolfont\char"1D4DC}}}
+\newunicodechar{𝔅}{\ensuremath{\text{\symbolfont\char"1D505}}}
+\newunicodechar{𝔠}{\ensuremath{\text{\symbolfont\char"1D520}}}
+\newunicodechar{𝔽}{\ensuremath{\text{\symbolfont\char"1D53D}}}
+\newunicodechar{𝕋}{\ensuremath{\text{\symbolfont\char"1D54B}}}
+\newunicodechar{ℵ}{\ensuremath{\text{\symbolfont\char"2135}}}
+\newunicodechar{ℕ}{\ensuremath{\text{\symbolfont\char"2115}}}
+\newunicodechar{ℤ}{\ensuremath{\text{\symbolfont\char"2124}}}
+\newunicodechar{ℚ}{\ensuremath{\text{\symbolfont\char"211A}}}
+\newunicodechar{ℝ}{\ensuremath{\text{\symbolfont\char"211D}}}
+\newunicodechar{ℂ}{\ensuremath{\text{\symbolfont\char"2102}}}
+\newunicodechar{ℒ}{\ensuremath{\text{\symbolfont\char"2112}}}
+\newunicodechar{ℋ}{\ensuremath{\text{\symbolfont\char"210B}}}
+\newunicodechar{ℰ}{\ensuremath{\text{\symbolfont\char"2130}}}
+\newunicodechar{ℬ}{\ensuremath{\text{\symbolfont\char"212C}}}
+\newunicodechar{ℱ}{\ensuremath{\text{\symbolfont\char"2131}}}
+\newunicodechar{∎}{\ensuremath{\square}}
+\newunicodechar{ᐟ}{{\canadianfont\char"141F}}
+\newunicodechar{ᑫ}{{\canadianfont\char"146B}}
+
+\title{The torus Dirac phase on Cuntz-equivalent extensions}
+\author{}
+\date{December 2026}
+
+\newfontfamily\extramathfont{Noto Sans Symbols}
+\newfontfamily\starfont{Noto Sans Symbols2}
+\newunicodechar{∆}{\ensuremath{\text{\symbolfont\char"2206}}}
+\newunicodechar{𝑐}{\ensuremath{\text{\symbolfont\char"1D450}}}
+\newunicodechar{𝒰}{\ensuremath{\text{\symbolfont\char"1D4B0}}}
+\newunicodechar{𝓌}{\ensuremath{\text{\symbolfont\char"1D4CC}}}
+\newunicodechar{⨂}{\ensuremath{\text{\symbolfont\char"2A02}}}
+\newunicodechar{𝔻}{\ensuremath{\text{\symbolfont\char"1D53B}}}
+\newunicodechar{𝟙}{\ensuremath{\text{\symbolfont\char"1D7D9}}}
+\newunicodechar{∋}{\ensuremath{\text{\symbolfont\char"220B}}}
+\newunicodechar{𝗊}{\ensuremath{\text{\symbolfont\char"1D5CA}}}
+\newunicodechar{★}{\ensuremath{\text{\starfont\char"2605}}}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct proper extensions of an irrational rotation algebra that retain its scaled Cuntz data and its original bounded Dirac phase while admitting prescribed additional countable odd K-groups. We determine the exact Fredholm extension domain and exhibit orbit quasihomomorphisms separating the added index summands. Circle amplification can detect information that the original Cuntz equivalence loses.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+A Cuntz-equivalent inclusion need not identify the full K-theory or the geometric representation of its ambient algebra. The question here is how much can be added while preserving the actual bounded Dirac phase of an irrational torus. The construction treats the even and odd K-groups separately and keeps the phase in its original representation. Its claims concern that bounded Fredholm object; extension of every unbounded smooth structure would require additional hypotheses.
+
+\section{Canonical Dirac geometry across the AF torus embedding}\hypertarget{result-canonical-dirac-geometry-across-the-af-torus-embedding}{}\label{result-canonical-dirac-geometry-across-the-af-torus-embedding}
+
+Let θ be irrational,\allowbreak{} let \(A_{θ}\) act by left multiplication in its tracial GNS representation,\allowbreak{} and let D be its standard two-dimensional Dirac operator. For every C*-algebra B with \(A_{θ}\)⊂B⊂\(A_{θ}\)″,\allowbreak{} the norm closure of the elements of B with bounded commutator with D is exactly \(A_{θ}\). Thus a proper enlargement inside the same finite von Neumann algebra fails the dense-domain condition for this Dirac operator. The assertion persists after a bounded self-adjoint perturbation of D.
+
+For the canonical AF enlargement obtained by adjoining interval spectral projections of the two torus generators,\allowbreak{} the obstruction already occurs for the bounded Fredholm phase. Its commutator with either added nontrivial interval projection is noncompact. The inclusion induces an isomorphism of ordinary Cu semigroups and an isomorphism on even K-homology by restriction. The even index class therefore extends uniquely as a KK class,\allowbreak{} while the displayed canonical Fredholm operator fails the Fredholm condition on the larger algebra.
+
+\subsection{Bounded commutators recover the original norm algebra}\hypertarget{bounded-commutators-recover-the-original-norm-algebra}{}\label{bounded-commutators-recover-the-original-norm-algebra}
+
+Write \(e_{m,n}=U^mV^n\) for the Fourier basis of L²(\(A_{θ}\),\allowbreak{}τ),\allowbreak{} and let \(N_{1}e_{m,n}\)=\allowbreak{}m \(e_{m,n}\) and \(N_{2}e_{m,n}\)=\allowbreak{}n \(e_{m,n}\). On H=\allowbreak{}L²(\(A_{θ}\),\allowbreak{}τ)⊗\allowbreak{}ℂ² take D=\allowbreak{}N₁⊗\allowbreak{}σ₁+N₂⊗\allowbreak{}σ₂,\allowbreak{} using the two Pauli matrices. This normalization fixes the harmless overall metric scale.
+
+For x in the trace von Neumann algebra R=\allowbreak{}\(A_{θ}\)″,\allowbreak{} boundedness of {[}D,\allowbreak{}\(L_{x}\){]} recovers boundedness of {[}N₁,\allowbreak{}\(L_{x}\){]} and {[}N₂,\allowbreak{}\(L_{x}\){]} by taking the spin matrix entries. These statements can first be read as commutator forms on the common Fourier core. The bounded-form criterion for a self-adjoint operator then gives domain invariance and bounded commutators for each \(N_{j}\).
+
+The unitary groups generated by N₁ and N₂ implement the canonical normal gauge action α of 𝕋² on R. Integration of the bounded commutator gives ‖\(α_{t e_{j}}\)(x)−x‖≤\allowbreak{}\textbar t\textbar‖{[}\(N_{j}\),\allowbreak{}\(L_{x}\){]}‖. Hence the orbit map of x is operator-norm continuous.
+
+The operator-norm-continuous part of R under α is precisely \(A_{θ}\). To see this,\allowbreak{} each Fourier coefficient of an x∈\allowbreak{}R belongs to the one-dimensional spectral subspace \(\mathbb C U^mV^n\).~The two-variable Fejér averages are consequently finite Fourier polynomials. For a norm-continuous orbit the Fejér approximate identity converges in norm to x,\allowbreak{} placing x in \(A_{θ}\). Conversely every element of \(A_{θ}\) has a norm-continuous orbit.
+
+It follows that the bounded-commutator domain in any intermediate B is contained in \(A_{θ}\). It contains the Fourier polynomials,\allowbreak{} so its norm closure is exactly \(A_{θ}\). If T is bounded,\allowbreak{} {[}T,\allowbreak{}\(L_{x}\){]} is bounded for every x∈\allowbreak{}B. Therefore D and D+T have the same bounded-commutator domain. This proves the first assertion,\allowbreak{} including the bounded-perturbation statement.
+
+The argument extends to every dimension. For the standard Dirac operator \(ΣN_{j}\)⊗\allowbreak{}\(γ_{j}\) of a noncommutative d-torus,\allowbreak{} the normalized spin traces against the Clifford matrices recover each commutator. The normal gauge action and its Fejér averages then give the same norm-closure conclusion.
+
+\subsection{A quantitative failure for interval projections}\hypertarget{a-quantitative-failure-for-interval-projections}{}\label{a-quantitative-failure-for-interval-projections}
+
+Let p=\allowbreak{}\(χ_{{[}0,ℓ)}\)(U),\allowbreak{} where the angle satisfies 0\textless ℓ\textless2π. Its Fourier coefficients in the U variable are \(p_k=(1-e^{-ik\ell})/(2\pi i k)\) for k≠\allowbreak{}0. Let F be the phase of D,\allowbreak{} with any choice on its finite-dimensional kernel.
+
+The subspace spanned by \(e_{m,0}\) is invariant under p and F. On this subspace F=\allowbreak{}sgn(m)σ₁ away from m=\allowbreak{}0. Choose a unit eigenvector of σ₁ with eigenvalue 1. For N≥\allowbreak{}1 let \(ξ_{N}\) be the unit vector with coefficient \(N^{-1/2}\) in that spin direction at \(e_{-q,0}\),\allowbreak{} N≤\allowbreak{}q\textless2N,\allowbreak{} and zero elsewhere. These vectors converge weakly to zero.
+
+For N≤\allowbreak{}m\textless2N,\allowbreak{} the \(e_{m,0}\) coefficient of {[}F,\allowbreak{}p{]}\(ξ_{N}\) is \[
+\frac{1}{\pi i\sqrt N}
+\sum_{q=N}^{2N-1}\frac{1-e^{-i(m+q)\ell}}{m+q}.
+\]
+
+The nonoscillating sum is at least 1/4. Partial sums of \(e^{-iq\ell}\) are bounded by a constant depending only on ℓ. Summation by parts therefore bounds the oscillating sum by \(C_{ℓ}\)/N,\allowbreak{} uniformly for N≤\allowbreak{}m\textless2N. Taking the norm of these N output coordinates gives \[
+\liminf_{N\to\infty}\|[F,p]\xi_N\|\ \geq\ \frac{1}{4\pi}.
+\]
+
+Thus {[}F,\allowbreak{}p{]} is noncompact. The usual bounded transform \(D(1+D^2)^{-1/2}\) differs from F by a compact operator,\allowbreak{} so its commutator with p is noncompact as well. A compact perturbation of the bounded operator preserves this obstruction. The calculation uses only the one-dimensional Fourier slice and also applies to interval projections in any coordinate of a higher-dimensional torus.
+
+\subsection{The canonical AF enlargement}\hypertarget{the-canonical-af-enlargement}{}\label{the-canonical-af-enlargement}
+
+For 0\textless θ\textless1 take p=\allowbreak{}\(χ_{{[}0,2πθ)}\)(U) and q=\allowbreak{}\(χ_{{[}0,2πθ)}\)(V),\allowbreak{} and set \(B_{θ}\)=\allowbreak{}C*(\(A_{θ}\),\allowbreak{}p,\allowbreak{}q) inside R. The universal extended rotation algebra has this concrete representation,\allowbreak{} which is faithful by simplicity. Elliott and Niu prove that it is a simple unital monotracial AF algebra for every irrational θ. For these canonical cuts its scaled ordered K₀ group is ℤ+θℤ,\allowbreak{} the inclusion from \(A_{θ}\) induces the ordered K₀ isomorphism,\allowbreak{} and K₁(\(B_{θ}\))=\allowbreak{}0. \href{https://doi.org/10.4153/CJM-2014-022-5}{Elliott--Niu,\allowbreak{} All Irrational Extended Rotation Algebras are AF Algebras}
+
+The inclusion j:\(A_{θ}\)→\allowbreak{}\(B_{θ}\) is a Cu isomorphism. Both algebras have real rank zero and stable rank one,\allowbreak{} and j identifies their projection semigroups. In real rank zero every Cuntz class is the supremum of an increasing sequence of projection classes. Therefore the ordered projection-semigroup isomorphism extends to the entire Cu semigroup,\allowbreak{} and the extension is Cu(j). The real-rank-zero structure of \(A_{θ}\) is supplied by Elliott and Evans. \href{https://annals.math.princeton.edu/1993/138-3/p01}{Elliott--Evans,\allowbreak{} The structure of the irrational rotation C*-algebra}
+
+The UCT identifies KK⁰(\(A_{θ}\),\allowbreak{}ℂ) and KK⁰(\(B_{θ}\),\allowbreak{}ℂ) with the duals of their K₀ groups. The relevant Ext terms vanish because K₁(\(A_{θ}\))=\allowbreak{}ℤ² and K₁(\(B_{θ}\))=\allowbreak{}0 are free. Since \(j_{*}\) on K₀ is an isomorphism,\allowbreak{} restriction j* is an isomorphism on even K-homology. In particular the canonical Dirac class has a unique extension as an even KK class.
+
+The explicit calculation above shows that the standard bounded Dirac transform on H fails to give that extension in the displayed representation. The unbounded operator also has bounded-commutator domain with closure \(A_{θ}\) inside \(B_{θ}\). These are concrete operator-level obstructions despite the Cu isomorphism and the unique even KK extension.
+
+\subsection{A representation-independent gauge obstruction}\hypertarget{a-representation-independent-gauge-obstruction}{}\label{a-representation-independent-gauge-obstruction}
+
+There is also an obstruction to an equivariant AF enlargement. A unital AF algebra E cannot have a norm-continuous circle action β and a unitary u satisfying \(\beta_t(u)=e^{it}u\). Average a tracial state over the circle to obtain a β-invariant trace τ. Let δ be the generator on the smooth subalgebra and define the winding pairing by (1/i)τ(v*δ(v)) on smooth matrix unitaries,\allowbreak{} using the unnormalized matrix trace.
+
+This pairing is constant along smooth unitary paths. Differentiating along a path and using the trace property reduces its derivative to τ(δ(v*∂\ensuremath{_{s}} v)),\allowbreak{} which is zero by invariance of τ. The smooth subalgebra is spectrally invariant,\allowbreak{} so this pairing factors through K₁(E). Since K₁(E)=\allowbreak{}0 it vanishes on every smooth unitary. The eigenunitary u has value 1,\allowbreak{} a contradiction.
+
+Consequently a unital embedding of \(A_{θ}\) into an AF algebra cannot intertwine the torus gauge action with a norm-continuous torus action on that AF algebra. Restriction to the first circle and the image of U already gives the contradiction. This explains an additional piece of canonical geometry that the ordinary Cu isomorphism in the example does not control.
+
+\section{Exact Fredholm extension domain and maximal spectral-cut obstruction on quantum tori}\hypertarget{result-exact-fredholm-extension-domain-and-maximal-spectral-cut-obstruction-on-quantum-tori}{}\label{result-exact-fredholm-extension-domain-and-maximal-spectral-cut-obstruction-on-quantum-tori}
+
+Let U,\allowbreak{}V be the generating unitaries of the irrational rotation algebra Aθ in the canonical trace representation R=\allowbreak{}Aθ″. On its Fourier lattice ℤ² with two spin components let F be the phase of the flat Dirac operator D,\allowbreak{} choosing zero on the finite-dimensional kernel. Write Lₓ for left multiplication by x. Then for every g∈\allowbreak{}L∞(𝕋) one has {[}F,\allowbreak{}\(L_{g(U)}\){]} compact exactly when g belongs to QC(𝕋),\allowbreak{} the bounded functions of vanishing mean oscillation. For every measurable E whose measure and complement measure are positive,\allowbreak{} the essential norm of {[}F,\allowbreak{}\(L_{1_{E}(U)}\){]} is exactly one. In particular it is maximal even for a measurable cut with no interval in its boundary description.
+
+There is also a larger-algebra conclusion. Put Bₘ=\allowbreak{}C*(L∞(U),\allowbreak{}V)⊂R,\allowbreak{} with L∞(U) the bounded measurable functions of U in the trace representation. Among all b∈\allowbreak{}Bₘ the ones with compact phase commutator form exactly C*(QC(U),\allowbreak{}V). The norm closure of the b∈\allowbreak{}Bₘ whose phase commutator belongs to weak Schatten class (2,\allowbreak{}∞) is precisely Aθ. These assertions distinguish bounded Fredholm extension,\allowbreak{} critical summability and the norm closure of the unbounded Lipschitz algebra on the same concrete representation. They retain the original Fredholm operator and the canonical left action.
+
+\subsection{Fourier lines and the Hardy projection}\hypertarget{fourier-lines-and-the-hardy-projection}{}\label{fourier-lines-and-the-hardy-projection}
+
+Write P for the orthogonal projection onto the nonnegative Fourier modes on L²(𝕋). On the lattice line with second index zero the operator F differs from (2P−1)⊗\allowbreak{}γ₁ by finite rank,\allowbreak{} where γ₁ is the first Clifford matrix. Left multiplication by g(U) reduces this line and acts there as multiplication by g. Thus compactness of {[}F,\allowbreak{}\(L_{g(U)}\){]} implies compactness of K=\allowbreak{}{[}P,\allowbreak{}\(M_{g}\){]}.
+
+Conversely decompose by the second Fourier index n.~Use the basis UᵐVⁿ on each line,\allowbreak{} so g(U) acts with the same one-dimensional Laurent multiplier. For n≠\allowbreak{}0,\allowbreak{} the phase is diagonal with matrix symbol hₙ(m)=\allowbreak{}(mγ₁+nγ₂)/(m²+n²)\ensuremath{^{1/2}}. Its total discrete variation is at most π: the Euclidean unit vector sweeps a semicircle of length π,\allowbreak{} and the Clifford norm of a real vector is its Euclidean norm. If S shifts the Fourier basis upward,\allowbreak{} expansion into successive steps gives
+
+\[
+ [h_n,M_g]=\sum_{k\in\mathbb Z}(h_n(k)-h_n(k-1))\otimes S^k K S^{-k}.
+\]
+
+The series is absolutely convergent in operator norm. The identity follows by writing the symbol as its limit at negative infinity and its telescoping half-line steps. Hence all block commutator norms are at most π‖K‖. On the axial block the same bound holds,\allowbreak{} since the zero value of F gives two jumps of total variation two.
+
+Let \(g_{N}\) be the Fejér means of g. Their Hardy commutators are Fejér means of rotations of K,\allowbreak{} since P commutes with rotations. Rotation conjugation is norm continuous on the compact operators,\allowbreak{} by finite-rank approximation and strong continuity on vectors. If K is compact,\allowbreak{} {[}P,\allowbreak{}\(M_{g_{N}}\){]}→\allowbreak{}K in norm. The uniform block bound gives {[}F,\allowbreak{}\(L_{g_{N}(U)}\){]}→\allowbreak{}{[}F,\allowbreak{}\(L_{g(U)}\){]} in norm. The commutator with every trigonometric polynomial is compact on the entire lattice: a fixed shift changes the unit direction of a lattice point by a quantity tending uniformly to zero away from the origin. This proves sufficiency without requiring \(g_{N}\) to converge to g in essential supremum norm.
+
+The two off-diagonal blocks of {[}P,\allowbreak{}\(M_{g}\){]} are the Hankel operators associated to g and its conjugate,\allowbreak{} one taken adjoint and with the appropriate sign. Hartman's theorem therefore gives the double algebra (H∞+C)∩\allowbreak{}conjugate(H∞+C). Sarason identifies it with L∞∩\allowbreak{}VMO on the circle. The Fourier-line argument applies equally to a nonzero monomial direction in a d-dimensional quantum torus. Along its lattice cosets,\allowbreak{} diagonal phases in the representation of the monomial shift can be removed by a basis change. The unit-direction curve on each nonaxial line still has total variation at most π,\allowbreak{} and the line through zero still supplies the Hardy test. \href{https://doi.org/10.1090/S0002-9939-1958-0108684-8}{Hartman} · \href{https://msp.org/pjm/1975/56-1/pjm-v56-n1-p20-p.pdf}{Page, independent proof of Hartman's characterization, pp.~221--223} · \href{https://doi.org/10.1017/S0305004100051914}{Bonsall--Power} · \href{https://doi.org/10.1090/S0002-9947-1975-0377518-3}{Sarason}
+
+\subsection{Essential norm of every nontrivial spectral cut}\hypertarget{essential-norm-of-every-nontrivial-spectral-cut}{}\label{essential-norm-of-every-nontrivial-spectral-cut}
+
+Take Q=\allowbreak{}\(M_{1_{E}}\) on the scalar circle. The Hardy Toeplitz compression T=\allowbreak{}PQP on PL² has entire spectrum {[}0,\allowbreak{}1{]} by the Hartman--Wintner theorem for real symbols. This interval has no isolated points,\allowbreak{} so every point belongs to the essential spectrum. Put H=\allowbreak{}(1−P)QP. The identity H*H=\allowbreak{}T−T² implies ‖H‖ₑₛₛ=\allowbreak{}1/2 by functional calculus in the Calkin algebra. The off-diagonal block form of {[}P,\allowbreak{}Q{]} then gives ‖{[}2P−1,\allowbreak{}Q{]}‖ₑₛₛ=\allowbreak{}1. Compression to the axial lattice line gives the same lower bound for the full quantum torus phase. For the upper bound,\allowbreak{} the commutator of a selfadjoint contraction with an orthogonal projection has norm at most one,\allowbreak{} from its off-diagonal block form relative to that projection. \href{https://doi.org/10.2307/2372661}{Hartman--Wintner} · \href{https://msp.org/pjm/1960/10-3/pjm-v10-n3-p23-p.pdf}{Rosenblum,\allowbreak{} section 1}
+
+This remains true for the bounded transform D(1+D²)\ensuremath{^{-1/2}},\allowbreak{} which differs from the phase by a compact operator. The distance in operator norm from any such spectral cut to the entire algebra \{b∈\allowbreak{}R:{[}F,\allowbreak{}\(L_{b}\){]} compact\} is exactly 1/2. The commutator Lipschitz bound 2‖b‖ gives the lower estimate,\allowbreak{} and the scalar 1/2 attains it. In particular the spectral cuts used for the Elliott--Niu AF enlargement attain this same obstruction. Its underlying Cu and even K-homology comparison with Aθ is described in \hyperref[result-canonical-dirac-geometry-across-the-af-torus-embedding]{Canonical Dirac geometry across the AF torus embedding}.
+
+\subsection{Fourier coefficients in the transverse direction}\hypertarget{fourier-coefficients-in-the-transverse-direction}{}\label{fourier-coefficients-in-the-transverse-direction}
+
+The transverse gauge action \(β_{z}\)(U)=\allowbreak{}U,\allowbreak{} \(β_{z}\)(V)=\allowbreak{}zV acts norm continuously on Bₘ,\allowbreak{} by its finite sums with measurable U coefficients. Its implementation on the trace Hilbert space commutes with F. If {[}F,\allowbreak{}\(L_{b}\){]} is compact,\allowbreak{} applying the nth gauge Fourier projection yields a compact commutator for bₙ(U)Vⁿ. Equivalently the norm integral of the continuous compact-operator orbit gives this coefficient. The phase already has compact commutator with V⁻ⁿ,\allowbreak{} hence {[}F,\allowbreak{}\(L_{b_{n}(U)}\){]} is compact. Thus bₙ∈\allowbreak{}QC by the previous theorem. Fejér sums for the norm-continuous transverse action converge to b in norm,\allowbreak{} which puts b in C*(QC(U),\allowbreak{}V). Conversely the latter algebra is generated by elements having compact phase commutators,\allowbreak{} and this property is closed under the C*-operations.
+
+For b∈\allowbreak{}R the theorem of McDonald,\allowbreak{} Sukochev and Xiong gives {[}F,\allowbreak{}\(L_{b}\){]}∈\allowbreak{}𝓛₂,\allowbreak{}∞ precisely when b is in the homogeneous first-order L² Sobolev space of the quantum two-torus. In Fourier coefficients this entails ∑ₘ,\allowbreak{}ₙ(m²+n²)\textbar b̂(m,\allowbreak{}n)\textbar²\textless∞,\allowbreak{} by Plancherel and the definitions of the two derivations. Thus for each n the scalar longitudinal coefficient bₙ is in H¹(𝕋),\allowbreak{} with continuous representative. For b∈\allowbreak{}Bₘ the transverse Fejér sums now place b in Aθ. Every Fourier polynomial of Aθ satisfies the critical estimate,\allowbreak{} proving that the norm closure is exactly Aθ. For g(U) alone the weak Schatten (2,\allowbreak{}∞) criterion is precisely g∈\allowbreak{}H¹(𝕋); the strong Schatten 2 criterion forces g constant. \href{https://arxiv.org/abs/1909.03659}{McDonald--Sukochev--Xiong,\allowbreak{} Theorems 1.1,\allowbreak{} 1.4 and Corollary 1.5}
+
+\subsection{A proper separable extension carrying the same Fredholm operator}\hypertarget{a-proper-separable-extension-carrying-the-same-fredholm-operator}{}\label{a-proper-separable-extension-carrying-the-same-fredholm-operator}
+
+There are bounded QC functions with no continuous representative. An explicit example is obtained from the real function f(t)=\allowbreak{}∑ₙ≥\allowbreak{}₂ cos(nt)/(n log n). It belongs to H\ensuremath{^{1/2}}(𝕋) because ∑ₙ≥\allowbreak{}₂1/(n log²n)\textless∞. The series is continuous away from zero by the uniform Dirichlet test on closed subarcs. At t↓0,\allowbreak{} with N=\allowbreak{}floor(1/t),\allowbreak{} the tail beyond N is O(1/log N) by summation by parts. The difference between its partial sum and ∑₂ᴺ1/(n log n) is O(1) by \textbar1−cos(nt)\textbar≤\allowbreak{}n²t²/2. Hence f(t)→\allowbreak{}∞. The function g=\allowbreak{}exp(if) has no continuous representative,\allowbreak{} since it is continuous on a punctured arc and takes both opposite phases arbitrarily near zero by the intermediate value theorem. Its fractional Sobolev seminorm stays finite by the double-integral characterization and the Lipschitz bound for the exponential on the real line. For any g∈\allowbreak{}H\ensuremath{^{1/2}},\allowbreak{} the matrix entries of the Hardy commutator give squared Hilbert--Schmidt norm ∑ₖ\textbar k\textbar\textbar ĝ(k)\textbar². This proves g∈\allowbreak{}QC directly.
+
+Set B=\allowbreak{}C*(Aθ,\allowbreak{}g(U)). This separable intermediate algebra is strictly larger than Aθ because transverse gauge averaging identifies the elements of Aθ lying in L∞(U) with C*(U). The literal phase with its trace representation defines a bounded Fredholm module on B and restricts to the original one on Aθ. Yet the critical weak-2 differentiability domain in B has norm closure exactly Aθ by the Fourier coefficient argument. The unbounded Lipschitz domain for D likewise has closure Aθ by \hyperref[result-canonical-dirac-geometry-across-the-af-torus-embedding]{Section~\ref*{result-canonical-dirac-geometry-across-the-af-torus-embedding}}. This gives a compact APT inclusion arrow with an actual extending geometric index cycle,\allowbreak{} on a proper intermediate algebra where the common critical domain is nondense.
+
+\section{A Cu-equivalent proper torus extension carrying the canonical Dirac phase}\hypertarget{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}{}\label{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}
+
+Fix irrational θ. Let Aθ=\allowbreak{}C*(U,\allowbreak{}V) in its canonical trace GNS representation,\allowbreak{} R=\allowbreak{}Aθ″,\allowbreak{} and F the phase of D=\allowbreak{}N₁γ₁+N₂γ₂ on L²(R)⊗\allowbreak{}ℂ². An arbitrary self-adjoint value at the zero frequency changes the phase by finite rank. There exists a simple separable unital C*-algebra B with Aθ⊊B⊂R such that the concrete inclusion j induces isomorphisms on the scaled Cuntz semigroup and on both K-groups. It is a KK equivalence,\allowbreak{} B is isomorphic to Aθ as a unital algebra,\allowbreak{} and {[}F,\allowbreak{}b{]} is compact for every b∈\allowbreak{}B. The same bounded Fredholm module restricts to the usual even Dirac module on Aθ.
+
+Every b∈\allowbreak{}B whose phase commutator belongs to some weak Schatten class of finite exponent already belongs to Aθ. The norm closure in B of the union of all those domains is exactly Aθ. A single new generator can have singular numbers bounded below by c/(log N)² for every sufficiently large N. For any prescribed positive null sequence one can choose such an intermediate algebra whose new generator has commutator singular numbers exceeding that sequence by a ratio tending to infinity. All these assertions concern the literal canonical phase and its concrete representation.
+
+\subsection{The singular function and its representation}\hypertarget{the-singular-function-and-its-representation}{}\label{the-singular-function-and-its-representation}
+
+Use an angle t near 1∈\allowbreak{}𝕋. Set \(g(e^{it})=\sin(\log\log(e/|t|))\) when 0\textless\textbar t\textbar{} is small,\allowbreak{} with a bounded real continuous continuation elsewhere away from 1. Define its value at 1 arbitrarily. Every neighborhood of 1 has essential cluster set {[}−1,\allowbreak{}1{]} for g. The element g(U) in W*(U) has no continuous representative.
+
+The bounded function g has vanishing mean oscillation. More generally,\allowbreak{} a bounded function of v=\allowbreak{}log(1/\textbar t\textbar) whose oscillation on v+{[}−C,\allowbreak{}C{]} tends to zero for each fixed C has this property provided it is continuous elsewhere. For an arc of length r and distance d≥\allowbreak{}r from the origin the logarithmic variation in the radial variable is bounded by log 2; arcs bounded away from the origin use ordinary uniform continuity. For d\textless r discard the part \textbar t\textbar\textless εr of measure at most 2εr; on the remaining part εr≤\allowbreak{}\textbar t\textbar≤\allowbreak{}2r the log-coordinate oscillation is bounded on an interval of length log(2/ε),\allowbreak{} uniformly deep in the tail. Then send ε to zero. Sarason's identity QC=\allowbreak{}VMO∩\allowbreak{}L∞ and the compact Hankel characterization identify g as a quasicontinuous symbol.
+
+Here is the axial phase argument. With Fourier basis UᵐVⁿ,\allowbreak{} g(U) is the same scalar multiplication operator on each longitudinal block. Let P be the Hardy projection onto nonnegative frequencies,\allowbreak{} S the bilateral shift,\allowbreak{} and K=\allowbreak{}{[}P,\allowbreak{}\(M_{g}\){]}. In the n-th block,\allowbreak{} n≠\allowbreak{}0,\allowbreak{} the phase symbol \(h_{n}\)(m)=\allowbreak{}(mγ₁+nγ₂)/√(m²+n²) has total variation at most π and maximum consecutive difference ≤\allowbreak{}1/\textbar n\textbar. Its commutator is the norm-convergent sum of the jumps \(Δh_{n}\)(m) times Sᵐ K S⁻ᵐ,\allowbreak{} with a harmless index shift depending on the convention for P. If K is compact,\allowbreak{} approximate it in norm by a finite Fourier matrix supported on {[}−L,\allowbreak{}L{]}. The translated supports split into 2L+1 classes of mutually disjoint supports,\allowbreak{} so the sum for that finite matrix tends to zero in norm as \textbar n\textbar→\allowbreak{}∞. The error is bounded by π times the approximation error. Each individual block is compact,\allowbreak{} including the n=\allowbreak{}0 Hardy block. This proves {[}F,\allowbreak{}g(U){]} compact. Conversely the zero block recovers K,\allowbreak{} so this is an equivalence.
+
+\subsection{The crossed product and its invariant}\hypertarget{the-crossed-product-and-its-invariant}{}\label{the-crossed-product-and-its-invariant}
+
+Put B=\allowbreak{}C*(Aθ,\allowbreak{}g(U)). Its abelian coefficient algebra is generated inside L∞(𝕋) by C(𝕋) and all translates of g by the irrational rotation. Its spectrum Y is the closure in \(\mathbb T\times[-1,1]^{\mathbb Z}\) of the graph of the sequence of translates on the complement of the countable orbit O of 1. This is the essential graph closure: at a regular point every basic graph neighborhood contains graph points above a positive-measure arc. Every limit point of the graph is therefore in the joint spectrum in the trace representation.
+
+The factor π:Y→\allowbreak{}𝕋 has a single point over every point off O. Over any point of O,\allowbreak{} all but one translated coordinate are continuous,\allowbreak{} and every value in {[}−1,\allowbreak{}1{]} for the remaining coordinate is approached off O. Its fiber is exactly an interval. The shift on coordinates and base rotation lift to a free homeomorphism of Y. Every nonempty closed invariant subset projects onto 𝕋 and therefore contains all singleton fibers,\allowbreak{} which are dense by construction. Thus the system is minimal. The push-forward of any invariant probability is Haar and gives the countable exceptional orbit measure zero; this determines its unique invariant probability. Simplicity gives a faithful representation of C(Y)⋊ℤ in R with image exactly B. Its unique trace extends the canonical trace on Aθ. The inclusion is proper because the canonical circle expectation on Aθ fixes g(U) if it belongs to Aθ,\allowbreak{} and its range there is C*(U).
+
+The closed-map dimension inequality gives dim(Y)≤\allowbreak{}dim(𝕋)+1=\allowbreak{}2. All fibers are compact contractible. The Vietoris--Begle theorem gives π* an isomorphism on integral Čech cohomology in all degrees. The finite-dimensional Atiyah--Hirzebruch filtration,\allowbreak{} or inverse limits of finite two-dimensional polyhedra followed by its natural filtration,\allowbreak{} then gives an isomorphism on complex K-theory. The diagram of Pimsner--Voiculescu sequences gives K*(j) an isomorphism. Both crossed products are in the bootstrap class,\allowbreak{} so j is KK-invertible.
+
+The trace range on B contains ℤ+θℤ through j and is dense. Lin--Phillips's Theorem~4.6 and Corollaries~4.7--4.8 therefore give tracial rank zero and classification by scaled ordered K-theory. The positive cone is determined by the unique faithful trace in this simple setting,\allowbreak{} so j realizes a scaled ordered K-isomorphism and B≅\allowbreak{}Aθ unitally. One can also check Cu(j) directly: both algebras have real rank zero and cancellation,\allowbreak{} so their Cuntz semigroups are the completions of their ordered projection monoids. The positive K₀ isomorphism sends the unit to the unit. The Fredholm index pairing on B is consequently determined by its original values on \(j_{*}\)K₀(Aθ),\allowbreak{} including its nonzero value on a Rieffel generator with a fixed orientation.
+
+The lack of an actual completely positive retraction can be seen in the same representation. Such a c.p.c. map fixing Aθ is unital and bimodular by the multiplicative domain theorem. Its value on g(U) must commute with U,\allowbreak{} hence lies in C*(U) inside Aθ. Multiplication by any continuous cutoff supported away from 1 forces that value to agree with g there. No continuous extension exists. \hyperref[result-canonical-dirac-geometry-across-the-af-torus-embedding]{Section~\ref*{result-canonical-dirac-geometry-across-the-af-torus-embedding}} further shows that the elements with bounded {[}D,\allowbreak{}b{]} lie in Aθ by norm continuity of their gauge orbits and Fejér approximation. This concerns the original unbounded D; the bounded phase extends to all of B.
+
+\subsection{The singular numbers control mean oscillation}\hypertarget{the-singular-numbers-control-mean-oscillation}{}\label{the-singular-numbers-control-mean-oscillation}
+
+For n\textgreater0 compress the spin factor of \(F_{n}\) to a γ₂ eigenstate of eigenvalue +1. Since γ₁ anticommutes with γ₂ its expectation is zero,\allowbreak{} and the compressed longitudinal multiplier has symbol \(k_{n}\)(m)=\allowbreak{}n/√(m²+n²). Its periodic convolution kernel is nonnegative and is at least \(c_{C}\) n when \textbar t−s\textbar≤\allowbreak{}C/n.~Indeed the scalar identity \(k_n=(n/\sqrt\pi)\int_0^\infty u^{-1/2}e^{-n^2u}e^{u\partial^2}\,du\) allows restriction to u∈\allowbreak{}{[}n⁻²,\allowbreak{}2n⁻²{]},\allowbreak{} where the ordinary positive periodized Gaussian is bounded below by \(c_{C}\) n.~The same lower bound holds with normalized Haar measure after adjusting the constant.
+
+For every real bounded symbol g,\allowbreak{} split any short arc I of length r at a median into two equal-measure sets E₊ and E₋. Then g(s)−g(t) has one sign on E₊×E₋. Pairing the compressed commutator with their normalized indicator functions gives a lower bound c times the mean absolute deviation of g from its median,\allowbreak{} uniformly for every integer 1/r≤\allowbreak{}n≤\allowbreak{}2/r. This follows by integrating the positive kernel lower bound; the integral of g(s)−g(t) over the two half-arcs equals (r/2) times the integral of \textbar g−median\textbar. The same bound up to a constant holds for oscillation about the mean.
+
+The transverse blocks are mutually orthogonal. Unit vectors in these blocks witnessing the lower bounds span a subspace of dimension at least ⌊1/r⌋ on which the commutator is bounded below by that bound. Thus μ\textsubscript{⌊1/r⌋}({[}F,\allowbreak{}g(U){]})≥\allowbreak{}c·osc₁(g,\allowbreak{}I),\allowbreak{} with the first singular number indexed by one. A uniformly bounded adjustment to this index has no effect on the conclusions. For a weak Schatten bound of finite exponent p\textgreater1 this gives \(\operatorname{osc}_1(g,I)\le C|I|^{1/p}\). The elementary Campanato interval criterion gives a Hölder continuous representative of exponent 1/p: successive nested interval means differ by a geometric series of these oscillation bounds,\allowbreak{} and nearby points are compared through a common interval. Complex symbols reduce to their real and imaginary parts. If p≤\allowbreak{}1 one can first enlarge p.
+
+For b∈\allowbreak{}B with {[}F,\allowbreak{}b{]} in any finite weak Schatten class,\allowbreak{} choose q\textgreater2 strictly larger than its exponent. Then {[}F,\allowbreak{}b{]} belongs to the strong Schatten class \(S_{q}\). The dual circle action on B is implemented by the transverse Fourier grading,\allowbreak{} which commutes with F. Averaging individual Fourier coefficients of the commutator preserves \(S_{q}\),\allowbreak{} since that unitary action is norm continuous on \(S_{q}\). The resulting operator is {[}F,\allowbreak{}\(b_{k}\)(U)Vᵏ{]} for the kth coefficient \(b_{k}\). The term \(b_{k}\)(U){[}F,\allowbreak{}Vᵏ{]} belongs to \(S_{q}\) by the bound \(O_{k}\)((1+\textbar m\textbar+\textbar n\textbar)⁻¹) on its phase-symbol difference. It follows that {[}F,\allowbreak{}\(b_{k}\)(U){]}∈\allowbreak{}\(S_{q}\). The preceding bound makes \(b_{k}\) continuous,\allowbreak{} for every k. Fejér sums of this norm-continuous crossed-product gauge action converge in norm,\allowbreak{} proving b∈\allowbreak{}Aθ. Conversely the smooth Fourier polynomials in Aθ have weak-S₂ phase commutators and are norm dense.
+
+\subsection{Two explicit lower bounds}\hypertarget{two-explicit-lower-bounds}{}\label{two-explicit-lower-bounds}
+
+For the displayed sine generator set L=\allowbreak{}log(en) and \(t=e^v/n\) for 0≤\allowbreak{}v≤\allowbreak{}4. Its derivative in v has absolute value \textbar cos(log(L−v))\textbar/(L−v). There is an interval in {[}0,\allowbreak{}4{]} of a fixed positive length on which this is at least c/L² and has fixed sign. If the cosine stays a fixed multiple of 1/L away from zero this is immediate. In the remaining case the sine is uniformly bounded away from zero throughout the window,\allowbreak{} so the cosine varies monotonically with speed at least c/L and one subinterval stays a distance c/L from zero. Two separated subintervals there give two arcs of lengths comparable to 1/n whose g-values differ by c/L² with one sign. The same kernel pairing bounds the n-th block below by c/(log n)². Taking n=\allowbreak{}N,\allowbreak{}\ldots,\allowbreak{}2N gives \(μ_{N}\)({[}F,\allowbreak{}g(U){]})≥\allowbreak{}c/(log N)². On scales where \textbar cos(log log N)\textbar≥\allowbreak{}1/2 the same argument gives c/log N.
+
+For an arbitrary positive null sequence \(ε_{N}\),\allowbreak{} first replace it by its decreasing tail supremum. In the log variable v choose a decreasing a(v)\textgreater0 tending to zero with divergent integral,\allowbreak{} at least \(\sqrt{\epsilon_{\lfloor e^{v/2}\rfloor}}\) for large v; adding 1/(1+v) ensures divergence. Let g be the ordinary continuous triangular wave on ∫₀ᵛa(s)ds,\allowbreak{} scaled to range {[}−1,\allowbreak{}1{]},\allowbreak{} with slopes of absolute value one between corners. It has the same interval cluster set and satisfies the logarithmic oscillation criterion above. On an interval of log length four far out there is at most one corner. On a subinterval of fixed length there is monotone variation at speed at least the smallest a on the window. The transverse kernel test on every n=\allowbreak{}N,\allowbreak{}\ldots,\allowbreak{}2N gives \(μ_{N}\)≥\allowbreak{}c a(log(2N)+4)≥\allowbreak{}c sqrt(\(ε_{N}\)) for all sufficiently large N. This proves the claimed arbitrarily slow decay with the same Cu and index conclusions.
+
+\subsection{Prior results and dependencies}\hypertarget{prior-results-and-dependencies}{}\label{prior-results-and-dependencies}
+
+Almost one-to-one dynamical extensions through graph closures and orbit intervals have published antecedents. The present comparison uses that mechanism within a fixed torus trace representation,\allowbreak{} with the singular functions selected to lie in the compact-commutator domain of the literal Dirac phase and to control its approximation numbers. The regularity and invariant classification of the crossed product are applications of published theorems.
+
+\href{https://www.sciencedirect.com/science/article/pii/S0166864105000283}{Downarowicz and Serafin,\allowbreak{} Semicocycle extensions and the stroboscopic property} · \href{https://doi.org/10.1007/s10884-015-9433-2}{Downarowicz,\allowbreak{} Snoha and Tywoniuk,\allowbreak{} Minimal spaces with cyclic group of homeomorphisms} · \href{https://doi.org/10.2307/1969366}{Begle,\allowbreak{} The Vietoris mapping theorem for bicompact spaces}.
+
+\href{https://doi.org/10.1090/S0002-9947-1975-0377518-3}{Sarason,\allowbreak{} Functions of vanishing mean oscillation} · \href{https://ncatlab.org/nlab/files/PimsnerVoiculescu-LES.pdf}{Pimsner and Voiculescu,\allowbreak{} Exact sequences for K-groups and Ext-groups of certain cross-product C*-algebras} · \href{https://arxiv.org/abs/math/0408291}{Lin and Phillips,\allowbreak{} Crossed products by minimal homeomorphisms} · \hyperref[result-canonical-dirac-geometry-across-the-af-torus-embedding]{Canonical Dirac geometry across the AF torus embedding}.
+
+\section{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase}\hypertarget{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}{}\label{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}
+
+For every irrational rotation algebra Aθ and every two countable abelian groups G₀,\allowbreak{}G₁,\allowbreak{} there is a simple separable unital monotracial classifiable algebra B with Aθ⊂B⊂Aθ″ in the canonical trace representation. The actual inclusion j and a distinguished family of functions of U identify Kᵢ(B) with \(j_{*}\)Kᵢ(Aθ)⊕\allowbreak{}Gᵢ for i=\allowbreak{}0,\allowbreak{}1. The unit lies in the first summand and the entire added G₀ is infinitesimal for the unique trace. The ordinary bounded Dirac phase of the original rotation representation is a Fredholm module on B and has zero pairing on the added K₀ group.
+
+A more precise statement holds in full KK. There is a finite-dimensional compact metrizable path-connected based space (K,\allowbreak{}k*) with K̃ⁱ(K)=\allowbreak{}Gᵢ. The class U in KK(Aθ⊕\allowbreak{}C₀(K∖\{k*\}),\allowbreak{}B) whose components are j and a specified coordinate pullback is invertible. The extended bounded Dirac class pulled back along U is exactly ({[}Fθ{]},\allowbreak{}0). The second component vanishes in KK itself,\allowbreak{} including any UCT extension term arising from G₁. The two component homomorphisms specify a KK class on the direct sum; their ranges need not be orthogonal as subalgebras of B.
+
+Taking G₀=\allowbreak{}0 preserves the entire scaled Cuntz semigroup through the concrete inclusion,\allowbreak{} while G₁ can be any countable abelian group. For example,\allowbreak{} one may add a prescribed torsion group,\allowbreak{} a rational vector space of countable rank,\allowbreak{} or a group which does not split as a sum of cyclic groups. Positive K₀ classes,\allowbreak{} the tracial cone,\allowbreak{} and the index of every projection from Aθ then remain exactly the original ones. All these examples have the property that every element with a phase commutator in any finite weak Schatten class already belongs to Aθ. Nontrivial distinguished fibers give proper inclusions.
+
+\subsection{Realizing a fiber with given K-theory}\hypertarget{realizing-a-fiber-with-given-k-theory}{}\label{realizing-a-fiber-with-given-k-theory}
+
+Write a countable abelian group G as a sequential direct limit of finitely generated groups \(G_{n}\),\allowbreak{} for instance its increasing finitely generated subgroups. Choose exact presentations \(0\to\mathbb Z^{a_n}\to\mathbb Z^{b_n}\to G_n\to0\),\allowbreak{} denoting the injection by \(d_{n}\).~In dimensions m,\allowbreak{}m+1 with m≥\allowbreak{}2,\allowbreak{} let \(P_{n}\) be the mapping cone of the pointed map \(\bigvee^{b_n}S^m\to\bigvee^{a_n}S^m\) represented on homology by the matrix \(d_{n}\)ᵗ. Its reduced cellular cochains are precisely \(\mathbb Z^{a_n}\to\mathbb Z^{b_n}\),\allowbreak{} so its only possible nonzero reduced cohomology is \(G_{n}\) in degree m+1. The reduced complex K-groups are \(G_{n}\) in the matching parity and zero in the opposite parity,\allowbreak{} either by reduced K-theory of the cofiber or its two-term cellular sequence.
+
+Lift the transitions \(G_{n}\)→\allowbreak{}\(G_{n+1}\) to maps of the free presentations. The map on the \(b_{n}\) generators lifts through the next surjection,\allowbreak{} and its effect on the relations gives the other matrix by injectivity of \(d_{n+1}\). Transpose the square to maps of sphere wedges in the reverse direction. The two composites are homotopic because \(π_{m}\) of a wedge of m-spheres is its integral homology in degree m. A chosen pointed homotopy gives a map of the corresponding based mapping cones \(P_{n+1}\)→\allowbreak{}\(P_{n}\) realizing the prescribed transition on reduced K-theory. No surjectivity of these bonding maps is needed for continuity of K-theory on the inverse limit. The based compact inverse limit P is nonempty and has dimension at most m+1.
+
+Suspend P to make a path-connected compact metric space and switch the parity. Use m=\allowbreak{}2 to produce G₀ in even degree after suspension,\allowbreak{} and m=\allowbreak{}3 to produce G₁ in odd degree after suspension. The wedge of the resulting two based compacta is path connected,\allowbreak{} has dimension at most five,\allowbreak{} and has the prescribed reduced groups in both parities. If both groups vanish and a proper extension is desired,\allowbreak{} take K to be an interval.
+
+\subsection{A slow function with prescribed cluster space}\hypertarget{a-slow-function-with-prescribed-cluster-space}{}\label{a-slow-function-with-prescribed-cluster-space}
+
+For the remainder,\allowbreak{} any nonempty finite-dimensional compact metrizable path-connected K works. Embed it in a finite-dimensional Euclidean cube and choose a continuous γ:{[}0,\allowbreak{}∞)→\allowbreak{}K with dense tails and with diameter γ({[}v,\allowbreak{}v+C{]}) tending to zero for every fixed C. To construct it,\allowbreak{} join a sequence of points visiting every basic open set infinitely often by continuous paths. Subdivide the nth path into pieces of diameter ≤\allowbreak{}1/n by uniform continuity and give each piece time at least one. The resulting parametrization has the asserted bounded-window variation even at the joins. This uses path connectivity and does not require rectifiable paths.
+
+Near t=\allowbreak{}0 on the circle set \(g(e^{it})=\gamma(\log(1/|t|))\) on both sides,\allowbreak{} with a continuous K-valued continuation on the rest of the punctured circle. The two end values at the cutoff of the formula agree,\allowbreak{} so a constant continuation works. At the puncture choose any representative value. Each Euclidean coordinate of g is bounded,\allowbreak{} continuous off the puncture,\allowbreak{} and has vanishing mean oscillation by the logarithmic-window argument in \hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{Section~\ref*{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}}. Its essential cluster set in the joint coordinates is exactly K. Every point of K is reached as a limit through continuity points outside any prescribed countable exceptional set,\allowbreak{} by continuity on the punctured circle.
+
+Generate B by Aθ and the finite tuple of scalar coordinates of g(U) in W*(U). The abelian coefficient is C(Y),\allowbreak{} with Y the essential graph closure of the sequence of all rotation-translates of the K-valued function. Its factor map to the circle has one K fiber over every point of one irrational orbit and a singleton fiber elsewhere. Only one translated tuple is singular at a given orbit point. The graph off that orbit is dense,\allowbreak{} so the lifted homeomorphism is free,\allowbreak{} minimal and uniquely ergodic,\allowbreak{} as in \hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{Section~\ref*{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}}. The Hurewicz dimension inequality gives dim Y≤\allowbreak{}1+dim K≤\allowbreak{}6 in the specified range construction. The concrete algebra is C(Y)⋊ℤ by simplicity. Its trace restricts on the abelian coefficient to the unique invariant probability.
+
+\subsection{The coefficient K-groups before crossing}\hypertarget{the-coefficient-k-groups-before-crossing}{}\label{the-coefficient-k-groups-before-crossing}
+
+Keep a nonempty finite collection F of translated coordinates. Denote its finite graph closure by \(Y_{F}\) and its finitely many exceptional points in the base circle by the same index F. The projection onto any subcollection maps compact graph closure onto compact graph closure because it contains the dense regular graph. The algebra of Y is the limit of these finite-coordinate algebras. Removing the exceptional fibers from \(Y_{F}\) identifies the remainder with 𝕋∖F. Thus restricting to the exceptional fibers gives a short exact sequence with kernel C₀(𝕋∖F) and quotient \(⊕_{F}\) C(K). Compare this with the ordinary circle extension having the same ideal and quotient C(F),\allowbreak{} using the pullback of the base factor and the constant-function maps on the fibers.
+
+For x∈\allowbreak{}F,\allowbreak{} the coordinate \(p_{x}\):\(Y_{F}\)→\allowbreak{}K is the identity in the canonical identification of its particular exceptional fiber,\allowbreak{} and is constant on each other exceptional fiber. Hence \(p_x^*\) on K̃ⁱ(K) provides a lift of exactly the xth reduced quotient summand. Other fiber contributions vanish because evaluation at any point has the same K-map as evaluation at k*,\allowbreak{} by path connectivity. All boundary maps vanish on these lifted reduced terms. The comparison of the two six-term sequences now identifies Kⁱ(\(Y_{F}\)) with \(\pi^*K^i(\mathbb T)\oplus\bigoplus_{x\in F}p_x^*\widetilde K^i(K)\). To see injectivity on the base term,\allowbreak{} a base class with zero lift must have zero evaluations on F,\allowbreak{} hence come from the common ideal; its annihilation at the second algebra factors through the same boundary image as in the first,\allowbreak{} since the additional reduced boundary terms vanish. To see surjectivity,\allowbreak{} subtract the coordinate lifts from a class,\allowbreak{} lift the remaining constant fiber labels from the first sequence by exactness,\allowbreak{} then use the common ideal.
+
+Passing to the limit gives Kⁱ(Y)=\allowbreak{}Kⁱ(𝕋)⊕\allowbreak{}\(⊕_{n∈ℤ}\)K̃ⁱ(K). All identifications commute with enlarging finite sets. Rotation acts trivially on the base-circle K-groups and shifts the labeled summands without a twist. For a finitely supported two-sided sequence in any abelian group G,\allowbreak{} the shift has zero fixed subgroup,\allowbreak{} and its difference map has cokernel G via summation of coordinates. These assertions work for torsion,\allowbreak{} divisible,\allowbreak{} and infinitely generated G.
+
+\subsection{The crossed product,\allowbreak{} its order,\allowbreak{} and its concrete KK splitting}\hypertarget{the-crossed-product-its-order-and-its-concrete-kk-splitting}{}\label{the-crossed-product-its-order-and-its-concrete-kk-splitting}
+
+Apply the Pimsner--Voiculescu sequence to the factor map from the irrational circle rotation into this extended system. The kernel terms of 1−shift in degree 1−i are unchanged from the circle,\allowbreak{} and the corresponding cokernel terms in degree i acquire exactly K̃ⁱ(K). Naturality shows that \(j_{*}\)Kᵢ(Aθ) together with the image of \(p_0^*\widetilde K^i(K)\) at one chosen orbit fiber generate Kᵢ(B) directly. Indeed,\allowbreak{} match the PV boundary of a class by \(j_{*}\) of an original class,\allowbreak{} and then split its remaining cokernel components. An element in the intersection has zero boundary,\allowbreak{} so injectivity on the cokernel identifies it as zero.
+
+With the basepoint ideal C₀(K∖\{k*\})⊂C(K),\allowbreak{} p₀ gives a concrete homomorphism into C(Y)⊂B. This homomorphism and j give U as above. Its K map is an isomorphism in both degrees,\allowbreak{} so it is a KK equivalence between these bootstrap objects. Every added K₀ generator comes from a virtual bundle of rank zero at all points of K,\allowbreak{} hence has trace zero on B. The trace range already contains ℤ+θℤ from Aθ. Lin--Phillips's Theorem~4.6 and Corollaries~4.7--4.8 give tracial rank zero and classification by the scaled ordered K-groups; simplicity and unique trace give the strict positive cone on K₀. Thus G₀=\allowbreak{}0 implies an isomorphism on ordered projection monoids and,\allowbreak{} by real rank zero and cancellation,\allowbreak{} an isomorphism on Cu. The argument imposes no condition on G₁.
+
+\subsection{The full Dirac restriction and cancellation of transverse terms}\hypertarget{the-full-dirac-restriction-and-cancellation-of-transverse-terms}{}\label{the-full-dirac-restriction-and-cancellation-of-transverse-terms}
+
+Each coordinate phase commutator is compact by \hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{Section~\ref*{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}},\allowbreak{} hence so is the commutator of F with every element of B. On the diagonal C(Y) all operators act as scalar multiplication in the longitudinal circle,\allowbreak{} identically on every transverse Fourier mode. In the standard Pauli representation with grading γ₃,\allowbreak{} the n-block phase is (mγ₁+nγ₂)/√(m²+n²). Conjugation by γ₁ exchanges the ±n blocks and reverses the grading. Thus the Hilbert-space direct sum of all n\textless0 blocks is exactly unitarily equivalent,\allowbreak{} as a cycle on C(Y),\allowbreak{} to the grading reversal of the single direct sum of all n\textgreater0 blocks. Both restricted cycles have compact commutators because they are reducing compressions of the original cycle.
+
+For precision on signs,\allowbreak{} multiplication by the grading anticommutes with the phase. After the preceding identification,\allowbreak{} a further grading unitary gives the operator F₊⊕\allowbreak{}(−F₊) on E⊕\allowbreak{}E with opposite gradings. The off-diagonal constant swap J between the two copies is odd,\allowbreak{} commutes with the representation,\allowbreak{} is self-adjoint and unitary,\allowbreak{} and anticommutes with this block phase. The single bounded rotation cos(s)(F₊⊕\allowbreak{}−F₊)+sin(s)J,\allowbreak{} 0≤\allowbreak{}s≤\allowbreak{}π/2,\allowbreak{} ends at a degenerate cycle. This cancels the two entire transverse sums uniformly.
+
+At n=\allowbreak{}0 the off-diagonal longitudinal phase is sign(N),\allowbreak{} made a self-adjoint involution by choosing its zero-frequency value. Replace the off-diagonal entry by exp(iπ t(1−sign(N))/2),\allowbreak{} with the adjoint as the other entry. This norm-continuous path connects the identity to sign(N); compact commutators persist since each member is a linear combination of the identity and sign(N). The endpoint at the identity is degenerate. The class restricted to C(Y) is therefore zero in KK,\allowbreak{} and consequently the p₀ coordinate of the pullback along U vanishes. The j coordinate is the original rotation-algebra class by literal restriction.
+
+The median estimate in \hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{Section~\ref*{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}} applies throughout this construction. Any b∈\allowbreak{}B with commutator in a finite weak Schatten class has continuous scalar functions as all its rotational Fourier coefficients,\allowbreak{} so its norm-convergent Fejér sums give b∈\allowbreak{}Aθ. To combine an arbitrary prescribed rate of decay failure with this range theorem,\allowbreak{} use two independent singular functions at two disjoint rotation orbits,\allowbreak{} one for the K fiber and the scalar triangular wave of \hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{Section~\ref*{result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase}} for an interval fiber. The second orbit gives the reduced K contribution of an interval,\allowbreak{} namely zero,\allowbreak{} and the same finite-fiber computation applies. The distinguished coordinate still controls the full added KK summand.
+
+\subsection{Prior work}\hypertarget{prior-work}{}\label{prior-work}
+
+Downarowicz and Serafin develop almost one-to-one extensions via semicocycles. Deeley,\allowbreak{} Putnam and Strung give extensive range theorems for minimal systems,\allowbreak{} crossed products of spaces with finitely generated K-theory,\allowbreak{} and orbit-breaking relations. Here the coefficient space has an entire induced shift summand in topological K-theory as soon as the added group is nonzero. The construction concerns an actual intermediate algebra inside the fixed rotation trace factor,\allowbreak{} its specified inclusion and KK splitting,\allowbreak{} and the literal bounded Dirac phase on that representation.
+
+\hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{A Cu-equivalent proper torus extension carrying the canonical Dirac phase} · \href{https://arxiv.org/abs/math/0408291}{Lin--Phillips,\allowbreak{} Crossed products by minimal homeomorphisms} · \href{https://ncatlab.org/nlab/files/PimsnerVoiculescu-LES.pdf}{Pimsner--Voiculescu exact sequences}.
+
+\href{https://www.sciencedirect.com/science/article/pii/S0166864105000283}{Downarowicz--Serafin,\allowbreak{} Semicocycle extensions and the stroboscopic property} · \href{https://ems.press/journals/ggd/articles/9885483}{Deeley--Putnam--Strung,\allowbreak{} Minimal homeomorphisms and topological K-theory} · \href{https://doi.org/10.1007/s00208-022-02526-1}{Deeley--Putnam--Strung,\allowbreak{} Classifiable C*-algebras from minimal ℤ-actions and their orbit-breaking subalgebras}.
+
+\section{Concrete orbit quasihomomorphisms split every added Fredholm class}\hypertarget{result-concrete-orbit-quasihomomorphisms-split-every-added-fredholm-class}{}\label{result-concrete-orbit-quasihomomorphisms-split-every-added-fredholm-class}
+
+Retain the notation of \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}}. Thus B=\allowbreak{}C(Y)⋊αℤ contains Aθ through j,\allowbreak{} Y is the orbit-graph extension of the irrational circle rotation with fiber K over each point of one orbit and singleton fibers elsewhere,\allowbreak{} and (K,\allowbreak{}k*) is a finite-dimensional path-connected compact metric space with a distinguished point. Write I=\allowbreak{}C₀(K∖\{k*\}) and c:I→\allowbreak{}B for the pullback by the coordinate p₀:Y→\allowbreak{}K,\allowbreak{} followed by inclusion. The class U with components j and c is a KK equivalence Aθ⊕\allowbreak{}I→\allowbreak{}B.
+
+There is an explicit even quasihomomorphism q from B to I with j* q=\allowbreak{}0 and c* q=\allowbreak{}\(1_{I}\). Its orbit family gives an ordinary Hilbert-space Fredholm cycle for every class in ker(KKⁱ(B,\allowbreak{}ℂ)→\allowbreak{}KKⁱ(Aθ,\allowbreak{}ℂ)),\allowbreak{} in either degree,\allowbreak{} with an exactly degenerate restriction to Aθ. Adding this cycle to the literal Dirac module gives every full KK extension of the canonical even Dirac class on the smaller algebra. Additional information in the UCT kernel is included in this statement.
+
+\subsection{A norm-continuous family with fixed Calkin image}\hypertarget{a-norm-continuous-family-with-fixed-calkin-image}{}\label{a-norm-continuous-family-with-fixed-calkin-image}
+
+Identify K with the fiber over one chosen orbit point and write α for the lifted homeomorphism. For k∈\allowbreak{}K let \(π_{k}\) denote the orbit representation on ℓ²(ℤ). On f∈\allowbreak{}C(Y),\allowbreak{} it is the diagonal operator with nth entry f(αⁿk). Choose the bilateral shift so conjugation on these diagonal entries implements f↦\allowbreak{}f∘α⁻¹: for \(Se_{n}\)=\allowbreak{}\(e_{n+1}\),\allowbreak{} the nth entry of \(Sπ_{k}\)(f)S*=\allowbreak{}\(f(\alpha^{n-1}k)\). Set \(π_{k}\)(V)=\allowbreak{}S. This gives a covariant representation of the crossed product. Its restriction to Aθ has U diagonal at the fixed scalar base orbit and V the bilateral shift,\allowbreak{} independently of k.
+
+For a function depending on finitely many of the graph coordinates,\allowbreak{} its restriction to the translated fiber αⁿK is constant in k except for finitely many n.~The reason is that all coordinates except the one attached to that orbit location take fixed values throughout its fiber. Consequently k↦\allowbreak{}\(π_{k}\)(f) is norm continuous and \(π_{k}\)(f)−\(π_{k*}\)(f) is finite rank,\allowbreak{} uniformly supported on a fixed finite subset of ℤ. The same assertion about compact differences and norm continuity passes to finite crossed-product polynomials and then by norm density to every b∈\allowbreak{}B. Thus the map Π:b↦\allowbreak{}(k↦\allowbreak{}\(π_{k}\)(b)) and the constant map \(Π_{*}\) have difference in C₀(K∖\{k*\},\allowbreak{}𝒦(ℓ²ℤ)). They are honest unital homomorphisms,\allowbreak{} not pointwise choices made independently for different b.
+
+All the \(π_{k}\) are irreducible: the restriction to Aθ already is,\allowbreak{} since the diagonal rotation orbit has distinct eigenvalues,\allowbreak{} and an operator commuting with it and with S is scalar. They are faithful by simplicity. If k differs from l,\allowbreak{} the corresponding representations on the same Hilbert space have the same restriction to Aθ,\allowbreak{} so any unitary intertwiner must be scalar. A distinguished coordinate separates the two points. This gives pairwise inequivalent representations which agree in the Calkin algebra and agree exactly on the fixed rotation subalgebra.
+
+\subsection{The Kasparov projection}\hypertarget{the-kasparov-projection}{}\label{the-kasparov-projection}
+
+Regard Π and \(Π_{*}\) as multiplier representations of I⊗\allowbreak{}𝒦 by restricting the bounded operator fields to K∖\{k*\}. Their difference lies in that ideal,\allowbreak{} so they are a Cuntz quasihomomorphism defining q∈\allowbreak{}KK(B,\allowbreak{}I). On the actual subalgebra j(Aθ) the representations coincide,\allowbreak{} giving j*q=\allowbreak{}0. On c(I),\allowbreak{} all entries except n=\allowbreak{}0 coincide and form a degenerate pair. At n=\allowbreak{}0 the first entry is f(k) for f∈\allowbreak{}I and the second is f(k*)=\allowbreak{}0. The remaining pair is the rank-one corner homomorphism I→\allowbreak{}I⊗\allowbreak{}𝒦 together with zero. Its KK class is the identity under stability,\allowbreak{} so c*q=\allowbreak{}\(1_{I}\). Thus under the specified equivalence U the quasihomomorphism is the projection onto the second summand.
+
+More generally,\allowbreak{} for any separable coefficient E and any ξ∈\allowbreak{}KKⁱ(I,\allowbreak{}E),\allowbreak{} the Kasparov product \(q⊗_{I}\)ξ lies in the restriction kernel and pulls back through c to ξ. Conversely,\allowbreak{} if a class restricts trivially to Aθ,\allowbreak{} these two component pullbacks characterize it by invertibility of U. This provides the natural inverse for all coefficients.
+
+\subsection{The lifted Fredholm module}\hypertarget{the-lifted-fredholm-module}{}\label{the-lifted-fredholm-module}
+
+For E=\allowbreak{}ℂ one can realize that product without an unspecified connection operator. The split evaluation extension 0→\allowbreak{}I→\allowbreak{}C(K)→\allowbreak{}ℂ→\allowbreak{}0 identifies ξ with a class on C(K) restricting to ξ on I and to zero on the constant scalars. Choose a unital Fredholm cycle (H,\allowbreak{}ρ,\allowbreak{}Fξ) for it. Its bounded operator may be taken self-adjoint with square one. In odd degree functional calculus and a finite correction suffice. In even degree the scalar restriction is zero,\allowbreak{} so the off-diagonal Fredholm operator has index zero; a compact perturbation of its polar decomposition gives an actual unitary between the two graded halves. Degenerate stabilization is harmless.
+
+On ℓ²(ℤ)⊗\allowbreak{}H represent f∈\allowbreak{}C(Y) by the nth block ρ(k↦\allowbreak{}f(αⁿk)) and implement V by S⊗\allowbreak{}1. The displayed covariance identity still holds exactly. Set the bounded Fredholm operator to 1⊗\allowbreak{}Fξ,\allowbreak{} with 1⊗\allowbreak{}grading in even degree. It is a self-adjoint involution commuting with the shift. Each commutator with a finite-coordinate f has only finitely many nonzero blocks and every such block is compact. Norm approximation by finite-coordinate functions and crossed-product polynomials gives compact commutators for all of B. The restriction to Aθ commutes exactly with the operator,\allowbreak{} so it is degenerate. On c(I) the n=\allowbreak{}0 block is the chosen cycle restricted to I and the rest commute exactly,\allowbreak{} so only ξ remains. Since j and c jointly form the equivalence U,\allowbreak{} this explicit class equals \(q⊗_{I}\)ξ.
+
+\hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}} identified the restriction of the original bounded Dirac module on B to I as zero in KK. It follows that every extension of the original even {[}Fθ{]} is {[}\(F_{B}\){]}+q⊗\allowbreak{}ξ for a unique ξ∈\allowbreak{}KK⁰(I,\allowbreak{}ℂ),\allowbreak{} and each is represented by the direct sum of the concrete torus module with the preceding orbit module. Its pullback to Aθ adds a degenerate cycle,\allowbreak{} and its pairing on an added projection class in G₀ equals the index pairing of ξ with that class. This separates the particular literal phase from the full group of its possible Fredholm extensions.
+
+\subsection{Reading the difference with actual order-zero classes}\hypertarget{reading-the-difference-with-actual-order-zero-classes}{}\label{reading-the-difference-with-actual-order-zero-classes}
+
+Put E₀=\allowbreak{}\(π_{k*}\)(B)+𝒦(ℓ²ℤ) inside B(ℓ²ℤ). This is a separable unital nuclear split extension of B by the compacts. Indeed the faithful simple infinite-dimensional image of B has zero intersection with 𝒦,\allowbreak{} since otherwise it would contain its identity as a compact operator. The inclusion of B is a genuine section of the quotient. The algebra E₀ is stably finite: an isometry in any matrix algebra over E₀ has unitary image in the stably finite quotient B. Its deficiency projection therefore has finite rank. Its K₀ class vanishes because the isometry identifies its range with its unit. Split injectivity of K₀(𝒦) into K₀(E₀) forces the finite rank to vanish.
+
+The two homomorphisms Π,\allowbreak{}\(Π_{*}\) now both land in C(K,\allowbreak{}E₀),\allowbreak{} which is also unital stably finite. They have the same quotient homomorphism into C(K,\allowbreak{}B) and agree at k*. On K₀ their difference lies in the injected reduced ideal group K₀(I⊗\allowbreak{}𝒦). To see the identification with \(q_{*}\) directly,\allowbreak{} use the projection pair defining relative K₀ in the split algebra generated by their images and the compact ideal,\allowbreak{} or first precompose with the KK equivalence U. On j the difference is zero. On c the rank-one difference is the identity,\allowbreak{} while the constant entries cancel. Therefore the difference on K₀(B) is exactly the projection onto G₀=\allowbreak{}K₀(I),\allowbreak{} embedded as this specified subgroup of the target group.
+
+These are two compact elements of the Antoine--Perera--Thiel internal hom,\allowbreak{} represented by genuine *-homomorphisms. Brown--Ciuperca identify the Grothendieck groups of compact Cu classes with K₀ for these unital stably finite algebras. Thus the projection difference appears using actual Cuntz-semigroup maps. If G₀ is nonzero their maps on compact projection classes differ. If G₀ is zero,\allowbreak{} Cu(j) is surjective by \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}} and the two homomorphisms agree on j(Aθ),\allowbreak{} so their full Cu maps are equal. Bare equality of these two compact APT arrows is equivalent to G₀=\allowbreak{}0.
+
+Tensor both maps spatially with the identity on C(S¹). Take the Grothendieck groups of compact Cu classes and then their kernels under evaluation at a basepoint of the circle. By the split circle sequence these are the K₁ groups. Naturality,\allowbreak{} or the same projection calculation on the suspension,\allowbreak{} gives for the difference the projection K₁(B)→\allowbreak{}G₁=\allowbreak{}K₁(I) with the canonical inclusion into the target K₁ group. In particular,\allowbreak{} for any prescribed nonzero countable G₁ with G₀=\allowbreak{}0 one obtains identical concrete compact APT arrows whose genuine circle amplifications distinguish all of the prescribed odd group. Applying an abstract functorial tensor operation to equal Cu arrows leaves them equal.
+
+The full quasihomomorphism computation uses its presented pair and the distinguished component c.~The compact projection tests recover its two ordinary K-group actions and do not by themselves claim to recover a general pure UCT extension term from bare arrow data.
+
+\subsection{Dependencies and sources}\hypertarget{dependencies-and-sources}{}\label{dependencies-and-sources}
+
+\hyperref[result-a-cu-equivalent-proper-torus-extension-carrying-the-canonical-dirac-phase]{A Cu-equivalent proper torus extension carrying the canonical Dirac phase} · \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase} · \href{https://arxiv.org/abs/0811.0958}{Brown--Ciuperca,\allowbreak{} compact Cuntz classes for stably finite algebras} · \href{https://www.uni-muenster.de/FB10/mjm/acc/mjm-Cuntz.pdf}{Cuntz and Gabe,\allowbreak{} quasihomomorphisms and KK}.
+
+\section{Primary and secondary KK maps as nested geometric torus inclusions}\hypertarget{result-primary-and-secondary-kk-maps-as-nested-geometric-torus-inclusions}{}\label{result-primary-and-secondary-kk-maps-as-nested-geometric-torus-inclusions}
+
+Let G=\allowbreak{}(G₀,\allowbreak{}G₁) and H=\allowbreak{}(H₀,\allowbreak{}H₁) be countable graded abelian groups. Every graded group homomorphism f:G→\allowbreak{}H is realized by an actual chain Aθ⊂\(B_{G}\)⊂\(B_{H}\) inside the canonical rotation trace factor,\allowbreak{} with the same bounded Dirac phase throughout. In the decompositions \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}},\allowbreak{} the K map of this inclusion is the identity on K*(Aθ) and f on the added groups. Taking G₀=\allowbreak{}H₀=\allowbreak{}0 makes both rotation inclusions and the middle inclusion isomorphisms on Cu while allowing every prescribed homomorphism on the added odd groups.
+
+A stronger assertion uses pure-parity markings of the commutative fiber models. The degree-zero group KK(\(I_{G}\),\allowbreak{}\(I_{H}\)),\allowbreak{} where I is the algebra of functions vanishing at the fiber basepoint,\allowbreak{} then has two diagonal Hom groups and two opposite-parity Ext¹ groups. Any four-component tuple with at least one component equal to zero can be realized at the relative level by an actual nested inclusion with suitable degree placements for the two fiber spaces. This includes arbitrary elements in both Ext groups simultaneously when the two Hom components vanish,\allowbreak{} and includes genuine pure extension classes. This is an existence statement for each specified arrow and permits models suited to that arrow. It does not assign strictly composable choices to arbitrary diagrams.
+
+\subsection{A compact topological presentation}\hypertarget{a-compact-topological-presentation}{}\label{a-compact-topological-presentation}
+
+For a countable free group F with specified basis,\allowbreak{} write \(W_F^m\) for the shrinking wedge of one based m-sphere per basis element. Its reduced complex K-group in the parity of m is F,\allowbreak{} and in the other parity it is zero. This follows by continuity from finite subwedges with their collapse maps. When F=\allowbreak{}0 use a point. For m≥\allowbreak{}2,\allowbreak{} Eda--Kawamura's Theorem~1.1 and Corollary~1.2 identify \(\pi_m(W_F^m)\) with the product of the integers of the individual spheres,\allowbreak{} by their degrees. The same holds for any tail after finitely many spheres have been removed.
+
+Every homomorphism T:F→\allowbreak{}F′ is induced on these cohomological generators by a pointed continuous map \(W_{F^\prime}^m\to W_F^m\). On each input sphere prescribe the degrees in all output spheres given by the corresponding row of the coefficient matrix. Images of each original basis generator are finite sums,\allowbreak{} so for arbitrarily late input spheres the prescriptions vanish on any specified finite prefix of output spheres. Choose representing maps inside growing output tails. Their union is continuous at the wedge point. If two maps constructed with this tail property have the same matrix,\allowbreak{} spherewise based homotopies can be chosen in the common output tails by Eda--Kawamura. Those homotopies fit continuously over the whole shrinking wedge. Compositions of such maps again have the tail property. This is how equality of matrices in a single resolution square becomes an actual based homotopy.
+
+Choose an exact free presentation 0→\allowbreak{}\(R_{G}\)→\allowbreak{}\(F_{G}\)→\allowbreak{}G→\allowbreak{}0 of an ungraded countable group G,\allowbreak{} with both free groups countable. Realize the inclusion on K-theory by \(d_G:W_{F_G}^m\to W_{R_G}^m\) and let \(P_G^m\) be its reduced mapping cone. Its only nonzero reduced K-group is G in the parity of cohomological degree d=\allowbreak{}m+1. This follows from the reduced cofiber exact sequence. These compact spaces are Peano continua: the wedges are compact continuous images of an interval,\allowbreak{} and the mapping cone is a connected union of the images of the target and the compact cone on the domain,\allowbreak{} both Peano continua. It is compact metrizable. It has dimension ≤\allowbreak{}m+1 by the countable closed sum theorem,\allowbreak{} using the target,\allowbreak{} and closed cylinder pieces bounded away from the attachment and the collapsed basepoint. Equivalently,\allowbreak{} the complement of the collapsed ray and target is an open part of \(W^m\times(0,1)\).
+
+Whenever pinch maps are needed,\allowbreak{} choose the attaching map as the reduced suspension of an attaching map one degree lower,\allowbreak{} with the same coefficient matrix. The reduced suspension of a shrinking wedge is again the shrinking wedge of the corresponding suspended spheres: every neighborhood of the collapsed basepoint contains all but finitely many complete suspended summands by compactness of the collapsed interval. Reduced mapping cones commute with reduced suspension. Thus the presentation space can be chosen as an actual based suspension. Degree placements can be shifted uniformly up by two so that every sphere classification invoked uses m≥\allowbreak{}2.
+
+\subsection{Visible maps}\hypertarget{visible-maps}{}\label{visible-maps}
+
+Lift a homomorphism f:G→\allowbreak{}H to a cochain map of the two free presentations. The map from \(F_{G}\) lifts through \(F_{H}\) by freeness,\allowbreak{} and injectivity of the relation maps supplies the compatible map \(R_{G}\)→\allowbreak{}\(R_{H}\). Realize these as contravariant maps on the corresponding wedges. The resulting square of attaching maps is pointed homotopy commutative by the sphere theorem and the tail argument. Passing to mapping cones using this homotopy gives a based map \(P_H^m\to P_G^m\). It induces precisely f on the only nonzero reduced K groups. In the pure-parity case the UCT has no degree-zero kernel,\allowbreak{} so this specifies the full corresponding KK class.
+
+For both parities take the wedge of two presentation spaces of the desired parities. A pullback from the corresponding target wedge realizes the two Hom entries and has zero off-diagonal components in the chosen decomposition.
+
+\subsection{A representative for every extension}\hypertarget{a-representative-for-every-extension}{}\label{a-representative-for-every-extension}
+
+Put the source group G in degree d=\allowbreak{}m+1 and the target group H in degree d−1=\allowbreak{}m,\allowbreak{} with m≥\allowbreak{}3. An extension e∈\allowbreak{}Ext¹(G,\allowbreak{}H) is represented by a map t:\(R_{G}\)→\allowbreak{}H,\allowbreak{} modulo the restrictions of maps \(F_{G}\)→\allowbreak{}H. Choose a lift ℓ:\(R_{G}\)→\allowbreak{}\(F_{H}\). There is a based geometric composite \(P_H^{m-1}\to\Sigma W_{F_H}^{m-1}\cong W_{F_H}^m\to W_{R_G}^m\to P_G^m\). The first arrow collapses the target wedge of the attaching map in the mapping cone for H,\allowbreak{} the middle arrow realizes ℓ on cohomology,\allowbreak{} and the last is the inclusion of the target wedge of the mapping cone for G.
+
+Its KK class is exactly e with a consistent cone sign. Indeed the last inclusion,\allowbreak{} applied contravariantly to functions vanishing at the basepoint,\allowbreak{} is the connecting Kasparov class for the resolution triangle of G. Its UCT extension is the universal presentation 0→\allowbreak{}\(R_{G}\)→\allowbreak{}\(F_{G}\)→\allowbreak{}G→\allowbreak{}0. This can equivalently be read by applying KK(−,\allowbreak{}\(I_{H}\)) to that triangle: the boundary is the quotient of Hom(\(R_{G}\),\allowbreak{}H) by Hom(\(F_{G}\),\allowbreak{}H) restricted to \(R_{G}\). The first arrow of the geometric composite induces \(F_{H}\)→\allowbreak{}H on K-theory. The full composite pushes the universal extension out along t. Reversing the convention for the connecting map reverses all representatives and is corrected by using −t. Infinite free resolutions are used as single countable wedges here. No finite-stage KL approximation is substituted for the Ext computation.
+
+\subsection{Combining entries and attaining surjectivity of the fiber map}\hypertarget{combining-entries-and-attaining-surjectivity-of-the-fiber-map}{}\label{combining-entries-and-attaining-surjectivity-of-the-fiber-map}
+
+Write d\textsubscript{\ensuremath{S,0}},\allowbreak{}d\textsubscript{\ensuremath{S,1}} and d\textsubscript{\ensuremath{T,0}},\allowbreak{}d\textsubscript{\ensuremath{T,1}} for the assigned cohomology degrees,\allowbreak{} of the indicated parity. A diagonal Hom entry is realized when its two degrees agree. An Ext entry from \(G_{i}\) to \(H_{1-i}\) is realized when \(d_{S,i}=d_{T,1-i}+1\). These four equations form the edges of a square. Any selection omitting at least one edge is consistent,\allowbreak{} since the remaining graph is a forest. Choose sufficiently high representatives of the required parities. For distinct entries landing in one target summand,\allowbreak{} pinch that actual target suspension to a wedge of copies of itself and place its desired source-component map on each wing. The collapse onto either wing composed with the pinch is homotopic to the identity,\allowbreak{} so the operation adds the actual KK classes. Combine target summands at their common basepoint.
+
+The resulting continuous based fiber map h:\(K_{H}\)→\allowbreak{}\(K_{G}\) can be made surjective without changing its pullback class. Add one contractible interval arm at the basepoint of \(K_{H}\) and send that arm along a continuous Peano surjection onto \(K_{G}\) starting at its basepoint. Such a surjection exists by the Peano property and a preliminary connecting path. An idle arm can be included in the standing source model as well. The restriction to the old source and target gives the original reduced K and KK markings.
+
+\subsection{Passage to literal nested inclusions}\hypertarget{passage-to-literal-nested-inclusions}{}\label{passage-to-literal-nested-inclusions}
+
+Start with the slowly travelling K\textsubscript{\ensuremath{H}}-valued function γ of \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}} and use h∘γ for the K\textsubscript{\ensuremath{G}}-valued function. Uniform continuity of h on the compact fiber preserves slowly varying bounded windows,\allowbreak{} and surjectivity gives dense tails on \(K_{G}\). The resulting orbit-graph algebras in L∞(𝕋) sit one inside the other. Crossing by the same implementing unitary gives an actual inclusion \(B_{G}\)⊂\(B_{H}\) fixing Aθ pointwise. The map on the distinguished coordinates is exactly pullback by h. Hence with the concrete equivalences j⊕\allowbreak{}c of \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Section~\ref*{result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase}} the relative block is the actual class {[}h*{]} and the base block is the identity; the off-diagonal base-to-fiber and fiber-to-base terms are zero. The orbit quasihomomorphism pairs of \hyperref[result-concrete-orbit-quasihomomorphisms-split-every-added-fredholm-class]{Section~\ref*{result-concrete-orbit-quasihomomorphisms-split-every-added-fredholm-class}} also commute with this pullback: the orbit family at k restricts to the smaller family's representation at h(k),\allowbreak{} and h preserves their chosen basepoints.
+
+These checks identify each constructed inclusion in full KK even for infinite groups. Distinct arrows can call for different slowly travelling functions and therefore for different concrete intermediate subalgebras. The proof does not identify all such smaller algebras as the same subalgebra of the fixed factor.
+
+\subsection{Sources}\hypertarget{sources}{}\label{sources}
+
+\href{https://doi.org/10.4064/fm-165-1-17-28}{Eda and Kawamura,\allowbreak{} Homotopy and homology groups of the n-dimensional Hawaiian earring} · \hyperref[result-arbitrary-countable-k-groups-in-extensions-carrying-the-same-torus-dirac-phase]{Arbitrary countable K-groups in extensions carrying the same torus Dirac phase} · \hyperref[result-concrete-orbit-quasihomomorphisms-split-every-added-fredholm-class]{Concrete orbit quasihomomorphisms split every added Fredholm class}.
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

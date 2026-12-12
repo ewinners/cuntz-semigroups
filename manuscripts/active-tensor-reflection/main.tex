@@ -1,0 +1,436 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{Active tensor products and reflection of bivariant Cuntz comparison}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tensoring an order-zero map with the active identity of an auxiliary coefficient can preserve or erase bivariant Cuntz comparison information. A tracial spectral gap gives quantitative reflection by a completely positive variance estimate. For a nonzero unital separable AF coefficient, universal reflection holds exactly when the coefficient has a nonzero elementary ideal subquotient. One fixed pair of maps detects the dichotomy. The same pair distinguishes active tensoring from passive unit amplification, including a nuclear AF example.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+A passive tensor amplification tests a positive field after multiplying by a unit. An active tensor of maps also tests how every element of the auxiliary algebra acts. These operations have different information content. The same pair of positive fields can become exactly conjugate after passive amplification and remain incomparable after tensoring the active identity.
+
+The proof starts from one contractible birth with equal-spectrum fields and unbounded finite amplification cost. A spectral-gap slice estimate reflects active comparisons without assuming bounded implementing operators. A rank-one corner in an elementary ideal subquotient gives a second reflection mechanism. In AF algebras, the absence of every such subquotient forces all nonzero relative multiplicities to grow, providing the converse on the fixed pair. This yields an exact coefficient criterion without using a general nonsimple classification conjecture.
+
+\section{Active and passive operations}\hypertarget{active-and-passive-operations}{}\label{active-and-passive-operations}
+
+For c.p.c. order-zero maps \(\varphi,\psi:A\to B\), bivariant Cuntz domination means that one sequence \(b_n\) satisfies \(b_n^*\psi(a)b_n\to\varphi(a)\) for every \(a\in A\). The implementing sequence need not be norm bounded. Active tensoring forms \(\varphi\otimes\operatorname{id}_D:A\otimes D\to B\otimes D\); passive amplification forms \(a\otimes1_D\). These operations test different domains.
+
+\begin{theorem}[AF coefficient criterion]
+For a nonzero unital separable AF algebra \(D\), active tensoring by \(\operatorname{id}_D\) reflects all one-sided bivariant comparisons of actual order-zero maps if and only if \(D\) has a nonzero elementary ideal subquotient. A single pair from \(C_0((0,1])\) into the stabilized Hilbert-cube algebra detects this condition. Without such a subquotient its active tensors are approximately unitarily equivalent; with one they remain incomparable in both directions.
+\end{theorem}
+
+The spectral-gap theorem below supplies a sufficient condition beyond AF coefficients. Necessity of the spectral-gap condition is not asserted. The constructions concern actual representatives, without assuming a retraction on arbitrary abstract arrows of a larger internal hom.
+
+\section{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy}\hypertarget{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}{}\label{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}
+
+There exist positive contractions a,b∈C(X)⊗𝒦 on the single contractible compact metrizable space X=\([0,1]^{\mathbb N}\) with identical pointwise spectra, including eigenvalue multiplicities, and finite rank at every point. For every w≥1 neither w{[}a{]} nor w{[}b{]} is below the other after adding any finite number of free columns to the target, even with arbitrary common free stabilization. Yet for every infinite-dimensional unital UHF algebra U, a⊗1 and b⊗1 are conjugate by a unitary of M(C(X)⊗𝒦⊗U). For each nonzero compact positive g the two spectral Cu arrows determined by a⊗g and b⊗g differ. For infinite-rank g the whole Hilbert modules generated by these latter two elements are isomorphic. \href{../comparison-cost-profiles/main.pdf\#nameddest=result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{\emph{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}} \href{../comparison-cost-profiles/main.pdf\#nameddest=result-different-primes-share-arbitrarily-large-stiefel-costs-and-two-equal-prime-sites-share-by-an-odd-sta}{\emph{Different primes share arbitrarily large Stiefel costs, and two equal-prime sites share by an odd stable product}}
+
+Choose increasing odd primes pⱼ and 2≤mⱼ≤pⱼ. The level-j sphere S⁴ᵖʲ⁻¹ carries a frame φⱼ in ℂʳʲ with complementary rank mⱼ and rⱼ=2pⱼ as in \href{../comparison-cost-profiles/main.pdf\#nameddest=result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{\emph{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}}. Write nⱼ=rⱼ−mⱼ. Comparing its module with the constant frame at either orientation costs cⱼ(w)=max(0,pⱼ+1−wmⱼ) spare columns after w repetitions on that coordinate. This holds already at the stated finite ranks; the dimension of the equator is 4pⱼ−2\textless2rⱼ. The same number is detected by every fixed source cutoff strictly between zero and one.
+
+Realize the modules as positive fields Aⱼ,Bⱼ with exactly the same spectra. Use ambient ℂʳʲ⊕ℂⁿʲ. On the northern cone use Pφ+h(I−Pφ) on the first factor and zero on the second, where h grows from zero at the seam to one on an inner disk. On the southern cone use the projection onto the orthonormal frame u↦(cos θ·φ(z)u,sin θ·u), with θ growing from zero at the seam to π/2 before the pole. Take constant terminal spectra on both pole neighborhoods. The comparison field uses the constant frame throughout with the same h,θ. Its auxiliary coordinates realize the southern trivialization. The canonical positive compact endomorphisms in \href{../comparison-cost-profiles/main.pdf\#nameddest=result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{\emph{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}} have precisely this model up to the indicated fibrewise isometric identifications.
+
+Choose disjoint first-coordinate slabs in X with disjoint closures approaching the face with first coordinate zero. In the j-th slab embed a small round copy of S⁴ᵖʲ⁻¹ in the next 4pⱼ coordinates, fixing the other coordinates at their midpoints. Project to those coordinates and use radial projection from a thin annulus onto the sphere. This gives an open neighborhood Oⱼ in the slab and a retraction onto the embedded core. Choose a continuous scalar taper tⱼ in {[}0,1{]} equal to one on this core and with closed support inside Oⱼ. Place λⱼtⱼAⱼ and λⱼtⱼBⱼ, pulled back by the retraction and extended by zero, into mutually orthogonal finite Hilbert-space row blocks, with λⱼ strictly decreasing from one to zero. The diagonal sum converges in norm to a,b. Each point lies in at most one active slab. This proves the assertions about spectra, rank and continuity.
+
+For 0\textless ε\textless λ₁ the minimum signed target excess, including arbitrary common free stabilization, for (\(a^{⊕w}\)−ε)₊ against \(b^{⊕w}\) is exactly max\{cⱼ(w):λⱼ\textgreater ε\}, with the same formula in reverse. Restriction to the compact level-j core compares the ε/λⱼ buffered source to the uncut target and gives the lower bound. For the upper bound use each level's whole-module embedding into its target plus that many free columns. On the open part where the taper is positive the pulled-back module is the section module vanishing at the boundary in norm. Its image in the target part and in the free rows likewise vanishes at that boundary, so it extends by zero. The finitely many active cutoff levels can reuse exactly the same free rows because the supports are disjoint. Outside all slabs the signed excess must be nonnegative. For the uncut problem the lower bound is supⱼ cⱼ(w). If this supremum is finite the same embeddings glue on the c₀-direct sum, whose sections also tend to zero in norm at the accumulation face. Thus the uncut cost is exactly that supremum, including the value infinity.
+
+For the example in the opening paragraph take mⱼ=2. At every fixed finite w the costs cⱼ(w) are unbounded. Each fixed ε-cut, on the other hand, has zero cost at all sufficiently large w. This gives sup over ε of the limiting cost zero, while the limiting supremum over ε is infinite. In a second version choose any integer W≥2 and mⱼ=⌈(pⱼ+1)/W⌉, taking the initial primes large enough to make mⱼ≥2. The uncut cost is infinite at every w\textless W and zero at every w≥W. The zero case in this example is actual unitary conjugacy in the multiplier algebra. These conclusions hold on the same fixed base and under signed common-free tests.
+
+To see the unitary assertion, at a single site where wmⱼ≥pⱼ+1 the two w-fold persistent frames are homotopic through finite frames in ℂʷʳʲ. Following \href{../comparison-cost-profiles/main.pdf\#nameddest=result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{\emph{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}}, short polar transport lifts the path to unitaries Uₛ(z) starting at identity and carrying the original frame to the moving one. At its endpoint, U₁⊕I intertwines the displayed northern and southern positive fields on their collars. Unwind this unitary along Uₛ in the north where h has reached one and in the south where the frame lies entirely in the auxiliary coordinates. The construction is globally homotopic to identity through continuous ambient unitaries. On the tubular neighborhood use this path to taper the unitary itself to identity outside the closed support of tⱼ, retaining its endpoint on that support.
+
+For an infinite-dimensional unital UHF U choose independently for each island a unital matrix stage \(M_{d}\)ⱼ⊂U with dⱼmⱼ≥pⱼ+1. The preceding unitary construction applies to the dⱼ copies and hence to the site tensored by U. The unitaries are identity off the corresponding orthogonal finite row blocks. They glue to a strictly continuous multiplier field, including at the accumulation face: multiplication on either side by a finite constant matrix supported in the head kills all tail deviations identically, and the same estimate follows for every element of 𝒦⊗U by norm approximation. The adjoints satisfy the same argument. This unitary conjugates the uncut positive elements exactly. For the second version and w≥W use the same argument without adding any UHF factor.
+
+For a nonzero compact g let γ be its largest eigenvalue, of finite multiplicity w, and γ′ the largest strictly smaller eigenvalue, or zero when there is none. In the mⱼ=2 example choose a site with 2w\textless pⱼ+1. On its core the threshold s=λⱼ(γ+γ′)/2 removes every lower spectral block of g. On the top block it gives w copies of the normalized source field cut at (γ+γ′)/(2γ), up to a common positive scalar. \href{../comparison-cost-profiles/main.pdf\#nameddest=result-an-exact-stiefel-comparison-test-and-arbitrarily-large-pure-torsion-costs-on-odd-spheres}{\emph{An exact Stiefel comparison test and arbitrarily large pure torsion costs on odd spheres}} obstructs its comparison even with the uncut w-fold target. The spectral Cu arrows from C₀((0,1{]}) therefore differ after normalizing g if needed, and the positive elements are not approximately unitarily equivalent. This uses only the top eigenspace and holds with unbounded later eigenvalue multiplicities. For infinite-rank g its range Hilbert space is isomorphic to ℓ². Both resulting whole modules are the infinite sums of the original modules, each full and countably generated over the same σ-unital ideal C₀(\{a≠0\}). Full-module stabilization identifies both sums with the standard Hilbert module over that ideal. Thus even actual isomorphism of the whole modules coexists with unequal spectral Cu arrows. \href{https://doi.org/10.2140/pjm.1977.71.349}{Brown, Green and Rieffel}
+
+The angular construction is finite at each level, so the unbounded cost comes from a single compact operator with decreasing amplitudes, outside the finite-matrix hypothesis of the universal schedule theorem. \href{../../supplements/dynamics-comparison-geometry/main.pdf\#nameddest=result-a-complete-repetition-law-invariant-for-comparison-costs-of-arbitrary-finite-positive-fields}{Finite-field schedule theorem}
+
+\section{A passive tensor test for finite-dimensional representations, including projectionless coefficients}\hypertarget{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients}{}\label{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients}
+
+Use the fixed equal-spectrum positive fields a,b of Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} with complementary rank m=2 and primes pⱼ tending to infinity. Suppose C is a nonzero unital inductive limit of recursive subhomogeneous \(C^{*}\)-algebras with unital connecting maps, compact metrizable base spaces, and one common finite bound on their covering dimensions. Then a⊗\(1_{C}\) and b⊗\(1_{C}\) are unitarily conjugate in the multiplier algebra exactly when C has no nonzero finite-dimensional representation. If such a representation exists, no positive finite amplification helps even after any finite free shift in ordinary Cu. This includes nonsimple unital AF algebras and unital one-dimensional NCCW limits; the projectionless Jiang--Su algebra gives actual conjugacy. \hyperref[result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c]{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy}
+
+Use a recursive subhomogeneous presentation as iterated unital pullbacks R′\(⊕_{C(Y⁰,M_d)}\) C(Y,\(M_{d}\)), with Y⁰ a closed subset of the compact metric space Y. Omit any redundant stratum with Y=Y⁰. Each remaining d is the dimension of an irreducible evaluation representation at a point in Y∖Y⁰. At the initial homogeneous stage take Y⁰ empty. Write d for this matrix size and t=dim Y separately on each stratum. \href{https://arxiv.org/abs/math/0101156}{Phillips, recursive subhomogeneous algebras}
+
+If a unital limit C has no nonzero finite-dimensional representation, then the least irreducible dimension of its stages tends to infinity. Otherwise a fixed size d occurs on arbitrarily late stages. For each earlier stage Rᵢ the set Hom₁(Rᵢ,\(M_{d}\)) is nonempty by restriction and compact in the point-norm topology, being closed in a product of compact matrix balls. The compatibility equations for a coherent family are closed. Every finite subfamily is solved by restriction of a sufficiently late representation. Compactness gives a coherent family, hence a unital representation of the limit on ℂᵈ. Conversely, a nonzero finite-dimensional representation of unital C can be compressed to a unital representation on its essential subspace. Applying this representation to any proposed finite amplified comparison would imply the corresponding finite scalar comparison on Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}, which is impossible even with finite spare columns.
+
+Fix a site with equator Sᵠ, upper rank r and m-dimensional complement, and let n=r−m. One stage R suffices to contract its scalar frame in the R-valued isometries from Rⁿ to Rʳ whenever 2md≥q+t on each of its strata. Inductively suppose the contraction on R′ is given. Its image under the attaching homomorphism gives the required frames on Y⁰×Sᵠ×I. At parameter endpoints prescribe φ(z)⊗\(I_{d}\) and the constant frame on all of Y×Sᵠ. The restrictions agree on their intersection. Their target is the compact complex Stiefel manifold Vₙd(ℂʳᵈ), which is 2md-connected. Its absolute extension property through dimension 2md+1 extends across Y×Sᵠ×I, whose dimension is at most q+t+1. Here the standard finite-dimensional extension theorem for a k-connected CW ANR applies to closed subsets of metrizable spaces. No cofibration assumption on Y⁰ is needed. The resulting contraction in the pullback is continuous in norm.
+
+Apply the unital map R→C and follow the frame homotopy by short polar transport as in Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}. Since the frame is finite free over a unital \(C^{*}\)-algebra, the same polar formula gives continuous ambient unitaries carrying the initial frame to each successive frame. The northern and southern collars allow the path to unwind where the relevant eigenvalues coincide. This constructs an actual sitewise unitary of the equal-spectrum fields, homotopic to identity, and cuts it off beyond the scalar taper. Assemble the orthogonal level blocks strictly to obtain the claimed multiplier unitary. A separate stage may be used at each level and they need not be coherently nested. For the dimension-bounded class the preceding minimum-size result guarantees such a stage for every q.
+
+The sufficiency proof works for arbitrary recursive base dimensions if min(4d−t) over the strata tends to infinity along some subsequence of stages. The number four comes from m=2. More generally if all stage ratios t/d are bounded above by a finite L and C has no finite-dimensional representations, then for every fixed integer w with 4w\textgreater L the positive elements \(a^{⊕w}\)⊗\(1_{C}\) and \(b^{⊕w}\)⊗\(1_{C}\) are multiplier-conjugate. At weight w the complement is 2w, giving the uniform excess (4w−L)d→∞. Therefore in the finite dimension/rank ratio class the existence of some finite amplification giving equality is exactly absence of finite-dimensional representations. This claim does not require strict inequalities to be necessary for any particular presentation.
+
+Every unital C receiving a unital homomorphism from the Jiang--Su algebra has the positive exact-conjugacy conclusion, by applying that homomorphism to each site's explicitly constructed finite-row unitaries over the Jiang--Su algebra. More intrinsically, if every inclusion U(\(M_{m}\)(C))→U(\(M_{r}\)(C)), 1≤m≤r, is a weak equivalence, the finite free Stiefel quotient has vanishing homotopy groups. The Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} ordinary scalar frames land in that quotient pointwise, so contract there on each equator. The quotient is locally trivial by the short polar transport. This gives the same positive conclusion, and Jiang's nonstable K-theory theorem furnishes the unitary stabilization hypothesis for unital Jiang--Su-stable algebras. In particular a scalar matrix algebra is never required inside a projectionless coefficient. \href{https://arxiv.org/abs/math/9707228}{Jiang}
+
+The theorem concerns passive tensoring of the two positive elements by the coefficient unit. Approximate conjugacy for the active arrows tensoring with \(id_{C}\) also requires information about how intertwiners interact with C itself.
+
+\section{Active tensor by a tracial spectral-gap coefficient reflects approximate unitary equivalence}\hypertarget{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence}{}\label{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence}
+
+Let D be a unital \(C^{*}\)-algebra admitting a tracial state τ and finitely many unitaries uᵢ such that conjugation on L²(D,τ)⊖ℂ1 has spectral gap. For any \(C^{*}\)-algebra A and stable target B, two ∗-homomorphisms φ,ψ:A→B are approximately unitarily equivalent through multiplier unitaries exactly when φ⊗\(id_{D}\) and ψ⊗\(id_{D}\) are, for the minimal tensor product. For arbitrary B the forward implication holds, and the reverse gives approximate equivalence after adjoining a zero corner. For unital maps into unital B, the reverse holds directly in B. No nondegeneracy of φ or ψ is assumed in the stable theorem. For separable A write sequences; the proof also applies to the directed finite-set formulation. \hyperref[result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients]{A passive tensor test for finite-dimensional representations, including projectionless coefficients}
+
+With E=\(id_{B}\)⊗τ, identify E(x) with E(x)⊗1 as needed. The spectral-gap assumption is the operator inequality 1−P≤CΣ(1−Ad uᵢ)∗ (1−Ad uᵢ) on L²(D,τ), where P projects onto the trace vector. Consequently E((x−E(x))∗(x−E(x)))≤CΣ E({[}x,1⊗uᵢ{]}∗{[}x,1⊗uᵢ{]}) in the positive order of B for every x∈B⊗D. To verify the amplification, represent B faithfully on H and apply the Hilbert-space inequality tensored by \(I_{H}\) to x(ξ⊗1) for each ξ∈H. Conjugation fixes the trace vector. The left side paired against ξ is the variance and the right gives exactly the indicated commutator squares. The slice extends strictly on bounded sets to multipliers, with range M(B): multiply on the left or right by b⊗1 and use that D is unital.
+
+Suppose the unitaries Vᵢ in M(B⊗D) implement the active approximate equivalence. Put Tᵢ=E(Vᵢ), contractions in M(B). From the equations at a⊗u and a⊗1 obtain {[}Vᵢ(φ(a)⊗1),1⊗u{]}→0 for every chosen u: both Vᵢ(φ(a)⊗u) and (1⊗u)Vᵢ(φ(a)⊗1) approach (ψ(a)⊗u)Vᵢ. Apply the variance inequality with x=Vᵢ(φ(a)⊗1). Its left side is φ(a)∗(1−Tᵢ∗Tᵢ)φ(a). Thus (1−Tᵢ∗Tᵢ)\ensuremath{^{1/2}}φ(a)→0. Applying the same argument in reverse to Vᵢ∗ gives (1−TᵢTᵢ∗)\ensuremath{^{1/2}}ψ(a)→0. Slicing the ordinary intertwining equation also gives Tᵢφ(a)−ψ(a)Tᵢ→0. The estimates for adjoints follow by using a∗.
+
+The Halmos dilation with diagonal corners Tᵢ and −Tᵢ∗, and off-diagonal corners (1−TᵢTᵢ∗)\ensuremath{^{1/2}} and (1−Tᵢ∗Tᵢ)\ensuremath{^{1/2}}, is unitary in M₂(M(B)). The three preceding norm estimates say precisely that it intertwines diag(φ(a),0) and diag(ψ(a),0) asymptotically. If B is stable write B≅B₀⊗𝒦 and identify two copies of the standard Hilbert space with one. The resulting corner inclusion x↦sxs∗ is point-norm approximately unitarily equivalent to \(id_{B}\) on B, since finite-head isometries into that summand extend to unitaries and finite matrices are dense. This removes the added zero corner. If the maps are unital the inequalities at a=1 give Tᵢ∗Tᵢ,TᵢTᵢ∗→1, so eventually the polar unitaries of Tᵢ already implement the required approximate equivalence. The direct implication follows by tensoring the original implementing unitaries by 1.
+
+The canonical trace on D=\(C^{*}\)r(F₂) has the required gap. The conjugation representation on the nonidentity group elements is a sum of quasi-regular representations F₂/C(g). Every C(g) for g≠1 is cyclic, hence amenable; these quasi-regular representations are weakly contained in the left regular representation. A symmetric generating random walk on F₂ has norm strictly below one there. Applying the associated quadratic-form gap gives the finite family of group unitaries required above. The trace need not be faithful in the general result. For example a finite-dimensional irreducible representation can instead supply τ, since its matrix image has a finite spectral gap for conjugation after choosing finitely many unitary generators of that image from D.
+
+Apply the theorem to the homomorphisms β,γ:C₀((0,1{]})→C(X)⊗𝒦 obtained by evaluating at the two Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} fields. Their scalar spectral-cut Cu arrows differ, so they are not approximately unitarily equivalent. The actively amplified β⊗\(id_{D}\) and γ⊗\(id_{D}\) are therefore still not approximately unitarily equivalent for D=\(C^{*}\)r(F₂). At this very coefficient D the two passively amplified positive elements a⊗\(1_{D}\), b⊗\(1_{D}\) are exactly multiplier-conjugate. Indeed Thiel--Winter, Proposition 4.2, give a unital embedding of the Jiang--Su algebra into the reduced group \(C^{*}\)-algebra of every discrete group containing a noncyclic free subgroup, and Section \ref{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients} supplies the actual conjugating unitary. This distinguishes passive exact equivalence from even active approximate equivalence for the same coefficient, fields and scalar maps. \hyperref[result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c]{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy} \href{https://doi.org/10.1090/S0002-9947-2014-06013-3}{Thiel and Winter, Proposition 4.2}
+
+For contrast among the explicitly requested tensor comparisons, every infinite-dimensional unital UHF U allows active approximate equivalence for this fixed β,γ. Given any finite initial matrix head, Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} supplies exact passive conjugacy using only its infinite-dimensional tail (the tail's matrix sizes still tend to infinity). Its conjugator commutes with the chosen head. These unitaries intertwine on C₀((0,1{]}) tensored with each head, giving active approximate equivalence by density. Exact active equivalence on the essential modules still forces the original equivalence: evaluate the coefficient in a nonzero irreducible representation and compress to the essential ranges. Commutation with that representation forces a scalar intertwiner in its representation-space variable by Schur's lemma. Slicing by one unit vector gives the original continuous module intertwiner, contradicting the known cut comparison. The difference between the UHF and free-group examples is already witnessed at the level of active approximate equivalence.
+
+This result speaks to compositions of actual operator-algebra arrows. Bare equality of the whole positive-element Cu classes imposes fewer conditions.
+
+\section{Tensoring the active identity is an order embedding for bivariant Cuntz comparison at a spectral-gap trace}\hypertarget{result-tensoring-the-active-identity-is-an-order-embedding-for-bivariant-cuntz-comparison-at-a-spectral-gap}{}\label{result-tensoring-the-active-identity-is-an-order-embedding-for-bivariant-cuntz-comparison-at-a-spectral-gap}
+
+Let D be unital and have a tracial state τ with conjugation spectral gap on L²(D,τ)⊖ℂ1 for finitely many unitaries u₁,\ldots,uₖ. For ordinary \(C^{*}\)-algebras A,B, passive tensoring of a map with the active identity arrow on D defines an additive order embedding of the Bosa--Tornetta--Zacharias bivariant classes represented by c.p.c. order-zero maps. In explicit terms φ⊗\(id_{D}\) is Cuntz below ψ⊗\(id_{D}\) if and only if φ is Cuntz below ψ. This holds in finite matrix codomains and in the stabilized setting, without a restriction on the norms of the implementing elements. It extends the approximate unitary reflection of Section \ref{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence} to one-sided domination. \hyperref[result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence]{Active tensor by a tracial spectral-gap coefficient reflects approximate unitary equivalence} \href{https://doi.org/10.1016/j.jfa.2019.05.002}{Bosa--Tornetta--Zacharias, Proposition 2.4 and Definition 2.5}
+
+Suppose cᵢ in B⊗D implement the active domination, so cᵢ∗(ψ⊗\(id_{D}\))(v)cᵢ→(φ⊗\(id_{D}\))(v) in norm for every v. Let E=\(id_{B}\)⊗τ and put bᵢ=E(cᵢ). For a∈A positive set xᵢ=(ψ(a)\ensuremath{^{1/2}}⊗1)cᵢ. Testing at a⊗1 gives xᵢ∗xᵢ→φ(a)⊗1. Testing at a⊗u gives xᵢ∗(1⊗u)xᵢ→φ(a)⊗u, for every gap unitary u. The four terms of {[}xᵢ,1⊗u{]}∗{[}xᵢ,1⊗u{]} are u∗xᵢ∗xᵢu+xᵢ∗xᵢ−u∗xᵢ∗uxᵢ−xᵢ∗u∗xᵢu, with the units in the coefficient leg. Each unsigned term approaches the same φ(a)⊗1. It follows that the commutator norms tend to zero. This argument controls the weighted xᵢ directly and never assumes that the cᵢ remain bounded.
+
+The complete positive-order variance inequality of Section \ref{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence} gives 0≤E(xᵢ∗xᵢ)−E(xᵢ)∗E(xᵢ)≤CΣ E({[}xᵢ,1⊗uⱼ{]}∗{[}xᵢ,1⊗uⱼ{]}). Since E(xᵢ)=ψ(a)\ensuremath{^{1/2}}bᵢ, we conclude bᵢ∗ψ(a)bᵢ→φ(a). The same bᵢ work for every positive a. Linear combinations give the corresponding convergence on all of A. For stabilized comparisons use the same formula in the stabilized codomain, or entry by entry on each finite matrix block. The argument in fact only uses complete positivity to make the tensor maps available and positivity for each weighted test.
+
+Conversely, if bᵢ∗ψ(a)bᵢ→φ(a), use bᵢ⊗1. On elementary tensors and their finite sums the assertion follows by linearity. For the sequence formulation on complete \(C^{*}\)-algebras, Banach--Steinhaus gives a common norm bound on the completely positive maps Tᵢ:a↦bᵢ∗ψ(a)bᵢ. Their completely bounded norms equal their norms, and density then gives convergence on the completed minimal tensor product. This verifies the forward tensor operation even when the bᵢ themselves have unbounded norms. Direct sums commute with tensoring the identity, so the induced order embedding is additive. The statement concerns external tensoring of actual representatives; it does not require a retraction on arbitrary bivariant arrows of the larger algebras.
+
+There is a finite-set version with constants independent of the algebras, maps and matrix levels. For a finite set F of positive elements let δ(F)=\(inf_{b}\) \(max_{a∈F}\)‖b∗ψ(a)b−φ(a)‖. Form F′ by adjoining to each a its tensors with 1 and the gap unitaries. If an active comparator has defect at most δ on F′ then the four-term expansion bounds each squared commutator by 4δ. The scalar slice therefore has defect at most (1+4Ck)δ on F. In the other direction b⊗1 gives the same defect on F′ as b on F. Consequently δ(F′)≤δ(F)≤(1+4Ck)δ(F′) with δ(F′) computed for the active tensor maps. These estimates give direct control over individual one-sided comparisons, without invoking stabilized unitary dilation.
+
+For the Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} maps β,γ:C₀((0,1{]})→C(X)⊗𝒦, either scalar bivariant domination would imply the corresponding ordinary positive-element domination at every cutoff. The buffered cores exclude it in both directions. After active tensoring with \(C^{*}\)r(F₂), Section \ref{result-tensoring-the-active-identity-is-an-order-embedding-for-bivariant-cuntz-comparison-at-a-spectral-gap} retains this incomparability; after tensoring their positive elements with the unit of this same algebra Section \ref{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients} provides an exact multiplier unitary. On the other hand active tensoring by any infinite-dimensional UHF gives approximate unitary equivalence by the tail construction in Section \ref{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence}, hence equality of the stabilized bivariant classes (cut implementing multiplier unitaries with an approximate unit in the codomain). Thus the positive and negative coefficient cases concern one fixed pair of concrete incoming maps. \hyperref[result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c]{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy} \hyperref[result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients]{A passive tensor test for finite-dimensional representations, including projectionless coefficients}
+
+The spectral-gap hypothesis suffices for all such external products; no necessity of that hypothesis for universal order reflection is asserted.
+
+\section{Exact active bivariant comparison dichotomy for every unital AF coefficient}\hypertarget{result-exact-active-bivariant-comparison-dichotomy-for-every-unital-af-coefficient}{}\label{result-exact-active-bivariant-comparison-dichotomy-for-every-unital-af-coefficient}
+
+For a nonzero unital separable AF algebra D, tensoring with \(id_{D}\) reflects all one-sided bivariant Cuntz comparisons of actual order-zero arrows exactly when D has a nonzero elementary ideal subquotient. The same condition is detected by just one pair, the two fixed homomorphisms β,γ from C₀((0,1{]}) into the stabilized Hilbert-cube algebra of Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c}. If the condition holds their active tensors are incomparable in both directions. Otherwise they are approximately unitarily equivalent. Passive conjugacy of the same two underlying positive elements after tensoring the unit of D requires only the absence of finite-dimensional representations of D. \hyperref[result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c]{All finite amplifications fail on one contractible birth, while every infinite UHF unit gives exact conjugacy} \hyperref[result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients]{A passive tensor test for finite-dimensional representations, including projectionless coefficients} \hyperref[result-tensoring-the-active-identity-is-an-order-embedding-for-bivariant-cuntz-comparison-at-a-spectral-gap]{Tensoring the active identity is an order embedding for bivariant Cuntz comparison at a spectral-gap trace}
+
+First let D be any \(C^{*}\)-algebra with a quotient Q containing a nonzero elementary ideal, isomorphic to 𝒦(H). Pick a rank-one projection p in this ideal. Then pQp=ℂp. Given comparators for φ⊗\(id_{D}\) below ψ⊗\(id_{D}\), map them by \(id_{B}\)⊗(D→Q). Choose a lift d of p and use the tests a⊗d.~In the quotient they yield domination at every a⊗p.~Compress each image comparator c by 1⊗p on both sides; its compression belongs to B⊗ℂp, and the resulting elements of B implement exactly φ≲ψ. Matrix levels and stabilizations use the same corner. The argument needs neither nuclearity nor a trace. A subquotient I/J≅𝒦(H) sits as an ideal in D/J, since ideals of closed ideals are ideals in D. Thus it suffices to find the indicated ideal subquotient. \href{https://doi.org/10.4171/JNCG/526}{Thiel and Vilalta, Theorem B}
+
+Active approximate unitary equivalence also reflects after adjoining a zero corner, and hence on stable targets, for this elementary-subquotient case. Map the multiplier unitaries to the quotient and compress V by 1⊗p to obtain a contraction T in M(B). The active equation at a⊗p shows the part of V(φ(a)⊗p) orthogonal to p tends to zero; the adjoint equation does the same for ψ(a)⊗p.~Therefore the two defects and the intertwining error for T tend to zero exactly as in Section \ref{result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence}. The Halmos dilation gives the stable unitary conclusion. \hyperref[result-active-tensor-by-a-tracial-spectral-gap-coefficient-reflects-approximate-unitary-equivalence]{Active tensor by a tracial spectral-gap coefficient reflects approximate unitary equivalence}
+
+Now assume D is unital AF with no nonzero elementary ideal subquotient. Fix a finite-dimensional unital head F=⊕ᵢ\(M_{aᵢ}\) in a Bratteli presentation and choose a minimal projection eᵢ in each summand. No corner eᵢDeᵢ has a nonzero finite-dimensional irreducible representation. Indeed induction from this full corner in its generated ideal, then nondegenerate extension to D, produces an irreducible representation with nonzero finite-rank image of eᵢ. An irreducible \(C^{*}\)-algebra containing a nonzero compact contains all compacts, giving the excluded ideal in a quotient. This also follows from Thiel--Vilalta's characterization of nowhere scatteredness.
+
+At a later head Fₖ=⊕ⱼ\(M_{dⱼ}\), the corner eᵢFₖeᵢ has matrix sizes exactly the nonzero Bratteli multiplicities mᵢⱼ. The minimum of these positive multiplicities tends to infinity for each fixed i. Otherwise the compactness argument of Section \ref{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients} applied to the unital limit eᵢDeᵢ gives a finite-dimensional representation. Since the number of i is finite the growth is simultaneous. The relative commutant of F in Fₖ is a direct sum of the blocks \(M_{mᵢⱼ}\) for all positive multiplicities. In particular every block dimension can simultaneously exceed any chosen number.
+
+For a Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} site with complementary rank two and prime p choose a sufficiently late head so that every such relative-commutant matrix size d satisfies 2d≥p+1. In every one of its blocks the Section \ref{result-all-finite-amplifications-fail-on-one-contractible-birth-while-every-infinite-uhf-unit-gives-exact-c} finite-stage homotopy yields the actual positive-element unitary. Taking their direct sum gives that level's conjugator over the relative commutant of the fixed F. Choose levels independently, extend by the zero tapers, and assemble in disjoint operator row blocks. The resulting multiplier unitary commutes exactly with F and conjugates a⊗\(1_{D}\) to b⊗\(1_{D}\). Exhaust D by its finite heads. Their conjugators give active point-norm approximate unitary equivalence for β⊗\(id_{D}\) and γ⊗\(id_{D}\), hence both bivariant comparisons. The original β,γ have neither scalar comparison by their buffered spectral tests. This proves both directions of the AF characterization without a simplicity or a classification hypothesis.
+
+An explicit intermediate case is D=ρ(U)+𝒦(H), where U is the CAR algebra in its standard pure incomplete tensor representation with a unit vacuum vector at each two-dimensional site. This is a unital AF algebra. The finite tensor heads preserve all sufficiently late finite vacuum-head subspaces PₙH; adjoining the matrix corner Pₙ𝒦Pₙ to the n-th coefficient head gives a finite-dimensional algebra, and these algebras increase densely to D. The faithful unital CAR inclusion precludes finite-dimensional representations, but 𝒦(H) is an elementary ideal. The passive amplification thus yields exact multiplier conjugacy, while active tensoring reflects every comparison and leaves the fixed maps incomparable. This supplies the distinction even with a nuclear AF coefficient.
+
+More generally every separable unital Jiang--Su-stable D gives active approximate equivalence for this pair. Identify D with D⊗\(𝒵^{⊗∞}\). Test coefficients are approximated by finite tensor heads; use the passive Section \ref{result-a-passive-tensor-test-for-finite-dimensional-representations-including-projectionless-coefficients} conjugator in one remaining 𝒵 copy, commuting with the head. This yields the same failure of universal reflection. The rank-one corner argument remains valid for any D with an elementary ideal subquotient. Consequently the dichotomy applies in any class where the absence of such subquotients implies Jiang--Su stability, including simple separable unital algebras of finite nuclear dimension, by the simple finite-nuclear-dimension theorem \cite{CETWW}. The AF proof above is elementary and does not require any nonsimple nuclear-dimension conjecture or newer general result. \href{https://arxiv.org/abs/1308.2941}{Robert and Tikuisis}
+
+These are statements about the active bivariant comparison order and the fixed pair of actual maps.
+
+\begin{thebibliography}{99}
+\bibitem{input1} Lawrence G. Brown, Philip Green, and Marc A. Rieffel, \emph{Stable isomorphism and strong Morita equivalence of $C^*$-algebras}, Pacific J. Math. 71 (1977), 349--363. \url{https://doi.org/10.2140/pjm.1977.71.349}.
+
+\bibitem{input2} N. Christopher Phillips, \emph{Recursive subhomogeneous algebras}, arXiv:math/0101156v1 (2001). \url{https://arxiv.org/abs/math/0101156v1}.
+
+\bibitem{input3} Xinhui Jiang, \emph{Nonstable K-theory for $\mathcal Z$-stable $C^*$-algebras}, arXiv:math/9707228v1 (1997). \url{https://arxiv.org/abs/math/9707228v1}.
+
+\bibitem{input4} Hannes Thiel and Wilhelm Winter, \emph{The generator problem for $\mathcal Z$-stable $C^*$-algebras}, Trans. Amer. Math. Soc. 366 (2014), 2327--2343. Proposition 4.2. \url{https://doi.org/10.1090/S0002-9947-2014-06013-3}.
+
+\bibitem{input5} Joan Bosa, Gabriele Tornetta, and Joachim Zacharias, \emph{A bivariant theory for the Cuntz semigroup}, J. Funct. Anal. 277 (2019), 1061--1111. Proposition 2.4 and Definition 2.5. \url{https://doi.org/10.1016/j.jfa.2019.05.002}.
+
+\bibitem{input6} Hannes Thiel and Eduard Vilalta, \emph{Nowhere scattered $C^*$-algebras}, J. Noncommut. Geom. 18 (2024), 231--263. Theorem B. \url{https://doi.org/10.4171/JNCG/526}.
+
+\bibitem{input7} Leonel Robert and Aaron Tikuisis, \emph{Nuclear dimension and Z-stability of non-simple $C^*$-algebras}, Transactions of the American Mathematical Society. 369, Number 7, July 2017, Pages 4631-4670; cited version arXiv:1308.2941v2. \url{https://arxiv.org/abs/1308.2941v2}.
+
+\bibitem{CETWW} Jorge Castillejos, Samuel Evington, Aaron Tikuisis, Stuart White, and Wilhelm Winter, \emph{Nuclear dimension of simple $C^*$-algebras}, Invent. Math. 224 (2021), 245--290. \url{https://doi.org/10.1007/s00222-020-01013-1}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

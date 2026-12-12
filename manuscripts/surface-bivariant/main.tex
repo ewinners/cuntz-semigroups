@@ -1,0 +1,1176 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX
+  \usepackage{lmodern}
+\else
+  \setmainfont{Noto Serif}
+  \setsansfont{Noto Sans}
+  \setmonofont{DejaVu Sans Mono}[Scale=0.85]
+  \setmathfont{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=26mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Bivariant Cuntz semigroups with surface targets},
+  colorlinks=true,
+  linkcolor={blue!45!black},
+  filecolor={blue!45!black},
+  citecolor={blue!45!black},
+  urlcolor={blue!45!black},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Bivariant Cuntz semigroups with surface targets}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Locally finite kernels, projection characters, and the
+closed-surface category}
+\author{}
+\date{December 2026}
+
+\usepackage{graphicx}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+
+\hypertarget{abstract}{%
+\section*{Abstract}\label{abstract}}
+\addcontentsline{toc}{section}{Abstract}
+
+Let \(A\) be a separable stable continuous-trace algebra with arbitrary
+Dixmier--Douady class and locally compact second-countable spectrum
+\(X\). Let \(Y\) be a connected closed surface. We compute the entire
+abstract internal hom \[
+[[\operatorname{Cu}(A),\operatorname{Cu}(C(Y))]]
+\] as a rapid-path completion of locally finite integer configuration
+kernels. The bundle information is encoded by arbitrary homomorphisms
+from the actual projection groups of canonical compact connected source
+subsets to \(H^2(Y;\mathbb Z)\). We determine stage order, the auxiliary
+relation, addition, compact classes, and the path order and
+compact-containment quantifiers. Compactness or a dimension bound on
+\(X\), a torsion twist, and a global full projection are not assumed.
+
+For connected closed source surfaces the model reduces to finite
+kernels, one target cohomology label on each balanced support component,
+and an optional homomorphism \(H^2(X;\mathbb Z)\to H^2(Y;\mathbb Z)\).
+We compute composition and all bivariant equivalences. On the
+two-sphere, Chern-number reversal is a compact bivariant equivalence
+with no realization by a *-homomorphism or a completely positive
+order-zero map. We also prove that the endpoint map for these internal
+homs is injective exactly when the source spectrum is finite.
+
+\hypertarget{framework-and-the-surface-target}{%
+\section{1. Framework and the surface
+target}\label{framework-and-the-surface-target}}
+
+Throughout, a surface is nonempty, connected, compact, without boundary,
+and metrizable. Write \[
+S=\operatorname{Cu}(A),\qquad
+B_Y=\operatorname{Cu}(C(Y)),\qquad
+H_Y=H^2(Y;\mathbb Z),
+\] and let \(\overline{\mathbb N}=\{0,1,\ldots,\infty\}\). The
+rank-valued Cu-semigroup on a locally compact second-countable space
+\(Z\) is \[
+T_Z=\operatorname{Lsc}(Z,\overline{\mathbb N}).
+\] A generalized Cu-morphism preserves zero, addition, order, and
+increasing suprema; an actual Cu-morphism also preserves compact
+containment. For generalized maps \(F,G:S\to T\), the auxiliary relation
+is \[
+F\prec G
+\quad\Longleftrightarrow\quad
+F(a')\ll G(a)\ \text{whenever }a'\ll a.
+\] The internal hom is the rapid-path completion of this auxiliary
+monoid {[}APT1{]}.
+
+A complex vector bundle over a two-dimensional CW complex is determined
+by rank and first Chern class. A bundle of rank at least two has a
+nowhere-zero section, since the relevant sphere fiber has no obstruction
+in dimensions at most two. Splitting off trivial lines leaves its
+determinant line. Thus the nonzero finite projection classes on \(Y\)
+are \[
+P_Y(n,c),\qquad n\ge1,\quad c\in H_Y,
+\] with addition \[
+P_Y(n,c)+P_Y(m,d)=P_Y(n+m,c+d)
+\] and order \[
+P_Y(n,c)\le P_Y(m,d)
+\quad\Longleftrightarrow\quad
+n<m\ \text{or}\ (n=m,\ c=d).
+\] For strict rank inequality the required complement is a bundle of
+rank \(m-n\) and determinant \(d-c\).
+
+Robert's surface theorem identifies every remaining nonzero element of
+\(B_Y\) with its nonconstant lower semicontinuous rank function or with
+the constant function \(\infty\). Comparisons involving such an element
+are pointwise rank comparisons; adding one to a bundle forgets the
+bundle label {[}Rob, Theorem 1.2{]}. The rank map is denoted
+\(\rho_Y:B_Y\to T_Y\). Its section \(\iota_Y:T_Y\to B_Y\) sends a
+positive finite constant to the trivial bundle and every other function
+to its rank class.
+
+\textbf{Lemma 1.1.} For \(u,v\in B_Y\), \[
+u\ll v
+\quad\Longleftrightarrow\quad
+u\le v\ \text{and}\ \rho_Y(u)\ll\rho_Y(v).
+\tag{1}
+\] Consequently, for any Cu source \(R\), \[
+F\prec G
+\quad\Longleftrightarrow\quad
+F\le G\ \text{and}\ \rho_YF\prec\rho_YG
+\tag{2}
+\] for generalized \(F,G:R\to B_Y\).
+
+\emph{Proof.} Necessity in (1) follows from the rank map preserving
+compact containment. If \(u\) is a finite bundle, it is compact, so
+\(u\le v\) already implies \(u\ll v\). Otherwise, consider an increasing
+sequence with supremum at least \(v\). Rank compact containment puts
+\(\rho_Y(u)\) below the rank of one term. Since \(u\) is not a finite
+bundle, the surface order puts \(u\) below that term. This proves
+sufficiency. The section \(\iota_Y\) preserves addition because two
+finite lower semicontinuous integer functions whose sum is constant on
+connected \(Y\) are themselves constant. It preserves increasing suprema
+because a finite constant limit is attained uniformly on compact \(Y\);
+(1) then proves compact-containment preservation.
+
+If \(F\prec G\), rapidly approximate \(a\) by \(a_n\ll a_{n+1}\). Then
+\(F(a_n)\le G(a)\), and passing to the supremum gives \(F(a)\le G(a)\).
+The rank auxiliary relation follows by applying \(\rho_Y\). Conversely,
+if \(a'\ll a\), map order gives \(F(a')\le G(a)\), and the rank relation
+gives compact containment of their ranks. Apply (1). \(\square\)
+
+The familiar rank-function criterion used below is that \(f\ll g\) in
+\(T_Z\) precisely when \(f\) is bounded, its nonzero locus has compact
+closure, and \[
+\overline{\{z:f(z)\ge k\}}\subseteq\{z:g(z)\ge k\}
+\quad(k\ge1).
+\tag{3}
+\] Only finitely many levels occur when \(f\) is bounded. For compact
+\(Y\), the support compactness condition is automatic.
+
+\hypertarget{rank-kernels-for-continuous-trace-sources}{%
+\section{2. Rank kernels for continuous-trace
+sources}\label{rank-kernels-for-continuous-trace-sources}}
+
+A locally finite integer configuration on \(X\) is a measure \[
+m=\sum_{x\in X}m(x)\delta_x,\qquad m(x)\in\mathbb N_0,
+\] with finite mass on every compact subset. Its support is countable. A
+rank kernel is an assignment \(y\mapsto\mu_y\) of such configurations
+satisfying lower semicontinuity of every open count \(y\mapsto\mu_y(U)\)
+and the local uniform bound \[
+\sup_{y\in Y}\mu_y(K)<\infty
+\quad\text{for every compact }K\subset X.
+\tag{4}
+\] The total mass \(\mu_y(X)\) may be infinite.
+
+For a kernel \(\mu\), set \[
+R_\mu(s)(y)=\sum_x\mu_y(x)r_x(s),
+\tag{5}
+\] where \(r_x\) is fiber rank. These countable nonnegative sums define
+generalized maps \(S\to T_Y\). To see lower semicontinuity, use the
+layer formula \[
+R_\mu([a])(y)
+=\sum_{k\ge1}\mu_y(\{x:\operatorname{rank}a(x)\ge k\}).
+\] All algebraic axioms follow pointwise and from monotone convergence.
+
+\hypertarget{scalar-normalization-and-local-finiteness}{%
+\subsection{2.1. Scalar normalization and local
+finiteness}\label{scalar-normalization-and-local-finiteness}}
+
+\textbf{Lemma 2.1.} Every actual Cu-morphism
+\(\Phi:S\to\overline{\mathbb N}\) has a unique expression \[
+\Phi(s)=\sum_xm(x)r_x(s)
+\tag{6}
+\] for a locally finite integer configuration \(m\). Conversely, every
+such configuration defines an actual Cu-morphism.
+
+\emph{Proof.} Regard \(\Phi\) as a positive extended-real functional.
+The functional/quasitrace correspondence {[}ERS, Proposition 4.2{]} and
+exactness of continuous-trace algebras identify it with the dimension
+functional of a lower semicontinuous trace. In a trivializing patch,
+restriction to a local rank-one corner gives a measure, and the trace
+identity on matrix units gives \[
+\tau(a)=\int\operatorname{Tr}(a(x))\,d\lambda(x).
+\] The measures agree on overlaps because compact-operator automorphisms
+preserve the normalized matrix trace. Thus \[
+\Phi([a])=\int\operatorname{rank}(a(x))\,d\lambda(x).
+\]
+
+Here the measure is locally finite. A rank-one positive bump supported
+on a relatively compact open subset of a trivializing patch is compactly
+contained in a larger bump. Its \(\Phi\)-value is therefore finite. The
+value equals the measure of its open support, so every relatively
+compact open set in that patch has finite integer measure.
+
+For completeness, integer-valued open measures are atomic in the
+required sense. Put \[
+m(x)=\inf\{\lambda(U):x\in U,\ U\text{ relatively compact open}\}
+\] locally in a trivializing patch. The infimum is a finite integer and
+is attained inside any prescribed neighborhood. A decreasing
+neighborhood basis and continuity from above identify it with
+\(\lambda(\{x\})\). A compact set contains only finitely many points of
+positive \(m\)-mass, since disjoint neighborhoods of any finite
+collection have total measure bounded by one relatively compact
+neighborhood. Every zero-mass point has a zero-measure neighborhood.
+Second countability gives a countable cover of the zero-mass part, while
+the positive atoms contribute exactly their integer masses. Thus the
+local measure, and hence the global measure, is the claimed locally
+finite counting measure.
+
+For the converse, a source compact-containment pair is dominated by a
+positive spectral cutoff: \[
+s'\ll[a]\quad\Longrightarrow\quad s'\le[(a-\varepsilon)_+]
+\] for some \(\varepsilon>0\). The cutoff has compact norm support and
+uniformly bounded rank. Local finiteness makes the value of \(s'\) in
+(6) finite; it is at most the value of \([a]\), which is exactly compact
+containment in \(\overline{\mathbb N}\). The remaining axioms follow
+from rank and monotone convergence. Local rank-one bumps isolate each
+multiplicity, proving uniqueness. \(\square\)
+
+This argument uses only normalized local rank-one traces. It does not
+require a global rank-one projection, a trivial twist, or a full
+finite-rank projection.
+
+\hypertarget{every-rapid-stage-has-a-locally-controlled-kernel}{%
+\subsection{2.2. Every rapid stage has a locally controlled
+kernel}\label{every-rapid-stage-has-a-locally-controlled-kernel}}
+
+\textbf{Lemma 2.2.} If generalized maps \(F,G:S\to T_Y\) satisfy
+\(F\prec G\), then \(F=R_\mu\) for a unique kernel satisfying (4).
+
+\emph{Proof.} For fixed \(y\), the scalar map \(F_y\) preserves compact
+containment. Indeed, \(s'\ll s\) makes \(F(s')(y)\) finite by comparison
+with \(G(s)\); it is at most \(F(s)(y)\). Apply Lemma 2.1 to obtain
+\(\mu_y\).
+
+For compact \(K\subset X\), choose finitely many compactly supported
+local rank-one fields covering \(K\). Their positive sum \(h_K\) can be
+arranged to have matrix trace at least one on \(K\). If there are \(M\)
+summands, its rank is at most \(M\), so its norm is at least \(1/M\)
+there. A small cutoff gives \[
+e_K=[(h_K-\varepsilon)_+]\ll[h_K],
+\qquad r_x(e_K)\ge1\quad(x\in K).
+\] The function \(F(e_K)\ll G([h_K])\) is bounded on \(Y\), and \[
+\mu_y(K)\le F(e_K)(y).
+\] This proves (4).
+
+To prove lower semicontinuity of an open count at \(y_0\), select
+finitely many atoms in \(U\) contributing at least a specified finite
+mass. Choose pairwise disjoint trivializing neighborhoods inside \(U\),
+and rank-one bumps nonzero at the selected atoms. Their sum \(b\) has
+rank at most one and support in \(U\). Thus \(F([b])(y_0)\) detects the
+selected mass and \(F([b])(y)\le\mu_y(U)\). Lower semicontinuity of
+\(F([b])\) proves the assertion. \(\square\)
+
+The same argument applies after composing a surface-target auxiliary
+pair with \(\rho_Y\). Every path stage therefore has a kernel of this
+form.
+
+\hypertarget{the-exact-geometric-auxiliary-relation}{%
+\subsection{2.3. The exact geometric auxiliary
+relation}\label{the-exact-geometric-auxiliary-relation}}
+
+For a compact \(K\subset X\), consider all finite subconfigurations
+\(\sigma\le\mu_y\) supported in \(K\). Their degrees are bounded by (4).
+Define \[
+\mu\triangleleft\nu
+\tag{7}
+\] to mean that every limit \[
+(y_i,\sigma_i)\longrightarrow(y,\sigma),\qquad
+\sigma_i\le\mu_{y_i},\quad \operatorname{supp}\sigma_i\subset K,
+\] satisfies \(\sigma\le\nu_y\), for every compact \(K\). Convergence is
+in a finite union of symmetric powers of \(K\); repeated atoms and
+collisions retain their full multiplicity. Constant sequences show that
+(7) implies pointwise inclusion.
+
+\textbf{Lemma 2.3.} Kernel order and the auxiliary relation are exact:
+\[
+R_\mu\le R_\nu\iff \mu_y\le\nu_y\quad(y\in Y),
+\qquad
+R_\mu\prec R_\nu\iff\mu\triangleleft\nu.
+\tag{8}
+\]
+
+\emph{Proof.} A failing multiplicity inequality is detected by a
+rank-one bump supported in a trivializing neighborhood that avoids the
+other atoms of the later locally finite configuration.
+
+For auxiliary necessity, suppose \(\sigma_i\to\sigma\) has excess
+multiplicity \(m>\nu_y(x)\) at \(x\). Choose a rank-one bump \(b\),
+supported in a small trivializing neighborhood avoiding the other atoms
+of \(\nu_y\), equal to a projection near \(x\). A small cutoff
+\(b'\ll[b]\) has \(R_\mu(b')(y_i)\ge m\) for large \(i\), but
+\(R_\nu([b])(y)<m\), contradicting the level-closure criterion (3).
+
+Conversely, let \(s'\ll[a]\) and dominate it by \([(a-\varepsilon)_+]\).
+Its norm support \[
+K_\varepsilon=\{x:\|a(x)\|\ge\varepsilon\}
+\] is compact, and its rank is uniformly bounded there. Ordered
+eigenvalues are locally continuous, invariant under transition
+automorphisms, and tend uniformly to zero on a compact set. Condition
+(4) therefore bounds \(R_\mu(s')\).
+
+Suppose \(y_i\to y\) and \(R_\mu(s')(y_i)\ge k\). Restrict \(\mu_{y_i}\)
+to \(K_\varepsilon\); after a subsequence these finite configurations
+converge to \(\sigma\). The graph condition places \(\sigma\) inside
+\(\nu_y\). List atoms with repetitions and pass to fixed integer
+eigenvalue indices witnessing the count \(k\). Eigenvalues exceeding
+\(\varepsilon\) have limits at least \(\varepsilon\), hence remain
+positive at the limiting atoms. Collisions preserve the weighted count.
+Therefore \(R_\nu([a])(y)\ge k\). Criterion (3) proves
+\(R_\mu(s')\ll R_\nu([a])\). \(\square\)
+
+The same spectral-cutoff argument shows that the fiber-rank map
+\(\rho_X:S\to T_X\) is an actual Cu-morphism. No assertion that it is
+surjective is needed.
+
+\hypertarget{balanced-compact-source-components}{%
+\section{3. Balanced compact source
+components}\label{balanced-compact-source-components}}
+
+For a kernel \(\mu\), call an open set \(U\subset X\) \emph{finite
+balanced} if \[
+\mu_y(U)=n_U<\infty
+\quad\text{for every }y\in Y.
+\tag{9}
+\] There is no relative-compactness requirement on \(U\).
+
+\textbf{Lemma 3.1.} The restricted configuration
+\(\mu|_U:Y\to\operatorname{Sym}^{n_U}(U)\) is continuous. Its total
+support \[
+C_U=\bigcup_{y\in Y}\operatorname{supp}(\mu_y|_U)
+\tag{10}
+\] is a compact subset of \(U\).
+
+\emph{Proof.} At a fixed parameter, choose disjoint relatively compact
+neighborhoods of the finitely many distinct atoms, recording their
+multiplicities. Lower semicontinuity preserves at least these
+multiplicities nearby. Their sum is already the constant total \(n_U\);
+hence the nearby configuration has exactly those multiplicities in those
+neighborhoods and no atoms outside them. Shrinking the neighborhoods
+proves configuration continuity. A finite cover of compact \(Y\) bounds
+all atoms in finitely many compact neighborhood closures contained in
+\(U\). The support relation is closed by configuration continuity, so
+its projection is compact. \(\square\)
+
+\textbf{Lemma 3.2.} Finite balanced opens are closed under finite union
+and intersection. Their cores satisfy \[
+C_{U\cup V}=C_U\cup C_V,\qquad
+C_{U\cap V}=C_U\cap V=C_V\cap U.
+\tag{11}
+\] The set \(C_U\) is clopen in \(C_{U\cup V}\). Every clopen subset of
+\(C_U\) is itself the core of a finite balanced open contained in \(U\).
+
+\emph{Proof.} The two lower semicontinuous counts in \[
+\mu_y(U\cup V)+\mu_y(U\cap V)=n_U+n_V
+\] are finite and have constant sum. They are consequently continuous
+integer functions, hence constant on connected \(Y\). Formula (11)
+follows from their actual atoms. The set \(C_U=C_{U\cup V}\cap U\) is
+open in the union core and compact, hence also closed.
+
+If \(D\subset C_U\) is clopen, represent \(D\) and its complement by
+disjoint source neighborhoods inside \(U\). Their counts are lower
+semicontinuous with constant sum \(n_U\), so both are constant. The
+neighborhood of \(D\) is finite balanced and has exactly core \(D\).
+\(\square\)
+
+\textbf{Lemma 3.3.} The core \(C_U\) has at most \(n_U\) connected
+components. They form a finite clopen decomposition, and each has a
+positive constant degree.
+
+\emph{Proof.} Every nonempty clopen subset has a positive constant
+count: it contains a support atom at some parameter, and Lemma 3.2 makes
+its count constant. If there were more than \(n_U\) components, the
+equality of components and quasi-components in a compact Hausdorff space
+would supply \(n_U+1\) pairwise disjoint nonempty clopen sets,
+contradicting the total degree. A finite collection of closed components
+is a clopen decomposition. \(\square\)
+
+Components persist identically when the balanced open is enlarged.
+Indeed, \(C_U\) is clopen in \(C_{U\cup V}\), so each of its connected
+components is a connected component of that union. Two components
+arising from any two balanced opens are therefore either identical or
+disjoint.
+
+\textbf{Definition 3.4.} The canonical balanced-component family
+\(\mathcal C_\mu\) consists of all connected components of all finite
+balanced cores. Each \(C\in\mathcal C_\mu\) is compact and connected,
+with a positive constant degree \[
+n_{\mu,C}=\mu_y(C).
+\] It has an isolating open neighborhood \(U_C\) such that
+\(\mu_y|_{U_C}\) is supported exactly on \(C\), for every \(y\). This
+neighborhood can be made relatively compact.
+
+The family is countable: at a fixed \(y_0\), every component contains an
+atom of the locally finite configuration \(\mu_{y_0}\), and different
+components are disjoint. Every finite balanced core is a finite union of
+these components, and every finite union is a finite balanced core by
+taking a union of isolating opens. The union of the entire family need
+not be compact, closed, or locally finite; none of the arguments below
+uses such an assertion.
+
+\textbf{Lemma 3.5.} If \(R_\mu(s)\) is the positive finite constant
+\(n\), the active total support is a finite balanced core, and
+\(r_x(s)\) is a finite constant on each of its connected components.
+
+\emph{Proof.} Let \(f(x)=r_x(s)\). No atom of any \(\mu_y\) can have
+\(f(x)>n\). Therefore \[
+n=\sum_{k=1}^{n}\mu_y(\{x:f(x)\ge k\}).
+\tag{12}
+\] Every summand is lower semicontinuous, finite, and has constant sum;
+connectedness makes each constant. In particular \(U_1=\{f\ge1\}\) is
+finite balanced. Its compact core \(K=C_{U_1}\) is precisely the active
+total support. Every level intersection \(K\cap\{f\ge k\}\) is clopen by
+Lemma 3.2. Thus \(f\) is constant on each component of \(K\), and it
+vanishes at every atom outside \(K\). At most \(n\) components are
+active. \(\square\)
+
+If \(X\) is compact, (4) bounds the total degree uniformly. A finite
+balanced open of maximal degree then exists. Union with any other
+balanced open cannot add atoms, so its core contains every balanced
+core. Thus \(\mathcal C_\mu\) is the finite component decomposition of
+one maximal compact core. This recovers the compact-source formulation.
+
+\hypertarget{projection-groups-and-the-neighborhood-comparison}{%
+\section{4. Projection groups and the neighborhood
+comparison}\label{projection-groups-and-the-neighborhood-comparison}}
+
+For a compact \(C\subset X\), put \[
+P_A(C)=G(V(A|_C)),
+\tag{13}
+\] the Grothendieck group of the actual stabilized projection monoid. We
+do not replace it by all of \(K_0(A|_C)\) without justification. In the
+commutative untwisted case it is \(K^0(C)\). If \(A|_C\) has a full
+projection, a unital Morita corner justifies the usual \(K_0\)
+identification. A projectionless restriction can have nonzero abstract
+\(K_0\) and nevertheless have \(P_A(C)=0\).
+
+For \(s=[a]\) with finite constant output, Lemma 3.5 makes \(a|_K\) a
+positive field of constant finite rank on finitely many compact
+components. Its positive eigenvalues have a uniform gap from zero there.
+Hence its range projection is continuous over \(K\). On an active
+component \(C\), denote its class by \[
+p_{s,C}\in V(A|_C).
+\tag{14}
+\] This class is independent of the representative \(a\): restriction
+preserves Cuntz equivalence, and Cuntz equivalence of projections is
+Murray--von Neumann equivalence.
+
+\textbf{Lemma 4.1 (projection neighborhood).} Suppose positive source
+elements \(a,b\) have equivalent finite-rank range projections over a
+compact set \(K\) with finitely many connected components. In any
+prescribed neighborhood of \(K\), there exists a positive source element
+\(c\) supported in that neighborhood such that \[
+[c]\le[a],\ [b],
+\] and \(c|_K\) has their common projection class. Every projection over
+\(K\) also has a positive global lift supported in any prescribed
+neighborhood.
+
+\emph{Proof.} Choose disjoint neighborhoods of the finitely many
+components. Cut at uniform spectral gaps to extend the restricted range
+projections to high-eigenvalue spectral projections \(P_a,P_b\) of the
+same finite ranks on a common neighborhood \(N\). These are not asserted
+to be the full ranges away from \(K\); small additional eigenvalues may
+occur there.
+
+Lift the partial isometry over \(K\) through the quotient map of the
+stabilized source algebra. On \(N\), compress its lift to \(w=P_bvP_a\).
+After shrinking \(N\), \(w^*w\) is within \(1/2\) of \(P_a\). Polar
+normalization \[
+u=w(w^*w)^{-1/2}
+\] in the \(P_a\)-corner gives \(u^*u=P_a\). Its final projection equals
+\(P_b\), because they have identical finite fiber ranks. Choose a
+compactly supported central cutoff \(\chi\) in \(N\), equal to one near
+\(K\). Then \(c=\chi P_a\) extends by zero. The element \(a\) is bounded
+below by a fixed positive scalar on \(P_a\), so \(c\precsim a\);
+explicitly, use the bounded inverse square root on this high spectral
+subspace and the factor \(\chi^{1/2}\). Likewise \(\chi P_b\precsim b\),
+and \(u\) identifies it with \(c\).
+
+For the last assertion, positively lift a projection through the
+quotient map and multiply by a central cutoff equal to one on \(K\).
+Only a positive lift is needed; no global projection lift is claimed.
+Every construction takes place in the actual compact-operator bundle, so
+arbitrary twisting is preserved. \(\square\)
+
+\hypertarget{the-decorated-stages-and-their-exact-operations}{%
+\section{5. The decorated stages and their exact
+operations}\label{the-decorated-stages-and-their-exact-operations}}
+
+A decorated stage consists of a rank kernel \(\mu\) satisfying (4) and
+an arbitrary group homomorphism \[
+\lambda_{\mu,C}:P_A(C)\longrightarrow H_Y
+\quad\text{for every }C\in\mathcal C_\mu.
+\tag{15}
+\] Let \(\mathcal D(A,Y)\) denote these data.
+
+The associated map \(F_{\mu,\lambda}:S\to B_Y\) has rank \(R_\mu\).
+Nonconstant and infinite outputs have their unique rank class. If
+\(R_\mu(s)=n\) is a positive finite constant, set \[
+F_{\mu,\lambda}(s)
+=
+P_Y\!\left(n,\sum_{C\ {\rm active}}
+\lambda_{\mu,C}([p_{s,C}])\right).
+\tag{16}
+\] The sum is finite by Lemma 3.5. Rank zero gives zero.
+
+\textbf{Theorem 5.1 (stage classification).} Formula (16) gives a
+bijection between decorated stages and generalized surface-target maps
+whose rank kernels satisfy (4).
+
+\emph{Proof.} First check the map axioms. If \(s\le t\) and both output
+ranks are the same positive finite constant, restriction gives ordered
+finite projections on the finite active core. Their component ranks are
+ordered; equality of the weighted sums, with all component weights
+positive, forces equality of every component rank. Projection
+subequivalence at equal fiber ranks is equivalence, since the
+complementary projection has zero rank in every fiber. Hence the labels
+agree. All other target order comparisons are determined by rank.
+
+If a sum output has constant finite rank, both summand rank functions
+are finite constants, by lower semicontinuity and connectedness. Their
+active cores have finite union, their projection restrictions add, and
+(15) makes the labels additive. Otherwise addition is determined by
+rank.
+
+If \(s_i\uparrow s\) and \(R_\mu(s)=n<\infty\) is constant, the
+increasing open sets \(\{y:R_\mu(s_i)(y)\ge n\}\) cover compact \(Y\).
+Some stage therefore has output rank \(n\) everywhere. On the finite
+active core its projection is below that of \(s\), with the same
+weighted rank, so the two are equivalent. All subsequent labels
+stabilize exactly. Nonconstant and infinite rank limits determine their
+unique target elements. This proves preservation of increasing suprema.
+
+Conversely, suppose \(F\) has rank action \(R_\mu\). For
+\(p\in V(A|_C)\), choose a positive lift supported in an isolating
+neighborhood of \(C\). Its output is a finite bundle of rank
+\(n_{\mu,C}\operatorname{rank}p\). Define \(\lambda_{\mu,C}(p)\) to be
+its label. Lemma 4.1 gives a common Cuntz subelement for two equivalent
+choices, retaining the same core projection and output rank. Equal-rank
+target order makes their labels equal. Direct sums make this assignment
+additive, so it extends uniquely to (15).
+
+For any source element with constant finite output, compare its
+finite-core range projection with a positive lift supported in the union
+of the finitely many isolating neighborhoods. Lemma 4.1 again determines
+its label by the sum in (16). All other outputs were already determined
+by rank. \(\square\)
+
+No positivity restriction is imposed on a character in (15). Every class
+of \(H_Y\) is the determinant of a target bundle of every positive rank.
+Using the Grothendieck group accounts for cancellation of target labels
+without assuming cancellation of the source projection monoid.
+
+\hypertarget{common-component-order}{%
+\subsection{5.1. Common-component order}\label{common-component-order}}
+
+Suppose \(\mu\le\nu\) pointwise. Call \(C\) common when it is the
+identical compact connected subset in both balanced-component families
+and \[
+\mu_y|_C=\nu_y|_C\quad(y\in Y).
+\tag{17}
+\] Under kernel inclusion, equality of the two constant component
+degrees already implies this equality.
+
+\textbf{Theorem 5.2.} The exact stage order is \[
+F_{\mu,\lambda}\le F_{\nu,\gamma}
+\iff
+\mu\le\nu
+\ \text{and}\ 
+\lambda_{\mu,C}=\gamma_{\nu,C}
+\text{ on }P_A(C)\text{ for every common }C.
+\tag{18}
+\]
+
+\emph{Proof.} Necessity of kernel inclusion is Lemma 2.3. For a common
+component, intersect its two isolating neighborhoods and positively lift
+any projection there. Both outputs are bundles of the same rank, so
+their labels agree. This proves character equality.
+
+For sufficiency, only an equal positive finite output rank requires a
+label check. If \(f=r(s)\), nonnegative summands and \[
+\sum_x\mu_y(x)f(x)=\sum_x\nu_y(x)f(x)
+\] force equal multiplicities at every atom where \(f>0\). The two
+active supports are therefore the same finite compact core. Its
+connected components are identical on both sides, and each satisfies
+(17). The restricted source projections agree, so the character
+equalities prove equal labels. \(\square\)
+
+Combining Lemma 1.1 and Lemma 2.3 gives the complete auxiliary relation:
+\[
+F_{\mu,\lambda}\prec F_{\nu,\gamma}
+\iff
+\mu\triangleleft\nu
+\ \text{and the same common-component character equalities hold}.
+\tag{19}
+\] There is no further charge test involving arbitrary pairs of source
+elements.
+
+\hypertarget{addition-by-restrictions}{%
+\subsection{5.2. Addition by
+restrictions}\label{addition-by-restrictions}}
+
+Let \(\theta=\mu+\nu\) and let \(C\in\mathcal C_\theta\). An isolating
+finite balanced open for \(C\) has finite constant sum count; its
+\(\mu\) and \(\nu\) counts are individually constant. Their cores are
+finite unions of whole components of the original kernels, and their
+union is \(C\). Components from different summands may overlap and join
+into a connected new component.
+
+Thus only finitely many components of either summand occur inside \(C\),
+and the exact sum character is \[
+\lambda_{\theta,C}(p)=
+\sum_{\substack{D\in\mathcal C_\mu\\D\subset C}}
+\lambda_{\mu,D}(p|_D)
++
+\sum_{\substack{E\in\mathcal C_\nu\\E\subset C}}
+\lambda_{\nu,E}(p|_E).
+\tag{20}
+\] Restriction is defined because \(D,E\) are closed in \(C\); they need
+not be clopen in \(C\). To verify (20), lift a projection on \(C\)
+positively inside its isolating neighborhood and apply additivity of the
+two target bundle labels. Every projection has such a lift, so the
+formula is complete. An old component that ceases to occur in any
+balanced core of the sum contributes no label to any compact output.
+
+\hypertarget{the-full-internal-hom}{%
+\section{6. The full internal hom}\label{the-full-internal-hom}}
+
+Equip \(\mathcal D(A,Y)\) with order (18), addition (20), and auxiliary
+relation (19).
+
+\textbf{Theorem A.} There is a canonical Cu-isomorphism \[
+\boxed{
+[[\operatorname{Cu}(A),\operatorname{Cu}(C(Y))]]
+\cong \tau(\mathcal D(A,Y)).
+}
+\tag{21}
+\] In particular this is a computation of the entire internal hom,
+including noncompact path classes, for arbitrary-dimensional and
+arbitrarily twisted continuous-trace sources with locally compact
+second-countable spectrum.
+
+\emph{Proof.} Every path stage has a later auxiliary stage. Postcompose
+with \(\rho_Y\) and apply Lemma 2.2; its rank map has a unique locally
+controlled kernel. Theorem 5.1 supplies exactly the characters.
+Conversely every decorated stage is a generalized map, and (19) is
+exactly the auxiliary relation. Addition and order agree by Theorems
+5.1--5.2 and (20). Hence all abstract paths, their domination relation,
+and their equivalence relation are precisely the decorated paths.
+\(\square\)
+
+For clarity, put \(I_{\mathbb Q}=(0,1)\cap\mathbb Q\). A path is a
+family \(\mathbf d=(d_t)_{t\in I_{\mathbb Q}}\) with \(d_s\prec d_t\)
+for \(s<t\). Its comparisons are \[
+[\mathbf d]\le[\mathbf e]
+\iff
+\forall t\ \exists u:\ d_t\prec e_u,
+\tag{22}
+\] \[
+[\mathbf d]\ll[\mathbf e]
+\iff
+\exists u\ \forall t:\ d_t\prec e_u.
+\tag{23}
+\] The second formula is {[}APT1, Lemma 3.16{]}; its single later stage
+is required to dominate the entire earlier path. Addition is termwise
+using (20), mutual domination is equivalence, and increasing suprema are
+cofinal diagonal paths.
+
+\textbf{Corollary 6.1.} Compact internal-hom classes are precisely the
+decorated stages with vaguely continuous locally finite configuration
+kernel. Every family of characters (15) is permitted.
+
+\emph{Proof.} A stage is self-auxiliary exactly when
+\(\mu\triangleleft\mu\), since its own character equalities are
+automatic. For nonnegative \(\varphi\in C_c(X)\), lower open-count
+continuity makes \(y\mapsto\int\varphi\,d\mu_y\) lower semicontinuous.
+The local graph condition and the uniform compact-set bound give the
+reverse upper bound along convergent parameters by extracting a limit of
+the configurations on \(\operatorname{supp}\varphi\). Hence the kernel
+is vaguely continuous.
+
+Conversely, vague continuity and \(\sigma_i\le\mu_{y_i}\), supported in
+one compact set, imply \(\sigma\le\mu_y\) by testing every nonnegative
+compactly supported function. Compactness of \(Y\) also gives (4), by
+testing a function at least one on a prescribed compact set. Thus vague
+continuity gives self-auxiliarity. Constant self-auxiliary paths
+represent compact elements, and every compact element corresponds to an
+actual Cu-morphism by {[}APT1, Proposition 5.12{]}. Its kernel is
+self-auxiliary, so it occurs here. \(\square\)
+
+For a vaguely continuous integer kernel the support relation is closed
+and therefore proper over \(X\), since \(Y\) is compact. Closed support
+alone is insufficient: it would not prevent multiplicities from
+increasing in nearby fibers.
+
+If \(X\) is compact, vague continuity makes the finite total degree a
+continuous integer function on connected \(Y\), hence a constant \(N\).
+Compact classes are then continuous configurations
+\(Y\to\operatorname{Sym}^N(X)\), decorated by projection-group
+characters on the finitely many connected components of their total
+support. The compact-source theorem is thus a direct special case, not a
+different construction.
+
+\hypertarget{the-full-category-of-connected-closed-surfaces}{%
+\section{7. The full category of connected closed
+surfaces}\label{the-full-category-of-connected-closed-surfaces}}
+
+Now let \(X\) also be a connected closed surface and write
+\(S_X=\operatorname{Cu}(C(X))\), \(H_X=H^2(X;\mathbb Z)\). Every proper
+compact connected \(C\subset X\) has only trivial finite-rank complex
+bundles. One way to see this is to extend its projection to a
+neighborhood contained in a punctured surface, using Lemma 4.1's
+spectral-extension argument. A proper open subset of a compact surface
+is homotopy equivalent to a one-dimensional space, so the extended
+bundle is trivial {[}Rob, Lemma 3.2{]}. Thus \[
+P_{C(X)}(C)=\mathbb Z\quad(C\subsetneq X\text{ compact connected}),
+\qquad
+K^0(X)=\mathbb Z\oplus H_X.
+\tag{24}
+\]
+
+A finite-stage kernel has a finite maximal balanced core. Give each of
+its components \(C\) a label \(k_C\in H_Y\). If the entire core is
+\(X\), it has only one component, the kernel has constant positive
+degree, and its character has the form \[
+(r,c)\longmapsto rK+D(c),
+\qquad
+D\in\operatorname{Hom}(H_X,H_Y).
+\tag{25}
+\] If the core is proper, every component character is determined by its
+rank label; set \(D=0\).
+
+\textbf{Theorem B.} The finite stages for \([[S_X,S_Y]]\) are exactly \[
+(\mu,\mathbf k,D),
+\qquad
+D=0\ \text{unless }\mu
+\text{ has constant positive degree and total support }X.
+\tag{26}
+\] Their order and auxiliary relation are the common-component tests
+(18)--(19), interpreted through (24)--(25). Addition is the finite
+restriction rule (20), and the entire internal hom is their rapid
+completion.
+
+In explicit source-bundle coordinates, if the total degree is the
+positive constant \(N\), \[
+F(P_X(r,c))=P_Y(Nr,rK+D(c)),
+\qquad K=\sum_Ck_C.
+\tag{27}
+\] If total degree varies, the output of a source bundle is its
+nonconstant rank class and ignores \(c\). For non-bundle source classes,
+use the rank kernel and the component formula (16).
+
+\emph{Proof.} This is Theorem A and the projection-group calculation
+(24). The proper-core rule can also be seen directly: if the total
+support \(C_\mu\) is proper, choose nonempty open
+\(V\subset X\setminus C_\mu\). The nonconstant rank class \(r+1_V\) lies
+above every bundle \(P_X(r,c)\), while its output has the same finite
+rank as that bundle's output. Equal-rank target order forces the extra
+term \(D(c)\) to be zero. Conversely, full support makes a non-bundle
+source rank incapable of having finite constant output, by Lemma 3.5 and
+connectedness of \(X\). Therefore no mixed comparison restricts \(D\) in
+that case. \(\square\)
+
+For orientable \(X\), \(H_X\cong\mathbb Z\). For nonorientable \(X\),
+\(H_X\cong\mathbb Z/2\). All the preceding proofs use group equality and
+addition, with no division or torsion-freeness assumption. In particular
+they include nonorientable surfaces.
+
+A convenient equivalent comparison description is to compare the
+decorated rank-source stages and then require equality of \(D,E\)
+whenever both kernel degrees are the same positive constant. Pointwise
+kernel inclusion and equal degree then force identical kernels. If the
+common support is proper, both transports are already zero; if it is all
+of \(X\), the common-component test is precisely equality of the two
+maps (25).
+
+\hypertarget{composition}{%
+\subsection{7.1. Composition}\label{composition}}
+
+Let \(F:S_X\to S_Y\) and \(G:S_Y\to S_Z\) be finite stages, with kernels
+\(\mu,\nu\), component labels, and cohomology transports \(D,E\). The
+composite rank kernel is \[
+(\mu\star\nu)_z
+=\sum_{y\in\operatorname{supp}\nu_z}\nu_z(y)\mu_y.
+\tag{28}
+\] It is finite and lower-count-continuous. Indeed, for an open
+\(U\subset X\), its count is the application of the lower-count kernel
+\(\nu\) to the lower semicontinuous integer function
+\(y\mapsto\mu_y(U)\), which can be expanded in open levels.
+
+The transport of the composite is \[
+E\circ D.
+\tag{29}
+\] If either transport is zero, the source label is lost at that stage.
+If both are nonzero, both kernels have constant degree and full support,
+and their convolution again has full support: every nonempty source open
+is hit by \(\mu_y\) on a nonempty open subset of \(Y\), which is hit
+somewhere by the full-support kernel \(\nu\). Thus (29) meets the
+admissibility rule in (26).
+
+Component labels are computed on balanced opens. Suppose \(U\subset X\)
+is balanced for \(\mu\star\nu\), and write \(f_U(y)=\mu_y(U)\). If
+\(f_U=n>0\) is constant, its intermediate output is \[
+P_Y(n,c_\mu(U)),\qquad
+c_\mu(U)=\sum_{C\subset U}k_C.
+\] A positive finite constant final output then forces \(G\) to have
+constant degree. With total unit label \(L\in H_Z\), the final label is
+\[
+nL+E(c_\mu(U)).
+\tag{30}
+\] If \(f_U\) is nonconstant, its intermediate output is the
+corresponding non-bundle rank class. For a finite constant final output
+its values on the balanced components \(D_j\) of \(\nu\) are finite
+constants \(m_j\), and its final label is \[
+\sum_jm_jl_j.
+\tag{31}
+\] Zero outputs give zero. These formulas determine each new component
+label. They also determine the unit label when the new core is all of
+\(X\); (29) supplies the remaining transport.
+
+For compact nonzero stages of degrees \(N,M\), total labels \(K,L\), and
+transports \(D,E\), the total composite data are particularly simple: \[
+(NM,\ NL+E(K),\ E\circ D).
+\tag{32}
+\] One must still retain the individual component labels when the total
+support is disconnected.
+
+Composition of arbitrary internal-hom classes is obtained by composing
+their rapid stages along the same parameter {[}APT2, Proposition
+3.18{]}. Formulas (28)--(31), followed by the path relations (22)--(23),
+therefore compute the full category product. They do not describe merely
+its effect on endpoints.
+
+\hypertarget{when-source-bundle-data-factor-through-rank}{%
+\subsection{7.2. When source bundle data factor through
+rank}\label{when-source-bundle-data-factor-through-rank}}
+
+If \(\operatorname{Hom}(H_X,H_Y)=0\), every transport in (26) vanishes.
+The entire stage model, including its exact order and auxiliary
+relation, then depends on the source only through \(T_X\). Hence
+precomposition by rank gives \[
+[[T_X,S_Y]]\cong[[S_X,S_Y]].
+\tag{33}
+\] For example, this holds for nonorientable \(X\) and orientable \(Y\),
+because \(\operatorname{Hom}(\mathbb Z/2,\mathbb Z)=0\). In the reverse
+orientation type, the additional transport group is \(\mathbb Z/2\). The
+target in (33) still retains its bundle information.
+
+\hypertarget{bivariant-equivalences-are-compact}{%
+\section{8. Bivariant equivalences are
+compact}\label{bivariant-equivalences-are-compact}}
+
+The following general fact is useful beyond the present setting.
+
+\textbf{Lemma 8.1.} A two-sided invertible element of an abstract Cu
+internal hom is compact. More generally, if \[
+y\circ x=\operatorname{id}_S,\qquad
+x\circ y\le\operatorname{id}_T,
+\] then both \(x\in[[S,T]]\) and \(y\in[[T,S]]\) are compact.
+
+\emph{Proof.} Choose rapid sequences \(x_n\uparrow x\),
+\(y_n\uparrow y\). Composition is a Cu-bimorphism, and the identity is a
+compact internal-hom element. Therefore \[
+\operatorname{id}_S\le y_n\circ x_n
+\] for some \(n\). Monotonicity gives \[
+x\le x\circ y_n\circ x_n
+\le x\circ y\circ x_n
+\le x_n,
+\] and \[
+y\le y_n\circ x_n\circ y
+\le y_n\circ x\circ y
+\le y_n.
+\] Since \(x_n\le x\), \(y_n\le y\), equality holds. The rapid sequences
+have \(x_n\ll x\) and \(y_n\ll y\), so both elements are compact.
+\(\square\)
+
+For closed surfaces, inverse compact maps have inverse finite integer
+kernels. If \(\mu,\nu\) are inverse kernels, their convolutions are
+Dirac kernels. At every point each configuration in either kernel is
+nonempty, since otherwise one identity convolution would vanish.
+Positivity and integrality of the multiplicities now force each
+configuration to consist of exactly one atom of multiplicity one. The
+two atoms define inverse maps, and configuration continuity makes these
+maps inverse homeomorphisms.
+
+\textbf{Theorem C.} Every bivariant equivalence from \(S_X\) to \(S_Y\)
+is uniquely a triple \[
+(h,K,D),
+\qquad
+h:Y\overset{\cong}{\longrightarrow}X,\quad
+K\in H_Y,\quad
+D:H_X\overset{\cong}{\longrightarrow}H_Y.
+\tag{34}
+\] It acts on rank functions by pullback along \(h\), and on bundles by
+\[
+P_X(r,c)\longmapsto P_Y(r,rK+D(c)).
+\] For a second triple \((g,L,E)\), composition is \[
+(h,K,D)\ \text{followed by}\ (g,L,E)
+=
+(h\circ g,\ L+E(K),\ E\circ D),
+\tag{35}
+\] and the inverse is \[
+(h^{-1},-D^{-1}(K),D^{-1}).
+\]
+
+\emph{Proof.} Lemma 8.1 reduces the question to compact maps. The
+inverse-kernel argument gives the homeomorphism. Formula (32) then
+forces \(D\) to be an isomorphism and gives the displayed inverse and
+composition. Conversely those formulas verify that every triple (34) is
+invertible. \(\square\)
+
+For \(X=Y=S^2\), write \(K=k\in\mathbb Z\) and \(D(c)=dc\). The
+equivalences have \(d=\pm1\), independently of the orientation of \(h\),
+and \[
+(h,k,d)\ \text{followed by}\ (g,l,e)
+=(h\circ g,l+ek,ed).
+\] Thus the Cu-automorphism group has the evident coordinates \[
+\operatorname{Homeo}(S^2)^{\mathrm{op}}\times
+(\mathbb Z\rtimes\{\pm1\}).
+\] The opposite records the contravariance of pullback. The displayed
+composition convention fixes the group law without an orientation
+ambiguity.
+
+\hypertarget{degree-one-realization-and-chern-reversal}{%
+\section{9. Degree-one realization and Chern
+reversal}\label{degree-one-realization-and-chern-reversal}}
+
+A compact degree-one kernel from a closed source surface \(X\) to a
+closed target surface \(Y\) is \[
+\mu_y=\delta_{h(y)}
+\] for a continuous map \(h:Y\to X\). Its support is connected, so it
+has one unit label \(K\in H_Y\). It permits an independent transport
+\(D:H_X\to H_Y\) exactly when \(h\) is onto; otherwise \(D=0\).
+
+\textbf{Theorem D.} This compact class is induced by a *-homomorphism
+\(C(X)\to C(Y)\otimes\mathcal K\) if and only if \[
+D=h^*:H_X\longrightarrow H_Y.
+\tag{36}
+\] The same condition is necessary and sufficient for realization by a
+completely positive contractive order-zero map.
+
+\emph{Proof.} A rank-one homomorphism has a rank-one unit projection
+\(p_K\), and its range lies in the line-bundle corner. The endomorphism
+algebra of that line bundle is canonically \(C(Y)\). Therefore the
+homomorphism has the form \[
+f\longmapsto f(h(y))p_K(y).
+\tag{37}
+\] On a rank-\(r\) source bundle \(V\), it induces \(h^*V\otimes L_K\),
+whose determinant is \[
+\det(h^*V\otimes L_K)
+=h^*(\det V)\otimes L_K^{\otimes r}.
+\] Its label is \(h^*c_1(V)+rK\), giving necessity of (36). Conversely,
+(37) realizes every permitted class satisfying (36). If \(h\) is not
+onto, it factors through a punctured source surface, whose finite
+bundles are trivial; hence \(h^*=0\), as required by the model.
+
+For an order-zero realization \(\varphi\), its positive value
+\(\varphi(1)\) has rank one at every point. The unique positive
+eigenvalue is continuous and has a positive minimum on compact \(Y\).
+Divide by it inside the rank-one support corner. The order-zero
+structure theorem {[}WZ, Theorem 2.3{]} gives an actual homomorphism
+there; equivalently, pointwise a nonzero scalar positive order-zero map
+on \(C(X)\) is a multiple of a character. All sufficiently small
+order-zero cutoffs have this same supporting homomorphism and line
+bundle. Their abstract bivariant class is therefore the compact class of
+that homomorphism {[}APT1, Section 6{]}. This proves the same necessity.
+A homomorphism supplies sufficiency. \(\square\)
+
+For \(S^2\), (36) says \(d=\deg h\). In particular \[
+F_{\operatorname{id},0,-1}:
+P_{S^2}(r,c)\longmapsto P_{S^2}(r,-c)
+\tag{38}
+\] fixes every non-bundle rank class and reverses all Chern numbers.
+Theorem C makes it a compact bivariant equivalence and an actual
+Cu-automorphism. Theorem D shows that it has neither a homomorphism nor
+an order-zero realization, because the identity kernel forces
+\(h=\operatorname{id}\), whose degree is \(1\).
+
+The same obstruction persists for a stabilized source. Restricting a
+hypothetical stable order-zero realization to the constant rank-one
+source corner would give the excluded realization of (38). The compact
+rank retraction \(\iota_{S^2}\rho_{S^2}\), with identity kernel and
+transport \(d=0\), is another explicit nonrealizable compact class,
+though it is not invertible.
+
+These examples show concretely what the abstract internal hom retains
+beyond geometric pullback: its bundle transport can be chosen
+independently when the kernel has full support. The general theorem does
+not assert realization of all other compact kernels.
+
+\hypertarget{endpoint-maps-and-the-finite-spectrum-dichotomy}{%
+\section{10. Endpoint maps and the finite-spectrum
+dichotomy}\label{endpoint-maps-and-the-finite-spectrum-dichotomy}}
+
+The endpoint of a rapid path is the generalized map \[
+\operatorname{ev}([\mathbf F])(s)=\sup_tF_t(s).
+\] The path comparisons in (22)--(23) generally retain more information
+than this endpoint.
+
+\textbf{Theorem E.} For a nonempty connected closed surface \(Y\) and a
+separable stable continuous-trace source \(A\) with spectrum \(X\), the
+endpoint map \[
+[[\operatorname{Cu}(A),B_Y]]
+\longrightarrow \operatorname{Hom}_{\mathrm{gen}}(\operatorname{Cu}(A),B_Y)
+\] is injective if and only if \(X\) is finite.
+
+\emph{Proof.} If \(X\) has \(m\) points,
+\(\operatorname{Cu}(A)\cong\overline{\mathbb N}^{\,m}\). A generalized
+map from one copy of \(\overline{\mathbb N}\) is determined by the image
+of \(1\), and its auxiliary relation is exactly compact containment of
+that image. The rapid completion is therefore \(B_Y\), and for \(m\)
+summands it is \(B_Y^m\). The endpoint records those \(m\) images, so it
+is injective. This includes \(m=0\).
+
+Suppose first that \(X\) has an infinite compact subset. Choose distinct
+\(x_n\to x\), with \(x\notin\{x_n\}\), and let \[
+m_N=\sum_{n=1}^N\delta_{x_n},\qquad
+m'_N=m_N+\delta_x.
+\] Regard them as kernels constant in \(y\), with every character zero.
+Their stages are compact, so any nondecreasing integer \(N(t)\to\infty\)
+gives rapid paths. They satisfy \([\mathbf m]<[\mathbf m']\): the
+forward domination is immediate, while every stage of the second path
+contains \(x\), which no stage of the first path contains. Lemma 2.3
+rules out reverse domination.
+
+Their endpoints agree on every source element. If \(r_x(s)=0\), the
+extra atom contributes zero. If \(r_x(s)>0\), lower semicontinuity makes
+\(r_{x_n}(s)\ge1\) eventually, so the original count is already
+infinite. All finite outputs have trivial bundle label, and all infinite
+outputs are the same infinite class. Thus this is endpoint equality in
+the actual surface target.
+
+If \(X\) is noncompact, an alternative construction applies whether or
+not it has accumulation points. Choose a compact exhaustion
+\(K_n\subset\operatorname{int}K_{n+1}\), with
+\(X=\bigcup_n\operatorname{int}K_n\), and choose distinct
+\(x_n\notin K_n\). Their cycle \[
+m=\sum_{n\ge1}\delta_{x_n}
+\] is locally finite. The constant kernel \(m\), with zero characters,
+is vaguely continuous and represents a compact class by Corollary 6.1.
+Its finite-prefix path has the same endpoint, by monotone convergence,
+but is strictly smaller: no finite prefix contains the infinite
+configuration. Every infinite \(X\) is either noncompact or contains an
+infinite compact subset, so these cases cover all possibilities.
+\(\square\)
+
+The noncompact example is particularly sharp: a compact internal-hom
+element and a noncompact one can induce exactly the same generalized map
+on the source. Endpoint data therefore cannot replace the rapid
+completion even when the kernels and bundle characters of each stage are
+explicit.
+
+\hypertarget{scope-and-logical-dependencies}{%
+\section{11. Scope and logical
+dependencies}\label{scope-and-logical-dependencies}}
+
+Theorem A computes the full internal hom for every separable stable
+continuous-trace source with locally compact second-countable spectrum
+and every connected closed surface target. The target is the actual
+Cuntz semigroup of the surface, including its projection-bundle
+information. The source need not have bounded dimension, compact
+spectrum, a torsion Dixmier--Douady class, or a full projection. The use
+of \(G(V(A|_C))\) is deliberate and prevents an unjustified substitution
+of abstract \(K_0\) for projection data.
+
+Theorem B and formulas (28)--(35) compute the full bivariant category on
+connected closed surfaces, including its composition and equivalences.
+Theorem D gives an exact degree-one realization criterion and explicit
+failures of order-zero realization. Theorem E establishes precisely when
+endpoints lose path information.
+
+The external inputs are the functional/trace correspondence, Robert's
+compact-surface Cu theorem, and the abstract internal-hom and
+composition framework. Scalar atomic normalization, local kernel bounds,
+the limiting-configuration auxiliary test, every balanced-component
+lemma, the twisted projection-neighborhood argument, the character
+classification, and the ensuing category calculations are proved in this
+manuscript. No uncomputed bundle-embedding relation occurs in the stage
+comparisons.
+
+These theorems address a broad class of the geometric questions
+motivating abstract bivariant Cuntz semigroups. They do not constitute a
+computation for arbitrary source and target C*-algebras, and they do not
+replace the separate higher-dimensional positive-field or
+higher-coherence obstruction problems.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+{[}APT1{]} R. Antoine, F. Perera, and H. Thiel, \emph{Abstract bivariant
+Cuntz semigroups}. The rapid completion, Lemma 3.16, Proposition 5.12,
+and the order-zero construction in Section 6 are used.
+https://arxiv.org/pdf/1702.01588
+
+{[}APT2{]} R. Antoine, F. Perera, and H. Thiel, \emph{Abstract bivariant
+Cuntz semigroups II}. The canonical composition and its path description
+are used, especially Propositions 3.17--3.18.
+https://arxiv.org/pdf/1811.08689
+
+{[}ERS{]} G. A. Elliott, L. Robert, and L. Santiago, \emph{The cone of lower semicontinuous traces on a \(C^*\)-algebra}.
+Proposition 4.2 and Remarks 4.3 and 4.5 identify functionals with
+traces in the exact case; Theorem 4.4 gives the homeomorphism of cones.
+https://arxiv.org/pdf/0805.3122
+
+{[}Rob{]} L. Robert, \emph{The Cuntz semigroup of some spaces of
+dimension at most two}. Theorem 1.2 gives the compact-surface model;
+Lemma 3.2 records the required topology of proper surface subsets.
+https://arxiv.org/pdf/0711.4396
+
+{[}WZ{]} W. Winter and J. Zacharias, \emph{Completely positive maps of
+order zero}, Münster Journal of Mathematics 2 (2009), 311--324. The
+supporting-homomorphism theorem is Theorem 2.3.
+https://arxiv.org/pdf/0903.3290
+
+
+\section*{Related results}
+The \href{../low-dimensional-bivariant-realization/main.pdf}{low-dimensional realization theorem}, the \href{../spatial-endpoint-fibres/main.pdf}{analysis of spatial endpoint fibres}, and the \href{../marked-range-modules/main.pdf}{classification of marked range modules} give extensions with different input data and realization requirements.
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

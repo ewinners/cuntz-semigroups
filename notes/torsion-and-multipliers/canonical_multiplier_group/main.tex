@@ -1,0 +1,1527 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The abstract multiplier K0 group of a nonregular Villadsen algebra},pdfsubject={Thin Cuntz classes, a complete group metric, and maximal divisible torsion}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\tb}{\mathrm{tb}}
+\newcommand{\alg}{\mathrm{alg}}
+\newcommand{\cont}{\mathfrak c}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\rc}{\operatorname{rc}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.15em}
+\title{The abstract multiplier $K_0$ group\\of a nonregular Villadsen algebra\\
+\large Thin Cuntz classes, completeness, and maximal divisible torsion}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+Let $A$ be a simple, infinite-dimensional, non-$\mathcal Z$-stable
+Villadsen algebra of the first type with a finite CW seed.  For every
+nonzero soft thin Cuntz class $w$, represented by a Hilbert module $W$,
+we compute the underlying abelian group of the multiplier algebra of
+$\K_A(W)$:
+\[
+ K_0\bigl(\M(\K_A(W))\bigr)
+ \cong \Q^{(\cont)}\oplus(\Q/\Z)^{(\cont)},
+ \qquad \cont=2^{\aleph_0}.
+\]
+The isomorphism is an abstract group isomorphism; it does not identify
+the positive cone or the multiplier unit.  The argument first identifies
+multiplier projection classes with all thin Cuntz classes.  Their soft
+Grothendieck group has a complete, separated scalar gauge metric.
+Exact soft divisibility makes this group divisible, while noncanonical
+prime roots in arbitrarily small scalar corners make every prime rank
+equal to the continuum.  The continuous affine trace data split off
+isometrically; the trace kernel has the same abstract group and its
+metric diameter is exactly the radius of comparison of $A$.
+Both groups, as topological spaces, are homeomorphic to separable
+infinite-dimensional Hilbert space; the homeomorphisms are not
+asserted to preserve their group laws or metrics.
+The stable scalar gauge is the supremum norm of the affine trace
+function.  Every continuous character factors through this function,
+and the trace kernel has no nontrivial continuous characters,
+including when the comparison radius is infinite. Weighted gauges associated
+with every strictly positive continuous affine trace profile have diameter
+equal to the corresponding weighted comparison radius; the Elliott--Niu
+comparison-radius function evaluates these diameters. For the uniform cube
+systems the value is exactly the scalar radius divided by the minimum of
+the profile. An appendix gives an exact one-sided root-lifting formula
+and records its symmetric refinement in a companion paper.
+For the cube systems we also obtain simple,
+nuclear, stably finite continuous-scale algebras $C$ without a projection
+approximate identity although $M_p(C)$ has one.  The proof uses the
+exact-root and nonuniqueness results of the companion papers, with
+their hypotheses stated explicitly.
+\end{abstract}
+
+
+
+\section{Setting and the main result}
+
+Throughout, $A$ is a simple, infinite-dimensional, unital Villadsen
+algebra of the first type with a finite CW seed $X$.  Thus it has a
+standard decomposition
+\[
+ A=\varinjlim M_{r_i}(C(X^{n_i})),
+\]
+whose eigenvalue maps are whole coordinate projections or point
+evaluations.  Repetitions and unused coordinate factors are allowed.
+We assume $A$ is not $\mathcal Z$-stable.  The algebra is separable,
+nuclear, stably finite and of stable rank one. For connected finite CW
+seeds, the diagonal stable-rank theorem is due to
+Elliott--Ho--Toms \hyperref[ref:EHT]{[EHT]}. The lemma
+\emph{Stable rank under the scalar-point hypothesis} in the companion
+dimension paper \hyperref[ref:D]{[D]} supplies the required assertion
+also for disconnected finite CW seeds, using simplicity and growing
+matrix multiplicity. The first-type terminology and nonregularity
+criterion are those of Toms--Winter \hyperref[ref:TW]{[TW]}.
+
+Put $S=\Cu(A)$ and $u=[1_A]$.  A class $x$ has \emph{thin boundary}
+if $x\ll x+z$ for every nonzero $z\in S$.  Write $S_{\tb}$ for all
+thin classes, including zero and compact classes, and put
+\[
+ M=\{0\}\cup\{x\in S:x\text{ is nonzero, soft and thin}\},
+ \qquad H=G(M).
+\]
+The group $G(M)$ is the Grothendieck group.  Thin cancellation makes
+$M\to H$ injective.  Its image is the positive cone of the ordered
+group used below.  We distinguish its algebraic order $\leq_{\alg}$
+from the ambient order of $S$.
+
+At every stage a constant projection determines a scalar compact
+class $qu$, with $q$ in the dense subgroup
+\[
+ G=\bigcup_i r_i^{-1}\Z\subseteq\Q.
+\]
+The canonical scalar soft classes are
+\[
+ \beta_t=\sup\{qu:q\in G,\ 0\leq q<t\},\qquad 0<t<\infty.
+\]
+They are nonzero soft thin classes, and
+$\beta_s+\beta_t=\beta_{s+t}$.  Every nonzero class in $S$ dominates
+a nonzero scalar compact class.  This follows from the scalar-point
+property: a nonzero finite-stage positive element eventually has a
+nonzero point-evaluation block.  Simplicity gives this property for
+the standard first-type systems considered here, as verified in
+\hyperref[ref:J]{[J]}.
+
+The following are the two precise companion inputs.  The analytic
+refinement theorem gives $\dim S_{\soft}=0$; combined with the
+Thiel--Vilalta interval model and the Ortus--Pardo theorem, every
+soft class has an exact positive integer root
+\hyperref[ref:D]{[D]}, \hyperref[ref:E]{[E]}.
+The annular construction in \hyperref[ref:J]{[J]}, with the
+integer-$p$ adaptation proved in Proposition~\ref{prop:p-roots}
+below, gives for every integer $p\geq2$ a soft thin class $a_p$ with
+\begin{equation}\hypertarget{eq:root-input}{}\label{eq:root-input}
+ pa_p=\beta_1,\qquad a_p\not\leq\beta_{1/p}.
+\end{equation}
+It also applies to every nonzero scalar projection corner of $A$.
+Section~\ref{sec:small} explains the corner normalization explicitly.
+The argument below does not infer exact roots from almost-divisibility
+inequalities.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let $w\in S$ be nonzero, soft and thin, let $W$ be a countably
+generated Hilbert $A$-module with class $w$, and set $B=\K_A(W)$.
+There is a natural ordered-group isomorphism
+\[
+ K_0(\M(B))\cong H,
+\]
+taking the multiplier unit to $[w]_H$.  The group $H$ is divisible
+and carries a complete separable translation-invariant metric
+defined by its scalar line and algebraic cone.  As an abstract abelian group,
+\begin{equation}\hypertarget{eq:group}{}\label{eq:group}
+ H\cong\Q^{(\cont)}\oplus
+       \bigoplus_{p\text{ prime}}\Z(p^\infty)^{(\cont)}
+  \cong\Q^{(\cont)}\oplus(\Q/\Z)^{(\cont)}.
+\end{equation}
+Here $\Z(p^\infty)=\Z[1/p]/\Z$, and parentheses indicate direct
+sums, not direct products.
+\end{theorem}
+
+The ordered group and its scale are not asserted to be independent
+of $A$.  Only the underlying group in \eqref{eq:group} is computed
+by a uniform formula.  In particular, this result is not a full
+calculation of $\Cu(A)$.
+
+\section{Multiplier projections and thin classes}
+
+We use the following established simple stable-rank-one Cu facts.
+There is an additive, order-preserving, supremum-preserving largest-soft
+map $\sigma:S\to S_{\soft}$, and the inclusion of the soft part is
+a Cu morphism.  Thinness is preserved by addition and passes to
+summands.  Soft thin elements cancel.  A thin $x$ with $x\ll y$
+and soft $y$ has a complement in $y$.  These are
+\hyperref[ref:TV]{[TV]}, Proposition~3.16, Lemmas~6.8--6.10,
+Proposition~6.13 and Theorem~6.16.
+
+\begin{proposition}\hypertarget{prop:projection}{}\label{prop:projection}
+For any nonzero soft thin $w$ as above, taking range modules gives
+a monoid isomorphism
+\[
+ V(\M(B))\cong S_{\tb}.
+\]
+When an order is attached to this statement it is the algebraic
+monoid order, rather than unrestricted ambient Cu order.
+\end{proposition}
+
+\begin{proof}
+A projection $P\in M_N(\M(B))$ has orthogonally complemented range
+$X\subseteq W^N$.  If $Y$ is the complementary range, then
+$[X]+[Y]=Nw$.  The right side is thin, so $[X]$ is thin.
+
+Conversely, let $x\ne0$ be thin.  It is way below the largest element
+of $S$: choose any nonzero $z$ and use $x\ll x+z\leq\infty u$.
+Simplicity gives $\sup_N Nw=\infty u$, so $x\leq Nw$ for some
+$N$.  Thinness now gives
+\[
+ x\ll x+w\leq(N+1)w.
+\]
+Thin complementability supplies $y$ with $x+y=(N+1)w$.
+Stable rank one turns this equality into an actual Hilbert-module
+isomorphism $X\oplus Y\cong W^{N+1}$ by
+Coward--Elliott--Ivanescu \hyperref[ref:CEI]{[CEI]}.
+The range projection of $X$ belongs to $M_{N+1}(\M(B))$.
+
+If two multiplier projections have equal Cu range classes, their
+range modules are isomorphic by the same stable-rank-one theorem.
+Extending the module unitary by zero between the complemented ranges
+gives a partial isometry in a finite matrix amplification of
+$\M(B)$.  Thus the projections are Murray--von Neumann equivalent.
+Direct sums prove the monoid assertion.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:softification}{}\label{prop:softification}
+Softification induces an ordered-group isomorphism
+$G(S_{\tb})\cong G(M)$, and therefore the first isomorphism of
+Theorem~\ref{thm:main}.
+\end{proposition}
+
+\begin{proof}
+If $e$ is compact and $v\in M\setminus\{0\}$, the sum $e+v$ is
+soft.  Additivity of $\sigma$ gives
+\begin{equation}\hypertarget{eq:compact-soft}{}\label{eq:compact-soft}
+ e+v=\sigma(e+v)=\sigma(e)+v.
+\end{equation}
+The left side is thin, so $\sigma(e)$ is thin by the summand
+property.  Hence $\sigma$ maps $S_{\tb}$ into $M$ and is the
+identity on $M$.  Inclusion and softification induce inverse group
+maps: \eqref{eq:compact-soft} identifies every compact generator
+with its soft predecessor in $G(S_{\tb})$.  Positivity is preserved
+in both directions, since every member of $M$ occurs as a multiplier
+projection range by Proposition~\ref{prop:projection}.  The unit
+range is $W$, as asserted.
+\end{proof}
+
+No projection approximate identity for $B$ was assumed in these
+arguments.  When $w$ is represented by a full hereditary algebra,
+the thin-scale criterion identifies its thin boundary with continuous
+scale; a proof in the present conventions is given in
+\hyperref[ref:R]{[R]}, Proposition~3.2.
+
+\section{A complete scalar gauge metric}
+
+Extend the scalar family to an additive embedding
+$b:\R\to H$ by $b(t)=[\beta_t]_H$ for $t>0$, $b(0)=0$, and
+$b(-t)=-b(t)$.  A normalized trace proves injectivity.  Write
+\begin{equation}\hypertarget{eq:gauge}{}\label{eq:gauge}
+ \ell(h)=\inf\{r>0:b(r)+h\in M,\ b(r)-h\in M\},
+ \qquad d(h,k)=\ell(h-k).
+\end{equation}
+We identify $M$ with its image in $H$.  This is a group metric;
+no real-vector homogeneity is claimed.  It differs from the usual
+Archimedean order-unit seminorm, which tests inequalities after
+multiplying the group element and therefore annihilates torsion.
+
+\begin{lemma}\hypertarget{lem:comparison}{}\label{lem:comparison}
+If $x,y\in M$ and $x\leq y$ in $S$, then, for every $\varepsilon>0$,
+\[
+ [x]_H\leq_{\alg}[y]_H+b(\varepsilon).
+\]
+\end{lemma}
+
+\begin{proof}
+The zero cases are immediate.  Otherwise thinness gives
+$x\ll x+\beta_\varepsilon\leq y+\beta_\varepsilon$.
+Complementability in the soft target supplies the algebraic
+inequality.  Softify the complement if necessary; additivity of
+$\sigma$ preserves the equality and thinness passes to its summand.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:metric}{}\label{prop:metric}
+The function $d$ in \eqref{eq:gauge} is a finite, translation-invariant
+metric on $H$, and $(H,d)$ is complete.
+\end{proposition}
+
+\begin{proof}
+Every thin $x$ is algebraically below some $\beta_N$.  Indeed,
+simple cofinality first gives $x\leq\beta_N$ for some integer $N$,
+and $x\ll x+\beta_1\leq\beta_{N+1}$ gives a thin complement.
+Since every $h\in H$ is a difference of two thin classes, the set
+in \eqref{eq:gauge} is nonempty.  Symmetry and the triangle
+inequality follow from additivity of $b$ and of the cone $M$.
+
+We prove separation carefully.  Write $h=[x]_H-[y]_H$ with $x,y$
+soft and thin, adding a common $\beta_1$ if needed to make both
+nonzero.  If $\ell(h)=0$, then for every $\varepsilon>0$,
+\[
+ x\leq y+\beta_\varepsilon,\qquad
+ y\leq x+\beta_\varepsilon
+\]
+in the ambient Cu order.  For $x'\ll x$, softness and scalar
+coinitiality give a nonzero scalar compact $qu$ with $x'+qu\leq x$.
+Choose $0<\varepsilon<q$.  Then
+\[
+ x'+qu\leq x\leq y+\beta_\varepsilon\leq y+qu.
+\]
+Cancellation of the compact summand gives $x'\leq y$.  Taking
+suprema gives $x\leq y$, and symmetry gives equality.  Thus $h=0$.
+
+For completeness it suffices to handle a subsequence of a Cauchy
+sequence.  Choose $(h_n)$ and positive numbers $\delta_n$ such that
+\[
+ \sum_n\delta_n<\infty,\qquad
+ -b(\delta_n)\leq_{\alg}h_{n+1}-h_n
+                  \leq_{\alg}b(\delta_n).
+\]
+Choose $K>0$ so that $h_1+b(K)$ is a nonzero member of $M$, and set
+\[
+ r_n=K+\sum_{j<n}\delta_j,\qquad
+ \tau_n=\sum_{j\geq n}\delta_j,
+ \qquad [x_n]_H=h_n+b(r_n).
+\]
+The elements $x_n$ of $M$ are algebraically increasing, and for $m>n$,
+\begin{equation}\hypertarget{eq:cauchy-upper}{}\label{eq:cauchy-upper}
+ x_n\leq x_m\leq x_n+\beta_{2\tau_n}.
+\end{equation}
+Their ambient supremum $x=\sup_nx_n$ exists in $S_{\soft}$.
+It has thin boundary.  In fact, for nonzero $z\in S$ choose
+$\varepsilon>0$ with $\beta_{2\varepsilon}\leq z$, and then $n$
+with $2\tau_n<\varepsilon$.  Equation~\eqref{eq:cauchy-upper} gives
+\[
+ x\leq x_n+\beta_\varepsilon
+ \ll x_n+\beta_{2\varepsilon}\leq x+z.
+\]
+The middle compact containment follows from thinness of
+$x_n+\beta_\varepsilon$.  Thus $x\in M$.
+
+For any $\varepsilon>0$, Lemma~\ref{lem:comparison} applied to
+$x_n\leq x\leq x_n+\beta_{2\tau_n}$ gives
+\[
+ -b(\varepsilon)\leq_{\alg}[x]_H-[x_n]_H
+ \leq_{\alg}b(2\tau_n+\varepsilon).
+\]
+Put $r_\infty=K+\sum_j\delta_j$ and
+$h=[x]_H-b(r_\infty)$.  Subtracting $b(\tau_n)$ in the last
+display shows $\ell(h-h_n)\leq\tau_n$.  Hence $h_n\to h$.
+The original Cauchy sequence has the same limit.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:separable}{}\label{prop:separable}
+The metric group $(H,d)$ is separable.
+\end{proposition}
+
+\begin{proof}
+The proof of \hyperref[ref:TV]{[TV]}, Theorem~7.8, supplies a
+countable submonoid $M_0$ of thin classes which is sup-dense in
+$S_{\soft}$.  Given $x\in M$ and $\varepsilon>0$, write
+$x=\sup_nx_n$ with an increasing sequence from $M_0$.
+Thinness gives
+\[
+ x\ll x+\beta_\varepsilon
+       =\sup_n(x_n+\beta_\varepsilon),
+\]
+so $x\leq x_n+\beta_\varepsilon$ for some $n$.  Together with
+$x_n\leq x$ and Lemma~\ref{lem:comparison}, this shows
+$\ell([x]_H-[x_n]_H)\leq\varepsilon$.
+The differences of members of $M_0$ form a countable dense subgroup
+of $H$.
+\end{proof}
+
+\section{Small prime torsion and the abstract group}\hypertarget{sec:small}{}\label{sec:small}
+
+\begin{proposition}\hypertarget{prop:p-roots}{}\label{prop:p-roots}
+For every integer $p\geq2$ there exists $a_p\in M$ satisfying
+\eqref{eq:root-input}.  The same assertion holds in every nonzero
+scalar projection corner, with the canonical scalar family normalized
+to its unit.
+\end{proposition}
+
+\begin{proof}
+We give the integer-$p$ adaptation of the square-root construction
+in \hyperref[ref:J]{[J]}, Sections~7--8.  Write $X_i=X^{n_i}$,
+$d=\dim X>0$, and let $N_{i,j}$ count distinct whole-coordinate
+eigenvalue maps.  Set
+\[
+ \eta_i=\lim_{j\to\infty}\frac{N_{i,j}}{r_j/r_i}.
+\]
+The Toms--Winter nonregularity criterion gives $\eta_i\to1$,
+and, after fixing a stage with positive $\eta_i$, the coordinate
+count gives a constant $\Delta>0$ with $dn_i/r_i\geq\Delta$.
+Moreover $r_i\to\infty$.  Choose
+\[
+ 0<\delta<\min\{\Delta/4,1/(p+1)\},\qquad
+ D_i=\lfloor\delta r_i\rfloor,\qquad
+ k_i=\left\lfloor
+       \left(\frac1p-\frac{p+1}{2p}\delta\right)r_i
+      \right\rfloor.
+\]
+At sufficiently late stages these are positive integers, $3D_i\leq dn_i$,
+and
+\[
+ \frac{pk_i+D_i}{r_i}\longrightarrow1-\frac{p-1}{2}\delta<1,
+ \qquad
+ \eta_i\frac{k_i+D_i}{r_i}
+   \longrightarrow\frac1p+\frac{p-1}{2p}\delta>\frac1p.
+\]
+Fix such a stage and abbreviate $D=D_i$, $k=k_i$.
+
+In a Euclidean top-cell chart of $X_i$, embed $Y=(S^2)^D$ by
+the usual product embedding in $\R^{3D}$.  Let $L$ be the tensor
+product of its Hopf lines and $E=\mathbf1^{k-1}\oplus L$.
+The bundle $E^{\oplus p}$ has rank $pk$ over the $2D$-dimensional
+base, hence embeds in $\mathbf1^{pk+D}$ by the complex Stiefel
+connectivity theorem.  A tubular retraction and a cutoff which
+equals one on $Y$ give a positive field with limit class $v$ and
+\[
+ pv\leq\frac{pk+D}{r_i}u\ll\beta_1.
+\]
+Here the fraction denotes a scalar compact projection class.
+If $v$ were below a scalar projection of rank $s$, lift comparison
+of a fixed cutoff to a later stage $j$ and restrict to the product
+of $Y$ in every distinct active coordinate.  If its coordinate
+multiplicities are $\mu_1,\ldots,\mu_N$, the source bundle is
+\[
+ F=\bigoplus_{\lambda=1}^{N}E_\lambda^{\oplus\mu_\lambda}
+    \oplus\mathbf1^b,
+ \qquad N=N_{i,j}.
+\]
+For a complement in a trivial bundle, the component of its inverse
+Chern class of index $DN$ has coefficient
+\[
+ \prod_{\lambda=1}^{N}
+ (-1)^D\binom{\mu_\lambda+D-1}{D}D!
+\]
+on the product of the $DN$ degree-two generators.  This is nonzero
+in integral cohomology.  Thus the complement has rank at least
+$DN$, and $sr_j\geq(k+D)N_{i,j}$.  Consequently
+\[
+ s\geq\eta_i(k+D)/r_i>1/p.
+\]
+This argument allows repeated coordinate maps and unused factors.
+
+Put $v_0=\sigma(v)$.  If $v_0\leq\beta_{1/p}$, choose
+$\varepsilon>0$ and $s\in G$ with
+$1/p+\varepsilon<s<\eta_i(k+D)/r_i$.
+Additivity of softification gives
+$v+\beta_\varepsilon=v_0+\beta_\varepsilon\leq\beta_{1/p+\varepsilon}$,
+contradicting the scalar obstruction.  Hence $v_0\not\leq\beta_{1/p}$.
+Thin sup-density gives a soft thin $x\leq v_0$ with
+$x\not\leq\beta_{1/p}$.  Since $px\ll\beta_1$, thin
+complementability and softification give $px+z=\beta_1$ with
+$z$ soft and thin.  Exact soft divisibility gives $z=pw$;
+its summand $w$ is thin.  Then $a_p=x+w$ has all the required
+properties.
+
+For a constant scalar projection $e$ of normalized rank $q>0$,
+the eventual corner system is $M_{qr_i}(C(X_i))$ with the same
+eigenvalue maps.  Its $\eta_i$ are unchanged, its top-cell
+dimension-to-rank lower bound is $\Delta/q$, and its matrix sizes
+still diverge.  The entire argument therefore applies relative to
+its unit.  Under the full-corner Cu isomorphism its scalar class
+of relative rank $t$ becomes the ambient $\beta_{qt}$.
+\end{proof}
+
+Exact soft divisibility and passage of thinness to summands show
+that every $x\in M$ has a positive $n$th root in $M$.  Taking
+differences shows that $H$ is divisible.
+
+\begin{lemma}\hypertarget{lem:small-torsion}{}\label{lem:small-torsion}
+For each prime $p$ and every $\varepsilon>0$, there exists
+$0\ne h\in H$ with $ph=0$ and $\ell(h)<\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Choose a scalar projection $e$ of normalized rank
+$q\in G\cap(0,\varepsilon)$.  From a stage at which it is constant,
+the corners $e_jA_je_j$ are
+\[
+ M_{q r_j}(C(X^{n_j})),
+\]
+after constant permutation identifications.  Their connecting maps
+have exactly the same coordinate and point eigenvalue maps.
+The scalar-point property, growing multiplicities and positive
+surviving distinct-coordinate geometry persist.  Thus the annular
+construction in Proposition~\ref{prop:p-roots} applies to $eAe$.
+
+The full-corner Cu isomorphism sends its canonical scalar class
+of relative rank $t$ to the ambient $\beta_{qt}$.  It supplies
+$a\in M$ with
+\[
+ pa=\beta_q,\qquad a\ne\beta_{q/p}.
+\]
+Set $h=[a]_H-b(q/p)$.  Injectivity of $M\to H$ gives $h\ne0$,
+and $ph=0$.  Moreover $\beta_q-a=(p-1)a$ belongs to the algebraic
+positive cone, so
+\[
+ b(q)-h=(p-1)[a]_H+b(q/p)\in M,\qquad
+ b(q)+h=[a]_H+b(q-q/p)\in M.
+\]
+Consequently $\ell(h)\leq q<\varepsilon$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:cardinality}{}\label{lem:cardinality}
+For every prime $p$,
+\[
+ \dim_{\mathbb F_p}H[p]=\cont,
+ \qquad H[p]=\{h\in H:ph=0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplication by $p$ is continuous because $\ell(ph)\leq p\ell(h)$.
+Thus $H[p]$ is a closed complete metric subgroup.  Lemma~\ref{lem:small-torsion}
+shows that its identity is not isolated; translation shows that no
+point is isolated.
+
+For completeness, a nonempty complete metric space without isolated
+points contains a copy of Cantor space.  Choose recursively two
+disjoint closed balls inside each preceding open ball, with positive
+separation and with radii tending to zero.  Every infinite binary
+branch determines a unique limit by completeness.  Different branches
+have different limits because their first differing closed balls are
+disjoint.  The resulting map from $\{0,1\}^{\N}$ is continuous and
+injective.  This proves $|H[p]|\geq\cont$ without a local compactness
+assumption.
+
+Separability of $A$ implies $|S|\leq\cont$: the positive cone of
+$A\otimes\K$ already has cardinality at most $\cont$ and maps onto
+$S$.  Since $H$ consists of differences of two elements of $M$,
+$|H|\leq\cont$.  Hence $|H[p]|=\cont$.
+An infinite-dimensional vector space over the finite field
+$\mathbb F_p$ has the same cardinality as a basis, since its vectors
+are finite linear combinations.  This proves the displayed formula.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+The structure theorem for divisible abelian groups
+\hyperref[ref:Fuchs]{[Fuchs]}, Chapter~4, Section~3, Theorem~3.1, gives
+\[
+ H\cong\Q^{(\kappa_0)}\oplus
+       \bigoplus_p\Z(p^\infty)^{(\kappa_p)},
+ \qquad \kappa_p=\dim_{\mathbb F_p}H[p].
+\]
+Lemma~\ref{lem:cardinality} gives $\kappa_p=\cont$ for every prime.
+The scalar subgroup $b(\R)$ intersects the torsion subgroup trivially:
+a trace evaluates $b(t)$ as $t$, so a nonzero $b(t)$ cannot have
+finite order.  Therefore $\R$ embeds into $H/\operatorname{Tor}(H)$.
+As a $\Q$-vector space, $\R$ has dimension $\cont$; the upper bound
+$|H|\leq\cont$ now gives $\kappa_0=\cont$.
+Reordering direct sums, and using
+$\Q/\Z=\bigoplus_p\Z(p^\infty)$, proves \eqref{eq:group}.
+Propositions~\ref{prop:projection}--\ref{prop:separable} give all
+the remaining assertions.
+\end{proof}
+
+\section{The trace kernel and its exact metric size}
+
+\begin{lemma}\hypertarget{lem:affine-section}{}\label{lem:affine-section}
+Every thin soft class has finite continuous affine rank on $T(A)$.
+There is a canonical additive section
+\[
+ j:\Aff(T(A))_{++}\longrightarrow M\setminus\{0\}
+\]
+of the rank map, where the subscript means strictly positive
+functions.  It agrees with $\beta_t$ on positive constant functions.
+Its extension
+\[
+ J:\Aff(T(A))\longrightarrow H,\qquad
+ J(f)=[j(f+C)]_H-b(C)\quad(C>\|f\|_\infty),
+\]
+is well-defined, additive and isometric for the supremum norm and
+the metric of Proposition~\ref{prop:metric}.
+\end{lemma}
+
+\begin{proof}
+Finiteness and continuity of the rank of a thin class follow from
+\hyperref[ref:TV]{[TV]}, Example~6.5, in the presence of the full
+compact unit.  We specify the section, including the case of a
+disconnected seed.  At each homogeneous stage, the rank map has
+the natural Cu-section
+\[
+ \operatorname{Lsc}(X_i,\overline{\N})
+ \longrightarrow\Cu(C(X_i)),\qquad
+ f\longmapsto\left[\bigoplus_{n\geq1}C_0(\{f\geq n\})\right].
+\]
+It is \hyperref[ref:TV]{[TV]}, Corollary~4.8.  The two-open-set
+module sorting identity
+\[
+ C_0(U)\oplus C_0(V)
+ \cong C_0(U\cup V)\oplus C_0(U\cap V)
+\]
+proves naturality under diagonal sums, and pullback naturality is
+immediate.  Taking Cu limits therefore gives a rank retract $R$ of
+$S$.  The proofs in \hyperref[ref:S]{[S]}, Sections~2--5, show
+that $R$ is simple, weakly cancellative, unperforated and almost
+divisible, and that its normalized functional simplex is $T(A)$.
+They use simplicity, growing multiplicities and the scalar-point
+property.  Connectedness is used there only to identify all compact
+classes with the scalar group, and is unnecessary for these
+assertions: the large-minimum rank estimate and pointwise division
+work on every component.
+
+Functional comparison and rank realization consequently identify
+the nonzero soft part of $R$ with
+$\operatorname{LAff}(T(A))_{++}$, exactly as in
+\hyperref[ref:S]{[S]}, Section~5.  Let $j(f)$ be its image under
+the rank section.  It is additive, order preserving and rank
+preserving, and preserves ambient compact containment.
+For continuous $f>0$ and any nonzero $z\in S$, choose a scalar
+$\beta_\varepsilon\leq z$.  Then
+\[
+ j(f)\ll j(f+\varepsilon)
+       =j(f)+\beta_\varepsilon\leq j(f)+z,
+\]
+so $j(f)$ is thin.  Additivity proves that the formula for $J$ is
+independent of $C$ and defines a group homomorphism.
+
+The rank map
+\[
+ \rho:H\longrightarrow\Aff(T(A)),\qquad
+ \rho([x]_H-[y]_H)=\widehat x-\widehat y
+\]
+is $1$-Lipschitz: $b(r)\pm h\in M$ implies
+$|\rho(h)(\tau)|\leq r$ at every trace.  Moreover $\rho J$ is
+the identity.  For $r>\|f\|_\infty$ the two classes
+$b(r)\pm J(f)=j(r\pm f)$ belong to $M$.  Hence
+$\ell(J(f))\leq\|f\|_\infty$, and the Lipschitz estimate for
+$\rho$ gives the reverse inequality.
+\end{proof}
+
+We use the normalized-trace convention for the radius of comparison:
+$r$-comparison means that $\widehat x+r<\widehat y$ on $T(A)$
+implies $x\leq y$.  The proof below passes between thin, scalar-bounded
+classes and arbitrary Cu classes by increasing approximation, so
+this agrees with the usual positive-matrix convention.  Scalar-bounded
+classes have finite-matrix representatives in the stable-rank-one
+setting by the Hilbert-module realization \hyperref[ref:CEI]{[CEI]}.
+Quasitraces are traces here by exactness and
+\hyperref[ref:Haagerup]{[Haagerup]}.
+
+\begin{theorem}\hypertarget{thm:kernel}{}\label{thm:kernel}
+Put $K=\ker\rho$, with the metric induced from $H$.  There is a
+topological group isomorphism
+\begin{equation}\hypertarget{eq:split}{}\label{eq:split}
+ H\cong\Aff(T(A))\oplus K,
+ \qquad h\longmapsto\bigl(\rho(h),h-J(\rho(h))\bigr).
+\end{equation}
+The group $K$ is complete, separable and divisible, and
+\begin{equation}\hypertarget{eq:radius}{}\label{eq:radius}
+ \operatorname{diam}K=\sup_{k\in K}\ell(k)=\rc(A),
+\end{equation}
+with infinity allowed.  Its underlying abelian group is
+\begin{equation}\hypertarget{eq:kernel-group}{}\label{eq:kernel-group}
+ K\cong\Q^{(\cont)}\oplus(\Q/\Z)^{(\cont)}.
+\end{equation}
+The direct sum in \eqref{eq:split} has the product topology;
+no product formula for the full metric is asserted.
+\end{theorem}
+
+\begin{proof}
+The displayed map and its inverse $(f,k)\mapsto J(f)+k$ are
+continuous by Lemma~\ref{lem:affine-section}.  The kernel is closed,
+hence complete and separable.  If $ng=k\in K$, then
+$n\rho(g)=0$ in a real vector space, so $g\in K$; divisibility
+of $H$ therefore implies divisibility of $K$.
+
+Write $C_K=\sup_{k\in K}\ell(k)$.  Translation invariance makes
+this its diameter.  First let $\rc(A)<r<s'<s$ and write
+$k=[x]_H-[y]_H\in K$ with $x,y$ soft and thin.  Add a common
+scalar class if necessary to make both nonzero.  Their rank
+functions agree, so radius comparison gives
+$x\leq y+\beta_{s'}$.  The latter class is thin and way below
+$y+\beta_s$.  Thin complementability gives $b(s)-k\in M$.
+Reversing $x,y$ gives $b(s)+k\in M$.  Letting $s$ decrease to
+the radius proves $C_K\leq\rc(A)$; if the radius is infinite
+the inequality is vacuous.
+
+For the converse assume $C_K<\infty$.  If thin soft $x,y$ have
+continuous rank difference $f=\widehat y-\widehat x$ with
+$\min f>C_K$, write
+\[
+ [y]_H-[x]_H=J(f)+k,\qquad k\in K.
+\]
+Choose $C_K<d<\min f$.  Since $d>\ell(k)$,
+$b(d)+k\in M$, while $J(f-d)=j(f-d)\in M$.  Adding gives
+$[y]_H-[x]_H\in M$, hence $x\leq y$ in $S$.
+
+Now let arbitrary $x,y\in S$ satisfy
+\[
+ \widehat x(\tau)+r<\widehat y(\tau)
+       \quad\hbox{for every }\tau\in T(A),\qquad r>C_K.
+\]
+Replace a compact target $y$ by its soft predecessor $\sigma(y)$,
+which has the same rank and is below $y$.  This predecessor is
+thin, since
+$\sigma(y)+\beta_\varepsilon=y+\beta_\varepsilon$ and thinness
+passes to summands.  A general soft target is the increasing
+supremum of thin soft classes $y_j$.
+
+If $x$ is soft, choose an increasing thin sequence $x_i$ with
+supremum $x$.  Fix $i$ and $C_K<r'<r$.  The increasing open sets
+\[
+ \{\tau:\widehat y_j(\tau)>\widehat x_i(\tau)+r'\}
+\]
+cover the compact trace simplex, so one index $j$ works for every
+trace.  The continuous gap then has minimum greater than $C_K$.
+The thin comparison just proved gives $x_i\leq y_j\leq y$;
+taking the supremum gives $x\leq y$.
+If $x=p$ is compact, choose $\varepsilon>0$ with
+$C_K+\varepsilon<r$.  The thin source
+$\sigma(p)+\beta_\varepsilon$ dominates $p$, because
+$p+\beta_\varepsilon=\sigma(p)+\beta_\varepsilon$.
+It still has a uniform gap greater than $C_K$ below a sufficiently
+late thin target approximant, by the same compactness argument.
+Thus $p\leq y$.  Zero causes no exception.  This proves
+$r$-comparison for every $r>C_K$, and hence
+$\rc(A)\leq C_K$, establishing \eqref{eq:radius}.
+
+Every torsion element of $H$ lies in $K$, since the affine target
+is torsion-free.  Thus $K[p]=H[p]$ has dimension $\cont$ over
+$\mathbb F_p$ for every prime.  We also prove that the torsion-free
+rank of $K$ is $\cont$, rather than obtaining it from the scalar
+real subgroup, which is outside $K$.
+
+Choose distinct primes $p_n$ and nonzero $h_n\in K[p_n]$
+recursively.  The finite group $F_n$ generated by the first $n$
+elements is their direct sum, by relative primality of their orders.
+Let $d_n>0$ be the minimum nonzero gauge in $F_n$.  For $n\geq2$
+use Lemma~\ref{lem:small-torsion} to arrange
+\[
+ p_n\ell(h_n)<2^{-n-2}\min_{1\leq j<n}d_j.
+\]
+The series $\sum_n a_nh_n$, for $0\leq a_n<p_n$, converges
+uniformly in the coefficients.  Completeness therefore gives a
+continuous homomorphism
+\[
+ P:=\prod_{n\geq1}\Z/p_n\longrightarrow K.
+\]
+It is injective: if the first nonzero coefficient has index $k$,
+that term has gauge at least $d_k$, while the whole remaining tail
+has gauge less than $d_k/2$.
+The torsion subgroup of $P$ is exactly its countable direct sum,
+since an integer is divisible by only finitely many distinct primes.
+Consequently $P/\operatorname{Tor}(P)$ injects into
+$K/\operatorname{Tor}(K)$ and has cardinality $\cont$.
+The latter quotient is a rational vector space, since $K$ is
+divisible.  Its dimension is therefore $\cont$, using the upper
+bound $|K|\leq\cont$.  The divisible-group structure theorem now
+gives \eqref{eq:kernel-group}.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:cone}{}\label{prop:cone}
+The metric and its distinguished scalar line recover the entire
+algebraic positive cone:
+\[
+ M=\{0\}\cup\bigcup_{r>0}
+       \{h\in H:\ell(h-b(r))<r\}.
+\]
+In particular, the nonzero cone is open.
+\end{proposition}
+
+\begin{proof}
+If $\ell(h-b(r))<r$, choose $s<r$ with
+$b(s)+h-b(r)\in M$.  Adding the nonzero positive $b(r-s)$
+gives $h\in M\setminus\{0\}$.
+Conversely, a nonzero $x\in M$ algebraically dominates
+$b(\varepsilon)$ for some $\varepsilon>0$.
+Indeed, choose a nonzero scalar compact projection $qu\leq x$.
+Compact complementability and softification give
+$x=\beta_q+z$ with $z\in M$; thinness passes to the complement.
+For some $N>\varepsilon$ one also has $x\leq_{\alg}b(N)$.
+Thus $\ell(x-b(N))\leq N-\varepsilon<N$, as required.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:finite-balls}{}\label{prop:finite-balls}
+Every finite family of closed balls in $H$ satisfying
+\[
+ d(h_i,h_j)\leq r_i+r_j\qquad\hbox{for all }i,j
+\]
+has nonempty intersection.  In particular, $H$ is a geodesic
+metric group.  Every $k\in K$ is joined to zero by a path in $K$
+of length at most $2\ell(k)$.  Thus $K$ is path connected and
+locally path connected.
+\end{proposition}
+
+\begin{proof}
+By \hyperref[ref:TV]{[TV]}, Proposition~7.3, $M$ is a
+cancellative refinement monoid.  Its Grothendieck group therefore
+has the Riesz interpolation property for its algebraic order.
+Fix a finite ball family as in the statement and $\varepsilon>0$.
+The scalar gauge inequalities imply
+\[
+ h_i-b(r_i+\varepsilon)
+ \leq_{\alg}h_j+b(r_j+\varepsilon)
+ \qquad\hbox{for all }i,j.
+\]
+Indeed, the total scalar buffer is $r_i+r_j+2\varepsilon$,
+strictly greater than the assumed distance.  Finite Riesz
+interpolation gives $c$ between all lower and all upper endpoints.
+Consequently $d(c,h_i)\leq r_i+\varepsilon$ for every $i$.
+
+To remove the error, set $\varepsilon_n=2^{-n}$ and choose
+$c_1$ satisfying the corresponding approximate inequalities.
+Given $c_n$, adjoin the ball with center $c_n$ and radius
+$\varepsilon_n$ to the original finite family.  It is compatible
+with every original ball, because
+$d(c_n,h_i)\leq r_i+\varepsilon_n$.
+The approximate intersection argument with error
+$\varepsilon_{n+1}$ gives $c_{n+1}$ such that
+\[
+ d(c_{n+1},h_i)\leq r_i+\varepsilon_{n+1},
+ \qquad
+ d(c_{n+1},c_n)\leq\varepsilon_n+\varepsilon_{n+1}.
+\]
+The sequence is Cauchy, and its limit lies in every original
+closed ball.  This proves the finite intersection assertion,
+usually called finite hyperconvexity.
+
+Applying it to two balls of radius $d(h,k)/2$ gives an exact
+midpoint.  Successive midpoint choices on dyadic subintervals,
+followed by completeness, produce an isometric geodesic from
+$h$ to $k$.  The map $\pi_K=\operatorname{id}-J\rho$ is
+$2$-Lipschitz.  Projecting a geodesic from zero to $k\in K$
+therefore gives the asserted path length.  If
+$\ell(k)<r/2$, this path lies in the open $r$-ball of $K$.
+Applying the same estimate after translation shows that path
+components of open balls are open.  They form path-connected
+neighborhoods, which proves local path connectedness.
+\end{proof}
+
+The proposition concerns finite ball families.  No intersection
+theorem for arbitrary infinite families, and no associated
+fixed-point theorem, is asserted.
+
+\begin{corollary}\hypertarget{cor:hilbert}{}\label{cor:hilbert}
+The underlying topological spaces of $H$ and $K$ are each
+homeomorphic to the separable infinite-dimensional Hilbert space
+$\ell^2$.  In particular they are contractible absolute retracts.
+These are homeomorphisms of spaces, not group isomorphisms or
+isometries.
+\end{corollary}
+
+\begin{proof}
+We give the exact topology inputs so that finite hyperconvexity is
+not confused with an infinite intersection property.
+By Kubi\'s \hyperref[ref:Kubis]{[Kubis]}, Theorem~3.17, every Polish
+finitely hyperconvex metric space is a nonexpansive retract of the
+universal Urysohn metric space $\mathbb U$.
+By Uspenskij \hyperref[ref:Uspenskij]{[Uspenskij]}, Theorem~2.1,
+$\mathbb U$ is homeomorphic to $\ell^2$.
+Thus $H$ is an absolute retract.  The continuous retraction
+$\pi_K:H\to K$ makes $K$ an absolute retract as well.
+Both are consequently contractible separable completely metrizable
+absolute neighborhood retracts.
+
+The theorem of Dobrowolski--Toru\'nczyk
+\hyperref[ref:DT]{[DT]} says that such an absolute neighborhood
+retract carrying a topological group structure is either a Lie
+group or an $\ell^2$-manifold.
+Neither $H$ nor $K$ is a Lie group.  Indeed, Lemma~\ref{lem:small-torsion}
+with $p=2$ puts a nontrivial subgroup $\{0,h\}$ inside every
+neighborhood of zero, while Lie groups have a neighborhood
+containing no nontrivial subgroup.
+Hence both are $\ell^2$-manifolds.
+Finally, the Hilbert-manifold homotopy classification of
+Burghelea--Henderson \hyperref[ref:BH]{[BH]}, Theorem~0.1 with
+empty boundaries, makes a contractible separable Hilbert manifold
+homeomorphic to $\ell^2$.  This proves the assertion.
+\end{proof}
+
+\section{The stable gauge and all continuous characters}
+
+The separated metric $\ell$ retains information invisible to traces.
+Its stable version is determined exactly by traces.  The argument
+does not assume that the ordered group is unperforated.
+
+\begin{lemma}\hypertarget{lem:states}{}\label{lem:states}
+The normalized positive additive maps on $(H,M,b(1))$ are precisely
+the maps $h\mapsto\rho(h)(\tau)$ for $\tau\in T(A)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi:H\to\R$ be additive, nonnegative on $M$, with
+$\varphi(b(1))=1$.  Monotonicity on the scalar line gives
+$\varphi(b(t))=t$ for real $t$.  It is also monotone for ambient
+comparisons between thin soft classes: if $x\leq y$, then
+$x\ll x+\beta_\varepsilon\leq y+\beta_\varepsilon$ gives
+$x\leq_{\alg}y+\beta_\varepsilon$ by thin complementability.
+Letting $\varepsilon\downarrow0$ gives
+$\varphi(x)\leq\varphi(y)$.
+
+For $s\in S_{\soft}$ put
+\[
+ \lambda(s)=\sup\{\varphi(x):x\in M,\ x\ll s\}.
+\]
+Thin sup-density gives thin $x_j\ll x$ increasing to any $x\in M$.
+For each $\varepsilon>0$, thinness gives
+$x\ll x+\beta_\varepsilon=\sup_j(x_j+\beta_\varepsilon)$,
+so $x\leq x_j+\beta_\varepsilon$ for some $j$.  Consequently
+\begin{equation}\hypertarget{eq:state-extension}{}\label{eq:state-extension}
+ \lambda(x)=\varphi(x)\qquad(x\in M).
+\end{equation}
+Adding thin cutoffs proves
+$\lambda(s)+\lambda(t)\leq\lambda(s+t)$.  Conversely, for
+$z\in M$ with $z\ll s+t$, \hyperref[ref:TV]{[TV]}, Lemma~7.2,
+gives $z=x+y$ with $x,y\in M$, $x\ll s$ and $y\ll t$.
+This proves the reverse inequality, including infinite values.
+If $s=\sup_j s_j$ and $x\in M$ satisfies $x\ll s$, then
+$x\leq s_j$ for some $j$, whence
+$\varphi(x)=\lambda(x)\leq\lambda(s_j)$.
+It follows that $\lambda$ preserves increasing suprema.
+
+Compose this functional with the largest-soft retraction
+$\sigma:S\to S_{\soft}$.  Since $\sigma(u)=\beta_1$, it is
+normalized at $u$.  The functional--quasitrace correspondence
+\hyperref[ref:ERS]{[ERS]}, Theorem~4.4, and exactness
+\hyperref[ref:Haagerup]{[Haagerup]} identify it with a tracial
+state $\tau$.  Equation~\eqref{eq:state-extension} gives
+$\varphi(h)=\rho(h)(\tau)$ on $H$.  Conversely, every trace
+defines such a state.  Uniqueness follows because the affine section
+$J$ supplies all continuous affine functions, which separate traces.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:stable-gauge}{}\label{thm:stable-gauge}
+For every $h\in H$,
+\begin{equation}\hypertarget{eq:stable-gauge}{}\label{eq:stable-gauge}
+ \lim_{n\to\infty}\frac{\ell(nh)}{n}
+ =\inf_{n\geq1}\frac{\ell(nh)}{n}
+ =\|\rho(h)\|_\infty.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $V=H\otimes_{\Z}\Q$, let $e$ be the image of $b(1)$,
+and let $C$ be the rational cone generated by $M$.
+Every member of $C$ has the form $m/n$, with $m\in M$ and
+$n\geq1$.  The cone is proper: if $m/n=-m'/n'$, a positive
+integer multiple of $n'm+nm'$ is zero in $H$.  Cancellation and
+conicality of $M$ force $m=m'=0$.  The element $e$ is an order unit.
+Define
+\[
+ P(v)=\inf\{q\in\Q:v\leq_C qe\}\qquad(v\in V).
+\]
+This is finite and rationally sublinear.  A tracial state bounds it
+below, and $P(e)=1$, $P(-e)=-1$.
+The algebraic Hahn--Banach argument over $\Q$ gives
+\begin{equation}\hypertarget{eq:rational-state}{}\label{eq:rational-state}
+ P(v)=\sup\{F(v):F:V\to\R\text{ rationally linear},\quad
+                 F(C)\geq0,\ F(e)=1\}.
+\end{equation}
+Here are the details needed in the possibly perforated setting.
+Start with $F(qv)=qP(v)$ on the rational span of $v$.
+For negative $q$, domination by $P$ follows from
+$P(v)+P(-v)\geq0$.  Extend with $F\leq P$ by the usual
+interval-extension and maximality argument, valid over $\Q$
+because the target $\R$ is complete.  The inequalities at $e$
+and $-e$ force $F(e)=1$.  For $c\in C$, $P(-c)\leq0$ gives
+$F(c)\geq0$.  This supplies the required functional for each
+$v$; positivity proves the opposite bound in
+\eqref{eq:rational-state}.  When $v=0$, start on the zero span.
+
+States on $H$ kill torsion and extend uniquely to states on $V$.
+Lemma~\ref{lem:states} therefore gives
+\[
+ a(h):=\max\{P(\bar h),P(-\bar h)\}
+       =\sup_{\tau\in T(A)}|\rho(h)(\tau)|.
+\]
+For rational $q>a(h)$, both $qe\pm\bar h$ belong to $C$.
+Clearing denominators and then killing the torsion in the equality
+in $H\otimes\Q$ shows that some positive integer multiple of
+$b(q)\pm h$ belongs to $M$.  Taking a common multiple gives
+\[
+ b(nq)+nh\in M,\qquad b(nq)-nh\in M
+\]
+for some $n\geq1$, and hence $\ell(nh)/n\leq q$.
+Conversely, every state satisfies
+$|\varphi(h)|\leq\ell(nh)/n$ for every $n$, directly from
+the definition of $\ell$.  Let rational $q$ decrease to $a(h)$.
+This proves the infimum formula in \eqref{eq:stable-gauge}.
+Subadditivity of $n\mapsto\ell(nh)$ identifies this infimum
+with its limit.  No integer multiple has been cancelled from an
+order inequality in $H$.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:characters}{}\label{thm:characters}
+Every continuous additive map from $K$ to a normed real vector
+space is zero.  Every continuous additive map from $H$ to such
+a space factors uniquely through $\rho$ as a continuous real-linear
+map on $\Aff(T(A))$.
+Every continuous character of $H$ has the unique form
+\[
+ h\longmapsto\exp\bigl(2\pi i L(\rho(h))\bigr),
+ \qquad L\in\Aff(T(A))^*.
+\]
+Consequently $K$ has no nontrivial continuous characters and is
+exactly the intersection of the kernels of all continuous characters
+of $H$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:finite-balls} joins each $g$ to zero by
+a path of length at most $C\ell(g)$, with $C=1$ in $H$ and
+$C=2$ in $K$.  For a continuous additive map $F$ to a normed
+real space, choose $\delta>0$ so that $\ell(v)<\delta$ implies
+$\|F(v)\|<1$.  Subdivide the path into at most
+$1+2C\ell(g)/\delta$ increments of length less than $\delta$.
+Adding their images gives
+\[
+ \|F(g)\|\leq1+L\ell(g),\qquad L=2C/\delta.
+\]
+Apply this to $ng$ and divide by $n$.
+Theorem~\ref{thm:stable-gauge} gives
+$\|F(g)\|\leq L\|\rho(g)\|_\infty$.
+Thus $F$ vanishes on $K$.  A map on $H$ factors uniquely as
+$(FJ)\rho$, and $FJ$ is continuous additive on a real Banach
+space, hence real linear.
+
+Let $\chi:K\to\mathbb T$ be a continuous character.
+Contractibility and local path connectedness give a continuous
+lift $F:K\to\R$ through $t\mapsto\exp(2\pi it)$ with $F(0)=0$.
+Its additivity defect is integer valued and continuous on the
+connected space $K\times K$, and is zero at $(0,0)$.
+Thus $F$ is additive, hence zero by the preceding paragraph.
+The same lifting argument on $H$ shows that every character is
+the exponential of a continuous additive real map, proving the
+displayed formula.  Uniqueness follows because a real-linear
+functional with only integer values is zero.  If $\rho(h)\ne0$,
+a continuous linear functional on $\Aff(T(A))$, rescaled if
+necessary, gives a character nontrivial at $h$.  This proves the
+intersection assertion.
+\end{proof}
+
+These conclusions also hold when $\rc(A)=\infty$.  They do not
+assert a metric classification, density of torsion, absence of
+infinite-dimensional unitary representations, or extreme amenability.
+
+\section{Weighted gauges and directional comparison radii}
+
+The scalar line can be replaced by any strictly positive continuous
+affine rank profile. This identifies the size of the trace kernel
+in every such direction, even though it does not compute the cost
+of an individual kernel element.
+
+Fix $f\in\Aff(T(A))_{++}$ and put $e_f=J(f)$. Define
+\begin{equation}\hypertarget{eq:weighted-gauge}{}\label{eq:weighted-gauge}
+ \ell_f(h)=\inf\{t>0:J(tf)+h\in M,\ J(tf)-h\in M\}.
+\end{equation}
+The notation $J(tf)$ uses real scalar multiplication in
+$\Aff(T(A))$; it does not impose a real vector-space structure
+on $H$. Let $r_f(A)$ be the infimum of the numbers $r\geq0$
+for which
+\begin{equation}\hypertarget{eq:weighted-comparison}{}\label{eq:weighted-comparison}
+ \widehat x+rf<\widehat y\text{ on }T(A)
+       \quad\Longrightarrow\quad x\leq y
+       \qquad(x,y\in S).
+\end{equation}
+
+\begin{theorem}\hypertarget{thm:weighted}{}\label{thm:weighted}
+Put $c=\min f>0$ and $C=\max f$. The weighted gauge is a
+complete separated group metric defining the same topology as
+$\ell$, and
+\begin{align}
+ c\ell_f(h)&\leq\ell(h)\leq C\ell_f(h),
+       \hypertarget{eq:weighted-equivalence}{}\label{eq:weighted-equivalence}\\
+ \ell_f(J(g))&=\max_{\tau\in T(A)}
+                       \frac{|g(\tau)|}{f(\tau)}.
+       \hypertarget{eq:weighted-affine}{}\label{eq:weighted-affine}
+\end{align}
+Moreover, with infinity allowed,
+\begin{equation}\hypertarget{eq:weighted-radius}{}\label{eq:weighted-radius}
+ \operatorname{diam}(K,\ell_f)
+       =\sup_{k\in K}\ell_f(k)=r_f(A),
+\end{equation}
+and its stable gauge is
+\begin{equation}\hypertarget{eq:weighted-stable}{}\label{eq:weighted-stable}
+ \lim_{n\to\infty}\frac{\ell_f(nh)}n
+       =\max_{\tau\in T(A)}
+                       \frac{|\rho(h)(\tau)|}{f(\tau)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $J(tf)\pm h\in M$, add
+$J((tC+\varepsilon)1-tf)\in M$ to obtain
+$b(tC+\varepsilon)\pm h\in M$. Conversely, if
+$b(t)\pm h\in M$, add
+$J(((t+\varepsilon)/c)f-t1)\in M$. Both added functions
+are strictly positive. Taking infima and then letting
+$\varepsilon\downarrow0$ proves
+\eqref{eq:weighted-equivalence}. The triangle inequality
+follows directly from addition in $M$, and the equivalence
+of metrics supplies separation and completeness.
+For $t>\max|g|/f$, the classes $J(tf\pm g)$ are positive,
+giving one inequality in \eqref{eq:weighted-affine}.
+Evaluation at each trace gives the other.
+
+Write $C_f=\sup_{k\in K}\ell_f(k)$.
+If $r_f(A)<r<s'<s$, represent $k=[x]_H-[y]_H$ with $x,y$
+nonzero soft thin classes of identical rank. A common scalar
+addition ensures nonzero representatives if necessary.
+Equation~\eqref{eq:weighted-comparison} gives
+$x\leq y+j(s'f)$. The latter is way below $y+j(sf)$:
+the difference $(s-s')f$ contains a strictly positive scalar
+margin, and thinness applies. Thin complementability gives
+$J(sf)-k\in M$. Reversing the representatives gives
+$J(sf)+k\in M$. Let $s$ decrease to $r_f(A)$ to obtain
+$C_f\leq r_f(A)$; when the radius is infinite this inequality
+is automatic.
+
+For the converse suppose $C_f<\infty$.
+If thin $x,y$ have continuous rank difference
+$g=\widehat y-\widehat x$ with $g>rf$ for $r>C_f$, write
+$[y]_H-[x]_H=J(g)+k$. Choose
+$C_f<d<\min(g/f)$. Then $J(df)+k\in M$ and
+$J(g-df)\in M$, so their sum gives $x\leq y$.
+
+For arbitrary soft $x,y$ satisfying
+\eqref{eq:weighted-comparison} with $r>C_f$, take increasing
+thin bases $x_i,y_j$. Fix $i$ and $C_f<r'<r$.
+The increasing open sets
+\[
+ \{\tau:\widehat y_j(\tau)>
+                  \widehat x_i(\tau)+r'f(\tau)\}
+\]
+cover the compact trace simplex. One index works for all
+traces, so thin comparison gives $x_i\leq y_j\leq y$.
+Taking the source supremum gives $x\leq y$.
+A compact target can first be replaced by its largest soft
+predecessor. It has the same rank and is thin, as in the proof
+of Theorem~\ref{thm:kernel}.
+For a compact source $p$, choose $\varepsilon>0$ with
+$C_f+\varepsilon/c<r$. The thin class
+$\sigma(p)+\beta_\varepsilon$ dominates $p$, since it equals
+$p+\beta_\varepsilon$, and still has a gap greater than
+$C_ff$ below a sufficiently late thin target.
+The same comparison argument applies. Zero introduces no
+exception. This proves $r$-comparison for every $r>C_f$,
+and hence \eqref{eq:weighted-radius}.
+
+Finally, the state-space and rational Hahn--Banach argument
+of Section~6 applies with order unit $e_f$.
+Its normalized positive states are exactly the functionals
+\[
+ h\longmapsto\frac{\rho(h)(\tau)}{f(\tau)},
+          \qquad \tau\in T(A).
+\]
+Indeed, these are the positive trace functionals normalized
+at $e_f$; every nonzero positive state can be normalized
+at either $e_f$ or $b(1)$ because $c\leq f\leq C$.
+The rational-cone separation proof consequently gives
+\eqref{eq:weighted-stable}, including the same clearing of
+denominators and killing of torsion. Subadditivity gives
+existence of the limit. No unperforation is being inferred.
+\end{proof}
+
+An established comparison theorem evaluates the weighted radius
+in a specified Villadsen class. Elliott--Niu construct, for UHF--Villadsen
+algebras with finite simplicial seed in their construction,
+an upper semicontinuous homogeneous affine comparison-radius
+function $r_\infty$ on the cone of traces
+\hyperref[ref:EN]{[EN]}, Theorem~5.5 (stated as Theorem~1.2).
+Their two directions say that a continuous affine homogeneous
+function $h$ is a comparison bound exactly when
+$h\geq r_\infty$. Therefore Theorem~\ref{thm:weighted}
+has the following consequence in precisely that class:
+\begin{equation}\hypertarget{eq:EN-diameter}{}\label{eq:EN-diameter}
+ \operatorname{diam}(K,\ell_f)
+       =\sup_{\tau\in T(A)}\frac{r_\infty(\tau)}{f(\tau)}.
+\end{equation}
+This formula credits their construction and exact comparison
+theorem. It is not asserted for arbitrary diagonal systems
+outside their hypotheses. It computes diameters, not
+$\ell_f(k)$ for each particular $k$.
+
+\begin{corollary}[The uniform cube systems]\hypertarget{cor:cube-weighted}{}\label{cor:cube-weighted}
+Let
+\[
+ A=\varinjlim M_{4Q_i}\bigl(C([0,1]^{6C_i})\bigr),
+ \qquad C_i/Q_i\longrightarrow\theta>0,
+\]
+be the ordinary independent-coordinate and point-evaluation system
+used in the companion cube calculations. Put $R=3\theta/4$.
+For every $f\in\Aff(T(A))_{++}$,
+\begin{equation}\hypertarget{eq:cube-weighted}{}\label{eq:cube-weighted}
+ \operatorname{diam}(K,\ell_f)=r_f(A)
+       =\frac{R}{\min_{\tau\in T(A)}f(\tau)}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Remove the initial constant matrix factor and write $A=M_4(B)$,
+where $B$ has building blocks
+$M_{Q_i}(C([0,1]^{6C_i}))$. The coordinate maps occur once on
+independent whole blocks; the remaining diagonal slots are point
+evaluations. Thus $B$ is exactly the system in
+\hyperref[ref:EN]{[EN]}, formula~(5.1). Its condition~(5.2) is
+the equality $\eta_i=\theta Q_i/C_i\to1$.
+
+Every point of $[0,1]^6$ has local covering dimension six.
+The functions $r_i$ in \hyperref[ref:EN]{[EN]}, Definition~5.1
+and the following display, are therefore constant, with values
+$3C_i/Q_i$. Their limit is $3\theta$ on $T(B)$.
+This is precisely the constant-local-dimension case of their
+Remark~5.3; Theorem~5.5 identifies the limit with the exact
+comparison-radius function.
+
+For completeness, normalization through $M_4$ is essential here.
+If $\tau\in T(A)$, its restriction to the corner
+$e_{11}\otimes B$ is $\tau_B/4$ for the corresponding normalized
+trace $\tau_B\in T(B)$. The comparison-radius function is
+homogeneous on the trace cone. Since $A\otimes\K$ and
+$B\otimes\K$ are the same stabilized algebra under this corner
+identification, their Cuntz comparisons agree, while normalized
+dimension functions are scaled by $1/4$. The exact gap function
+on $T(A)$ is consequently the constant $3\theta/4=R$.
+Applying \eqref{eq:EN-diameter} gives
+$\sup_\tau R/f(\tau)=R/\min f$, proving the formula.
+\end{proof}
+
+There is also a useful refinement of thin approximation.
+\begin{proposition}\hypertarget{prop:weighted-cofinality}{}\label{prop:weighted-cofinality}
+If a soft class $x$ has finite continuous rank $tf$, where
+$t>0$, then it is an increasing supremum of soft thin classes
+$x_n$ with ranks $t_nf$, where $t_n\uparrow t$.
+\end{proposition}
+
+\begin{proof}
+Choose a rapidly increasing thin basis $u_n$ with supremum
+$x$, and put $g_n=\widehat u_n$. Dini's theorem gives
+$g_n\to tf$ uniformly. Choose $t_n\uparrow t$ with
+$0<t_n<\min(g_n/f)$, so
+$h_n=g_n-t_nf$ is strictly positive and tends uniformly
+to zero. Discard zero initial terms and fix a nonzero scalar
+projection class $q\leq u_1$. For large $n$, the canonical
+class $j(h_n)$ is compactly contained in $q$, since
+$\|h_n\|_\infty$ is smaller than its scalar rank.
+Thin complementability gives
+\[
+ u_n=j(h_n)+v_n,
+\]
+with $v_n$ soft thin of rank $t_nf$.
+
+These $v_n$ are cofinal, though not necessarily increasing.
+For any thin $a'\ll x$, insert an intermediate cutoff and
+use softness to choose $\varepsilon>0$ and $N$ with
+$a'+\beta_\varepsilon\leq u_N$.
+For all large $n$, $j(h_n)\leq\beta_\varepsilon$, so
+\[
+ a'+\beta_\varepsilon\leq u_n
+      =v_n+j(h_n)\leq v_n+\beta_\varepsilon.
+\]
+Thin common-summand cancellation
+\hyperref[ref:TV]{[TV]}, Lemma~6.9, gives $a'\leq v_n$.
+Apply this cofinality above an intermediate cutoff at each
+step to extract a rapidly increasing subsequence with
+supremum $x$.
+\end{proof}
+
+The one-sided cost along this ray is
+\[
+ \nu_f(k)=\inf\{t>0:J(tf)+k\in M\}.
+\]
+Together with Proposition~\ref{prop:weighted-cofinality}, it
+gives the same admissible-sequence construction as the
+constant-rank completion. Comparisons between arbitrary
+profiles still require the actual positive cone. Neither
+\eqref{eq:weighted-stable} nor \eqref{eq:EN-diameter}
+determines that cone from affine halfspaces.
+
+\section{Failure of projection-approximate-identity descent}
+
+For the contractible cube systems, every projection class in
+$S$ is scalar.  This extra fact gives a concrete consequence which
+does not hold merely by knowing the abstract multiplier group.
+
+\begin{theorem}\hypertarget{thm:descent}{}\label{thm:descent}
+Let $A$ be a positive-coordinate-tail Toms cube algebra.  For every
+integer $p\geq2$ there is a separable, simple, nuclear, stably finite
+algebra $C$ of stable rank one and continuous scale such that
+$M_p(C)$ has an approximate identity of projections, while $C$ has
+no such approximate identity.
+Moreover $K_0(C)$, with its positive cone, is the same scalar ordered
+group as $K_0(A)$, and $K_1(C)=0$.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:root-input} and represent $a_p$ by a Hilbert module
+$X$.  Put $C=\K_A(X)$.  It is a full hereditary algebra in a
+stabilization of $A$, so it has the stated simplicity, nuclearity,
+finiteness, stable rank and ordered ideal K-theory.  The scale
+$a_p$ is thin, hence $C$ has continuous scale by the thin-scale
+criterion cited above.
+
+The equality $pa_p=\beta_1$ and stable rank one give an actual
+module isomorphism
+\[
+ X^{\oplus p}\cong H_{\beta_1}.
+\]
+Consequently
+$M_p(C)\cong\K_A(H_{\beta_1})$.
+Set $q_0=0$ and choose an increasing sequence $q_j\in G$, with $q_j<1$ and
+$q_j\to1$.  The direct sum of projective modules of scalar classes
+$(q_j-q_{j-1})u$ represents $\beta_1$.  Projections onto its finite
+partial sums form an approximate identity for its compact operators.
+This proves the assertion for $M_p(C)$.
+
+Suppose $C$ had an approximate identity of projections.  Since $C$
+is separable, it then has an increasing sequence of such projections;
+this standard replacement follows by successively perturbing a
+sufficiently far approximate-unit projection to contain the preceding
+one.  Let their ambient scalar classes be $r_ju$.  Their supremum
+is the scale $a_p$, so $r_j\to1/p$ by a normalized trace.
+Each $r_j<1/p$.  Indeed, equality would give a scalar compact
+subelement of rank $1/p$ below $a_p$; multiplying by $p$ would
+give $u\leq pa_p=\beta_1$, which is impossible since $u$ is
+compact and $\beta_1$ is the supremum of scalar projections of
+rank strictly less than one.  Hence
+\[
+ a_p=\sup_jr_ju=\beta_{1/p},
+\]
+contrary to \eqref{eq:root-input}.
+\end{proof}
+
+\section{What the computation retains}
+
+The multiplier group is naturally the group of thin Cuntz classes;
+this identification retains its algebraic positive cone, its scalar
+subgroup, and the specified multiplier unit.  The abstract formula
+\eqref{eq:group} forgets this additional structure.  The metric proof
+shows why the torsion is much larger than a single copy of $\Q/\Z$:
+every scalar corner produces nonzero prime torsion arbitrarily close
+to zero, and completeness turns this into continuum prime rank.
+
+For each normalized trace the extension to a bounded thin scale
+defines a pairing on $K_0(\M(B))$; all of its torsion lies in the
+kernel.  The trace pairing splits as in \eqref{eq:split}, and the
+metric recovers the cone by Proposition~\ref{prop:cone}.  However,
+the metric on the trace kernel and its interaction with nonconstant
+affine directions are not explicitly classified.  The full positive
+cone and the resulting ordered interval completion are therefore
+not calculated by the abstract group formula.
+Those are separate parts of the full computations asked for in
+Gardella--Perera Problems~16.1 and~16.2.
+
+\appendix
+\section{Exact one-sided lifting of roots}\hypertarget{app:one-sided-roots}{}\label{app:one-sided-roots}
+
+The positive thin divisibility used throughout the paper gives a
+quantitative statement for one orientation of the scalar cost.
+It is distinct from a lifting estimate for the symmetric metric.
+
+Fix $f\in\Aff(T(A))_{++}$ and retain
+\[
+ \nu_f(k)=\inf\{t>0:J(tf)+k\in M\},\qquad k\in K.
+\]
+Scalar openness of $M$ implies that $t>\nu_f(k)$ gives
+$J(tf)+k\in M$, and that membership in $M$ gives
+$\nu_f(k)<t$. For the latter implication, subtract a small
+positive scalar class from the positive thin element, and then
+use the positive minimum and finite maximum of $f$.
+
+\begin{proposition}\hypertarget{prop:one-sided-roots}{}\label{prop:one-sided-roots}
+For every $k\in K$ and integer $n\geq1$,
+\begin{equation}\hypertarget{eq:root-quotient}{}\label{eq:root-quotient}
+ \nu_f(k)=n\inf\{\nu_f(h):h\in K,\ nh=k\}.
+\end{equation}
+If $mk=0$, the roots used in this infimum belong to $K[mn]$.
+Equivalently, if $h_0$ is any chosen $n$th root of $k$, then
+for every $t>\nu_f(k)/n$ there is $z\in K[n]$ with
+$\nu_f(h_0+z)<t$.
+\end{proposition}
+
+\begin{proof}
+Subadditivity gives $\nu_f(k)\leq n\nu_f(h)$ for each root.
+Conversely, fix $s>\nu_f(k)$ and put $x=J(sf)+k\in M$.
+Exact positive thin divisibility, the input
+\hyperref[ref:E]{[E]} proved using Ortus--Pardo's interval
+theorem, gives $y\in M$ with $ny=x$. Applying $\rho$ gives
+$\rho(y)=sf/n$. Therefore
+\[
+ h=y-J((s/n)f)\in K,\qquad nh=k,\qquad
+ \nu_f(h)<s/n.
+\]
+Let $s\downarrow\nu_f(k)$ to prove
+\eqref{eq:root-quotient}. If $mk=0$, then $mn h=0$.
+Finally, any two $n$th roots differ by an element of $K[n]$,
+which proves the translated formulation.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:coherent-forward-roots}{}\label{cor:coherent-forward-roots}
+Fix a prime $p$, $k_0\in K$ and $\varepsilon>0$. There are
+$k_j\in K$ with $pk_{j+1}=k_j$ and
+\begin{equation}\hypertarget{eq:coherent-forward}{}\label{eq:coherent-forward}
+ \nu_f(k_0)\leq p^j\nu_f(k_j)
+        <\nu_f(k_0)+\varepsilon\qquad(j\geq1).
+\end{equation}
+If $k_0$ has finite order $m$, then $mp^j k_j=0$.
+If its order is exactly $m$ and $p\mid m$, the order of $k_j$
+is exactly $mp^j$.
+\end{corollary}
+
+\begin{proof}
+Choose positive $\varepsilon_j$ with
+$\sum_{j\geq0}\varepsilon_j<\varepsilon$.
+After choosing $k_j$, apply Proposition~\ref{prop:one-sided-roots}
+to select a root satisfying
+\[
+ p^{j+1}\nu_f(k_{j+1})
+    <p^j\nu_f(k_j)+\varepsilon_j.
+\]
+The opposite weak inequality follows from subadditivity.
+Iteration proves \eqref{eq:coherent-forward} and the stated
+annihilator relation. If $p\mid m$, the identity
+$p^j k_j=k_0$ forces the $p$-primary order to increase by
+exactly $j$, while the other prime-primary orders are unchanged.
+\end{proof}
+
+The one-sided proof alone does not control $\nu_f(-h)$.
+The refinement property of $M$ supplies the additional ingredient:
+the companion paper \hyperref[ref:SR]{[SR]}, Theorem~3.1, proves
+\[
+ \ell_f(k)=n\inf_{nh=k}\ell_f(h),\qquad
+ \operatorname{dist}_{\ell_f}(k,K[n])=\ell_f(nk)/n.
+\]
+Its Corollary~3.2 and Theorem~4.1 show that every primary torsion
+subgroup is dense in $K$, every element lies on a Lipschitz
+one-parameter subgroup, and every nonzero finite-order element
+lies in a compact circle subgroup. Its Theorem~5.1 and
+Corollary~5.2 also extend every prescribed thin canonical root
+to a unital Jiang--Su Cu-morphism with canonical soft unit and
+thin finite values. These statements use constrained refinement
+in addition to exact positive divisibility; no simultaneous
+isometric extension of a finite cost table is asserted.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{99}
+\bibitem[BH]{ref:BH}\hypertarget{ref:BH}{}\label{ref:BH}
+D. Burghelea and D. Henderson,
+\emph{Smoothings and homeomorphisms for Hilbert manifolds},
+Bull. Amer. Math. Soc. \textbf{76} (1970), 1261--1265,
+Theorem~0.1.
+\href{https://doi.org/10.1090/S0002-9904-1970-12630-1}{doi:10.1090/S0002-9904-1970-12630-1}.
+\bibitem[CEI]{ref:CEI}\hypertarget{ref:CEI}{}\label{ref:CEI}
+K. T. Coward, G. A. Elliott and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for C*-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem[ERS]{ref:ERS}\hypertarget{ref:ERS}{}\label{ref:ERS}
+G. A. Elliott, L. Robert and L. Santiago,
+\emph{The cone of lower semicontinuous traces on a C*-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005, Theorem~4.4.
+\href{https://arxiv.org/abs/0805.3122}{arXiv:0805.3122}.
+\bibitem[EHT]{ref:EHT}\hypertarget{ref:EHT}{}\label{ref:EHT}
+G. A. Elliott, T. Ho and A. S. Toms,
+\emph{A class of simple C*-algebras with stable rank one},
+J. Funct. Anal. \textbf{256} (2009), 307--322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}.
+\bibitem[EN]{ref:EN}\hypertarget{ref:EN}{}\label{ref:EN}
+G. A. Elliott and Z. Niu,
+\emph{Remarks on Villadsen algebras, II: A generalized construction
+and the comparison radius function},
+\href{https://arxiv.org/abs/2510.13695v2}{arXiv:2510.13695v2},
+4 December 2025, Theorems~1.2 and~5.5.
+\bibitem[DT]{ref:DT}\hypertarget{ref:DT}{}\label{ref:DT}
+T. Dobrowolski and H. Toru\'nczyk,
+\emph{Separable complete ANR's admitting a group structure are
+Hilbert manifolds}, Topology Appl. \textbf{12} (1981), 229--235.
+\href{https://doi.org/10.1016/0166-8641(81)90001-8}{doi:10.1016/0166-8641(81)90001-8}.
+\bibitem[Fuchs]{ref:Fuchs}\hypertarget{ref:Fuchs}{}\label{ref:Fuchs}
+L. Fuchs, \emph{Abelian Groups}, Springer Monographs in Mathematics,
+Springer, 2015, Chapter~4, Section~3, Theorem~3.1, p.~140.
+\href{https://doi.org/10.1007/978-3-319-19422-6}{doi:10.1007/978-3-319-19422-6}.
+\bibitem[Haagerup]{ref:Haagerup}\hypertarget{ref:Haagerup}{}\label{ref:Haagerup}
+U. Haagerup, \emph{Quasitraces on exact C*-algebras are traces},
+2014. \href{https://arxiv.org/abs/1403.7653}{arXiv:1403.7653}.
+\bibitem[Kubis]{ref:Kubis}\hypertarget{ref:Kubis}{}\label{ref:Kubis}
+W. Kubi\'s, \emph{Injective objects and retracts of Fra\"iss\'e limits},
+\href{https://arxiv.org/abs/1107.4620}{arXiv:1107.4620v4},
+Theorem~3.17.
+\bibitem[TV]{ref:TV}\hypertarget{ref:TV}{}\label{ref:TV}
+H. Thiel and E. Vilalta, \emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016.
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522}, version~2.
+\bibitem[TW]{ref:TW}\hypertarget{ref:TW}{}\label{ref:TW}
+A. S. Toms and W. Winter,
+\emph{The Elliott conjecture for Villadsen algebras of the first type},
+J. Funct. Anal. \textbf{256} (2009), 1311--1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}.
+\bibitem[Uspenskij]{ref:Uspenskij}\hypertarget{ref:Uspenskij}{}\label{ref:Uspenskij}
+V. Uspenskij, \emph{The Urysohn universal metric space is
+homeomorphic to a Hilbert space},
+\href{https://arxiv.org/abs/math/0309101}{arXiv:math/0309101},
+Theorem~2.1.
+\bibitem[D]{ref:D}\hypertarget{ref:D}{}\label{ref:D}
+\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras:
+two-colour refinement and exact almost divisibility},
+companion proof paper, 5 November 2026,
+\href{../../../manuscripts/cu-dimension/main.pdf}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras Two-colour refinement and exact almost divisibility}}.
+\bibitem[E]{ref:E}\hypertarget{ref:E}{}\label{ref:E}
+\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups:
+an interval theorem and coherent rational roots},
+companion proof paper, 5 November 2026,
+\href{../../roots-and-thin-classes/exact_soft_divisibility/main.pdf}{\emph{Exact divisibility of zero-dimensional soft Cuntz semigroups An interval theorem and coherent rational roots}}.
+\bibitem[J]{ref:J}\hypertarget{ref:J}{}\label{ref:J}
+\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen
+algebras of the first type}, companion proof paper, 5 November 2026,
+\href{../../../manuscripts/jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}}.
+\bibitem[R]{ref:R}\hypertarget{ref:R}{}\label{ref:R}
+\emph{Prescribed soft unit values and multiplier torsion:
+an exact criterion for Jiang--Su rays},
+companion proof paper, 5 November 2026,
+\href{../idempotent_multiplier_root_criterion/main.pdf}{\emph{Prescribed soft unit values and multiplier torsion An exact criterion for Jiang--Su rays}}.
+\bibitem[S]{ref:S}\hypertarget{ref:S}{}\label{ref:S}
+\emph{A scalar-rank retract for diagonal AH algebras:
+an exact model and a split Jiang--Su stabilization map},
+companion proof paper, 5 November 2026,
+\href{../../explicit-comparison-models/scalar_rank_retract/main.pdf}{\emph{A scalar-rank retract for diagonal AH algebras: an exact model and a split Jiang--Su stabilization map}}.
+\bibitem[SR]{ref:SR}\hypertarget{ref:SR}{}\label{ref:SR}
+\emph{Symmetric root lifting in the thin Cuntz group:
+Exact metric quotients and prescribed thin Jiang--Su rays},
+companion proof paper, 5 November 2026,
+\href{../../roots-and-thin-classes/symmetric_root_lifting/main.pdf}{\emph{Symmetric root lifting in the thin Cuntz group Exact metric quotients and prescribed thin Jiang--Su rays}}.
+\end{thebibliography}
+\endgroup
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

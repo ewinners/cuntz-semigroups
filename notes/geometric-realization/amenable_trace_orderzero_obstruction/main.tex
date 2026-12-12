@@ -1,0 +1,648 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\AT}{\operatorname{AT}}
+\newcommand{\Her}{\operatorname{Her}}
+\newcommand{\cpc}{\operatorname{cpc}_{\perp}}
+\newcommand{\WW}{\operatorname{WW}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Amenable traces and order-zero maps into stable finite targets}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let \(A\) and \(B\) be separable unital \(C^*\)-algebras, and suppose
+that \(B\) admits a faithful amenable tracial state. We prove that a
+nonzero completely positive contractive order-zero map
+\(A\to B\otimes\K\) forces \(A\) to admit an amenable tracial state.
+Neither exactness of \(A\) nor injectivity of a GNS von Neumann algebra
+is assumed. The argument combines a weighted central-state calculation
+with an explicit hereditary transport of a nonzero cutoff into a finite
+matrix corner. Consequently, for every countable nonamenable discrete
+group \(\Gamma\), every order-zero map from \(C_r^*(\Gamma)\), or from
+its stabilization, to \(B\otimes\K\) is zero, and the corresponding
+concrete stabilized bivariant Cuntz semigroup vanishes. The group-theoretic
+input and the earlier homomorphism obstruction are due to Brown. We
+state precisely the unitality and faithfulness boundaries and distinguish
+amenability of traces from injectivity of their GNS algebras.
+\end{abstract}
+
+
+
+\section{Statement and relation to the existing obstruction}
+
+Throughout the main statements, \(C^*\)-algebras are separable, and
+\(\K=\K(\ell^2)\). We write \(\cpc(A,D)\) for the set of completely
+positive contractive order-zero maps from \(A\) to \(D\), and
+\(\AT(A)\) for the set of amenable tracial states of a unital algebra
+\(A\). A completely positive map has order zero if it preserves
+orthogonality of positive elements.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+Let \(A\) and \(B\) be unital \(C^*\)-algebras. Suppose that \(B\)
+has a faithful amenable tracial state. If
+\[
+ \cpc(A,B\otimes\K)\ne\{0\},
+\]
+then \(\AT(A)\ne\varnothing\). In particular, if
+\(\AT(A)=\varnothing\), then
+\begin{equation}\hypertarget{eq:vanishing}{}\label{eq:vanishing}
+ \cpc(A,B\otimes\K)=\{0\},
+ \qquad
+ \cpc(A\otimes\K,B\otimes\K)=\{0\},
+ \qquad
+ \WW(A,B)=0.
+\end{equation}
+\end{theorem}
+
+Here \(\WW(A,B)\) is the concrete stabilized bivariant Cuntz
+semigroup of Bosa, Tornetta, and Zacharias
+\cite[Definition~2.31]{BTZ}; its representatives are c.p.c.\ order-zero
+maps \(A\otimes\K\to B\otimes\K\). Thus its vanishing in
+\eqref{eq:vanishing} follows from vanishing of the entire set of
+representatives, independently of any comparison with an abstract
+internal hom.
+
+Brown's work already establishes amenable traces as obstructions to
+homomorphisms. In particular, his Proposition~4.1.1 characterizes
+amenability of a discrete group by the existence of an amenable trace
+on its reduced group algebra, and his Corollaries~4.2.3--4.2.4 exclude
+the corresponding homomorphisms into tracial WEP targets and embeddings
+into stably finite nuclear targets \cite{Brown}. The contribution of
+the argument below is the explicit passage through general order-zero
+maps and stabilized targets. We do not claim that the underlying
+amenable-trace obstruction is new, nor that a search of these cited
+sources certifies priority for the order-zero formulation.
+
+The theorem also complements a different, stronger conclusion available
+under a stronger target hypothesis. If the faithful trace representation
+of \(B\) generates an injective von Neumann algebra, compression of a
+supporting representation to a finite-trace spectral projection produces
+a trace of \(A\) with injective GNS algebra. The present proof does not
+use that conclusion: an amenable trace on a general nonexact algebra
+need not have injective GNS algebra.
+
+\section{Amenable traces and weighted order-zero pullback}
+
+We recall the two standard characterizations used in the proof.
+A tracial state \(\tau\) on a unital algebra \(D\) is amenable if,
+in a faithful unital representation \(D\subseteq\B(H)\), it admits a
+\(D\)-central state extension \(\Omega\) to \(\B(H)\):
+\[
+ \Omega|_D=\tau,\qquad
+ \Omega(dX)=\Omega(Xd)
+ \quad(d\in D,\ X\in\B(H)).
+\]
+This condition is independent of the faithful representation. Equivalently,
+there are unital completely positive maps
+\(\varphi_n:D\to M_{k(n)}\) such that
+\begin{equation}\hypertarget{eq:ucp-amenability}{}\label{eq:ucp-amenability}
+ \|\varphi_n(ab)-\varphi_n(a)\varphi_n(b)\|_{2,\tr_{k(n)}}\longrightarrow0,
+ \qquad
+ \tr_{k(n)}(\varphi_n(a))\longrightarrow\tau(a)
+\end{equation}
+for all \(a,b\in D\). These equivalences are Brown's
+Theorem~3.1.6, with the central-state definition in his Definition~1.1
+\cite{Brown}. We shall use the central-state characterization to
+construct the trace and \eqref{eq:ucp-amenability} to justify its
+pullback through a possibly nonfaithful homomorphism.
+
+\begin{lemma}\hypertarget{lem:hom-pullback}{}\label{lem:hom-pullback}
+Let \(\rho:A\to D\) be a unital homomorphism of unital algebras.
+If \(\omega\in\AT(D)\), then \(\omega\circ\rho\in\AT(A)\).
+The homomorphism \(\rho\) need not be injective.
+\end{lemma}
+
+\begin{proof}
+Choose u.c.p.\ maps \(\varphi_n:D\to M_{k(n)}\) satisfying
+\eqref{eq:ucp-amenability} for \(\omega\). Then
+\(\varphi_n\circ\rho\) are u.c.p.\ and
+\[
+ (\varphi_n\circ\rho)(ab)
+ -(\varphi_n\circ\rho)(a)(\varphi_n\circ\rho)(b)
+ =
+ \varphi_n(\rho(a)\rho(b))
+ -\varphi_n(\rho(a))\varphi_n(\rho(b)).
+\]
+Their normalized traces converge to \(\omega\circ\rho\).
+The characterization \eqref{eq:ucp-amenability} proves the assertion.
+\end{proof}
+
+The direction in this lemma is pullback. We make no claim that
+amenability of a trace automatically descends through an arbitrary
+quotient map.
+
+Winter and Zacharias already prove that composition of a positive
+tracial functional with an order-zero map is tracial
+\cite[Corollary~3.4]{WZ}. The following proof additionally preserves
+amenability; the cited numbering is that of their arXiv version
+(the published paper numbers the trace statement as Corollary~4.4).
+
+\begin{lemma}[Weighted order-zero pullback]\hypertarget{lem:weighted}{}\label{lem:weighted}
+Let \(A,B\) be unital, let \(\tau\in\AT(B)\), and let
+\(\theta:A\to B\) be c.p.c.\ and order zero. Put \(h=\theta(1_A)\).
+If \(\tau(h)>0\), then
+\begin{equation}\hypertarget{eq:weighted-trace}{}\label{eq:weighted-trace}
+ \sigma(a)=\frac{\tau(\theta(a))}{\tau(h)},\qquad a\in A,
+\end{equation}
+is an amenable tracial state on \(A\).
+\end{lemma}
+
+\begin{proof}
+Represent \(B\) faithfully and unitally on a Hilbert space \(H\),
+and let \(\Omega\) be a \(B\)-central state on \(\B(H)\)
+extending \(\tau\). By the supporting-homomorphism theorem for
+order-zero maps \cite[Theorem~2.3]{WZ}, there is a homomorphism
+\(\pi:A\to\B(H)\) such that
+\[
+ \theta(a)=h\pi(a)=\pi(a)h,\qquad
+ \pi(1_A)=p=s(h).
+\]
+Here \(s(h)\) is the support projection of \(h\), and the range
+of \(\pi\) acts on \(pH\). The theorem may be applied in the
+nondegenerate representation of \(C^*(\theta(A))\) on \(pH\),
+and the resulting operators are extended by zero on \((1-p)H\).
+
+Set \(c=h^{1/2}\). Functional calculus for order-zero maps
+\cite[Corollary~3.2]{WZ} gives
+\[
+ c\pi(a)=\pi(a)c\in B
+ \qquad(a\in A).
+\]
+Define
+\[
+ \Omega_h(X)=\frac{\Omega(cXc)}{\tau(h)}
+ \qquad(X\in\B(H)).
+\]
+This is a state, and \(\Omega_h(p)=1\). Its restriction to
+\(\B(pH)=p\B(H)p\) is consequently a state with unit \(p\).
+
+For \(a\in A\), write \(d=c\pi(a)\in B\). Since \(\Omega\)
+centralizes both \(c\) and \(d\), for \(X\in\B(H)\) we have
+\begin{align*}
+ \Omega(c\pi(a)Xc)
+ &=\Omega(dXc)
+ =\Omega(Xcd)
+ =\Omega(Xh\pi(a)),\\
+ \Omega(cX\pi(a)c)
+ &=\Omega(cXd)
+ =\Omega(Xdc)
+ =\Omega(Xh\pi(a)).
+\end{align*}
+Therefore \(\Omega_h\) centralizes \(\pi(A)\). The concrete
+unital algebra \(\pi(A)\subseteq\B(pH)\) is faithfully
+represented there, so the restriction
+\(\omega=\Omega_h|_{\pi(A)}\) is an amenable tracial state.
+Moreover,
+\[
+ \omega(\pi(a))
+ =\frac{\Omega(c\pi(a)c)}{\tau(h)}
+ =\frac{\tau(h\pi(a))}{\tau(h)}
+ =\sigma(a).
+\]
+The map \(\pi:A\to\pi(A)\) is unital when \(\pi(A)\) is
+given its unit \(p\). Lemma~\ref{lem:hom-pullback} shows that
+\(\sigma=\omega\circ\pi\) is amenable. In particular, neither
+faithfulness of \(\pi\) nor exactness of \(A\) is needed.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:matrix}{}\label{lem:matrix}
+If \(\tau\) is an amenable tracial state on a unital algebra
+\(B\), then \(\tau\otimes\tr_N\) is amenable on \(M_N(B)\).
+If \(\tau\) is faithful, then \(\tau\otimes\tr_N\) is faithful.
+\end{lemma}
+
+\begin{proof}
+With \(B\subseteq\B(H)\) and \(\Omega\) as above, define a
+state on \(\B(H\otimes\C^N)\) by
+\[
+ \Omega_N([X_{ij}])=\frac1N\sum_{i=1}^N\Omega(X_{ii}).
+\]
+For \(b=[b_{ij}]\in M_N(B)\) and \(X=[X_{ij}]\),
+\[
+ \Omega_N(bX)
+ =\frac1N\sum_{i,j}\Omega(b_{ij}X_{ji})
+ =\frac1N\sum_{i,j}\Omega(X_{ji}b_{ij})
+ =\Omega_N(Xb).
+\]
+The restriction of \(\Omega_N\) is \(\tau\otimes\tr_N\),
+which proves amenability. Faithfulness is the usual
+faithfulness of the tensor product of a faithful tracial
+state with the normalized matrix trace. Directly, if
+\(x=y^*y\in M_N(B)_+\) has zero trace, the equality
+\[
+ (\tau\otimes\tr_N)(y^*y)
+ =\frac1N\sum_{i,j}\tau(y_{ij}^*y_{ij})=0
+\]
+forces every \(y_{ij}\) to be zero.
+\end{proof}
+
+\section{Transport of a cutoff into a finite matrix corner}
+
+The trace on \(B\otimes\K\) naturally associated with a bounded
+trace on \(B\) is usually unbounded. To avoid applying a bounded
+central-state argument to that semifinite trace, we transport a
+nonzero cutoff into an actual finite matrix corner. We give the
+norm argument explicitly.
+
+For a positive element \(a\) in an algebra \(D\), write
+\(\Her(a)=\overline{aDa}\). Polar decompositions below are
+taken in \(D^{**}\).
+
+\begin{lemma}[Hereditary transport]\hypertarget{lem:transport}{}\label{lem:transport}
+Let \(D\) be a \(C^*\)-algebra, \(p\in D\) a projection, and
+\(h\in D_+\). Suppose that \(\nu>0\) and
+\[
+ \|h-php\|<\nu.
+\]
+Put \(d=(h-2\nu)_+\). There is \(x\in D\) such that
+\[
+ x^*x=d,\qquad px=x.
+\]
+If \(x=v d^{1/2}\) is its polar decomposition, then
+\[
+ a\longmapsto vav^*
+\]
+is a homomorphism from \(\Her(d)\) onto \(\Her(xx^*)\),
+and in fact a \(C^*\)-algebra isomorphism. In particular,
+\(\Her(xx^*)\subseteq pDp\).
+\end{lemma}
+
+\begin{proof}
+Put \(b=php\) and \(z=b^{1/2}d^{1/2}\). Since \(b\ge h-\nu\),
+functional calculus for \(h\) gives
+\begin{equation}\hypertarget{eq:polar-lower}{}\label{eq:polar-lower}
+ z^*z=d^{1/2}bd^{1/2}
+ \ge d^{1/2}(h-\nu)d^{1/2}
+ =d^2+\nu d
+ \ge\nu d.
+\end{equation}
+Also \(z^*z\le\|b\|d\). Thus the support projection of
+\(|z|\) is \(s(d)\). Let \(z=v|z|\) be its polar
+decomposition in \(D^{**}\); then
+\[
+ v^*v=s(d),\qquad pv=v.
+\]
+The latter equality follows from \(pz=z\).
+
+Define \(x=v d^{1/2}\), initially in \(D^{**}\). We verify
+that \(x\in D\). For \(\delta>0\), choose a continuous function
+\(f_\delta:[0,\infty)\to[0,1]\) that vanishes on
+\([0,\delta]\) and is one on \([2\delta,\infty)\). The function
+\(g_\delta(t)=f_\delta(t)/t\), extended by zero at zero,
+is continuous. Hence
+\[
+ v f_\delta(|z|)d^{1/2}
+ =z g_\delta(|z|)d^{1/2}\in D.
+\]
+Using \eqref{eq:polar-lower}, we obtain
+\begin{align*}
+ \|(1-f_\delta(|z|))d^{1/2}\|^2
+ &=\|(1-f_\delta(|z|))d(1-f_\delta(|z|))\|\\
+ &\le \nu^{-1}
+   \|(1-f_\delta(|z|))|z|^2(1-f_\delta(|z|))\|\\
+ &\le 4\delta^2/\nu .
+\end{align*}
+Thus these elements converge in norm to \(v d^{1/2}=x\),
+and \(x\in D\). We have
+\[
+ x^*x=d^{1/2}s(d)d^{1/2}=d,\qquad px=x.
+\]
+This also shows that \(v\) is the polar partial isometry of
+\(x\), unless \(d=0\), in which case the assertion is
+immediate with \(x=0\).
+
+For completeness, conjugation by this polar partial isometry
+really takes the indicated hereditary subalgebras into \(D\).
+If \(e_n(t)=t/(t+1/n)\), then
+\[
+ v e_n(d)
+ =x\,\frac{d^{1/2}}{d+1/n}\in D.
+\]
+The elements \(e_n(d)\) form an approximate unit for \(\Her(d)\).
+Consequently \(vav^*\) is the norm limit of
+\[
+ (v e_n(d))\,a\,(v e_n(d))^*\in D
+ \qquad(a\in\Her(d)).
+\]
+It belongs to \(\Her(xx^*)\), because
+\(v e_n(d)v^*=e_n(xx^*)\). Conversely the same argument
+applied to \(x^*\) shows that \(b\mapsto v^*bv\) takes
+\(\Her(xx^*)\) into \(\Her(d)\). Since \(v^*v=s(d)\)
+and \(vv^*=s(xx^*)\), these are inverse homomorphisms.
+Finally \(px=x\) implies \(p(xx^*)=(xx^*)p=xx^*\),
+and therefore \(\Her(xx^*)\subseteq pDp\).
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:finite-corner}{}\label{prop:finite-corner}
+Let \(A\) and \(B\) be unital. If there is a nonzero c.p.c.\
+order-zero map \(A\to B\otimes\K\), then for some finite
+\(N\) there is a nonzero c.p.c.\ order-zero map
+\(A\to M_N(B)\).
+\end{proposition}
+
+\begin{proof}
+Let \(\theta:A\to B\otimes\K\) be nonzero and put
+\(h=\theta(1_A)\). Choose \(0<2\nu<\|h\|\). The projections
+\[
+ p_N=1_B\otimes P_N
+\]
+associated with the standard finite-rank projections \(P_N\)
+satisfy \(\|h-p_Nhp_N\|\to0\). Choose \(N\) so that this
+norm is less than \(\nu\), and write \(p=p_N\).
+Let \(d=(h-2\nu)_+\ne0\).
+
+The supporting homomorphism \(\pi\) of \(\theta\) gives
+another c.p.c.\ order-zero map
+\[
+ \theta_d(a)=d\pi(a),\qquad a\in A,
+\]
+by order-zero functional calculus \cite[Corollary~3.2]{WZ}.
+Its range lies in \(\Her(d)\). Indeed, \(\pi(a)\) commutes
+with \(d\), and the approximate unit \(e_n(d)=d/(d+1/n)\)
+satisfies
+\[
+ \|e_n(d)\theta_d(a)e_n(d)-\theta_d(a)\|
+ \le \|e_n(d)^2d-d\|\,\|a\|\longrightarrow0.
+\]
+The product on the left belongs to \(\Her(d)\), so this
+norm convergence establishes the claim.
+
+By Lemma~\ref{lem:transport}, \(\Her(d)\) is isomorphic
+to a hereditary subalgebra of \(p(B\otimes\K)p=M_N(B)\).
+Composing \(\theta_d\) with this isomorphism gives a c.p.c.\
+order-zero map \(\psi:A\to M_N(B)\). It is nonzero, since
+\(\theta_d(1_A)=d\ne0\).
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:finite-corner} concerns existence of a
+nonzero order-zero map. It does not assert that a given map
+into \(B\otimes\K\) itself has range in a finite matrix corner,
+nor that it is unitarily conjugate to such a map. The passage
+to a nonzero cutoff is part of the proof.
+\end{remark}
+
+\section{The obstruction and reduced group algebras}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(\tau\) be the faithful amenable tracial state on \(B\).
+If \(\theta:A\to B\otimes\K\) is nonzero, apply
+Proposition~\ref{prop:finite-corner} to obtain a nonzero
+c.p.c.\ order-zero map \(\psi:A\to M_N(B)\).
+The trace \(\tau_N=\tau\otimes\tr_N\) is amenable and
+faithful by Lemma~\ref{lem:matrix}. Thus
+\[
+ \tau_N(\psi(1_A))>0.
+\]
+Lemma~\ref{lem:weighted} gives the amenable tracial state
+\[
+ a\longmapsto
+ \frac{\tau_N(\psi(a))}{\tau_N(\psi(1_A))}
+\]
+on \(A\). This proves the first assertion.
+
+Now suppose \(\AT(A)=\varnothing\). The assertion just
+proved gives \(\cpc(A,B\otimes\K)=\{0\}\). If
+\(\Theta:A\otimes\K\to B\otimes\K\) is c.p.c.\ and
+order zero, its restriction to every diagonal corner
+\(A\otimes e_{jj}\cong A\) vanishes. Hence
+\[
+ \Theta(1_A\otimes P_N)=0
+\]
+for every \(N\). A positive element \(y\) of
+\(A\otimes M_N\) satisfies
+\[
+ 0\le\Theta(y)
+ \le \|y\|\Theta(1_A\otimes P_N)=0.
+\]
+Linearity and norm density of the union of these finite
+matrix corners imply \(\Theta=0\). This proves both
+map-vanishing statements in \eqref{eq:vanishing}. The
+definition of \(\WW\) then gives its vanishing as well.
+\end{proof}
+
+\begin{proposition}[Brown]\hypertarget{prop:group-traces}{}\label{prop:group-traces}
+For a countable discrete group \(\Gamma\),
+\[
+ \AT(C_r^*(\Gamma))\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \Gamma\text{ is amenable}.
+\]
+In particular, a nonamenable group has no amenable tracial
+state on its reduced algebra, whether or not that algebra
+is simple or has a unique trace.
+\end{proposition}
+
+\begin{proof}
+This is \cite[Proposition~4.1.1 and Corollary~4.1.2]{Brown}.
+We recall the direction used here. If \(\tau\) were an
+amenable trace on \(C_r^*(\Gamma)\), a central-state
+extension in the faithful left regular representation
+would give a \(C_r^*(\Gamma)\)-central state
+\(\Omega\) on \(\B(\ell^2(\Gamma))\). For \(f\in\ell^\infty(\Gamma)\),
+let \(D_f\) denote its diagonal multiplication operator.
+Then
+\[
+ m(f)=\Omega(D_f)
+\]
+is a state on \(\ell^\infty(\Gamma)\). If \(\lambda_g\)
+is a left regular unitary, centrality gives
+\[
+ m(g\cdot f)
+ =\Omega(\lambda_gD_f\lambda_g^*)
+ =\Omega(D_f).
+\]
+Thus \(m\) is a left invariant mean and \(\Gamma\) is
+amenable. The converse follows from nuclearity of the
+reduced algebra of an amenable group and amenability of
+traces on a nuclear algebra, as in Brown's proof.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:groups}{}\label{cor:groups}
+Let \(\Gamma\) be a countable nonamenable discrete group,
+and let \(B\) be unital with a faithful amenable tracial
+state. Then
+\[
+ \cpc(C_r^*(\Gamma),B\otimes\K)=\{0\},
+ \qquad
+ \cpc(C_r^*(\Gamma)\otimes\K,B\otimes\K)=\{0\},
+\]
+and
+\[
+ \WW(C_r^*(\Gamma),B)=0.
+\]
+No simplicity, uniqueness of trace, or exactness assumption
+on \(C_r^*(\Gamma)\) is required.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:group-traces} with
+Theorem~\ref{thm:main}.
+\end{proof}
+
+The corollary applies, for example, to a unital nuclear target
+equipped with a faithful tracial state, since its trace is amenable
+\cite[Section~4.2]{Brown}. It therefore includes UHF algebras
+and the Jiang--Su algebra. If an independent calculation gives a
+nonzero abstract internal hom for such a source and target, the
+order-zero realization map has image exactly zero. No new ordinary
+Cuntz-semigroup or internal-hom computation is implicit in that
+observation.
+
+\section{Scope, counterexamples, and historical boundaries}
+
+\subsection{The role of faithfulness}
+
+Lemma~\ref{lem:weighted} requires only
+\(\tau(\theta(1_A))>0\). Faithfulness in Theorem~\ref{thm:main}
+guarantees this after finite-corner transport for every nonzero map.
+It cannot simply be dropped from that theorem.
+
+For example, let \(A=C_r^*(\mathbb F_2)\) and
+\(B=\C\oplus A\). The state \(\tau(z,a)=z\) is an amenable
+tracial state on \(B\): it is a character, hence has exact
+finite-dimensional approximations. It is not faithful.
+The homomorphism \(a\mapsto(0,a)\) is a nonzero c.p.c.\
+order-zero map \(A\to B\), although \(\AT(A)=\varnothing\).
+The image is invisible to the specified trace.
+
+A separating family of amenable traces is sufficient in place of
+a single faithful amenable trace. To see this, transport a nonzero
+map into \(M_N(B)\) as above, choose a nonzero positive diagonal
+entry of \(\psi(1_A)\), and choose a member of the separating
+family which is nonzero there. Its matrix trace is nonzero on
+\(\psi(1_A)\), so Lemma~\ref{lem:weighted} applies. This is a
+direct variant of the same proof, without a claim that such a
+family exists for arbitrary finite targets.
+
+\subsection{Nonunital sources}
+
+The source-unitality hypothesis is essential when the conclusion
+is phrased as existence of a bounded tracial state. The algebra
+\(\K\) has no nonzero bounded trace but admits the nonzero
+identity map
+\[
+ \K\longrightarrow\C\otimes\K.
+\]
+The target \(\C\) has a faithful amenable tracial state.
+Thus absence of bounded amenable tracial states on an arbitrary
+nonunital source is not an obstruction of the stated kind.
+
+The stabilization assertion in Theorem~\ref{thm:main} remains valid
+because its source is explicitly \(A\otimes\K\), with \(A\)
+unital and \(\AT(A)=\varnothing\). It is proved using the
+unital diagonal corners, not by asserting that every nonunital
+source without bounded traces satisfies the theorem. More
+generally, if a nonunital algebra \(D\) has an increasing
+approximate unit of projections \(p_n\), and every nonzero
+unital corner \(p_nDp_n\) has no amenable tracial state,
+the same restriction-and-density argument gives
+\[
+ \cpc(D,B\otimes\K)=\{0\}.
+\]
+Indeed every restriction to \(p_nDp_n\) vanishes, hence every
+element \(p_nxp_n\) is annihilated, and these converge to \(x\).
+No assertion about arbitrary nonunital algebras, or about
+unbounded amenable traces, is required here.
+
+\subsection{Amenability versus injective GNS representations}
+
+Exactness plays no role in the proof of Theorem~\ref{thm:main}.
+It does enter a different equivalence: for exact algebras,
+amenability of a trace is equivalent to hyperfiniteness of its
+GNS algebra; Brown proves this in Corollary~4.3.6, with the
+locally reflexive version in Corollary~4.3.4 \cite{Brown}.
+That equivalence must not be applied to an arbitrary source.
+
+A concrete boundary example is the canonical trace on the full
+group algebra \(C^*(\mathbb F_2)\). Residual finiteness of
+\(\mathbb F_2\) makes this trace amenable
+\cite[Proposition~4.1.4]{Brown}, whereas its GNS algebra is
+the noninjective free-group factor \(L(\mathbb F_2)\).
+The theorem above yields an amenable trace on the source, not
+an injective GNS conclusion under its stated hypotheses.
+
+\subsection{What the result does and does not establish}
+
+The theorem is a necessary condition for a nonzero order-zero
+map. The existence of an amenable trace on \(A\) is not asserted
+to be sufficient for a map into a prescribed \(B\otimes\K\).
+Nor does the theorem supply an ordinary Cuntz-semigroup
+calculation for \(C_r^*(\Gamma)\). Such a calculation, if
+available independently, can be combined with the vanishing
+result to study the gap between concrete and abstract bivariant
+Cuntz invariants.
+
+Brown's group-algebra criterion, his earlier homomorphism
+obstructions, and Winter--Zacharias structure theory are
+essential published inputs. Brown also proves permanence of
+amenable traces under ideal and multiplier extensions
+\cite[Proposition~3.5.12 and its proof]{Brown}, which provides
+further historical context for the weighted-trace argument.
+We have included direct proofs of the weighted centrality and
+finite-corner transport steps so that their exact hypotheses
+can be checked independently. The present statement is not
+offered as a certified priority claim.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{Brown}
+N.~P.~Brown,
+\emph{Invariant means and finite representation theory of
+\(C^*\)-algebras},
+Memoirs of the American Mathematical Society
+\textbf{184} (2006), no.~865.
+\href{https://arxiv.org/abs/math/0304009}{arXiv:math/0304009}.
+Numbered statements cited above are those of the
+14 February 2006 arXiv version.
+
+\bibitem{BTZ}
+J.~Bosa, G.~Tornetta, and J.~Zacharias,
+\emph{A bivariant theory for the Cuntz semigroup},
+Journal of Functional Analysis \textbf{277} (2019), no.~4,
+1061--1111.
+\href{https://doi.org/10.1016/j.jfa.2019.05.002}
+{doi:10.1016/j.jfa.2019.05.002}.
+\href{https://eprints.gla.ac.uk/186332/1/186332.pdf}{Published text}.
+
+\bibitem{WZ}
+W.~Winter and J.~Zacharias,
+\emph{Completely positive maps of order zero},
+M\"unster Journal of Mathematics \textbf{2} (2009), 311--324.
+\href{https://arxiv.org/abs/0903.3290}{arXiv:0903.3290}.
+Numbered statements refer to the March 2009 arXiv version.
+
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\thb}{\theta}
+\newcommand{\eps}{\varepsilon}
+\title{Pairing independent localized unitary torsion\\
+\large Bidirectional comparison of two even-rank $\eta$-fields}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+For each even $m\geq2$, let $E_m$ be the nontrivial
+rank-$m$ bundle over $S^{2m+2}$ obtained as the
+hyperplane complement of
+$\eta_{2m+1}:S^{2m+2}\to S^{2m+1}\subset\C^{m+1}$.
+For one localized $E_m$ field, comparison with its
+trivial rank-$m$ counterpart costs exactly one extra
+target coordinate in either direction, for every
+common free stabilization. We prove the same cost
+for two independent fields of possibly different even ranks.
+Both upper bounds are actual uncut Hilbert-module
+embeddings. Kervaire's classical lifting formula
+trivializes the hyperplane bundle of the joined
+vector maps. That trivialization shows that the
+two orders of applying the specified one-line
+trivializations are homotopic. An endpoint-constant
+homotopy then gives both support-compatible
+embeddings, using opposite endpoint orders.
+For $C$ independent multiplicity-one fields this
+gives $1\leq q_C^\pm\leq\lceil C/2\rceil$;
+same-coordinate multiplicity at least two is
+trivial. The exact general product and asymptotic
+costs are not resolved by these arguments.
+\end{abstract}
+
+
+
+\section{Localized fields and the exact pair theorem}
+
+Write $\eta_n:S^{n+1}\to S^n$ for the suspended
+Hopf class, in the stable range used below. For even
+$m\geq2$, choose a unit-vector representative
+\begin{equation}\hypertarget{eq:seed}{}\label{eq:seed}
+v_m=\eta_{2m+1}:S^{2m+2}\longrightarrow
+S^{2m+1}\subset\C^{m+1},
+\qquad E_m=v_m^\perp.
+\end{equation}
+The specified added line, spanned by $v_m$, gives
+$E_m\oplus\thb^1\cong\thb^{m+1}$.
+Kervaire's computation shows that $E_m$ itself is
+nontrivial; Section~2 states the exact input.
+All its stable K-theory and Chern data vanish.
+
+On the compact cone $CS^{2m+2}$, with radial
+coordinate $r$, set $a_m=rp_{E_m}$ and $b_m=r1_m$.
+For a round $S^{2m+2}$ inside a cube, use
+$a_m=hp_{E_m}$ and $b_m=h1_m$, where $h$ is zero
+off a radial tube and one near its core; pull the
+bundle back radially and extend by zero. A radial
+segment joins a zero value to the core. These
+are continuous positive matrix fields, compared
+after stabilization.
+
+For independent factors $X_1,\ldots,X_C$, pull
+these fields back to $X=\prod_iX_i$ and take their
+external direct sums. Write $\thb^L$ for the
+constant free rank-$L$ module over $X$. The units
+used in common free summands are always global.
+
+\begin{theorem}\hypertarget{thm:pair}{}\label{thm:pair}
+Let $m_1,m_2\geq2$ be even, and use independent
+cone or round-tube localizations of $E_{m_1},E_{m_2}$.
+For every integer $L\geq0$, each of the comparisons
+\begin{align}
+[a_{m_1}]+[a_{m_2}]+[\thb^L]
+&\leq[b_{m_1}]+[b_{m_2}]+[\thb^{L+q}],\hypertarget{eq:pair}{}\label{eq:pair}\\
+[b_{m_1}]+[b_{m_2}]+[\thb^L]
+&\leq[a_{m_1}]+[a_{m_2}]+[\thb^{L+q}]\hypertarget{eq:reversepair}{}\label{eq:reversepair}
+\end{align}
+holds exactly when the integer $q\geq0$ satisfies
+$q\geq1$. At $q=1$ both comparisons are realized
+by actual isometric embeddings of the uncut
+range modules. A single localized seed has the
+same exact cost one in each direction.
+\end{theorem}
+
+Thus the independent comparison costs in both
+directions fail additivity even after arbitrary
+common free stabilization. The proof addresses
+the actual support boundaries. A trivialization
+on the full-rank core alone does not provide
+these embeddings.
+
+\section{The classical homotopy input}
+
+For the last-column fibration
+\begin{equation}\hypertarget{eq:fibration}{}\label{eq:fibration}
+U(n-1)\longrightarrow U(n)\longrightarrow S^{2n-1},
+\end{equation}
+the connecting homomorphism classifies the
+hyperplane complement of a unit-vector map.
+The following facts are precisely Kervaire's
+Lemmas~I.4 and I.5 \cite[p.~164]{Kervaire}.
+
+\begin{lemma}\hypertarget{lem:kervaire}{}\label{lem:kervaire}
+For $k\geq1$,
+\[
+\pi_{4k+1}U(2k)=\Z/2,
+\]
+with nonzero generator the connecting image
+$\partial\eta_{4k+1}$ from
+$U(2k)\to U(2k+1)\to S^{4k+1}$.
+If $q:U(2k)\to S^{4k-1}$ is last-column projection,
+then
+\begin{equation}\hypertarget{eq:lift}{}\label{eq:lift}
+q_*\bigl(\partial\eta_{4k+1}\bigr)
+=\eta_{4k-1}\eta_{4k}
+\quad\hbox{in }\pi_{4k+1}S^{4k-1}.
+\end{equation}
+\end{lemma}
+
+The first assertion makes \eqref{eq:seed}
+nontrivial when $m=2k$, despite its specified
+one-line trivialization. The second says that
+the stable $\eta^2$ class lifts to the indicated
+unitary group. Its associated hyperplane bundle
+is therefore trivial. This is stronger than
+merely knowing the abstract orders of the
+homotopy groups. For $k=3$, for example, the
+nonzero class in $\pi_{13}S^{11}$ lifts through
+$U(6)\to S^{11}$ and has zero connecting image
+in $\pi_{12}U(5)$; Kervaire's Lemma~I.6 also
+records the injection $\Z/360\to\Z/720$ in
+that exact sequence.
+
+We also use the unitary stable range:
+$\pi_jU(n)\cong\pi_jU$ for $j<2n$, and the
+stable even groups vanish. The clutching and
+stability conventions are as in \cite{Hatcher}.
+The join of two stable $\eta$ representatives
+is their stable product $\eta^2$; equivalently
+the join is the suspension of the smash
+product. All sphere dimensions below lie in
+the stable range for this degree-two class
+\cite{HatcherSS}.
+
+\section{Homotopic orders of the one-line trivializations}
+
+The geometric argument applies to any pair of
+spherical bundles satisfying the following
+hypotheses.
+
+\begin{lemma}\hypertarget{lem:geometric}{}\label{lem:geometric}
+Let $E_i$ be a rank-$m_i$ bundle on $S^{n_i}$,
+with a specified isometric trivialization
+$E_i\oplus\thb^1\cong\thb^{m_i+1}$.
+Let $v_i:S^{n_i}\to S^{2m_i+1}$ be the
+image unit vector of the added line, so
+$E_i=v_i^\perp$. Put $N=m_1+m_2+1$ and form
+\begin{equation}\hypertarget{eq:join}{}\label{eq:join}
+v_\theta=(\cos\theta\,v_1,\sin\theta\,v_2)
+\in S^{2N+1},\qquad0\leq\theta\leq\pi/2,
+\end{equation}
+on $S^{n_1}*S^{n_2}=S^{n_1+n_2+1}$.
+Assume the rank-$N$ bundle $V=v^\perp$ is trivial
+and $\pi_{n_i}U(N)=0$ for $i=1,2$.
+Then the two independently localized $E_i$ modules
+embed isometrically in their corresponding trivial
+rank-$m_i$ modules plus one global free coordinate.
+The reverse embedding also exists after adding
+one global free target coordinate. Both statements
+hold for compact cones and round-sphere tubes.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+\sigma_i:E_i\oplus\C\longrightarrow\C^{m_i+1},
+\qquad \sigma_i(e,z)=e+zv_i,
+\]
+and split the latter space as $\C^{m_i}\oplus\C$.
+Over $K=S^{n_1}\times S^{n_2}$ put
+$F=E_1\oplus E_2\oplus\C$.
+There are two ordered isometric trivializations
+$P_1,P_2:F\to\C^N$, with target order
+$\C^{m_1}\oplus\C^{m_2}\oplus\C$.
+For $P_1$, first apply
+$\sigma_1(e_1,z)=(u_1,s_1)$ and then
+$\sigma_2(e_2,s_1)=(u_2,t)$, and output
+$(u_1,u_2,t)$. For $P_2$, first apply
+$\sigma_2(e_2,z)=(u_2,s_2)$ and then
+$\sigma_1(e_1,s_2)=(u_1,t)$, with the
+same output order.
+
+Their useful endpoint restrictions are exact.
+The map $P_2(e_1,0,0)$ has zero second target
+block and depends only on $x_1$; the map
+$P_1(0,e_2,0)$ is symmetric. In the reverse
+direction,
+\begin{equation}\hypertarget{eq:inverseend}{}\label{eq:inverseend}
+P_1^{-1}(u_1,0,0)=(e_1,0,z),
+\qquad (e_1,z)=\sigma_1^{-1}(u_1,0),
+\end{equation}
+which is independent of $x_2$ and has no
+$E_2$ component. The symmetric formula for
+$P_2^{-1}(0,u_2,0)$ is independent of $x_1$.
+
+We next prove that $P_1$ and $P_2$ are
+homotopic through full isometric trivializations
+of $F$. Choose a global isometric frame
+$\Psi:V\to\thb^N$. Pull the joined bundle
+back to the fixed product
+$K\times[0,\pi/2]$. The maps
+\begin{equation}\hypertarget{eq:Wtheta}{}\label{eq:Wtheta}
+W_\theta(e_1,e_2,z)=
+(e_1-\sin\theta\,zv_1,
+ e_2+\cos\theta\,zv_2)
+\end{equation}
+are isometric isomorphisms $F\to V_\theta$.
+Their summands are $E_1$, $E_2$, and the
+unit line generated by
+$(-\sin\theta\,v_1,\cos\theta\,v_2)$.
+They are continuous on the fixed product,
+including its two parameter endpoints.
+We do not assert that this last line
+extends over a collapsed join endpoint.
+
+The family $R_\theta=\Psi_\theta W_\theta$
+is a homotopy of trivializations. At
+$\theta=0$, the full bundle is
+$E_1\oplus\C^{m_2+1}$. Trivialize it by
+splitting $w_2=(u_2,s_2)$, applying
+$\sigma_1(e_1,s_2)=(u_1,t)$, and outputting
+$(u_1,u_2,t)$. Call this map $T_1$; it
+depends only on $x_1$. Since
+$W_0(e_1,e_2,z)=(e_1,\sigma_2(e_2,z))$,
+we have $T_1W_0=P_2$. Consequently
+\begin{equation}\hypertarget{eq:R0}{}\label{eq:R0}
+R_0=G_1(x_1)P_2,
+\qquad G_1=\Psi|_{\theta=0}T_1^{-1}:S^{n_1}\to U(N).
+\end{equation}
+At $\theta=\pi/2$, trivialize
+$\C^{m_1+1}\oplus E_2$ by splitting
+$w_1=(u_1,s_1)$ and applying
+$\sigma_2(e_2,s_1)=(u_2,t)$.
+This map $T_2$ depends only on $x_2$.
+If $S$ fixes $E_1,E_2$ and negates the
+free line of $F$, then $T_2W_{\pi/2}=P_1S$.
+Thus
+\begin{equation}\hypertarget{eq:R1}{}\label{eq:R1}
+R_{\pi/2}=G_2(x_2)P_1S,
+\qquad G_2=\Psi|_{\theta=\pi/2}T_2^{-1}:S^{n_2}\to U(N).
+\end{equation}
+Both $G_i$ are null-homotopic by the assumed
+vanishing groups and connectedness of $U(N)$.
+The free-line sign $S$ is homotopic to the
+identity through complex phases. Equations
+\eqref{eq:R0}--\eqref{eq:R1} therefore give
+\begin{equation}\hypertarget{eq:orderhomotopy}{}\label{eq:orderhomotopy}
+P_2\simeq G_1P_2=R_0\simeq R_{\pi/2}
+=G_2P_1S\simeq P_1.
+\end{equation}
+Choose such a homotopy $Q_s$ with
+$Q_0=P_1$, $Q_1=P_2$, reparameterized
+to be constant in collars of its endpoints.
+
+On the product of cones, away from the
+common vertex, choose $s=s(r_1,r_2)$
+depending continuously on their ratio,
+equal to zero near $r_2=0$ and equal to
+one near $r_1=0$. Where both coordinates
+are positive define the reverse map by
+\begin{equation}\hypertarget{eq:reversemap}{}\label{eq:reversemap}
+J^-(u_1,u_2)=Q_s^{-1}(u_1,u_2,0).
+\end{equation}
+A trivial source-module section $u_i$
+vanishes where $r_i=0$. Near $r_2=0$,
+formula~\eqref{eq:inverseend} applies
+because $Q_s=P_1$ exactly. The persistent
+first source block has no $E_2$ target
+component and is independent of the
+collapsed $x_2$. The second source
+section tends to zero, and norm preservation
+forces all of its images to zero.
+Thus \eqref{eq:reversemap} extends continuously
+with the correct $E_2$ support ideal.
+The other endpoint uses the symmetric
+$P_2$ formula. At the common vertex both
+source sections vanish, so the norm-one
+estimate gives continuity there. The
+last output coordinate is globally free.
+This is the actual reverse embedding.
+
+For the forward map use $Q_{1-s}$ and
+apply it to $(e_1,e_2,0)$. Near $r_2=0$
+the order is $P_2$, whose persistent
+$E_1$ columns land in the first target
+block plus the global free coordinate,
+independently of $x_2$. Near $r_1=0$
+the order is $P_1$ and the symmetric
+statement holds. The vanishing source
+sections and the same norm estimate
+again give continuity at every boundary.
+This is the asserted forward embedding.
+
+For round tubes replace $r_i$ by $h_i$.
+The ratio parameter is defined where
+at least one $h_i$ is positive. In a
+collar of a single zero, the persistent
+columns have the exact independence just
+proved; all other columns are applied
+to vanishing sections. At simultaneous
+zeros every source section vanishes.
+The construction therefore lands in the
+actual tube support ideals and extends
+continuously. Both maps preserve inner
+products pointwise, completing the proof.
+\end{proof}
+
+Directly inverting the global join frame
+would not prove the reverse assertion:
+its complementary line in \eqref{eq:Wtheta}
+depends on the collapsed inactive angular
+variable at an endpoint. The proof uses
+that frame only to establish
+\eqref{eq:orderhomotopy}, then chooses a
+new family with exact constant endpoint
+orders. A common free source summand can
+be appended to either embedding by its
+identity map.
+
+\section{Application of Kervaire's lift}
+
+For even $m_1,m_2\geq2$, put
+$N=m_1+m_2+1$ and $2k=N+1=m_1+m_2+2$.
+The joined maps from \eqref{eq:seed} have
+homotopy class
+\begin{equation}\hypertarget{eq:joinedeta}{}\label{eq:joinedeta}
+[v]=\eta_{4k-1}\eta_{4k}
+\in\pi_{4k+1}S^{4k-1}.
+\end{equation}
+Indeed the source dimension is
+$(2m_1+2)+(2m_2+2)+1=4k+1$, and the
+target dimension is $2N+1=4k-1$.
+Equation~\eqref{eq:lift} supplies a lift of
+this homotopy class to $U(2k)=U(N+1)$.
+The homotopy lifting property of the
+last-column fibration changes that homotopy
+lift to an actual lift of the chosen map
+$v$. Its first $N$ columns are a global
+orthonormal frame of $v^\perp$.
+Thus the bundle $V$ in Lemma~\ref{lem:geometric}
+is actually trivial.
+
+For each endpoint,
+\begin{equation}\hypertarget{eq:stableendpoint}{}\label{eq:stableendpoint}
+2m_i+2<2N,
+\qquad \pi_{2m_i+2}U(N)=0,
+\end{equation}
+because the other rank is positive and the
+degree is even. Lemma~\ref{lem:geometric}
+therefore gives both uncut embeddings
+\begin{align}
+\HH_{a_{m_1}}\oplus\HH_{a_{m_2}}
+&\longrightarrow
+\HH_{b_{m_1}}\oplus\HH_{b_{m_2}}\oplus\thb^1,\hypertarget{eq:actualupper}{}\label{eq:actualupper}\\
+\HH_{b_{m_1}}\oplus\HH_{b_{m_2}}
+&\longrightarrow
+\HH_{a_{m_1}}\oplus\HH_{a_{m_2}}\oplus\thb^1.\hypertarget{eq:actualreverse}{}\label{eq:actualreverse}
+\end{align}
+Appending the identity on $\thb^L$ proves
+both upper bounds in Theorem~\ref{thm:pair}
+for every common free rank. The lower
+bound requires the actual unstable seed
+and is proved next.
+
+\section{Why zero excess is impossible}
+
+We include the one-factor reflection argument
+so that the pair theorem is independent of
+any separate cone-comparison manuscript.
+The Hilbert-module interpretation of Cuntz
+comparison is that of \cite{CEI}.
+
+\begin{lemma}\hypertarget{lem:reflection}{}\label{lem:reflection}
+Let $E,F$ be rank-$m$ bundles on $S^n$,
+localized with the same scalar $h$ on a
+compact cone or a round-sphere tube.
+For every $L\geq0$,
+\begin{equation}\hypertarget{eq:reflection}{}\label{eq:reflection}
+[hp_E]+[\thb^L]\leq[hp_F]+[\thb^L]
+\quad\Longleftrightarrow\quad E\cong F.
+\end{equation}
+In particular a nontrivial $E$ with
+$E\oplus\thb^1$ trivial has exact target
+excess one in either comparison direction
+with $h1_m$, after every common free rank.
+\end{lemma}
+\begin{proof}
+Assume the comparison in \eqref{eq:reflection}.
+For $0<\eps<1$, retain the source module
+$\HH_{(h-\eps)_+p_E}\oplus\thb^L$.
+It is compactly contained in the original
+source: functional calculus gives a compact
+operator equal to one above the cutoff,
+and the unchanged finite free summand has
+compact identity. Cuntz comparison gives
+an actual isometric embedding into
+$\HH_{hp_F}\oplus\thb^L$.
+
+Follow the images of the $L$ free source
+basis vectors along the radial cylinder
+from a zero normal endpoint to the core.
+In the fixed full ambient bundle
+$F\oplus\thb^L$ they give a continuous
+orthonormal frame and a continuous range
+projection $P(s)$. At the zero endpoint
+all nonglobal target coordinates vanish,
+so this frame fills the whole last $L$
+coordinates. Its orthogonal complement
+is literally $F$.
+
+A continuous projection path gives
+isomorphic complement bundles at its
+endpoints. Directly, subdivide the interval
+into neighborhoods where successive
+projections differ in norm by less than
+one and use their polar unitary conjugacies.
+At the core the source cutoff has fiber
+$E$. Its image and the complement both
+have rank $m$, so the embedding identifies
+them. Thus $E\cong F$. Conversely a
+bundle isomorphism localizes to the
+required module isomorphism.
+
+If $E\oplus\thb^1\cong\thb^{m+1}$,
+there are bundle embeddings in both
+directions between $E$ and $\thb^m$
+after adding one target coordinate.
+Pull them back radially and apply them
+to sections vanishing at the support
+boundary. Norm preservation gives
+continuous zero extensions. The common
+free summand is sent identically.
+Nontriviality excludes zero excess by
+\eqref{eq:reflection}.
+\end{proof}
+
+Restrict a zero-excess pair comparison
+in either direction to a slice where
+the second cone is at its vertex or
+the second tube is outside its support.
+Restriction preserves Cuntz comparison
+and retains the same free rank $L$.
+Lemma~\ref{lem:reflection} would make
+the first seed trivial, a contradiction.
+Together with \eqref{eq:actualupper} and
+\eqref{eq:actualreverse}, this proves
+Theorem~\ref{thm:pair} completely.
+
+\section{Several factors, multiplicities, and the remaining gap}
+
+For $C\geq1$ independent multiplicity-one
+seeds, let $q_C^+(L)$ and $q_C^-(L)$ denote the minimum
+nonnegative target excess after common
+free rank $L$ in the forward and reverse directions, respectively.
+The ranks and sphere
+dimensions may vary from factor to factor.
+
+\begin{corollary}\hypertarget{cor:many}{}\label{cor:many}
+For every $L\geq0$,
+\begin{equation}\hypertarget{eq:many}{}\label{eq:many}
+1\leq q_C^\pm(L)\leq\left\lceil\frac C2\right\rceil.
+\end{equation}
+In particular $q_1^\pm(L)=q_2^\pm(L)=1$.
+If a seed occurs with multiplicity $\nu\geq2$
+on one coordinate, its localized direct
+sum is isomorphic to the corresponding
+trivial field and has cost zero.
+For a mixture with $s$ multiplicity-one
+coordinates, the upper bound is
+$\lceil s/2\rceil$, and the lower bound
+is one when $s>0$. If $s=0$, the two
+full fields are isomorphic.
+\end{corollary}
+\begin{proof}
+Group disjoint pairs and use
+\eqref{eq:actualupper} or \eqref{eq:actualreverse}
+on each pair, according to the direction.
+If one factor remains, use its single
+extra coordinate. Direct sum gives
+the upper bound without any shared-buffer
+cancellation. For the lower bound,
+freeze all but one multiplicity-one
+coordinate outside their supports and
+apply Lemma~\ref{lem:reflection}.
+
+For the same-coordinate assertion,
+$E_m^{\oplus\nu}$ is stably trivial and
+has rank $\nu m$. Its clutching degree
+is $2m+1<2\nu m$ for $m\geq2$, $\nu\geq2$.
+Thus its clutching group is already
+stable, and the zero stable class is
+actually zero. A bundle isomorphism
+$E_m^{\oplus\nu}\cong\thb^{\nu m}$
+localizes to the required module
+isomorphism. Apply these isomorphisms
+before pairing the remaining coordinates.
+\end{proof}
+
+The exact cost for $C\geq3$ remains
+uncomputed. Nonzero $\eta^2$ alone would
+have given a wrong obstruction even
+for two factors: Kervaire's lift kills
+its hyperplane-bundle class. Conversely,
+ordinary stable triviality of external
+bundle sums does not supply the required
+inactive-coordinate conditions on
+independent support faces. A further
+reduction of \eqref{eq:many} needs a
+separate construction compatible with
+all those faces. The pairwise order homotopies do not by themselves
+provide coherent fillings around higher permutation
+cells when several coordinates change order.
+No exact general product or asymptotic cost
+is asserted in either direction.
+
+\section{Attribution and scope}
+
+The unitary and sphere homotopy inputs
+are classical, and Kervaire's actual
+lifting formula is the central source
+used here. Relative clutching phenomena
+for Hilbert bundles were developed by
+Dupr\'e \cite{DupreI,DupreII}; their
+relevance to Cuntz comparison and the
+failure of rank-stratum data to determine
+classes are explicit in Robert--Tikuisis
+\cite[Section~6.1]{RT}. Those phenomena
+are not new claims of this paper.
+
+The contribution proved here is the
+homotopy of the two ordered one-line
+trivializations and its endpoint-controlled
+use for actual embeddings in both directions,
+with independently vanishing support coordinates.
+It gives the exact two-factor Cuntz costs
+after arbitrary common free stabilization. A bounded
+literature search did not locate an
+identical localized-pair formula; this
+is not an exhaustive priority claim.
+The result does not compute the entire
+Cuntz semigroup of a cube or an AH limit.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{CEI} K.~T.~Coward, G.~A.~Elliott, and C.~Ivanescu,
+The Cuntz semigroup as an invariant for C*-algebras,
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+\bibitem{DupreI} M.~J.~Dupr\'e, Classifying Hilbert bundles,
+J. Funct. Anal. \textbf{15} (1974), 244--278.
+\bibitem{DupreII} M.~J.~Dupr\'e, Classifying Hilbert bundles. II,
+J. Funct. Anal. \textbf{22} (1976), 295--322.
+\bibitem{Hatcher} A.~Hatcher, Vector Bundles and K-Theory,
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}{author's online text}.
+\bibitem{HatcherSS} A.~Hatcher, Spectral Sequences in Algebraic Topology,
+Chapter~5, \href{https://pi.math.cornell.edu/~hatcher/AT/ATch5.pdf}{author's online text}.
+\bibitem{Kervaire} M.~A.~Kervaire,
+Some nonstable homotopy groups of Lie groups,
+Illinois J. Math. \textbf{4} (1960), 161--169,
+especially Lemmas~I.4--I.6, p.~164.
+\href{https://www.maths.ed.ac.uk/~v1ranick/papers/kervnon.pdf}{institutional PDF}.
+\bibitem{RT} L.~Robert and A.~Tikuisis, Hilbert C*-modules
+ over a commutative C*-algebra,
+Proc. Lond. Math. Soc. \textbf{102} (2011), 229--256.
+\href{https://arxiv.org/abs/0910.2967}{arXiv:0910.2967}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

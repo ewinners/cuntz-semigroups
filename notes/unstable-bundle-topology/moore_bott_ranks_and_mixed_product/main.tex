@@ -1,0 +1,919 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathbb H}
+\newcommand{\RP}{\mathbb RP}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\triv}{\theta}
+\newcommand{\Pn}[1]{P^{#1}(2)}
+\newcommand{\redK}{\widetilde K}
+\newcommand{\redKO}{\widetilde{KO}}
+\newcommand{\redKU}{\widetilde{KU}}
+\newcommand{\redKSp}{\widetilde{KSp}}
+\newcommand{\st}[2]{\{#1,#2\}}
+\title{Complex Bott classes on mod-two Moore spaces:\newline
+exact ranks and mixed products}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+For the nonzero reduced complex $K$-class on the even-dimensional
+mod-two Moore space $P^n(2)$, we determine the least rank of an
+actual representative. The answer is one for $n=2$, two for
+$n=4$ and for $n\equiv6\pmod8$, and three in every other even
+dimension. The upper bounds follow from a low-dimensional
+Stiefel-fiber calculation and an actual unstable Adams map.
+A real exterior-square operation on quaternionic $K$-theory
+supplies the rank-two obstruction in dimensions congruent to
+four modulo eight. For any even $n,m\ge4$ with $n+m\equiv6\pmod8$, the external
+sum of the nonzero classes on $P^n(2)\times P^m(2)$ has least
+rank five, although its gamma dimension is four. The lower
+bound uses the real form of the middle exterior square and a
+nonzero Wood boundary. The only upper bound not given by a
+direct sum reduces to $P^{10}(2)\times P^{12}(2)$, where an
+explicit join construction produces a section with an actual
+null homotopy. We also determine the corresponding actual
+complement costs for the canonical periodic seed bundles.
+\end{abstract}
+
+
+
+\section{Statements and conventions}
+
+Write
+\[
+\Pn n=S^{n-1}\cup_2e^n,\qquad
+ i_n:S^{n-1}\longrightarrow\Pn n,\qquad
+ q_n:\Pn n\longrightarrow S^n.
+\]
+For even $n\ge2$, the Moore cofibration gives
+\[
+\redKU^0(\Pn n)=\Z/2,\qquad \redKU^1(\Pn n)=0.
+\]
+Let $g_n$ denote the nonzero reduced class. It is the pullback
+of a complex Bott generator under $q_n$. For a finite connected
+CW complex $X$ and $x\in\redK^0(X)$, define
+\[
+\gd_X(x)=\min\{r\ge0:[E]-r=x
+   \text{ for an actual complex rank-$r$ bundle }E\}.
+\]
+We abbreviate the subscript when the space is clear. All maps
+used in homotopy groups are based. The notation $\st XY$ means
+stable homotopy classes of maps between the suspension spectra
+of $X$ and $Y$.
+
+\begin{theorem}\hypertarget{thm:seed}{}\label{thm:seed}
+The geometric dimension of the nonzero Moore Bott class is
+\[
+\gd(g_2)=1,\qquad \gd(g_4)=2,
+\]
+and, for every even $n\ge6$,
+\[
+\gd(g_n)=
+\begin{cases}
+2,&n\equiv6\pmod8,\\
+3,&n\equiv0,2,4\pmod8.
+\end{cases}
+\]
+Consequently the positive cone of the single Moore space is
+\[
+K^0(\Pn n)_+
+ =\{(r,0):r\ge0\}
+ \cup\{(r,g_n):r\ge\gd(g_n)\}
+ \subseteq\Z\oplus\Z/2.
+\]
+\end{theorem}
+
+The product calculation is not obtained simply by adding the
+individual geometric dimensions.
+
+\begin{theorem}\hypertarget{thm:mixed}{}\label{thm:mixed}
+Let $n,m\ge4$ be even integers with $n+m\equiv6\pmod8$, and put
+\[
+X=\Pn n\times\Pn m,\qquad
+x=\pi_1^*g_n+\pi_2^*g_m.
+\]
+Then
+\[
+\gd_X(x)=5,\qquad \gamma\text{-}\dim(x)=4.
+\]
+Choose minimal-rank seeds in dimensions four, six, eight, ten
+and twelve. On the higher-dimensional factors use their pullbacks
+along the actual periodic maps below. The external seed sum
+has an actual trivial complement of rank five, and none of
+smaller rank. Its least trivial ambient rank is ten when
+one seed has rank two, and eleven when both seeds have rank
+three.
+\end{theorem}
+
+Theorem~\ref{thm:seed} determines the entire positive cone for
+an individual Moore space. It does not classify all unstable
+bundles of a fixed rank. Theorem~\ref{thm:mixed} computes a
+specified class on a product, not its entire positive cone or
+its Cuntz semigroup.
+
+The basic gamma formula for Moore spaces is classical; it is
+recorded, for example, in Matthey's thesis
+\cite[Proposition 2.3.1]{Matthey}. The unstable periodic map
+is Oka's construction \cite{Oka}, and the low unitary homotopy
+groups are the classical calculations of Mimura--Toda
+\cite{MT}, also printed in \cite[Lemma 5.1]{Theriault}. The
+arguments below combine these inputs with explicit real
+$K$-theory operations and actual bundle constructions. No
+claim of first priority for the classical ingredients is made.
+
+\section{Gamma classes and periodic maps}\hypertarget{sec:gamma}{}\label{sec:gamma}
+
+\begin{lemma}\hypertarget{lem:gamma}{}\label{lem:gamma}
+For every even $n=2m\ge4$,
+\[
+\gamma_t(g_n)=1+g_n(t+t^2).
+\]
+In particular $\gd(g_n)\ge2$. On a product of two such Moore
+spaces, the external sum of the two nonzero classes has gamma
+dimension four.
+\end{lemma}
+
+\begin{proof}
+Let $b_m$ generate $\redK^0(S^{2m})$. Its reduced square is zero,
+and $\psi^j(b_m)=j^m b_m$. The relation between exterior powers
+and Adams operations, calculated first on the torsion-free
+sphere group, gives
+\[
+\lambda^j(b_m)=(-1)^{j-1}j^{m-1}b_m\qquad(j\ge1).
+\]
+After pulling back to the Moore space, the coefficients reduce
+modulo two. Since $m\ge2$, the even $j$ terms vanish and the
+odd $j$ terms equal $g_n$. Thus
+\[
+\lambda_t(g_n)=1+g_n\frac{t}{1-t^2}.
+\]
+Substitute $t/(1-t)$, using $2g_n=0$, to obtain the asserted
+gamma polynomial. If $[E]-r=x$ for a rank-$r$ bundle, the
+splitting principle makes $\gamma_t(x)$ a polynomial of degree
+at most $r$. Since $\gamma^2(g_n)=g_n\ne0$, rank one is
+impossible.
+
+For two factors the multiplicative gamma formula gives
+\[
+\gamma^4(g_{n,1}+g_{m,2})=g_{n,1}g_{m,2}.
+\]
+The latter class is nonzero by the complex $K$-theory K\"unneth
+sequence: the tensor product of the two reduced cyclic groups
+injects. There are no gamma terms above degree four.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:period}{}\label{lem:period}
+For every $n\ge5$, there is an actual map
+\[
+v_n:\Pn{n+8}\longrightarrow\Pn n
+\]
+which is an isomorphism on the nonzero reduced complex
+$K$-group. Every iterate has the same property.
+\end{lemma}
+
+\begin{proof}
+Oka constructs an actual map $A:\Pn{13}\to\Pn5$ such that
+\[
+q_5Ai_{13}=\sigma'''\in\pi_{12}(S^5),
+\qquad E^\infty\sigma'''=120\sigma
+\in\pi_7^S\cong\Z/240;
+\]
+see the second displayed square in
+\cite[p.~95]{Oka}. The stable class on the right has complex
+$e$-invariant $1/2$; compare the proof of
+\cite[Theorem 12.13]{Adams}. For
+\[
+G=q_6\Sigma A:\Pn{14}\longrightarrow S^6,
+\]
+Adams's Moore-coextension formula
+\cite[Proposition 12.3]{Adams} gives
+\[
+d_{\C}(G)=-2e_{\C}(\Sigma\sigma''')=1\pmod2.
+\]
+Thus $G^*:\redK^0(S^6)\to\redK^0(\Pn{14})$ is nonzero.
+Since $q_6^*$ is onto, $(\Sigma A)^*$ is an isomorphism between
+the two reduced groups of order two. Suspension invariance
+in the two $K$-theory degrees shows that $A$ and every
+suspension of $A$ are units on the relevant reduced group.
+Set $v_n=\Sigma^{n-5}A$.
+\end{proof}
+
+In particular, an actual bundle of rank $r$ on a base Moore space of dimension six, eight, ten or twelve
+pulls back to a bundle of
+the same rank on every larger even Moore space in its residue
+class. Actual trivializations also pull back; no cancellation
+in the higher dimensions is involved.
+
+\section{Rank-three lifts in dimensions eight, ten and twelve}
+
+Let $U=\mathop{\mathrm{colim}}_kU(k)$, and put $F=U/U(3)$.
+The fibration $U(3)\to U\to F$ is the adjoint form of the
+homotopy-fiber sequence $F\to BU(3)\to BU$.
+
+\begin{lemma}\hypertarget{lem:criterion}{}\label{lem:criterion}
+Let $\epsilon:S^{n-1}\to U$ represent a stable unitary generator.
+If its image in $\pi_{n-1}F$ is divisible by two, then
+$\epsilon q_{n-1}:\Pn{n-1}\to U$ has an actual lift to $U(3)$.
+Its adjoint is a rank-three representative of $g_n$.
+\end{lemma}
+
+\begin{proof}
+Precomposition with $q_{n-1}$ kills doubles in $\pi_{n-1}F$,
+by the Moore Puppe sequence. The composite of
+$\epsilon q_{n-1}$ with $U\to F$ is therefore null homotopic.
+The lifting property of the homotopy fiber gives the stated
+map to $U(3)$. Adjunction preserves its specified stable
+class: the adjoint of $\epsilon q_{n-1}$ is the Bott map
+composed with $q_n$.
+\end{proof}
+
+The three homotopy groups in the next lemma were computed
+in \cite[Lemma 2.1]{KonoTheriault}. We include a proof and the
+stabilization indices needed for the Moore lift.
+
+\begin{lemma}\hypertarget{lem:fiber}{}\label{lem:fiber}
+One has
+\[
+\pi_7F=\Z,\qquad \pi_9F=\Z,\qquad \pi_{11}F=\Z.
+\]
+The images of stable unitary generators under $U\to F$ are,
+up to sign, respectively six, twelve, and thirty times
+these generators.
+\end{lemma}
+
+\begin{proof}
+The space $F$ is 6-connected. Its cells through dimension twelve
+are in dimensions $7,9,11$. For completeness, the finite
+homogeneous fibrations begin with
+\[
+U(4)/U(3)=S^7,\qquad
+S^7\longrightarrow U(5)/U(3)\longrightarrow S^9,
+\]
+and
+\[
+U(5)/U(3)\longrightarrow U(6)/U(3)\longrightarrow S^{11}.
+\]
+Filtering a bundle over the two-cell structure of its sphere
+base attaches relative cells in the base dimension plus each
+fiber-cell dimension. The first step adds cells $9$ and $16$;
+the next adds $11,18,20,27$. Subsequent unitary stages first
+add cells in dimensions at least thirteen. Cellular
+approximation of the attaching maps gives the indicated
+low-dimensional CW model.
+
+Let $C$ be the $7,9$-cell subcomplex. The long exact sequence
+of $F\to BU(3)\to BU$, together with
+$\pi_9BU=0$ and $\pi_8BU(3)=\pi_7SU(3)=0$, gives
+$\pi_8F=0$. Higher cells do not change that group. Hence the
+9-cell kills the nonzero element $\eta_7\in\pi_8S^7$ and
+\[
+C=S^7\cup_{\eta_7}e^9.
+\]
+Stably $C=\Sigma^7C_\eta$, where $C_\eta$ is the cofiber of
+$\eta:S^1\to S^0$. The low stable sphere groups
+\cite{Toda} give
+\[
+\pi_2(C_\eta)\cong\Z,
+\qquad \pi_4(C_\eta)=0.
+\]
+Indeed, in the first calculation multiplication by $\eta$ is
+an isomorphism $\pi_1^S\to\pi_2^S$, and the remaining group
+identifies with the kernel $2\Z$ of
+$\Z\xrightarrow{\eta}\Z/2$. In the second calculation
+$\pi_4^S=0$ and
+\[
+\eta:\pi_2^S\longrightarrow\pi_3^S
+\]
+is injective, since $\eta^3=12\nu\ne0$ in
+$\pi_3^S=\Z/24$.
+
+Freudenthal identifies stable and unstable groups in every
+degree used here, since these spaces are 6-connected and the
+degrees are at most eleven. Thus $\pi_7F=\pi_9F=\Z$.
+Attaching the 11-cell and using the stable cofiber sequence
+gives
+\[
+0=\pi_{11}^S(C)\longrightarrow
+\pi_{11}^S(F^{(11)})\longrightarrow\Z.
+\]
+Consequently $\pi_{11}F$ is a subgroup of $\Z$. It is
+nonzero, because the fibration sequence injects
+$\pi_{12}BU=\Z$ into it: the preceding group
+$\pi_{12}BU(3)=\pi_{11}SU(3)=\Z/4$ is finite.
+Therefore $\pi_{11}F\cong\Z$. Cells of dimension at least
+thirteen cannot affect it.
+
+For $n=8,10,12$ the same fibration now yields
+\[
+0\longrightarrow\pi_nBU=\Z
+\xrightarrow{\partial}\pi_{n-1}F=\Z
+\longrightarrow\pi_{n-2}SU(3)\longrightarrow0.
+\]
+The preceding groups $\pi_{n-1}SU(3)$ are respectively
+$0,\Z/3,\Z/4$ and thus map trivially into $\Z$.
+The three cokernels are
+\[
+\pi_6SU(3)=\Z/6,
+\quad\pi_8SU(3)=\Z/12,
+\quad\pi_{10}SU(3)=\Z/30;
+\]
+see \cite[Lemma 5.1, p.~548]{Theriault}, citing \cite{MT}.
+The boundary indices are therefore six, twelve, and thirty.
+Under adjunction these are the asserted images under $U\to F$.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:upper}{}\label{cor:upper}
+The classes $g_8,g_{10},g_{12}$ have actual representatives of
+complex rank three.
+\end{corollary}
+
+\begin{proof}
+All three indices in Lemma~\ref{lem:fiber} are even, so
+Lemma~\ref{lem:criterion} applies.
+\end{proof}
+
+\section{The rank-two obstructions}
+
+For a quaternionic bundle $V$, let $V_{\C}$ denote its
+underlying complex bundle and let $J_V$ be its quaternionic
+antilinear operator. The induced map on $\Lambda^2V_{\C}$ is
+an antilinear involution. Denote its fixed real form by
+$\mu_2(V)$. For quaternionic rank $r$ this real bundle has
+rank $r(2r-1)$. The construction and its use in geometric
+dimension are classical; see
+\cite[Section 2, pp.~45--46]{LamRandall}.
+
+\begin{lemma}\hypertarget{lem:mu}{}\label{lem:mu}
+The construction extends naturally to a quadratic operation
+$\mu_2:KSp^0(X)\to KO^0(X)$. For a reduced class
+$x=[V]-r[\Hh]$ one has
+\[
+\mu_2(x)=[\mu_2(V)]-r[V_{\R}]+r(2r+1).
+\]
+If $r_{\Hh}$ denotes underlying realification, then
+\[
+\mu_2(1+x)-1=\mu_2(x)+r_{\Hh}(x).
+\]
+For an actual quaternionic line $L$, $\mu_2(L)=1$.
+\end{lemma}
+
+\begin{proof}
+For quaternionic bundles $V,W$, let $B(V,W)$ be the fixed
+real form of $V_{\C}\otimes_{\C}W_{\C}$ under
+$J_V\otimes J_W$. This is bilinear under direct sum, and
+\[
+B(V,\Hh)=V_{\R},\qquad B(\Hh,\Hh)=\R^4.
+\]
+The exterior-square decomposition gives
+\[
+\mu_2(V\oplus W)=\mu_2(V)+B(V,W)+\mu_2(W).
+\]
+These identities yield the displayed formula on reduced
+virtual classes. It is independent of stabilization:
+replacing $V$ by $V\oplus k\Hh$ adds
+$kV_{\R}+k(2k-1)$ to its first term, and expansion of the
+other terms cancels these contributions. An arbitrary
+stable equality is detected after such stabilization, so
+the operation is well-defined. Complexifying this formula gives
+$c\mu_2(x)=\lambda^2(c_{\Hh}(x))$, where $c_{\Hh}$ is the
+quaternionic-to-complex forgetful map: indeed
+$c(V_{\R})=2V_{\C}$ and
+$\lambda^2(V_{\C}-2r)=\lambda^2(V_{\C})-2rV_{\C}+r(2r+1)$.
+The quadratic identity with one trivial quaternionic line gives
+the second formula.
+The group $Sp(1)$ acts trivially on the fixed real determinant
+line of a quaternionic line, proving the last assertion.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:four}{}\label{prop:four}
+If $n\equiv4\pmod8$ and $n\ge12$, then $g_n$ has no
+complex rank-two representative.
+\end{proposition}
+
+\begin{proof}
+Put $n=2m$. On $S^{2m}$ choose a quaternionic Bott generator
+$x$ with complex image $b_m$, and a real generator $z$ such that
+\[
+c(z)=2b_m,\qquad r_{\C}(b_m)=z.
+\]
+These are the usual Bott coefficient maps in residue four;
+see \cite[Section 9.1]{MNN} or \cite[Section 45]{Dugger}.
+Complexification is injective on the integral sphere group.
+Since $c\mu_2(x)=\lambda^2(b_m)=-2^{m-1}b_m$, we obtain
+\[
+\mu_2(x)=-2^{m-2}z,
+\qquad
+\mu_2(1+x)-1=(1-2^{m-2})z.\tag{*}
+\]
+
+The Moore exact sequences identify
+$\redKSp^0(\Pn n)$ and $\redKO^0(\Pn n)$ with top-cell
+quotients $\Z/2$. There are no bottom-cell terms, since the
+relevant adjacent coefficient groups are zero.
+Quaternionic-to-complex forgetful mapping is an isomorphism
+on the reduced Moore groups, as it is multiplication by one
+on the integral top sphere group in this residue.
+
+A hypothetical complex rank-two representative of $g_n$ has
+trivial determinant because $H^2(\Pn n;\Z)=0$. Its structure
+group reduces to $SU(2)=Sp(1)$, giving a quaternionic line
+with class $1+q_n^*x$. Naturality of $(\ast)$ would then give
+\[
+0=\mu_2(1+q_n^*x)-1
+ =(1-2^{m-2})q_n^*z.
+\]
+The coefficient is odd for $m\ge6$, while $q_n^*z\ne0$.
+This is a contradiction. At $n=4$ the coefficient is zero,
+consistent with the quaternionic Hopf line.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seed}]
+In residue zero modulo eight, both reduced quaternionic and
+complex Moore groups are top-cell quotients $\Z/2$, and the
+forgetful map is induced by multiplication by two on the
+sphere groups. It is therefore zero. In residue two modulo
+eight, for $n\ge10$, the reduced quaternionic group vanishes:
+both adjacent coefficient groups in its Moore sequence are
+zero. In either case a rank-two representative, whose
+determinant is trivial, would be a quaternionic line and
+would contradict these observations. Proposition~\ref{prop:four}
+handles the remaining residue-four obstruction.
+
+The rank-three representatives in dimensions $8,10,12$ were
+constructed in Corollary~\ref{cor:upper}. Lemma~\ref{lem:period}
+transports them to every higher dimension in those residues.
+
+On $\Pn6$, pull back a rank-three Bott bundle from $S^6$.
+Its top Chern class is twice a generator, hence becomes zero.
+The section obstruction for this rank-three bundle over a
+six-dimensional complex is exactly that top Chern class, so
+it has a section and gives a rank-two representative.
+Lemma~\ref{lem:period} transports this to all dimensions
+congruent to six modulo eight. The gamma lower bound makes
+the rank optimal. On $\Pn4$, the quaternionic Hopf line
+pulled back from $S^4$ has complex rank two and represents
+the nonzero class, again optimally. Finally
+$\Pn2=\RP^2$, and the complexification of its tautological
+real line represents the nonzero complex $K$-class.
+
+Every positive class has some actual rank $r$, and adding
+trivial lines realizes every larger rank once the minimum
+is achieved. This proves the positive-cone formula.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:seedcomp}{}\label{rem:seedcomp}
+Each minimal-rank seed has an actual complement of the same
+rank. For a bundle on a suspension with clutching map $u$,
+use the inverse clutching map $u^{-1}$. The block map
+$\operatorname{diag}(u,u^{-1})$ is null homotopic by the standard
+rotation homotopy in twice the unitary rank. The reduced
+inverse class equals the original class because it has order
+two. For $\RP^2$, the sum of two copies of the generating
+complex line is stably trivial and has rank two, so is actually
+trivial by the two-dimensional stable range.
+\end{remark}
+
+\section{A Wood obstruction on the mixed product}\hypertarget{sec:wood}{}\label{sec:wood}
+
+Use coefficient classes
+\[
+b\in KU^{-2}(\mathrm{pt}),\quad
+\eta\in KO^{-1}(\mathrm{pt}),\quad
+\alpha\in KO^{-4}(\mathrm{pt}),\quad
+\beta\in KO^{-8}(\mathrm{pt}),
+\]
+normalized by
+\[
+c(\alpha)=2b^2,\qquad c(\beta)=b^4,
+\qquad r(b)=\eta^2,\qquad r(b^2)=\alpha.
+\]
+Here $c$ and $r$ are real complexification and complex
+realification. The Wood cofibration gives
+\begin{equation}\hypertarget{eq:wood}{}\label{eq:wood}
+KO^{j+1}(Y)\xrightarrow{\eta}KO^j(Y)
+\xrightarrow{c}KU^j(Y)
+\xrightarrow{\delta}KO^{j+2}(Y),
+\qquad \delta(z)=r(b^{-1}z).
+\end{equation}
+The displayed formula for $\delta$ is recorded explicitly in
+\cite[equation (1.3), p.~1047]{Minami}. The projection formula
+implies its $KO$-linearity:
+\begin{equation}\hypertarget{eq:linear}{}\label{eq:linear}
+\delta(c(u)z)=u\delta(z).
+\end{equation}
+
+\begin{proposition}\hypertarget{prop:lowerfive}{}\label{prop:lowerfive}
+If $n,m\ge4$ are even and $n+m\equiv6\pmod8$, then
+$g_{n,1}+g_{m,2}$ on $X=\Pn n\times\Pn m$ has no
+rank-four representative.
+\end{proposition}
+
+\begin{proof}
+Suppose $E$ were such a representative. It has trivial
+determinant, since $H^2(X;\Z)=0$. The antilinear Hodge-star
+operator on $\Lambda^2E$ has square $+1$, so this exterior
+square is the complexification of a real rank-six bundle.
+On the other hand, the exterior-power formula from
+Section~\ref{sec:gamma} gives
+\begin{align*}
+[\Lambda^2E]
+ &=6+4g_{n,1}+4g_{m,2}
+   +\lambda^2(g_{n,1})+\lambda^2(g_{m,2})
+   +g_{n,1}g_{m,2}\\
+ &=6+g_{n,1}g_{m,2}.
+\end{align*}
+Indeed the two exterior-square coefficients
+$-2^{n/2-1}$ and $-2^{m/2-1}$ are even, including when
+one dimension is four. Thus the cross class must lie in
+the image of real complexification, and its Wood boundary
+must vanish.
+
+Write $n+m=8j+6$. On the smash product the cross class
+is the pullback of $b^{4j+3}$ from the top sphere.
+Naturality of \eqref{eq:wood} gives directly
+\begin{equation}\hypertarget{eq:crossboundary}{}\label{eq:crossboundary}
+\begin{aligned}
+\delta(g_n\boxtimes g_m)
+ &=(q_n\wedge q_m)^*r(b^{4j+2})\\
+ &=(q_n\wedge q_m)^*(\alpha\beta^j)
+ \in\redKO^2(\Pn n\wedge\Pn m).
+\end{aligned}
+\end{equation}
+This class is nonzero. Factor the quotient as
+\[
+\Pn n\wedge\Pn m
+\xrightarrow{q_n\wedge1}
+S^n\wedge\Pn m=\Pn{n+m}
+\xrightarrow{q_{n+m}}S^{n+m}.
+\]
+The coefficient sequence gives
+\[
+\redKO^2(\Pn{n+m})=\Z/2,
+\]
+with generator $q_{n+m}^*(\alpha\beta^j)$: the top
+coefficient is
+$KO^{2-(n+m)}(\mathrm{pt})=KO^{-8j-4}(\mathrm{pt})
+ =\Z\{\alpha\beta^j\}$,
+and the bottom coefficient is
+$KO^{3-(n+m)}(\mathrm{pt})=KO^{-8j-3}(\mathrm{pt})=0$.
+The smashed first-factor Moore cofibration says that the
+kernel of $(q_n\wedge1)^*$ on this group is the subgroup
+of doubles. That subgroup is zero, so this map is injective.
+This proves the nonvanishing in \eqref{eq:crossboundary}.
+
+The stable product splitting identifies the smash
+$KO$-group with a direct summand of the product group.
+Naturality therefore gives the same nonzero boundary on
+$X$, contradicting the real exterior-square form.
+\end{proof}
+
+\section{An actual section from a null join}\hypertarget{sec:join}{}\label{sec:join}
+
+\begin{lemma}\hypertarget{lem:join}{}\label{lem:join}
+Let $E,F$ be complex bundles of ranks $r,s$ over the
+suspensions $\Sigma A,\Sigma B$ of connected based finite
+complexes. Choose clutching maps $u:A\to U(r)$ and
+$v:B\to U(s)$ and define
+\[
+a(x)=u(x)e_1\in S^{2r-1},\qquad
+b(y)=v(y)e_1\in S^{2s-1}.
+\]
+If $a*b:A*B\to S^{2r+2s-1}$ is null homotopic, then
+$E\boxplus F$ has an actual nowhere-zero section.
+\end{lemma}
+
+\begin{proof}
+Use the unreduced suspension model, which is homotopy
+equivalent to the reduced suspension in the present setting.
+Bundles and the existence of their sections are invariant
+under pullback along this equivalence.
+
+Trivialize $E$ on the two cones. On the south cone choose
+the constant first-coordinate section. In the north
+trivialization define its continuation by $t\,a(x)$, where
+$t$ is the radial coordinate from the north vertex, zero
+at that vertex and one at the equator. Choose the clutching
+convention so that the equatorial values agree. This gives
+a continuous section $\sigma_E$ with exactly one zero,
+at the north vertex. Construct $\sigma_F$ similarly.
+
+The section $(\sigma_E,\sigma_F)$ of $E\boxplus F$ vanishes
+only at the pair of north vertices. On the product of the
+north cones the bundles are trivial and its formula is
+\[
+(t\,a(x),u\,b(y)).
+\]
+For a small $\varepsilon>0$, the neighbourhood
+$t^2+u^2\le\varepsilon^2$ is the cone on $A*B$.
+The normalized boundary section is the join $a*b$.
+A null homotopy extends this boundary map to the cone
+with values in the unit sphere. Multiply the extension
+by $\varepsilon$ and replace the original section inside
+the neighbourhood. Its boundary values are unchanged,
+so it glues to a global nowhere-zero section.
+\end{proof}
+
+For connected based spaces the join map is, under the
+standard homotopy equivalence $A*B\simeq\Sigma(A\wedge B)$,
+the suspension of $a\wedge b$. We will prove nullity of
+this smash map itself.
+
+\begin{proposition}\hypertarget{prop:upperfive}{}\label{prop:upperfive}
+If $E$ and $F$ are any rank-three complex bundles on
+$\Pn{10}$ and $\Pn{12}$, their external sum has a
+nowhere-zero section.
+\end{proposition}
+
+\begin{proof}
+Their clutching section maps have the form
+\[
+a:\Pn9\longrightarrow S^5,
+\qquad b:\Pn{11}\longrightarrow S^5.
+\]
+The stable Moore sequences give
+\[
+\st{\Pn9}{S^5}=\Z/2,
+\qquad \st{\Pn{11}}{S^5}=\Z/2.
+\]
+For the first group the top term $\pi_4^S/2$ is zero and
+restriction identifies the group with
+$\pi_3^S[2]=\Z/2$. A generator is the actual map
+\[
+a_0=\eta_5\eta_6\bar\eta_7:\Pn9\longrightarrow S^5,
+\]
+where $\bar\eta_7:\Pn9\to S^7$ extends
+$\eta_7:S^8\to S^7$. Its bottom restriction is the
+nonzero stable class $\eta^3=12\nu$. For the second group,
+$\pi_5^S=0$ and $\pi_6^S=\Z/2\{\nu^2\}$, so a generator
+is
+\[
+b_0=\nu_5\nu_8q_{11}:\Pn{11}\longrightarrow S^5.
+\]
+The low sphere groups and compositions used here are
+classical \cite{Toda}.
+
+The stable classes of $a,b$ are therefore either zero or
+the respective classes of $a_0,b_0$. These replacements
+can be made after controlled actual suspensions.
+Stabilization of maps $K\to S^n$ is injective when
+$\dim K\le2n-2$. Thus $\Sigma a$ equals either zero or
+$\Sigma a_0$, since its domain has dimension ten and its
+target is $S^6$. Likewise $\Sigma^3b$ equals either zero
+or $\Sigma^3b_0$, since its domain has dimension fourteen
+and its target is $S^8$. Both inequalities are equalities
+at the allowed endpoint.
+
+Now $\Pn{11}=\Sigma^9\RP^2$ and
+$\Pn9=\Sigma^7\RP^2$. Smashing with these spaces kills,
+respectively, any difference already killed by one
+suspension or by three suspensions. Consequently the
+actual smash map $a\wedge b$ is either null homotopic
+or homotopic to $a_0\wedge b_0$. The latter factors as
+\[
+\Pn9\wedge\Pn{11}
+\xrightarrow{\bar\eta_7\wedge q_{11}}
+S^{18}
+\xrightarrow{(\eta_5\eta_6)\wedge(\nu_5\nu_8)}S^{10}.
+\]
+The last map represents $\eta^2\nu^2$ stably, which is
+zero because $\eta\nu\in\pi_4^S=0$. Its source dimension
+is eighteen, exactly $2\cdot10-2$, so stabilization is
+injective and this sphere map is actually null homotopic.
+Therefore $a\wedge b$ is actually null. Its join is null,
+and Lemma~\ref{lem:join} supplies the section.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+If the two dimension residues are zero and six, the
+minimal seeds have ranks three and two by
+Theorem~\ref{thm:seed}; their direct sum already gives
+rank five. If the two residues are two and four and
+one dimension is exactly four, the same direct-sum
+argument applies.
+
+In the remaining case, after exchanging the factors,
+$n=10+8a$ and $m=12+8b$ for some $a,b\ge0$.
+On the base product $\Pn{10}\times\Pn{12}$ choose
+rank-three representatives of the two nonzero classes.
+Proposition~\ref{prop:upperfive} removes a trivial complex
+line from their rank-six external sum and gives a
+rank-five representative. Pulling this bundle back along
+the iterates of Lemma~\ref{lem:period} gives the required
+rank-five representative for every $a,b$.
+Proposition~\ref{prop:lowerfive} excludes rank four in
+all cases, and Lemma~\ref{lem:gamma} gives gamma
+dimension four.
+
+For the actual complement assertion in the direct-sum
+cases, each seed has an inverse-clutching complement
+of its own rank, by Remark~\ref{rem:seedcomp}. Their
+external sum has rank five and complements the external
+rank-five seed. Alternatively the base trivializations
+may be pulled back along the periodic maps.
+
+For the base product $\Pn{10}\times\Pn{12}$, let $E_X$
+be the external rank-six seed and let $H$ be the
+rank-five representative just constructed. Their reduced
+classes agree and have order two, so $E_X\oplus H$ is
+stably trivial of complex rank eleven. The base has
+dimension twenty-two. The map $BU(11)\to BU$ has
+22-connected homotopy fiber $U/U(11)$ and hence induces
+an injection on homotopy classes of maps out of a
+22-dimensional complex. Thus the direct sum is actually
+trivial. Pull the bundle and this actual trivialization
+back along the periodic maps for higher $a,b$.
+Every complement has reduced class $-x=x$ and therefore
+rank at least five. This proves all the complement and
+ambient-rank assertions.
+\end{proof}
+
+\begin{corollary}[Constant projection thresholds]
+Let $E_X$ be one of the canonical external seed sums in
+Theorem~\ref{thm:mixed}, of rank $R\in\{5,6\}$, and let
+$p_{E_X}$ be a projection representing it in $C(X)\otimes\mathcal K$.
+Then
+\[
+p_{E_X}\precsim\triv^N\quad\Longleftrightarrow\quad N\ge R+5.
+\]
+\end{corollary}
+
+\begin{proof}
+For projections, Cuntz subequivalence is Murray--von Neumann
+subequivalence and hence corresponds to an actual bundle
+embedding. An embedding into $\triv^N$ has a bundle complement
+of rank $N-R$, which is at least five by
+Theorem~\ref{thm:mixed}. The actual complement already constructed
+attains five; adding trivial summands gives every larger $N$.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:tentotwo}{}\label{cor:tentotwo}
+The sum of the two nonzero reduced classes on
+$\Pn{10}\times\Pn{10}$ has geometric dimension either
+four or five.
+\end{corollary}
+
+\begin{proof}
+The gamma lower bound is four. For the upper bound,
+repeat Proposition~\ref{prop:upperfive} with both clutching
+section maps of the first type. Their smash is either
+null or factors through
+\[
+(\eta_5\eta_6)\wedge(\eta_5\eta_6):S^{14}\to S^{10}.
+\]
+This sphere map is stably $\eta^4=0$ and is in the
+injective stable range, so it is actually null. The join
+criterion removes a line from the rank-six external sum.
+\end{proof}
+
+\section{Scope and relationship to earlier calculations}
+
+The gamma formula used here is a classical calculation
+on two-cell complexes. Matthey's treatment
+\cite[Section 2.3]{Matthey} records it and obtains exact
+ranks in low-dimensional cases, including $\Pn6$.
+The actual periodic maps and their $K$-degree are due
+to Oka and Adams. Oda's periodic homotopy families
+\cite{Oda} give related low-rank Lie-group context,
+and Lam--Randall \cite{LamRandall} use unstable Adams
+maps and real operations in geometric-dimension questions.
+The full single-factor rank formula and the mixed-product
+family above were not found stated in
+the sources checked for this manuscript. This bounded
+literature finding is not a proof that no prior statement
+exists.
+
+The mixed product shows why a gamma calculation alone
+cannot give all actual ranks, even for external sums of
+order-two classes. Its obstruction is not the absence
+of a complex $K$-class: it is the failure of the cross
+class to admit the real form forced by the middle
+exterior square of an actual rank-four bundle. The
+rank-five construction is an actual section construction;
+it does not infer existence merely from stable vanishing
+outside the metastable range.
+
+The full Cuntz semigroups of these spaces require additional
+information on bundles and modules over varying supports.
+The statements here provide exact finite-rank inputs and
+actual complement costs, while leaving those broader
+computations separate. The exact value in
+Corollary~\ref{cor:tentotwo}, and product formulas for
+arbitrary combinations of Moore residues, are not resolved by these arguments
+in this manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{Adams}
+J.~F. Adams,
+\emph{On the groups $J(X)$. IV},
+Topology \textbf{5} (1966), 21--71.
+\href{https://doi.org/10.1016/0040-9383(66)90004-8}{doi:10.1016/0040-9383(66)90004-8}.
+
+\bibitem{Bott}
+R. Bott,
+\emph{The stable homotopy of the classical groups},
+Ann. of Math. (2) \textbf{70} (1959), 313--337.
+
+\bibitem{Dugger}
+D. Dugger,
+\emph{A Geometric Introduction to $K$-Theory},
+5 April 2024 version, Section 45.
+\href{https://pages.uoregon.edu/ddugger/kgeom_040524.pdf}{Author-hosted text}.
+
+\bibitem{KonoTheriault}
+A. Kono and S. Theriault,
+\emph{The order of the commutator on $SU(3)$ and an application
+to gauge groups},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{20} (2013), 359--370.
+\href{https://doi.org/10.36045/bbms/1369316550}{doi:10.36045/bbms/1369316550}.
+
+\bibitem{LamRandall}
+K.~Y. Lam and D. Randall,
+\emph{Geometric dimension of stable vector bundles over spheres},
+Morfismos \textbf{18}, no.~2 (2014), 41--50.
+\href{https://morfismos.cinvestav.mx/sites/default/files/Upload/vol18-n2-2.pdf}{Publisher's PDF}.
+
+\bibitem{Matthey}
+M. Matthey,
+\emph{$K$-theories, $C^*$-algebras and assembly maps},
+doctoral thesis, Universit\'e de Neuch\^atel, 2000.
+\href{https://libra.unine.ch/bitstreams/ab9fdca9-bd00-42b1-83bc-a26c52abc249/download}{Institutional text}.
+
+\bibitem{MNN}
+A. Mathew, N. Naumann and J. Noel,
+\emph{Nilpotence and descent in equivariant stable homotopy theory},
+Adv. Math. \textbf{305} (2017), 994--1084.
+\href{https://www.nullplug.org/publications/stratification.pdf}{Author-hosted preprint}.
+
+\bibitem{Minami}
+H. Minami,
+\emph{On the $K$-theory of the projective symplectic groups},
+Publ. RIMS \textbf{31} (1995), 1045--1063.
+\href{https://ems.press/content/serial-article-files/40591}{Publisher's PDF}.
+
+\bibitem{MT}
+M. Mimura and H. Toda,
+\emph{Homotopy groups of $SU(3)$, $SU(4)$ and $Sp(2)$},
+J. Math. Kyoto Univ. \textbf{3} (1963/64), 217--250.
+\href{https://doi.org/10.1215/kjm/1250524818}{doi:10.1215/kjm/1250524818}.
+
+\bibitem{Oda}
+N. Oda,
+\emph{Periodic families in the homotopy groups of $SU(3)$,
+$SU(4)$, $Sp(2)$ and $G_2$},
+Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{32} (1978), 277--290.
+\href{https://doi.org/10.2206/kyushumfs.32.277}{doi:10.2206/kyushumfs.32.277}.
+
+\bibitem{Oka}
+S. Oka,
+\emph{Existence of the unstable Adams map},
+Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{42} (1988), 95--108.
+\href{https://doi.org/10.2206/kyushumfs.42.95}{doi:10.2206/kyushumfs.42.95}.
+
+\bibitem{Theriault}
+S. Theriault,
+\emph{The homotopy types of $SU(3)$-gauge groups over simply
+connected $4$-manifolds},
+Publ. RIMS \textbf{48} (2012), 543--563.
+\href{https://doi.org/10.2977/PRIMS/80}{doi:10.2977/PRIMS/80}.
+
+\bibitem{Toda}
+H. Toda,
+\emph{Composition Methods in Homotopy Groups of Spheres},
+Annals of Mathematics Studies, vol.~49,
+Princeton University Press, 1962.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

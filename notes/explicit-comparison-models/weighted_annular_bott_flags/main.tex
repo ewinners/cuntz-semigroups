@@ -1,0 +1,852 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\thb}{\theta}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Repeated coordinate maps and higher Bott bundle filtrations}
+\author{}
+\date{December 2026}
+
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+We compute comparison and ambient compact containment for
+radially filtered canonical Bott bundles over an even sphere
+in diagonal limits with repeated independent coordinate maps.
+For a coordinate of multiplicity $w$, the exact finite padding
+has the form $wR+(d-wL)_+$, where $R\ge0$ and
+$L\in\{0,\ldots,d\}$ are determined by finitely many cumulative
+ranks and Bott indices. Thus only finitely many low-multiplicity
+densities enter the limit formula, in addition to total and
+distinct coordinate survival. These densities exist automatically
+for towers of repeated independent whole-stage projections.
+Uniform cutoff control gives exact comparison endpoints and
+an explicit Cu completion. A two-level family detects the
+low-multiplicity densities through labelled comparison thresholds.
+The resulting Cu subobject is proved proper; no computation of
+the full Cuntz semigroup is asserted.
+\end{abstract}
+
+
+
+\section{Canonical bundle profiles}
+
+Repeated-coordinate Chern obstructions are already
+part of the radius-of-comparison calculations of
+Elliott--Li--Niu \cite[Theorem~3.4]{ELN};
+their Theorem~3.6 also analyzes the prevalence of
+multiplicity-one coordinates in late tails.
+The contribution here is the matching finite
+filtration embedding, the exact two-integer cost
+for all multiplicities, and its compact-containment
+and Cu-completion consequences.
+The fixed-profile geometry extends the finite
+filtration calculation in \cite{InternalFlag}.
+The comparison-radius classification results of
+\cite{EN} and the rank-spine results of \cite{CT}
+are distinct from a full presentation of the
+Cuntz semigroup.
+
+We use the standard spectral-cutoff and inductive-limit
+properties of the Cuntz semigroup and its Hilbert-module
+description \cite{CEI}.
+Fix an integer $d\ge1$ and $Y=S^{2d}$.
+For $m\ge1$ and $k\in\Z$, with $k\ne0$ requiring $m\ge d$,
+let $E_k^m$ be the rank-$m$ bundle of Bott index $k$;
+for $k=0$ use the trivial bundle.
+Allow also the zero bundle with rank and index zero.
+Stable clutching and Bott periodicity give
+\begin{equation}\hypertarget{eq:weighted-canonical}{}\label{eq:weighted-canonical}
+ E_k^m\oplus E_l^n\cong E_{k+l}^{m+n},
+ \qquad
+ c(E_k^m)=1+\epsilon_d(d-1)!\,kz,
+\end{equation}
+where $z$ generates $H^{2d}(Y;\Z)$ and
+$\epsilon_d=\pm1$ \cite{Hatcher}.
+The direct-sum identity remains valid below rank $d$
+because every allowed summand of such a total rank
+is trivial.
+
+Embed $Y$ in an interior ball of a cube $X$ of
+dimension at least $2d+1$. Choose a trivial normal tube
+and a radial function $h:X\to[0,1]$ equal to one
+near its zero section and zero outside a smaller tube.
+Require that every $t\in(0,1)$ occur on a parallel
+copy of $Y$, and every band $\{a<h<b\}$ with
+$0\le a<b\le1$ contain a nonempty open set.
+
+A normalized finite profile $S$ consists of triples
+\[
+ (e_\alpha,m_\alpha,k_\alpha),
+ \qquad 0\le e_\alpha<1,
+\]
+with distinct cutoffs and admissible rank-index pairs.
+Equal cutoffs are combined by adding ranks and indices.
+Rank-zero triples are discarded.
+The empty profile is permitted.
+Pull the bundles back to the tube and define
+\[
+ a_S=\bigoplus_\alpha(h-e_\alpha)_+P_{E_{k_\alpha}^{m_\alpha}},
+\]
+extended by zero outside the tube.
+For $\delta>0$, let $S^\delta$ shift every cutoff
+to $e_\alpha+\delta$ and discard levels at least one.
+Then
+\begin{equation}\hypertarget{eq:weighted-cut}{}\label{eq:weighted-cut}
+ (a_S-\delta)_+=a_{S^\delta}.
+\end{equation}
+
+For two profiles $S,T$, order the union of their cutoff
+levels. In the interval immediately above each level
+take the cumulative source and target ranks and indices.
+Include the initial state in which both are zero.
+A state is thus a pair
+\[
+\begin{aligned}
+ \Delta r&=\text{source cumulative rank}-\text{target cumulative rank},\\
+ \Delta k&=\text{source cumulative index}-\text{target cumulative index}.
+\end{aligned}
+\]
+Let $\mathcal P(S,T)$ be this finite collection.
+Set
+\begin{align}
+ R(S,T)&=\max_{(\Delta r,\Delta k)\in\mathcal P(S,T)}
+                         \Delta r,                     \hypertarget{eq:weighted-R}{}\label{eq:weighted-R}\\
+ C_1(S,T)&=\max_{(\Delta r,\Delta k)\in\mathcal P(S,T)}
+           \bigl(\Delta r+d\,\mathbf1_{\Delta k\ne0}\bigr),
+                                                        \hypertarget{eq:weighted-C1}{}\label{eq:weighted-C1}\\
+ L(S,T)&=d+R(S,T)-C_1(S,T).                             \hypertarget{eq:weighted-L}{}\label{eq:weighted-L}
+\end{align}
+The initial zero state makes these maxima nonnegative,
+and $0\le C_1-R\le d$.
+Hence $R\ge0$ and $L\in\{0,\ldots,d\}$.
+
+For the delayed-target states, enlarge
+$\mathcal P(S,T)$ by also taking, at each cutoff level,
+all source blocks born at that level and only target
+blocks born strictly earlier.
+Use this enlarged finite collection to define
+$R^+,C_1^+,L^+$ by the same formulas.
+These values describe an arbitrarily small positive
+shift of all target cutoffs.
+
+\section{Finite padding, multiplicities, and uniform cutoffs}
+
+\begin{lemma}[Compatible finite comparison]\hypertarget{lem:weighted-flags}{}\label{lem:weighted-flags}
+The least nonnegative integer $q$ for which
+\[
+ [a_S]\le[a_T]+q[1]\quad\text{in }\Cu(C(X))
+\]
+is $C_1(S,T)$. At that value an isometric
+Hilbert-module embedding exists.
+If every source and target bundle is repeated
+$w$ times, the corresponding least padding is
+\begin{equation}\hypertarget{eq:weighted-Cw}{}\label{eq:weighted-Cw}
+ C_w(S,T)=wR(S,T)+(d-wL(S,T))_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For canonical bundles on $S^{2d}$, an embedding
+$E_k^m\to E_l^n\oplus\thb^q$ exists exactly when
+\[
+ q\ge\max\{0,m-n+d\,\mathbf1_{k\ne l}\}.
+\]
+Necessity follows from rank and the nonzero
+degree-$2d$ Chern class of a complement when
+$k\ne l$.
+For sufficiency choose the canonical complement
+of rank $n+q-m$ and index $l-k$, using
+\eqref{eq:weighted-canonical}.
+
+Apply this necessity on the parallel spheres
+realizing the finite states of $\mathcal P(S,T)$.
+For sufficiency, let $E_j,F_j$ be the successive
+cumulative bundles and fix $q=C_1(S,T)$.
+Choose the canonical complement $Q_j$ of
+$E_j$ in $F_j\oplus\thb^q$.
+Construct compatible embeddings inductively.
+If $E_j=E_{j-1}\oplus\Delta E_j$ and
+$F_j=F_{j-1}\oplus\Delta F_j$, then
+\[
+ Q_{j-1}\oplus\Delta F_j
+       \cong \Delta E_j\oplus Q_j.
+\]
+The two bundles have the same rank and index.
+At rank at least $d$, stable clutching proves
+the isomorphism. Below rank $d$, all canonical
+summands involved are trivial, giving the
+same conclusion. Use the isomorphism on the
+complement of the previously embedded $E_{j-1}$.
+The new embedding therefore agrees exactly
+with the old one on all previously present
+source directions.
+
+These embeddings glue along the radial strata:
+new source sections vanish at their cutoff
+boundary, while old source directions have
+unchanged images. Norm-one fiber maps extend
+the new sections continuously by zero.
+This gives an isometric module embedding
+on the whole tube, with its free complement
+taken in a global trivial module.
+
+For multiplicity $w$, the rank differences
+become $w\Delta r$ and the index differences
+become $w\Delta k$, so the same argument gives
+\[
+ C_w=\max_{\mathcal P}
+          \bigl(w\Delta r+d\,\mathbf1_{\Delta k\ne0}\bigr).
+\]
+Let $T_0$ be the largest rank difference among
+states with nonzero index difference, with
+$T_0=-\infty$ if there are none.
+Then $C_w=\max\{wR,d+wT_0\}$.
+If $T_0>R-d$, the definitions give $L=R-T_0$,
+and \eqref{eq:weighted-Cw} follows.
+If $T_0\le R-d$, or there is no obstructed state,
+then $L=d$ and $d+wT_0\le wR$ for every $w\ge1$.
+This proves the same formula in all cases.
+\end{proof}
+
+\begin{lemma}[Uniformity in multiplicity]\hypertarget{lem:weighted-uniform}{}\label{lem:weighted-uniform}
+There is $\eps_0>0$ such that, for every
+$0<\eps<\eps_0$ and every positive integer $w$,
+\[
+ C_w(S^\eps,T)=C_w(S,T).
+\]
+There is $\delta_0>0$ such that, for every
+$0<\delta<\delta_0$ and every $w\ge1$,
+\[
+ C_w(S,T^\delta)
+   =wR^+(S,T)+(d-wL^+(S,T))_+.
+\]
+\end{lemma}
+
+\begin{proof}
+For source cutoffs, choose a parallel sphere
+strictly inside each of the finitely many
+original radial intervals.
+One sufficiently small common cutoff preserves
+every original state on those spheres.
+Thus it preserves both the maximum rank
+difference $R$ and the one-copy cost $C_1$:
+these cannot decrease, while cutting the
+source cannot increase them.
+Consequently $L=d+R-C_1$ is preserved.
+Equation~\eqref{eq:weighted-Cw} then gives
+uniformity for every $w$, without any cutoff
+depending on multiplicity.
+
+For target cutoffs, choose $\delta_0$ smaller
+than every positive separation between distinct
+cutoff levels and smaller than the distance
+of every target cutoff from one.
+The states of the shifted profiles are
+exactly the old states and the delayed-target
+states just specified.
+Thus $R$ and $C_1$ are $R^+$ and $C_1^+$
+for every such $\delta$, independently of $w$.
+Apply \eqref{eq:weighted-Cw} again.
+\end{proof}
+
+\begin{lemma}[Independent products]\hypertarget{lem:weighted-product}{}\label{lem:weighted-product}
+Suppose $C$ independent copies of the old space
+carry multiplicities $w_1,\ldots,w_C$.
+The least free rank needed to compare the sums
+of the coordinate source and target fields is
+\[
+ \sum_{t=1}^C C_{w_t}(S,T).
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound is the direct sum of the
+isometric embeddings in
+Lemma~\ref{lem:weighted-flags}.
+For the lower bound, in each coordinate choose
+a state attaining its cost $C_{w_t}$.
+If the cost is zero, the outside zero state
+may be used instead.
+Restrict that coordinate to a parallel sphere
+for the chosen state.
+Let $J$ be the coordinates in which the
+chosen index difference is nonzero.
+After adding free rank $q$, the complement
+has rank
+\[
+ q-\sum_t w_t\Delta r_t .
+\]
+Its Chern class in index $d|J|$ is
+\[
+ \prod_{t\in J}
+       \bigl(-\epsilon_d(d-1)!\,w_t\Delta k_t\bigr)
+       \prod_{t\in J}z_t\ne0 .
+\]
+It therefore has rank at least $d|J|$.
+This yields
+\[
+ q\ge \sum_t
+       \bigl(w_t\Delta r_t+d\,\mathbf1_{t\in J}\bigr)
+   =\sum_t C_{w_t}.
+\]
+If $J$ is empty the same conclusion is the
+ordinary rank inequality.
+The restriction is a comparison of vector
+bundle projections on a compact product;
+no general converse from Cuntz comparison
+to module embedding is assumed.
+\end{proof}
+
+\section{Coordinate frequencies in a diagonal tower}
+
+Fix a stage $i$ in an injective unital diagonal
+AH system with cube spectra, simple limit $A$,
+and matrix sizes tending to infinity.
+Let $X=X_i$, $r=r_i$, and
+$r_j=rM_j$.
+Suppose the nonconstant eigenvalue maps of
+the composite from $i$ to $j$ are independent
+whole-$X$ coordinate projections with distinct
+coordinate count $C_j$ and multiplicities
+$w_{j,1},\ldots,w_{j,C_j}$.
+All other eigenvalue maps are constant.
+Put $N_j=\sum_tw_{j,t}$.
+
+Assume the limits
+\begin{equation}\hypertarget{eq:weighted-rates}{}\label{eq:weighted-rates}
+ \eta=\lim_jN_j/M_j>0,\qquad
+ \zeta=\lim_jC_j/M_j,\qquad
+ \gamma_w=\lim_j
+   \frac{\#\{t:w_{j,t}=w\}}{M_j}
+       \quad(1\le w<d)
+\end{equation}
+exist. Only these finitely many low-weight
+densities are needed for the chosen sphere.
+For more general composite descriptions
+their existence is a hypothesis.
+The next proposition supplies them in the
+ordinary whole-stage model.
+
+\begin{proposition}[Automatic frequency limits]
+\hypertarget{prop:weighted-limits}{}\label{prop:weighted-limits}
+Suppose every adjacent map has $m$ eigenvalue
+maps, of which $b$ distinct independent
+whole-previous-stage coordinate maps have
+multiplicities $v_1,\ldots,v_b\ge1$, and the
+rest are constant.
+Then, for every fixed initial stage, the
+three kinds of limits in
+\eqref{eq:weighted-rates} exist, including
+$\gamma_w$ for every fixed positive integer $w$.
+\end{proposition}
+
+\begin{proof}
+Composition replaces each old coordinate
+weight $w_t$ by the independent weights
+$w_tv_1,\ldots,w_tv_b$, and multiplies the
+total eigenvalue count by $m$.
+Thus $N_j/M_j$ is multiplied by
+$\sum_av_a/m\le1$, while $C_j/M_j$ is
+multiplied by $b/m\le1$. Both sequences
+decrease and converge.
+
+For a fixed integer $k\ge1$, let
+\[
+ F_j(k)=M_j^{-1}\#\{t:w_{j,t}\le k\}.
+\]
+At the next stage,
+\[
+ F_{j+1}(k)
+  =\frac1{mM_j}\sum_t\sum_{a=1}^b
+       \mathbf1_{w_{j,t}v_a\le k}
+  \le\frac bm F_j(k)\le F_j(k).
+\]
+Therefore every $F_j(k)$ converges.
+With $F_j(0)=0$, the difference
+$F_j(w)-F_j(w-1)$ gives the density
+$\gamma_w$ and hence its limit.
+This proves convergence, not monotonicity
+of the individual exact-weight densities.
+\end{proof}
+
+Define the finitely many constants
+\begin{equation}\hypertarget{eq:weighted-alpha}{}\label{eq:weighted-alpha}
+ \alpha_0=d\zeta,\qquad
+ \alpha_L=
+   \sum_{\substack{1\le w<d\\wL<d}}
+       (d-wL)\gamma_w
+       \quad(1\le L\le d).
+\end{equation}
+In particular $\alpha_d=0$.
+The exact normalized cost is
+\begin{equation}\hypertarget{eq:weighted-H}{}\label{eq:weighted-H}
+ H(S,T)=\eta R(S,T)+\alpha_{L(S,T)}.
+\end{equation}
+Indeed, \eqref{eq:weighted-Cw} gives
+\[
+ \lim_j\frac1{M_j}\sum_tC_{w_{j,t}}(S,T)
+       =H(S,T).
+\]
+For $L=0$ the residual cost is $d$ per
+distinct coordinate. For $L\ge1$ it is
+zero as soon as $wL\ge d$, so only the
+displayed finite set of multiplicities matters.
+Set similarly
+\[
+ H^+(S,T)=\eta R^+(S,T)+\alpha_{L^+(S,T)}.
+\]
+
+Let $\mu_j$ be the normalized counting measure
+of the constant eigenvalue values:
+\[
+ \mu_j=M_j^{-1}\sum_{\lambda\text{ constant}}
+                       \delta_{\lambda}.
+\]
+Then
+\begin{equation}\hypertarget{eq:weighted-mu}{}\label{eq:weighted-mu}
+ \mu_j\uparrow\mu,\quad
+ \mu(X)=1-\eta,\quad
+ \|\mu-\mu_j\|=N_j/M_j-\eta\longrightarrow0.
+\end{equation}
+Old constant branches retain normalized weight
+and new ones only add mass.
+Simplicity and independence imply that $\mu$
+has full support: otherwise a nonzero scalar
+positive function in a missing open set would
+have a zero fiber at every later stage, by
+placing all distinct coordinate values
+outside its support, contrary to fullness
+and compactness of the unit.
+
+Write $G=\bigcup_jr_j^{-1}\Z$ and $u=[1_A]$.
+For a profile $S$, let
+\[
+ p_S=\sum_\alpha m_\alpha\mu(\{h>e_\alpha\}),
+ \qquad Z(S,q)=[a_S\text{ in }A]+qu,\quad q\in G_+.
+\]
+The empty profile represents the scalar
+projection $qu$.
+For every nonempty profile and every sufficiently
+small $\eps>0$,
+\begin{equation}\hypertarget{eq:weighted-loss}{}\label{eq:weighted-loss}
+ p_S-p_{S^\eps}>0,\qquad p_{S^\eps}\uparrow p_S.
+\end{equation}
+Full support on radial bands gives strictness.
+
+\section{Exact limit order and compact containment}
+
+Put
+\[
+ B(S,q;T,q')=(q'-q)r+p_T-p_S.
+\]
+
+\begin{theorem}\hypertarget{thm:weighted-limit}{}\label{thm:weighted-limit}
+For $S\ne\varnothing$,
+\[
+ Z(S,q)\le Z(T,q')
+ \quad\Longleftrightarrow\quad
+ B(S,q;T,q')\ge H(S,T).
+\]
+For $S=\varnothing$, $T\ne\varnothing$,
+\[
+ qu\le Z(T,q')
+ \quad\Longleftrightarrow\quad
+ (q'-q)r+p_T>0.
+\]
+Two empty profiles compare by $q\le q'$.
+
+For $T\ne\varnothing$, ambient compact containment
+is
+\[
+ Z(S,q)\ll Z(T,q')
+ \quad\Longleftrightarrow\quad
+ B(S,q;T,q')>H^+(S,T).
+\]
+If $T=\varnothing$, compact containment is
+the same as ordinary comparison.
+\end{theorem}
+
+\begin{proof}
+Suppose first that a limit comparison holds.
+Reflect a source cutoff to a sufficiently
+late finite stage, retaining its scalar
+projection. If $P_{S^\eps,j},P_{T,j}$ are
+the ranks of the constant blocks, then
+\[
+ M_j^{-1}P_{S^\eps,j}\to p_{S^\eps},
+ \qquad
+ M_j^{-1}P_{T,j}\to p_T.
+\]
+Choose $\eps$ within the uniform interval
+of Lemma~\ref{lem:weighted-uniform}.
+The product restriction of
+Lemma~\ref{lem:weighted-product} forces
+\[
+ P_{T,j}+q'r_j-P_{S^\eps,j}-qr_j
+       \ge\sum_tC_{w_{j,t}}(S,T).
+\]
+The complement argument in that lemma
+allows this global constant-rank buffer
+just as it allows $q$ free lines.
+Normalize, let the stage tend to infinity,
+and then let $\eps\downarrow0$.
+This proves the necessary budget
+$B\ge H$.
+
+Conversely suppose this budget holds and
+$S$ is nonempty.
+A source cutoff has strictly positive
+point loss, so
+\[
+ (q'-q)r+p_T-p_{S^\eps}>H(S,T).
+\]
+At a sufficiently late stage the target
+constant and scalar blocks therefore supply
+at least
+\[
+ P_{S^\eps,j}+qr_j+
+       \sum_tC_{w_{j,t}}(S,T)
+\]
+free lines.
+Allocate the coordinate padding by the
+isometric embeddings of
+Lemma~\ref{lem:weighted-flags}, and embed
+the remaining scalar and constant source
+blocks in the remaining free target space.
+Taking increasing suprema of the source
+cutoffs proves comparison, including the
+numerical endpoint.
+
+For a scalar source, compactness forces
+comparison with a proper target cutoff.
+Placing all coordinate values outside
+the tube leaves only the constant and
+scalar blocks, so its normalized budget
+is nonnegative. Strict target point loss
+makes the original budget strictly positive.
+Conversely a strictly positive budget
+allows the target constant and scalar
+blocks alone to contain the scalar
+source at a late stage.
+Two scalar projections compare by rank.
+
+Finally compact containment in a nonempty
+target is equivalent to comparison with
+some proper target cutoff.
+Lemma~\ref{lem:weighted-uniform} computes
+all multiplicity costs of a sufficiently
+small target cutoff using $R^+,L^+$.
+Their normalized limit is exactly $H^+$.
+Since target point mass increases strictly
+to $p_T$, comparison with a cutoff forces
+the strict inequality in the theorem.
+Conversely that strict inequality survives
+one sufficiently small cutoff and gives
+its ordinary comparison.
+For an empty source,
+$C_w(\varnothing,T)=C_w^+(\varnothing,T)=0$,
+so the same condition is the scalar-source
+criterion already proved.
+An empty target is a compact projection.
+\end{proof}
+
+\begin{corollary}[Finite equality]\hypertarget{cor:weighted-equality}{}\label{cor:weighted-equality}
+If $\zeta>0$, normalized finite data are
+equal exactly when their cutoffs, ranks,
+Bott indices, and scalar parameters agree.
+If $\zeta=0$, finite equality forgets
+the Bott indices but still requires
+equal cutoff-rank profiles and equal
+scalar parameters.
+A nonempty-profile element never equals
+a scalar projection.
+\end{corollary}
+
+\begin{proof}
+Comparison in both directions forces
+$H(S,T)+H(T,S)\le0$.
+All costs are nonnegative and
+$H\ge\eta R$ with $\eta>0$, so both
+rank deficits vanish.
+Hence the cumulative rank functions
+agree, and $p_S=p_T$.
+If the cumulative index functions differ,
+some state has rank deficit zero and
+nonzero index difference. Then $L=0$
+and $H=d\zeta$.
+For $\zeta>0$ this prevents equality.
+If $\zeta=0$, every $\gamma_w=0$ as well,
+so all $\alpha_L$ vanish and only the
+rank deficits remain.
+The budgets now force $q=q'$.
+The strict scalar-source criterion and
+the opposite weak budget exclude equality
+between a scalar projection and a
+nonempty profile.
+\end{proof}
+
+\section{Explicit completion and properness}
+
+Use rational cutoff levels for a countable
+finite-data family $\mathcal F$, with the
+equality relation in
+Corollary~\ref{cor:weighted-equality}.
+Addition merges profiles and adds scalar
+parameters. It is closed under rational
+spectral cutoffs, and every datum has
+a rapid approximation obtained by strictly
+decreasing positive cutoff shifts,
+with its scalar projection retained.
+Profiles with arbitrary real cutoffs also belong to the completion:
+choose, for each of their finitely many levels, rational levels
+strictly decreasing from above to that level.
+The positive minimum separation between successive choices makes
+each resulting field a spectral cutoff of the next, up to Cuntz
+comparison, so the resulting sequence is rapid.
+Its supremum is the original field by the spectral-cutoff
+description of a Cuntz class.
+
+Take sequences $z_n\triangleleft z_{n+1}$,
+where $\triangleleft$ is the explicit
+ambient way-below test of
+Theorem~\ref{thm:weighted-limit}, and set
+\[
+ (z_n)\preceq(w_n)
+ \quad\Longleftrightarrow\quad
+ \forall n\ \exists m:\ z_n\le w_m.
+\]
+Quotient by mutual domination.
+
+\newpage
+\begin{theorem}\hypertarget{thm:weighted-completion}{}\label{thm:weighted-completion}
+This quotient is a Cu semigroup, isomorphic
+to the Cu subsemigroup of $\Cu(A)$ generated
+by the finite profile classes.
+Addition is termwise, order is the displayed
+cofinal order, and equality is mutual order.
+For rapid representatives,
+\[
+ [(z_n)]\ll[(w_n)]
+ \quad\Longleftrightarrow\quad
+ \exists m\ \forall n:\ z_n\le w_m.
+\]
+Increasing suprema are computed by a
+diagonal rapid sequence.
+The image is proper in $\Cu(A)$.
+\end{theorem}
+
+\begin{proof}
+Map a rapid sequence to the ambient
+supremum of its terms.
+If one such supremum is below another,
+every term of the first is way below
+the second supremum and hence below
+one term of the second sequence.
+This is exactly the stated cofinal order;
+the converse is immediate.
+The map is therefore an order embedding,
+and addition follows from the ambient
+Cu axioms.
+
+For an increasing sequence of represented
+elements, choose rapid representatives.
+At step $k$, take a term of the $k$th
+representative that is above the preceding
+chosen term in $\triangleleft$ and above
+the first $k$ terms of the first $k$
+representatives in $\triangleleft$.
+Such a choice exists because each of
+these finitely many terms is way below
+the $k$th represented element.
+This diagonal is rapid and has the
+required ambient supremum.
+For a target represented by $(w_m)$,
+ambient compact containment is equivalent
+to domination by one $w_m$.
+This proves the displayed formula and
+shows that the intrinsic and ambient
+way-below relations coincide.
+The remaining Cu axioms and minimality
+follow from the ambient axioms and
+the cutoff approximations.
+
+For properness, choose two distinct
+points $y_0,y_1$ on the core sphere.
+Evaluation-cluster traces with all old
+coordinate values equal to $y_a$ have
+old-stage restriction
+\[
+ (\mu+\eta\delta_{y_a})\otimes\operatorname{tr}_r.
+\]
+To construct them, extend each late-stage
+evaluation trace to a state of $A$ and
+take a weak-star cluster point. The
+extensions need not be traces; their
+cluster points are tracial because they
+are eventually tracial on every fixed
+stage.
+Every finite profile has total rank
+$\sum_\alpha m_\alpha$ at every core
+point. Thus the two Cu functionals
+agree on all finite data and on all
+their increasing suprema.
+A scalar rank-one positive function
+$g$ on $X$ with $g(y_0)=0<g(y_1)$
+has dimension-function difference
+$\eta/r>0$, so its class lies outside
+the computed subsemigroup.
+\end{proof}
+
+\section{A two-level measurement of multiplicity densities}
+
+Fix a nonzero Bott index $k$, and a cutoff
+$0<a<1$. Consider
+\[
+ S_d=((0,d,k),(a,d,-k)),\qquad
+ T_d=((0,d,0),(a,d-1,0)),
+\]
+discarding the zero-rank second target
+block when $d=1$.
+The first nonempty state has
+$(\Delta r,\Delta k)=(0,k)$.
+The final state has $(1,0)$.
+Thus
+\[
+ R(S_d,T_d)=1,\qquad L(S_d,T_d)=1,
+ \qquad C_w(S_d,T_d)=\max\{w,d\}.
+\]
+The normalized coordinate cost is therefore
+\begin{equation}\hypertarget{eq:weighted-Td}{}\label{eq:weighted-Td}
+ \mathcal T_d=\eta+
+     \sum_{1\le w<d}(d-w)\gamma_w.
+\end{equation}
+The point-rank difference is
+$p_{S_d}-p_{T_d}=\mu(\{h>a\})$.
+Consequently the scalar comparison threshold
+for these labelled fields, after subtracting
+this known point-rank offset, is precisely
+$\mathcal T_d$.
+
+Whenever the fixed stage has enough dimension
+to realize the relevant even spheres,
+\[
+ \mathcal T_{d+1}-\mathcal T_d
+       =\sum_{w=1}^d\gamma_w.
+\]
+In particular $\gamma_1=\mathcal T_2-\mathcal T_1$,
+and for $d\ge2$,
+\[
+ \gamma_d
+   =\mathcal T_{d+1}-2\mathcal T_d+\mathcal T_{d-1}.
+\]
+These formulas recover the indicated low-weight
+densities from the labelled system and its
+specified comparison constructions.
+They do not assert that the labels or the
+densities are intrinsic invariants of an
+unlabelled Cuntz semigroup.
+
+\section{Scope}
+
+The independent-coordinate special case has
+every $w_{j,t}=1$, so the formula reduces
+to $\eta C_1(S,T)$.
+The present result adds repeated-coordinate
+systems, uniform control over unbounded
+multiplicities, and the finite-density
+formula \eqref{eq:weighted-H}.
+The compatible filtration argument is
+the same geometric mechanism used for
+canonical annular Bott profiles; it does
+not classify arbitrary unstable bundles.
+
+The new multiplicity statistics are finite
+for each chosen sphere dimension:
+only $\eta,\zeta,\gamma_1,\ldots,\gamma_{d-1}$
+occur. No unspecified geometric-dimension
+or bundle-embedding cost remains in this
+family. On the other hand, its proved
+properness excludes an identification
+with all of $\Cu(A)$.
+Arbitrary supports, joint rank conditions,
+unstable small-rank bundles, and the
+unrestricted high-dimensional comparison
+problem remain outside the result.
+The full computations in Gardella--Perera
+Problems 16.1--16.2 therefore are not resolved by these arguments
+in this research program.
+
+\begin{thebibliography}{99}
+\bibitem{ELN}
+G. A. Elliott, C. G. Li, and Z. Niu,
+\emph{Remarks on Villadsen algebras},
+J. Funct. Anal. \textbf{287} (2024), 110547.
+\href{https://arxiv.org/abs/2209.10649}{arXiv:2209.10649v4};
+\href{https://doi.org/10.1016/j.jfa.2024.110547}
+{doi:10.1016/j.jfa.2024.110547}.
+
+\bibitem{EN}
+G. A. Elliott and Z. Niu,
+\emph{Remarks on Villadsen algebras, II:
+A generalized construction and the comparison radius function},
+preprint, arXiv:2510.13695v2.
+\href{https://arxiv.org/abs/2510.13695v2}{arXiv record}.
+
+\bibitem{CEI}
+K. T. Coward, G. A. Elliott, and C. Ivanescu,
+\emph{The Cuntz semigroup as an invariant for $C^*$-algebras},
+J. Reine Angew. Math. \textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{Hatcher}
+A. Hatcher, \emph{Vector Bundles and K-Theory},
+version 2.2, November 2017, Sections 1.2, 2.2, and 3.1.
+\href{https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf}
+{Author's text}.
+
+\bibitem{CT}
+A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint, 28 October 2026.
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+
+\bibitem{InternalFlag}
+\emph{A computed Cuntz subsemigroup from finite Bott
+bundle filtrations}, cumulative Section 16 research
+manuscript, 5 November 2026.
+The present paper repeats the finite compatibility
+argument and supplies its repeated-coordinate extension.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

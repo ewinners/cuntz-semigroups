@@ -1,0 +1,416 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,longtable,booktabs,array}
+\usepackage{fontspec,unicode-math,newunicodechar}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\symbolfont{Latin Modern Math}
+\newfontfamily\canadianfont{Noto Sans Canadian Aboriginal}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,bookmarksnumbered=true]{hyperref}
+\setlength{\emergencystretch}{5em}
+\setlength{\parskip}{0.2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\passthrough}[1]{#1}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newunicodechar{←}{\ifmmode\Umathchar 3 0 "2190\relax\else{\symbolfont\char"2190\relax}\allowbreak{}\fi}
+\newunicodechar{→}{\ifmmode\Umathchar 3 0 "2192\relax\else{\symbolfont\char"2192\relax}\allowbreak{}\fi}
+\newunicodechar{↓}{\ifmmode\Umathchar 3 0 "2193\relax\else{\symbolfont\char"2193\relax}\allowbreak{}\fi}
+\newunicodechar{↔}{\ifmmode\Umathchar 3 0 "2194\relax\else{\symbolfont\char"2194\relax}\allowbreak{}\fi}
+\newunicodechar{↠}{\ifmmode\Umathchar 3 0 "21A0\relax\else{\symbolfont\char"21A0\relax}\allowbreak{}\fi}
+\newunicodechar{↦}{\ifmmode\Umathchar 3 0 "21A6\relax\else{\symbolfont\char"21A6\relax}\allowbreak{}\fi}
+\newunicodechar{↪}{\ifmmode\Umathchar 3 0 "21AA\relax\else{\symbolfont\char"21AA\relax}\allowbreak{}\fi}
+\newunicodechar{∀}{\ifmmode\Umathchar 0 0 "2200\relax\else{\symbolfont\char"2200\relax}\fi}
+\newunicodechar{∂}{\ifmmode\Umathchar 0 0 "2202\relax\else{\symbolfont\char"2202\relax}\fi}
+\newunicodechar{∃}{\ifmmode\Umathchar 0 0 "2203\relax\else{\symbolfont\char"2203\relax}\fi}
+\newunicodechar{∅}{\ifmmode\Umathchar 0 0 "2205\relax\else{\symbolfont\char"2205\relax}\fi}
+\newunicodechar{∈}{\ifmmode\Umathchar 3 0 "2208\relax\else{\symbolfont\char"2208\relax}\allowbreak{}\fi}
+\newunicodechar{∉}{\ifmmode\Umathchar 3 0 "2209\relax\else{\symbolfont\char"2209\relax}\allowbreak{}\fi}
+\newunicodechar{∏}{\ifmmode\Umathchar 1 0 "220F\relax\else{\symbolfont\char"220F\relax}\fi}
+\newunicodechar{∑}{\ifmmode\Umathchar 1 0 "2211\relax\else{\symbolfont\char"2211\relax}\fi}
+\newunicodechar{−}{\ifmmode\Umathchar 2 0 "2212\relax\else{\symbolfont\char"2212\relax}\allowbreak{}\fi}
+\newunicodechar{∖}{\ifmmode\Umathchar 2 0 "2216\relax\else{\symbolfont\char"2216\relax}\allowbreak{}\fi}
+\newunicodechar{∗}{\ifmmode\Umathchar 2 0 "2217\relax\else{\symbolfont\char"2217\relax}\allowbreak{}\fi}
+\newunicodechar{∘}{\ifmmode\Umathchar 2 0 "2218\relax\else{\symbolfont\char"2218\relax}\allowbreak{}\fi}
+\newunicodechar{√}{\ifmmode\Umathchar 0 0 "221A\relax\else{\symbolfont\char"221A\relax}\fi}
+\newunicodechar{∞}{\ifmmode\Umathchar 0 0 "221E\relax\else{\symbolfont\char"221E\relax}\fi}
+\newunicodechar{∣}{\ifmmode\Umathchar 3 0 "2223\relax\else{\symbolfont\char"2223\relax}\allowbreak{}\fi}
+\newunicodechar{∤}{\ifmmode\Umathchar 3 0 "2224\relax\else{\symbolfont\char"2224\relax}\allowbreak{}\fi}
+\newunicodechar{∥}{\ifmmode\Umathchar 0 0 "2225\relax\else{\symbolfont\char"2225\relax}\fi}
+\newunicodechar{∧}{\ifmmode\Umathchar 2 0 "2227\relax\else{\symbolfont\char"2227\relax}\allowbreak{}\fi}
+\newunicodechar{∨}{\ifmmode\Umathchar 2 0 "2228\relax\else{\symbolfont\char"2228\relax}\allowbreak{}\fi}
+\newunicodechar{∩}{\ifmmode\Umathchar 2 0 "2229\relax\else{\symbolfont\char"2229\relax}\allowbreak{}\fi}
+\newunicodechar{∪}{\ifmmode\Umathchar 2 0 "222A\relax\else{\symbolfont\char"222A\relax}\allowbreak{}\fi}
+\newunicodechar{∫}{\ifmmode\Umathchar 1 0 "222B\relax\else{\symbolfont\char"222B\relax}\fi}
+\newunicodechar{∼}{\ifmmode\Umathchar 3 0 "223C\relax\else{\symbolfont\char"223C\relax}\allowbreak{}\fi}
+\newunicodechar{≃}{\ifmmode\Umathchar 3 0 "2243\relax\else{\symbolfont\char"2243\relax}\allowbreak{}\fi}
+\newunicodechar{≅}{\ifmmode\Umathchar 3 0 "2245\relax\else{\symbolfont\char"2245\relax}\allowbreak{}\fi}
+\newunicodechar{≈}{\ifmmode\Umathchar 3 0 "2248\relax\else{\symbolfont\char"2248\relax}\allowbreak{}\fi}
+\newunicodechar{≠}{\ifmmode\Umathchar 3 0 "2260\relax\else{\symbolfont\char"2260\relax}\allowbreak{}\fi}
+\newunicodechar{≡}{\ifmmode\Umathchar 3 0 "2261\relax\else{\symbolfont\char"2261\relax}\allowbreak{}\fi}
+\newunicodechar{≤}{\ifmmode\Umathchar 3 0 "2264\relax\else{\symbolfont\char"2264\relax}\allowbreak{}\fi}
+\newunicodechar{≥}{\ifmmode\Umathchar 3 0 "2265\relax\else{\symbolfont\char"2265\relax}\allowbreak{}\fi}
+\newunicodechar{≪}{\ifmmode\Umathchar 3 0 "226A\relax\else{\symbolfont\char"226A\relax}\allowbreak{}\fi}
+\newunicodechar{≲}{\ifmmode\Umathchar 3 0 "2272\relax\else{\symbolfont\char"2272\relax}\allowbreak{}\fi}
+\newunicodechar{≺}{\ifmmode\Umathchar 3 0 "227A\relax\else{\symbolfont\char"227A\relax}\allowbreak{}\fi}
+\newunicodechar{≼}{\ifmmode\Umathchar 3 0 "227C\relax\else{\symbolfont\char"227C\relax}\allowbreak{}\fi}
+\newunicodechar{⊂}{\ifmmode\Umathchar 3 0 "2282\relax\else{\symbolfont\char"2282\relax}\allowbreak{}\fi}
+\newunicodechar{⊆}{\ifmmode\Umathchar 3 0 "2286\relax\else{\symbolfont\char"2286\relax}\allowbreak{}\fi}
+\newunicodechar{⊊}{\ifmmode\Umathchar 3 0 "228A\relax\else{\symbolfont\char"228A\relax}\allowbreak{}\fi}
+\newunicodechar{⊔}{\ifmmode\Umathchar 2 0 "2294\relax\else{\symbolfont\char"2294\relax}\allowbreak{}\fi}
+\newunicodechar{⊕}{\ifmmode\Umathchar 2 0 "2295\relax\else{\symbolfont\char"2295\relax}\allowbreak{}\fi}
+\newunicodechar{⊖}{\ifmmode\Umathchar 2 0 "2296\relax\else{\symbolfont\char"2296\relax}\allowbreak{}\fi}
+\newunicodechar{⊗}{\ifmmode\Umathchar 2 0 "2297\relax\else{\symbolfont\char"2297\relax}\allowbreak{}\fi}
+\newunicodechar{⊠}{\ifmmode\Umathchar 2 0 "22A0\relax\else{\symbolfont\char"22A0\relax}\allowbreak{}\fi}
+\newunicodechar{⊥}{\ifmmode\Umathchar 0 0 "22A5\relax\else{\symbolfont\char"22A5\relax}\fi}
+\newunicodechar{⋂}{\ifmmode\Umathchar 1 0 "22C2\relax\else{\symbolfont\char"22C2\relax}\fi}
+\newunicodechar{⋃}{\ifmmode\Umathchar 1 0 "22C3\relax\else{\symbolfont\char"22C3\relax}\fi}
+\newunicodechar{⋅}{\ifmmode\Umathchar 2 0 "22C5\relax\else{\symbolfont\char"22C5\relax}\allowbreak{}\fi}
+\newunicodechar{⋊}{\ifmmode\Umathchar 2 0 "22CA\relax\else{\symbolfont\char"22CA\relax}\allowbreak{}\fi}
+\newunicodechar{⋐}{\ifmmode\Umathchar 0 0 "22D0\relax\else{\symbolfont\char"22D0\relax}\fi}
+\newunicodechar{⋯}{\ifmmode\Umathchar 0 0 "22EF\relax\else{\symbolfont\char"22EF\relax}\fi}
+\newunicodechar{⌈}{\ifmmode\Umathchar 0 0 "2308\relax\else{\symbolfont\char"2308\relax}\fi}
+\newunicodechar{⌉}{\ifmmode\Umathchar 0 0 "2309\relax\else{\symbolfont\char"2309\relax}\fi}
+\newunicodechar{⌊}{\ifmmode\Umathchar 0 0 "230A\relax\else{\symbolfont\char"230A\relax}\fi}
+\newunicodechar{⌋}{\ifmmode\Umathchar 0 0 "230B\relax\else{\symbolfont\char"230B\relax}\fi}
+\newunicodechar{⟨}{\ifmmode\Umathchar 0 0 "27E8\relax\else{\symbolfont\char"27E8\relax}\fi}
+\newunicodechar{⟩}{\ifmmode\Umathchar 0 0 "27E9\relax\else{\symbolfont\char"27E9\relax}\fi}
+\newunicodechar{𝒜}{\ifmmode\Umathchar 0 0 "1D49C\relax\else{\symbolfont\char"1D49C\relax}\fi}
+\newunicodechar{𝒟}{\ifmmode\Umathchar 0 0 "1D49F\relax\else{\symbolfont\char"1D49F\relax}\fi}
+\newunicodechar{𝒦}{\ifmmode\Umathchar 0 0 "1D4A6\relax\else{\symbolfont\char"1D4A6\relax}\fi}
+\newunicodechar{𝒪}{\ifmmode\Umathchar 0 0 "1D4AA\relax\else{\symbolfont\char"1D4AA\relax}\fi}
+\newunicodechar{𝒬}{\ifmmode\Umathchar 0 0 "1D4AC\relax\else{\symbolfont\char"1D4AC\relax}\fi}
+\newunicodechar{𝒲}{\ifmmode\Umathchar 0 0 "1D4B2\relax\else{\symbolfont\char"1D4B2\relax}\fi}
+\newunicodechar{𝒵}{\ifmmode\Umathchar 0 0 "1D4B5\relax\else{\symbolfont\char"1D4B5\relax}\fi}
+\newunicodechar{𝓜}{\ifmmode\Umathchar 0 0 "1D4DC\relax\else{\symbolfont\char"1D4DC\relax}\fi}
+\newunicodechar{𝔠}{\ifmmode\Umathchar 0 0 "1D520\relax\else{\symbolfont\char"1D520\relax}\fi}
+\newunicodechar{𝔽}{\ifmmode\Umathchar 0 0 "1D53D\relax\else{\symbolfont\char"1D53D\relax}\fi}
+\newunicodechar{𝕋}{\ifmmode\Umathchar 0 0 "1D54B\relax\else{\symbolfont\char"1D54B\relax}\fi}
+\newunicodechar{ℚ}{\ifmmode\Umathchar 0 0 "211A\relax\else{\symbolfont\char"211A\relax}\fi}
+\newunicodechar{ℤ}{\ifmmode\Umathchar 0 0 "2124\relax\else{\symbolfont\char"2124\relax}\fi}
+\newunicodechar{ℝ}{\ifmmode\Umathchar 0 0 "211D\relax\else{\symbolfont\char"211D\relax}\fi}
+\newunicodechar{ℕ}{\ifmmode\Umathchar 0 0 "2115\relax\else{\symbolfont\char"2115\relax}\fi}
+\newunicodechar{ℂ}{\ifmmode\Umathchar 0 0 "2102\relax\else{\symbolfont\char"2102\relax}\fi}
+\newunicodechar{𝔐}{\ifmmode\Umathchar 0 0 "1D510\relax\else{\symbolfont\char"1D510\relax}\fi}
+\newunicodechar{𝔖}{\ifmmode\Umathchar 0 0 "1D516\relax\else{\symbolfont\char"1D516\relax}\fi}
+\newunicodechar{𝒞}{\ifmmode\Umathchar 0 0 "1D49E\relax\else{\symbolfont\char"1D49E\relax}\fi}
+\newunicodechar{𝓚}{\ifmmode\Umathchar 0 0 "1D4DA\relax\else{\symbolfont\char"1D4DA\relax}\fi}
+\newunicodechar{𝓢}{\ifmmode\Umathchar 0 0 "1D4E2\relax\else{\symbolfont\char"1D4E2\relax}\fi}
+\newunicodechar{𝔎}{\ifmmode\Umathchar 0 0 "1D50E\relax\else{\symbolfont\char"1D50E\relax}\fi}
+\newunicodechar{𝓔}{\ifmmode\Umathchar 0 0 "1D4D4\relax\else{\symbolfont\char"1D4D4\relax}\fi}
+\newunicodechar{𝒯}{\ifmmode\Umathchar 0 0 "1D4AF\relax\else{\symbolfont\char"1D4AF\relax}\fi}
+\newunicodechar{𝔄}{\ifmmode\Umathchar 0 0 "1D504\relax\else{\symbolfont\char"1D504\relax}\fi}
+\newunicodechar{𝔅}{\ifmmode\Umathchar 0 0 "1D505\relax\else{\symbolfont\char"1D505\relax}\fi}
+\newunicodechar{𝓐}{\ifmmode\Umathchar 0 0 "1D4D0\relax\else{\symbolfont\char"1D4D0\relax}\fi}
+\newunicodechar{𝒫}{\ifmmode\Umathchar 0 0 "1D4AB\relax\else{\symbolfont\char"1D4AB\relax}\fi}
+\newunicodechar{𝒢}{\ifmmode\Umathchar 0 0 "1D4A2\relax\else{\symbolfont\char"1D4A2\relax}\fi}
+\newunicodechar{𝔊}{\ifmmode\Umathchar 0 0 "1D50A\relax\else{\symbolfont\char"1D50A\relax}\fi}
+\newunicodechar{𝒩}{\ifmmode\Umathchar 0 0 "1D4A9\relax\else{\symbolfont\char"1D4A9\relax}\fi}
+\newunicodechar{ℋ}{\ifmmode\Umathchar 0 0 "210B\relax\else{\symbolfont\char"210B\relax}\fi}
+\newunicodechar{𝓗}{\ifmmode\Umathchar 0 0 "1D4D7\relax\else{\symbolfont\char"1D4D7\relax}\fi}
+\newunicodechar{𝓕}{\ifmmode\Umathchar 0 0 "1D4D5\relax\else{\symbolfont\char"1D4D5\relax}\fi}
+\newunicodechar{𝒥}{\ifmmode\Umathchar 0 0 "1D4A5\relax\else{\symbolfont\char"1D4A5\relax}\fi}
+\newunicodechar{𝒱}{\ifmmode\Umathchar 0 0 "1D4B1\relax\else{\symbolfont\char"1D4B1\relax}\fi}
+\newunicodechar{𝒰}{\ifmmode\Umathchar 0 0 "1D4B0\relax\else{\symbolfont\char"1D4B0\relax}\fi}
+\newunicodechar{𝒳}{\ifmmode\Umathchar 0 0 "1D4B3\relax\else{\symbolfont\char"1D4B3\relax}\fi}
+\newunicodechar{𝒴}{\ifmmode\Umathchar 0 0 "1D4B4\relax\else{\symbolfont\char"1D4B4\relax}\fi}
+\newunicodechar{𝓡}{\ifmmode\Umathchar 0 0 "1D4E1\relax\else{\symbolfont\char"1D4E1\relax}\fi}
+\newunicodechar{𝓣}{\ifmmode\Umathchar 0 0 "1D4E3\relax\else{\symbolfont\char"1D4E3\relax}\fi}
+\newunicodechar{𝓑}{\ifmmode\Umathchar 0 0 "1D4D1\relax\else{\symbolfont\char"1D4D1\relax}\fi}
+\newunicodechar{𝓤}{\ifmmode\Umathchar 0 0 "1D4E4\relax\else{\symbolfont\char"1D4E4\relax}\fi}
+\newunicodechar{𝑀}{\ifmmode\Umathchar 0 0 "1D440\relax\else{\symbolfont\char"1D440\relax}\fi}
+\newunicodechar{𝑛}{\ifmmode\Umathchar 0 0 "1D45B\relax\else{\symbolfont\char"1D45B\relax}\fi}
+\newunicodechar{𝑥}{\ifmmode\Umathchar 0 0 "1D465\relax\else{\symbolfont\char"1D465\relax}\fi}
+\newunicodechar{𝑦}{\ifmmode\Umathchar 0 0 "1D466\relax\else{\symbolfont\char"1D466\relax}\fi}
+\newunicodechar{𝑖}{\ifmmode\Umathchar 0 0 "1D456\relax\else{\symbolfont\char"1D456\relax}\fi}
+\newunicodechar{𝑗}{\ifmmode\Umathchar 0 0 "1D457\relax\else{\symbolfont\char"1D457\relax}\fi}
+\newunicodechar{𝑘}{\ifmmode\Umathchar 0 0 "1D458\relax\else{\symbolfont\char"1D458\relax}\fi}
+\newunicodechar{𝑙}{\ifmmode\Umathchar 0 0 "1D459\relax\else{\symbolfont\char"1D459\relax}\fi}
+\newunicodechar{ℓ}{\ifmmode\Umathchar 0 0 "2113\relax\else{\symbolfont\char"2113\relax}\fi}
+\newunicodechar{ℵ}{\ifmmode\Umathchar 0 0 "2135\relax\else{\symbolfont\char"2135\relax}\fi}
+\newunicodechar{ℏ}{\ifmmode\Umathchar 0 0 "210F\relax\else{\symbolfont\char"210F\relax}\fi}
+\newunicodechar{↣}{\ifmmode\Umathchar 0 0 "21A3\relax\else{\symbolfont\char"21A3\relax}\fi}
+\newunicodechar{⇉}{\ifmmode\Umathchar 0 0 "21C9\relax\else{\symbolfont\char"21C9\relax}\fi}
+\newunicodechar{⇒}{\ifmmode\Umathchar 3 0 "21D2\relax\else{\symbolfont\char"21D2\relax}\allowbreak{}\fi}
+\newunicodechar{⇔}{\ifmmode\Umathchar 3 0 "21D4\relax\else{\symbolfont\char"21D4\relax}\allowbreak{}\fi}
+\newunicodechar{↩}{\ifmmode\Umathchar 3 0 "21A9\relax\else{\symbolfont\char"21A9\relax}\allowbreak{}\fi}
+\newunicodechar{⇐}{\ifmmode\Umathchar 3 0 "21D0\relax\else{\symbolfont\char"21D0\relax}\allowbreak{}\fi}
+\newunicodechar{∝}{\ifmmode\Umathchar 0 0 "221D\relax\else{\symbolfont\char"221D\relax}\fi}
+\newunicodechar{∇}{\ifmmode\Umathchar 0 0 "2207\relax\else{\symbolfont\char"2207\relax}\fi}
+\newunicodechar{∕}{\ifmmode\Umathchar 0 0 "2215\relax\else{\symbolfont\char"2215\relax}\fi}
+\newunicodechar{∶}{\ifmmode\Umathchar 0 0 "2236\relax\else{\symbolfont\char"2236\relax}\fi}
+\newunicodechar{⊣}{\ifmmode\Umathchar 0 0 "22A3\relax\else{\symbolfont\char"22A3\relax}\fi}
+\newunicodechar{⊢}{\ifmmode\Umathchar 0 0 "22A2\relax\else{\symbolfont\char"22A2\relax}\fi}
+\newunicodechar{⊙}{\ifmmode\Umathchar 0 0 "2299\relax\else{\symbolfont\char"2299\relax}\fi}
+\newunicodechar{⊲}{\ifmmode\Umathchar 0 0 "22B2\relax\else{\symbolfont\char"22B2\relax}\fi}
+\newunicodechar{⊳}{\ifmmode\Umathchar 0 0 "22B3\relax\else{\symbolfont\char"22B3\relax}\fi}
+\newunicodechar{≵}{\ifmmode\Umathchar 3 0 "2275\relax\else{\symbolfont\char"2275\relax}\allowbreak{}\fi}
+\newunicodechar{≽}{\ifmmode\Umathchar 3 0 "227D\relax\else{\symbolfont\char"227D\relax}\allowbreak{}\fi}
+\newunicodechar{⊒}{\ifmmode\Umathchar 3 0 "2292\relax\else{\symbolfont\char"2292\relax}\allowbreak{}\fi}
+\newunicodechar{⊏}{\ifmmode\Umathchar 3 0 "228F\relax\else{\symbolfont\char"228F\relax}\allowbreak{}\fi}
+\newunicodechar{⊓}{\ifmmode\Umathchar 2 0 "2293\relax\else{\symbolfont\char"2293\relax}\allowbreak{}\fi}
+\newunicodechar{⊎}{\ifmmode\Umathchar 2 0 "228E\relax\else{\symbolfont\char"228E\relax}\allowbreak{}\fi}
+\newunicodechar{∐}{\ifmmode\Umathchar 0 0 "2210\relax\else{\symbolfont\char"2210\relax}\fi}
+\newunicodechar{⌢}{\ifmmode\Umathchar 0 0 "2322\relax\else{\symbolfont\char"2322\relax}\fi}
+\newunicodechar{⌣}{\ifmmode\Umathchar 0 0 "2323\relax\else{\symbolfont\char"2323\relax}\fi}
+\newunicodechar{℘}{\ifmmode\Umathchar 0 0 "2118\relax\else{\symbolfont\char"2118\relax}\fi}
+\newunicodechar{ℜ}{\ifmmode\Umathchar 0 0 "211C\relax\else{\symbolfont\char"211C\relax}\fi}
+\newunicodechar{ℑ}{\ifmmode\Umathchar 0 0 "2111\relax\else{\symbolfont\char"2111\relax}\fi}
+\newunicodechar{∋}{\ifmmode\Umathchar 3 0 "220B\relax\else{\symbolfont\char"220B\relax}\allowbreak{}\fi}
+\newunicodechar{∌}{\ifmmode\Umathchar 3 0 "220C\relax\else{\symbolfont\char"220C\relax}\allowbreak{}\fi}
+\newunicodechar{∄}{\ifmmode\Umathchar 0 0 "2204\relax\else{\symbolfont\char"2204\relax}\fi}
+\newunicodechar{‖}{\ifmmode\Umathchar 0 0 "2016\relax\else{\symbolfont\char"2016\relax}\fi}
+\newunicodechar{∠}{\ifmmode\Umathchar 0 0 "2220\relax\else{\symbolfont\char"2220\relax}\fi}
+\newunicodechar{≀}{\ifmmode\Umathchar 0 0 "2240\relax\else{\symbolfont\char"2240\relax}\fi}
+\newunicodechar{⊃}{\ifmmode\Umathchar 3 0 "2283\relax\else{\symbolfont\char"2283\relax}\allowbreak{}\fi}
+\newunicodechar{⊇}{\ifmmode\Umathchar 3 0 "2287\relax\else{\symbolfont\char"2287\relax}\allowbreak{}\fi}
+\newunicodechar{⋉}{\ifmmode\Umathchar 2 0 "22C9\relax\else{\symbolfont\char"22C9\relax}\allowbreak{}\fi}
+\newunicodechar{⨁}{\ifmmode\Umathchar 1 0 "2A01\relax\else{\symbolfont\char"2A01\relax}\fi}
+\newunicodechar{⨂}{\ifmmode\Umathchar 1 0 "2A02\relax\else{\symbolfont\char"2A02\relax}\fi}
+\newunicodechar{↭}{\ifmmode\Umathchar 0 0 "21AD\relax\else{\symbolfont\char"21AD\relax}\fi}
+\newunicodechar{⟦}{\ifmmode\Umathchar 0 0 "27E6\relax\else{\symbolfont\char"27E6\relax}\fi}
+\newunicodechar{⟧}{\ifmmode\Umathchar 0 0 "27E7\relax\else{\symbolfont\char"27E7\relax}\fi}
+\newunicodechar{±}{\ifmmode\Umathchar 0 0 "B1\relax\else{\symbolfont\char"B1\relax}\fi}
+\newunicodechar{×}{\ifmmode\Umathchar 0 0 "D7\relax\else{\symbolfont\char"D7\relax}\fi}
+\newunicodechar{⁺}{\ifmmode\Umathchar 0 0 "207A\relax\else{\symbolfont\char"207A\relax}\fi}
+\newunicodechar{⁻}{\ifmmode\Umathchar 0 0 "207B\relax\else{\symbolfont\char"207B\relax}\fi}
+\newunicodechar{₊}{\ifmmode\Umathchar 0 0 "208A\relax\else{\symbolfont\char"208A\relax}\fi}
+\newunicodechar{₋}{\ifmmode\Umathchar 0 0 "208B\relax\else{\symbolfont\char"208B\relax}\fi}
+\newunicodechar{𝔇}{\ifmmode\Umathchar 0 0 "1D507\relax\else{\symbolfont\char"1D507\relax}\fi}
+\newunicodechar{𝔉}{\ifmmode\Umathchar 0 0 "1D509\relax\else{\symbolfont\char"1D509\relax}\fi}
+\newunicodechar{𝔭}{\ifmmode\Umathchar 0 0 "1D52D\relax\else{\symbolfont\char"1D52D\relax}\fi}
+\newunicodechar{ᐟ}{{\canadianfont ᐟ}}
+\newunicodechar{ᑫ}{{\canadianfont ᑫ}}
+\newunicodechar{ᐠ}{{\canadianfont ᐠ}}
+\newunicodechar{ᐢ}{{\canadianfont ᐢ}}
+\newunicodechar{⁰}{\ensuremath{{}^{0}}}
+\newunicodechar{¹}{\ensuremath{{}^{1}}}
+\newunicodechar{²}{\ensuremath{{}^{2}}}
+\newunicodechar{³}{\ensuremath{{}^{3}}}
+\newunicodechar{⁴}{\ensuremath{{}^{4}}}
+\newunicodechar{⁵}{\ensuremath{{}^{5}}}
+\newunicodechar{⁶}{\ensuremath{{}^{6}}}
+\newunicodechar{⁷}{\ensuremath{{}^{7}}}
+\newunicodechar{⁸}{\ensuremath{{}^{8}}}
+\newunicodechar{⁹}{\ensuremath{{}^{9}}}
+\newunicodechar{⁺}{\ensuremath{{}^{+}}}
+\newunicodechar{⁻}{\ensuremath{{}^{-}}}
+\newunicodechar{⁽}{\ensuremath{{}^{(}}}
+\newunicodechar{⁾}{\ensuremath{{}^{)}}}
+\newunicodechar{ⁱ}{\ensuremath{{}^{i}}}
+\newunicodechar{ⁿ}{\ensuremath{{}^{n}}}
+\newunicodechar{ᵏ}{\ensuremath{{}^{k}}}
+\newunicodechar{ᵐ}{\ensuremath{{}^{m}}}
+\newunicodechar{ᵉ}{\ensuremath{{}^{e}}}
+\newunicodechar{ᵗ}{\ensuremath{{}^{t}}}
+\newunicodechar{ᵖ}{\ensuremath{{}^{p}}}
+\newunicodechar{ᵃ}{\ensuremath{{}^{a}}}
+\newunicodechar{ᵇ}{\ensuremath{{}^{b}}}
+\newunicodechar{ᶜ}{\ensuremath{{}^{c}}}
+\newunicodechar{ᵈ}{\ensuremath{{}^{d}}}
+\newunicodechar{ᶠ}{\ensuremath{{}^{f}}}
+\newunicodechar{ᵍ}{\ensuremath{{}^{g}}}
+\newunicodechar{ʰ}{\ensuremath{{}^{h}}}
+\newunicodechar{ʲ}{\ensuremath{{}^{j}}}
+\newunicodechar{ˡ}{\ensuremath{{}^{l}}}
+\newunicodechar{ᵒ}{\ensuremath{{}^{o}}}
+\newunicodechar{ʳ}{\ensuremath{{}^{r}}}
+\newunicodechar{ˢ}{\ensuremath{{}^{s}}}
+\newunicodechar{ᵘ}{\ensuremath{{}^{u}}}
+\newunicodechar{ᵛ}{\ensuremath{{}^{v}}}
+\newunicodechar{ʷ}{\ensuremath{{}^{w}}}
+\newunicodechar{ˣ}{\ensuremath{{}^{x}}}
+\newunicodechar{ʸ}{\ensuremath{{}^{y}}}
+\newunicodechar{ᶻ}{\ensuremath{{}^{z}}}
+\newunicodechar{ᴳ}{\ensuremath{{}^{G}}}
+\newunicodechar{ᴴ}{\ensuremath{{}^{H}}}
+\newunicodechar{ᴷ}{\ensuremath{{}^{K}}}
+\newunicodechar{ᴸ}{\ensuremath{{}^{L}}}
+\newunicodechar{ᴺ}{\ensuremath{{}^{N}}}
+\newunicodechar{ᵀ}{\ensuremath{{}^{T}}}
+\newunicodechar{ᴵ}{\ensuremath{{}^{I}}}
+\newunicodechar{ᴾ}{\ensuremath{{}^{P}}}
+\newunicodechar{ᴿ}{\ensuremath{{}^{R}}}
+\newunicodechar{ᵁ}{\ensuremath{{}^{U}}}
+\newunicodechar{ⱽ}{\ensuremath{{}^{V}}}
+\newunicodechar{ᵂ}{\ensuremath{{}^{W}}}
+\newunicodechar{ᴬ}{\ensuremath{{}^{A}}}
+\newunicodechar{ᴮ}{\ensuremath{{}^{B}}}
+\newunicodechar{ᴰ}{\ensuremath{{}^{D}}}
+\newunicodechar{ᴱ}{\ensuremath{{}^{E}}}
+\newunicodechar{₀}{\ensuremath{{}_{0}}}
+\newunicodechar{₁}{\ensuremath{{}_{1}}}
+\newunicodechar{₂}{\ensuremath{{}_{2}}}
+\newunicodechar{₃}{\ensuremath{{}_{3}}}
+\newunicodechar{₄}{\ensuremath{{}_{4}}}
+\newunicodechar{₅}{\ensuremath{{}_{5}}}
+\newunicodechar{₆}{\ensuremath{{}_{6}}}
+\newunicodechar{₇}{\ensuremath{{}_{7}}}
+\newunicodechar{₈}{\ensuremath{{}_{8}}}
+\newunicodechar{₉}{\ensuremath{{}_{9}}}
+\newunicodechar{₊}{\ensuremath{{}_{+}}}
+\newunicodechar{₋}{\ensuremath{{}_{-}}}
+\newunicodechar{₍}{\ensuremath{{}_{(}}}
+\newunicodechar{₎}{\ensuremath{{}_{)}}}
+\newunicodechar{ᵢ}{\ensuremath{{}_{i}}}
+\newunicodechar{ⱼ}{\ensuremath{{}_{j}}}
+\newunicodechar{ₖ}{\ensuremath{{}_{k}}}
+\newunicodechar{ₙ}{\ensuremath{{}_{n}}}
+\newunicodechar{ₘ}{\ensuremath{{}_{m}}}
+\newunicodechar{ₚ}{\ensuremath{{}_{p}}}
+\newunicodechar{ₐ}{\ensuremath{{}_{a}}}
+\newunicodechar{ₑ}{\ensuremath{{}_{e}}}
+\newunicodechar{ₒ}{\ensuremath{{}_{o}}}
+\newunicodechar{ₓ}{\ensuremath{{}_{x}}}
+\newunicodechar{ₕ}{\ensuremath{{}_{h}}}
+\newunicodechar{ₗ}{\ensuremath{{}_{l}}}
+\newunicodechar{ₛ}{\ensuremath{{}_{s}}}
+\newunicodechar{ₜ}{\ensuremath{{}_{t}}}
+\newunicodechar{ᵤ}{\ensuremath{{}_{u}}}
+\newunicodechar{ᵥ}{\ensuremath{{}_{v}}}
+\newunicodechar{ᵣ}{\ensuremath{{}_{r}}}
+
+\title{AF actions: exact extensions and representation reconstruction}
+\author{}
+\date{December 2026}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every countable discrete group, a balanced product of the coefficient representation-dimension module with the group Cuntz semigroup computes both crossed completions of locally representable AF actions. An actual locally representable action of a subgroup of a countable abelian group on a simple unital infinite-dimensional AF algebra can also be extended while prescribing its norm-inner subgroup and countably many factorial-inner subgroups. The necessary intersection and containment conditions are sufficient. The construction preserves the original subgroup action exactly and controls norm and tracial errors separately. It yields trace-dynamical range results and examples with conjugate restrictions to every proper subgroup but distinct unmarked crossed-product Cu.
+\end{abstract}
+\tableofcontents
+\bigskip
+\section{Introduction}\hypertarget{introduction}{}\label{introduction}
+
+The extension problem here fixes an actual action on a subgroup, rather than only an invariant or an exterior-equivalence class. The missing degrees of freedom are characters on multiplicity spaces in a Bratteli presentation. Dense extension choices control the factorial-inner laws, while sparse reserved matrix edges force the desired norm-outerness. A careful simultaneous construction separates finitely or countably many extremal traces without changing the given action.
+
+The first theorem supplies the exact construction. The trace-fibre calculation and cyclic examples explain its consequences. The final representation-multiplicity theorem gives a functorial reconstruction for every countable discrete group, with full and reduced completions distinguished explicitly. The compact-group conjugacy theorem used there is due to Handelman and Rossmann; the balanced Cu construction is its application to the discrete crossed outputs. The separate trace-realization manuscript contains the integral AF range argument. The topology of several trace fibres can carry information beyond their individual isomorphism types, so that topology is retained when asserted and is not inferred from the separate subgroup prescriptions.
+
+\section{Exact extension theorem}\hypertarget{exact-extension-theorem}{}\label{exact-extension-theorem}
+
+Let \(H\leq\Gamma\) be countable discrete abelian groups, and let \(F\) be a separable simple unital infinite-dimensional AF algebra. Fix an action \(\beta:H\to\operatorname{Aut}(F)\) locally implemented by honest unitary representations on finite-dimensional heads. Let \(I\leq H\) be its norm-inner subgroup. For distinct extremal traces \(\tau_a\), let \(W_a\leq H\) be the subgroup acting innerly on \(\pi_{\tau_a}(F)''\).
+
+\begin{theorem}
+The norm-inner subgroup \(J\leq\Gamma\) and factorial-inner subgroups \(L_a\leq\Gamma\) of locally representable extensions of the specified action range exactly over the subgroups satisfying
+\[
+J\cap H=I,\qquad L_a\cap H=W_a,\qquad J\subseteq L_a\quad\text{for every }a.
+\]
+The restriction to \(H\) is the original action on the original coefficient.
+\end{theorem}
+
+Necessity follows from restriction and passage of a norm implementer to a tracial factor. The constructive sufficiency proof uses simultaneous character extension, openness of dual quotient maps, finite-head trace separation, and summable norm and two-norm estimates. The two kinds of estimate serve distinct purposes.
+
+\section{Exact extension of a specified abelian action on a simple AF algebra with prescribed norm and factorial inner subgroups}\hypertarget{result-exact-extension-of-a-specified-abelian-action-on-a-simple-af-algebra-with-prescribed-norm-and-factor}{}\label{result-exact-extension-of-a-specified-abelian-action-on-a-simple-af-algebra-with-prescribed-norm-and-factor}
+
+Let H≤Γ be any subgroup of a countable discrete abelian group and F any separable simple unital infinite-dimensional AF algebra. Fix an actual H-action β locally represented by honest unitary representations on finite-dimensional heads. Write I≤H for its inner subgroup in F. Choose finitely or countably many distinct extremal traces \(τ_{a}\) of F and write \(W_{a}\)≤H for the subgroup inner in the tracial factor \(M_{a}\)=\(π_{τ_a}\)(F)″. The complete range of the norm-inner subgroup J of a locally representable extension to Γ and its respective factor-inner subgroups \(L_{a}\) consists of all subgroups satisfying J∩H=I, \(L_{a}\)∩H=\(W_{a}\) and J⊆\(L_{a}\) for every a. The action on H is prescribed exactly on the original F. Necessity follows from restriction and passage from a \(C^{*}\)-inner automorphism to the factor. The proof of sufficiency occupies the rest of the Page.
+
+In particular, when β is pointwise outer one may take J=0 and get simple full and reduced crossed products. If F has a unique trace, this gives the full trace-dynamical range under an exact specified torsion-subgroup action, even for an infinite torsion subgroup: the extreme traces of the full locally representable Γ-crossing are exactly a homogeneous Γ̂-space isomorphic to L̂, and the simplex is Prob(L̂). The restriction to T=tor Γ has trace simplex Prob(Ŵ); the projection of extreme orbits is the restriction L̂→Ŵ up to a translation of the chosen origins. Every L with L∩T=W occurs. The integral compact group and its pairing follow from the \href{../rokhlin-trace-realization/main.pdf\#nameddest=result-crossed-cu-from-component-multiplicities-and-harmonic-measures-for-every-locally-representable-abeli}{component formula} with the actually given T-crossing. The underlying torsion action is never changed by a cocycle in this construction. For several traces the assertion prescribes the individual fibres only. Their topology as a family can carry further information, as in the \hyperref[result-continuum-many-actions-of-z-on-one-simple-af-algebra-conjugate-on-every-proper-subgroup-with-differe]{Continuum many actions of ℤ on one simple AF algebra, conjugate on every proper subgroup, with different unmarked crossed Cu}.
+
+Write \(F_{n}\)=\(⊕_{i}\) \(M_{r_i}\) with honest commuting implementing representations \(u_{n,t}\), t∈H. On each inclusion, the new block j decomposes as \(⊕_{i}\) \(ℂ^{r_i}\)⊗\(ℂ^{m_{ji}}\), and the implementing representation as \(⊕_{i}\) \(u_{n,t,i}\)⊗\(w_{ji}\)(t). Fix this decomposition and diagonalize \(w_{ji}\), whose characters are \(p_{e}\)∈Ĥ, one per edge i→j. A choice of \(h_{e}\)∈Γ̂ extending every \(p_{e}\), and of extensions of the characters in the initial representation, recursively gives honest Γ representations on all heads, implementing an action on the limit that agrees with \(β_{t}\) exactly. This remains true after telescoping. In a simple infinite-dimensional AF algebra every old nonzero minimal projection has uniformly positive trace on the compact trace simplex and every very late row state has weight bounded below on it, by finite-stage compactness. The minimum matrix sizes go to infinity: a subsequence of bounded-dimensional row representations would limit on dense matrix heads to a nonzero finite-dimensional representation of F. Thus after telescoping the multiplicities from every old i to every new j are as large as desired.
+
+There are honest simultaneous implementing representations v⁰:I→U(F) and vᵃ:\(W_{a}\)→U(\(M_{a}\)) fixed by the H-action, with vᵃ\textbar I equal to v⁰ in \(M_{a}\). Indeed if v implements \(β_{t}\) in F or in a factor, then all finite-head \(u_{n,h}\) are fixed by \(β_{t}\) and hence commute with v. Their conjugations converge to \(β_{h}\) in norm on F or in tracial two-norm on bounded elements of the factor. Therefore \(β_{h}\) fixes v. All the implementers in question commute; their abelian extension by the scalar circle splits by divisibility of the circle. Choose an implementing representation on I first and correct each factor representation on \(W_{a}\) by a character to agree with it, using extension of characters of subgroups. The residual unitaries \(d_{n,w}\)=\(u_{n,w}\)∗\(v_{w}\) form a representation in the relative commutant of \(F_{n}\), in F for I and in \(M_{a}\) for \(W_{a}\). In the copy of a single i→j edge at the next chosen head the old residual equals \(p_{e}\)(w) times the new residual for that edge. This follows from the exact decomposition of the implementing representations.
+
+On each old vertex choose a character a\(⁰_{n,i}\) of I near its residual in norm on increasing finite tests, uniformly in i. Indeed a trace-preserving expectation onto \(F_{n}\), with respect to any one faithful trace, converges in norm to the identity on F by density. It sends v\(⁰_{t}\) to \(u_{n,t}\) times a central scalar on each block. Thus the whole joint spectrum of the residuals there is uniformly close on those tests to those scalars; choose any character in that spectrum. For a factor trace \(τ_{a}\) choose characters \(a^{a}_{n,i}\) of \(W_{a}\) near its residuals in tracial two-norm averaged across i. The trace-preserving expectation \(E^{a}_{n}\) onto \(F_{n}\) converges on \(M_{a}\) in two-norm. On block i it sends \(v^{a}_{w}\) to \(u_{n,w}\) times the Fourier coefficient of the block probability law of \(d_{n,w}\). Sampling one character of that law has mean squared distance to the residual, summed over blocks, equal to twice the weighted sum of 1 minus the squared moduli of these coefficients. This tends to zero on each finite family of tests. Choose a deterministic sample with sufficiently small total error. Its restriction to I is also close uniformly on any fixed finite I-tests to a\(⁰_{n,i}\) because of the uniform norm-spectrum estimate. The quotient Ŵ\ensuremath{_{a}}→Î is open, so small discrepancies there lift to characters small on any specified finite \(W_{a}\)-tests. Adjust the sample to have exact restriction a\(⁰_{n,i}\). These estimates can be made arbitrarily strong by moving the stage late.
+
+Choose \(c_{n,i}\)∈Ĵ extending a\(⁰_{n,i}\) and \(b^{a}_{n,i}\)∈L̂\ensuremath{_{a}} extending simultaneously \(c_{n,i}\) on J and \(a^{a}_{n,i}\) on \(W_{a}\). They are compatible since J∩\(W_{a}\)=I, and characters extend from a subgroup to an abelian group. Give the vertices at the n-th chosen head colours, so each of the first n traces assigns mass at least 1−\(ε_{n}\) to vertices carrying its own colour. Distinct extremal tracial states have disjoint factorial representations, since quasi-equivalent finite factor representations give the same normalized trace. Their norm distance is 2. The total variation distances of their finite vertex weight distributions therefore tend to the maximal distance. Colour each vertex by the trace with largest weight there. For any given trace the total misassigned mass is bounded by the sum of its pairwise common masses with the other finite list, tending to zero. By consistency of trace weights between consecutive stages, pairs (i,j) having the correct colour at BOTH endpoints carry mass at least 1−\(ε_{n}\)−\(ε_{n+1}\) for \(τ_{a}\) once a is on the list.
+
+At each edge choose its Γ-character subject first to norm constraints. The character \(p_{e}\)\textbar I ·a\(⁰_{n+1,j}\)/a\(⁰_{n,i}\) is uniformly small on specified I-tests by the norm estimates and the exact residual identity. Lift it to \(δ^{J}_{e}\)∈Ĵ as small as desired on a finite J-test list, by openness. Impose \(h_{e}\)\textbar J=(\(c_{n,i}\)/\(c_{n+1,j}\))\(δ^{J}_{e}\). This is compatible with \(h_{e}\)\textbar H=\(p_{e}\). If the pair (i,j) is assigned the same active colour a at both ends, impose also \(h_{e}\)\textbar{}\(L_{a}\)=(\(b^{a}_{n,i}\)/\(b^{a}_{n+1,j}\))\(δ^{a}_{e}\), where \(δ^{a}_{e}\) extends both \(δ^{J}_{e}\) and \(p_{e}\)\textbar{}\(W_{a}\) ·\(a^{a}_{n+1,j}\)/\(a^{a}_{n,i}\). The latter discrepancy is small on the desired \(W_{a}\)-tests on all but a small \(τ_{a}\)-weight of edges, by the two tracial residual estimates, the exact edge restriction, the triangle inequality and Chebyshev. The marginal trace of all edge slots in an old or new block is exactly its weight, so these estimates do not assume independence. The two required discrepancy characters agree on I. The map from L̂\ensuremath{_{a}} onto the space of compatible pairs on J and \(W_{a}\) is an open surjective compact group map, by extension from J+\(W_{a}\). We can make \(δ^{a}_{e}\) small on the desired finite \(L_{a}\)-tests on the good edges, choosing any extension on the others. Finally extend to Γ, respecting \(p_{e}\) on H, since H∩\(L_{a}\)=\(W_{a}\). Unmatched pairs need only the J constraint.
+
+On a matched pair of colour a we can independently multiply the selected \(h_{e}\) by Haar samples in (H+\(L_{a}\))\ensuremath{^{⊥}}. For any tested g outside H+\(L_{a}\) this makes the individual Fourier mean zero. For arbitrarily large edge multiplicities the variance estimate ≤1/\(m_{ji}\) for the empirical average permits simultaneous choices making its modulus \textless1/3 on the growing finite set of such g, in every matched pair. Each pair can be chosen separately. Finally, on two reserved edges per tested g outside H+J in a chosen high-multiplicity pair, multiply by characters from (H+J)\ensuremath{^{⊥}} so their two values at g differ by a fixed \(c_{g}\)\textgreater0. Such characters exist by separation on Γ/(H+J); for example choose one having distance at least one from 1 and vary one of the two values. Positions for different tests can be disjoint. These twists preserve every exact H and approximate J requirement. Their fractions in each pair can be made summably small for all traces, so they preserve the \(L_{a}\) two-norm estimates and the damping bound, now \textless1/2. This sparse step is omitted for g in H+J.
+
+For clarity on the induction, fix a growing finite test list at each step and summable targets, for instance 2⁻ⁿ for each required norm or two-norm error. Use openness to pull the next two successive desired finite J and \(L_{a}\) tolerances back to finite tests and tolerances on I and \(W_{a}\), including the corrections used to match aᵃ\textbar I. These finite requests are known BEFORE selecting either endpoint head. Choose the head accurate for its adjacent requests and for colouring error much smaller than the square of the two-norm target; a newly listed trace only starts its requirements after both endpoints were prepared. Choose edge sample sizes, exceptional fractions and Chebyshev targets after fixing those finite controls. There are no requirements about later unlisted traces. Moving each head farther permits all its finitely many estimates and larger multiplicities from the already chosen previous head. The identity head or a finite initial segment has no effect on convergence.
+
+Let \(U_{n,g}\) be the resulting Γ implementers. For g∈J the unitaries \(U_{n,g}\)\(c_{n,i}\)(g) on blocks i have summable successive norm differences, hence their limit in F implements the action. For g∈\(L_{a}\), \(U_{n,g}\)\(b^{a}_{n,i}\)(g) have summable successive \(τ_{a}\)-two-norm differences. The latter block scalars can be chosen also at all vertices of the finite head, irrespective of the assigned colour. The exceptional/miscoloured pairs contribute at most twice the square root of their total trace weight, which was made summably small. The limit in the finite factor is unitary since the adjoints converge in two-norm as well. These limits give honest implementing representations, and the norm and factor choices agree on J. For g∈(H+J) outside J, write g=h+j; h∉I excludes norm innerness by restriction. For g outside H+J the swaps of the two reserved edge slots lie in relative commutants of arbitrarily late AF heads and have norm displacement bounded below by \(c_{g}\). Such sequences are asymptotically fixed by every inner automorphism.
+
+Similarly a g∈(H+\(L_{a}\)) outside \(L_{a}\) cannot be inner in \(M_{a}\), because it differs by an \(L_{a}\) element from an h∉\(W_{a}\). For g outside H+\(L_{a}\) the matched colour pairs of \(τ_{a}\) have total mass tending to one. On every such pair the empirical mean of \(h_{e}\)(g) has modulus \textless1/2 eventually. Across the multiplicity spaces choose edge permutation unitaries: uniform averaging over permutations gives mean squared two-norm displacement 2(1−\textbar mean\textbar²) on each pair. There is a deterministic choice with \(τ_{a}\)-two-norm displacement bounded below, even taking identity on the other pairs. The supported swaps and permutations commute with all of the old head. In \(M_{a}\) a bounded sequence commuting with increasingly dense heads is two-central, by approximating each fixed factor element in two-norm. Therefore such a displacement contradicts factor innerness. This proves the equalities of the two kinds of subgroup. For a single extremal trace the actual trace-extension fibre Prob(L̂) follows by the \hyperref[result-exact-descriptive-range-of-weakly-inner-subgroups-and-extreme-trace-stabilizers-for-approximately-re]{Exact descriptive range of weakly inner subgroups and extreme trace stabilizers for approximately representable abelian actions}.
+
+\section{Exact descriptive range of weakly inner subgroups and extreme trace stabilizers for approximately representable abelian actions}\hypertarget{result-exact-descriptive-range-of-weakly-inner-subgroups-and-extreme-trace-stabilizers-for-approximately-re}{}\label{result-exact-descriptive-range-of-weakly-inner-subgroups-and-extreme-trace-stabilizers-for-approximately-re}
+
+Let Γ be any countable discrete abelian group and X a nonempty compact metrizable zero-dimensional space. There exists a SINGLE simple unital AF algebra \(F_{X}\) with extreme trace space X for which the following is exact. A family of subgroups \(K_{x}\)≤Γ occurs as the weakly inner subgroups in the extremal tracial factors of a pointwise outer approximately representable Γ-action on \(F_{X}\) if and only if \{x:γ∈\(K_{x}\)\} is Fσ in X for each γ∈Γ. One may tensor \(F_{X}\) with the trivially acted-on universal UHF algebra from the outset. For the dual strict Rokhlin action of Ĝ₀=Γ̂ on A=\(F_{X}\)⋊Γ, the extreme trace orbit over x is Γ̂/\(K_{x}\)\ensuremath{^{⊥}}≅K̂\ensuremath{_{x}}. Thus this also gives an exact range of fibrewise orbit stabilizers for these fixed-algebra trace extensions. No semicontinuity of the orbit size is required. The fixed \(F_{X}\) can be chosen independently of Γ and the family.
+
+First consider any approximately representable action β on unital separable F, with Γ abelian. Every trace of F is invariant since every βγ is approximately inner. At an extreme τ let N=πτ(F)″ and K=\{k:βₖ is inner on N\}. If w implements βₖ on N, it is fixed by all βγ: invariant approximate implementers vⱼ of βγ almost commute in 2-norm with w since βₖ(vⱼ)−vⱼ→0. Their conjugations converge in 2-norm to βγ on N by density from F. The implementing unitaries for K therefore commute with one another. Their abelian extension of K by the scalar circle splits since the circle is divisible. Choose a genuine representation k↦wₖ. In a tracial extension the conditional expectation onto the factorial copy of N kills uγ for γ∉K by the intertwiner criterion. On K the unitaries wₖ∗uₖ are central. Conversely each character η of K yields a trace on F⋊K from the covariant representation (πτ,η(k)wₖ), invariant under Γ; extend by Fourier truncation to K. The Fourier coefficients show that the full extension fibre over τ is affinely homeomorphic to Prob(K̂), equivariantly for translation. The choice of implementers changes its origin by a character. Its extreme points are global extreme traces because τ is extreme on F. Conversely a globally extreme crossed trace restricts to a factorial trace of F: in its GNS closure the center of the von Neumann algebra generated by F is fixed pointwise under every βγ by approximate innerness in the trace 2-topology, hence is central in the whole factor.
+
+For fixed γ the existence of a nonzero coefficient σ(a uγ) for at least one extending trace σ is equivalent to γ∈K. For the reverse implication approximate wγ∗ in finite tracial 2-norm by elements from a countable dense subset of F's unit ball. For each such a and positive rational c the restrictions of traces σ with \textbar σ(a uγ)\textbar≥c form a compact subset of T(F). Intersect their countable union with the extreme boundary. This proves the necessary Fσ condition even without a compact or zero-dimensional extreme boundary.
+
+For sufficiency realize X as the inverse limit of finite refining clopen partitions Pⱼ. At level j use one matrix block of a common size per atom. The backward stochastic transition for a child y assigns mass (1−εⱼ) to its parent and distributes the remaining εⱼ according to a fixed strictly positive rational law on Pⱼ. Take positive rational εⱼ with ∑ⱼ(∑ₜ≥ⱼ εₜ)\ensuremath{^{1/2}} finite. Clear denominators and choose all edge multiplicities arbitrarily large. This gives a simple unital AF algebra independent of the subgroup data. The inverse limit trace simplex is Prob(X). Indeed at level j put aⱼ=∏ₜ≥ⱼ(1−εₜ). Iterated transitions give mass vector aⱼμⱼ+bⱼ where bⱼ is a fixed reset vector of mass 1−aⱼ and the residual μⱼ are exactly the compatible prefix marginals of a probability on X. Every compatible row vector dominates bⱼ by positivity of all finite iterates, proving the converse. In \(τ_{x}\) the row for x's prefix thus has weight at least aⱼ. Its complement has summably small square roots of weights.
+
+Enumerate all closed witnesses Cᵢ⊂X for membership claims gᵢ∈\(K_{x}\): for each γ take a closed exhaustion of its Fσ set, and put each claim with its closed support into the one countable list. At depth j and a prefix y let \(S_{l,j}\)(y) be generated by the gᵢ with i≤l and Cᵢ meeting y, for each l≤j. For fixed l along any x these subgroups decrease and eventually equal the group generated by the first l TRUE witnesses at x. Enumerate Γ and for the pair (l,t), with t among the first l elements, apply one test at the FIRST depth j≥l along the prefix chain for which t∉\(S_{l,j}\). All decisions at j depend only on that finite prefix. For each test firing in row y put a Haar probability on \(S_{l,j}\)(y)\ensuremath{^{⊥}}⊂Γ̂. Convolve all the finitely many such laws; with no tests use the identity point mass. A new failure of t gives Fourier mean zero at t. This uses separation by all compact dual characters, including for groups with no nontrivial finite quotient.
+
+If γ∈\(K_{x}\), choose an actual closed witness of index i. Every subsequent test with l≥i has γ in its protected subgroup \(S_{l,j}\), so its probability is supported on characters trivial at γ. Only finitely many pairs have l\textless i and each fires at most once on this branch. Thus eventually the whole convolved law fixes γ pointwise. If γ∉\(K_{x}\), then for every sufficiently large l the pair (l,γ) fires, since the stabilized subgroup for that l is contained in \(K_{x}\). As only finitely many pairs can fire at one level, the Fourier mean of γ vanishes at infinitely many levels. This is the step allowing independently prescribed, but subgroup-compatible, Fσ predicates; testing only one divisor along the branch would not establish the general range.
+
+In each incoming multiplicity space of row y put an honest diagonal representation of Γ with character list sampling the convolved law on the first j tests within 2⁻ʲ. Use samples in its actual support, so every identically trivial protected character is preserved exactly. Arbitrarily long equal-weight samples suffice uniformly over the law by the second-moment bound for empirical means and the finite number of tests. Add a fraction \textless2⁻⁴ʲ of universal columns, including the identity and for each nonzero tested γ a character taking γ to a point at distance at least one from 1. This last choice follows by extending a character on the cyclic subgroup, since the scalar circle is divisible. Edge lengths may be chosen universally large in j, independent of all subgroup input and of Γ; empirical approximation requires only the number and tolerances of the tests. In particular the committed AF coefficient works for every field. Denote the resulting representation in Fⱼ∩Fⱼ₋₁′ by vⱼ. The vⱼ commute across levels, and the pointwise limiting product of Ad(vⱼ) is an action β with invariant genuine partial-product implementers. Nonzero γ is norm outer because a swap between the separating columns in an arbitrarily late edge has norm-one displacement bounded away from zero and commutes with the old head.
+
+For γ∈\(K_{x}\) the \(τ_{x}\) two-norms of vⱼ(γ)−1 are summable after finitely many levels, by protection on the dominant row, the noise fraction there and the square-root reset bound elsewhere. The finite products converge to an implementing unitary. For γ∉\(K_{x}\) infinitely many dominant rows have character means near zero on EVERY incoming edge. Averaging conjugates of vⱼ(γ) inside each multiplicity matrix gives its normalized scalar mean. In the finite-dimensional relative commutant the \(τ_{x}\) norm of its difference from this edgewise average is bounded away from zero on those rows. Thus some relative-commutant unitaries wⱼ have ‖βγ(wⱼ)−wⱼ‖₂ bounded below, since βγ(wⱼ)=Ad(vⱼ(γ))(wⱼ). They commute with arbitrarily late AF heads. A hypothetical implementing unitary in the factor, approximated in 2-norm by a bounded finite head, gives a contradiction. This proves equality of the weakly inner subgroups. Simplicity of A follows from pointwise outerness, amenability gives full/reduced equality, and the partial-product corrections of the group unitaries give the central equivariant C(Γ̂) homomorphism for ordinary Rokhlin. These facts also hold when X is a singleton.
+
+For example with Γ=ℤ, any integer k\textgreater1, and any Fσ subset E of the Cantor set, one obtains \(K_{x}\)=ℤ on E and kℤ on its complement. The extreme orbit stabilizers jump between the identity and the k-th roots at precisely these points. On one tracial AF coefficient this realizes dense intertwined orbit types as well as closed or open transitions. The subgroup field specifies the individual trace fibres; continuity and phase choices along the boundary are additional data for the total marked trace simplex. D supplied the AF reset construction, relevant tail commutator tests and the one-predicate sharp example.
+
+\section{Continuum many actions of ℤ on one simple AF algebra, conjugate on every proper subgroup, with different unmarked crossed Cu}\hypertarget{result-continuum-many-actions-of-z-on-one-simple-af-algebra-conjugate-on-every-proper-subgroup-with-differe}{}\label{result-continuum-many-actions-of-z-on-one-simple-af-algebra-conjugate-on-every-proper-subgroup-with-differe}
+
+On one separable simple unital nuclear rationally stable AF algebra B there are continuum many pointwise outer actions αₚ of ℤ, 0\textless p\textless1/2. For EACH proper subgroup nℤ the restrictions of ANY two are genuinely conjugate, by an approximately inner automorphism of B. All point maps act identically on ordinary Cu, K, and the trace space of B. Every extremal tracial factor sees only inner powers with the same weakly inner subgroup ℤ. Yet all the simple crossed products have pairwise NONISOMORPHIC unmarked Cu. The groups and their Pimsner--Voiculescu maps on K have the same identifications in every example. Full and reduced coincide. The coefficient has extreme trace space \{1,2,\ldots,∞\}. This construction uses that nontrivial trace boundary.
+
+Use the \href{../../supplements/dynamics-trace-dynamics/main.pdf\#nameddest=result-every-convolution-law-occurs-in-the-limiting-topology-of-factorial-trace-extensions-on-one-simple-af}{convolution trace-limit construction} with Γ=ℤ, G=𝕋 and dμₚ(eⁱᶿ)=(1+2p cos θ)dθ/(2π). In the simple AF system distinguish only the newly isolated row j. We refine its multiplicity representations so all powers n with 2≤n≤j have EXACTLY the same eigenspace multiplicities for every p.~Pick a root grid of order Mⱼ divisible by every n≤j, with Mⱼ→∞. On the grid the vector (cos(2πl/Mⱼ))ₗ has total zero on every fibre of each n-power map with 2≤n≤j, since that fibre is a coset of the n-th roots of unity. These homogeneous linear equations have rational coefficients; their real kernel has a dense rational span. Choose a rational solution cⱼ(l) uniformly within a vanishing tolerance of the cosine vector, of total zero also (include that equation). Replace p by a rational pⱼ on a common finite grid converging to p with 1+2pⱼcⱼ(l) positive; clipping below 1/2 with a vanishing safety margin suffices. The rational probabilities (1+2pⱼcⱼ(l))/Mⱼ approximate μₚ and have identical pushforward under every stated power, exactly uniform on the smaller grid. Denominators over the finite parameter grid can all be cleared in each incoming edge multiplicity of that stage, with a common further multiple to accommodate a tiny, parameter-independent separating distribution. Choose it on roots of unity, so all finite-head generators have finite order. Untested rows have identical lists for all p.~This defines a single AF diagram F for all parameters and genuine locally product-type actions βₚ on it. Simplicity of F and norm outerness of every nonzero power follow as in the trace-limit theorem.
+
+To obtain actual conjugacy on each proper subgroup, use the same harmless inner factor in every action. Write Q as an infinite tensor of matrices with prefix dimensions Nⱼ divisible eventually by each integer. The diagonal unitary w has value exp(2πi∑dⱼ/Nⱼ), with dⱼ the digit of the j-th factor, running from 0 to the j-th base minus one. The series converges uniformly. For every root of unity ξ a permutation of digits in a long finite prefix implements w↦ξw exactly: its prefix angle runs over all Nⱼ-th roots and the tail remains fixed. Let B=F⊗Q and αₚ=βₚ⊗Ad(w). Its crossed product is (F⋊βₚℤ)⊗Q by multiplying the crossed generator by the one fixed inner implementer. Hence it retains the trace-limit formula and is simple, nuclear, unital and ℤ-stable.
+
+Fix n≥2. After head n−1 every multiplicity space has identical n-th-power multisets for p and p′. A permutation in each edge gives a unitary in that stage's finite relative commutant conjugating the two n-th-power unitaries exactly. Their product conjugation over stages ≥n defines an approximately inner automorphism of F: finitely many factors act on each finite head, and the later factors commute with that head. Each factor commutes with the other stages' implementing unitaries, so it conjugates the entire tail exactly and fixes the head through n−1. The remaining head implementing nth powers Vₚ,Vₚ′ are simultaneous diagonal unitaries with roots of unity as eigenvalues. On each joint spectral projection eₗ choose a prefix permutation of Q rotating wⁿ by the ratio of these eigenvalues; an n-th root of that ratio is again a root of unity. The block sum of those permutations with coefficients eₗ gives a single unitary in B conjugating Vₚ⊗wⁿ to Vₚ′⊗wⁿ. The common tail fixes it since its B coefficients lie in that early head and the second factor is trivial for the separated tail. Composing this inner conjugation with the tail automorphism gives actual conjugacy of the n-th powers. The trivial subgroup is immediate. No mutual coherence of the different conjugacies in n is asserted.
+
+On B all point maps are approximately inner, and AF K₁ is zero, so all their ordinary KK classes are the identity by the UCT. The coefficient is AF and PV identifies K₀ of each crossed product with K₀(B) via inclusion, and K₁ via the boundary is also K₀(B). The pairings of compact projection classes therefore factor through restriction to X's trace simplex and are constant along each phase fibre. The integral PV data contain no distinguishing parameter.
+
+In the trace simplex Sₚ of the full crossed product the nonextreme points in the closure of its extreme boundary are EXACTLY the measures tμₚ on the ∞ fibre, t∈𝕋, by the compactness and convergence description above. Their closed convex hull is a disk. In Fourier coordinates on the ∞ fibre it consists of the laws (1+2Re(v eⁱᶿ))dθ/(2π) for \textbar v\textbar≤p.~Its two-dimensional real affine hull meets the whole trace simplex in the larger disk \textbar v\textbar≤1/2, by positivity of the density. The whole affine hull lies in the real span of the ∞ fibre with total mass one; any probability there has exactly this displayed density, by uniqueness of Fourier coefficients. Both disks and their common centre are therefore determined by the convex topology of Sₚ. Their dilation ratio 2p is intrinsic.
+
+Finally a bare Cu isomorphism preserves compact classes and induces a positive linear homeomorphism of densely finite trace cones; a full compact unit may be sent to a different full compact projection class. Its evaluation is strictly positive continuous and constant along each phase fibre, by the PV computation. Therefore re-normalizing the cone along it preserves the topology of the extreme rays, and on the ∞ fibre the change of section is multiplication by one constant. In the re-normalized base the nonextreme limits correspond exactly to the same tμₚ and both disks are rescaled by that one constant. Thus the intrinsic ratio in the new base is still 2p. It follows that the unmarked Cu distinguish all p.~The paired inputs here include actual conjugacy on each proper subgroup and the weakly inner subgroups at every trace. Distinct trace-limit laws give the different outputs.
+
+\textbf{Stronger coherent input.} The examples have the same entire scaled Cu diagram on all proper subgroups, simultaneously with subgroup inclusions, finite-index restriction correspondences, dual gauge rotations and ambient conjugations. Indeed use \(W_{x}\)ⁿ as the implementer in the tracial factor at every subgroup nℤ. For each n≥2 the image of μₚ under z↦zⁿ is Haar since its only nonconstant Fourier modes have indices ±1. Thus the same phase coordinates over x identify the whole trace simplex of that proper crossing, including its topology and evaluation on F. If m divides n, restriction of traces from mℤ to nℤ sends a phase t to \(t^{n/m}\). The normalized regular transfer in the reverse direction averages uniformly over those roots, by diagonalizing the character twists or by checking Fourier coefficients. Coefficient conjugation fixes these traces as \(W_{x}\) is fixed by β; the common inner tensor factor gives the same coordinate change for every parameter. Gauge rotation is ordinary circle translation. On compact K₀ the inclusion is identity in the coefficient identification from PV and the transfer multiplies by n/m. All the corresponding Cu maps in these regular simple algebras follow from these compact maps and trace pullbacks; noncompact classes stay soft for unital embeddings, since a nonzero noncompact positive element has arbitrarily small spectrum above zero and its image does too (stable finiteness and simplicity preclude a compact class there). Inclusion of the trivial subgroup is handled by the restriction to the base point x on each phase fibre. Thus there is one compatible isomorphism of the entire proper diagrams, not just separate existence of conjugacies. In comparison, for a monotracial coefficient \href{../../supplements/dynamics-scalar-phases-and-traces/main.pdf\#nameddest=result-coprime-subgroup-descent-for-crossed-compact-ranks-and-the-full-monotracial-free-abelian-cu}{three coprime-index proper subgroups suffice} for all pointwise outer cyclic actions under the regularity hypotheses there.
+
+\section{Representation multiplicities reconstruct full and reduced crossed Cu for locally representable actions of every discrete group}\hypertarget{result-representation-multiplicities-reconstruct-full-and-reduced-crossed-cu-for-locally-representable-acti}{}\label{result-representation-multiplicities-reconstruct-full-and-reduced-crossed-cu-for-locally-representable-acti}
+
+Let Γ be a countable discrete group, F a separable unital AF algebra, and α an action implemented by honest unitary Γ-representations on an increasing dense union of unital finite-dimensional heads. No simplicity, nuclearity of the crossing, amenability of the group or tracial regularity of the action is required. Write R⁺ for the semiring of finite-dimensional unitary representations of Γ, up to unitary equivalence, with direct sum and tensor product. From the coefficient action form its positive representation dimension module M⁺ with marked element d.~For μ=max or r let \(S_{μ}\)=Cu(\(C^{*}_{μ}\)Γ), with the R⁺-action described below. Then the scaled Cu of F\(⋊_{α,μ}\)Γ is the balanced product of M⁺ with \(S_{μ}\), with compact unit represented by (d,{[}1{]}). This is a formula in terms of the coefficient's finite representations and the group \(C^{*}\)-algebra alone; it is functorial for compatible coefficient maps and for the regular quotient. In particular no crossed algebra of the given action is needed as input.
+
+On the n-th head \(⊕_{i}\) End(\(V_{i}\)) choose implementing representations \(u_{i}\):Γ→U(\(V_{i}\)). For each transition and target vertex j the source decomposition gives \(V′_{j}\)=\(⊕_{i}\) \(V_{i}\)⊗\(W_{ji}\). The new implementers are unitarily equivalent, respecting the old algebra inclusion, to \(⊕_{i}\) \(u_{i}\)⊗\(w_{ji}\). Indeed their quotient by the old implementers commutes with the old matrices and gives an honest representation on each multiplicity space; the central vertex projections are fixed. Let M⁺ be the algebraic sequential colimit of the free semimodules (R⁺)\ensuremath{^{I}} under the matrices {[}\(w_{ji}\){]}. The coherent vector d has entries {[}\(u_{i}\){]}. The ordered Grothendieck module M contains M⁺ as its positive cone, since the representation semiring is additively cancellative and filtered colimits preserve this property. Augmentation by dimension gives the usual ordered AF dimension group and unit of F.
+
+For each representation w put \(Δ_{w}\)(\(v_{g}\))=w(g)⊗\(v_{g}\) in \(M_{dim}\)(w)(\(C^{*}_{μ}\)Γ), using its canonical unitaries. For the full norm the universal property applies. For the reduced norm, conjugating on ℓ²(Γ,W) by the fibrewise unitaries w(t) gives equivalence of the regular tensor representation with dim(w) regular copies. This is Fell absorption. Stabilized Cu(\(Δ_{w}\)) depends only on {[}w{]}, sends sums of representations to sums of maps, and tensor products to compositions. The flip intertwines products in either order even for nonabelian Γ. At a finite head, identifying its crossed algebra with ⊕ End(\(V_{i}\))⊗\(C^{*}_{μ}\)Γ sends the canonical group implementer to \(u_{i}\)(g)⊗\(v_{g}\). Comparing two heads gives exactly the matrix Cu(\(Δ_{w_{ji}}\)) under stabilization.
+
+Define the balanced product by its universal property. To specify a Cu-morphism from it to any Cu-semigroup Y is to give a map M⁺×\(S_{μ}\)→Y additive in the first input, a Cu-morphism in the second for each fixed first input, with b(mx,s)=b(x,ms) for m∈R⁺. At a free finite head this object is one copy of \(S_{μ}\) per basis element. Since M⁺ is the algebraic colimit of these heads, the Cu-colimit of their matrices of Δ-maps has exactly the asserted universal property. This proves both existence and dependence only on the semimodule, including its positive structure rather than a chosen presentation. The image of d paired with {[}1{]} is the vector (dim \(V_{i}\)){[}1{]} at a finite head, precisely its crossed unit. Full crossed products preserve the inductive limit by the universal covariant presentation. Reduced crossed products do so here by the isometric inclusions of regular representations for the invariant nested coefficient subalgebras and density of their finite Fourier sums. Continuity of Cu finishes the proof. The same argument works with unscaled units omitted for computations of appropriate stabilizations.
+
+Intrinsic meaning of the coefficient invariant is furnished by Handelman and Rossmann's compact-group theorem. Every honest finite-dimensional Γ-representation extends to the Bohr compactification bΓ, and the action on the union of heads and its completion extends compatibly. One can equivalently use a compact quotient through which the countably many head representations in two presentations simultaneously factor when comparing calculations. The preceding M,M⁺,d are the representation-dimension construction for bΓ. The order and positive map lifting of the compact theorem identify this triple as a complete invariant for actual conjugacy with Γ marked; equivalently use compact equivariant K₀ and its class of the equivariant coefficient module. A Γ-intertwiner automatically intertwines the densely acting compactification. Conversely the finite proof lifts images of the finitely many positive basis elements to positive representation matrices at a common head, then moves to enforce the finite unit relation and prescribed equalities. A positive matrix preserving the representation vectors gives an actual unital equivariant embedding when its summands embed faithfully, or a homomorphism in general. Two finite maps with the same multiplicity representations are conjugate by a fixed unitary. Alternating lifts implements an isomorphism. The compact-group conjugacy result is published; the application here calculates the discrete full and reduced Cu outputs by the balanced construction. \href{https://doi.org/10.1215/ijm/1256045841}{Handelman--Rossmann, Actions of compact groups on AF \(C^{*}\)-algebras}.
+
+For Γ abelian one can use the smaller countable subgroup Λ≤G=Γ̂ generated by ratios of simultaneous eigencharacters within all matrix blocks. It is the character group of the compact point-norm closure of the action: the finite matrix units have exactly these adjoint character ratios and the finite-head action separates points of the closure. Rephase each implementing block by one of its eigencharacters, so all its weights lie in Λ. Further such choices multiply the basis at a vertex by a Λ-character, transporting M⁺ and its marking. Thus Λ with M,d over ℤ{[}Λ{]} classifies the actual marked discrete action. For H≤Γ use \(Λ_{H}\)=im(Λ→Ĥ), extending scalars via character restriction and retaining the induced positive cone and mark. The assertion holds directly on free heads and their colimits; it supplies an exact algebraic extension test for any given locally representable H-action when a candidate Γ-module is provided, even when H is infinite torsion. For general groups the same finite-head argument uses restriction of representations R⁺(Γ)→R⁺(H) followed by extension of positive scalars. An isomorphism on restriction yields an exact extension on the given coefficient by transporting the full action through the conjugacy.
+
+In the abelian simple case there is also a direct description with the smaller module. The traces are all positive Λ-module maps Θ:M→signed finite measures on G for the translation action, normalized by total mass Θ(d)(G)=1, with the topology of weak convergence on elements. At a matrix generator \(e_{i}\), let Θ(\(e_{i}\)) be the old harmonic measure divided by dim(\(V_{i}\)). The transition relation is precisely translation of these measures by each character of \(W_{ji}\); conversely the module equations reconstruct every normalized compatible family. Writing P=G/G°, the integral component group is \(C_{lc}\)(P,ℤ)\(⊗_{ℤ[Λ]}\)M with right action (f·χ)(p)=f(pχ̄). Positivity is its inductive positive cone and the unit is 1⊗d.~The pairing of f⊗m is integration of f on the P-marginal of Θ(m). The \href{../rokhlin-trace-realization/main.pdf\#nameddest=result-crossed-cu-from-component-multiplicities-and-harmonic-measures-for-every-locally-representable-abeli}{component formula} computes the entire regular Cu from these data. The module formulation clarifies why equality of crossed and finite-subgroup data can coexist with different actual actions, as in the \href{../rokhlin-trace-realization/main.pdf\#nameddest=result-exact-finite-torsion-restrictions-and-the-failure-of-pointed-cuntz-data-for-infinite-torsion-conjuga}{pointed torsion examples}.
+
+For a finitely generated torsion Γ, every finite-dimensional unitary representation has finite image by Schur's torsion linear group theorem. Thus R⁺(Γ) is obtained by inflating representations of finite QUOTIENTS, although the individual group Cu \(S_{μ}\) still belongs to Γ itself. This yields a positive reconstruction theory throughout this class on any specified AF coefficient, including simple unital uniquely tracial coefficients. A torsion group of this kind with no nontrivial finite quotient has only the trivial locally representable action. In contrast the \href{../../supplements/dynamics-proper-homology/main.pdf\#nameddest=result-agreement-over-every-finite-dimensional-proper-base-with-different-global-projection-torsion}{finite-dimensional proper-test examples} concern finite subgroup information for general actions on Q; finite quotients and finite subgroups provide different data. Projective finite-head implementations or permutation of matrix vertices require stabilizer and multiplier terms in place of this untwisted module.
+
+The full-to-reduced distinction is exact at the level of the canonical Cu map whenever a unital Γ-algebra has an invariant state, in particular for the actions above where every trace is invariant. With such a state take its covariant GNS representation, having a Γ-invariant cyclic vector. Tensor with an arbitrary unitary Γ-representation. On its invariant-vector tensor subspace the group unitaries act by precisely the arbitrary representation. Hence the canonical group algebra \(C^{*}\)maxΓ embeds isometrically in the full crossed product. Its copy in the reduced crossed product has the reduced group norm. If Γ is nonamenable, a nonzero positive element in the group regular kernel therefore gives a nonzero Cu class mapping to zero. For amenable Γ the canonical map is an isomorphism. For pointwise outer actions on simple F the reduced crossing is simple by Kishimoto, and for nonamenable Γ the full crossing has the nonzero proper regular kernel. The differing ideal lattices give different UNMARKED Cu in that case. \href{https://doi.org/10.1007/BF01209077}{Kishimoto, Outer automorphisms and reduced crossed products of simple \(C^{*}\)-algebras}.
+
+\begin{thebibliography}{99}
+\bibitem{input1} David Handelman and Wulf Rossmann, \emph{Actions of compact groups on AF $C^*$-algebras}, Illinois J. Math. 29 (1985), 51--95. \url{https://doi.org/10.1215/ijm/1256045841}.
+
+\bibitem{input2} Akitaka Kishimoto, \emph{Outer automorphisms and reduced crossed products of simple $C^*$-algebras}, Comm. Math. Phys. 81 (1981), 429--435. \url{https://doi.org/10.1007/BF01209077}.
+
+\end{thebibliography}
+
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

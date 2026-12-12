@@ -1,0 +1,1501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Prescribed soft unit values and multiplier torsion},pdfsubject={An exact Jiang--Su root criterion and a multiplier K-theory obstruction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cu}{\operatorname{Cu}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Lmod}{\mathcal L}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\UHF}{\mathcal Q}
+\newcommand{\soft}{\mathrm{soft}}
+\newcommand{\tb}{\mathrm{tb}}
+\DeclareMathOperator{\Id}{Id}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.16em}
+\title{Prescribed soft unit values and multiplier torsion\\
+\large An exact criterion for Jiang--Su rays}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $A$ be a separable simple unital stably finite $C^*$-algebra
+of stable rank one, with a tracial state. Fix a soft Cuntz class
+$w\leq u=[1_A]$ satisfying $2w=u+w$.
+We give a necessary and sufficient factorial-root criterion
+for a unit-preserving morphism
+$\Cu(\J)\to\Cu(A)$ to have soft unit value $w$.
+The criterion includes a left-continuity condition at every root;
+neither existence of isolated roots nor their compatibility
+alone is substituted for that condition.
+Writing $W$ for a Hilbert module of class $w$, we identify
+$K_0(\M(\K_A(W)))$ with the maximal group at the idempotent
+$w-u$ in the localization of $\Cu(A)$ by its compact unit.
+Under explicit scalar-projection hypotheses, a noncanonical
+Jiang--Su ray induces a homomorphism from $G/\Z$ to this
+multiplier $K_0$ group with finite kernel. In particular,
+when $G=\Q$, the multiplier group must contain $\Q/\Z$.
+We also identify thin boundary of a scale with continuous
+scale of its hereditary algebra, under weak cancellation.
+When the whole projection monoid is scalar, canonicality
+is equivalent to relative projection quasidiagonality of
+the associated multiplier UHF representation. For a finite
+root of a canonical scalar value, it is also equivalent
+to weak unperforation of the ordered $K_0$ group of the
+root corner's unitization. We compute a perforated
+unitization cone for the concrete lower-value examples,
+keeping their noncontinuous-scale hypothesis explicit.
+Sets of soft subroots are shown not to be directed,
+even in the strong abstract setting of a companion example.
+The results isolate exact existence and obstruction questions;
+they do not construct the missing coherent roots in the
+nonregular cube AH examples.
+\end{abstract}
+
+
+
+\section{The prescribed-value problem}
+
+Throughout Sections~1--4, $A$ is separable, simple, unital,
+stably finite and of stable rank one, and $T(A)\ne\varnothing$.
+Set
+\[
+ S=\Cu(A),\qquad u=[1_A].
+\]
+We use the usual way-below relation $\ll$. Stable rank one
+gives weak cancellation,
+\[
+ x+z\ll y+z\quad\Longrightarrow\quad x\ll y,
+\]
+and cancellation of compact summands in inequalities and
+equalities. These are established inputs; see
+\cite[Section~4]{RW}, \cite[Section~2]{APRT}, and
+\cite{CEI,GP}. We also use the standard compact/soft
+dichotomy in a simple stably finite Cuntz semigroup.
+In particular, every noncompact class that occurs below a
+finite multiple of $u$ is soft.
+
+Write $s_t$ for the soft element of parameter $t$ in
+\[
+ \Cu(\J)=\N_0\sqcup(0,\infty].
+\]
+The compact integer $n$ and the soft element $s_n$ are distinct.
+The mixed order is
+\[
+ s_t\leq n\iff t\leq n,\qquad
+ n\leq s_t\iff n<t,
+\]
+and $n+s_t=s_{n+t}$. For finite soft parameters,
+$s_s\ll s_t$ precisely when $s<t$.
+The description and conventions are recalled in \cite{GP}.
+
+Fix a soft class $w$ satisfying
+\begin{equation}\hypertarget{eq:unit}{}\label{eq:unit}
+ w\leq u,\qquad 2w=u+w.
+\end{equation}
+Induction gives
+\begin{equation}\hypertarget{eq:integer}{}\label{eq:integer}
+ nw=(n-1)u+w\qquad(n\geq1).
+\end{equation}
+Every normalized dimension function has value one on $w$:
+its value is finite because $w\leq u$, and
+\eqref{eq:unit} then gives $2d_\tau(w)=1+d_\tau(w)$.
+Let $W$ be a countably generated Hilbert $A$-module with
+Cuntz class $w$, and put
+\[
+ B=\K_A(W).
+\]
+The Coward--Elliott--Ivanescu theorem identifies equality
+of Cuntz classes with actual Hilbert-module isomorphism
+when $A$ has stable rank one \cite{CEI}.
+Thus \eqref{eq:unit} says
+\begin{equation}\hypertarget{eq:module-unit}{}\label{eq:module-unit}
+ W\oplus W\cong A\oplus W.
+\end{equation}
+
+Every unit-preserving Cu-morphism
+$\Phi:\Cu(\J)\to S$ necessarily satisfies
+\eqref{eq:unit} with $w=\Phi(s_1)$.
+Such a value is soft: if $\Phi(s_1)$ were compact, the
+identity $s_1=\sup_{t<1}s_t$ would make it below
+$\Phi(s_t)$ for some $t<1$, contradicting normalized
+dimension functions. Here the composition of a normalized
+functional with $\Phi$ is the unique normalized functional
+on $\Cu(\J)$.
+
+The companion construction \cite{Lower} supplies concrete
+cube AH algebras and values $w$ satisfying
+\eqref{eq:unit} which are strictly smaller than the
+canonical soft unit value. The task is to extend such an
+integer relation to all positive real parameters.
+The following criterion specifies exactly what that requires.
+
+\section{An exact factorial-root criterion}
+
+\begin{theorem}\hypertarget{thm:roots}{}\label{thm:roots}
+There exists a unit-preserving Cu-morphism
+$\Phi:\Cu(\J)\to S$ with $\Phi(s_1)=w$ if and only if
+there are classes $a_n\in S$, for $n\geq1$, such that
+\begin{equation}\hypertarget{eq:compat}{}\label{eq:compat}
+ a_1=w,\qquad (n+1)a_{n+1}=a_n,
+\end{equation}
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+ u+a_n=(n!+1)a_n,
+\end{equation}
+and, for every fixed $n\geq1$,
+\begin{equation}\hypertarget{eq:cofinal}{}\label{eq:cofinal}
+ a_n=\sup_{m>n}\left(\frac{m!}{n!}-1\right)a_m.
+\end{equation}
+The sequence on the right of \eqref{eq:cofinal} is increasing.
+\end{theorem}
+
+\begin{proof}
+For necessity, take $a_n=\Phi(s_{1/n!})$.
+Source addition gives \eqref{eq:compat} and
+\eqref{eq:mixed}. For fixed $n$ the parameters
+$1/n!-1/m!$ increase to $1/n!$, so preservation of
+increasing suprema gives \eqref{eq:cofinal}.
+
+Conversely, suppose these conditions hold. For a positive
+rational $q=k/n!$, define
+\begin{equation}\hypertarget{eq:rational}{}\label{eq:rational}
+ x_q=k a_n.
+\end{equation}
+Compatibility makes the definition independent of the
+factorial denominator. It also gives additivity and
+monotonicity on the positive rationals. In particular,
+$x_1=w$ and $x_N=Nw$ for positive integers $N$.
+Adding $(k-1)a_n$ to \eqref{eq:mixed} gives
+\begin{equation}\hypertarget{eq:shift}{}\label{eq:shift}
+ u+x_q=x_{q+1}.
+\end{equation}
+If $q<N$ with $N$ an integer, then
+$x_q\leq Nw\leq Nu$. If $q>N$, iterating
+\eqref{eq:shift} gives $x_q=Nu+x_{q-N}$, and hence
+$Nu\leq x_q$.
+
+The next step verifies ambient compact containment; it
+does not cancel an ordinary equality of soft summands.
+Fix rationals $0<q<r$. Choose a factorial denominator
+with $\delta=1/n!<r-q$, and an integer $N>q$.
+By \eqref{eq:shift},
+\[
+ x_N=Nw\leq Nu\leq Nu+a_n=x_N+a_n.
+ \]
+The middle element is compact, so
+$x_N\ll x_N+a_n$. Since
+$x_N=x_q+x_{N-q}$, weak cancellation of the common
+summand $x_{N-q}$ gives
+\begin{equation}\hypertarget{eq:waybelow}{}\label{eq:waybelow}
+ x_q\ll x_q+a_n=x_{q+\delta}\leq x_r.
+\end{equation}
+
+Condition \eqref{eq:cofinal} yields rational left
+continuity. Indeed, for $q=k/n!$, multiply that condition
+by $k$ and use preservation of increasing suprema by
+addition. The resulting parameters $q-k/m!$ are
+cofinal below $q$, so
+\begin{equation}\hypertarget{eq:left}{}\label{eq:left}
+ x_q=\sup_{\substack{0<r<q\\r\in\Q}}x_r.
+\end{equation}
+Define
+\begin{equation}\hypertarget{eq:map}{}\label{eq:map}
+ \Phi(s_t)=\sup_{\substack{0<q<t\\q\in\Q}}x_q
+ \quad(0<t\leq\infty),\qquad
+ \Phi(N)=Nu\quad(N\in\N_0).
+\end{equation}
+All suprema can be taken along increasing rational
+sequences. Equation \eqref{eq:left} ensures that
+\eqref{eq:map} agrees with \eqref{eq:rational} at rational
+parameters, including $\Phi(s_1)=w$.
+
+Rational additivity and cofinality prove soft addition,
+and \eqref{eq:shift} proves mixed addition.
+The order inequalities established after
+\eqref{eq:shift} prove the mixed source order, including
+$\Phi(s_N)=Nw\leq Nu$ at an integer endpoint.
+Soft increasing suprema are preserved directly by
+\eqref{eq:map}. An increasing source sequence with a
+compact supremum is eventually equal to that compact
+element; all other increasing source suprema reduce to
+the soft-parameter calculation. Thus all increasing
+suprema are preserved.
+
+For finite $s<t$, choose rationals
+$s<q<r<t$. Equations \eqref{eq:map} and
+\eqref{eq:waybelow} give
+\[
+ \Phi(s_s)\leq x_q\ll x_r\leq\Phi(s_t).
+ \]
+If the upper source element is a compact integer, its
+image is compact, so the required way-below relation
+follows from order. If the lower source element is a
+compact integer $N$ and the upper is $s_t$ with $N<t$,
+choose $q$ with $N<q<t$; then
+$Nu\leq x_q\leq\Phi(s_t)$ and compactness again applies.
+The relations involving zero or the infinite soft
+element follow in the same way. Hence $\Phi$ is a
+Cu-morphism.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:all-roots}{}\label{rem:all-roots}
+The cofinality hypothesis is imposed for every fixed
+root. The proof does not derive it from the single
+identity
+$w=\sup_m(m!-1)a_m$.
+Such a derivation by cancelling integer multiples would
+be invalid in a perforated Cuntz semigroup.
+Likewise, \eqref{eq:mixed} is an equality of actual
+Cuntz classes, not merely an equality after multiplying
+by $n!$ or passing to a Grothendieck group.
+\end{remark}
+
+\section{The multiplier interpretation}
+
+\begin{proposition}\hypertarget{prop:uhf}{}\label{prop:uhf}
+Classes satisfying \eqref{eq:compat} are equivalent to
+a unital representation of the universal UHF algebra
+$\UHF$ in $\M(B)$, with the class of a minimal projection
+in its $M_{n!}$ stage equal to $a_n$ as a Hilbert
+$A$-module. Under this interpretation,
+\eqref{eq:mixed} is the module isomorphism
+\begin{equation}\hypertarget{eq:actual}{}\label{eq:actual}
+ A\oplus W_n\cong W_n^{\oplus(n!+1)},
+\end{equation}
+where $[W_n]=a_n$.
+\end{proposition}
+
+\begin{proof}
+Choose modules $W_n$ representing $a_n$, with $W_1=W$.
+Stable rank one and \eqref{eq:compat} give unitary
+module isomorphisms
+\[
+ W_n\cong W_{n+1}^{\oplus(n+1)}.
+ \]
+Choose these recursively. Their compositions identify
+$W$ with $W_n^{\oplus n!}$ compatibly.
+Scalar matrices on these summands give compatible
+unital maps
+\[
+ M_{n!}\longrightarrow\Lmod_A(W)=\M(B),
+ \]
+and hence a unital map from their UHF limit.
+Conversely, the ranges of compatible minimal
+projections give the modules and the decompositions.
+The final assertion follows again from the
+Coward--Elliott--Ivanescu theorem.
+\end{proof}
+
+Choose nested compatible minimal projections
+$e_m\leq e_n$ for $m>n$. Their differences are
+projections and have range classes
+\[
+ [(e_n-e_m)W]
+   =\left(\frac{m!}{n!}-1\right)a_m.
+\]
+Thus \eqref{eq:cofinal} says that these increasing
+range classes exhaust the class of $e_nW$, for
+every $n$. One sufficient analytic condition is
+\begin{equation}\hypertarget{eq:strict}{}\label{eq:strict}
+ e_m\longrightarrow0
+ \quad\text{strictly in }\M(B).
+\end{equation}
+Indeed, $e_n-e_m$ then converges strictly to $e_n$,
+and the closure of the union of its ranges is
+$e_nW$. This proves \eqref{eq:cofinal} by the
+Hilbert-module description of Cu suprema.
+
+Neither \eqref{eq:strict} nor
+\eqref{eq:cofinal} is inferred from convergence of
+traces of the minimal projections. An arbitrary
+unital UHF representation does not come with this
+strict diffuseness. Conversely, equality of the
+range classes in \eqref{eq:cofinal} does not assert
+strict convergence of a particular chosen sequence
+of projections. Theorem~\ref{thm:roots} and
+Proposition~\ref{prop:uhf} therefore give an exact
+criterion in terms of a UHF representation,
+the module relations \eqref{eq:actual}, and
+cofinality at every root.
+
+\subsection*{Thin boundary and continuous scale}
+
+An element $x$ of a simple Cu-semigroup has \emph{thin
+boundary} when $x\ll x+z$ for every nonzero $z$.
+This is the terminology of \cite[Definition~6.3]{TV}.
+For a nonunital $\sigma$-unital algebra $D$, choose a
+normalized approximate identity $(f_n)$ of positive
+contractions, with $f_{n+1}f_n=f_n$.
+The continuous-scale condition is that, for every
+nonzero $b\in D_+$, there is $N$ such that
+\begin{equation}\hypertarget{eq:continuous-scale}{}\label{eq:continuous-scale}
+ f_m-f_n\precsim_D b
+ \qquad(m>n\geq N).
+\end{equation}
+This condition is independent of the normalized
+approximate identity; see \cite[Section~1]{Lin}.
+
+\begin{proposition}\hypertarget{prop:thin-scale}{}\label{prop:thin-scale}
+Let $D$ be a nonunital $\sigma$-unital simple
+$C^*$-algebra with weakly cancellative $\Cu(D)$.
+If $h$ is strictly positive in $D$, then
+$[h]$ has thin boundary if and only if $D$ has
+continuous scale.
+\end{proposition}
+
+\begin{proof}
+Write $v=[h]=\sup_n[f_n]$. For $N>n$, the
+normalization gives $f_Nf_n=f_n$. In particular
+\[
+ [f_n]\leq[(f_N-\tfrac12)_+]\ll[f_N]\leq v.
+\]
+The first comparison follows, for example, from
+$f_n=2f_n^{1/2}(f_N-\tfrac12)_+f_n^{1/2}$.
+
+Suppose first that $D$ has continuous scale, and
+fix $0\ne z\in\Cu(D)$. There is a nonzero
+$b\in D_+$ with $[b]\ll z$: take a nonzero
+matrix-entry compression of a representative of
+$z$ and then a nonzero spectral cutoff.
+Choose $n$ so that \eqref{eq:continuous-scale}
+holds for $b$. For $m>n$,
+\[
+ [f_m]\leq[f_n]+[f_m-f_n]\leq[f_n]+[b].
+\]
+Taking the supremum gives
+\[
+ v\leq[f_n]+[b]\ll v+z.
+\]
+Thus $v$ has thin boundary.
+
+Conversely, assume that $v$ has thin boundary
+and fix $0\ne b\in D_+$. Choose a nonzero
+spectral cutoff $c$ of $b$ so that $[c]\ll[b]$.
+Since
+\[
+ v\ll v+[c]=\sup_n([f_n]+[c]),
+\]
+some $n$ satisfies $v\leq[f_n]+[c]$.
+Choose $N>n$. Then
+\[
+ v\ll[f_N]+[b].
+\]
+For $m>k\geq N+1$, normalization gives
+$f_N(f_m-f_k)=0$. The two positive elements
+are orthogonal and lie in $D$, so
+\[
+ [f_N]+[f_m-f_k]\leq v\ll[f_N]+[b].
+\]
+Weak cancellation, applied to this way-below
+relation, yields $[f_m-f_k]\ll[b]$.
+This proves \eqref{eq:continuous-scale}.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:corona}{}\label{cor:corona}
+For the module $W$ fixed above, $B=\K_A(W)$
+has continuous scale precisely when $w$ has
+thin boundary. Equivalently, its corona
+$\M(B)/B$ is simple; in that case the corona
+is purely infinite simple.
+\end{corollary}
+
+\begin{proof}
+Morita equivalence identifies $\Cu(B)$ with
+$\Cu(A)$ and the scale of $B$ with $[W]=w$.
+Stable rank one gives the weak cancellation
+needed in Proposition~\ref{prop:thin-scale}.
+The algebra $B$ is nonunital because $w$ is
+not compact, and it is nonelementary because
+it is Morita equivalent to the infinite-dimensional
+simple algebra $A$.
+The final equivalence and pure infiniteness are
+Lin's theorem \cite[Theorem~1.1]{Lin}.
+\end{proof}
+
+Under the scalar coinitiality condition of
+Lemma~\ref{lem:coinitial} below, each canonical
+$\beta_t$ has thin boundary: for nonzero $z$,
+choose a scalar compact $\delta u\leq z$ and use
+$\beta_t\ll\beta_{t+\delta}\leq\beta_t+z$.
+Thus the canonical module gives a continuous-scale
+hereditary algebra. The lower class $w<\beta_1$
+constructed in \cite{Lower} is nonthin, and its
+hereditary algebra instead has nonsimple corona.
+This distinguishes those multiplier problems.
+It does not rule out a noncanonical ray whose
+soft unit value is the thin class $\beta_1$.
+
+\section{The maximal group at the soft-unit idempotent}
+
+Form the algebraic localization $S[u^{-1}]$ by
+inverting the compact unit. Write its elements
+as $x-ku$, with $x\in S$ and $k\in\N_0$.
+Compact cancellation makes its equivalence
+relation particularly simple:
+\begin{equation}\hypertarget{eq:localize}{}\label{eq:localize}
+ x-ku=y-\ell u
+ \quad\Longleftrightarrow\quad
+ x+\ell u=y+ku.
+\end{equation}
+In particular, the map $S\to S[u^{-1}]$ is
+injective. Every compact class is invertible
+in this localization: a projection in a matrix
+algebra over $A$ has a compact complement in
+some $Nu$.
+
+Put
+\[
+ e=w-u.
+\]
+Equation \eqref{eq:unit} gives $2e=e$.
+Let $H_e$ be the maximal subgroup of the
+commutative monoid $S[u^{-1}]$ with identity
+$e$. Thus $h\in H_e$ means $h+e=h$ and
+there is $h'$ with $h'+e=h'$ and $h+h'=e$.
+The identity of this group is $e$, not the
+global monoid identity $0$.
+
+\begin{theorem}\hypertarget{thm:group}{}\label{thm:group}
+There is a natural group isomorphism
+\begin{equation}\hypertarget{eq:K0}{}\label{eq:K0}
+ K_0(\M(B))\cong H_e.
+\end{equation}
+Under this isomorphism, a multiplier projection
+whose range module has class $x$ is sent to $x+e$.
+No stable-rank assumption on $\M(B)$ is required.
+\end{theorem}
+
+\begin{proof}
+Consider the submonoid
+\[
+ M_w=\{x\in S:x+y=Nw
+       \text{ for some }y\in S,\ N\in\N_0\}.
+\]
+There is a monoid isomorphism
+\begin{equation}\hypertarget{eq:V}{}\label{eq:V}
+ V(\M(B))\cong M_w.
+\end{equation}
+Indeed, a projection in $M_N(\M(B))$ is an
+adjointable projection on $W^{\oplus N}$; its
+range and complementary range give the displayed
+decomposition. Conversely, a decomposition
+$x+y=Nw$ is an actual unitary module
+decomposition by stable rank one of $A$, and
+hence gives an adjointable projection.
+Two such projections are Murray--von Neumann
+equivalent after stabilization precisely when
+their range modules are isomorphic. An isomorphism
+between the complemented ranges extends by zero
+to the required adjointable partial isometry.
+This proves \eqref{eq:V}.
+
+The class $u$ belongs to $M_w$ by
+\eqref{eq:unit}. Every compact class does too:
+if $p+q=Nu$, then
+$p+(q+Nw)=2Nw$.
+Define
+\[
+ \vartheta:M_w\longrightarrow H_e,\qquad
+ \vartheta(x)=x+e.
+\]
+If $x+y=Nw$, then an inverse of $x+e$ in
+$H_e$ is $y+e-Nu$. Both elements are fixed
+by addition of $e$, and their sum is $e$.
+The case $x=0$ gives the group identity directly.
+Moreover,
+\[
+ \vartheta(x)+\vartheta(y)=x+y+2e
+                        =\vartheta(x+y).
+\]
+Consequently $\vartheta$ extends to a group
+homomorphism
+$K_0(\M(B))=\operatorname{Gr}(M_w)\to H_e$.
+
+For surjectivity, let $h=x-ku\in H_e$, and
+write an inverse as $y-\ell u$.
+Set $N=k+\ell$. Their sum is $e$, so
+\eqref{eq:localize} gives
+\begin{equation}\hypertarget{eq:inverse}{}\label{eq:inverse}
+ x+y+u=Nu+w.
+\end{equation}
+Add $Nw$ and use \eqref{eq:integer}:
+\[
+ x+(y+u+Nw)=(2N+1)w.
+\]
+Thus $x\in M_w$. Since $u\in M_w$ and
+the inverse of $\vartheta(u)=u+e$ in $H_e$
+is $e-u$, we have, using group subtraction,
+\[
+ \vartheta(x)-k\vartheta(u)
+     =x-ku+e=h+e=h.
+\]
+This proves surjectivity.
+
+For injectivity, suppose
+$\vartheta(x)=\vartheta(y)$.
+Equation \eqref{eq:localize} then gives
+\[
+ x+w=y+w
+\]
+in $S$. All three classes lie in $M_w$.
+Under \eqref{eq:V}, this is a genuine stable
+projection relation and makes $[x]-[y]=0$
+in the Grothendieck group. Every element of
+that group is a difference of this form, so
+the extended homomorphism is injective.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:multiplier-rank}{}\label{rem:multiplier-rank}
+Stable rank one cannot be imposed on the multiplier
+algebra in the intended noncompact situation.
+The decomposition \eqref{eq:module-unit} gives a
+projection $P\in M_2(B)$ with range class $u$,
+whereas $1_{\M(B)}$ has range class $w$.
+In $V(\M(B))$,
+\[
+ [1_{\M(B)}]+[1_{\M(B)}]
+      =[P]+[1_{\M(B)}].
+\]
+The two first summands are inequivalent, since
+$u$ is compact and $w$ is not. Hence projection
+cancellation fails in $\M(B)$, and its stable
+rank is greater than one.
+Nevertheless $[P]=[1_{\M(B)}]$ in $K_0$.
+In particular, the corona unit has zero
+$K_0$-class. Equality in $K_0$ is therefore
+insufficient to prove \eqref{eq:actual}.
+\end{remark}
+
+\section{Scalar compacts and the torsion obstruction}
+
+For the rest of the paper, suppose that $S$ contains
+an additive ordered copy of $G_+$ as compact classes
+$qu$, where $G\subseteq\Q$ is a dense subgroup
+containing $1$. Set
+\begin{equation}\hypertarget{eq:beta}{}\label{eq:beta}
+ \beta_t=\sup_{\substack{q\in G\\0<q<t}}qu
+ \qquad(0<t\leq\infty).
+\end{equation}
+Density, compact cancellation and additivity
+give a unit-preserving canonical Cu-morphism
+with soft values $\beta_t$. For example,
+if $s<t$, a scalar compact between them shows
+$\beta_s\ll\beta_t$, and
+$qu+\beta_t=\beta_{q+t}$.
+Finite $\beta_t$ is noncompact, since compactness
+would capture it at a smaller scalar parameter,
+contrary to dimension functions.
+
+We assume additionally that
+\begin{equation}\hypertarget{eq:maximal}{}\label{eq:maximal}
+ \beta_1\text{ is the largest soft class below }u.
+\end{equation}
+Here is a sufficient concrete condition.
+
+\begin{lemma}\hypertarget{lem:coinitial}{}\label{lem:coinitial}
+If every nonzero class in $S$ dominates a
+nonzero scalar compact class, then
+\eqref{eq:maximal} holds.
+\end{lemma}
+
+\begin{proof}
+Let $x\leq u$ be soft, and fix $x'\ll x$.
+Choose $x''$ with $x'\ll x''\ll x$.
+Almost algebraic order gives $c$ such that
+\[
+ x''+c\leq u\leq x+c.
+\]
+The class $c$ is nonzero, since otherwise
+$u\leq x\leq u$ would make $x$ compact.
+Choose a scalar compact $\delta u\leq c$ with
+$\delta>0$. We may reduce $\delta$ so that
+$0<\delta<1$. Then
+$x'+\delta u\leq u$.
+The scalar decomposition
+$u=\delta u+(1-\delta)u$ and compact cancellation
+give $x'\leq(1-\delta)u\leq\beta_1$.
+Taking the supremum over $x'\ll x$ proves
+$x\leq\beta_1$.
+\end{proof}
+
+The cube examples have this scalar coinitiality,
+by property (SP) and their scalar projection
+monoid; see \cite{Lower}. The next theorem is
+stated with \eqref{eq:maximal} explicit, so that
+no additional projection-comparison property
+is implicit.
+
+\begin{theorem}\hypertarget{thm:torsion}{}\label{thm:torsion}
+Let $\Phi:\Cu(\J)\to S$ be unit preserving,
+write $\alpha_t=\Phi(s_t)$, and put
+$w=\alpha_1$, $e=w-u$ and $B=\K_A(W)$.
+For $q\in G_{>0}$, the formula
+\begin{equation}\hypertarget{eq:dq}{}\label{eq:dq}
+ d_q=\alpha_q-qu
+\end{equation}
+defines a group homomorphism
+\begin{equation}\hypertarget{eq:rho}{}\label{eq:rho}
+ \rho_\Phi:G/\Z\longrightarrow H_e
+                  \cong K_0(\M(B)).
+\end{equation}
+If $\Phi$ is noncanonical, $\rho_\Phi$ has
+finite kernel. Its image then has unbounded
+torsion exponent. If $G=\Q$, the multiplier
+$K_0$ group contains a subgroup isomorphic
+to $\Q/\Z$.
+\end{theorem}
+
+\begin{proof}
+The scalar compact $qu$ is invertible in
+$S[u^{-1}]$, so \eqref{eq:dq} is defined.
+The mixed source relation gives
+\[
+ \alpha_q+w=\alpha_{q+1}=u+\alpha_q.
+\]
+Consequently $d_q+e=d_q$.
+Additivity gives $d_q+d_r=d_{q+r}$, and
+\eqref{eq:integer} gives $d_N=e$ for every
+positive integer $N$. In particular,
+$d_{q+1}=d_q$, and $d_{N-q}$ is an inverse
+of $d_q$ when $N>q$. These identities define
+\eqref{eq:rho}, with group identity $e$.
+Every element of $G/\Z$ has finite order,
+so the image is torsion.
+
+Suppose the kernel is infinite.
+An infinite subgroup of $\Q/\Z$ contains
+elements of unbounded order: the elements
+annihilated by any fixed integer form a
+finite cyclic group. If the kernel contains
+an element of exact order $n$, it contains
+the class of $1/n$, because that element
+generates the unique subgroup of order $n$
+in $\Q/\Z$. Thus $1/n\in G$ and
+$d_{1/n}=e$ for unbounded $n$.
+From \eqref{eq:dq} and \eqref{eq:localize},
+\[
+ \alpha_{1/n}+u=w+(1/n)u.
+\]
+Cancel the compact $(1/n)u$ from the scalar
+decomposition of $u$ to obtain
+\begin{equation}\hypertarget{eq:split}{}\label{eq:split}
+ w=(1-1/n)u+\alpha_{1/n}.
+\end{equation}
+For unbounded $n$, these inequalities imply
+$\beta_1\leq w$. Since $w$ is soft and
+$w\leq u$, \eqref{eq:maximal} gives
+$w\leq\beta_1$. Hence $w=\beta_1$.
+
+Every rational $q=k/n$ in one of the kernel
+meshes then satisfies
+\[
+ \alpha_q+u=\beta_1+qu=u+\beta_q.
+\]
+Compact cancellation yields
+$\alpha_q=\beta_q$. The union of these
+meshes is dense, because their denominators
+are unbounded. Increasing-supremum
+preservation now gives
+$\alpha_t=\beta_t$ for every $t>0$,
+including $t=\infty$. Thus $\Phi$ is
+canonical, proving the finite-kernel assertion
+by contraposition.
+
+A finite-kernel image of the infinite torsion
+group $G/\Z$ still has unbounded exponent.
+When $G=\Q$, every finite subgroup of
+$\Q/\Z$ is the cyclic subgroup $C_n$ for
+some $n$, and multiplication by $n$ induces
+\[
+ (\Q/\Z)/C_n\cong\Q/\Z.
+\]
+This proves the final conclusion.
+\end{proof}
+
+\begin{corollary}\hypertarget{cor:threshold}{}\label{cor:threshold}
+Suppose a prescribed $w$ has the exact scalar
+packing threshold
+\begin{equation}\hypertarget{eq:threshold}{}\label{eq:threshold}
+ qu\leq w\quad\Longleftrightarrow\quad q<P
+ \qquad(q\in G_+)
+\end{equation}
+for some $P<1$. If a ray with soft unit value
+$w$ exists, every nonidentity kernel element
+of order $n$ in \eqref{eq:rho} satisfies
+\begin{equation}\hypertarget{eq:kernel-bound}{}\label{eq:kernel-bound}
+ 1-\frac1n<P.
+\end{equation}
+If $P\leq1/2$, the homomorphism $\rho_\Phi$
+is injective.
+\end{corollary}
+
+\begin{proof}
+An element of order $n$ in the kernel implies
+$d_{1/n}=e$, so \eqref{eq:split} gives the
+compact subelement $(1-1/n)u\leq w$.
+Apply \eqref{eq:threshold}.
+For $n\geq2$, $1-1/n\geq1/2$, giving the
+last assertion.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:single-root}{}\label{prop:single-root}
+Suppose $1/n\in G$ and
+$na=w$, $u+a=(n+1)a$. Then
+$a-(1/n)u$ is an $n$-torsion element of $H_e$.
+It is the identity $e$ precisely when
+\[
+ w=(1-1/n)u+a.
+\]
+Under \eqref{eq:threshold}, denominators with
+$1-1/n\geq P$ therefore require nonzero
+$n$-torsion.
+For every denominator with $1-1/n<P$,
+compact subtraction constructs a root
+with trivial torsion class.
+\end{proposition}
+
+\begin{proof}
+The two assumed relations give
+$w+a=u+a$, so $a-(1/n)u$ is fixed by
+addition of $e$. Its $n$-fold sum is
+$w-u=e$, which also gives an inverse
+within $H_e$. The identity criterion is
+the same compact cancellation as in
+\eqref{eq:split}.
+
+Conversely, if $p=(1-1/n)u\leq w$,
+compact subtraction gives $w=p+a$.
+Multiply by $n$ and compare with
+\eqref{eq:integer}; cancellation of
+the compact $(n-1)u$ yields $na=w$.
+Writing \eqref{eq:unit} as
+$2p+2a=u+p+a$ and cancelling $p$
+gives $w+a=u+a$. Thus
+$(n+1)a=u+a$.
+\end{proof}
+
+This proposition explains the precise stopping
+point of the obvious compact-translation
+construction. It supplies small denominators
+when the threshold permits them, and does not
+supply arbitrarily fine compatible roots.
+
+\section{Relative projection quasidiagonality}
+\hypertarget{sec:relativeqd}{}\label{sec:relativeqd}
+
+In this section and the next, strengthen the scalar
+hypotheses to
+\begin{equation}\hypertarget{eq:wholeV}{}\label{eq:wholeV}
+ V(A)=G_+,
+\end{equation}
+with the indicated identification of every projection
+class, and assume that scalar compact classes are
+coinitial among the nonzero elements of $S$.
+These conditions hold for the cube examples.
+They imply that every finite $\beta_t$ is thin:
+given $z\ne0$, choose $qu\leq z$ with $q>0$; then
+\[
+ \beta_t\ll\beta_{t+q}=\beta_t+qu\leq\beta_t+z.
+\]
+The assertion that the \emph{whole} projection monoid
+is scalar is essential in the arguments below.
+
+Let $\Phi:\Cu(\J)\to S$ be unit preserving, write
+$\alpha_t=\Phi(s_t)$, put $w=\alpha_1$, and let
+$B=\K_A(W)$ as before. Proposition~\ref{prop:uhf}
+gives a unital representation
+\[
+ \rho:\UHF\longrightarrow\M(B)
+\]
+of the universal UHF algebra, whose standard minimal
+projection at the $M_{n!}$ stage has range class
+$a_n=\alpha_{1/n!}$. Fix one such representation.
+
+\begin{theorem}\hypertarget{thm:relativeqd}{}\label{thm:relativeqd}
+The following conditions are equivalent: $\Phi$ is
+canonical; $B$ has an approximate identity of projections
+which is quasicentral for $\rho(\UHF)$; every standard
+minimal factorial corner $p_nBp_n$ has an approximate
+identity of projections.
+
+The middle condition is relative projection
+quasidiagonality of the split essential extension
+\begin{equation}\hypertarget{eq:splitextension}{}\label{eq:splitextension}
+ 0\longrightarrow B\longrightarrow
+ E:=B+\rho(\UHF)\longrightarrow\UHF
+ \longrightarrow0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First suppose that $\Phi$ is canonical. For $t>0$,
+choose $q_j\in G$ increasing strictly to $t$ and put
+$q_0=0$. The Hilbert direct sum of projective modules
+with classes $(q_j-q_{j-1})u$ has class $\beta_t$.
+Its compact-operator algebra has the finite partial-sum
+projections as an approximate identity. The
+stable-rank-one Hilbert-module theorem \cite{CEI}
+therefore shows that every $p_nBp_n$, whose scale is
+$\beta_{1/n!}$, has such an approximate identity.
+
+Suppose next that all the minimal corners have
+projection approximate identities. Fix
+$F=\rho(M_{n!})$ and matrix units $(e_{ij})$ for $F$.
+If $(f_k)$ is a projection approximate identity of
+$e_{11}Be_{11}$, then
+\[
+ P_k=\sum_{i=1}^{n!}e_{i1}f_ke_{1i}
+\]
+is a projection approximate identity for $B$ commuting
+exactly with $F$. Indeed, under
+$B\cong M_{n!}(e_{11}Be_{11})$, it is the diagonal
+matrix with every diagonal entry $f_k$.
+Diagonalizing over the factorial stages and finite
+subsets of the separable algebra $B$ gives a projection
+approximate identity quasicentral for $\rho(\UHF)$.
+
+Conversely, let $(P_k)$ be a projection approximate
+identity quasicentral for $\rho(\UHF)$, and fix $F$.
+The conditional expectation
+\[
+ \mathbb E_F(x)=\int_{\mathcal U(F)}v x v^*\,dv
+\]
+maps $B$ into $B\cap F'$. Commutator convergence on
+the finitely many matrix units gives convergence
+uniformly on $\mathcal U(F)$, so
+$\|\mathbb E_F(P_k)-P_k\|\to0$.
+For sufficiently large $k$, the spectrum of
+$\mathbb E_F(P_k)$ misses $1/2$. Its spectral
+projection
+\[
+ Q_k=1_{(1/2,\infty)}(\mathbb E_F(P_k))
+\]
+belongs to $B\cap F'$, is norm close to $P_k$, and
+is still an approximate identity. For a minimal
+projection $p\in F$, the projections $pQ_k$ form
+an approximate identity for $pBp$.
+
+It remains to deduce canonicality from these corner
+approximate identities. Fix $t=1/n!$ and
+$a_n=[p_nW]$. By \eqref{eq:wholeV}, every projection
+in $p_nBp_n$ has scalar class $qu$. Its rank is
+at most $t$, and in fact is strictly less than $t$.
+If $qu\leq a_n$ had $q=t$, compact subtraction
+would give $a_n=qu+c$ with rank zero on $c$.
+A faithful trace would force $c=0$, whereas $a_n$
+is noncompact: it is the supremum of the images
+of the strictly smaller soft source parameters.
+
+Every cutoff of a strictly positive element of
+$p_nBp_n$ is Cuntz below a sufficiently far
+approximate-identity projection. Thus
+$a_n\leq\beta_t$. In the other direction, the
+scalar ranks of these projections converge to $t$
+under any fixed normalized faithful trace.
+Every $q<t$ is therefore bounded by the rank of
+one of them, giving $qu\leq a_n$.
+Hence $\beta_t\leq a_n$, and $a_n=\beta_t$.
+Additivity gives equality at every nonnegative
+factorial rational parameter; increasing suprema
+give $\alpha_s=\beta_s$ for every $s>0$.
+
+Finally, $\rho(\UHF)\cap B=0$. The intersection
+is an ideal in the simple algebra $\rho(\UHF)$,
+and a nonzero intersection would put
+$1_{\M(B)}$ in the nonunital algebra $B$.
+Thus the quotient in \eqref{eq:splitextension}
+is $\UHF$. The inclusion $E\subseteq\M(B)$
+makes the extension essential. This proves the
+extension interpretation.
+\end{proof}
+
+\begin{remark}\hypertarget{rem:ordinaryqd}{}\label{rem:ordinaryqd}
+For a cube AH target, $B$ is quasidiagonal and nuclear.
+The split extension algebra $E$ is quasidiagonal by
+\cite[Proposition~2.5]{BD}; its Corollary~3.5 also
+treats the AF-quotient case. This is ordinary
+quasidiagonality of $E$, whereas
+Theorem~\ref{thm:relativeqd} requires a projection
+approximate identity in the prescribed ideal,
+quasicentral for the prescribed representation.
+The distinction is explicit in \cite{BD}.
+The existence theorems \cite[Theorems~7.2--7.3]{Lin}
+for some quasidiagonal extension do not establish
+this property for the fixed $\rho$.
+No implication from ordinary to relative
+quasidiagonality is used here.
+\end{remark}
+
+\section{An ordered unitization criterion}
+\hypertarget{sec:unitization}{}\label{sec:unitization}
+
+The finite-root question has a formulation using
+the ordered $K_0$ group of a unitization, rather
+than the $K_0$ group of a multiplier algebra.
+We retain \eqref{eq:wholeV} and scalar coinitiality.
+
+\begin{lemma}\hypertarget{lem:compactcomplement}{}\label{lem:compactcomplement}
+Let $a=[H]$ be a nonzero noncompact class with finite
+rank, and put $C=\K_A(H)$. Under the Morita and
+split-unitization identifications,
+\[
+ K_0(\widetilde C)=G\oplus\Z,\qquad
+ [1_{\widetilde C}]=(0,1).
+\]
+For $q\in G_{>0}$ and $k\ge1$,
+\begin{equation}\hypertarget{eq:complementtest}{}\label{eq:complementtest}
+ k[1_{\widetilde C}]-q\in K_0(\widetilde C)_+
+ \quad\Longleftrightarrow\quad qu\leq ka.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The module is full because $A$ is simple.
+Thus $C$ is Morita equivalent to $A$, and
+the split unitization sequence gives the group
+identification. Noncompactness of $a$ makes $C$
+nonunital. It has stable rank one.
+
+If $qu\leq ka$, the compact module of class $qu$
+embeds as a complemented submodule of $H^{\oplus k}$.
+Its range is a projection $p\in M_k(C)$.
+The projection $1_k-p$ represents the positive
+class on the left of \eqref{eq:complementtest}.
+
+Conversely, represent that positive class by a
+projection $e$ over $\widetilde C$, and represent
+$q$ by a projection $p$ over $C$. Such a $p$
+exists by Morita equivalence; it is not assumed
+to lie in $C$ itself. Their $K_0$ classes satisfy
+$[e]+[p]=k[1_{\widetilde C}]$.
+Cancellation of projections in the stable-rank-one
+algebra $\widetilde C$ gives
+$e\oplus p\sim1_k$ after adjoining zero summands.
+Restricting this equivalence to $p$ realizes it
+as a subprojection of $1_k$.
+The resulting projection lies in $M_k(C)$,
+since its quotient rank is zero. Its module
+class is $qu$, so $qu\leq ka$.
+Only compact projections were cancelled.
+\end{proof}
+
+\begin{theorem}\hypertarget{thm:unitizationroot}{}\label{thm:unitizationroot}
+Suppose $na=\beta_{nt}$ for some $n\ge1$ and
+$t>0$, and put $C=\K_A(H_a)$. Then
+\[
+ a=\beta_t
+ \quad\Longleftrightarrow\quad
+ K_0(\widetilde C)\text{ is weakly unperforated}.
+\]
+If the root is noncanonical and
+\[
+ P(a)=\sup\{q\in G_{>0}:qu\leq a\},
+\]
+then $P(a)<t$. For every $q\in G$ with
+$P(a)<q<t$, the class
+$g=[1_{\widetilde C}]-q$ satisfies
+\begin{equation}\hypertarget{eq:rootperforation}{}\label{eq:rootperforation}
+ g\notin K_0(\widetilde C)_+,\qquad
+ ng\in K_0(\widetilde C)_+\setminus\{0\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The class $a$ is noncompact, since $na$ is
+noncompact, and hence is soft.
+Suppose that $K_0(\widetilde C)$ is weakly
+unperforated, and let $0<q<t$ belong to $G$.
+The inequality $nqu\leq\beta_{nt}=na$
+and Lemma~\ref{lem:compactcomplement} give
+\[
+ n([1_{\widetilde C}]-q)>0.
+\]
+This class is nonzero because its quotient
+rank is $n$. Weak unperforation gives
+$[1_{\widetilde C}]-q\geq0$, and another
+application of the lemma gives $qu\leq a$.
+Thus $\beta_t\leq a$. Consequently
+\[
+ a+(n-1)\beta_t\leq na=n\beta_t.
+\]
+For $n>1$, thin-summand cancellation
+\cite[Lemma~6.9]{TV}, with soft remaining
+terms, gives $a\leq\beta_t$.
+For $n=1$ the conclusion is immediate.
+This proves $a=\beta_t$.
+
+Conversely, if $a=\beta_t$, the lemma computes
+the entire positive cone:
+\begin{equation}\hypertarget{eq:canonicalcone}{}\label{eq:canonicalcone}
+ K_0(\widetilde C)_+
+ =\{(r,0):r\in G,\ r\ge0\}
+ \,\cup\,
+ \{(r,k):r\in G,\ k\ge1,\ r+kt>0\}.
+\end{equation}
+Quotient rank zero means a projection lies
+over $C$, giving the first part. If $k\ge1$
+and $r\ge0$, positivity is immediate.
+If $r<0$, use \eqref{eq:complementtest}
+and $(-r)u\leq\beta_{kt}$ exactly when
+$-r<kt$. The cone \eqref{eq:canonicalcone}
+is weakly unperforated.
+
+Finally, $P(a)\leq t$ by ranks. If $P(a)=t$,
+density of $G$ and scalar order give
+$\beta_t\leq a$, and the preceding
+thin-summand cancellation proves equality.
+Thus a noncanonical root has $P(a)<t$.
+For the indicated $q$, the two conclusions
+in \eqref{eq:rootperforation} follow directly
+from \eqref{eq:complementtest} and
+$nqu\leq\beta_{nt}=na$.
+\end{proof}
+
+The roots in Theorem~\ref{thm:unitizationroot}
+are thin: thinness of $na$ and weak cancellation
+give thinness of each summand $a$.
+Proposition~\ref{prop:thin-scale} therefore
+identifies their hereditary algebras as
+continuous-scale algebras.
+The theorem is a criterion; it does not assert
+weak unperforation of their unitizations.
+That additional concrete statement would settle
+the finite-root problem in this setting.
+
+\begin{proposition}\hypertarget{prop:periodiccone}{}\label{prop:periodiccone}
+Under the hypotheses of
+Theorem~\ref{thm:unitizationroot}, put
+\[
+ P_k=\sup\{q\in G_{>0}:qu\leq ka\},\qquad
+ d_k=kt-P_k\quad(k\geq1),
+ \qquad d_0=0.
+\]
+Then \(P_k>0\), the packing threshold is strict,
+and
+\begin{equation}\hypertarget{eq:periodicpacking}{}\label{eq:periodicpacking}
+ qu\leq ka\iff q<P_k,\qquad
+ d_{k+n}=d_k,\qquad
+ d_{k+l}\leq d_k+d_l .
+\end{equation}
+The first equivalence is for \(q\in G_{>0}\);
+the latter identities hold for nonnegative
+indices. Moreover,
+\begin{equation}\hypertarget{eq:zerodeficit}{}\label{eq:zerodeficit}
+ d_k=0\iff ka=\beta_{kt}\qquad(k\geq1).
+\end{equation}
+If \(h\) is the least positive index for which
+\(d_h=0\), then \(h\mid n\), the full sequence
+\((d_k)\) has period \(h\), and its zero indices
+are exactly the multiples of \(h\).
+The entire unitization cone is
+\begin{equation}\hypertarget{eq:periodiccone}{}\label{eq:periodiccone}
+ K_0(\widetilde C)_+
+ =\{(r,0):r\in G,\ r\geq0\}
+ \,\cup\,
+ \{(r,k):r\in G,\ k\geq1,\ r+kt>d_k\}.
+\end{equation}
+In particular, a noncanonical finite root
+forces a nonzero periodic packing deficit.
+\end{proposition}
+
+\begin{proof}
+Scalar coinitiality gives \(P_k>0\), while
+functional ranks give \(P_k\leq kt\).
+If \(qu\leq ka\), compact subtraction gives
+\(ka=qu+z\). The class \(ka\) is soft, so
+\(z\ne0\). Coinitiality supplies
+\(\delta\in G_{>0}\) with \(\delta u\leq z\).
+Consequently \((q+\delta)u\leq ka\). No
+packing endpoint can be attained, and scalar
+order and the definition of the supremum give
+the first equivalence in
+\eqref{eq:periodicpacking}.
+
+We use the following packing identity. If \(x\)
+is a nonzero soft class with finite packing
+threshold \(P(x)\), then
+\begin{equation}\hypertarget{eq:packingtranslation}{}\label{eq:packingtranslation}
+ P(x+\beta_s)=P(x)+s\qquad(s>0).
+\end{equation}
+Indeed, if \(qu\leq x+\beta_s\), compactness
+of \(qu\) and
+\(\beta_s=\sup_{r\in G,\ 0<r<s}ru\) give
+\(qu\leq x+ru\) for some \(r<s\).
+If \(q>r\), compact cancellation gives
+\((q-r)u\leq x\), whence
+\(q<P(x)+r<P(x)+s\). If \(q\leq r\), the
+same final strict inequality is immediate.
+Conversely, for \(q<P(x)+s\), density of
+\(G\) gives \(q_0<P(x)\) and \(r<s\), both
+positive and in \(G\), such that
+\(q<q_0+r\). Then \(q_0u\leq x\) and
+\(ru\leq\beta_s\), proving the comparison.
+Only compact summands were cancelled.
+
+Since
+\[
+ (k+n)a=ka+\beta_{nt},
+\]
+equation~\eqref{eq:packingtranslation} gives
+\(P_{k+n}=P_k+nt\) for \(k\geq1\).
+Also \(P_n=nt\), which includes the zero
+index after setting \(d_0=0\).
+Addition gives
+\(P_{k+l}\geq P_k+P_l\), proving the
+subadditivity of the deficits.
+
+If \(d_k=0\), the strict threshold gives
+\(\beta_{kt}\leq ka\).
+The class \(ka\) is itself a canonical root:
+\(n(ka)=\beta_{knt}\).
+Thus the same thin-summand cancellation used
+in Theorem~\ref{thm:unitizationroot} yields
+\(ka=\beta_{kt}\). The converse is immediate.
+The zero residues modulo \(n\) are therefore
+closed under addition. A submonoid of a
+finite group is a subgroup, so they are
+precisely the multiples of a divisor \(h\)
+of \(n\). The identity \(ha=\beta_{ht}\)
+and \eqref{eq:packingtranslation} show that
+the entire deficit sequence has period \(h\).
+
+Finally, for quotient rank \(k\geq1\) and
+\(r<0\), Lemma~\ref{lem:compactcomplement}
+and the strict threshold give positivity
+exactly when
+\[
+ -r<P_k=kt-d_k.
+\]
+For \(r\geq0\), positivity is immediate,
+and this same strict inequality holds
+because \(P_k>0\). Quotient rank zero gives
+the ideal cone, and negative quotient rank
+cannot be positive. This proves
+\eqref{eq:periodiccone}.
+\end{proof}
+
+The periodicity is a constraint on a
+continuous-scale corner arising from a
+finite canonical root. It is not a proof
+that its deficits vanish. The following
+concrete noncontinuous-scale example has
+instead the same strictly positive deficit
+at every positive index.
+
+\begin{proposition}\hypertarget{prop:lowercone}{}\label{prop:lowercone}
+For a concrete value $w$ from \cite{Lower}
+with scalar group $G=\Q$, let $0<P<1$ be its
+strict packing threshold:
+\[
+ kw=(k-1)u+w,\qquad
+ qu\leq w\iff q<P.
+\]
+Put $C=\K_A(H_w)$. Then
+\begin{equation}\hypertarget{eq:lowercone}{}\label{eq:lowercone}
+ K_0(\widetilde C)_+
+ =\{(r,0):r\in\Q,\ r\ge0\}
+ \,\cup\,
+ \{(r,k):r\in\Q,\ k\ge1,\ r+k>1-P\}.
+\end{equation}
+In particular, this ordered group is perforated,
+although the ideal and quotient have the usual
+unperforated groups $\Q$ and $\Z$.
+\end{proposition}
+
+\begin{proof}
+Compact cancellation gives
+\[
+ qu\leq kw\iff q<k-1+P.
+\]
+For $q\leq k-1$ the comparison is immediate.
+For $q>k-1$, cancel the compact summand
+$(k-1)u$ and use the threshold for $w$.
+Lemma~\ref{lem:compactcomplement} now computes
+\eqref{eq:lowercone}, exactly as in
+\eqref{eq:canonicalcone}.
+If $P<q<1$, the class $(-q,1)$ is not
+positive, but its $m$th multiple is positive
+whenever $m(1-q)>1-P$.
+\end{proof}
+
+Here $w$ is nonthin, so $C$ does not have
+continuous scale. The example shows why
+unperforation cannot be imported from the
+ideal and quotient alone. It does not
+disprove the additional continuous-scale
+statement isolated above. Likewise,
+comparability $\beta_t\leq x$ between thin
+elements of equal rank cannot be replaced
+by algebraic complementability: the latter
+is supplied by \cite[Theorem~6.16]{TV} for
+$\beta_t\ll x$, not for mere order.
+
+\section{Why a largest-subroot construction is unavailable}
+
+The usual stable-rank-one axioms do not make
+$\{x:nx\leq w\}$ directed. There is even an
+example with two soft roots and a noncompact
+canonical upper value.
+
+\begin{proposition}\hypertarget{prop:nondirected}{}\label{prop:nondirected}
+There is a countably based simple weakly
+cancellative Cu-semigroup with dense scalar
+compact monoid $\Q_+$, almost divisibility,
+finite radius of comparison, Riesz
+interpolation, and distributive binary
+infima, for which
+\[
+ \{x:2x\leq\beta_1\}
+\]
+is not directed and has no largest element.
+The two obstructing elements can both be soft.
+\end{proposition}
+
+\begin{proof}
+Use the symmetric circle construction in
+the companion paper \cite{Circle}. We recall
+the exact part of that construction needed
+here. Its ordered seed group is
+$\Q\oplus\Q/\Z$, with positivity given by
+\[
+ (r,z)>0
+ \quad\Longleftrightarrow\quad
+ r>\kappa\,\operatorname{dist}(z,0),
+ \qquad 0<\kappa<1,
+\]
+where $\kappa$ is rational. The seed is
+embedded order reflectingly in a simple
+Riesz group, and the Cu-semigroup retains
+all soft intervals together with the scalar
+rational compacts. The construction in
+\cite{Circle} proves the stated structural
+properties. If $\gamma(g)$ is the soft
+predecessor interval of a positive group
+element, its two rays have rational values
+\[
+ \alpha_q=\gamma((q,q\bmod1)),\qquad
+ \beta_q=\gamma((q,0)).
+ \]
+The predecessor map is additive on positive
+group elements.
+
+Set $p=\alpha_{1/2}$ and $q=\beta_{1/2}$.
+Then
+\[
+ 2p=2q=\beta_1,\qquad
+ p+q=\gamma((1,1/2)).
+ \]
+Choose rational $0<\varepsilon<\kappa/2$.
+The group element $(1-\varepsilon,1/2)$
+belongs to $\gamma((1,1/2))$, since its
+difference from $(1,1/2)$ is positive
+scalar. It is not below $(1,0)$:
+the difference has scalar coordinate
+$\varepsilon$ and circle cost $\kappa/2$.
+Order reflection preserves this failure.
+Therefore
+\[
+ p+q\not\leq\beta_1.
+ \]
+If $p,q\leq z$ and $2z\leq\beta_1$,
+addition would give
+$p+q\leq2z\leq\beta_1$, a contradiction.
+No common upper subroot, and hence no
+largest subroot, exists.
+\end{proof}
+
+This is an abstract obstruction, not a
+$C^*$-algebra realization of the circle
+model. It rules out a general directedness
+argument from the listed axioms. It does
+not exclude an additional property of the
+particular concrete lower value in
+\cite{Lower}.
+
+\section{Established divisibility results and the remaining step}
+
+The distinction between finite divisibility
+and exact roots is visible in the primary
+results. In \cite[Definition~5.1 and
+Theorem~5.5]{APRT}, weak
+$(k,\omega)$-divisibility is upgraded to
+$(k,\omega)$-divisibility under the
+inf-semilattice, almost-algebraic-order and
+weak-cancellation hypotheses. For each
+$x'\ll x$, this gives a class $y$ and a
+finite integer $N$ with
+\[
+ ky\leq x,\qquad x'\leq Ny.
+\]
+The covering multiplicity $N$ need not be
+$k$. Lemma~5.6 of that paper realizes
+$ky\leq[b]$ by a cone homomorphism into
+$\overline{bAb}$. Neither conclusion
+produces \eqref{eq:compat}--\eqref{eq:cofinal}.
+
+R\o rdam--Winter \cite[Proposition~5.1]{RW}
+characterize a unital map
+$I_{n,n+1}\to D$, for a unital algebra
+$D$ of stable rank one, by the existence
+of $x\in W(D)$ with
+\[
+ nx\leq[1_D]\leq(n+1)x.
+\]
+This is a finite dimension-drop criterion.
+Their Question~5.3 distinguishes it from
+coherent embeddability of $\J$, and the
+affirmative Proposition~5.4 assumes
+strong self-absorption. Moreover,
+Remark~\ref{rem:multiplier-rank} shows
+that stable rank one of $\M(B)$ is
+unavailable here.
+
+For the concrete lower construction, one
+also has a fixed positive class $y$ with
+$w\leq y$. A compatible $n$th root must
+therefore satisfy the simultaneous
+inequalities
+\[
+ na=w\leq y,\qquad u\leq(n+1)a.
+\]
+On the replicated vector-bundle cores,
+this is a variable-rank module fitting
+$n$ copies into the specified container
+and covering a scalar unit with $n+1$
+copies. A global vector-bundle
+representative for that variable-rank
+module has not been obtained.
+
+There is also a precise limit to a
+stable-uniqueness shortcut. If two
+Jiang--Su maps become approximately
+unitarily equivalent after one fixed
+finite stabilization by a canonical
+map, their soft Cuntz images cancel:
+the common canonical values are thin,
+and \cite[Lemma~6.9]{TV} cancels a thin
+common summand between soft classes.
+With a stabilization multiplicity
+depending on the accuracy, however,
+cutoff comparison can leave the
+scalar loss $N(\varepsilon)(t-t_\varepsilon)$.
+No estimate making this loss vanish
+has been established here.
+
+The exact unresolved step is consequently
+the existence of the multiplier matrix
+units in Proposition~\ref{prop:uhf}
+together with \eqref{eq:actual} and
+every-root cofinality, or a concrete
+obstruction to them. The multiplier
+torsion theorem supplies one such
+necessary test. These results do not
+claim a second Jiang--Su morphism in
+the targets of Gardella--Perera
+Problem~16.3 \cite{GP}.
+
+\begin{thebibliography}{99}
+\bibitem{APRT}
+R.~Antoine, F.~Perera, L.~Robert and H.~Thiel,
+\emph{$C^*$-algebras of stable rank one and their
+Cuntz semigroups},
+Duke Mathematical Journal \textbf{171} (2022),
+33--99.
+\href{https://doi.org/10.1215/00127094-2021-0009}{doi:10.1215/00127094-2021-0009}.
+Numbering follows
+\href{https://arxiv.org/abs/1809.03984v3}{arXiv:1809.03984v3}.
+
+\bibitem{CEI}
+K.~T.~Coward, G.~A.~Elliott and C.~Ivanescu,
+\emph{The Cuntz semigroup as an invariant for
+$C^*$-algebras},
+Journal f\"ur die reine und angewandte Mathematik
+\textbf{623} (2008), 161--193.
+\href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{BD}
+N.~P.~Brown and M.~Dadarlat,
+\emph{Extensions of quasidiagonal $C^*$-algebras
+and $K$-theory},
+Advanced Studies in Pure Mathematics
+\textbf{38} (2004), 65--84.
+\href{https://arxiv.org/abs/math/0008182}{arXiv:math/0008182}.
+
+\bibitem{Circle}
+\emph{Finite radius, dimension one, and distinct
+Jiang--Su rays in a simple Cuntz semigroup},
+companion research paper, 5 November 2026.
+The symmetric circle construction is used
+only in Proposition~\ref{prop:nondirected}.
+
+\bibitem{GP}
+E.~Gardella and F.~Perera,
+\emph{The modern theory of Cuntz semigroups
+of $C^*$-algebras},
+EMS Surveys in Mathematical Sciences
+\textbf{13} (2026), 133--214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}.
+
+\bibitem{Lin}
+H.~Lin,
+\emph{Extensions by simple $C^*$-algebras:
+quasidiagonal extensions},
+Canadian Journal of Mathematics
+\textbf{57} (2005), 351--399.
+\href{https://doi.org/10.4153/CJM-2005-016-5}{doi:10.4153/CJM-2005-016-5}.
+
+\bibitem{Lower}
+\emph{Noncanonical soft unit values in simple
+cube AH algebras},
+companion research paper, 5 November 2026.
+The concrete packing-threshold examples
+are inputs to the applications in Section~5
+and Proposition~\ref{prop:lowercone};
+the root and multiplier theorems are
+proved independently here.
+
+\bibitem{RW}
+M.~R\o rdam and W.~Winter,
+\emph{The Jiang--Su algebra revisited},
+Journal f\"ur die reine und angewandte Mathematik
+\textbf{642} (2010), 129--155.
+\href{https://arxiv.org/abs/0801.2259}{arXiv:0801.2259}.
+
+\bibitem{TV}
+H.~Thiel and E.~Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Advances in Mathematics \textbf{394} (2022),
+108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}.
+Numbering follows
+\href{https://arxiv.org/abs/2101.04522v2}{arXiv:2101.04522v2}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

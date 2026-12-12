@@ -1,0 +1,783 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\gd}{\operatorname{gd}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\triv}{\theta}
+\newcommand{\Pn}[1]{P^{#1}(2)}
+\newcommand{\redKU}{\widetilde{KU}}
+\title{An actual rank-four Bott sum\\on a mixed Moore product}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+
+\begin{abstract}
+Let $g_n$ be the nonzero reduced complex $K$-class on
+the mod-two Moore space $P^n(2)$, for even $n$.
+We prove that $g_8+g_{12}$ on
+$P^8(2)\times P^{12}(2)$ has geometric dimension four.
+For any rank-three representatives of its two axial
+classes, their external sum has an actual rank-four
+trivial complement. The construction first gives an
+actual rank-four bundle of reduced class $b_6+g_{12}$
+on $S^6\times P^{12}(2)$, where $b_6$ is a Bott
+generator. Its obstruction is a Samelson product
+computed from a classical Toda bracket in $SU(3)$.
+A mapping-cone identity supplies a zero bracket value,
+and the entire indeterminacy is killed by inclusion
+in $SU(4)$. A separate actual coaction removes the
+possible stable cross term. The gamma obstruction
+gives the matching lower bound. Pullback along
+actual Adams maps extends the rank and complement
+formulas to the specified periodic seeds on
+$P^{8+8k}(2)\times P^{12+8\ell}(2)$.
+\end{abstract}
+
+
+
+\section{Statement and conventions}
+
+Write
+\[
+ \Pn n=S^{n-1}\cup_2e^n,\qquad
+ i_n:S^{n-1}\longrightarrow\Pn n,\qquad
+ q_n:\Pn n\longrightarrow S^n .
+\]
+For even $n$, choose a Bott generator $b_n$ on $S^n$
+and set $g_n=q_n^*b_n$. Thus
+\[
+ \redKU^0(\Pn n)=\Z/2\{g_n\},\qquad
+ \redKU^1(\Pn n)=0.
+\]
+Classes on factors are also used for their pullbacks
+to a product. For a reduced stable class $x$ on a
+finite connected CW complex, put
+\[
+ \gd(x)=\min\{r:[E]-r=x
+       \text{ for an actual complex rank-$r$ bundle }E\}.
+\]
+If $E$ is an actual rank-$r$ bundle, define its
+actual complement cost by
+\[
+ \kappa(E)=\min\{k:E\oplus F\cong\triv^{r+k}
+       \text{ for an actual rank-$k$ bundle }F\}.
+\]
+The qualifier \emph{actual} records an isomorphism of
+bundles, not only a stable equality.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There is an actual rank-four bundle on
+$S^6\times\Pn{12}$ of reduced class $b_6+g_{12}$.
+Consequently
+\[
+ \gd(g_8+g_{12})=4
+ \qquad\text{on }\Pn8\times\Pn{12}.
+\]
+If $E_8$ and $E_{12}$ are any rank-three representatives
+of $g_8$ and $g_{12}$, respectively, then
+\[
+ \kappa(E_8\boxplus E_{12})=4.
+\]
+In particular, the rank-six external sum embeds in
+$\triv^{10}$ and in no trivial bundle of smaller rank.
+\end{theorem}
+
+The notation $\boxplus$ denotes the external Whitney
+sum. The rank-three representatives in the statement
+exist by the direct constructions in
+Section~\ref{sec:seeds}.
+
+\begin{corollary}\hypertarget{cor:periodic}{}\label{cor:periodic}
+Let $k,\ell\ge0$. Pull back $E_8$ and $E_{12}$ along
+the actual periodic $KU$-unit maps
+\[
+ \Pn{8+8k}\longrightarrow\Pn8,\qquad
+ \Pn{12+8\ell}\longrightarrow\Pn{12}.
+\]
+For these pulled-back seeds, both the geometric
+dimension of the external sum of reduced classes
+and the actual complement cost of the external sum
+of bundles are four.
+\end{corollary}
+
+The periodic assertion concerns these specified
+pullbacks. Its proof pulls back an actual
+trivialization and uses no stable cancellation
+in the larger dimensions.
+
+\section{Seeds, Moore extensions and rank obstructions}
+\hypertarget{sec:seeds}{}\label{sec:seeds}
+
+We give the small seed constructions needed for
+a standalone proof. Write $U$ for the stable
+unitary group.
+
+\begin{lemma}\hypertarget{lem:seed}{}\label{lem:seed}
+The classes $g_{10}$ and $g_{12}$ have actual
+rank-three representatives. There are actual
+$KU$-unit maps
+\[
+ v:\Pn8\longrightarrow S^6,\qquad
+ a_n:\Pn{n+8}\longrightarrow\Pn n\quad(n\ge5).
+\]
+It follows that $g_8$ and $g_{18}$ have actual
+rank-three representatives.
+\end{lemma}
+
+\begin{proof}
+Put $F=U/U(3)$. Kono--Theriault
+\cite[Lemma 2.1, p.~361]{KT} compute
+\[
+ \pi_9F=\Z,\qquad \pi_{11}F=\Z.
+\]
+The groups $\pi_8SU(3)=\Z/12$,
+$\pi_{10}SU(3)=\Z/30$ and the finite preceding
+groups $\pi_9SU(3)$ and $\pi_{11}SU(3)$ show that
+the homomorphisms
+\[
+ \pi_9U\longrightarrow\pi_9F,\qquad
+ \pi_{11}U\longrightarrow\pi_{11}F
+\]
+have indices twelve and thirty, respectively.
+Here $\pi_9U=\pi_{11}U=\Z$, their homomorphisms
+from the finite preceding groups are zero,
+and the even stable unitary groups are zero.
+The required low unitary groups are recorded in
+\cite[Lemma 5.1, p.~548]{Theriault};
+in particular $\pi_{11}SU(3)=\Z/4$.
+
+If $\epsilon_{2d-1}$ is a stable unitary generator,
+the stable clutching map
+\[
+ \epsilon_{2d-1}q_{2d-1}:\Pn{2d-1}\longrightarrow U
+\]
+has image zero in $F$ for $d=5,6$.
+Indeed, its image is an even multiple of a sphere
+map, and precomposition by a Moore top quotient
+kills doubles. The fibration $U(3)\to U\to F$
+therefore supplies actual lifts to $U(3)$.
+Their adjoints give the rank-three representatives
+of $g_{10}$ and $g_{12}$. Since these Moore spaces
+are simply connected, the clutching maps may be
+taken in $SU(3)$.
+
+For the map $v$, extend the Hopf element
+$\eta_4:S^5\to S^4$ over $\Pn6$ and suspend twice.
+The result is an actual suspension
+\[
+ v=\bar\eta_6:\Pn8\longrightarrow S^6.
+\]
+Adams's Moore-coextension formula
+\cite[Proposition 12.3]{Adams} identifies its
+complex $K$-degree modulo two with
+$\pm2e_{\C}(\eta)=1$. Thus $v^*b_6=g_8$.
+A rank-three Bott bundle on $S^6$ pulls back to
+the required rank-three $g_8$ seed.
+
+Oka constructs an actual map
+\[
+ A:\Pn{13}\longrightarrow\Pn5
+\]
+\cite[p.~95]{Oka}, whose bottom-to-top composite
+has stable class $120\sigma$ in
+$\pi_7^S=\Z/240$. Its complex $e$-invariant is
+$1/2$ modulo $\Z$. Applying the same Adams formula
+to $q_6\Sigma A:\Pn{14}\to S^6$ gives complex
+$K$-degree one modulo two. Since
+$q_6^*:\redKU^0(S^6)\to\redKU^0(\Pn6)$ is onto,
+$\Sigma A$ is a $KU$ unit. Suspension and Bott
+periodicity give the same assertion for
+\[
+ a_n=\Sigma^{n-5}A:\Pn{n+8}\longrightarrow\Pn n
+ \quad(n\ge5).
+\]
+In particular $a_{10}:\Pn{18}\to\Pn{10}$
+pulls the rank-three $g_{10}$ seed back to one
+for $g_{18}$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:eta}{}\label{lem:eta}
+There are compatible actual suspension maps
+$\bar\eta_r:\Pn{r+2}\to S^r$, for $r\ge5$, such that
+\[
+ \bar\eta_ri_{r+2}=\eta_r,\qquad
+ 2\bar\eta_r=\eta_r\eta_{r+1}q_{r+2},\qquad
+ 4\bar\eta_r=0.
+\]
+Precomposition by $\bar\eta_r$ preserves addition
+of homotopy classes out of $S^r$.
+\end{lemma}
+
+\begin{proof}
+Choose the extension of $\eta_4$ used above and
+suspend compatibly. Mukai's Moore-space identity
+\cite[Lemma 1.1(ii), p.~271]{Mukai} is
+\[
+ 2\id_{\Pn{r+2}}=i_{r+2}\eta_{r+1}q_{r+2}.
+\]
+Postcomposition by $\bar\eta_r$ gives the middle
+identity, and its right side has order at most two.
+The maps $\bar\eta_r$ are suspensions, hence
+co-H maps. Consequently their precomposition
+homomorphisms preserve the standard addition.
+This last fact justifies later uses of
+$(4\iota_r)\bar\eta_r=4\bar\eta_r$.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:gamma}{}\label{lem:gamma}
+For even $n\ge4$,
+\[
+ \gamma_t(g_n)=1+g_n(t+t^2).
+\]
+For distinct Moore factors $g_n g_m\ne0$.
+Consequently $\gd(g_n+g_m)\ge4$.
+\end{lemma}
+
+\begin{proof}
+This is the mod-two specialization of the
+classical Moore-space gamma calculation; see
+\cite[Proposition 2.3.1]{Matthey}. Here is a
+direct derivation. Write $n=2d$. On the sphere,
+$b_n^2=0$ and $\psi^j(b_n)=j^d b_n$. Newton
+identities in the torsion-free sphere group give
+\[
+ \lambda^j(b_n)=(-1)^{j-1}j^{d-1}b_n.
+\]
+Pull back to $g_n$. Since $d\ge2$, the coefficient
+is odd precisely for odd $j$. Modulo two, with
+$u=t/(1+t)$, this gives
+\[
+ \gamma_t(g_n)=\lambda_u(g_n)
+ =1+g_n\frac{u}{1+u^2}
+ =1+g_n(t+t^2).
+\]
+The $KU$ K\"unneth injection sends the nonzero tensor
+in $\Z/2\otimes\Z/2$ to $g_ng_m$, so this cross
+class is nonzero; see \cite{Bodigheimer}.
+Multiplicativity gives
+$\gamma_4(g_n+g_m)=g_ng_m\ne0$.
+If $[E]-r=x$ for an actual rank-$r$ bundle,
+\[
+ \gamma_t(x)=(1-t)^r
+             \lambda_{t/(1-t)}(E)
+\]
+is a polynomial of degree at most $r$. This proves
+the lower bound.
+\end{proof}
+
+\section{A Toda representative of the twelve-dimensional seed}
+\hypertarget{sec:toda}{}\label{sec:toda}
+
+Let $G=SU(3)$, and let
+\[
+ \epsilon=[2\iota_5]\in\pi_5G=\Z.
+\]
+This classical notation means that the projection
+$G\to S^5$ sends $\epsilon$ to $2\iota_5$.
+The class $\epsilon$ itself is a generator, and
+its stabilization is a unitary Bott generator.
+Set $s=\langle\epsilon,\epsilon\rangle\in\pi_{10}G$.
+
+Unless stated otherwise, the homotopy groups in
+this section and the next are localized at two.
+The classical inputs we need are
+\begin{equation}\hypertarget{eq:primary}{}\label{eq:primary}
+ \{\epsilon,4\nu_5,\eta_8\}=\{u_{10}\},\qquad
+ \pi_{10}G_{(2)}=\Z/2\{u_{10}\},\qquad
+ s=u_{10},\qquad s\nu_{10}=0.
+\end{equation}
+The bracket is computed by \=Oshima--\=Oshima
+\cite[Lemma 7.1 and Proposition 7.5]{OO};
+their Lemma 8.1 identifies $s$ as a generator of
+the integral $\Z/30$ group.
+The last composition is Oguchi's
+relation (3.4)(2), printed p.~82 \cite{Oguchi}.
+\footnote{The statement of \cite[Proposition 7.5]{OO}
+prints the first entry as $[2\iota_5]\eta_5$,
+which is dimensionally incompatible with the
+next entry $4\nu_5$. Its Lemma 7.1 states the
+dimensionally correct bracket in
+\eqref{eq:primary}; the proof of Proposition 7.5
+computes that bracket, and the proof of
+Proposition 8.2, p.~71, explicitly uses the same
+correct formula. We use this source-internal
+identification, not the malformed printed entry.}
+
+\begin{lemma}\hypertarget{lem:local}{}\label{lem:local}
+For $G=SU(3),SU(4)$ and the suspended Moore
+spaces used here, localization induces an isomorphism
+\[
+ [\Pn n,G]\ \longrightarrow\ [\Pn n,G_{(2)}].
+\]
+In particular, a two-local map is represented by
+an actual integral map, and two-local nullity of
+such a map implies integral nullity.
+\end{lemma}
+
+\begin{proof}
+The Moore cofiber sequence gives a short exact
+sequence of groups
+\[
+ 0\longrightarrow
+ \operatorname{coker}(2:\pi_nG\to\pi_nG)
+ \longrightarrow[\Pn n,G]
+ \longrightarrow
+ \ker(2:\pi_{n-1}G\to\pi_{n-1}G)
+ \longrightarrow0.
+\]
+The analogous sequence holds for $G_{(2)}$.
+Localization induces isomorphisms on both
+outside terms, so also on the middle term.
+The suspended sources and group targets give
+the group structures and exactness used here.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:unit}{}\label{prop:unit}
+There is an actual map $u:\Pn{11}\to SU(3)$
+whose stable adjoint is $g_{12}$ and whose
+two-local class belongs to
+\[
+ \{\epsilon,4\nu_5,\bar\eta_8\}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first adjacent product is zero by
+\eqref{eq:primary}. The other is
+\[
+ (4\nu_5)\bar\eta_8
+ =\nu_5(4\iota_8)\bar\eta_8
+ =\nu_5(4\bar\eta_8)=0,
+\]
+where Lemma~\ref{lem:eta} justifies actual
+additivity. Choose $u$ in the indicated bracket,
+initially two-locally. Restriction to the bottom
+cell $S^{10}\subset\Pn{11}$ and Toda naturality give
+\[
+ u i_{11}\in
+ \{\epsilon,4\nu_5,\eta_8\}=\{u_{10}\}.
+\]
+
+To identify its $K$-class without another
+$e$-invariant calculation, let $u_0:\Pn{11}\to SU(3)$
+be the rank-three seed supplied by
+Lemma~\ref{lem:seed}. Its bottom restriction
+cannot be zero. Otherwise $u_0$ factors through
+$q_{11}:\Pn{11}\to S^{11}$, but
+$\pi_{11}SU(3)=\Z/4$ maps trivially to
+$\pi_{11}U=\Z$, contradicting its nonzero
+stable class. Its two-local bottom restriction
+is therefore $u_{10}$.
+
+Two extensions with this same bottom restriction
+differ by the cofiber action of
+$\pi_{11}SU(3)_{(2)}$. This group again has zero
+stable image. Hence the stable classes of
+$u$ and $u_0$ agree, so the adjoint of $u$
+represents $g_{12}$.
+Finally Lemma~\ref{lem:local} supplies an integral
+representative with this two-local homotopy class.
+\end{proof}
+
+\section{The zero Toda value and its full indeterminacy}
+\hypertarget{sec:obstruction}{}\label{sec:obstruction}
+
+We first record the mapping-cone identity needed
+to choose a zero value. It is useful to distinguish
+that choice from the later proof that every
+relevant value dies after inclusion in $SU(4)$.
+
+\begin{lemma}\hypertarget{lem:zero}{}\label{lem:zero}
+Suppose
+\[
+ Y\xleftarrow{a}X_1\xleftarrow{b}X_2
+  \xleftarrow{c}X_3\xleftarrow{d}X_4
+\]
+are based maps with $ab\simeq0$ and $cd\simeq0$.
+Then the ordinary threefold Toda bracket satisfies
+\[
+ 0\in\{a,bc,d\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose nullhomotopies $H:ab\simeq0$ and
+$K:cd\simeq0$. Use $H\circ Cc$ for the
+nullhomotopy of $abc$ and $bK$ for that of $bcd$.
+With the extension and coextension notation of
+\cite[Section 2]{OO}, Lemma 2.2(4) there gives
+\[
+ [a,H\circ Cc,bc]\,(bc,bK,d)
+       =[a,H,b]\,(b,bK,cd).
+\]
+Lemma 2.2(2) of the same source gives
+\[
+ (b,bK,cd)
+       =(b\cup1_{CX_2})(1_{X_2},K,cd).
+\]
+The last coextension factors through the mapping
+cone of $1_{X_2}$, which is contractible.
+The displayed Toda representative is therefore
+zero. This argument uses compatible actual
+nullhomotopies and does not require a scalar
+interchange formula for arbitrary Toda brackets.
+\end{proof}
+
+Let $j:SU(3)\to SU(4)$ be the standard inclusion.
+For the standard projection $p:SU(4)\to S^7$,
+the required two-primary group and projection
+calculation is
+\begin{align}
+ \pi_{14}SU(4)_{(2)}
+   &=\Z/16\{v\}\oplus\Z/2\{z\},\hypertarget{eq:table}{}\label{eq:table}\\
+ v&=[\eta_5\epsilon_6\oplus\sigma'],
+       &z&=[\nu_5^2]\nu_{11},\notag\\
+ p_*v&=\sigma',\qquad |\sigma'|=8,
+       &p_*z&=0.\hypertarget{eq:projection}{}\label{eq:projection}
+\end{align}
+These classical Mimura--Toda generators are
+reproduced in Cutler--Theriault
+\cite[Table (9), p.~10]{CT}. Their Section 5,
+p.~8, defines the notation $[\alpha\oplus\beta]$.
+The compatibility of its second coordinate
+with the standard projection to $S^7$ is also
+explicit in Oguchi's diagram (4.3), p.~85
+\cite{Oguchi}. His Lemma (4.4)(3), pp.~85--86,
+independently constructs a generator over
+$\sigma'$ and gives the compatible relation
+$8v=\pm i\mu'$.
+
+\begin{proposition}\hypertarget{prop:samelson}{}\label{prop:samelson}
+For the actual map $u$ of
+Proposition~\ref{prop:unit},
+\[
+ \langle j\epsilon,ju\rangle=0
+ \quad\text{in }[\Pn{16},SU(4)].
+\]
+\end{proposition}
+
+\begin{proof}
+We first work two-locally. Smash the Toda
+construction of $u$ with $S^5$, and postcompose by
+\[
+ S^5\wedge SU(3)
+ \xrightarrow{\epsilon\wedge1}SU(3)\wedge SU(3)
+ \xrightarrow{\mathrm{comm}}SU(3).
+\]
+Suspension naturality and postcomposition of
+the actual nullhomotopies show, up to an
+irrelevant overall sign, that
+\[
+ h:=\langle\epsilon,u\rangle
+ \in H:=\{s,4\nu_{10},\bar\eta_{13}\}
+       \subset[\Pn{16},SU(3)_{(2)}].
+\]
+The dimensions are
+$\nu_{10}:S^{13}\to S^{10}$ and
+$\bar\eta_{13}:\Pn{15}\to S^{13}$.
+Lemma~\ref{lem:zero}, applied with
+\[
+ a=s,\qquad b=\nu_{10},\qquad
+ c=4\iota_{13},\qquad d=\bar\eta_{13},
+\]
+gives $0\in H$, because $s\nu_{10}=0$
+and $4\bar\eta_{13}=0$.
+
+The full indeterminacy of $H$ is
+\begin{equation}\hypertarget{eq:indet}{}\label{eq:indet}
+ \pi_{14}SU(3)_{(2)}\circ\bar\eta_{14}
+       +s\circ[\Pn{16},S^{10}]_{(2)}.
+\end{equation}
+The second summand is zero. Indeed, maps from
+the sixteen-dimensional Moore space to $S^{10}$
+are in the injective stable range. Stable stems
+five and six and the Moore sequence give
+\[
+ [\Pn{16},S^{10}]
+   =\Z/2\{\nu_{10}\nu_{13}q_{16}\}.
+\]
+The composition with $s$ vanishes by
+\eqref{eq:primary}.
+
+For the first summand, the fibration
+$SU(3)\to SU(4)\xrightarrow{p}S^7$ and
+\eqref{eq:table}--\eqref{eq:projection} give
+\[
+ j_*\pi_{14}SU(3)_{(2)}
+     =\ker p_*=\langle8v,z\rangle.
+\]
+Both generators annihilate $\bar\eta_{14}$.
+Since that map is a suspension of order dividing
+four,
+\[
+ (8v)\bar\eta_{14}
+       =v(8\bar\eta_{14})=0.
+\]
+The other generator satisfies
+\[
+ z\bar\eta_{14}
+       =[\nu_5^2](\nu_{11}\bar\eta_{14})=0,
+\]
+because $[\Pn{16},S^{11}]=0$. This last calculation
+is again in the injective stable range and uses
+the vanishing of stable stems four and five.
+These sphere stems and compositions have their
+usual Toda meaning \cite{Toda}.
+
+Thus $j$ kills all of \eqref{eq:indet}.
+As $0\in H$, it follows that $j_*(H)=\{0\}$,
+and in particular $\langle j\epsilon,ju\rangle$
+is two-locally null. Lemma~\ref{lem:local}, now
+for $\Pn{16}$ and $SU(4)$, makes this an actual
+integral nullhomotopy.
+\end{proof}
+
+\section{Actual product extension and correction of the cross class}
+\hypertarget{sec:extension}{}\label{sec:extension}
+
+We now pass from the homotopy calculation to
+an actual bundle and keep track of the possible
+cross error.
+
+\begin{proposition}\hypertarget{prop:bundle}{}\label{prop:bundle}
+There is an actual rank-four bundle on
+$S^6\times\Pn{12}$ with reduced $K$-class
+exactly $b_6+g_{12}$.
+\end{proposition}
+
+\begin{proof}
+Adjoint $j\epsilon$ and $ju$ to maps
+$S^6\to BSU(4)$ and $\Pn{12}\to BSU(4)$.
+Their axial reduced classes are $b_6$ and
+$g_{12}$. Since both spaces are suspensions,
+the product is the homotopy cofiber of their
+generalized Whitehead attaching map. The
+obstruction to extending the wedge map is
+the adjoint of the Samelson product in
+Proposition~\ref{prop:samelson}.
+The product cofiber theorem of Arkowitz
+\cite[Theorems 4.3, 4.6 and 5.1]{Arkowitz}
+therefore gives an actual map
+\[
+ f:S^6\times\Pn{12}\longrightarrow BSU(4).
+\]
+
+The stable class of its rank-four bundle is
+\[
+ [F]-4=b_6+g_{12}+e\,b_6g_{12},
+       \qquad e\in\{0,1\}.
+\]
+There are no other cross summands: the smash
+quotient is $S^6\wedge\Pn{12}=\Pn{18}$, whose
+reduced $KU^0$ is $\Z/2$ and whose generator
+maps to $b_6g_{12}$. Equivalently this follows
+from the $KU$ K\"unneth sequence.
+
+By Lemma~\ref{lem:seed}, $g_{18}$ has a rank-three
+representative. Its determinant is trivial
+since $H^2(\Pn{18};\Z)=0$. After adding a
+trivial line it is therefore classified by an
+actual map
+\[
+ c:\Pn{18}\longrightarrow BSU(4).
+\]
+The mapping-cone coaction of the product
+cofibration changes $f$ by this map on its
+smash quotient, fixes both axes, and remains
+an actual map into $BSU(4)$. After stabilization,
+the change adds $b_6g_{12}$ to the reduced
+class. If $e=1$, apply this coaction once.
+The new rank-four bundle has reduced class
+exactly $b_6+g_{12}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Pull back the bundle in
+Proposition~\ref{prop:bundle} along
+\[
+ v\times1:\Pn8\times\Pn{12}
+           \longrightarrow S^6\times\Pn{12}.
+\]
+Its reduced class is $g_8+g_{12}$, so its
+rank four gives the upper bound.
+Lemma~\ref{lem:gamma} gives the lower bound.
+
+Set $E=E_8\boxplus E_{12}$, which has rank six,
+and let $F$ be the constructed rank-four bundle
+on the Moore product. Since the two axial
+classes have order two,
+\[
+ [E]+[F]=10
+      \quad\text{in }KU^0(\Pn8\times\Pn{12}).
+\]
+The base has dimension twenty. A stably trivial
+complex rank-ten bundle on such a finite CW
+complex is actually trivial: the homotopy
+fiber $U/U(10)$ of $BU(10)\to BU$ is
+twenty-connected, so a stably null classifying
+map from a twenty-dimensional complex is null.
+Thus $E\oplus F\cong\triv^{10}$.
+
+Every actual complement represents the
+negative reduced class. Here that is the
+same class $g_8+g_{12}$, so the gamma lower
+bound applies to its rank as well.
+Consequently $\kappa(E)=4$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:periodic}]
+Compose the maps $a_n$ of
+Lemma~\ref{lem:seed} to obtain the specified
+maps down to $\Pn8$ and $\Pn{12}$.
+Pull back both the rank-four bundle and the
+actual trivialization $E\oplus F\cong\triv^{10}$.
+This proves the two upper bounds.
+The maps are $KU$ units on each factor, so
+the external product of the two reduced
+generators remains nonzero. The gamma lower
+bound of Lemma~\ref{lem:gamma} therefore
+remains four. No cancellation theorem is
+being applied on these higher-dimensional
+products.
+\end{proof}
+
+\section{Scope and attribution}
+
+The Toda bracket, low unitary homotopy groups,
+Moore extensions and their orders, Adams maps,
+gamma operations and product extension
+criterion are classical. The argument combines
+these ingredients to construct an actual
+rank-four mixed product, kills the whole
+Toda indeterminacy in $SU(4)$, corrects its
+stable cross term inside $BSU(4)$, and retains
+an actual trivial complement.
+
+A bounded literature review of geometric
+dimension, positive cones in $K$-theory,
+Moore-space bundles, and unstable unitary
+homotopy did not locate the exact product
+formula proved here. This does not establish
+bibliographic priority. In particular, the
+classical ingredients are credited to their
+sources, and no claim of a new isolated
+homotopy-group calculation is intended.
+
+The result supplies exact finite-rank data
+for comparison problems. It does not by
+itself compute a Cuntz semigroup over a
+space with varying supports: such a
+calculation also requires the gluing and
+order of the corresponding Hilbert modules.
+Likewise the present theorem does not
+determine the rank-four question for
+$\Pn{12}\times\Pn{12}$.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Adams}
+J.~F. Adams,
+\emph{On the groups $J(X)$. IV},
+Topology \textbf{5} (1966), 21--71.
+\href{https://doi.org/10.1016/0040-9383(66)90004-8}{doi:10.1016/0040-9383(66)90004-8}.
+
+\bibitem{Arkowitz}
+M. Arkowitz,
+\emph{The generalized Whitehead product},
+Pacific J. Math. \textbf{12} (1962), 7--23.
+\href{https://msp.org/pjm/1962/12-1/pjm-v12-n1-p02-p.pdf}{Publisher's PDF}.
+
+\bibitem{Bodigheimer}
+C.-F. B\"odigheimer,
+\emph{Splitting the K\"unneth sequence in $K$-theory},
+Math. Ann. \textbf{242} (1979), 159--171.
+\href{https://www.math.uni-bonn.de/people/cfb/PUBLICATIONS/splitting-the-kuenneth-sequence-in-K-theory.pdf}{Author-hosted scan}.
+
+\bibitem{CT}
+T. Cutler and S. Theriault,
+\emph{The homotopy types of $SU(4)$-gauge groups},
+\href{https://arxiv.org/abs/1909.04643v1}{arXiv:1909.04643v1} (2019).
+The generator table used here is Table (9), p.~10,
+in this version.
+
+\bibitem{KT}
+A. Kono and S. Theriault,
+\emph{The order of the commutator on $SU(3)$ and an application to gauge groups},
+Bull. Belg. Math. Soc. Simon Stevin \textbf{20} (2013), 359--370.
+\href{https://doi.org/10.36045/bbms/1369316550}{doi:10.36045/bbms/1369316550}.
+
+\bibitem{Matthey}
+M. Matthey,
+\emph{$K$-theories, $C^*$-algebras and assembly maps},
+doctoral thesis, Universit\'e de Neuch\^atel, 2000.
+\href{https://libra.unine.ch/bitstreams/ab9fdca9-bd00-42b1-83bc-a26c52abc249/download}{Institutional repository}.
+
+\bibitem{Mukai}
+J. Mukai,
+\emph{Note on existence of the unstable Adams map},
+Kyushu J. Math. \textbf{49} (1995), 271--279.
+\href{https://doi.org/10.2206/kyushujm.49.271}{doi:10.2206/kyushujm.49.271}.
+
+\bibitem{Oguchi}
+K. \^Oguchi,
+\emph{Generators of 2-primary components of homotopy groups of
+spheres, unitary groups and symplectic groups},
+J. Fac. Sci. Univ. Tokyo Sect. I \textbf{11} (1964), 65--111.
+\href{https://doi.org/10.15083/00039896}{doi:10.15083/00039896}.
+
+\bibitem{Oka}
+S. Oka,
+\emph{Existence of the unstable Adams map},
+Mem. Fac. Sci. Kyushu Univ. Ser. A \textbf{42} (1988), 95--108.
+\href{https://doi.org/10.2206/kyushumfs.42.95}{doi:10.2206/kyushumfs.42.95}.
+
+\bibitem{OO}
+H. \=Oshima and K. \=Oshima,
+\emph{Quasi tertiary compositions and a Toda bracket in
+homotopy groups of $SU(3)$},
+Math. J. Okayama Univ. \textbf{57} (2015), 13--78.
+\href{https://www.math.okayama-u.ac.jp/mjou/mjou57/_02_oshima.pdf}{Author-hosted PDF}.
+
+\bibitem{Theriault}
+S. Theriault,
+\emph{The homotopy types of $SU(3)$-gauge groups over simply connected $4$-manifolds},
+Publ. RIMS \textbf{48} (2012), 543--563.
+\href{https://doi.org/10.2977/PRIMS/80}{doi:10.2977/PRIMS/80}.
+
+\bibitem{Toda}
+H. Toda,
+\emph{Composition Methods in Homotopy Groups of Spheres},
+Annals of Mathematics Studies, vol.~49,
+Princeton University Press, 1962.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}

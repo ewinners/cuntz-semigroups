@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parskip}{0.18em}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cu}{Cu}
+\DeclareMathOperator{\Lsc}{Lsc}
+\DeclareMathOperator{\LAff}{LAff}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\id}{id}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal Z}
+\newcommand{\Nbar}{\overline{\mathbb N}}
+\newcommand{\Rbar}{[0,\infty]}
+\title{A scalar-rank retract for diagonal AH algebras:\\
+an exact model and a split Jiang--Su stabilization map}
+\author{}
+\date{December 2026}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{DejaVu Sans Mono}
+\setmathfont{Latin Modern Math}
+\hypersetup{pdfauthor={}}
+\begin{document}
+\sloppy
+
+\maketitle
+\begin{abstract}
+For a simple unital diagonal AH limit with connected compact metrizable
+base spaces, growing matrix sizes, and stable rank one, we construct a
+canonical unit-preserving retract of its Cuntz semigroup. The retract
+retains all scalar fibre-rank data. It is almost unperforated and almost
+divisible and has the explicit model
+\[
+ G_+\sqcup\LAff(T(A))_{++},\qquad G=\bigcup_i r_i^{-1}\Z.
+\]
+Its compact elements are $G_+$ and its nonzero soft elements are the
+strictly positive lower semicontinuous affine functions on the trace
+simplex, with the standard mixed order. Its covering dimension is zero
+in the monotracial case and one otherwise. In particular it equals one
+for the usual nontrivial independent coordinate systems with a positive
+surviving coordinate proportion.
+For cube-based systems the retract identifies with
+$\Cu(A\otimes\J)$, and its inclusion splits the actual Cu-morphism
+induced by $a\mapsto a\otimes1$. The finite-stage scalar section is
+an established result of Thiel and Vilalta. The deductions here concern
+its naturality, its ambient inductive-limit retract, and the exact limit
+model. This computes the scalar-rank retract, not the full Cuntz
+semigroup of a non-$\J$-stable Toms or Villadsen algebra.
+\end{abstract}
+
+
+
+\section{Scope, hypotheses, and the main theorem}
+
+Gardella and Perera ask for computations of the Cuntz semigroups of
+non-$\J$-stable Toms and first-type Villadsen algebras, and suggest
+their covering dimensions as concrete intermediate targets
+\cite[Problems~16.1--16.2]{GP}. A difficulty is that scalar fibre ranks
+need not determine Cuntz comparison: vector bundles on closed or open
+subspaces can obstruct comparison even when ranks agree. The purpose
+of this paper is to identify precisely the part of the semigroup that
+the scalar rank data do determine.
+
+Cano and Toms have recently constructed a soft rank subsemigroup
+isomorphic to $\{0\}\sqcup\LAff(T(A))_{++}$ for a class of
+first-type Villadsen systems \cite[Theorem~1]{CT}. They also record
+the two-open-set sorting identity and its use for diagonal positives
+\cite[Lemmas~2.19--2.21]{CT}. These are related prior results.
+Here the rank data are organized as a retract in the ambient Cu
+category, including the scalar compact part and the canonical
+stabilization morphism.
+
+We fix an inductive system
+\begin{equation}\hypertarget{eq:system}{}\label{eq:system}
+ A=\varinjlim(A_i,\phi_i),\qquad A_i=M_{r_i}(C(X_i)),
+\end{equation}
+where each $X_i$ is nonempty, connected, compact, and metrizable.
+Each connecting map is injective, unital, and diagonal, with a finite
+list of continuous eigenvalue maps
+$\lambda_{i,v}:X_{i+1}\to X_i$, $1\leq v\leq m_i$. Thus
+\[
+ \phi_i(a)=\operatorname{diag}
+ (a\circ\lambda_{i,1},\ldots,a\circ\lambda_{i,m_i}),
+ \qquad r_{i+1}=m_i r_i.
+\]
+Unitary conjugates of such maps give the same Cu data, so the conclusions
+also apply when the displayed formula holds up to a continuous unitary
+conjugation. We assume throughout that $A$ is simple and infinite
+dimensional, that $\sr(A)=1$, and that $r_i\to\infty$. Separability
+and nuclearity follow from \eqref{eq:system}.
+The inverse limit of the nonempty compact stage trace spaces is
+nonempty. Simplicity makes every resulting tracial state faithful,
+and its matrix amplifications are faithful. Thus $A$ is stably finite.
+
+Put $L_i=\Lsc(X_i,\Nbar)$, with pointwise order and addition, and
+define the Cu-morphism
+\begin{equation}\hypertarget{eq:rank-system}{}\label{eq:rank-system}
+ \alpha_i:L_i\longrightarrow L_{i+1},\qquad
+ \alpha_i(f)=\sum_{v=1}^{m_i}f\circ\lambda_{i,v}.
+\end{equation}
+The compact element representing the unit at stage $i$ is the constant
+function $r_i$. Let
+\[
+ R=\varinjlim(L_i,\alpha_i),\qquad
+ S=\Cu(A),\qquad G=\bigcup_i r_i^{-1}\Z.
+\]
+Here and below an inductive limit of semigroups is taken in the
+category $\mathbf{Cu}$, so the way-below relation is part of the
+structure. Since $r_i$ divides $r_{i+1}$ and tends to infinity,
+$G$ is a dense subgroup of $\R$.
+
+\begin{theorem}\hypertarget{thm:main}{}\label{thm:main}
+There are natural unit-preserving Cu-morphisms
+\[
+ R\xrightarrow{\ \sigma\ }S\xrightarrow{\ \rho\ }R,
+ \qquad \rho\sigma=\id_R.
+\]
+The semigroup $R$ is simple, unperforated, almost divisible, and
+weakly cancellative, and satisfies the axioms \textup{(O5)} and
+\textup{(O6)}. It has the following explicit ordered-monoid model:
+\begin{equation}\hypertarget{eq:model}{}\label{eq:model}
+ R\cong G_+\sqcup\LAff(T(A))_{++}.
+\end{equation}
+There is one zero, in $G_+$. Elements of $G_+$ are compact.
+Every element in the other part is soft. Addition is addition of
+numbers or functions, with a soft result whenever a summand is soft.
+Within each part the order is the usual order. For $q\in G_+$ and
+$f\in\LAff(T(A))_{++}$ the mixed order is
+\begin{equation}\hypertarget{eq:mixed}{}\label{eq:mixed}
+ f\leq q\ \Longleftrightarrow\ f(\tau)\leq q\quad(\tau\in T(A)),
+ \qquad
+ q\leq f\ \Longleftrightarrow\ q<f(\tau)\quad(\tau\in T(A)).
+\end{equation}
+The unit is the compact element $1\in G_+$.
+Moreover, in the sense of Thiel and Vilalta,
+\[
+ \dim R=
+ \begin{cases}
+ 0,&\text{if $A$ has a unique tracial state},\\
+ 1,&\text{if $A$ has more than one tracial state}.
+ \end{cases}
+\]
+\end{theorem}
+
+The notation $\LAff(T(A))_{++}$ means the extended-real-valued
+lower semicontinuous affine functions that are strictly positive
+at every trace; infinity is permitted. Formula \eqref{eq:model}
+is an isomorphism of Cu-semigroups, not just an identification of
+their numerical invariants. In particular, it identifies increasing
+suprema and compact containment with the corresponding structures
+of this standard compact-plus-soft model.
+
+\begin{theorem}\hypertarget{thm:dimension-and-splitting}{}\label{thm:dimension-and-splitting}
+If every projection over every $X_i$ is stably
+trivial, as happens when the $X_i$ are cubes, then the canonical
+inclusion $\eta:A\to A\otimes\J$ induces a split surjection
+\[
+ \Cu(\eta):\Cu(A)\longrightarrow\Cu(A\otimes\J).
+\]
+Its unit-preserving Cu section has image $\sigma(R)$, and
+$\Cu(A\otimes\J)$ has the model \eqref{eq:model}.
+\end{theorem}
+
+For the splitting assertion, stable triviality suffices because
+$A$ has stable rank one and its compact semigroup is then identified
+with $G_+$; the proof below is written explicitly for cubes to avoid
+any auxiliary bundle-cancellation hypothesis at finite stages.
+The same proof applies whenever $V(A)=G_+$ under the scalar-rank
+identification.
+
+\section{The scalar section at a homogeneous stage}
+
+For a compact metrizable space $X$, the ordinary fibre-rank map is
+\[
+ \rho_X:\Cu(C(X))\longrightarrow\Lsc(X,\Nbar),
+ \qquad \rho_X([a])(x)=\rank a(x).
+\]
+Thiel and Vilalta construct a Cu section of this map in
+\cite[Corollary~4.8]{TV}. The comparison of the corresponding
+trivial positive elements is also treated in
+\cite[Proposition~3.6]{Toms-stability}. We recall a concrete
+description because it makes naturality transparent.
+
+For $f\in\Lsc(X,\Nbar)$ let
+\[
+ U_n(f)=\{x\in X:f(x)\geq n\},\qquad
+ E_f=\bigoplus_{n\geq1} C_0(U_n(f)).
+\]
+Each open subset is a cozero set because $X$ is compact metrizable,
+and $E_f$ is a countably generated Hilbert $C(X)$-module. Define
+\begin{equation}\hypertarget{eq:section}{}\label{eq:section}
+ \sigma_X(f)=[E_f]\in\Cu(C(X)).
+\end{equation}
+For example, choosing a positive cozero function $a_n$ for $U_n(f)$,
+the diagonal positive element $\operatorname{diag}(2^{-n}a_n)$
+represents this class. Its fibre rank is $f$.
+
+\begin{lemma}\hypertarget{lem:sorting}{}\label{lem:sorting}
+For open subsets $U,V$ of a compact metrizable space,
+\[
+ C_0(U)\oplus C_0(V)
+ \cong C_0(U\cup V)\oplus C_0(U\cap V)
+\]
+as Hilbert $C(X)$-modules.
+\end{lemma}
+
+\begin{proof}
+Choose cozero functions $a,b\geq0$ for $U,V$. On $U\cup V$ put
+$u=\sqrt{a}/\sqrt{a+b}$ and $v=\sqrt{b}/\sqrt{a+b}$.
+The map from the right side to the left is
+\[
+ (s,t)\longmapsto(us-vt,vs+ut),
+\]
+where $t$ is extended by zero off $U\cap V$. Its inverse is
+\[
+ (\alpha,\beta)\longmapsto
+ (u\alpha+v\beta,-v\alpha+u\beta).
+\]
+At a point of $\partial U\cap V$, the function $u$ tends to zero
+and $\alpha$ vanishes, so the second inverse component vanishes
+there. The other boundary is symmetric. At the boundary of the
+union both input functions vanish. Thus the formulas define
+continuous module maps with the required boundary behavior.
+Fibrewise they are unitary on the active summands.
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:finite-stage}{}\label{prop:finite-stage}
+Both $\rho_X$ and $\sigma_X$ are Cu-morphisms, and
+$\rho_X\sigma_X=\id$.
+\end{proposition}
+
+\begin{proof}
+The rank identity is immediate. For completeness, finite repeated
+applications of Lemma~\ref{lem:sorting} sort a finite family of
+open supports into the nested level sets of its counting function.
+This proves additivity of \eqref{eq:section} for bounded rank
+functions. General additivity follows by truncation and increasing
+suprema. If $f\leq g$, each $C_0(U_n(f))$ is a submodule of
+$C_0(U_n(g))$, proving order preservation.
+
+If $f_k\uparrow f$, then $U_n(f)=\bigcup_kU_n(f_k)$. The union of
+the corresponding $C_0$ spaces is dense in $C_0(U_n(f))$.
+Equivalently, finitely many compactly contained support levels of
+a cutoff lie in the support levels of one $f_k$. This proves
+preservation of increasing suprema.
+
+The relation $f\ll g$ for these integer-valued functions means that
+$f$ is bounded and
+$\overline{U_n(f)}\subset U_n(g)$ at all its nonempty levels.
+Choose $\eta_n\in C_0(U_n(g))$ that equals one on
+$\overline{U_n(f)}$. The diagonal compact endomorphism with these
+finitely many entries acts identically on the embedded $E_f$.
+Consequently $[E_f]\ll[E_g]$.
+
+The rank map preserves order and addition, and it preserves
+increasing suprema because point evaluation is a Cu-morphism.
+Suppose $[a]\ll[b]$. There is $\varepsilon>0$ with
+$[a]\leq[(b-\varepsilon)_+]$. This cutoff has a uniformly bounded
+finite rank. Continuity of each ordered eigenvalue function gives
+\[
+ \overline{\{x:\rank((b(x)-\varepsilon)_+)\geq n\}}
+ \subset\{x:\rank b(x)\geq n\}.
+\]
+The asserted boundedness follows, for a compact-operator-valued
+continuous function on compact $X$, by uniform finite-rank
+approximation. Thus
+$\rho_X([(b-\varepsilon)_+])\ll\rho_X([b])$, and $\rho_X$
+preserves compact containment.
+\end{proof}
+
+\begin{remark}
+For arbitrary nonmetrizable compact spaces, an open set need not
+be a cozero set or define a countably generated $C_0$ module.
+The metric hypothesis avoids this issue. No finite-dimensional
+bound on $X$ is used in Proposition~\ref{prop:finite-stage}.
+\end{remark}
+
+\section{Naturality and the ambient retract}
+
+Identify the stabilization of $M_{r_i}(C(X_i))$ with
+$C(X_i)\otimes\K$ using ordinary, unnormalized fibre rank.
+We write $\rho_i,\sigma_i$ for the maps from the preceding section.
+
+\begin{proposition}\hypertarget{prop:naturality}{}\label{prop:naturality}
+For every connecting map in \eqref{eq:system},
+\[
+ \rho_{i+1}\Cu(\phi_i)=\alpha_i\rho_i,
+ \qquad
+ \Cu(\phi_i)\sigma_i=\sigma_{i+1}\alpha_i.
+\]
+Hence $\rho_i,\sigma_i$ induce the unit-preserving Cu retract
+in Theorem~\ref{thm:main}.
+\end{proposition}
+
+\begin{proof}
+The first equality is the fibre-rank formula for a diagonal matrix.
+To check the second, start with $\chi_U$. The image of its scalar
+positive representative has diagonal cozero supports
+$\lambda_{i,v}^{-1}(U)$. Lemma~\ref{lem:sorting} identifies its
+module class with
+\[
+ \sigma_{i+1}\left(\sum_v\chi_{\lambda_{i,v}^{-1}(U)}\right)
+ =\sigma_{i+1}(\alpha_i(\chi_U)).
+\]
+Every lower semicontinuous integer-valued function is the increasing
+sum of its level-set indicators. Additivity and preservation of
+suprema give the identity for all $f$.
+
+The continuity of the Cuntz functor and the universal property of
+Cu inductive limits now give $\rho:S\to R$ and $\sigma:R\to S$.
+The finite-stage identity $\rho_i\sigma_i=\id$ implies
+$\rho\sigma=\id_R$. The constant function $r_i$ maps to
+$[1_{A_i}]$, so both limit maps preserve the distinguished unit.
+In particular $\sigma$ is an order embedding and retains the
+ambient way-below relation: if $\sigma(x)\ll\sigma(y)$, applying
+$\rho$ gives $x\ll y$.
+\end{proof}
+
+Several structural properties pass through this retract. Simplicity
+passes because any nonzero $\sigma(x)$ is full in $S$, and applying
+$\rho$ to the corresponding increasing multiples shows that $x$
+is full in $R$. The axioms (O5) and (O6) pass by applying $\sigma$
+to their hypotheses, taking a witness in $S$, and applying $\rho$
+to that witness. Weak cancellation passes in exactly the same way;
+$S$ has it because $A$ has stable rank one. Stable finiteness of
+$R$ follows from its order embedding into $S$. These observations
+use Cu morphisms, including preservation of compact containment;
+an abstract ordered embedding alone would not suffice.
+
+\section{Purity of the scalar-rank limit}
+
+\begin{lemma}\hypertarget{lem:uniform-rank}{}\label{lem:uniform-rank}
+Let $0\neq f\in L_i$ be bounded. At sufficiently late stages,
+the minimum of $\alpha_{i,j}(f)$ tends to infinity.
+\end{lemma}
+
+\begin{proof}
+The image $f_\infty$ is nonzero. Indeed, its image under $\sigma$
+is a nonzero positive class because the $C^*$ connecting maps are
+injective. Since $R$ is simple and its unit $u_R$ is compact,
+there is $N\geq1$ such that $u_R\leq Nf_\infty$.
+The comparison-reflection property of Cu inductive limits,
+applied to the compact representative of the unit, gives a
+stage $j_0$ with
+\[
+ r_{j_0}\leq N\alpha_{i,j_0}(f)(z)
+ \qquad(z\in X_{j_0}).
+\]
+This inequality persists at every later stage because the maps
+are positive and preserve the unit. Hence
+\[
+ \min_z\alpha_{i,j}(f)(z)\geq r_j/N\longrightarrow\infty.
+\]
+\end{proof}
+
+\begin{proposition}\hypertarget{prop:pure}{}\label{prop:pure}
+The semigroup $R$ is unperforated and almost divisible.
+\end{proposition}
+
+\begin{proof}
+Each $L_i$ is unperforated by pointwise cancellation of positive
+integer multiples. Here is the limit argument. Suppose $nx\leq ny$
+in $R$, and fix $x'\ll x$. Choose a finite-stage pair
+$a'\ll a$ with
+$x'\leq a'_\infty\leq a_\infty\ll x$.
+Since $na_\infty\ll ny$, a finite-stage approximation $b_\infty\leq y$
+can be chosen with $na_\infty\leq nb_\infty$.
+At a common later stage, the Cu limit comparison property gives
+$na'_j\leq nb_j$. Pointwise unperforation implies $a'_j\leq b_j$,
+and therefore $x'\leq y$. Taking the supremum over $x'\ll x$
+proves $x\leq y$.
+
+For almost divisibility, take $x'\ll x$ and an integer $n\geq1$.
+The zero case is immediate. Choose a nonzero bounded finite-stage
+function $f$ with
+$x'\leq f_\infty\leq x$. Boundedness is obtained by truncating a
+finite-stage approximant and using compact containment. By
+Lemma~\ref{lem:uniform-rank}, pass to a stage where
+$g=\alpha_{i,j}(f)\geq n^2$ everywhere. The lower semicontinuous
+integer-valued function $h=\lfloor g/n\rfloor$ satisfies
+\[
+ nh\leq g\leq(n+1)h.
+\]
+Indeed, if $g=nq+s$ with $0\leq s<n$, then $q\geq n\geq s$.
+For $y=h_\infty$ we obtain
+$ny\leq x$ and $x'\leq(n+1)y$, as required.
+\end{proof}
+
+Almost unperforation and almost divisibility are equivalent to
+multiplication by the Cu-semiring $\Cu(\J)$; see
+\cite[Theorem~7.3.11, arXiv version~3]{APT}.
+The numbering of the corresponding result in the published memoir
+is Theorem~7.3.8, as cited in \cite{TV}.
+Since $R$ satisfies (O5) and (O6),
+\cite[Proposition~3.20(3)]{TV} now gives
+\begin{equation}\hypertarget{eq:upper-dim}{}\label{eq:upper-dim}
+ \dim R\leq1.
+\end{equation}
+This does not assert purity of $S$; a retract can be pure even when
+the larger semigroup is perforated.
+
+\section{Functionals, compact elements, and the exact model}
+
+Let $F_{u_R}(R)$ denote the normalized functionals on $R$, with
+the standard Cu-functional topology. A functional is additive,
+order preserving, and preserves increasing suprema. Normalization
+means its value on $u_R$ is one.
+
+\begin{lemma}\hypertarget{lem:functionals}{}\label{lem:functionals}
+The maps induced by $\rho$ and $\sigma$ identify
+$F_{u_R}(R)$ affinely and homeomorphically with $T(A)$.
+\end{lemma}
+
+\begin{proof}
+A normalized functional on $R$ extends to $S$ by precomposing
+with $\rho$. Conversely, every normalized functional on $S$ is
+induced by a tracial state of $A$: normalized Cu functionals are
+normalized lower semicontinuous $2$-quasitraces, and quasitraces on
+the nuclear algebra $A$ are traces; see \cite{ERS,Haagerup}.
+At a homogeneous stage such a functional evaluates a positive
+class by integrating its ordinary fibre rank against the stage
+trace measure and dividing by $r_i$. Consequently it has the
+same value on $z$ and on $\sigma\rho(z)$ for every finite-stage
+class $z$. Rapidly increasing finite-stage approximations extend
+this equality to all $z\in S$.
+
+Thus precomposition with $\sigma$ and $\rho$ gives mutually
+inverse affine bijections of normalized functional spaces.
+Both maps are continuous for the Cu-functional topology. Its
+normalized base agrees with the weak star topology on traces
+\cite[Section~4]{ERS}, proving the assertion.
+\end{proof}
+
+\begin{lemma}\hypertarget{lem:compacts}{}\label{lem:compacts}
+The compact submonoid of $R$ is precisely $G_+$, represented by
+constant finite-stage rank functions. Their normalized functional
+values are the corresponding constant real numbers.
+\end{lemma}
+
+\begin{proof}
+Constant finite-stage functions are compact and remain so in the
+limit. Their equality and order are equality and order of the
+numbers $m/r_i$, since the system on constant functions is
+multiplication by $m_i$.
+
+Conversely, let $x\in R$ be compact. Its image $\sigma(x)$ is a
+compact class in $\Cu(A)$, so it is represented by a projection
+in the stably finite algebra $A\otimes\K$; see \cite{BC}.
+A projection in this inductive limit is equivalent to one lifted
+from a finite matrix amplification of a homogeneous stage.
+Its fibre rank is a constant integer because $X_i$ is connected.
+Applying $\rho$ to this projection class shows that $x$ is the
+corresponding constant-rank element of $G_+$.
+\end{proof}
+
+\begin{proof}[Proof of the model in Theorem~\ref{thm:main}]
+In a simple stably finite Cu-semigroup satisfying (O5), every
+nonzero noncompact element is soft
+\cite[Proposition~5.3.16]{APT}. If $x$ is soft, its order relative
+to any $y$ is determined by all functionals in an almost
+unperforated semigroup
+\cite[Theorem~5.3.12]{APT}. Thus the functional rank map is an
+order embedding of the nonzero soft part of $R$ into
+$\LAff(T(A))_{++}$.
+
+It is onto. By the rank-realization theorem
+\cite[Theorem~8.11]{Thiel}, every
+$f\in\LAff(T(A))_{++}$ is the functional rank of an element
+$a\in S$. Its image $\rho(a)$ has the same rank function.
+Multiplication by the soft unit $1'$ of $\Cu(\J)$, using the
+module structure established above, makes $1'\rho(a)$ soft
+without changing its functional values
+\cite[Proposition~7.3.16]{APT}. This gives the unique soft
+element corresponding to $f$.
+
+Soft elements absorb nonzero summands under addition in this
+simple setting \cite[Theorem~5.3.11]{APT}, so addition is the
+one stated in \eqref{eq:model}. The mixed comparison $f\leq q$
+is the functional comparison theorem. If the compact element
+$q>0$ lies below a soft element $x$ with rank $f$, first take
+$x'\ll x$ with $q\leq x'$. Softness gives an integer $n$ with
+$(n+1)x'\leq nx$. Evaluation at each normalized trace yields
+$(n+1)q\leq nf(\tau)$ and hence $q<f(\tau)$.
+
+Conversely, suppose $q<f(\tau)$ for every trace. Lower
+semicontinuity on the compact trace space gives a uniform
+strict gap when $q>0$. Comparison by almost unperforation,
+in the form \cite[Proposition~5.2.20(3)]{APT}, gives $q\leq x$.
+The case $q=0$ is immediate. No additional nonnormalized
+functional obstructs comparison: a functional with finite
+nonzero value on the full compact unit is a multiple of a
+normalized one; a nonzero functional with infinite value on
+the unit is infinite on every nonzero full element.
+
+These statements give an ordered-monoid isomorphism with the
+standard model. An order isomorphism preserves all existing
+increasing suprema and the order-theoretic way-below relation.
+It is therefore a Cu isomorphism. The other assertions of
+Theorem~\ref{thm:main} were proved above.
+\end{proof}
+
+\section{The exact dimension of the retract}
+
+\begin{proposition}\hypertarget{prop:dim-one}{}\label{prop:dim-one}
+The covering dimension of $R$ is zero exactly when $T(A)$ is a
+singleton, and otherwise is one.
+\end{proposition}
+
+\begin{proof}
+If $T(A)$ is a singleton, the model \eqref{eq:model} is
+$G_+\sqcup(0,\infty]$. Every soft element $t$ is the increasing
+supremum of scalar compact elements $q\in G_+$ with $q<t$,
+since $G$ is dense. Equivalently, $R$ is the Cuntz semigroup of
+the constant UHF subsystem $\varinjlim M_{r_i}$. It therefore
+has dimension zero \cite[Theorem~5.7]{TV}.
+
+If there are two distinct traces, a strictly positive continuous
+affine function on $T(A)$ can be chosen to separate them. The
+model \eqref{eq:model} realizes this nonconstant function in $R$.
+If $\dim R=0$, weak cancellation and the compact full unit would
+imply that $R$ is algebraic \cite[Proposition~5.6]{TV}. But every
+compact element has a constant normalized functional value by
+Lemma~\ref{lem:compacts}, and so does every increasing supremum
+of compacts. This contradicts the nonconstant function. Thus
+$\dim R>0$, and \eqref{eq:upper-dim} gives $\dim R=1$.
+\end{proof}
+
+Here is the usual concrete verification of the nonmonotracial case.
+Suppose a stage $X_i$ has a proper nonempty open set $U$, and
+that the restrictions of limit traces to this stage include the
+measures
+\begin{equation}\hypertarget{eq:surviving-traces}{}\label{eq:surviving-traces}
+ \mu_y=\vartheta_i\delta_y+\nu_i\qquad(y\in X_i),
+ \qquad \vartheta_i>0,
+\end{equation}
+where $\nu_i$ is independent of $y$ and has mass
+$1-\vartheta_i$. The class of $\chi_U$ has value
+\[
+ \frac{\vartheta_i\chi_U(y)+\nu_i(U)}{r_i}
+\]
+at these traces. Taking $y$ in $U$ and outside $U$ proves the
+required trace variation.
+
+For independent coordinate projections and point evaluations,
+\eqref{eq:surviving-traces} follows when the tail proportion of
+coordinate eigenvalue maps is positive. At a later stage,
+evaluate at the point whose independent coordinates all equal
+$y$. The surviving coordinate paths contribute
+$\vartheta_{i,j}\delta_y$, and the paths containing a point
+evaluation contribute a measure independent of $y$. These
+measures have a compatible cluster point; their coordinate
+proportions converge to $\vartheta_i>0$. Equivalently, one
+can take cluster points of the finite-stage trace families in
+the compact product of the trace spaces. This establishes
+\eqref{eq:surviving-traces} without a uniqueness-of-trace
+assumption.
+
+\section{Splitting the actual stabilization map}
+
+Assume now that $X_i$ is a cube for every $i$. Every finite-stage
+projection bundle is trivial, and lifting projections to stages
+gives $V(A)=G_+$ with its scalar order and scale. Put
+$T=\Cu(A\otimes\J)$ and let $\eta(a)=a\otimes1$.
+The standard simple finite $\J$-stable description
+\cite[Theorem~9.7]{GP} gives
+\[
+ T\cong V(A\otimes\J)\sqcup\LAff(T(A\otimes\J))_{++}
+ \cong G_+\sqcup\LAff(T(A))_{++}.
+\]
+Here tensoring with $\J$ preserves the ordered $K_0$ group and
+unit, and restriction identifies the trace spaces. Since $\J$
+has a unique tracial state, a trace on the tensor product is
+determined by its restriction to $A$.
+
+\begin{proposition}\hypertarget{prop:splitting}{}\label{prop:splitting}
+The map $\gamma=\Cu(\eta)\sigma:R\to T$ is a Cu isomorphism,
+and
+\[
+ \Cu(\eta)=\gamma\rho.
+\]
+Consequently $j=\sigma\gamma^{-1}:T\to S$ is a unit-preserving
+Cu section of $\Cu(\eta)$.
+\end{proposition}
+
+\begin{proof}
+On compact elements, $\gamma$ is the identity on the scalar
+rank group $G_+$. On soft elements, it preserves the tracial
+rank functions. Cu morphisms preserve softness: if
+$y'\ll\phi(x)$ and $x$ is soft, choose $x'\ll x$ with
+$y'\leq\phi(x')$ and then an $n$ with
+$(n+1)x'\leq nx$. Applying $\phi$ verifies softness of its
+image. The explicit compact-plus-soft models of $R$ and $T$
+therefore show that $\gamma$ is an isomorphism.
+
+Every element of $S$ is compact or soft. On compact elements,
+$\Cu(\eta)$ and $\gamma\rho$ agree on scalar projection ranks.
+On soft elements, both maps give soft elements with identical
+tracial ranks. Those ranks determine soft elements of $T$.
+Hence the two maps agree everywhere. Finally,
+\[
+ \Cu(\eta)j=\gamma\rho\sigma\gamma^{-1}=\id_T.
+\]
+\end{proof}
+
+The constant soft element $t>0$ in the model has the expression
+\[
+ s_t=\sup\{q\in G_+:q<t\}.
+\]
+Thus the section sends it to the supremum of the canonical
+constant projection classes of ranks strictly below $t$.
+This is the canonical Jiang--Su ray considered in the companion
+uniqueness paper. The construction of the section does not
+assert that every unital Cu-morphism $\Cu(\J)\to S$ has this
+image.
+
+\section{What remains outside this computation}
+
+The rank retract retains all normalized functionals and all
+scalar projection ranks, and its inclusion preserves the ambient
+Cu structure. Nevertheless it need not exhaust $\Cu(A)$.
+For a non-$\J$-stable Toms algebra, the larger semigroup has
+comparison obstructions that disappear after $\J$ stabilization.
+The split map above records precisely where such extra elements
+can survive: distinct elements of $S$ can have the same image
+under $\rho$.
+
+The equality $\dim R=1$ does not imply $\dim S=1$. Nor does
+purity of $R$ imply almost divisibility or almost unperforation
+of $S$. A higher-dimensional lower bound for $S$ cannot be
+obtained from witnesses that lie wholly in this scalar retract,
+because those witnesses already admit refinements with at most
+two colors inside $R$. A complete answer to the survey problems
+must control the remaining bundle data and their comparison
+relations. No such full computation is asserted here.
+
+\begin{thebibliography}{99}
+\bibitem{APT} R. Antoine, F. Perera, and H. Thiel,
+\emph{Tensor products and regularity properties of Cuntz semigroups},
+Mem. Amer. Math. Soc. \textbf{251} (2018), no.~1199.
+Except where stated otherwise, theorem numbers refer to
+\href{https://arxiv.org/abs/1410.0483}{arXiv:1410.0483v3}.
+\bibitem{BC} N. P. Brown and A. Ciuperca,
+\emph{Isomorphism of Hilbert modules over stably finite $C^*$-algebras},
+J. Funct. Anal. \textbf{257} (2009), 332--339,
+\href{https://doi.org/10.1016/j.jfa.2008.12.004}{DOI 10.1016/j.jfa.2008.12.004}.
+\bibitem{CT} A. Cano and A. S. Toms,
+\emph{New structure for Villadsen algebras of the first type},
+preprint (2026),
+\href{https://arxiv.org/abs/2610.38142}{arXiv:2610.38142v1}.
+\bibitem{ERS} G. A. Elliott, L. Robert, and L. Santiago,
+\emph{The cone of lower semicontinuous traces on a $C^*$-algebra},
+Amer. J. Math. \textbf{133} (2011), 969--1005,
+\href{https://arxiv.org/abs/0805.3122}{arXiv:0805.3122}.
+\bibitem{GP} E. Gardella and F. Perera,
+\emph{The modern theory of Cuntz semigroups of $C^*$-algebras},
+EMS Surv. Math. Sci. \textbf{13} (2026), 133--214,
+\href{https://doi.org/10.4171/EMSS/84}{DOI 10.4171/EMSS/84}.
+\bibitem{Haagerup} U. Haagerup,
+\emph{Quasitraces on exact $C^*$-algebras are traces},
+C. R. Math. Acad. Sci. Soc. R. Can. \textbf{36} (2014), 67--92,
+\href{https://arxiv.org/abs/1403.7653}{arXiv:1403.7653}.
+\bibitem{Thiel} H. Thiel,
+\emph{Ranks of operators in simple $C^*$-algebras with stable rank one},
+Comm. Math. Phys. \textbf{377} (2020), 37--76,
+\href{https://doi.org/10.1007/s00220-019-03491-8}{DOI 10.1007/s00220-019-03491-8};
+\href{https://arxiv.org/abs/1711.04721}{arXiv:1711.04721v3}.
+\bibitem{Toms-stability} A. S. Toms,
+\emph{Stability in the Cuntz semigroup of a commutative $C^*$-algebra},
+Proc. London Math. Soc. \textbf{96} (2008), 1--25,
+\url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf}.
+\bibitem{TV} H. Thiel and E. Vilalta,
+\emph{Covering dimension of Cuntz semigroups},
+Adv. Math. \textbf{394} (2022), 108016,
+\href{https://doi.org/10.1016/j.aim.2021.108016}{DOI 10.1016/j.aim.2021.108016};
+\href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522}.
+\end{thebibliography}
+\section*{AI assistance and attribution}
+This work was developed with AI assistance in research, source checking and exposition.
+The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
+AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
+The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+
+\end{document}
