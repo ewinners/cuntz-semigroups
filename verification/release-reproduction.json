@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-12T03:45:54.084406+00:00",
+  "tested_commit": "44210892dddf477c1358a2a23d265b42dc289c98",
+  "initial_checkout_clean": true,
+  "scope": "Full source rebuild and exact finite computations from an independent checkout. These are reproducibility and publication-integrity results, not complete mathematical verification of all retained theorems.",
+  "runtime": {
+    "Python": "3.12.14",
+    "PyMuPDF": "1.26.5",
+    "Node.js": "24.21.0",
+    "Git": "2.53.0",
+    "TeX": "XeTeX 3.141592653-2.6-0.999998, TeX Live 2026",
+    "platform": "macOS arm64",
+    "C++": "Apple clang 21.0.0 with macOS 15.4 SDK and deployment target"
+  },
+  "checks": [
+    {
+      "name": "integrity-regressions",
+      "command": [
+        "python",
+        "scripts/test_publication_checks.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.547,
+      "log_sha256": "9aa1cce987c908ef577b083c3db097a5af9da2bef32b4764d8b5f446e44a775a"
+    },
+    {
+      "name": "delivered-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/delivered-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.519,
+      "log_sha256": "591c5133810b5f9666b3e7f910d598b407b34b6cadc5e475c4806318b5233a78"
+    },
+    {
+      "name": "complete-build",
+      "command": [
+        "python",
+        "scripts/build.py",
+        "--jobs",
+        "4"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 107.258,
+      "log_sha256": "284dd511912ed75935bb4364afa72ced05c85a12f4fff4d052769b80afc4a058"
+    },
+    {
+      "name": "rebuilt-publication",
+      "command": [
+        "python",
+        "scripts/check_publication.py",
+        "--pdfs",
+        "--output",
+        "build/rebuilt-publication-check.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.675,
+      "log_sha256": "fd1b03d409c9db7438ec492999944bd59488cdd1f9e374f4df93cf6657be572d"
+    },
+    {
+      "name": "finite-certificates",
+      "command": [
+        "python",
+        "scripts/check_certificates.py",
+        "--full"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 99.486,
+      "log_sha256": "2e1149f41686a72994378c6d15603dd77ccf15c301b9c721699ab9b586681ab9"
+    },
+    {
+      "name": "spectral-probes",
+      "command": [
+        "python",
+        "scripts/check_probe_examples.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.869,
+      "log_sha256": "09f61b5c67021a8537ce1d417d0d3a62ba773726a74631cbc3b3f746f0192b02",
+      "environment": "Apple clang 21.0.0 with macOS 15.4 SDK and deployment target"
+    },
+    {
+      "name": "local-protection",
+      "command": [
+        "python",
+        "scripts/check_local_eta_protection.py",
+        "--output",
+        "build/verification/local-eta-protection.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.162,
+      "log_sha256": "68f855eb7c75741016a09f3aca310d4bd09bf010d4e31bb7a6a0801c6d87f497"
+    },
+    {
+      "name": "restored-counts",
+      "command": [
+        "python",
+        "scripts/check_restored_steenrod_counts.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.324,
+      "log_sha256": "0cfda0c748b19851f3ab8ae646c8a8fc05079353e41917ed230cd745e53854f5"
+    },
+    {
+      "name": "nonzero-eta",
+      "command": [
+        "python",
+        "verification/additional-inputs/mixed_c5_nonzero_eta_certificate.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.037,
+      "log_sha256": "eeb2d6077b5f987164d7907f01bfcd2ef736ccfe3da2906fea1dd07ba38445c1"
+    },
+    {
+      "name": "point96-boundary",
+      "command": [
+        "python",
+        "scripts/check_point96_actual_chain.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.057,
+      "log_sha256": "47c9290072aa4fbb5e0c02f974999e9e2e9198f74781618f15f179ab25afb598"
+    },
+    {
+      "name": "cartan-comparisons",
+      "command": [
+        "python",
+        "scripts/check_cartan_boundary_inputs.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.221,
+      "log_sha256": "87504afc972c4e0fde9bb2bbac00343016a528bbb47852a3c21b45288fb6d9b2"
+    }
+  ],
+  "all_eleven_command_groups_passed": true,
+  "environment_retry": {
+    "check": "spectral-probes",
+    "initial_exit_code": 1,
+    "initial_log_sha256": "a4237e4f82c01c19814c0dda8fcbf1cf58189a4a479a15620b3909aab0911750",
+    "cause": "The installed linker cannot parse the default macOS 27 SDK text-based library stubs (unknown arm64e.x1 architecture).",
+    "resolution": "Use the already installed macOS 15.4 SDK and matching deployment target for the C++ probe command only. No source or system-wide configuration change.",
+    "SDK": "macOS 15.4",
+    "deployment_target": "15.4",
+    "mathematical_sources_changed": false
+  },
+  "publication_counts": {
+    "local_links": 10824,
+    "dependency_records": 460,
+    "conditional_results": 79,
+    "documents": 192,
+    "results": 2426,
+    "verification_inputs": 251,
+    "explicit_PDF_destinations": 2332,
+    "PDF_pages": 9049
+  },
+  "full_rebuild": {
+    "documents": 192,
+    "all_successful": true,
+    "missing_glyphs": 0,
+    "undefined_reference_documents": 0,
+    "unstable_reference_documents": 0,
+    "overflow_above_10pt": 0,
+    "largest_overfull_pt": 8.69803,
+    "delivered_and_rebuilt_integrity_passed": true
+  },
+  "finite_certificates": {
+    "exact_input_files": 13,
+    "full_physical_boundary_replayed": true,
+    "physical_tuple_count": 1203023,
+    "checks": [
+      {
+        "name": "physical-full",
+        "returncode": 0,
+        "seconds": 99.30203104019165,
+        "log": "physical-full.log"
+      },
+      {
+        "name": "symbolic-bar",
+        "returncode": 0,
+        "seconds": 0.033972978591918945,
+        "log": "symbolic-bar.log"
+      },
+      {
+        "name": "actual-adem-lift",
+        "returncode": 0,
+        "seconds": 0.06221580505371094,
+        "log": "actual-adem-lift.log"
+      },
+      {
+        "name": "degree-33-c5",
+        "returncode": 0,
+        "seconds": 0.04470705986022949,
+        "log": "degree-33-c5.log"
+      }
+    ],
+    "input_bindings": [
+      {
+        "path": "verification/stage5/physical/base_ordinary_chain_F2.json",
+        "sha256": "97f374dc41f9fbad98eee7e7dd5a11af9fba97475dac7aa9d2186000af772d15"
+      },
+      {
+        "path": "verification/stage5/physical/final_selected_rows_F2.json",
+        "sha256": "44f9baa37bbeaaf09f8a2811503b6fb8e5c725146ab6b34b8470131e2c87fa5c"
+      },
+      {
+        "path": "verification/stage5/physical/fresh_normalized_tail_tuples.json",
+        "sha256": "30763714a75bde3599d0ccca39a2ea18042cfb6570dfb8c619a8a05e02297914"
+      },
+      {
+        "path": "verification/stage5/physical/ordered_selected_rows.json",
+        "sha256": "fc4297ee7cc3150d127b7025b442087e4c8074ee991a40607ba1a96db603d62b"
+      },
+      {
+        "path": "verification/stage5/physical/original_tail_tuples.json",
+        "sha256": "ebebd281ff1325921648520dc1227dcaa5edee604fb302f69686911ccc13a952"
+      },
+      {
+        "path": "verification/stage5/physical/physical_primary_tuples.json",
+        "sha256": "2f732a3e8d53dd81e035a2fa2bdccfaffb453cc04a528c27614d65ad7f9e71b5"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/complete_physical_core.js",
+        "sha256": "fff94489383dc45054f6de1a8fda78a8adcde5224c226f8a1f60452f8bf33b2e"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/complete_physical_core_data.json",
+        "sha256": "d6616c1339376adbc5cc02b2ab95acfe0769b2ea8afd070acb495ce261ab3afa"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/independent_halved_lift_audit.py",
+        "sha256": "36557cd18932aa2c18964c46fb45b52af9711c3e8675ce95012bb32289c3259b"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/independent_symbolic_bar_audit.py",
+        "sha256": "8f7c19af259cb540a8ba24f6a33ef4faf516737aadd66a9fe13214d5a21dab43"
+      },
+      {
+        "path": "verification/stage5/physical/portable_verifier/verify_complete_physical_certificate.js",
+        "sha256": "292a31d2ada279fae7843df8e14097385742145a85c259622fd2d862d1c2a957"
+      },
+      {
+        "path": "verification/unitary-inclusion/verify_c5_a2_certificates.py",
+        "sha256": "d70679a14b9653feaf0143c85c81b2ec52d63c32e5baa43e910ead584af303cf"
+      },
+      {
+        "path": "verification/unitary-inclusion/c5_a2_certificates.json",
+        "sha256": "dc089215fa345d8ae5271cd14d3c96998b84b1746f95f5e58c4ce900f62d9ef2"
+      }
+    ]
+  },
+  "additional_finite_checks": {
+    "spectral_probes": {
+      "nonadaptive_prime_cases": 5,
+      "adaptive_cases": 16
+    },
+    "support_reconstruction": {
+      "tuples_checked": 489184,
+      "coefficient_monomials": 47700,
+      "coordinate_counts": 6
+    },
+    "nonzero_eta": {
+      "cycles": 3,
+      "incoming_columns": 350,
+      "Ext_dimensions": 6
+    },
+    "point96": {
+      "actual_chain_terms": 4322,
+      "actual_internal_degree": 198,
+      "primary_terms": 26
+    },
+    "cartan": {
+      "jobs": 13,
+      "retained_output_comparisons": 12,
+      "newly_supplied_six_cell_calculation": 1,
+      "bound_inputs": 31,
+      "mathematical_payloads_equal": true,
+      "supplied_inputs_unchanged": true
+    }
+  },
+  "visual_review": {
+    "manifest": "verification/visual-review.json",
+    "sha256": "d6930e73bce0eb13dbc5df93e5bad06482e6fff79bbb2069082aec5720a1474c",
+    "documents": 14,
+    "planned_targets": 54,
+    "distinct_pages": 53,
+    "pages": 53,
+    "coincident_targets": 1,
+    "methods": {
+      "byte-identical rendered-image reconciliation with an explicitly inspected image": 45,
+      "direct inspection of the rendered page image": 8
+    }
+  },
+  "mathematical_file_binding": {
+    "manifest": "verification/reproduced-files.sha256",
+    "files": 464,
+    "all_match_delivered_candidate": true
+  },
+  "publication_initial_root": "70502ddada30b1d022b9cc7d89d92d43f86e3b54",
+  "CI_scope": "The workflow repeats integrity checks and all finite replay suites. Full LaTeX reconstruction was performed locally from the clean checkout; CI does not claim that reconstruction.",
+  "later_documentation_only_update": "The final review record and visual manifest are added after testing. Mathematical sources, programs, verification inputs and delivered PDFs remain those of the tested candidate."
+}

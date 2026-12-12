@@ -70,7 +70,15 @@ The integrity checker binds each delivered PDF to the complete recursively disco
 
 ## Final verification record
 
-The final clean-checkout results and visual coverage are recorded here after completion of the release verification.
+The complete verification ran from a fresh, initially clean checkout of commit `44210892dddf477c1358a2a23d265b42dc289c98`. All eleven command groups passed: the 17 integrity regressions, delivered-PDF integrity, the full 192-document rebuild, rebuilt-PDF integrity, the four exact finite certificates, the C++ spectral-probe examples, local protection, support/coordinate counts, nonzero eta, the point-96 full boundary, and the bounded Cartan comparisons. The [reproduction record](../verification/release-reproduction.json) gives commands, elapsed times, log digests, runtime versions and numerical scope. The [file manifest](../verification/reproduced-files.sha256) binds 464 mathematical source, program and verification files.
+
+The first C++ link attempt exposed an installed linker/default-SDK mismatch. The successful replay selected the already installed macOS 15.4 SDK and deployment target through the documented compiler flags. Mathematical source files and system-wide settings were unchanged.
+
+Both delivered and independently rebuilt copies passed the catalog, source/PDF, destination and input checks. The rebuild had no missing glyphs, undefined references or unstable labels; no overfull box exceeded 10 points. Delivered PDFs retain the exact versions inspected visually. PDF metadata can differ after rebuilding without changing the source or the mathematical content.
+
+The [visual record](../verification/visual-review.json) binds 54 intended targets to 53 distinct pages in 14 PDFs. Every selected page was directly inspected or matched byte for byte to an explicitly inspected rendered image. The final record distinguishes eight direct inspections of identical final images from 45 such reconciliations. The sample includes restored supporting proofs, corrected formulas and tables, principal statements and the newly qualified numerical applications; it is not an all-page review.
+
+The GitHub workflow repeats publication-integrity checks and every finite replay suite. The complete LaTeX rebuild was performed locally from the fresh checkout. The final documentation commit adds these records without altering the tested mathematics, programs or delivered PDFs.
 
 ## Decisions before public release
 
