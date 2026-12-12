@@ -50,7 +50,7 @@ The [build instructions](BUILD.md) cover the complete collection. `python3 scrip
 
 **Elijah Winners** — Undergraduate, University of Chicago. Correspondence: [ewinners@uchicago.edu](mailto:ewinners@uchicago.edu). ORCID: [0009-0008-7374-5560](https://orcid.org/0009-0008-7374-5560). GitHub: [ewinners](https://github.com/ewinners).
 
-Winners is the research initiator, project director, repository curator and corresponding contact. This role statement does not identify him as the sole mathematical author of the individual papers.
+Winners is the research initiator, project director, repository curator and corresponding contact. 
 
 ## Research methodology and contributions
 
