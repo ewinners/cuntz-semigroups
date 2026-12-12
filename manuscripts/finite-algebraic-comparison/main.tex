@@ -38,17 +38,155 @@
 \providecommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
 \DeclareRobustCommand{\safeseqsplit}[1]{\seqsplit{#1}}
 
+\newtheorem{mainthm}{Theorem}[section]
 \title{Finite algebraic Cuntz comparison\\Decision procedures and complexity boundaries}
-\author{}
+\author{\ProjectContactLines}
 \date{December 2026}
-\hypersetup{pdfauthor={}}
+\input{../../tex/project-metadata.tex}
 \begin{document}
 \sloppy
 \maketitle
-\tableofcontents
-\section{Scope and conventions}\hypertarget{editorial-scope}{}\label{editorial-scope}
+\begin{abstract}
+We study effective comparison of finite positive matrix fields and the
+computational complexity of their completed Cuntz-semigroup names. For
+continuous semialgebraic positive fields over a compact semialgebraic
+space, with finite descriptions over the real algebraic numbers, we
+give terminating procedures for Cuntz order and compact containment.
+The procedures allow arbitrary finite matrix sizes and impose no rank
+gap or dimension bound. Their topological input is a relative
+embedding decision for two globally nested closed flags, proved by
+coherent rational models, compatible integral lattices and a finite
+residue argument. For effective ordinary diagonal inductive systems,
+these finite predicates give presentations of the entire completed
+Cuntz semigroup by rapid names. Uniform decisions on infinite names
+have different complexity: order and equality have arithmetical
+upper bound \(\Pi^0_2\), and compact containment has upper bound
+\(\Sigma^0_3\). In an effective Toms cube system, compactness of a
+valid total computable rapid name is exactly eventual constancy of
+its finite normalized rank labels and is \(\Sigma^0_2\)-complete.
+The algorithms are theoretical termination results; no implementation
+or complexity bound for the finite procedures is asserted.
+\end{abstract}
 
-Finite input models, named elements of a completed Cuntz semigroup, and uniform decision procedures are different mathematical problems. Semialgebraic finite tests are retained with their effective hypotheses; negative complexity results concern the stated representation of input names.
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 46L05; Secondary 03D55, 14Q30, 55R25.
+
+\noindent\textit{Keywords.} Cuntz semigroup, semialgebraic comparison,
+vector-bundle embedding, effective homotopy theory, arithmetical hierarchy.
+
+\tableofcontents
+\section{Introduction and main results}\hypertarget{editorial-scope}{}\label{editorial-scope}
+
+Cuntz comparison of positive fields combines local spectral data with
+the topology of the associated support bundles. A finite algebraic
+description makes the local data effective, but deciding comparison
+still requires compatible embeddings of bundles across rank strata.
+The first part of this paper proves termination for that finite
+problem, including negative instances. The second part explains how
+these finite tests present completed Cuntz semigroups and why a
+terminating finite test does not give a terminating test on arbitrary
+infinite names.
+
+We use the Cuntz semigroup and its sequential completion as developed
+by Coward--Elliott--Ivanescu~\cite{CEI}; Gardella--Perera~\cite{GP}
+provides the operator-algebraic background and the Toms examples
+considered here. The ordinary diagonal constructions originate in the
+classification examples of Toms~\cite{Toms}. The relative closed-flag
+decision below is the main topological argument supplied in this paper.
+Its hypotheses are part of the result: the source flags and the target
+flags must each be globally ordered and literally nested on overlaps.
+
+\begin{mainthm}[Finite relative closed-flag comparison]\hypertarget{thm:finite-closed-flags}{}\label{thm:finite-closed-flags}
+Let \(K\) be a finite simplicial complex. Suppose that two finite
+families of projection fields are specified on closed subcomplexes of
+\(K\), each family having a global rank ordering and literal nesting
+on every overlap. Assume that the projection fields, their domains,
+and any prescribed relative isometries are given by finite
+real-algebraic semialgebraic data. There is a terminating algorithm
+deciding whether continuous fiberwise isometries from the source
+projections to the target projections exist, compatible with all face
+restrictions and inclusions and equal to the prescribed isometries on
+the relative subcomplex. The matrix ranks and \(\dim K\) may be
+arbitrary finite integers.
+\end{mainthm}
+
+The precise simplexwise compatibility equations and the complete proof
+are in Section~\ref{result-a-complete-argument-for-finite-closed-flag-decisions}.
+The proof transfers the actual coherent diagram to rational affine
+data, constructs simultaneous integral lattices and a common relative
+translation period, and reduces existence to finitely many residue
+problems. This argument does not apply to arbitrary face-monotone or
+equivariant diagrams.
+
+\begin{mainthm}[Finite positive fields]\hypertarget{thm:finite-positive-fields}{}\label{thm:finite-positive-fields}
+Let \(X\) be a compact semialgebraic set defined over the real
+algebraic numbers, and let
+\[
+a\in C(X,M_N)_+,\qquad b\in C(X,M_M)_+
+\]
+be continuous semialgebraic fields given by finite algebraic
+descriptions. There are terminating algorithms deciding
+\[
+[a]\leq[b]\quad\text{and}\quad[a]\ll[b]
+\qquad\text{in }\operatorname{Cu}(C(X)).
+\]
+No rank-gap hypothesis is required. If \(a_z,b_z\) are jointly
+continuous semialgebraic families over \(X\times Z\), with fixed
+finite matrix sizes and a semialgebraic parameter space \(Z\), the
+two comparison loci are effectively semialgebraic subsets of \(Z\).
+\end{mainthm}
+
+Section~\ref{result-decidable-cuntz-order-and-compact-containment-for-semialgebraic-finite-positive-fields}
+proves this theorem using buffered spectral regularization,
+Theorem~\ref{thm:finite-closed-flags}, compatible semialgebraic
+triviality of the type supplied by Hardt~\cite{Hardt}, and quantifier
+elimination. The proof keeps the full closed-flag topology; pointwise
+rank data and Chern classes alone are not substituted for embeddings.
+
+The finite predicates also give a countable effective alphabet for
+ordinary homogeneous blocks and effective ordinary diagonal maps.
+Section~\ref{the-complete-rapid-name-theorem} identifies the completed
+Cuntz semigroup with the resulting rapid-name quotient. For valid total
+computable names, the limit quantifiers give \(\Pi^0_2\) upper bounds
+for order and equality and a \(\Sigma^0_3\) upper bound for compact
+containment; see
+Section~\ref{result-exact-arithmetic-complexity-of-computable-cu-path-names}.
+Totality and validity of a name are input promises, not decidable tests
+on arbitrary program strings.
+
+\begin{mainthm}[Compactness of cube-system rapid names]\hypertarget{thm:cube-compactness}{}\label{thm:cube-compactness}
+Let
+\[
+A=\varinjlim(A_i,\phi_i),\qquad A_i=M_{d_i}(C([0,1]^{k_i})),
+\]
+be an effective injective unital diagonal system whose maps are finite
+sums of coordinate pullbacks and point evaluations, with all finite
+algebraic data supplied. For a finite positive letter \(a\in M_m(A_i)_+\) at stage
+\(i\), where \(m\geq1\), define \(\kappa_i(a)=r/d_i\) if \(a\) has constant rank
+\(r\), and leave \(\kappa_i(a)\) undefined otherwise. Definedness
+and equality of these labels are decidable. A valid rapid name
+\(\mathbf a=((i_n,a_n))_n\), satisfying
+\([\phi_{i_n,i_{n+1}}(a_n)]\ll[a_{n+1}]\), has compact value if and
+only if
+\[
+\exists N\ \forall n\geq N:\quad
+\kappa_{i_n}(a_n)\text{ is defined and }
+\kappa_{i_n}(a_n)=\kappa_{i_N}(a_N).
+\]
+On valid total computable rapid names for any fixed such effective
+system, compactness is \(\Sigma^0_2\)-complete.
+\end{mainthm}
+
+The proof in
+Section~\ref{result-compactness-of-all-toms-cube-rapid-names-is-sigma-two-complete}
+uses the Brown--Ciuperca spectral-gap criterion~\cite{BC}. The
+eventual-rank criterion is a consequence specific to these connected
+contractible stages and injective maps; it is not a simplification of
+the general two-variable compact-containment relation. All finite
+algorithms in this paper are mathematical termination results. No
+running-time bound or implemented solver is claimed, and no algorithm
+is claimed for unencoded continuous fields or arbitrary infinite
+Cuntz-semigroup inputs.
 
 \section{A complete argument for finite closed-flag decisions}\hypertarget{result-a-complete-argument-for-finite-closed-flag-decisions}{}\label{result-a-complete-argument-for-finite-closed-flag-decisions}
 
@@ -465,7 +603,7 @@ The result is a complete calculation for the supplied rational affine diagram. I
 
 It is also necessary to construct the correct finite geometric diagram from a variable-rank positive field, prove that its homotopy-coherent solutions rectify to the required actual module maps, and retain the behavior of source columns as their weights vanish. None of those claims follows from a formal affine model. The current three-cone investigation illustrates why this matters: a relative homotopy of a face gauge can carry information that closed gauge loops do not detect.
 
-Helen Epelbaum's ordinary fiberwise lifting theorem, \url{https://arxiv.org/html/2406.07788v3} , Theorems4.7 and5.1, is relevant to the eventual integral step. It does not by itself supply a theorem for the finite diagram (10). The fixed-rank finite-complement algorithm and effective component-orbit algorithm remain the established integral results.
+Helen Epelbaum's ordinary fiberwise lifting theorem, \cite{Epelbaum20245c78e} , Theorems4.7 and5.1, is relevant to the eventual integral step. It does not by itself supply a theorem for the finite diagram (10). The fixed-rank finite-complement algorithm and effective component-orbit algorithm remain the established integral results.
 
 This rational construction addresses higher coherence. Its integral realization, geometric rectification and exhaustive comparison require the separate constructions given in the subsequent sections.
 
@@ -602,7 +740,7 @@ The face maps are obtained by pulling back the same universal model along the fi
 
 This provides the rational meaning of the connection construction. The universal algebra (12), its direct-sum substitutions and the path-object construction are defined over \(\mathbb Q\). The real differential forms supply a natural geometric realization and verify the complete face formulas; they are not the data fed numerically to the algorithm.
 
-A primary account of the reference path-fibration model and its natural pullback is Vitali Kapovitch, *A note on rational homotopy of biquotients*, Proposition 1 and its proof, especially the model \(dq_i=x_i-y_i\) for the diagonal reference fibration: \url{https://www.math.toronto.edu/vtk/biquotient.pdf} . Here the block-sum substitution is the familiar total-Chern polynomial. The additional assertion about the entire prescribed flag diagram is proved by the augmentation above, rather than attributed to that reference.
+A primary account of the reference path-fibration model and its natural pullback is Vitali Kapovitch, *A note on rational homotopy of biquotients*, Proposition 1 and its proof, especially the model \(dq_i=x_i-y_i\) for the diagonal reference fibration: \cite{Kapovitchc3f3b} . Here the block-sum substitution is the familiar total-Chern polynomial. The additional assertion about the entire prescribed flag diagram is proved by the augmentation above, rather than attributed to that reference.
 
 \subsubsection{Why higher prescribed comparisons remain affine}\hypertarget{why-higher-prescribed-comparisons-remain-affine}{}\label{why-higher-prescribed-comparisons-remain-affine}
 
@@ -636,7 +774,7 @@ A structural operator \(T\) is transferred to \(p_{\delta,j}Ti_{\delta,i}\). The
 
 Use the relative contraction on forms vanishing on a prescribed subcomplex, after subtracting one chosen extension of the prescribed boundary generator values. Face naturality retains all common faces. When the boundary itself is part of the coherent input, transfer the complete finite diagram and its specified comparisons together. This is the transferred affine complex and its transferred higher face operators; it is not the unmodified polynomial-form formula with an unjustified multiplicative projection.
 
-The primary contraction and perturbation inputs are Luigi Lunardon, *Some remarks on Dupont contraction*, Sections 2--4, \url{https://arxiv.org/pdf/1807.02517} , and Marius Crainic, *On the perturbation lemma, and deformations*, Main Perturbation Lemma 2.4 and Section 3.2, \url{https://arxiv.org/pdf/math/0403266} . The bounded filtration and the one-unknown-factor property used here are the specific features of (8)--(11).
+The primary contraction and perturbation inputs are Luigi Lunardon, *Some remarks on Dupont contraction*, Sections 2--4, \cite{Lunardon20184b3b2} , and Marius Crainic, *On the perturbation lemma, and deformations*, Main Perturbation Lemma 2.4 and Section 3.2, \cite{Crainic20049da40} . The bounded filtration and the one-unknown-factor property used here are the specific features of (8)--(11).
 
 The earlier fiberwise Whitney reduction is a separate, valid special case: it applies \(1\otimes WI\) only to an auxiliary parameter factor when all coefficient forms lie in the unchanged base complex. That operator is linear over the fixed base. Here the fixed base is also being reduced, so (14) and the transferred operators are required.
 
@@ -866,7 +1004,7 @@ Let \(\theta=g^{-1}dg\) on \(U(n)\), and define \[
  =\frac{(-1)^{j-1}(j-1)!}{(2j-1)!(2\pi i)^j}
        \operatorname{Tr}(\theta^{2j-1}).
 \tag{9}
-\] These are the usual closed odd Chern-character forms. The primary normalization and strict block-sum additivity are given in Tradler--Wilson--Zeinalian, *An Elementary Differential Extension of Odd K-theory*, Lemma 2.2 and Corollary 2.5, \url{https://arxiv.org/pdf/1211.4477}. The argument is also immediate from the Maurer--Cartan identity and trace: even powers have zero trace by graded cyclicity, so (9) is closed; a block diagonal Maurer--Cartan form gives the sum of the traces.
+\] These are the usual closed odd Chern-character forms. The primary normalization and strict block-sum additivity are given in Tradler--Wilson--Zeinalian, *An Elementary Differential Extension of Odd K-theory*, Lemma 2.2 and Corollary 2.5, \cite{Tradler2012c3396}. The argument is also immediate from the Maurer--Cartan identity and trace: even powers have zero trace by graded cyclicity, so (9) is closed; a block diagonal Maurer--Cartan form gives the sum of the traces.
 
 There is useful literal finite-rank vanishing. For any \(n\times n\) matrix \(\theta\) of degree-one forms over a characteristic-zero graded-commutative algebra, \[
 \theta^{2n}=0.
@@ -935,7 +1073,7 @@ This synthesis combines the ordinary finite-stage decision theorem with the rapi
 
 The result gives the entire scaled Cuntz semigroup by an explicit alphabet, a terminating finite relation and precise countable completion formulas. It specifies all stabilized elements, addition, order, increasing suprema, ambient compact containment, the connecting maps and the marked unit. It does not assert that arbitrary infinite names admit a terminating order test. A separate numerical simplification of bundle-cost functions is not a premise of the presentation.
 
-The original questions are Gardella--Perera Problems 16.1 and 16.2, in Section 16 of \href{https://ems.press/content/serial-article-files/48641}{their survey}. They ask for the Cuntz semigroups of the stipulated Toms example and first-type Villadsen algebras, and separately identify Cu dimension as a concrete target. The present theorem supplies a full presentation in the sense just stated. The recovered two-colour theorem already handles the dimension target in its stated simple finite-CW scope; it is not being reproved or claimed as a new consequence here.
+The original questions are Gardella--Perera Problems 16.1 and 16.2, in Section 16 of \href{https://ems.press/content/serial-article-files/48641}{their survey}~\cite{GP}. They ask for the Cuntz semigroups of the stipulated Toms example and first-type Villadsen algebras, and separately identify Cu dimension as a concrete target. The present theorem supplies a full presentation in the sense just stated. The recovered two-colour theorem already handles the dimension target in its stated simple finite-CW scope; it is not being reproved or claimed as a new consequence here.
 
 \subsection{The finite decision theorem used throughout}\hypertarget{the-finite-decision-theorem-used-throughout}{}\label{the-finite-decision-theorem-used-throughout}
 
@@ -1139,7 +1277,7 @@ k_i=k_{i-1}(n_i+m_i)\ (i\ge2).
 \end{gathered}
 \]
 
-A connecting map from stage \(i-1\) to stage \(i\) is the diagonal sum of \(n_i\) block-coordinate pullbacks and \(m_i\) evaluations, with \(m_i=i\) in the original construction. Its actual multiplicity is \(n_i+m_i\), so the matrix sizes are those dictated by that unital block sum. See \href{https://www.math.purdue.edu/~atoms/onclass.pdf}{Toms, Section 3, printed pp.1033--1034}. Growth and divisibility assumptions select the nonregular simple example; they are not altered in this presentation.
+A connecting map from stage \(i-1\) to stage \(i\) is the diagonal sum of \(n_i\) block-coordinate pullbacks and \(m_i\) evaluations, with \(m_i=i\) in the original construction. Its actual multiplicity is \(n_i+m_i\), so the matrix sizes are those dictated by that unital block sum. See \href{https://www.math.purdue.edu/~atoms/onclass.pdf}{Toms, Section 3, printed pp.1033--1034}~\cite{Toms}. Growth and divisibility assumptions select the nonregular simple example; they are not altered in this presentation.
 
 Let \(\Lambda_{i,k}\) be the full multiset of composites of the stipulated eigenvalue maps from stage \(k\) back to stage \(i\). Every member is either a block-coordinate projection or a constant map. The finite term used in (7) and (8) is exactly
 
@@ -1183,7 +1321,7 @@ These are structural interpretations of the complete presentation (9), not repla
 
 \subsection{All first-type systems in the standard definition}\hypertarget{all-first-type-systems-in-the-standard-definition}{}\label{all-first-type-systems-in-the-standard-definition}
 
-Toms--Winter \href{https://www.math.purdue.edu/~atoms/vill1.pdf}{Definitions 3.1 and 3.2, printed p.1317}, use a compact Hausdorff seed \(X\), spectra \(X_i=X^{n_i}\), matrix multiplicities \(m_i\), and unital diagonal maps whose eigenvalue maps are coordinate projections or points. The definition itself does not impose separability, simplicity or finite-dimensionality of the seed. Those are extra hypotheses in other structural results.
+Toms--Winter \href{https://www.math.purdue.edu/~atoms/vill1.pdf}{Definitions 3.1 and 3.2, printed p.1317}~\cite{Toms2009cf717}, use a compact Hausdorff seed \(X\), spectra \(X_i=X^{n_i}\), matrix multiplicities \(m_i\), and unital diagonal maps whose eigenvalue maps are coordinate projections or points. The definition itself does not impose separability, simplicity or finite-dimensionality of the seed. Those are extra hypotheses in other structural results.
 
 If the seed is a compact real-algebraic semialgebraic space and the evaluation points are algebraic, the preceding theorem applies directly to every such standard decomposition. Repeated coordinate eigenvalues are allowed. The statement does not require every coordinate projection to occur. Noninjective systems are included.
 
@@ -1561,7 +1699,7 @@ This note reconstructs the finite-residue part of the preceding ordinary closed-
 
 The \href{main.pdf\#nameddest=result-recovered-ordinary-finite-stage-cu-decision-and-the-full-first-type-presentation}{ordinary finite-stage comparison theorem} gives the application. The actual-comparison and effective finite-fiber hypotheses used in the finite-residue argument are supplied for ordinary closed flags by \href{main.pdf\#nameddest=result-coherent-rational-chern-models-and-bounded-integral-realization-for-ordinary-closed-flags}{the coherent integral realization theorem}. The general bounded theorem below retains its explicitly stated hypotheses.
 
-The primary reference is Fedor Manin, \href{https://arxiv.org/pdf/2007.10632}{Rational homotopy type and computability}, v3. Its Section 1.4 explicitly rules out the generic rational-H-space fiber shortcut. Lemmas 3.3--3.6 concern multiplication killing relative torsion classes; Theorem 5.1(h) computes finite-fiber lifts; Section 6 explains the finite-index residue mechanism for an ordinary rational H-space.
+The primary reference is Fedor Manin, \href{https://arxiv.org/pdf/2007.10632}{Rational homotopy type and computability}~\cite{Manin2023503e2}, v3. Its Section 1.4 explicitly rules out the generic rational-H-space fiber shortcut. Lemmas 3.3--3.6 concern multiplication killing relative torsion classes; Theorem 5.1(h) computes finite-fiber lifts; Section 6 explains the finite-index residue mechanism for an ordinary rational H-space.
 
 \subsection{Actual input, rather than only rational homotopy groups}\hypertarget{actual-input-rather-than-only-rational-homotopy-groups}{}\label{actual-input-rather-than-only-rational-homotopy-groups}
 
@@ -1996,9 +2134,9 @@ An effective enumeration of all finite bundle/flag representatives, exact additi
 
 \subsubsection{Primary references checked}\hypertarget{primary-references-checked}{}\label{primary-references-checked}
 
-Andrew S. Toms, Stability in the Cuntz semigroup of a commutative C*-algebra, Proc. London Math. Soc.96 (2008),1--25, Definition3.4(iii), printed p6, and Theorem3.9, printed p10. \url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf} . Root opened the primary PDF and visually inspected both printed pages: the theorem states operator order f\textless=a, and the subcomplex assertion is for the CLOSURES of exact rank strata. Text extraction drops those closure bars. The cutoff facts used above are Proposition2.1 of the same paper.
+Andrew S. Toms, Stability in the Cuntz semigroup of a commutative C*-algebra, Proc. London Math. Soc.96 (2008),1--25, Definition3.4(iii), printed p6, and Theorem3.9, printed p10. \cite{Toms20085e11e} . Root opened the primary PDF and visually inspected both printed pages: the theorem states operator order f\textless=a, and the subcomplex assertion is for the CLOSURES of exact rank strata. Text extraction drops those closure bars. The cutoff facts used above are Proposition2.1 of the same paper.
 
-K. T. Coward, G. A. Elliott and C. Ivanescu, The Cuntz semigroup as an invariant for C*-algebras, \url{https://arxiv.org/pdf/0705.0341} , pp2--4 and Appendix6. Root reopened the primary source; its order is defined using isomorphic compactly contained submodules and identified with positive-element Cuntz order. No stable-rank-one identification with whole-module isomorphism is used here.
+K. T. Coward, G. A. Elliott and C. Ivanescu, The Cuntz semigroup as an invariant for C*-algebras, \cite{CEI} , pp2--4 and Appendix6. Root reopened the primary source; its order is defined using isomorphic compactly contained submodules and identified with positive-element Cuntz order. No stable-rank-one identification with whole-module isomorphism is used here.
 
 \subsubsection{Stronger compact containment and the ambient relation}\hypertarget{stronger-compact-containment-and-the-ambient-relation}{}\label{stronger-compact-containment-and-the-ambient-relation}
 
@@ -2112,7 +2250,7 @@ No assertion that higher spaces of null choices are contractible is used.
 
 \subsection{A rational model of the entire background diagram}\hypertarget{a-rational-model-of-the-entire-background-diagram}{}\label{a-rational-model-of-the-entire-background-diagram}
 
-The needed input is stronger than formality of each \(\mathrm{BU}(r)\). We use Cirici--Horel, \href{https://geoffroy.horel.org/MHSformality.pdf}{Mixed Hodge structures and formality of symmetric monoidal functors}, Theorem 8.1, printed page 23. It states that \(A_{\mathrm{PL}}(-;\mathbb Q)\) is formal as a lax symmetric monoidal functor on complex varieties with \(\alpha\)-pure cohomology, for a fixed nonzero rational \(\alpha\). Smooth projective Grassmannians and flag varieties have \(\alpha=1\). Theorem 2.3 gives the corresponding zigzags at the level of actual functors; the discussion in Section 8.2 explicitly distinguishes this from unrelated objectwise formality.
+The needed input is stronger than formality of each \(\mathrm{BU}(r)\). We use Cirici--Horel, \href{https://geoffroy.horel.org/MHSformality.pdf}{Mixed Hodge structures and formality of symmetric monoidal functors}~\cite{Cirici2020cd2bd}, Theorem 8.1, printed page 23. It states that \(A_{\mathrm{PL}}(-;\mathbb Q)\) is formal as a lax symmetric monoidal functor on complex varieties with \(\alpha\)-pure cohomology, for a fixed nonzero rational \(\alpha\). Smooth projective Grassmannians and flag varieties have \(\alpha=1\). Theorem 2.3 gives the corresponding zigzags at the level of actual functors; the discussion in Section 8.2 explicitly distinguishes this from unrelated objectwise formality.
 
 Here is the finite use of that theorem, in a version using only algebraic maps. For one universal embedding use the incidence variety \(\operatorname{Flag}(a,b;C^N)\), mapping to \(\operatorname{Gr}(a,N)\times \operatorname{Gr}(b,N)\) by the two retained subspaces. For a chain use one combined nested flag \(E_{\min}\subset \cdots \subset E_{\max}\subset F_{\min}\subset \cdots \subset F_{\max}\) in a common complex vector space. Maps to the separate source and target flag backgrounds, and the maps representing ordinary restriction, are literal algebraic flag-forgetting maps. Common refinements are again combined flags. This does not assert that taking a Hermitian orthogonal complement is an algebraic map. Orthogonal subquotients are used only to identify the stable topological classifying spaces and their Chern coordinates.
 
@@ -2126,7 +2264,7 @@ The fixed bundles over \(X\) need not be algebraic. Their actual classifying map
 
 \subsection{Passing from the background to the embedding diagram}\hypertarget{passing-from-the-background-to-the-embedding-diagram}{}\label{passing-from-the-background-to-the-embedding-diagram}
 
-Homotopy pullback is a functor on diagrams with all their coherences. Apply it to the universal classifying diagram just constructed. On its polynomial side, use the usual relative path resolution of the diagonal of the target classifying space. In Chern coordinates, this is the Koszul path resolution that gives (5). A direct primary account of the classifying-space path construction is Kapovitch, \href{https://www.math.utoronto.ca/vtk/biquotient.pdf}{A note on rational homotopy of biquotients}, Section 2. Here it is applied to the entire background comparison, not merely one isolated square.
+Homotopy pullback is a functor on diagrams with all their coherences. Apply it to the universal classifying diagram just constructed. On its polynomial side, use the usual relative path resolution of the diagonal of the target classifying space. In Chern coordinates, this is the Koszul path resolution that gives (5). A direct primary account of the classifying-space path construction is Kapovitch, \href{https://www.math.utoronto.ca/vtk/biquotient.pdf}{A note on rational homotopy of biquotients}~\cite{Kapovitchc3f3b}, Section 2. Here it is applied to the entire background comparison, not merely one isolated square.
 
 For an ordinary incidence, write \(d_E=c(D_E)\) and \(d_F=c(D_F)\). Its model is
 
@@ -2324,7 +2462,7 @@ dT+T\star T=0
 
 is the finite collection of dg-nerve identities, with \(\star\) given by deconcatenating a chain and composing the corresponding maps. This is the promised explicit location of the fixed background cup-cochains and their higher module operations.
 
-A precise primary reference for the linear dg-nerve conventions is Lurie, \href{https://people.math.harvard.edu/~lurie/papers/HA.pdf}{Higher Algebra}, Construction 1.3.1.6 and Remark 1.3.1.12, with Construction 1.3.1.13 and Proposition 1.3.1.17. The mapping simplices there are realized by chain maps from normalized chains of simplices. The bar and higher-functor formalism is also described in Keller, \href{https://webusers.imj-prg.fr/~bernhard.keller/publ/ainffun.pdf}{A-infinity algebras, modules and functor categories}. The formulas here use finite free modules and are meaningful over \(\mathbb Z\) once their coefficients are integral.
+A precise primary reference for the linear dg-nerve conventions is Lurie, \href{https://people.math.harvard.edu/~lurie/papers/HA.pdf}{Higher Algebra}~\cite{Lurie20176f938}, Construction 1.3.1.6 and Remark 1.3.1.12, with Construction 1.3.1.13 and Proposition 1.3.1.17. The mapping simplices there are realized by chain maps from normalized chains of simplices. The bar and higher-functor formalism is also described in Keller, \href{https://webusers.imj-prg.fr/~bernhard.keller/publ/ainffun.pdf}{A-infinity algebras, modules and functor categories}~\cite{Keller2006b95a5}. The formulas here use finite free modules and are meaningful over \(\mathbb Z\) once their coefficients are integral.
 
 The determinant block is held fixed in its actual integral model throughout. It can be included in the universal projective background by the determinant/Plücker classifying maps, and in the local transfer as a prescribed subdiagram. Thus the first-Chern and degree-one data are not rescaled merely because one arbitrary polynomial contraction produced rational representatives. Higher coordinates can be normalized relative to this prescribed block.
 
@@ -2412,7 +2550,7 @@ Combined with the already reconstructed \href{main.pdf\#nameddest=result-recover
 
 The argument does not imply that general equivariant closed flags are affine. Multiple independent complement series are not a module variable, and their higher operations are not covered by (3), (7), or the linear transfer. It also does not numerically evaluate the residual thin-group cost or the Moore-space asymptotic bundle cost.
 
-The functorial formality input is the cited primary theorem in \href{https://arxiv.org/pdf/1703.06816}{arXiv:1703.06816}. The single-object comparison, finite universal diagram, derived path comparison and bounded integral realization are proved here. These supply the realization hypothesis of the finite-residue and ordinary finite-stage reductions. No equivariant branching decision theorem or numerical thin-cost formula is inferred.
+The functorial formality input is the cited primary theorem in \href{https://arxiv.org/pdf/1703.06816}{arXiv:1703.06816}~\cite{Cirici2020cd2bd}. The single-object comparison, finite universal diagram, derived path comparison and bounded integral realization are proved here. These supply the realization hypothesis of the finite-residue and ordinary finite-stage reductions. No equivariant branching decision theorem or numerical thin-cost formula is inferred.
 
 \section{Coherent translations through finite homotopy fibers}\hypertarget{result-coherent-translations-through-finite-homotopy-fibers}{}\label{result-coherent-translations-through-finite-homotopy-fibers}
 
@@ -2558,9 +2696,9 @@ The required construction is the simultaneous relative translation construction 
 
 \subsubsection{Primary inputs}\hypertarget{primary-inputs}{}\label{primary-inputs}
 
-Fedor Manin, *Rational homotopy type and computability*, \url{https://arxiv.org/pdf/2007.10632} , Lemmas 3.3 and 3.6, Theorem 5.1 and the finite-coset method in Section 6. The present proof uses the finite-coefficient power-killing argument and finite-fiber lifting; it does not quote Manin as already proving the coherent-diagram theorem.
+Fedor Manin, *Rational homotopy type and computability*, \cite{Manin2023503e2} , Lemmas 3.3 and 3.6, Theorem 5.1 and the finite-coset method in Section 6. The present proof uses the finite-coefficient power-killing argument and finite-fiber lifting; it does not quote Manin as already proving the coherent-diagram theorem.
 
-Marek Filakovský and Lukáš Vokřínek, *Computing homotopy classes for diagrams*, \url{https://arxiv.org/pdf/2104.10152} , for effective cellular/cofibrant diagram and Postnikov machinery. Their stable-range theorem is not invoked outside its range. Here the finite lifting choices come from the separate finite-fiber hypothesis.
+Marek Filakovský and Lukáš Vokřínek, *Computing homotopy classes for diagrams*, \cite{Filakovsky202336a91} , for effective cellular/cofibrant diagram and Postnikov machinery. Their stable-range theorem is not invoked outside its range. Here the finite lifting choices come from the separate finite-fiber hypothesis.
 
 The actual finite target models and geometric relative realizations are supplied by the project's effective bundle-embedding algorithms and the companion note *Effective finite models for universal covers of embedding components*.
 
@@ -2705,11 +2843,11 @@ The compact criterion, the finiteness-plus-(R23) formulation, and the previously
 
 \subsubsection{Sources}\hypertarget{sources}{}\label{sources}
 
-Antoine--Perera--Thiel, \url{https://arxiv.org/pdf/1410.0483}, retrieved version 3. Proposition 5.2.10 gives the finiteness and functional equivalences; Proposition 5.3.16 gives the compact--soft dichotomy; Theorem 5.3.12 gives comparison with a soft source; Theorem 5.2.18 gives uniform functional comparison; Theorem 5.6.10 and its proof give the compact-cancellation reduction. Propositions 5.6.8--5.6.9 contain the underlying stable-comparison mechanism behind Lemma 1.
+Antoine--Perera--Thiel, \cite{Antoine2018c1d8f}, retrieved version 3. Proposition 5.2.10 gives the finiteness and functional equivalences; Proposition 5.3.16 gives the compact--soft dichotomy; Theorem 5.3.12 gives comparison with a soft source; Theorem 5.2.18 gives uniform functional comparison; Theorem 5.6.10 and its proof give the compact-cancellation reduction. Propositions 5.6.8--5.6.9 contain the underlying stable-comparison mechanism behind Lemma 1.
 
-Gardella--Perera, \url{https://arxiv.org/pdf/2212.02290}, Question 16.6, retrieved v2 p.57; published version \url{https://doi.org/10.4171/EMSS/84}.
+Gardella--Perera, \cite{GP}, Question 16.6, retrieved v2 p.57; published version \cite{GP}.
 
-Lin, *Strict comparison and stable rank one*, J. Funct. Anal. 289 (2025), 111065, \url{https://doi.org/10.1016/j.jfa.2025.111065}, Corollary 1.3 and Theorem 1.4 in the published version.
+Lin, *Strict comparison and stable rank one*, J. Funct. Anal. 289 (2025), 111065, \cite{Lin2025538ed}, Corollary 1.3 and Theorem 1.4 in the published version.
 
 \section{Computability and the boundary of the decision procedures}\hypertarget{result-computability-and-the-boundary-of-the-decision-procedures}{}\label{result-computability-and-the-boundary-of-the-decision-procedures}
 
@@ -2717,13 +2855,13 @@ This section explains the general fiberwise obstruction and motivates the relati
 
 The historical frontier explicitly rejects a countable rational-positive-element basis with norm-approximation witnesses as merely a universal presentation, and rejects an unevaluated geometric-dimension oracle. Those objections remain valid. A useful algorithmic result would need to replace bundle-embedding and compatibility questions by terminating finite topological calculations.
 
-Fedor Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3(21 March2022), TheoremA, gives a terminating extension algorithm for simply connected finite-type targets rationally equivalent to an H-space through the relevant dimension. The primary PDF is \url{https://arxiv.org/pdf/2007.10632}. Corollary1.1 discusses classification and extension of principal bundles for connected Lie groups, provided their classifying spaces have a computable representation. Its computational-model caveat is explicit. The theorem also gives a finitely generated abelian group acting with finitely many orbits and finite stabilizers on the relative mapping set.
+Fedor Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3(21 March2022), TheoremA, gives a terminating extension algorithm for simply connected finite-type targets rationally equivalent to an H-space through the relevant dimension. The primary PDF is \cite{Manin2023503e2}. Corollary1.1 discusses classification and extension of principal bundles for connected Lie groups, provided their classifying spaces have a computable representation. Its computational-model caveat is explicit. The theorem also gives a finitely generated abelian group acting with finitely many orbits and finite stabilizers on the relative mapping set.
 
 Section1.4 is decisive for the attempted shortcut. A rational H-space fiber alone does not imply decidability of lifting extensions. Example1.3 constructs a fibration with fiber rationally a product of odd spheres but encodes an undecidable quadratic Diophantine problem in the interaction between base and fiber. Therefore neither the ordinary extension theorem nor the slogan that complex Stiefel fibers are rationally simple proves an algorithm for variable-rank Hilbert-module embeddings. No such algorithm is claimed here.
 
 A narrower possible route is still worth checking. The rational characteristic classes of a rank-q complex bundle are constrained by its prescribed stable K-class; unlike the real even-rank case, no new Euler-class square root is introduced. One may hope to use Manin's effective finite-orbit description to enumerate the finitely many actual rank-q bundles with a fixed rational Chern character, test their integral stable classes, and then test E direct-sum G isomorphic to F. This would require explicit computable Grassmannian models, an effective bound/enumeration for the rational fiber, and compatibility of the reported action with characteristic classes. These additional constructions are supplied for ordinary relative bundle embeddings in Section~\ref{result-a-terminating-decision-procedure-for-relative-complex-bundle-embeddings}. Variable-rank gluing still requires the whole coherent diagram, constructed in Section~\ref{result-coherent-rational-chern-models-and-bounded-integral-realization-for-ordinary-closed-flags}.
 
-Manin and Weinberger's *Algorithmic Aspects of Immersibility and Embeddability*, IMRN2024, provides a further warning: unstable real bundle lifting can be undecidable because the Euler class squares to a fixed Pontryagin class. The primary article is \url{https://academic.oup.com/imrn/article/2024/17/12433/7728827}. This does not establish undecidability for complex Cuntz comparison, and no such inference is made.
+Manin and Weinberger's *Algorithmic Aspects of Immersibility and Embeddability*, IMRN2024, provides a further warning: unstable real bundle lifting can be undecidable because the Euler class squares to a fixed Pontryagin class. The primary article is \cite{Manin202408476}. This does not establish undecidability for complex Cuntz comparison, and no such inference is made.
 
 The next useful test is a complete effective construction for prescribed stable complex rank with boundary data. It must not be silently replaced by the general norm-witness presentation already rejected in the historical record.
 
@@ -2797,7 +2935,7 @@ This is a finite-range construction. No single finite CW complex is asserted to 
 
 It supplies a concrete missing input for higher coherent-diagram work: effective Postnikov data are obtainable from the preceding actual representative and nullhomotopy algorithms. It does not yet prove that the torsion obstructions of an arbitrary rationally affine diagram are periodic in its solution lattice. That further step needs an integral coherent action or another explicit finite-period argument.
 
-The primary general algorithms for simply connected Postnikov stages, lifting-extension and homotopy tests are summarized in Fedor Manin, *Rational homotopy type and computability*, Theorem 5.1, \url{https://arxiv.org/pdf/2007.10632} . The finite-diagram Postnikov and cofibrant-resolution machinery is developed by Marek Filakovský and Lukáš Vokřínek, *Computing homotopy classes for diagrams*, \url{https://arxiv.org/pdf/2104.10152} . Their stable-range theorem is not being used to claim an unrestricted integral diagram decision here. The additional geometric input is the relative bundle embedding decision, which realizes every cell attachment above as an actual family.
+The primary general algorithms for simply connected Postnikov stages, lifting-extension and homotopy tests are summarized in Fedor Manin, *Rational homotopy type and computability*, Theorem 5.1, \cite{Manin2023503e2} . The finite-diagram Postnikov and cofibrant-resolution machinery is developed by Marek Filakovský and Lukáš Vokřínek, *Computing homotopy classes for diagrams*, \cite{Filakovsky202336a91} . Their stable-range theorem is not being used to claim an unrestricted integral diagram decision here. The additional geometric input is the relative bundle embedding decision, which realizes every cell attachment above as an actual family.
 
 \section{Effective homotopy groups with a fixed bundle embedding on a subcomplex}\hypertarget{result-effective-homotopy-groups-with-a-fixed-bundle-embedding-on-a-subcomplex}{}\label{result-effective-homotopy-groups-with-a-fixed-bundle-embedding-on-a-subcomplex}
 
@@ -2894,7 +3032,7 @@ The theorem handles fixed support constraints that have already been encoded as 
 
 \subsubsection{Dependencies}\hypertarget{dependencies}{}\label{dependencies}
 
-The integral equality algorithm is the relative complex bundle-embedding decision in Section~\ref{result-a-terminating-decision-procedure-for-relative-complex-bundle-embeddings}. The effective gauge model is supplied by Section~\ref{result-effective-embedding-orbits-and-complete-boundary-images}, and the absolute homotopy-group construction by Section~\ref{result-effective-homotopy-groups-of-fixed-rank-bundle-embedding-spaces}. The external algorithm is Fedor Manin, \emph{Rational homotopy type and computability}, \url{https://arxiv.org/pdf/2007.10632}, in its finite-range relative form. The proof above states the additional relative constructions explicitly.
+The integral equality algorithm is the relative complex bundle-embedding decision in Section~\ref{result-a-terminating-decision-procedure-for-relative-complex-bundle-embeddings}. The effective gauge model is supplied by Section~\ref{result-effective-embedding-orbits-and-complete-boundary-images}, and the absolute homotopy-group construction by Section~\ref{result-effective-homotopy-groups-of-fixed-rank-bundle-embedding-spaces}. The external algorithm is Fedor Manin, \emph{Rational homotopy type and computability}, \cite{Manin2023503e2}, in its finite-range relative form. The proof above states the additional relative constructions explicitly.
 
 \section{Effective unitary section groups and torsor sections in every finite dimension}\hypertarget{result-effective-unitary-section-groups-and-torsor-sections-in-every-finite-dimension}{}\label{result-effective-unitary-section-groups-and-torsor-sections-in-every-finite-dimension}
 
@@ -2930,7 +3068,7 @@ Here \(\pi_0\) is trivial. For \(U(n)\), \(\pi_1\) is computed by determinant wi
                                                                \tag{3}
 \] reduces the higher sphere computations to the simply connected finite complex \(SU(n)\). This is a space decomposition, not an assertion that the matrix group law becomes direct-product multiplication. Effective finite Postnikov and homotopy computations for simply connected finite complexes provide the required groups and sphere-class tests. Once a supplied sphere is known to be zero, a relative null can also be found by enumeration of finite simplicial or semialgebraic nulls with exact boundary carrier data; existence makes this construction terminate.
 
-The standard finite effective-homotopy input is recorded, for example, in Manin, *Rational homotopy type and computability*, Theorem 5.1(d), (e), (g), and its cited finite Postnikov constructions, \url{https://arxiv.org/pdf/2007.10632} . We use only these ordinary sphere computations and actual nulls in fixed unitary groups. No algorithm for the section space is assumed. All induced maps below are evaluated on actual representative families.
+The standard finite effective-homotopy input is recorded, for example, in Manin, *Rational homotopy type and computability*, Theorem 5.1(d), (e), (g), and its cited finite Postnikov constructions, \cite{Manin2023503e2} . We use only these ordinary sphere computations and actual nulls in fixed unitary groups. No algorithm for the section space is assumed. All induced maps below are evaluated on actual representative families.
 
 Finite products, inversion, matrix multiplication, prescribed transition maps, cellular collapses and collar homotopies remain effective. An exact prescribed boundary is carried by its actual map and its mapping collar; it need not become literally simplicial after a replacement. The all-dimensional relative semialgebraic replacement justifies algebraic semialgebraic representatives whenever that coding is desired.
 
@@ -3265,7 +3403,7 @@ The proviso in the preceding paragraph is substantive. The finite localized bund
 
 \subsubsection{Sources and scope}\hypertarget{sources-and-scope}{}\label{sources-and-scope}
 
-The localization fact used in the one-cell proof is Theorem6.1.2 of J.P.May and K.Ponto, *More Concise Algebraic Topology*, author PDF \url{https://math.uchicago.edu/~may/PAPERS/116.pdf}, printed pp.111-112. Their Theorem9.1.1 and Corollary9.1.2, printed p.176, give the rational H-space structure used with the standard unitary cohomology generators. The finite-primary decomposition, relative disk argument, simultaneous induction and its exact input conditions are proved above.
+The localization fact used in the one-cell proof is Theorem6.1.2 of J.P.May and K.Ponto, *More Concise Algebraic Topology*, author PDF \cite{May20129d65c}, printed pp.111-112. Their Theorem9.1.1 and Corollary9.1.2, printed p.176, give the rational H-space structure used with the standard unitary cohomology generators. The finite-primary decomposition, relative disk argument, simultaneous induction and its exact input conditions are proved above.
 
 The theorem resolves an arithmetic gluing step once complete compatible local constructions and their finite cell types are supplied. It does not decide arbitrary integral affine diagrams, solve a new homotopy group, justify a missing unitary lift, or establish any P7 exterior interface.
 
@@ -3308,7 +3446,7 @@ The refinement also handles the enlarged deck groups. Use the pullback of (1), s
 
 Relabel the final subgroups and quotients again by \(L_i,Q_i\).
 
-\subsubsection{The finite two-type coherence ledger}\hypertarget{the-finite-two-type-coherence-ledger}{}\label{the-finite-two-type-coherence-ledger}
+\subsubsection{Finite two-type coherence data}\hypertarget{the-finite-two-type-coherence-ledger}{}\label{the-finite-two-type-coherence-ledger}
 
 After these refinements, every lifted structural map and every deck map is homotopic on the two-type to a map linear in the torus and \(K(M,2)\) coordinates, with its fixed basepoint translation retained. For connected \(P_i,P_j\), the mapping-space calculation is \[
 \pi_1\operatorname{Map}(P_i,P_j)
@@ -3605,7 +3743,7 @@ This extends the operational range of fixed object two dimensional coherence dec
 
 More generally, the theorem applies to every d\ensuremath{\text{\symbolfont\char"2265}}3 with the full (d\ensuremath{\text{\symbolfont\char"2212}}2)-skeleton fixed. It can therefore decide an exact final stage of a higher cone diagram once all lower choices have been specified, including finite torsion obstructions. It does not establish the correct geometric incidence model for arbitrary varying-rank positive fields or the cofinal comparison required for full Cu.
 
-The effective input is proved in effective homotopy groups of bundle embedding spaces, relative embedding space homotopy groups and relative complex bundle embedding decision. The algebra in (1) is ordinary relative cellular obstruction theory, made explicit here with all basepoint transports and repeated occurrences retained. Primary general algorithm references include F. Manin, *Rational homotopy type and computability*, \url{https://arxiv.org/pdf/2007.10632}, and M. Filakovský--L. Vokřínek, *Computing homotopy classes for diagrams*, \url{https://arxiv.org/pdf/2104.10152}. Their broader statements are not substituted for the specific geometric input or the proof above.
+The effective input is proved in effective homotopy groups of bundle embedding spaces, relative embedding space homotopy groups and relative complex bundle embedding decision. The algebra in (1) is ordinary relative cellular obstruction theory, made explicit here with all basepoint transports and repeated occurrences retained. Primary general algorithm references include F. Manin, *Rational homotopy type and computability*, \cite{Manin2023503e2}, and M. Filakovský--L. Vokřínek, *Computing homotopy classes for diagrams*, \cite{Filakovsky202336a91}. Their broader statements are not substituted for the specific geometric input or the proof above.
 
 \section{Integral ordinary Stiefel comparison and triangular Chern incidence}\hypertarget{result-integral-ordinary-stiefel-comparison-and-triangular-chern-incidence}{}\label{result-integral-ordinary-stiefel-comparison-and-triangular-chern-incidence}
 
@@ -3726,7 +3864,7 @@ When q\ensuremath{\text{\symbolfont\char"2265}}1, both spaces in (11) are simply
 
 The total and base spaces Y and E in (6) are also simply connected. For q\ensuremath{\text{\symbolfont\char"2265}}1 the target K in (4) has no π2. For q=0 and a=b\ensuremath{\text{\symbolfont\char"2265}}1, the degree-two class θ1=c1(F)\ensuremath{\text{\symbolfont\char"2212}}c1(E) induces a surjection π2(B)=Z\ensuremath{\text{\symbolfont\char"2295}}Z\ensuremath{\text{\symbolfont\char"2192}}Z, so π1(E)=0. When a=0 the high-coordinate list is empty, the classifying-space map is the identity on BU(b), and the Stiefel and comparison fibers are points; this also covers a=b=0 without invoking a determinant coordinate.
 
-The finite-fiber lifting primitive in Manin's \href{https://arxiv.org/pdf/2007.10632}{Rational homotopy type and computability}, Theorem 5.1(h), is therefore applicable to a fixed comparison of the form (6), after the finite complexes and required effective Postnikov data have been specified. Its statement concerns finite homotopy groups of the map; it does not require that a generic homotopy fiber be simply connected. The stronger connectedness here comes from the particular odd-degree target and the literal determinant.
+The finite-fiber lifting primitive in Manin's \href{https://arxiv.org/pdf/2007.10632}{Rational homotopy type and computability}~\cite{Manin2023503e2}, Theorem 5.1(h), is therefore applicable to a fixed comparison of the form (6), after the finite complexes and required effective Postnikov data have been specified. Its statement concerns finite homotopy groups of the map; it does not require that a generic homotopy fiber be simply connected. The stronger connectedness here comes from the particular odd-degree target and the literal determinant.
 
 For an actual pair E,F over a finite base X, pull back the entire universal construction along its classifying map X\ensuremath{\text{\symbolfont\char"2192}}B. This gives an actual affine comparison for the bundle of isometries E\ensuremath{\text{\symbolfont\char"2192}}F. Its affine torsor may have no section; that is the relevant characteristic obstruction, not a failure of the fiberwise construction.
 
@@ -4126,7 +4264,7 @@ The torsion/almost-unperforation equivalence and the conditional scalar-gauge co
 
 The analytic input is the preceding \href{../jiang-su-morphisms/main.pdf}{\emph{Nonunique unital Jiang--Su Cuntz-semigroup morphisms for Villadsen algebras of the first type Exact soft roots and a solution of Problem 16.3}}, Sections ``Small spectral bands in diagonal limits'' and ``Dimension zero and exact divisibility of the soft part.'' Its scope has been checked directly against the proof, rather than inferred from the narrower title of its main geometric corollary.
 
-Primary sources are Hannes Thiel, *Ranks of operators in simple C*-algebras with stable rank one*, \href{https://arxiv.org/pdf/1711.04721}{arXiv:1711.04721v3}, Proposition 2.8, Remarks 9.2 and 9.7, and Theorems 9.5--9.6; Hannes Thiel and Eduard Vilalta, *Covering dimension of Cuntz semigroups*, \href{https://arxiv.org/pdf/2101.04522}{arXiv:2101.04522v2}, Proposition 3.16, Section 6, Proposition 7.3 and Theorem 7.8; F. Ortus and E. Pardo, *Monoids of intervals of simple refinement monoids and non-stable K-theory of multiplier algebras*, \href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y&sequence=1}{primary manuscript}, Proposition 3.8; G. A. Elliott, T. M. Ho and A. S. Toms, *A class of simple C*-algebras with stable rank one*, \href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{primary manuscript}, Theorem 4.1; and L. Robert, *Classification of inductive limits of 1-dimensional NCCW complexes*, \href{https://arxiv.org/html/1007.1964v3}{arXiv:1007.1964v3}, Theorems 1.0.1 and 3.2.2(i).
+Primary sources are Hannes Thiel, *Ranks of operators in simple C*-algebras with stable rank one*, \href{https://arxiv.org/pdf/1711.04721}{arXiv:1711.04721v3}~\cite{Thiel2020026ee}, Proposition 2.8, Remarks 9.2 and 9.7, and Theorems 9.5--9.6; Hannes Thiel and Eduard Vilalta, *Covering dimension of Cuntz semigroups*, \href{https://arxiv.org/pdf/2101.04522}{arXiv:2101.04522v2}~\cite{Thiel2022a36b6}, Proposition 3.16, Section 6, Proposition 7.3 and Theorem 7.8; F. Ortus and E. Pardo, *Monoids of intervals of simple refinement monoids and non-stable K-theory of multiplier algebras*, \href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y&sequence=1}{primary manuscript}~\cite{Ortus2003b1cea}, Proposition 3.8; G. A. Elliott, T. M. Ho and A. S. Toms, *A class of simple C*-algebras with stable rank one*, \href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{primary manuscript}~\cite{Elliott200948220}, Theorem 4.1; and L. Robert, *Classification of inductive limits of 1-dimensional NCCW complexes*, \href{https://arxiv.org/html/1007.1964v3}{arXiv:1007.1964v3}~\cite{Robert2012dcedb}, Theorems 1.0.1 and 3.2.2(i).
 
 \section{Linear rational models for complex monomorphisms and rank-change maps}\hypertarget{result-linear-rational-models-for-complex-monomorphisms-and-rank-change-maps}{}\label{result-linear-rational-models-for-complex-monomorphisms-and-rank-change-maps}
 
@@ -4271,15 +4409,15 @@ This argument does not cover arbitrary parameter-dependent base maps without fur
 
 \subsubsection{Newly located lifting theorem and its exact relevance}\hypertarget{newly-located-lifting-theorem-and-its-exact-relevance}{}\label{newly-located-lifting-theorem-and-its-exact-relevance}
 
-Helen Epelbaum, *Immersibility of manifolds is decidable in odd codimension*, arXiv:2406.07788v3 (29 October2024), proves in Theorem5.1 a lifting decision algorithm for a fibration of simply connected finite-type spaces with simply connected fiber, when a supplied relative minimal model has linear differential through the required dimension. The primary preprint is \url{https://arxiv.org/html/2406.07788v3} . The corresponding earlier dissertation theorem is Theorem3.0.1 of *On the Computability of Immersions*, University of California, Santa Barbara, September2024, at
+Helen Epelbaum, *Immersibility of manifolds is decidable in odd codimension*, arXiv:2406.07788v3 (29 October2024), proves in Theorem5.1 a lifting decision algorithm for a fibration of simply connected finite-type spaces with simply connected fiber, when a supplied relative minimal model has linear differential through the required dimension. The primary preprint is \cite{Epelbaum20245c78e} . The corresponding earlier dissertation theorem is Theorem3.0.1 of *On the Computability of Immersions*, University of California, Santa Barbara, September2024, at
 
-\url{https://escholarship.org/content/qt9r90w79k/qt9r90w79k/_noSplash/_3abda6b81bdcf9af4b6819a4cf04f86f.pdf} .
+\cite{Epelbaum20249ce81} .
 
 Preprint Lemma4.2 gives the rational linear-equation step, Theorem4.7 gives the fiberwise Hopf--Mal'cev structure, and Theorem5.1 addresses the integral lifting algorithm. The theorem is stated for an ordinary fibration and a simply connected domain. It is not, as stated, a theorem about an arbitrary finite diagram of rank strata. The model (4) verifies its relevant linearity hypothesis for the universal complex monomorphism fibration when q\ensuremath{\text{\symbolfont\char"2265}}1, providing a second route to part of the fixed-rank sector. Our relative finite-complement proof remains broader in its specified boundary and domain hypotheses and does not depend on importing this theorem.
 
 Marek Filakovský and Lukáš Vokřínek, *Computing Homotopy Classes for Diagrams*, Discrete \& Computational Geometry70 (2023), 866--920, supplies effective homotopy methods for finite diagrams under a connectivity/dimension condition. Its primary article is
 
-\url{https://link.springer.com/article/10.1007/s00454-023-00513-0} .
+\cite{Filakovsky202336a91} .
 
 That stable-range theorem cannot simply be applied to remove all rank-gap assumptions. It is useful infrastructure for a possible diagram version of the fiberwise linear method. Establishing that version, or replacing it by a direct finite torsion-and-lattice construction for the concrete monomorphism diagram, remains a research obligation.
 
@@ -4792,7 +4930,7 @@ The resulting rational comparison is to an affine simplicial-abelian diagram. It
 
 The final finite-residue theorem must then do two things: solve the affine integral cochain equations for all rationally free parameters, and prove a computable finite-index period subgroup for the remaining finite-fiber lifting problem, relative to every common face. The original theorem supplied these data, retained the finite local systems, and tested every residue by a finite Postnikov lifting calculation. The assertion of finite periods, including coherent relative translations, is a substantive theorem. It does not follow just from the facts that each Stiefel fiber is rationally an H-space or that individual arrows induce linear maps on rational homotopy.
 
-The coherent integral realization is constructed in Section~\ref{result-coherent-rational-chern-models-and-bounded-integral-realization-for-ordinary-closed-flags} and combined with the finite-residue theorem of Section~\ref{result-bounded-finite-residues-from-an-actual-coherent-affine-comparison}. Manin, \href{https://arxiv.org/pdf/2007.10632}{\emph{Rational homotopy type and computability}}, Section 1.4, explains why a generic rational-H-space fiber argument would be insufficient. Theorem 5.1(h) there is used only as the finite-fiber lifting primitive after the actual comparison has been constructed.
+The coherent integral realization is constructed in Section~\ref{result-coherent-rational-chern-models-and-bounded-integral-realization-for-ordinary-closed-flags} and combined with the finite-residue theorem of Section~\ref{result-bounded-finite-residues-from-an-actual-coherent-affine-comparison}. Manin, \href{https://arxiv.org/pdf/2007.10632}{\emph{Rational homotopy type and computability}}~\cite{Manin2023503e2}, Section 1.4, explains why a generic rational-H-space fiber argument would be insufficient. Theorem 5.1(h) there is used only as the finite-fiber lifting primitive after the actual comparison has been constructed.
 
 \subsection{Why the equivariant hardness does not contradict this input}\hypertarget{why-the-equivariant-hardness-does-not-contradict-this-input}{}\label{why-the-equivariant-hardness-does-not-contradict-this-input}
 
@@ -5062,7 +5200,7 @@ Thus these fibers fit exactly the fundamental-group alternative covered by the s
 
 The result decides the stated finite coherent extension problem under an actual effective affine comparison inducing a fundamental-group isomorphism. It retains all finite local systems and the whole prescribed boundary. It does not assert a theorem for arbitrary fundamental groups, arbitrary higher comparisons, or arbitrary variable-rank Hilbert modules.
 
-The power-killing input is Fedor Manin, *Rational homotopy type and computability*, Lemma 3.3 and the relative methods around Lemma 3.6, \url{https://arxiv.org/pdf/2007.10632} . The companion simply connected theorem cites the ordinary finite-fiber algorithm. The present note supplies the needed actual fiber-pair and cellular argument instead of falsely quoting that theorem as covering every non-simply-connected target.
+The power-killing input is Fedor Manin, *Rational homotopy type and computability*, Lemma 3.3 and the relative methods around Lemma 3.6, \cite{Manin2023503e2} . The companion simply connected theorem cites the ordinary finite-fiber algorithm. The present note supplies the needed actual fiber-pair and cellular argument instead of falsely quoting that theorem as covering every non-simply-connected target.
 
 \section{A bounded obstruction to affine delooping of finite unitary block sums}\hypertarget{result-a-bounded-obstruction-to-affine-delooping-of-finite-unitary-block-sums}{}\label{result-a-bounded-obstruction-to-affine-delooping-of-finite-unitary-block-sums}
 
@@ -5127,9 +5265,9 @@ The pending question is whether the specific source-forgetting and isotropy-bran
 
 \subsubsection{Sources}\hypertarget{sources-1}{}\label{sources-1}
 
-Bruner--Catanzaro--May, *Characteristic classes*, Chapter 3, provides the polynomial Chern-class description and Whitney formula used in (2): \url{https://www.math.uchicago.edu/~may/CHAR/charclasses.pdf} . The actual source was reopened on 7 November 2026; its authors and chapter headings were checked directly.
+Bruner--Catanzaro--May, *Characteristic classes*, Chapter 3, provides the polynomial Chern-class description and Whitney formula used in (2): \cite{Bruner120cd} . The actual source was reopened on 7 November 2026; its authors and chapter headings were checked directly.
 
-Stasheff, *L-infinity and A-infinity structures*, Higher Structures 3(1) (2019), 292--326, Sections 2.1 and 2.3, distinguishes primitive classes, delooping, and the coherent maps required for a prescribed homotopy-multiplicative structure: \url{https://higher-structures.math.cas.cz/api/files/issues/Vol3Iss1/Stasheff} . The obstruction (3)--(4) is the explicit calculation in this note; no external theorem about formality of the Stiefel diagram is invoked.
+Stasheff, *L-infinity and A-infinity structures*, Higher Structures 3(1) (2019), 292--326, Sections 2.1 and 2.3, distinguishes primitive classes, delooping, and the coherent maps required for a prescribed homotopy-multiplicative structure: \cite{Stasheff201905c7e} . The obstruction (3)--(4) is the explicit calculation in this note; no external theorem about formality of the Stiefel diagram is invoked.
 
 \section{A terminating decision procedure for relative complex bundle embeddings}\hypertarget{result-a-terminating-decision-procedure-for-relative-complex-bundle-embeddings}{}\label{result-a-terminating-decision-procedure-for-relative-complex-bundle-embeddings}
 
@@ -5307,11 +5445,11 @@ The result does not by itself decide a variable-rank positive-field comparison. 
 
 \subsubsection{Primary sources and attribution}\hypertarget{primary-sources-and-attribution}{}\label{primary-sources-and-attribution}
 
-F. Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3, \url{https://arxiv.org/pdf/2007.10632}. Theorem A is the ordinary extension theorem; Theorem5.1(a)--(h) supplies the effective constructions and the finite relative-lift computation. Section1.4 and Example1.3 explain why general rational-H-space fiber lifting is not enough.
+F. Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3, \cite{Manin2023503e2}. Theorem A is the ordinary extension theorem; Theorem5.1(a)--(h) supplies the effective constructions and the finite relative-lift computation. Section1.4 and Example1.3 explain why general rational-H-space fiber lifting is not enough.
 
-I. Belegradek, *Intersections in hyperbolic manifolds*, Geometry \& Topology2 (1998),117--144, \url{https://msp.org/gt/1998/2-1/gt-v2-n1-p07-p.pdf}. Proposition13.1 and its proof on pp139--140 give the classical finite Chern-fiber argument. No priority claim is made for that fact.
+I. Belegradek, *Intersections in hyperbolic manifolds*, Geometry \& Topology2 (1998),117--144, \cite{Belegradek1998bb301}. Proposition13.1 and its proof on pp139--140 give the classical finite Chern-fiber argument. No priority claim is made for that fact.
 
-S. Basu and N. Karisani, *Efficient simplicial replacement of semialgebraic sets*, Forum of Mathematics, Sigma, \url{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/efficient-simplicial-replacement-of-semialgebraic-sets/C32B4A3FA99FAF864D70274612ADA1C2}. Its introduction states the classical terminating semialgebraic triangulation algorithm and its doubly exponential bound, with the original reference to Basu--Pollack--Roy, *Algorithms in Real Algebraic Geometry*, Chapter5. Only termination and finite exact models are needed here; the newer efficiency theorem is not required.
+S. Basu and N. Karisani, *Efficient simplicial replacement of semialgebraic sets*, Forum of Mathematics, Sigma, \cite{Basu2023f300b}. Its introduction states the classical terminating semialgebraic triangulation algorithm and its doubly exponential bound, with the original reference to Basu--Pollack--Roy, *Algorithms in Real Algebraic Geometry*, Chapter5. Only termination and finite exact models are needed here; the newer efficiency theorem is not required.
 
 The contribution to this project is the complete relative reduction: retain the actual boundary stabilization homotopy, compute finitely many compatible characteristic lifts, and test each by ordinary classifying-homotopy extension. The characteristic-coordinate enumeration on the larger classifier makes compatibility effective without inserting a Chern-class oracle. 
 
@@ -5621,9 +5759,9 @@ The theorem supplies a terminating generator of finite closed-flag inputs, cover
 
 \subsubsection{References}\hypertarget{references-and-provenance}{}\label{references-and-provenance}
 
-Andrew S. Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Proc. London Math. Soc. 96 (2008), 1--25, Lemma 3.8 and Theorem 3.9, printed pp.~9--14: \url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf} . The proof was reopened through its complete neighborhood, spectral-projection and smoothing construction. The semialgebraic preservation argument above is new reasoning from those explicit operations.
+Andrew S. Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Proc. London Math. Soc. 96 (2008), 1--25, Lemma 3.8 and Theorem 3.9, printed pp.~9--14: \cite{Toms20085e11e} . The proof was reopened through its complete neighborhood, spectral-projection and smoothing construction. The semialgebraic preservation argument above is new reasoning from those explicit operations.
 
-S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition, Springer (2006), real closed fields and quantifier-elimination chapters: \url{https://link.springer.com/book/10.1007/3-540-33099-2} . The author's official page links the edition at \url{https://www.math.purdue.edu/~sbasu/} . For an openly accessible account of the effective real-closed-field procedures and semialgebraic components used here, see Basu's author-hosted paper, *Algorithms in Real Algebraic Geometry: A Survey*, sections 2.1 and 3.5: \url{https://www.math.purdue.edu/~sbasu/raag\_survey2011\_final-sep4-2014.pdf} . No complexity estimate from those sources is required here.
+S. Basu, R. Pollack and M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition, Springer (2006), real closed fields and quantifier-elimination chapters: \cite{Basu20066bddb} . The author's official page links the edition at \url{https://www.math.purdue.edu/~sbasu/} . For an openly accessible account of the effective real-closed-field procedures and semialgebraic components used here, see Basu's author-hosted paper, *Algorithms in Real Algebraic Geometry: A Survey*, sections 2.1 and 3.5: \cite{Basu201753f48} . No complexity estimate from those sources is required here.
 
 The Hilbert-module and closed-flag reduction is proved in Section~\ref{result-cofinal-comparison-by-finite-closed-rank-stratum-flags}. This section extends its cofinal input from a fixed finite-matrix field to a countable algebraic alphabet and all stabilized positive fields.
 
@@ -6144,9 +6282,9 @@ The finite relative decision theorem and the new explicit rational models remain
 
 \subsubsection{Primary inputs}\hypertarget{primary-inputs-1}{}\label{primary-inputs-1}
 
-Fedor Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3, TheoremA, §4.1--4.2 and §6.3--6.4: \url{https://arxiv.org/pdf/2007.10632} . The primary text explicitly supplies the strict unit a(0,y)=y, effective finite orbit representatives, and finite stabilizers. The central finite-index gauge-group deduction above applies that structure to the cylinder and proves its compatibility with loop multiplication directly.
+Fedor Manin, *Rational homotopy type and computability*, arXiv:2007.10632v3, TheoremA, §4.1--4.2 and §6.3--6.4: \cite{Manin2023503e2} . The primary text explicitly supplies the strict unit a(0,y)=y, effective finite orbit representatives, and finite stabilizers. The central finite-index gauge-group deduction above applies that structure to the cylinder and proves its compatibility with loop multiplication directly.
 
-M. F. Atiyah and R. Bott, *The Yang--Mills equations over Riemann surfaces*, Philosophical Transactions of the Royal Society of London A308 (1983), Proposition2.4, printed p.540: \url{https://www.math.utoronto.ca/mgualt/Morse\%20Theory/Atiyah-Bott.pdf} . The equivariant-map proof of the classifying-space description is reproduced above and applies to the finite CW bases used here.
+M. F. Atiyah and R. Bott, *The Yang--Mills equations over Riemann surfaces*, Philosophical Transactions of the Royal Society of London A308 (1983), Proposition2.4, printed p.540: \cite{Atiyah1983bcf1d} . The equivariant-map proof of the classifying-space description is reproduced above and applies to the finite CW bases used here.
 
 \section{Exact late-stage and target-first limit quantifiers}\hypertarget{result-exact-late-stage-and-target-first-limit-quantifiers}{}\label{result-exact-late-stage-and-target-first-limit-quantifiers}
 
@@ -6305,7 +6443,7 @@ For nonalgebraic but computably specified connecting data, replace their literal
 
 The finite closed-flag reduction is proved in Section~\ref{result-cofinal-comparison-by-finite-closed-rank-stratum-flags}, and its effective semialgebraic input in Section~\ref{result-effective-semialgebraic-cofinal-inputs-for-closed-flag-comparison}.
 
-The functional-calculus cutoff facts and positive norm perturbation lemma are the standard Cuntz comparison facts used in Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Proposition 2.1, \url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf} . The Hilbert-module order, preservation of increasing suprema and way-below under the induced Cu maps, and inductive-limit setting are those of Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \url{https://arxiv.org/pdf/0705.0341} . The finite-stage detection argument needed here was supplied directly above, including the noninjective case.
+The functional-calculus cutoff facts and positive norm perturbation lemma are the standard Cuntz comparison facts used in Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Proposition 2.1, \cite{Toms20085e11e} . The Hilbert-module order, preservation of increasing suprema and way-below under the induced Cu maps, and inductive-limit setting are those of Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \cite{CEI} . The finite-stage detection argument needed here was supplied directly above, including the noninjective case.
 
 \section{A complete recursive finite-test presentation of the Toms and first-type Villadsen Cuntz semigroups}\hypertarget{result-a-complete-recursive-finite-test-presentation-of-the-toms-and-first-type-villadsen-cuntz-semigroups}{}\label{result-a-complete-recursive-finite-test-presentation-of-the-toms-and-first-type-villadsen-cuntz-semigroups}
 
@@ -6559,15 +6697,15 @@ This does not supply a closed numerical or intrinsic classification of that pres
 
 \subsubsection{12. Source and proof dependencies}\hypertarget{source-and-proof-dependencies}{}\label{source-and-proof-dependencies}
 
-Gardella--Perera, *The modern theory of Cuntz semigroups of C*-algebras*, EMS Surveys in Mathematical Sciences 13 (2026), 133--214, DOI 10.4171/EMSS/84, Section 9 and printed page 206: \url{https://ems.press/content/serial-article-files/52386?nt=1} . The exact Problem 16.1 and 16.2 statements and Theorem 9.6 were reopened for this note.
+Gardella--Perera, *The modern theory of Cuntz semigroups of C*-algebras*, EMS Surveys in Mathematical Sciences 13 (2026), 133--214, DOI 10.4171/EMSS/84, Section 9 and printed page 206: \cite{GP} . The exact Problem 16.1 and 16.2 statements and Theorem 9.6 were reopened for this note.
 
 Villadsen, *Simple C*-algebras with perforation*, Journal of Functional Analysis 154 (1998), 110--116, DOI 10.1006/jfan.1997.3168. This is the survey's reference {[}98{]}, not the distinct 1999 stable-rank construction.
 
-Toms--Winter, *The Elliott conjecture for Villadsen algebras of the first type*, Definitions 3.1--3.2: \url{https://arxiv.org/pdf/math/0611059} . These definitions specify the coordinate/evaluation standard decomposition and its compact-seed generality.
+Toms--Winter, *The Elliott conjecture for Villadsen algebras of the first type*, Definitions 3.1--3.2: \cite{Toms2009cf717} . These definitions specify the coordinate/evaluation standard decomposition and its compact-seed generality.
 
-Elliott--Li--Niu, *Remarks on Villadsen algebras*, Section 2: \url{https://arxiv.org/pdf/2209.10649} . This gives the explicit repeated coordinate/evaluation formula and identifies the two-sphere seed in Villadsen's original construction. Its classification theorem is not used as a substitute for the present Cu computation.
+Elliott--Li--Niu, *Remarks on Villadsen algebras*, Section 2: \cite{Elliott2024f8bad} . This gives the explicit repeated coordinate/evaluation formula and identifies the two-sphere seed in Villadsen's original construction. Its classification theorem is not used as a substitute for the present Cu computation.
 
-Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Theorem 3.9 and positive perturbation preliminaries: \url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf} . Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, especially the compact Hilbert-module comparison theorem and continuity framework: \url{https://arxiv.org/pdf/0705.0341} .
+Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, Theorem 3.9 and positive perturbation preliminaries: \cite{Toms20085e11e} . Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, especially the compact Hilbert-module comparison theorem and continuity framework: \cite{CEI} .
 
 The geometric inputs are proved in Section~\ref{result-cofinal-comparison-by-finite-closed-rank-stratum-flags}, Section~\ref{result-effective-semialgebraic-cofinal-inputs-for-closed-flag-comparison}, Section~\ref{result-a-full-affine-rational-model-for-closed-flag-stiefel-cells} and Section~\ref{result-torus-parameters-and-finite-local-systems-in-coherent-translation}. The algebraic-image late-stage formulas are given in Section~\ref{result-exact-late-stage-and-target-first-limit-quantifiers}. Section 6 above proves the buffered-image variant needed for nonalgebraic evaluation names.
 
@@ -6673,7 +6811,7 @@ Restriction, source forgetting, target addition and conjugation by specified bun
 
 The theorem provides all fixed-degree homotopy groups, actual representative families, homotopy tests, and induced maps for the stated embedding spaces. It does not automatically construct all Postnikov invariants of an arbitrary diagram, decide simultaneous unknown-object higher coherences, or convert a variable-rank source-column problem into a fixed-rank embedding space. Those are separate tasks. In particular, the true-zero support conditions in the three-cone problem cannot be dropped merely because the individual groups in its possible comparison spaces are now computable.
 
-The external algorithmic input is the same Manin finite-orbit extension method used in effective embedding orbits and boundary images, from *Rational homotopy type and computability*, \url{https://arxiv.org/pdf/2007.10632} . The relative embedding decision and its two independent reconstructions remain the integral equality-testing input throughout.
+The external algorithmic input is the same Manin finite-orbit extension method used in effective embedding orbits and boundary images, from *Rational homotopy type and computability*, \cite{Manin2023503e2} . The relative embedding decision and its two independent reconstructions remain the integral equality-testing input throughout.
 
 \section{Exact integral decision for a finite nested flag of bundle embeddings}\hypertarget{result-exact-integral-decision-for-a-finite-nested-flag-of-bundle-embeddings}{}\label{result-exact-integral-decision-for-a-finite-nested-flag-of-bundle-embeddings}
 
@@ -6976,9 +7114,9 @@ For a diagonal AH limit, this materially strengthens the finite alphabet used by
 
 The matrix spectral facts in Section 1 are proved directly above. The expression is useful because the positive gap on each closed rank stratum is explicit and depends semialgebraically on the cutoff; no parameter-uniform appeal to an unbounded certificate search is needed.
 
-Hardt's semialgebraic triviality theorem with compatibility for a finite family of semialgebraic subsets is the standard real-algebraic input: R. M. Hardt, *Semi-algebraic local-triviality in semi-algebraic mappings*, American Journal of Mathematics 102 (1980), 291--302, DOI 10.2307/2374240. The exact compatible-family and normalized-sample version is stated in M. Coste's author notes, *An Introduction to Semialgebraic Geometry*, Theorem 4.1, \url{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf} . A primary algorithmic reference is Basu--Pollack--Roy, *Algorithms in Real Algebraic Geometry*, together with Basu's author survey, \url{https://www.math.purdue.edu/~sbasu/raag\_survey2011\_final-sep4-2014.pdf} . The independent certificate-enumeration implementation in Section 4 spells out the effectivity needed here. The compact homogeneous-space projection \(U(N)\to\operatorname{Flag}\) is a locally trivial bundle; Section 3 gives the exact relative lifting application.
+Hardt's semialgebraic triviality theorem with compatibility for a finite family of semialgebraic subsets is the standard real-algebraic input: R. M. Hardt, *Semi-algebraic local-triviality in semi-algebraic mappings*, American Journal of Mathematics 102 (1980), 291--302, DOI 10.2307/2374240. The exact compatible-family and normalized-sample version is stated in M. Coste's author notes, *An Introduction to Semialgebraic Geometry*, Theorem 4.1, \cite{Coste2002cb2a5} . A primary algorithmic reference is Basu--Pollack--Roy, *Algorithms in Real Algebraic Geometry*, together with Basu's author survey, \cite{Basu201753f48} . The independent certificate-enumeration implementation in Section 4 spells out the effectivity needed here. The compact homogeneous-space projection \(U(N)\to\operatorname{Flag}\) is a locally trivial bundle; Section 3 gives the exact relative lifting application.
 
-The CEI compact-module comparison theorem is Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \url{https://arxiv.org/pdf/0705.0341} . The closed-stratum normalization and its source spectral buffer are proved in Section~\ref{result-cofinal-comparison-by-finite-closed-rank-stratum-flags}.
+The CEI compact-module comparison theorem is Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \cite{CEI} . The closed-stratum normalization and its source spectral buffer are proved in Section~\ref{result-cofinal-comparison-by-finite-closed-rank-stratum-flags}.
 
 The terminating closed-flag topology procedure is constructed in Section~\ref{result-a-full-affine-rational-model-for-closed-flag-stiefel-cells}, with finite local systems treated in Section~\ref{result-torus-parameters-and-finite-local-systems-in-coherent-translation}. Every relative prescription and coherence is retained. The present theorem applies that procedure after the analytic normalization.
 
@@ -7392,9 +7530,9 @@ semialgebraic stage cu order decidability proves the genuinely terminating predi
 
 full toms villadsen cu recursive presentation supplies the original problem statement audit, explicit full-corner diagram, arbitrary seed resolution, and the preceding more general buffered alphabet. The present note uses the stronger decidable stage predicates and proves the sharper path quantifiers directly.
 
-The positive perturbation and cutoff facts are those in Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, \url{https://www.math.purdue.edu/~atoms/stabcuntz.pdf} . The Cu continuity and Hilbert-module framework are Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \url{https://arxiv.org/pdf/0705.0341} . The necessary late-stage norm argument and the summable approximate intertwining are supplied explicitly above, including the noninjective case.
+The positive perturbation and cutoff facts are those in Toms, *Stability in the Cuntz semigroup of a commutative C*-algebra*, \cite{Toms20085e11e} . The Cu continuity and Hilbert-module framework are Coward--Elliott--Ivanescu, *The Cuntz semigroup as an invariant for C*-algebras*, \cite{CEI} . The necessary late-stage norm argument and the summable approximate intertwining are supplied explicitly above, including the noninjective case.
 
-Gardella--Perera, *The modern theory of Cuntz semigroups of C*-algebras*, Sections 9 and 16, \url{https://ems.press/content/serial-article-files/52386?nt=1} ; Toms--Winter, *The Elliott conjecture for Villadsen algebras of the first type*, Definitions 3.1--3.2, \url{https://arxiv.org/pdf/math/0611059} ; Elliott--Li--Niu, *Remarks on Villadsen algebras*, Section 2, \url{https://arxiv.org/pdf/2209.10649} .
+Gardella--Perera, *The modern theory of Cuntz semigroups of C*-algebras*, Sections 9 and 16, \cite{GP} ; Toms--Winter, *The Elliott conjecture for Villadsen algebras of the first type*, Definitions 3.1--3.2, \cite{Toms2009cf717} ; Elliott--Li--Niu, *Remarks on Villadsen algebras*, Section 2, \cite{Elliott2024f8bad} .
 
 \section{Exact arithmetic complexity of computable Cu path names}\hypertarget{result-exact-arithmetic-complexity-of-computable-cu-path-names}{}\label{result-exact-arithmetic-complexity-of-computable-cu-path-names}
 
@@ -7528,7 +7666,7 @@ The rapid-path formulas and their buffer quantifiers are in decidable stage rapi
 
 The input may be nonseparable. The result uses the complete computational presentations for metrizable first-type systems and gives every element, comparison, compact containment, sum and increasing supremum through coherent countably generated seed subalgebras. No global countable basis or absolute algorithm for an unencoded nonmetrizable space is asserted.
 
-The printed Problem 16.2 does not explicitly insert the word ``separable.'' Toms--Winter's Definition 3.2 also literally permits compact Hausdorff seeds. The present theorem therefore does not rely on an implicit separability convention. Problem 16.1 is separable by its referenced Proposition 9.4. The relevant primary statements were reopened in Gardella--Perera, printed pages170 and206, and Toms--Winter, Section3: \url{https://ems.press/content/serial-article-files/52386?nt=1} , \url{https://arxiv.org/pdf/math/0611059} .
+The printed Problem 16.2 does not explicitly insert the word ``separable.'' Toms--Winter's Definition 3.2 also literally permits compact Hausdorff seeds. The present theorem therefore does not rely on an implicit separability convention. Problem 16.1 is separable by its referenced Proposition 9.4. The relevant primary statements were reopened in Gardella--Perera, printed pages170 and206, and Toms--Winter, Section3: \cite{GP} , \cite{Toms2009cf717} .
 
 \subsubsection{1. The original system and its countable seed subsystems}\hypertarget{the-original-system-and-its-countable-seed-subsystems}{}\label{the-original-system-and-its-countable-seed-subsystems}
 
@@ -7980,16 +8118,165 @@ No claim is made that the full Cu semigroup of the non-\(\mathcal Z\)-stable Tom
 
 The separately established Cu-dimension statements for the broader first-type classes, including the zero/one dichotomies, are independent and remain unchanged. This note neither needs nor restricts their hypotheses.
 
-The primary spectral input is N. P. Brown and A. Ciuperca, *Isomorphism of Hilbert modules over stably finite C*-algebras*, Theorem 3.5 and Corollary 3.3, \href{https://arxiv.org/pdf/0811.0958}{arXiv:0811.0958}, published in J. Funct. Anal. 257 (2009), 332--339. Their theorem supplies the equivalence between compactness and a gap above zero. Reflection through an injective map is its immediate spectral consequence.
+The primary spectral input is N. P. Brown and A. Ciuperca, *Isomorphism of Hilbert modules over stably finite C*-algebras*, Theorem 3.5 and Corollary 3.3, \href{https://arxiv.org/pdf/0811.0958}{arXiv:0811.0958}~\cite{BC}, published in J. Funct. Anal. 257 (2009), 332--339. Their theorem supplies the equivalence between compactness and a gap above zero. Reflection through an injective map is its immediate spectral consequence.
 
-The actual Toms construction and the wording of Problems 16.1--16.2 are in Gardella--Perera, \href{https://ems.press/content/serial-article-files/52386}{the primary EMS survey}, Theorem 9.6 and Section 16. The standard Cu perturbation and spectral-cut facts are also recorded there.
+The actual Toms construction and the wording of Problems 16.1--16.2 are in Gardella--Perera, \href{https://ems.press/content/serial-article-files/52386}{the primary EMS survey}~\cite{GP}, Theorem 9.6 and Section 16. The standard Cu perturbation and spectral-cut facts are also recorded there.
 
 The all-elements name convention is given in Section~\ref{result-the-full-toms-villadsen-cu-model-from-a-decidable-geometric-stage-basis}; the general complexity and unit reductions are in Section~\ref{result-exact-arithmetic-complexity-of-computable-cu-path-names}. The compactness upper bound here requires only constant-rank recognition by real quantifier elimination, and does not depend on the full closed-flag decision theorem.
 
-\section*{AI assistance and attribution}
-This work was developed with AI assistance in research, source checking and exposition.
-The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
-AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
-The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+% BEGIN STANDARD BIBLIOGRAPHY
+\begin{thebibliography}{99}
+\bibitem{Antoine2018c1d8f}
+Ramon Antoine, Francesc Perera, and Hannes Thiel, \emph{Tensor products and regularity properties of Cuntz semigroups}, Memoirs of the American Mathematical Society \textbf{251} (2018), no.~1199, viii+191.
+\href{https://doi.org/10.1090/memo/1199}{doi:10.1090/memo/1199}. \href{https://arxiv.org/abs/1410.0483}{arXiv:1410.0483}.
+
+\bibitem{Atiyah1983bcf1d}
+Michael Francis Atiyah and Raoul Bott, \emph{The Yang-Mills equations over Riemann surfaces}, Philosophical Transactions of the Royal Society of London. Series A, Mathematical and Physical Sciences \textbf{308} (1983), no.~1505, 523–615.
+\href{https://doi.org/10.1098/rsta.1983.0017}{doi:10.1098/rsta.1983.0017}. \href{https://www.math.utoronto.ca/mgualt/Morse\%20Theory/Atiyah-Bott.pdf}{consulted text}.
+
+\bibitem{Basu20066bddb}
+Saugata Basu, Richard Pollack, and Marie-Françoise Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Algorithms and Computation in Mathematics 10, Springer, 2006.
+\href{https://doi.org/10.1007/3-540-33099-2}{doi:10.1007/3-540-33099-2}. \href{https://link.springer.com/book/10.1007/3-540-33099-2}{consulted text}.
+
+\bibitem{Basu201753f48}
+Saugata Basu, \emph{Algorithms in Real Algebraic Geometry: A Survey}, Panoramas et Synthèses \textbf{51} (2017), 107–153.
+The consulted author manuscript is the 4 September 2014 version, arXiv:1409.1534v1.
+\href{https://arxiv.org/abs/1409.1534v1}{arXiv:1409.1534v1}. \href{https://www.math.purdue.edu/~sbasu/raag\_survey2011\_final-sep4-2014.pdf}{consulted text}.
+
+\bibitem{Basu2023f300b}
+Saugata Basu and Negin Karisani, \emph{Efficient simplicial replacement of semialgebraic sets}, Forum of Mathematics, Sigma \textbf{11} (2023), e41.
+\href{https://doi.org/10.1017/fms.2023.36}{doi:10.1017/fms.2023.36}. \href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/efficient-simplicial-replacement-of-semialgebraic-sets/C32B4A3FA99FAF864D70274612ADA1C2}{consulted text}.
+
+\bibitem{Belegradek1998bb301}
+Igor Belegradek, \emph{Intersections in hyperbolic manifolds}, Geometry \& Topology \textbf{2} (1998), 117–144.
+\href{https://doi.org/10.2140/gt.1998.2.117}{doi:10.2140/gt.1998.2.117}. \href{https://msp.org/gt/1998/2-1/gt-v2-n1-p07-p.pdf}{consulted text}.
+
+\bibitem{BC}
+Nathanial P. Brown and Alin Ciuperca, \emph{Isomorphism of Hilbert modules over stably finite $C^*$-algebras}, Journal of Functional Analysis \textbf{257} (2009), no.~1, 332–339.
+\href{https://doi.org/10.1016/j.jfa.2008.12.004}{doi:10.1016/j.jfa.2008.12.004}. \href{https://arxiv.org/abs/0811.0958}{arXiv:0811.0958}.
+
+\bibitem{Bruner120cd}
+Robert R. Bruner, Michael Catanzaro, and J. Peter May, \emph{Characteristic classes}, lecture notes, undated.
+Undated author notes.
+\href{https://www.math.uchicago.edu/~may/CHAR/charclasses.pdf}{consulted text}.
+
+\bibitem{Cirici2020cd2bd}
+Joana Cirici and Geoffroy Horel, \emph{Mixed Hodge structures and formality of symmetric monoidal functors}, Annales scientifiques de l'École normale supérieure \textbf{53} (2020), no.~4, 1071–1104.
+\href{https://doi.org/10.24033/asens.2440}{doi:10.24033/asens.2440}. \href{https://arxiv.org/abs/1703.06816}{arXiv:1703.06816}. \href{https://geoffroy.horel.org/MHSformality.pdf}{consulted text}.
+
+\bibitem{Coste2002cb2a5}
+Michel Coste, \emph{An Introduction to Semialgebraic Geometry}, lecture notes, Institut de Recherche Mathématique de Rennes, 2002.
+October 2002 version of the author's lecture notes; theorem numbering, including Theorem 4.1, follows this linked version.
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{consulted text}.
+
+\bibitem{CEI}
+Kristofer T. Coward, George A. Elliott, and Cristian Ivanescu, \emph{The Cuntz semigroup as an invariant for $C^*$-algebras}, Journal für die reine und angewandte Mathematik \textbf{623} (2008), 161–193.
+\href{https://doi.org/10.1515/CRELLE.2008.075}{doi:10.1515/CRELLE.2008.075}. \href{https://arxiv.org/abs/0705.0341}{arXiv:0705.0341}.
+
+\bibitem{Crainic20049da40}
+M. Crainic, \emph{On the perturbation lemma, and deformations}, preprint, 2004.
+\href{https://arxiv.org/abs/math/0403266}{arXiv:math/0403266}.
+
+\bibitem{Elliott200948220}
+George A. Elliott, Toan M. Ho, and Andrew S. Toms, \emph{A class of simple $C^*$-algebras with stable rank one}, Journal of Functional Analysis \textbf{256} (2009), no.~2, 307–322.
+\href{https://doi.org/10.1016/j.jfa.2008.08.001}{doi:10.1016/j.jfa.2008.08.001}. \href{https://arxiv.org/abs/math/0703393}{arXiv:math/0703393}. \href{https://www.math.purdue.edu/~atoms/classsr1.pdf}{consulted text}.
+
+\bibitem{Elliott2024f8bad}
+George A. Elliott, Chun Guang Li, and Zhuang Niu, \emph{Remarks on Villadsen algebras}, Journal of Functional Analysis \textbf{287} (2024), no.~7, 110547.
+\href{https://doi.org/10.1016/j.jfa.2024.110547}{doi:10.1016/j.jfa.2024.110547}. \href{https://arxiv.org/abs/2209.10649}{arXiv:2209.10649}.
+
+\bibitem{Epelbaum20245c78e}
+Helen Epelbaum, \emph{Immersibility of manifolds is decidable in odd codimension}, preprint, 2024.
+\href{https://arxiv.org/abs/2406.07788v3}{arXiv:2406.07788v3}.
+
+\bibitem{Epelbaum20249ce81}
+Daniel Patrick Epelbaum, \emph{On the Computability of Immersions}, thesis, University of California, Santa Barbara, 2024.
+\href{https://escholarship.org/content/qt9r90w79k/qt9r90w79k/\_noSplash/\_3abda6b81bdcf9af4b6819a4cf04f86f.pdf}{consulted text}.
+
+\bibitem{Filakovsky202336a91}
+Marek Filakovský and Lukáš Vokřínek, \emph{Computing Homotopy Classes for Diagrams}, Discrete \& Computational Geometry \textbf{70} (2023), no.~3, 866–920.
+\href{https://doi.org/10.1007/s00454-023-00513-0}{doi:10.1007/s00454-023-00513-0}. \href{https://arxiv.org/abs/2104.10152}{arXiv:2104.10152}. \href{https://link.springer.com/article/10.1007/s00454-023-00513-0}{consulted text}.
+
+\bibitem{GP}
+Eusebio Gardella and Francesc Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surveys in Mathematical Sciences \textbf{13} (2026), no.~1, 133–214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}. \href{https://arxiv.org/abs/2212.02290}{arXiv:2212.02290}. \href{https://ems.press/content/serial-article-files/48641}{source text}. \href{https://ems.press/content/serial-article-files/52386}{source text}. \href{https://ems.press/content/serial-article-files/52386?nt=1}{source text}.
+
+\bibitem{Hardt}
+Robert M. Hardt, \emph{Semi-algebraic local-triviality in semi-algebraic mappings}, American Journal of Mathematics \textbf{102} (1980), no.~2, 291–302.
+\href{https://doi.org/10.2307/2374240}{doi:10.2307/2374240}.
+
+\bibitem{Kapovitchc3f3b}
+Vitali Kapovitch, \emph{A note on rational homotopy of biquotients}, preprint, undated.
+Undated author preprint.
+\href{https://www.math.toronto.edu/vtk/biquotient.pdf}{consulted text}. \href{https://www.math.utoronto.ca/vtk/biquotient.pdf}{consulted text}.
+
+\bibitem{Keller2006b95a5}
+Bernhard Keller, \emph{A-infinity algebras, modules and functor categories}, in Trends in Representation Theory of Algebras and Related Topics, Contemporary Mathematics 406, American Mathematical Society (2006), 67–93.
+\href{https://doi.org/10.1090/conm/406/07654}{doi:10.1090/conm/406/07654}. \href{https://webusers.imj-prg.fr/~bernhard.keller/publ/ainffun.pdf}{consulted text}.
+
+\bibitem{Lin2025538ed}
+Huaxin Lin, \emph{Strict comparison and stable rank one}, Journal of Functional Analysis \textbf{289} (2025), no.~9, 111065.
+\href{https://doi.org/10.1016/j.jfa.2025.111065}{doi:10.1016/j.jfa.2025.111065}.
+
+\bibitem{Lunardon20184b3b2}
+Luigi Lunardon, \emph{Some remarks on Dupont contraction}, preprint, 2018. Journal publication: Rend. Mat. Appl. (7), Issue 39 (1), (2018), pp. 79-96.
+\href{https://arxiv.org/abs/1807.02517}{arXiv:1807.02517}.
+
+\bibitem{Lurie20176f938}
+Jacob Lurie, \emph{Higher Algebra}, 2017.
+Author's online manuscript, 18 September 2017.
+\href{https://people.math.harvard.edu/~lurie/papers/HA.pdf}{consulted text}.
+
+\bibitem{Manin2023503e2}
+Fedor Manin, \emph{Rational Homotopy Type and Computability}, Foundations of Computational Mathematics \textbf{23} (2023), no.~5, 1817–1849.
+\href{https://doi.org/10.1007/s10208-022-09582-8}{doi:10.1007/s10208-022-09582-8}. \href{https://arxiv.org/abs/2007.10632}{arXiv:2007.10632}.
+
+\bibitem{Manin202408476}
+Fedor Manin and Shmuel Weinberger, \emph{Algorithmic Aspects of Immersibility and Embeddability}, International Mathematics Research Notices \textbf{2024} (2024), no.~17, 12433–12454.
+\href{https://doi.org/10.1093/imrn/rnae170}{doi:10.1093/imrn/rnae170}. \href{https://arxiv.org/abs/1812.09413}{arXiv:1812.09413}. \href{https://academic.oup.com/imrn/article/2024/17/12433/7728827}{consulted text}.
+
+\bibitem{May20129d65c}
+J. Peter May and Kathleen Ponto, \emph{More Concise Algebraic Topology: Localization, Completion, and Model Categories}, Chicago Lectures in Mathematics, University of Chicago Press, 2012.
+\href{https://math.uchicago.edu/~may/PAPERS/116.pdf}{consulted text}.
+
+\bibitem{Ortus2003b1cea}
+F. Ortus and E. Pardo, \emph{Monoids of Intervals of Simple Refinement Monoids and Non-stable K-Theory of Multiplier Algebras}, Communications in Algebra \textbf{31} (2003), no.~10, 5011–5037.
+\href{https://doi.org/10.1081/agb-120023145}{doi:10.1081/agb-120023145}. \href{https://rodin.uca.es/bitstream/handle/10498/16093/intervdef2.pdf?isAllowed=y\&sequence=1}{consulted text}.
+
+\bibitem{Robert2012dcedb}
+Leonel Robert, \emph{Classification of inductive limits of 1-dimensional NCCW complexes}, Advances in Mathematics \textbf{231} (2012), no.~5, 2802–2836.
+\href{https://doi.org/10.1016/j.aim.2012.07.010}{doi:10.1016/j.aim.2012.07.010}. \href{https://arxiv.org/abs/1007.1964v3}{arXiv:1007.1964v3}.
+
+\bibitem{Stasheff201905c7e}
+Jim Stasheff, \emph{L-infinity and A-infinity structures}, Higher Structures \textbf{3} (2019), no.~1, 292–326.
+\href{https://doi.org/10.21136/HS.2019.07}{doi:10.21136/HS.2019.07}. \href{https://higher-structures.math.cas.cz/api/files/issues/Vol3Iss1/Stasheff}{consulted text}.
+
+\bibitem{Thiel2020026ee}
+Hannes Thiel, \emph{Ranks of Operators in Simple $C^*$-algebras with Stable Rank One}, Communications in Mathematical Physics \textbf{377} (2020), no.~1, 37–76.
+\href{https://doi.org/10.1007/s00220-019-03491-8}{doi:10.1007/s00220-019-03491-8}. \href{https://arxiv.org/abs/1711.04721}{arXiv:1711.04721}.
+
+\bibitem{Thiel2022a36b6}
+Hannes Thiel and Eduard Vilalta, \emph{Covering dimension of Cuntz semigroups}, Advances in Mathematics \textbf{394} (2022), 108016.
+\href{https://doi.org/10.1016/j.aim.2021.108016}{doi:10.1016/j.aim.2021.108016}. \href{https://arxiv.org/abs/2101.04522}{arXiv:2101.04522}.
+
+\bibitem{Toms}
+Andrew S. Toms, \emph{On the classification problem for nuclear $C^*$-algebras}, Annals of Mathematics \textbf{167} (2008), no.~3, 1029–1044.
+\href{https://doi.org/10.4007/annals.2008.167.1029}{doi:10.4007/annals.2008.167.1029}. \href{https://www.math.purdue.edu/~atoms/onclass.pdf}{consulted text}.
+
+\bibitem{Toms20085e11e}
+Andrew S. Toms, \emph{Stability in the Cuntz semigroup of a commutative $C^*$-algebra}, Proceedings of the London Mathematical Society \textbf{96} (2008), no.~1, 1–25.
+\href{https://doi.org/10.1112/plms/pdm023}{doi:10.1112/plms/pdm023}. \href{https://www.math.purdue.edu/~atoms/stabcuntz.pdf}{consulted text}.
+
+\bibitem{Toms2009cf717}
+Andrew S. Toms and Wilhelm Winter, \emph{The Elliott conjecture for Villadsen algebras of the first type}, Journal of Functional Analysis \textbf{256} (2009), no.~5, 1311–1340.
+\href{https://doi.org/10.1016/j.jfa.2008.12.015}{doi:10.1016/j.jfa.2008.12.015}. \href{https://arxiv.org/abs/math/0611059}{arXiv:math/0611059}. \href{https://www.math.purdue.edu/~atoms/vill1.pdf}{consulted text}.
+
+\bibitem{Tradler2012c3396}
+Thomas Tradler, Scott O. Wilson, and Mahmoud Zeinalian, \emph{An Elementary Differential Extension of Odd K-theory}, preprint, 2012.
+\href{https://arxiv.org/abs/1211.4477}{arXiv:1211.4477}.
+\end{thebibliography}
+% END STANDARD BIBLIOGRAPHY
+
+\ProjectMethodology
 
 \end{document}

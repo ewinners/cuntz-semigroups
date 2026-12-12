@@ -13,6 +13,7 @@ The statements below describe the results proved in the linked manuscripts at th
 | Nuclearity from abstract tensor-product invariants | For any $C^*$-algebra $A$, nuclearity is equivalent to $\mathrm{Cu}(A\otimes_{\max}B)\cong\mathrm{Cu}(A\otimes_{\min}B)$ for every coefficient algebra $B$, even when the isomorphism is not the canonical map. Simple coefficients suffice. The proof permits nonseparable coefficients; a general separable-coefficients-only criterion is not asserted. [Paper](manuscripts/weak-cu-nuclearity/main.pdf) · [LaTeX](manuscripts/weak-cu-nuclearity/main.tex). |
 | Sharp projection fibers and corner ranks | For every $\alpha>0$, a constructed simple unital nuclear stably finite monotracial AH algebra has a singleton fiber of $V(A_\alpha)\to K_0(A_\alpha)^+$ above zero and above each represented class of trace $>\alpha$, and a countably infinite fiber above every represented class of trace $0<t\le\alpha$. For a nonzero projection $p\in M_m(A_\alpha)$ with $\lambda=(\mathrm{Tr}_m\otimes\tau)(p)$, the corner $pM_m(A_\alpha)p$, with its normalized trace, has $\mathrm{rc}=\alpha/\lambda$, stable rank $\lceil\alpha/\lambda\rceil+1$, and real rank $\lceil\alpha/\lambda\rceil$. This does not decide membership in the whole low-trace positive cone. [Paper](manuscripts/projection-fibers/main.pdf) · [LaTeX](manuscripts/projection-fibers/main.tex). |
 | A simple stably finite failure of weak cancellation | There are projections $p,q,s$ in a simple unital nuclear stably finite AH algebra with $[p]+[s]=[q]+[s]=[1]$ and $[p]\not\le[q]$. The manuscript credits the predecessor's finite-bundle obstruction and proves its persistence in the required inductive system. [Paper](manuscripts/noncancellative-projections/main.pdf) · [LaTeX](manuscripts/noncancellative-projections/main.tex). |
+| Two-colour covering dimension | For an ordinary diagonal limit $A=\varinjlim M_{r_i}(C(X_i))$ with compact metrizable $X_i$, unital injective connecting maps without bundle twists, $r_j/r_i\to\infty$ for each fixed $i$, and a nonzero constant eigenvalue block eventually arising from every nonzero positive element over a stage, $\dim\mathrm{Cu}(A)\leq1$. If $A$ is simple, the dimension is zero exactly when $A$ has real rank zero, and is one otherwise. The supplementary refinement section presents this same argument. [Paper](manuscripts/cu-dimension/main.pdf#nameddest=thm:upper) · [LaTeX](manuscripts/cu-dimension/main.tex) · [Parallel proof](supplements/additional-results/cp-colour-constructions-and-obstructions/main.pdf#nameddest=result-a-two-colour-refinement-theorem-for-ordinary-diagonal-limits). |
 | Finite algebraic comparison | For compact semialgebraic $X$ over the real algebraic numbers and continuous positive matrix fields given by finite algebraic graph descriptions, terminating theoretical procedures decide ordinary Cuntz order and ambient way-below. Dimension and matrix sizes are arbitrary finite inputs; no rank-gap promise is imposed. Closed-flag families satisfy the stated global nesting conditions. This is a proved algorithm, not a claimed general-purpose implementation. [Paper](manuscripts/finite-algebraic-comparison/main.pdf) · [LaTeX](manuscripts/finite-algebraic-comparison/main.tex). |
 | Scalar and compact-operator realization | For separable $A$ and a separable $c_0$-sum $B$ of compact-operator algebras, every Cu morphism $\mathrm{Cu}(A)\to\mathrm{Cu}(B)$ is induced by a $*$-homomorphism $A\to B\otimes\mathcal K$, and every element of the abstract Antoine–Perera–Thiel internal hom $[[\mathrm{Cu}(A),\mathrm{Cu}(B)]]$ is induced by a c.p.c. order-zero map $A\to B\otimes\mathcal K$. Realization in $B$ itself is characterized by the endpoint scale bound. No exactness or stable-rank hypothesis on $A$ is needed. [Paper](manuscripts/scalar-targets/main.pdf) · [LaTeX](manuscripts/scalar-targets/main.tex). |
 | Prescribed AF data in nonregular Villadsen range | A non-elementary countable simple scaled dimension group and a strictly positive continuous affine comparison profile on its state simplex are realized in the specified cube Villadsen class while retaining the ordered $K_0$ group and $K_1=0$. The construction preserves the given scale. Comparison and uniqueness inputs are credited to Elliott–Niu; the state space of $K_0$ is not identified with the entire trace simplex. [Paper](manuscripts/af-villadsen-range/main.pdf) · [LaTeX](manuscripts/af-villadsen-range/main.tex). |
@@ -39,14 +40,37 @@ Question **16.4 is a published result of Amrutam, Gao, Kunnawalkam Elayavalli an
 
 ## Proofs, calculations and reproducibility
 
-The [publication preparation report](docs/RELEASE_REVIEW.md) records the implemented corrections, audit coverage, retained and deferred mathematics, and final verification results.
+The [editorial and attribution revision](docs/REVISION_NOTES.md) records the subsequent theorem-status reconciliation, notation and bibliography changes, approved project roles, and verification. The [initial publication preparation report](docs/RELEASE_REVIEW.md) records the earlier audit coverage and retained and deferred mathematics.
 
 Every publication has editable LaTeX and a compiled PDF. Mathematical references point to complete arguments in this edition or to identified literature. The [dependency and limitation report](docs/MATHEMATICAL_STATUS.md) separates established statements, conditional calculations and unresolved extensions. The [deferred-calculation table](docs/DEFERRED_CALCULATIONS.md) identifies unavailable numerical inputs; a prior computation summary does not replace missing coefficients.
 
 The [build instructions](BUILD.md) cover the complete collection. `python3 scripts/check_publication.py` verifies the catalog, local references, input digests and source/PDF bindings. `python3 scripts/check_certificates.py --full` replays the full physical boundary, symbolic bar identity, actual Adem lift and degree-33 $C_5$ calculation. These finite checks support their documented finite assertions; the geometric and operator-algebraic theorems require the written proofs. [Verification guide](verification/README.md).
 
-## Attribution and AI assistance
+## Project initiator and corresponding contact
 
-Gardella and Perera authored the motivating survey. Their names in the repository title do not imply their authorship, collaboration or endorsement of this collection. Research, adversarial checking, source verification and exposition used AI assistance. The [AI disclosure](AI_ASSISTANCE.md) explains the process and its limits. The manuscripts do not claim external peer review.
+**Elijah Winners** — Undergraduate, University of Chicago. Correspondence: [ewinners@uchicago.edu](mailto:ewinners@uchicago.edu). ORCID: [0009-0008-7374-5560](https://orcid.org/0009-0008-7374-5560). GitHub: [ewinners](https://github.com/ewinners).
 
-Authorship, contributions, affiliations, citation-author metadata and licensing remain subject to explicit approval. No affiliation or open license has been inferred. See [Authorship and rights](AUTHORSHIP_AND_RIGHTS.md).
+Winners is the research initiator, project director, repository curator and corresponding contact. This role statement does not identify him as the sole mathematical author of the individual papers.
+
+## Research methodology and contributions
+
+This independent research program was initiated by Elijah Winners, an undergraduate at the University of Chicago.
+
+The research problems were identified through consultation with large language models. Winners initiated the investigations, provided initial prompting instructions, and configured an AI agent to coordinate, monitor, and continue the research workers, with occasional direct human intervention.
+
+The mathematical investigations, formulation of results, proofs, counterexamples, literature reviews, computational verification, adversarial audits, and manuscript preparation were conducted predominantly by AI systems. Winners oversaw preparation for public dissemination and retains responsibility for publication decisions.
+
+The mathematical results have undergone AI-assisted review and, where indicated, computational verification. Comprehensive independent human mathematical verification has not been performed.
+
+
+This project is independent and does not imply institutional endorsement.
+
+Gardella and Perera authored the motivating survey; their names do not imply their authorship, collaboration or endorsement of this collection. The [methodology statement](AI_ASSISTANCE.md) and [review report](docs/LITERATURE_AND_REVIEW.md) give the process and its scope.
+
+## Citation and license
+
+Winners, E. (project curator). (2026). *Cuntz semigroups: comparison, classification and geometry*.
+
+When citing an individual result, also identify its manuscript, theorem or section, and repository revision. [CITATION.cff](CITATION.cff) supplies machine-readable collection metadata, with Winners identified as editor and contact and his curator role stated explicitly.
+
+Original project material is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), to the extent the licensor holds the applicable rights. See [LICENSE](LICENSE), [license scope](LICENSE_SCOPE.md), and [project roles and rights](AUTHORSHIP_AND_RIGHTS.md). Separate notices and the rights of cited-work authors remain applicable.

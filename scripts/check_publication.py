@@ -3,6 +3,8 @@
 from pathlib import Path
 import argparse,collections,hashlib,json,posixpath,re,sys,urllib.parse
 from publication_common import input_hashes, input_fingerprint, local_target as resolve_local_target, tex_links, without_comments, PublicationInputError
+from publication_metadata import read_metadata, pdf_author_error, PublicationMetadataError
+from check_bibliography import check as check_bibliography
 ROOT=Path(__file__).resolve().parents[1]
 ap=argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--pdfs',action='store_true',help='Also inspect all PDFs using PyMuPDF.')
@@ -15,14 +17,22 @@ def texlinks(t):
  return tex_links(t)
 def private_locator(t):
  normalized=t.replace(r'\allowbreak{}','').replace(r'\_','_')
- return re.search(r'chatgpt\.com/(?:space|library)|(?:/Users/|/workspace/|/mnt/data/)|libfile_[0-9a-f]|page_[0-9a-f]{16}|(?:gp_recovery|gp_research|gp_pass_[0-9]+|pass_[0-9]+|prior_history|current_session)/|agents/|ADMINREF[0-9]*',normalized)
+ return re.search(r'chatgpt\.com/(?:space|library)|(?:/Users/|/workspace/|/mnt/data/|/dev/shm/)|libfile_[0-9a-f]|page_[0-9a-f]{16}|(?:gp_recovery|gp_research|gp_pass_[0-9]+|pass_[0-9]+|prior_history|current_session|this_pass|history_audit)/|agents/|ADMINREF[0-9]*',normalized)
 def local_target(source,url):
  try:return resolve_local_target(ROOT,source,url)
  except PublicationInputError as exc:
   fail('out-of-checkout-link',source,str(exc));return None,None
 
+bibliography_report=check_bibliography(ROOT)
+for problem in bibliography_report['problems']:
+ fail('bibliography-'+problem['kind'],problem.get('source','catalog/bibliography.json'),problem['detail'])
+counts.update(bibliography_documents=bibliography_report['documents'],bibliographic_works=bibliography_report['works'],bibliography_entries=bibliography_report['bibliography_entries'])
+
+metadata={'status':'pending','pdf_author':''}
+try:metadata=read_metadata(ROOT)
+except PublicationMetadataError as exc:fail('publication-metadata','catalog/publication-metadata.json',str(exc))
 texts={};standalone={};labels={};targets=collections.defaultdict(set)
-for folder in ['manuscripts','supplements','notes']:
+for folder in ['manuscripts','supplements','notes','tex']:
  for p in (ROOT/folder).rglob('*.tex'):
   rel=str(p.relative_to(ROOT));t=without_comments(p.read_text());texts[rel]=t
   labs=re.findall(r'\\label\{([^}]+)\}',t);labels[rel]=set(labs)
@@ -30,7 +40,12 @@ for folder in ['manuscripts','supplements','notes']:
    if n>1:fail('duplicate-label',rel,lab)
   if re.search(r'^\s*\\documentclass',t,re.M):standalone[rel]=p
   if rel in standalone:
-   try:input_hashes(ROOT,p)
+   try:
+    declared=input_hashes(ROOT,p)
+    if metadata.get('status')=='approved-curatorial-attribution':
+     if metadata['source'] not in declared:fail('missing-approved-attribution',rel,'The approved common attribution input is not included.')
+     if t.count('\\ProjectMethodology')!=1:fail('missing-methodology-disclosure',rel,'Include the approved methodology once in the document.')
+     if re.search(r'\bpdfauthor\s*=\s*\{\s*\}',t):fail('stale-PDF-author-override',rel,'An empty author override remains after attribution approval.')
    except PublicationInputError as exc:fail('missing-TeX-input',rel,str(exc))
   if private_locator(t):
    fail('private-locator',rel,'A private source or machine locator remains.')
@@ -183,7 +198,8 @@ if args.pdfs:
   try:
    d=fitz.open(pdf);names=d.resolve_names()
    if len(d)==0:fail('empty-PDF',pr,'No pages.')
-   if d.metadata.get('author','').strip():fail('unapproved-PDF-author',pr,d.metadata['author'])
+   author_error=pdf_author_error(d.metadata.get('author',''),metadata)
+   if author_error:fail(author_error,pr,{'expected':metadata.get('pdf_author',''),'actual':d.metadata.get('author','')})
    for target in targets.get(pr,set()):
     if target not in names:fail('missing-PDF-destination',pr,target)
    pdf_report.append({'pdf':pr,'pages':len(d),'named_destinations':len(names)})

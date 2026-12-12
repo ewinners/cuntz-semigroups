@@ -25,6 +25,8 @@ Throughout this document, a “contribution presented here” means an argument 
 
 ### Coverage of papers and principal notes
 
+The two-colour upper bound received a further complete targeted reading in the [main dimension paper](../manuscripts/cu-dimension/main.pdf#nameddest=thm:upper) and its [parallel supplementary presentation](../supplements/additional-results/cp-colour-constructions-and-obstructions/main.pdf#nameddest=result-a-two-colour-refinement-theorem-for-ordinary-diagonal-limits). The hereditary transport, spectral-band generator estimate, finite-cover reduction, two row bounds and norm-cutoff coverage were checked as one proof chain. These presentations are not independent results. The supplement now uses the included scalar-point proof for stable rank one on disconnected spectra; the connected-spectrum scope of Elliott–Ho–Toms and Thiel–Vilalta's unital stable-rank-one hypothesis were checked in the primary texts. This reading does not extend the coverage of unrelated later CP-colour sections.
+
 The following descriptions refer to the mathematical source texts examined during preparation, including the corrections recorded in the corresponding papers. The catalog supplies the current document organization; combining related papers or supplements does not change the scope of the reading described here.
 
 | Subject | Text examined | Coverage and qualifications |
@@ -118,7 +120,7 @@ The nonsimple and fixed-seed simple classification expositions also contain usef
 
 ## Continued mathematical and source review
 
-The [publication preparation report](RELEASE_REVIEW.md) records the subsequent primary-source recheck of all five specified preprints, recovered supporting proofs, additional conditional numerical entries and final reproduction results. Its coverage supplements the readings described above. The complete supplementary corpus was not reread. The proposed-proof qualification in the opening CP-colour construction and the complete-paper retrieval limitation for Cohen–Neisendorfer remain explicit.
+The [publication preparation report](RELEASE_REVIEW.md) records the subsequent primary-source recheck of all five specified preprints, recovered supporting proofs, additional conditional numerical entries and final reproduction results. Its coverage supplements the readings described above. The complete supplementary corpus was not reread. The two-colour status is reconciled as described above; the complete-paper retrieval limitation for Cohen–Neisendorfer remains explicit.
 
 ## Computational evidence and remaining review boundaries
 
@@ -134,7 +136,7 @@ The collection retains rigorous partial results and conditional reductions. It d
 
 ## Authorship, affiliation, rights, and citation metadata
 
-Final author lists and order, mathematical and editorial contribution statements, affiliations, acknowledgments, funding statements, and contact or ORCID metadata require approval. Repository ownership does not determine authorship of every retained argument. No institutional participation or endorsement is inferred, and Gardella and Perera are not used as a byline for these manuscripts.
+The approved collection attribution identifies Elijah Winners as research initiator, project director, repository curator and corresponding contact, with his undergraduate affiliation, correspondence address and ORCID. The methodology statement records the predominantly AI-conducted mathematical work and manuscript preparation. This does not assign sole mathematical authorship of every paper or imply institutional endorsement. Gardella and Perera are credited as the survey authors. Original project material is licensed under CC BY 4.0 within the stated license scope; public release and any venue-specific mathematical bylines remain separate decisions.
 
 No manuscript or software license has been selected. Rights decisions for the mathematical texts, original verification code, and incorporated third-party material must be explicit; citation does not transfer ownership of the cited work. A final public citation record requires approved authorship and a release version. The controlling statement is [Authorship and rights](../AUTHORSHIP_AND_RIGHTS.md), together with the [AI-assistance disclosure](../AI_ASSISTANCE.md).
 

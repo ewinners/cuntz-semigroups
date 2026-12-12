@@ -39,9 +39,9 @@
 \DeclareRobustCommand{\safeseqsplit}[1]{\seqsplit{#1}}
 
 \title{Completely positive colour constructions and their spectral obstructions\\Supplementary mathematical sources}
-\author{}
+\author{\ProjectContactLines}
 \date{December 2026}
-\hypersetup{pdfauthor={}}
+\input{../../../tex/project-metadata.tex}
 \begin{document}
 \sloppy
 \maketitle
@@ -52,18 +52,18 @@ The finite constructions here retain the actual completely positive maps, their 
 
 \section{A two-colour refinement theorem for ordinary diagonal limits}\hypertarget{result-a-two-colour-refinement-theorem-for-ordinary-diagonal-limits}{}\label{result-a-two-colour-refinement-theorem-for-ordinary-diagonal-limits}
 
-This section gives a proposed proof with full quantifiers for the class of systems specified below. A complete review of the dimension argument remains outstanding.
+This section proves the two-colour refinement theorem for the ordinary diagonal limits specified below. It presents the same upper-bound argument as \href{../../../manuscripts/cu-dimension/main.pdf\#nameddest=thm:upper}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras}, Theorem~1.1}: hereditary transport, a narrow-band generator estimate, two refinement rows, and a norm estimate establishing coverage. The proof is retained here with all quantifiers; it is another presentation of that theorem.
 
-\subsubsection{The class and the intended conclusion}\hypertarget{the-class-and-the-intended-conclusion}{}\label{the-class-and-the-intended-conclusion}
+\subsubsection{The class and the conclusion}\hypertarget{the-class-and-the-intended-conclusion}{}\label{the-class-and-the-intended-conclusion}
 
 Let \[
 A=\varinjlim(A_i,\phi_{i,j}),\qquad A_i=M_{r_i}(C(X_i)),
-\] where the compact spaces \(X_i\) are metrizable, the unital connecting maps are diagonal with ordinary eigenvalue maps and no bundle twists, and \(r_j/r_i\to\infty\) for each fixed \(i\). Assume the following scalar-point property: every nonzero positive element in a finite matrix algebra over one stage has, at a later stage, a nonzero constant eigenvalue block. Equivalently for the use below, its image contains a nonzero projection which is a trivial finite-rank bundle at that later stage. The usual simple first-type systems with coordinate maps and point evaluations have this property. Their standard simplicity criterion supplies the constant block; in the cube systems already fixed in this project, the dense evaluation-point schedule was proved explicitly.
+\] where the compact spaces \(X_i\) are metrizable, the connecting maps are unital, injective and diagonal with ordinary eigenvalue maps and no bundle twists, and \(r_j/r_i\to\infty\) for each fixed \(i\). Assume the following scalar-point property: every nonzero positive element in a finite matrix algebra over one stage has, at a later stage, a nonzero constant eigenvalue block. In particular, the hereditary subalgebra of its image contains a nonzero projection which is a trivial finite-rank bundle at that later stage. The usual simple first-type systems with coordinate maps and point evaluations have this property, by \href{../../../manuscripts/cu-dimension/main.pdf\#nameddest=prop:point}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras}, Proposition~8.1}.
 
-The claim is \[
+Then \[
 \dim\operatorname{Cu}(A)\leq1.
 \tag{T}
-\] For a unital simple ordinary diagonal AH algebra, stable rank one follows from Elliott--Ho--Toms, Theorem4.1. Thiel--Vilalta, Theorem5.7 then gives the exact dichotomy \[
+\] If the limit is simple, the scalar-point and multiplicity hypotheses give stable rank one by \href{../../../manuscripts/cu-dimension/main.pdf\#nameddest=lem:scalar-point-sr1}{\emph{Covering dimension one for the Cuntz semigroups of Toms and Villadsen algebras}, the lemma on stable rank under the scalar-point hypothesis}. This proof allows disconnected spectra. For connected compact metric stage spectra, the published result of Elliott--Ho--Toms, Theorem~4.1, also applies. Thiel--Vilalta, Theorem~5.7, and (T) therefore give the exact dichotomy \[
 \dim\operatorname{Cu}(A)=0\iff \operatorname{RR}(A)=0;
 \qquad
 \dim\operatorname{Cu}(A)=1\iff \operatorname{RR}(A)\ne0.
@@ -114,7 +114,7 @@ F_\delta(c)=c(|c|+\delta)^{-1/2}
 \tag{3}
 \] The projection on the right is the trivial rank-\(r\) projection in a stabilization of the same matrix field algebra. The interval centre is arbitrary. The width \(w_0\) is allowed to depend on the late multiplicity \(M\).
 
-\textbf{Proof.} Choose distinct real numbers \(\lambda_1,\ldots,\lambda_M\), let \[
+\textbf{Proof.} If \(M=1\), take \(T=T_0\); the ambient trivial rank-\(r\) projection already bounds every positive functional-calculus class. Suppose \(M\geq2\). Choose distinct real numbers \(\lambda_1,\ldots,\lambda_M\), let \[
 H=\operatorname{diag}(\lambda_1\mathbf1_r,\ldots,\lambda_M\mathbf1_r),
 \qquad S=(\mathbf1_r,\ldots,\mathbf1_r)^T,
 \] and retain the diagonal of \(T_0\) while setting \[
@@ -184,7 +184,7 @@ C_j\in\operatorname{Her}(B_j)_+,
 \qquad0<w_j<\mu/4,
 \] whose bumps supported in \(\mu\pm2w_j\) have class at most \(p\).
 
-Choose a continuous contraction \(g_j:[0,\infty)\to[0,1]\) equal to zero on \([0,\mu-w_j]\) and one on \([\mu+w_j,\infty)\). Choose a continuous contraction \(h_j\), equal to one on \([\mu-w_j,\mu+w_j]\) and supported in \((\mu-2w_j,\mu+2w_j)\). Define \[
+Choose a continuous contraction \(g_j:[0,\infty)\to[0,1]\) equal to zero on \([0,\mu-w_j]\) and one on \([\mu+w_j,\infty)\). Choose a continuous contraction \(h_j\) with values in \([0,1]\), equal to one on \([\mu-w_j,\mu+w_j]\) and supported in \((\mu-2w_j,\mu+2w_j)\). Define \[
 s_j=(C_j-\mu-w_j)_+,
 \qquad v_j=h_j(C_j),
 \qquad R_j=(1-g_j(C_j))R_{j-1}.
@@ -230,7 +230,7 @@ z=(1-R_m)a^{1/2}
 \|z^*z-a\|
 \leq(\|z\|+1)\|z-a^{1/2}\|
 <(2+\epsilon/4)\epsilon/4<\epsilon.
-\] Thus \((a-\epsilon)_+\precsim z^*z\). The factorization in (15) through the row \((g_1(C_1),\ldots,g_m(C_m))\) gives \[
+\] The norm-cutoff comparison lemma \cite[Lemma~2.5]{GP} gives \((a-\epsilon)_+\precsim z^*z\). The factorization in (15) through the row \((g_1(C_1),\ldots,g_m(C_m))\) gives \[
 [z^*z]\leq\sum_j[g_j(C_j)].
 \] For each \(j\), the support of \(g_j\) is contained in the union of the supports of \(t\mapsto(t-\mu-w_j)_+\) and \(h_j\). Scalar functional calculus therefore gives \[
 [g_j(C_j)]\leq[s_j]+[v_j].
@@ -244,7 +244,7 @@ x'\ll[(a-\epsilon)_+]\leq\sum_j([s_j]+[v_j]).
 In the concrete positive-tail cube systems, every finite-stage projection has constant rank because each cube is connected. Every projection in the limit stabilization is equivalent to one from a finite stage, so all tracial states agree on every projection. On the other hand, the increasing point-evaluation measures give, for each point \(y\in X_i\), a surviving trace whose stage-i probability measure is \[
 \eta_i\delta_y+\nu_i,
 \qquad\eta_i>0.
-\] Different \(y\)'s give different restrictions, hence at least two tracial states. If \(A\) had real rank zero, finite-spectrum selfadjoint elements would be norm dense, so agreement of all traces on projections would force agreement on all selfadjoint elements, a contradiction. Thus \(\operatorname{RR}(A)\ne0\). Elliott--Ho--Toms gives stable rank one, and Thiel--Vilalta Theorem5.7 excludes Cu dimension zero. Together with (T), \[
+\] Different \(y\)'s give different restrictions, hence at least two tracial states. If \(A\) had real rank zero, finite-spectrum selfadjoint elements would be norm dense, so agreement of all traces on projections would force agreement on all selfadjoint elements, a contradiction. Thus \(\operatorname{RR}(A)\ne0\). The stable-rank argument above, or Elliott--Ho--Toms, Theorem~4.1, for these connected cube spectra, gives stable rank one. Thiel--Vilalta, Theorem~5.7, therefore excludes Cu dimension zero. Together with (T), \[
 \boxed{\dim\operatorname{Cu}(A)=1}
 \] for the specified nonregular Toms cube systems.
 
@@ -254,7 +254,7 @@ For a general simple ordinary first-type system, (D) is the exact conclusion wit
 
 This is a quantitative consequence of nuclear amenability, applied to the actual quotient envelope in \href{../geometric-comparison-methods/main.pdf\#nameddest=result-a-cp-derived-signed-defect-and-the-o2-quotient-lift-gate}{\emph{A CP-derived signed defect and the O2 quotient lift gate}}. It replaces a norm-null reflection-distance requirement by one explicit constant gap. It does not construct the missing simultaneous envelope.
 
-The qualitative fixed-tolerance absorption mechanism is established prior art. Christensen--Sinclair--Smith--White--Winter, *Perturbations of nuclear C*-algebras*, \url{https://arxiv.org/pdf/0910.4953}, Theorem 7.9, deduce strongly self-absorbing absorption from approximately central approximate maps with fixed tolerance \(1/169\). Their proof uses positive nuclear averaging. The argument here specializes to an exact Cuntz row, uses its rectangular invertibility directly, and records the resulting constants for the CP-derived envelope. No novelty claim is made for the averaging or for qualitative tolerance improvement.
+The qualitative fixed-tolerance absorption mechanism is established prior art. Christensen--Sinclair--Smith--White--Winter, *Perturbations of nuclear C*-algebras*, \cite{Christensen2012f2358}, Theorem 7.9, deduce strongly self-absorbing absorption from approximately central approximate maps with fixed tolerance \(1/169\). Their proof uses positive nuclear averaging. The argument here specializes to an exact Cuntz row, uses its rectangular invertibility directly, and records the resulting constants for the CP-derived envelope. No novelty claim is made for the averaging or for qualitative tolerance improvement.
 
 \subsubsection{The positive averaging input and its norm}\hypertarget{the-positive-averaging-input-and-its-norm}{}\label{the-positive-averaging-input-and-its-norm}
 
@@ -267,7 +267,7 @@ S=\sum_i t_i a_i a_i^*,\qquad \|S-1\|<\varepsilon,
 <\varepsilon\|x\|
 \quad(b\in F,\ x\in E).
 \tag{2}
-\] This is Willett--Yu, *The UCT for C*-algebras with finite complexity*, \url{https://arxiv.org/pdf/2104.10766}, Lemma 2.18. Its source is the positive approximate diagonal of CSSWW Lemma 3.1 and Haagerup's Theorem 3.1 in *All nuclear C*-algebras are amenable*, \url{https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1980s/1983\_All\_nuclear\_C-star\_algebras\_are\_amenable.pdf}.
+\] This is Willett--Yu, *The UCT for C*-algebras with finite complexity*, \cite{Willett20214c9e0}, Lemma 2.18. Its source is the positive approximate diagonal of CSSWW Lemma 3.1 and Haagerup's Theorem 3.1 in *All nuclear C*-algebras are amenable*, \cite{Haagerup1983d5439}.
 
 The relevant constant is exactly one: \[
 \sum_i t_i\|a_i\|\|a_i^*\|\leq1.
@@ -344,7 +344,7 @@ Say that a unital subalgebra \(T\subset Q\) has the separable central-copy prope
 \tag{11}
 \] Density gives \(\Delta_A(R)\leq2\gamma<1\) on the entire unit ball. Lemma 1 supplies an exactly central row \(Y\) with \(\|Y-R\|\leq2\gamma<1\). Apply (9). Its two entries satisfy the defining unital Cuntz relations in \(Q\cap\pi(A)'\). \(\square\)
 
-For \(Q=A_\infty\) and \(\pi=\delta_A\), the standard central-sequence absorption theorem implies \(A\cong A\otimes\mathcal O_2\). See Toms--Winter, *Strongly self-absorbing C*-algebras*, \url{https://arxiv.org/pdf/math/0502211}, Theorem 2.2. If \(A\) is a Kirchberg algebra, this implies \(A\cong\mathcal O_2\). In particular, no \(K\)-theoretic assumption is needed in Theorem 2 itself.
+For \(Q=A_\infty\) and \(\pi=\delta_A\), the standard central-sequence absorption theorem implies \(A\cong A\otimes\mathcal O_2\). See Toms--Winter, *Strongly self-absorbing C*-algebras*, \cite{Toms200537ecc}, Theorem 2.2. If \(A\) is a Kirchberg algebra, this implies \(A\cong\mathcal O_2\). In particular, no \(K\)-theoretic assumption is needed in Theorem 2 itself.
 
 The theorem proves a uniform near-inclusion statement, not that finitely many approximants chosen before the averaging packet suffice. Its proof explicitly constructs one row commuting with approximants to a dense subset of the entire source unit ball before nuclear averaging is applied.
 
@@ -660,109 +660,27 @@ The construction gives chosen, actual same-coefficient shell transports and appr
 
 It does not prove that the first-colour and reflected transports commute, agree, or are connected by a controlled homotopy on the overlap. It also does not place the reflection or an old infinite O2 seed in the first-colour algebra. The maximal-distance and trace restrictions therefore remain in force. Finite clone ladders can make positive-weight divisibility explicit without changing the unresolved relative unit or reflected-overlap class. A further conclusion must identify and prove an additional compatibility between these selected transports and the reflected family; none is inferred from (18) or (22).
 
-\section{B22 frontier --- exact relative class obstruction and controlled return}\hypertarget{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return}{}\label{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return}
+\section{Relative crossed-product approach: unresolved dependencies}\hypertarget{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return}{}\label{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return}
 
-The UCT problem is unresolved. The first audit has recovered a consistent B21 checkpoint031 state: 898 current snapshot files and 256 accepted-record producer/review/addendum bindings across 106 accepted scoped records have matching hashes and byte counts. Thirty historical B21 snapshots are reconstructable. These are integrity statements, not a claim that every inherited proof has been freshly verified. The historical audit separately restored B17/B19 source bodies and replayed their binding records; see the agent receipts for exact counts and scopes.
+Complete supporting proofs for this proposed approach are not supplied in this edition. In particular, the kernel-support construction, relative-class cancellation criterion, two-way equivariant model comparison, and controlled completely positive return maps are unproved inputs here. This section therefore asserts no theorem or reduction from that outline.
 
-\subsubsection{The actual original obligation}\hypertarget{the-actual-original-obligation}{}\label{the-actual-original-obligation}
+A successful approach would have to relate the original K-acyclicity hypothesis to the relevant relative crossed-product \(K_0\) class and construct compatible forward, path, and reverse maps with all required covariance, support, and norm estimates. Vanishing of that relative class, comparison with the selected composite, and compatible path selection remain unresolved in the proposed argument. No UCT conclusion follows.
 
-Keep the original receiver N, full Cuntz pair s1,s2, prescribed action beta, fixed algebra F, and odd symmetry h. Put lambda(a)=s1 a s1*+s2 a s2*. The inherited B18 AS29/B19 HA90 criterion asks for a K-acyclic-specific proof of
+The two-colour refinement theorem in Section~\ref{result-a-two-colour-refinement-theorem-for-ordinary-diagonal-limits} is a separate result under its own stated hypotheses.
 
-\[
-\inf_{f\in\operatorname{GL}(F)}
-\left\|(fhf^{-1}-\lambda(fhf^{-1}))(fhf^{-1})^{-1}\right\|=0.
-\]
-
-The original coefficient polar-return step is already paid by B18 R09 and B19 HA90. A new generic input-polar estimate alone does not construct these coefficients. The shift is only known to commute with the normalized subgroup action, not with the full prescribed action. Both the inverse-two C4 chart and the inverse-three C6 chart remain required, with their actual crossing and summand maps.
-
-\subsubsection{Consequences of the late-file verification}\hypertarget{consequences-of-the-late-file-audit}{}\label{consequences-of-the-late-file-audit}
-
-OS24/OS27/OS28 supply commuting positive-metric frames under their exact premises, including the appropriate trivial passive heads at both primes. They do not yield an original favorable profile. The late-frontier audit observes that the GF35/HA95 finite-passive obstruction already admits the stronger OS24 frame structure on the same literal finite positive-POVM channels. Thus a sum, maximum, Euclidean aggregation, or arbitrary finite matrix coefficient selector cannot obtain a universal geometric two-sided gap from those frame premises alone. This is an inherited consequence, not a new counterfamily.
-
-Similarly, OS19's canonical invariant-complement reserve counterexample already uses commuting branch polar inputs with \(a_{s}\) x positive and sum \(a_{s}\) squared equal to one. Its positivity is stronger than the narrow summary suggests. Adding the OS24 correlation does not repair that particular defect-reserve step. Infinite nonnormal passive coefficients and other source-sensitive returns remain distinct.
-
-\subsubsection{Latest consequential results: these supersede earlier open labels}\hypertarget{latest-consequential-results-these-supersede-earlier-open-labels}{}\label{latest-consequential-results-these-supersede-earlier-open-labels}
-
-Use F=F\textsubscript{\(\omega\)}(W), its tracial quotient q:F\ensuremath{\text{\symbolfont\char"2192}}N, J=ker(q), B=F \(\rtimes\)\textsubscript{\(\alpha\)} \(C_{p}\) and I=J \(\rtimes\)\textsubscript{\(\alpha\)} \(C_{p}\).~These are distinct from the original crossing D=W \(\rtimes\)\textsubscript{\(\alpha\)} \(C_{p}\).~There is no coordinate evaluation from F to D.
-
-LA05 proves an invariant kernel-support envelope for the tracially normalized cocycle c: an invariant projection E in J supports \(c_{g}\)\ensuremath{\text{\symbolfont\char"2212}}1, and Q=1\ensuremath{\text{\symbolfont\char"2212}}E has an untwisted cyclic partition into p projections of ordinary trace 1/p.~The intrinsic class kappa(b) in K0(I) is uniquely determined by its image {[}\(e_{b}\){]}\ensuremath{\text{\symbolfont\char"2212}}{[}\(e_{1}\){]} in K0(B), because the quotient crossing is finite von Neumann and has K1=0. Neither \(K_{*}\)(J)=0 nor \(K_{*}\)(D)=0 calculates this crossed class.
-
-LA06 retains fresh model towers in the SAME selected forward/path/reverse composite. Its proper estimates transport a cyclic partition of the unit for the twisted action \(\alpha\)\ensuremath{^{b}} into the original F. GR06 proves that all composites in this cofinally available tower-retaining family have ONE actual norm-central cohomology class. Joint map selection inside this family cannot change that class. Representative and path correlations remain genuine choices. GR04's scalar-character target collapses to the trivial target for this family; its arbitrary-cocycle statement remains valid.
-
-For the selected family the same-receiver calculation gives
-
-\[
-\kappa(b)=-[Ee_1]\quad\text{in }K_0(J\rtimes_\alpha C_p).
-\]
-
-This is a proved comparison with the older positive kernel carrier, not an assumed identification. The class {[}E \(e_{c}\){]} is zero; no claim that E \(e_{c}\) is the zero projection is made.
-
-HA09 has passed two full independent reviews, by the root and global lane. The actual crossing B is Jiang--Su saturated: a fixed central Jiang--Su copy can be properly reindexed after every separable Fourier packet. The common corner Qe1 is full in B because it is equivalent to a positive-trace ordinary F-projection. Retaining stable K0 witnesses and finite fullness witnesses in a separable Jiang--Su-stable enlargement permits Jiang's full-projection cancellation theorem. Thus, within the LA05 scope,
-
-\[
-\boxed{\kappa(b)=\kappa(c)\iff e_b\sim e_c
-\iff b_g=v c_g\alpha_g(v^*)\text{ for some }v\in U(F).}
-\]
-
-After vanishing, a normalized cocycle has a correcting unitary in 1+J. No fixed UHF tail, stable rank one, property W, or prime division is assumed in this cancellation argument. The old BDC04/FA68 cancellation mechanism is credited. BDC07/L109's noninjective-transport warning remains in force. The exact unresolved W gate is now just
-
-\[
-\boxed{[Ee_1]=0\text{ in }K_0(J\rtimes_\alpha C_p).}
-\]
-
-Original K-acyclicity has not been connected to this specified relative class.
-
-GR05 offers a potentially weaker controlled-return construction for p=2. Its actual crossed cpc maps \(T_{B}\) and \(T_{(B*)}\) are same-index inverse approximants on fixed original elements. The inverse has coefficient Schwarz defect exactly one quarter of \textbar\textbar{[}B,a{]}\textbar\textbar{} squared. If it is multiplicative on the whole actual suspended and stabilized model-path image, composing it with that path gives the R01 contraction. Reverse packet enlargement alone cannot pay forward covariance on that moving packet.
-
-GR07 now realizes failure of automatic compatibility along a completely legal model contraction, with forward \((id,B_n)\), exact reverse identity, a known crossing isomorphic to W, proper suspension and stabilization, and the full reverse path packet. An invariant multiplier loop moves one fixed source symmetry into the off-diagonal cocycle tail. At one fixed time the inverse composition has multiplicative defect exactly one. This refutes a universal assertion about arbitrary selected paths, not existential compatible path selection.
-
-R02 proves that the small proper C2 envelope has a KK-contractible free part, but its fixed spectral fibers at plus and minus one retain actual original-D retracts. Its inverse automorphism therefore does not supply bootstrap membership. The B11 P27 reflection-extension owner is credited. Actual model-path inclusion in that small envelope is also unproved.
-
-LA07 now pays the proper-support gate for an actual model path. Choose the original invariant support h before the forward map, set k=phi(h), and contract the compressed forward map inside the suspended stabilization of Her((k-eta)\ensuremath{_{+}}). Brown's full-hereditary stable isomorphism supplies the known model contraction there. Multiplication by a defect d is bounded on that whole receiver by \(eta^{-1}\)\textbar\textbar dk\textbar\textbar. Twisted Fourier sidedness and a second cutoff pay the corresponding right-hand estimate. An optional initial interpolation is controlled on its finite packet by endpoint closeness; it need not lie in the hereditary receiver. No moving covariance is inferred.
-
-LA08 retains two independent regular model tails. Removing one transported regular representation R from b leaves d=R* b in the SAME actual cohomology class, because the second tail remains cyclic for its twisted action. A gauge b=v S alpha(v*) with an alpha-fixed representation S and exact matching vSv*=R exists, allowing S to vary, if and only if b is already a coboundary. The transported R nevertheless has an explicit proper unitary lift commuting with the whole actual reverse path. This separates the available path-commuting representation from the unpaid simultaneous gauge alignment. Weaker finite-path commutation without exact matching is not resolved by this argument.
-
-HA08 develops a distinct full-source probe interface from the recovered C atomic history. Every incoming weakly compact E-morphism supplies a target-uniform finite comparison packet for honest homomorphisms. In the atomic q-algebra model the whole-word error is (4m+3)t+(2m+1)eta, with t the actual chosen representative's tail error and eta its weighted head-commutator error. Jointly meeting this budget kills the prescribed probe; a nonzero probe gives a uniform finite-packet barrier over all class-preserving representatives and eligible heads. Compact head completion preserves the whole class but moves its defect into the tail. The old tail estimate cannot be reused. The simultaneous supplier is not resolved by this argument.
-
-HA07 independently audits the broader nuclear-dimension, shape, controlled-overlap and phantom alternatives. The ordinary K-ghost ideal is not the strong-phantom ideal. Nuclear dimension or asymptotic order-zero approximation does not supply a common controlled overlap or a whole-source nullhomotopy.
-
-\subsubsection{Earlier accepted interfaces retained in this pass}\hypertarget{earlier-accepted-interfaces-retained-in-this-pass}{}\label{earlier-accepted-interfaces-retained-in-this-pass}
-
-GR01 and its independent primary review HA04 establish the exact two-way existence package for the original finite strongly outer W-action and the Bernoulli model. A selected composite can be ordinarily normalized on W; the remaining proper equivariant obstruction is one genuine cocycle in F(W). Proper innerness is equivalent to that cocycle being a coboundary. This is a criterion, not a proof that it is a coboundary, and it has not yet used K-acyclicity.
-
-GR03 and review HA05 provide an actual cpc map on the whole crossed product from approximate proper cocycle data. The Fourier error is c+k and the multiplicativity error is d+4c+4k on the actual enlarged packet. The reverse packet includes scalar-subtracted unitization cocycles, their products, the first-map images and the necessary translates. This pays a real domain and source-budget issue but not the composite comparison. GR04 records that a scalar-character dual return would suffice too. A genuine norm-continuous cocycle homotopy is already a coboundary problem by D01.3 and is not a weaker endpoint.
-
-R01, independently reviewed in full by HA06 and LA04, constructs a continuous cpc asymptotic contraction from arbitrarily accurate finite-packet cpc contraction paths. The adaptive composition square gives the needed continuity in the asymptotic parameter. In its W application the reverse map must be chosen after a finite net of the whole compact image of the model nullhomotopy. A comparison path from the identity to that same chosen composite remains unpaid. The theorem does not assign an E-class to an arbitrary discrete sequence.
-
-LA03 gives an exact actual CP moment reconstruction for the common-mean pair problem, including both shared reciprocal moments, the third-moment reserve, and the original weighted whole-map distance. Its swap-source realization proves the exact restricted source equivalence. The root checked the full reconstruction. No dimension-free gauge theorem or transfer to different means was obtained, and the line is now capped there because the common mean polar is already source-central.
-
-GR02, reviewed by HA05, supplies the exact original fixed-orbit tangent projection, its realizing generators, a charged Taylor remainder and a norming-functional first-order stationarity criterion. This gives a finite test, not a favorable original supplier. IG12's escape and nonsummable-motion restrictions remain in force.
-
-HA02 completes the requested primary audit: Dadarlat's nuclear KL-to-KK zero-identity endpoint and the all-separable E strong-phantom square-zero theorem are valid without UCT. The full incoming weakly compact test family is indispensable. Ordinary K-acyclicity still does not supply the required closure-zero identity.
-
-\subsubsection{Active work and intercepted duplication}\hypertarget{active-work-and-intercepted-duplication}{}\label{active-work-and-intercepted-duplication}
-
-The history lane now audits the exact original-source-to-carrier interface against the recovered KK/Paschke, controlled and phantom owners. The global lane investigates genuinely new ways to detect or kill this specified carrier without assuming injective transport. The late lane studies structured model paths with the actual forward covariance and proper-support budget. The root independently reviews new proofs, maintains recoverable checkpoints and develops alternatives from the entire marked finite-action frontier. Local failure triggers a whole-frontier reassessment, not route termination.
-
-The pass began on 11 November 2026 at 03:50:52 UTC. The requested 72-hour mark is 14 November 2026 at 03:50:52 UTC. Checkpoint count is not elapsed time. The immutable three incoming archives, every new pass proof and review, recovered substantive owner bodies and superseded pass versions are retained in the checkpoint design. Full cumulative archives are due only every five elapsed hours; pass-only checkpoints contain all B22 work so far. No scheduled task is used.
-
-The root's local proper-isometry pencil was intercepted by the owner audit: IG03 already supplies the unperturbed construction, and the perturbation is an elementary application. It receives no new-theorem credit. The working calculation is retained with its duplicate receipt. The B21 negative-phase period-three pilot remains unresolved. Its first-letter factorization and rational norms are inherited; neither more unmotivated finite-depth sampling nor a restatement of PM09A is progress.
-
-\subsubsection{Primary reduction checked in this pass}\hypertarget{primary-reduction-checked-in-this-pass}{}\label{primary-reduction-checked-in-this-pass}
-
-Barlak--Li, Cartan subalgebras and the UCT problem, II, Theorem 1.4, DOI 10.1007/s00208-020-02022-4, states the required simultaneous p=2 and p=3 invariant-Cartan condition. The full publisher theorem was reopened. Willett--Yu's finite-complexity theorem remains a conditional route requiring a controlled overlap, not a consequence of nuclear dimension alone. Sources and the theorem-to-gap contracts are kept in the literature and agent notes.
+\hypertarget{the-actual-original-obligation}{}\label{the-actual-original-obligation}\hypertarget{consequences-of-the-late-file-audit}{}\label{consequences-of-the-late-file-audit}\hypertarget{latest-consequential-results-these-supersede-earlier-open-labels}{}\label{latest-consequential-results-these-supersede-earlier-open-labels}\hypertarget{earlier-accepted-interfaces-retained-in-this-pass}{}\label{earlier-accepted-interfaces-retained-in-this-pass}\hypertarget{active-work-and-intercepted-duplication}{}\label{active-work-and-intercepted-duplication}\hypertarget{primary-reduction-checked-in-this-pass}{}\label{primary-reduction-checked-in-this-pass}
 
 \section{\texorpdfstring{Crossed \(K\)-theory of the reflection AF action and separation of every Cu object}{Crossed K-theory of the reflection AF action and separation of every Cu object}}\hypertarget{result-crossed-k-theory-of-the-reflection-af-action-and-separation-of-every-cu-object}{}\label{result-crossed-k-theory-of-the-reflection-af-action-and-separation-of-every-cu-object}
 
-Separate exact computation, submitted for audit. It strengthens the fixed-AF reflection result without invoking a classification of its crossed product.
+This exact computation strengthens the fixed-AF reflection result without invoking a classification of its crossed product.
 
 \subsubsection{1. Fixed sources and result}\hypertarget{fixed-sources-and-result}{}\label{fixed-sources-and-result}
 
-The reflection action is the fixed source \href{../finite-group-cuntz-models/main.pdf\#nameddest=result-the-same-af-algebra-and-cu-action-also-admit-infinite-commuting-rokhlin-dimension}{\emph{The same AF algebra and Cu action also admit infinite commuting Rokhlin dimension}}, SHA-256 \textbf{\href{../finite-group-cuntz-models/main.pdf\#nameddest=result-the-same-af-algebra-and-cu-action-also-admit-infinite-commuting-rokhlin-dimension}{\emph{The same AF algebra and Cu action also admit infinite commuting Rokhlin dimension}}}. Its coefficient algebra is the simple unital monotracial AF algebra \[
+The reflection action is constructed in \href{../finite-group-cuntz-models/main.pdf\#nameddest=result-the-same-af-algebra-and-cu-action-also-admit-infinite-commuting-rokhlin-dimension}{\emph{The same AF algebra and Cu action also admit infinite commuting Rokhlin dimension}}. Its coefficient algebra is the simple unital monotracial AF algebra \[
  K_0(F)=\mathbb Z[1/3]\oplus\mathbb Z,\qquad
  K_0(F)_+=\{0\}\cup\{(a,b):a>0\},\qquad [1_F]=(1,0).
  \tag{R1}
-\] Its \(C_2\)-action \(\alpha^{[\infty]}\) has infinite commuting Rokhlin dimension and the same full Cu action as every finite-even member from \href{../finite-group-cuntz-models/main.pdf\#nameddest=result-a-fixed-af-algebra-with-identical-cu-actions-and-all-positive-even-commuting-rokhlin-dimensions}{\emph{A fixed AF algebra with identical Cu actions and all positive even commuting Rokhlin dimensions}}, SHA-256 \textbf{\href{../finite-group-cuntz-models/main.pdf\#nameddest=result-a-fixed-af-algebra-with-identical-cu-actions-and-all-positive-even-commuting-rokhlin-dimensions}{\emph{A fixed AF algebra with identical Cu actions and all positive even commuting Rokhlin dimensions}}}.
+\] Its \(C_2\)-action \(\alpha^{[\infty]}\) has infinite commuting Rokhlin dimension and the same full Cu action as every finite-even member from \href{../finite-group-cuntz-models/main.pdf\#nameddest=result-a-fixed-af-algebra-with-identical-cu-actions-and-all-positive-even-commuting-rokhlin-dimensions}{\emph{A fixed AF algebra with identical Cu actions and all positive even commuting Rokhlin dimensions}}.
 
 Let \(C_\infty=F\rtimes_{\alpha^{[\infty]}}C_2\). Then \[
  K_0(C_\infty)\cong\mathbb Z[1/3]\oplus\mathbb Z,\qquad
@@ -941,7 +859,7 @@ The infinity member's group in (R2) is torsion-free, whereas the \(n\)-th finite
 
 The stable-finiteness/compact-class source is Brown--Ciuperca, arXiv:0811.0958v1, Corollaries 3.3--3.4 and Theorem 3.5:
 
-\url{https://arxiv.org/pdf/0811.0958}
+\cite{BC}
 
 The computation uses only the explicit reflection disk model, the ordinary \(K\)-theory six-term sequence and Bott orientation, and the checked equivariant connecting maps. It does not use a classification theorem for the crossed products.
 
@@ -1089,7 +1007,7 @@ The reflection action has dense free locus and admits a finite equivariant CW de
 
 \subsubsection{Exact nuclear dimension and real rank}\hypertarget{exact-nuclear-dimension-and-real-rank}{}\label{exact-nuclear-dimension-and-real-rank}
 
-The general theorem gives nuclear dimension at most one for every member and real rank zero. The finite members have nonzero torsion in K0, so they cannot be AF, since AF K0 is torsion-free. The reflection member has nonzero K1 and hence also cannot be AF. The characterization of nuclear dimension zero as AF, recalled in {[}CETWW, Corollary C{]}, yields (2).
+The general theorem gives nuclear dimension at most one for every member and real rank zero. The finite members have nonzero torsion in K0, so they cannot be AF, since AF K0 is torsion-free. The reflection member has nonzero K1 and hence also cannot be AF. The characterization of nuclear dimension zero as AF, recalled in \cite[Corollary C]{CETWW}, yields (2).
 
 Accordingly, one fixed AF coefficient algebra and one fixed full ordinary Cu action support unbounded finite and infinite commuting Rokhlin dimensions even though all these crossed products have the same exact nuclear dimension one, stable rank one, and real rank zero. These regularity values do not determine the action dimension. The crossed products themselves remain pairwise nonisomorphic, as their compact Cu sectors already distinguish the torsion orders and the torsion-free reflection case.
 
@@ -1180,7 +1098,7 @@ The dual involution is \((F_1)\), corresponding to minus one. The argument retai
 
 The construction, finite-even K-groups, and reflection K-groups are inherited from the two canonical manuscripts and their audits. The new general proof supplies the entire positive cones and Cu objects, exact regularity, dual Cu maps, and fixed-corner scales. The automorphism calculation is an algebraic consequence of those complete models. No count of these deductions should be confused with a count of independently new published theorems.
 
-The external regularity inputs are Winter--Zacharias, \url{https://arxiv.org/pdf/0903.4914} ; Castillejos--Evington--Tikuisis--White--Winter, \url{https://arxiv.org/pdf/1901.05853} ; Rørdam, \url{https://arxiv.org/pdf/math/0408020} ; and the full-Cu theorem as credited and stated in Gardella--Perera, Theorem 9.7, \url{https://ems.press/content/serial-article-files/52386?nt=1}. Their exact hypotheses and locations are recorded in the general theorem.
+The external regularity inputs are Winter--Zacharias, \cite{Winter20097dfea} ; Castillejos--Evington--Tikuisis--White--Winter, \cite{CETWW} ; Rørdam, \cite{Rrdam20045b6a8} ; and the full-Cu theorem as credited and stated in Gardella--Perera, Theorem 9.7, \cite{GP}. Their exact hypotheses and locations are recorded in the general theorem.
 
 The noncommuting Rokhlin dimensions remain uncomputed here. The classification of all actions on (F), the realization of every prescribed equivariant Cu symmetry, and crossed-product reconstruction from bare ordinary Cu action data are not claimed. All the new examples and computations stay in the UCT class by explicit construction.
 
@@ -1240,12 +1158,12 @@ No nuclearity, separability, real-rank-zero, \(K\)-theory, or UCT hypothesis is 
 
 \subsubsection{Published input and scope}\hypertarget{published-input-and-scope}{}\label{published-input-and-scope}
 
-The cone correspondence for order-zero maps is Winter--Zacharias, Theorem 2.3 and Corollary 3.1 of \url{https://arxiv.org/pdf/0903.3290}. In particular, \[
+The cone correspondence for order-zero maps is Winter--Zacharias, Theorem 2.3 and Corollary 3.1 of \cite{Winter20092b836}. In particular, \[
 B_i=C^*(1_A,\phi_i(F_i))
 \tag{9}
 \] is a quotient of the unitization of \(C_0((0,1])\otimes F_i\). It is a unital subhomogeneous algebra.
 
-Jaime--Willett already construct the effective central partition of unity in the sequence algebra. In the proof of Proposition 3.6 of \url{https://arxiv.org/pdf/2205.04704}, printed pages 23--24, they put \(h=\phi^{(0)}\kappa^{(0)}\psi(1)\) and obtain \[
+Jaime--Willett already construct the effective central partition of unity in the sequence algebra. In the proof of Proposition 3.6 of \cite{Jaime20220f1da}, printed pages 23--24, they put \(h=\phi^{(0)}\kappa^{(0)}\psi(1)\) and obtain \[
 ha=\phi^{(0)}\kappa^{(0)}\psi(a),
 \qquad
 (1-h)a=\phi^{(1)}\kappa^{(1)}\psi(a).
@@ -1838,7 +1756,7 @@ pU^*ZUp=K,
 
 \subsubsection{Encoding A in the high eigencorner}\hypertarget{encoding-a-in-the-high-eigencorner}{}\label{encoding-a-in-the-high-eigencorner}
 
-Choose selfadjoint contractions \(a_1,a_2\) generating A. The finite-generation input is Thiel--Winter, \url{https://arxiv.org/pdf/1201.3879}, Theorem 2.3: every separable unital properly infinite C*-algebra is singly generated. This applies to A without UCT.
+Choose selfadjoint contractions \(a_1,a_2\) generating A. The finite-generation input is Thiel--Winter, \cite{Thiel2014d3277}, Theorem 2.3: every separable unital properly infinite C*-algebra is singly generated. This applies to A without UCT.
 
 Choose matrix units \(j_{ij}^{(n)}\) for \(J_n^0\). Every nonzero projection in the K0-trivial Kirchberg algebra D is Murray--von Neumann equivalent to its unit. Thus there is an isometry \(w_n\in D\) with \[
 w_n^*w_n=1_D,
@@ -2089,9 +2007,9 @@ This observation explains the arbitrary-V scope of the earlier primary-operation
 
 \subsubsection{O7. Sources and fixed dependencies}\hypertarget{o7.-sources-and-fixed-dependencies}{}\label{o7.-sources-and-fixed-dependencies}
 
-The localization and finite-generation inputs are explicitly available in Allen Hatcher's author manuscript \href{https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf}{Spectral Sequences in Algebraic Topology, Chapter 1}, Theorem 1.7 at printed page 14 and Theorem 1.23 at pages 35--38. The latter includes both homological characterization and functoriality of localization. These standard inputs are used only on the individual simply connected sphere fibres.
+The localization and finite-generation inputs are explicitly available in Allen Hatcher's author manuscript \href{https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf}{Spectral Sequences in Algebraic Topology, Chapter 1}~\cite{Hatcher2004de569}, Theorem 1.7 at printed page 14 and Theorem 1.23 at pages 35--38. The latter includes both homological characterization and functoriality of localization. These standard inputs are used only on the individual simply connected sphere fibres.
 
-The Postnikov and finite obstruction-theory constructions are in Hatcher's \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, Section 4.3, particularly the Moore--Postnikov tower theorem at printed page 414 and the following obstruction-theory discussion. The fibrewise mapping-path and section-space constructions are developed in Crabb--James, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}{Fibrewise Homotopy Theory}, Part I, Sections 5, 8, 13, and 15. The finite-base odd-torsion argument has been given explicitly above.
+The Postnikov and finite obstruction-theory constructions are in Hatcher's \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}~\cite{Reference6479e}, Section 4.3, particularly the Moore--Postnikov tower theorem at printed page 414 and the following obstruction-theory discussion. The fibrewise mapping-path and section-space constructions are developed in Crabb--James, \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}{Fibrewise Homotopy Theory}~\cite{Referenceed7b7}, Part I, Sections 5, 8, 13, and 15. The finite-base odd-torsion argument has been given explicitly above.
 
 The old obstruction, its exact actual section-space formulation, and the positive Chern-square criterion are the fixed source \href{../projective-twists-and-healing/main.pdf\#nameddest=result-whitehead-products-chern-squares-and-the-exact-first-boundary-choice-quotient}{\emph{Whitehead products, Chern squares, and the exact first-boundary choice quotient}}.
 
@@ -2160,13 +2078,13 @@ C([0,1])\otimes\mathcal O_2.
 
 \subsubsection{2. Primary inputs and their exact scope}\hypertarget{primary-inputs-and-their-exact-scope}{}\label{primary-inputs-and-their-exact-scope}
 
-The original finite-dimensional separation result is Choi, \href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}{*The full C*-algebra of the free group on two generators*}, Pacific Journal of Mathematics 87 (1980), Theorem 7. It supplies a countable separating family of finite-dimensional representations of \(C^*(\mathbb F_2)\).
+The original finite-dimensional separation result is Choi, \href{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}{*The full C*-algebra of the free group on two generators*}~\cite{Reference0b237}, Pacific Journal of Mathematics 87 (1980), Theorem 7. It supplies a countable separating family of finite-dimensional representations of \(C^*(\mathbb F_2)\).
 
-The nonexactness of \(C^*(\mathbb F_2)\) is Wassermann's classical theorem. The original publisher record is \href{https://doi.org/10.1016/0022-1236(76)90050-1}{*On tensor products of certain group C*-algebras*}, Journal of Functional Analysis 23 (1976), 239--254. The statement also appears in de la Harpe, \href{https://www.numdam.org/item/AST_1995__232__121_0.pdf}{*Operator algebras, free groups and other groups*}, Astérisque 232 (1995), Theorem 5(i). The original publisher PDF was not retrievable in this source audit; no claim is made to have inspected that original proof.
+The nonexactness of \(C^*(\mathbb F_2)\) is Wassermann's classical theorem. The original publisher record is \href{https://doi.org/10.1016/0022-1236(76)90050-1}{*On tensor products of certain group C*-algebras*}~\cite{Wassermann1976851d1}, Journal of Functional Analysis 23 (1976), 239--254. The statement also appears in de la Harpe, \href{https://www.numdam.org/item/AST_1995__232__121_0.pdf}{*Operator algebras, free groups and other groups*}~\cite{Harpe199507fbb}, Astérisque 232 (1995), Theorem 5(i). The original publisher PDF was not retrievable in this source audit; no claim is made to have inspected that original proof.
 
-For CP approximations we use Bosa--Gabe--Sims--White, \href{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}{*The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*}. Their Lemma 4.2 gives \(\mathcal O_2\)-stability of full-spectrum functional-calculus maps from \(C_0((0,1])\) into a purely infinite simple algebra; Lemma 4.3 preserves that property under tensoring. Theorem D gives nuclear dimension zero for full nuclear \(\mathcal O_2\)-stable maps with separable exact quasidiagonal domain. Quasidiagonality of cones is Voiculescu's theorem, used explicitly in their Lemma 3.1. These are established results; Section 3 records the particular consequence needed here.
+For CP approximations we use Bosa--Gabe--Sims--White, \href{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}{*The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*}~\cite{Bosa2019937ef}. Their Lemma 4.2 gives \(\mathcal O_2\)-stability of full-spectrum functional-calculus maps from \(C_0((0,1])\) into a purely infinite simple algebra; Lemma 4.3 preserves that property under tensoring. Theorem D gives nuclear dimension zero for full nuclear \(\mathcal O_2\)-stable maps with separable exact quasidiagonal domain. Quasidiagonality of cones is Voiculescu's theorem, used explicitly in their Lemma 3.1. These are established results; Section 3 records the particular consequence needed here.
 
-The identification in (1) uses the infinite tensor power property of the strongly self-absorbing algebra \(\mathcal O_2\); see Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}, Proposition 1.10 and Corollary 1.11.
+The identification in (1) uses the infinite tensor power property of the strongly self-absorbing algebra \(\mathcal O_2\); see Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}~\cite{Toms200537ecc}, Proposition 1.10 and Corollary 1.11.
 
 \subsubsection{3. Prescribed independent weights}\hypertarget{prescribed-independent-weights}{}\label{prescribed-independent-weights}
 
@@ -2505,13 +2423,13 @@ In Pagliero, *Unital embeddings of the Jiang--Su algebra are not unique*, arXiv:
 
 \subsubsection{Primary references}\hypertarget{primary-references}{}\label{primary-references}
 
-Matteo Pagliero, \emph{Unital embeddings of the Jiang--Su algebra are not unique}, \href{https://arxiv.org/abs/2610.02174v2}{arXiv:2610.02174v2}, 4 November 2026.
+Matteo Pagliero, \emph{Unital embeddings of the Jiang--Su algebra are not unique}, \href{https://arxiv.org/abs/2610.02174v2}{arXiv:2610.02174v2}~\cite{Pagliero202660891}, 4 November 2026.
 
-Kristin Courtney and David Sherman, *The universal C*-algebra of a contraction*, J. Operator Theory 84 (2020), no. 1, 153--184, DOI 10.7900/jot.2019mar11.2229; author manuscript Proposition 2.2 at \url{https://dshermanmath.github.io/base/papers/UniversalContractionMar19.pdf}. The norm proof above is given in full and uses the same compression method.
+Kristin Courtney and David Sherman, *The universal C*-algebra of a contraction*, J. Operator Theory 84 (2020), no. 1, 153--184, DOI 10.7900/jot.2019mar11.2229; author manuscript Proposition 2.2 at \cite{Courtney20206275a}. The norm proof above is given in full and uses the same compression method.
 
 Scott Armstrong, Ken Dykema, Ruy Exel and Hanfeng Li, *On embeddings of full amalgamated free product C*-algebras*, Proc. Amer. Math. Soc. 132 (2004), 2019--2030, DOI 10.1090/S0002-9939-04-07370-8, arXiv:math/0210448, Proposition 2.2. The direct logarithm proof above makes this general result optional.
 
-Simon Wassermann, *On tensor products of certain group C*-algebras*, J. Funct. Anal. 23 (1976), no. 3, 239--254, DOI 10.1016/0022-1236(76)90050-1. The primary journal metadata and abstract were checked. The nonexactness attribution is independently confirmed in Claire Anantharaman-Delaroche, *Amenability, exactness and weak containment property for groupoids*, \url{https://www.uni-muenster.de/FB10/mjm/acc/mjm-Anantharaman.pdf} , p.~201.
+Simon Wassermann, *On tensor products of certain group C*-algebras*, J. Funct. Anal. 23 (1976), no. 3, 239--254, DOI 10.1016/0022-1236(76)90050-1. The primary journal metadata and abstract were checked. The nonexactness attribution is independently confirmed in Claire Anantharaman-Delaroche, *Amenability, exactness and weak containment property for groupoids*, \cite{AnantharamanDelaroche20235b653} , p.~201.
 
 \section{Outer O2 actions: complete tensor Cu Mackey collapse at the UCT reduction}\hypertarget{result-outer-o2-actions-complete-tensor-cu-mackey-collapse-at-the-uct-reduction}{}\label{result-outer-o2-actions-complete-tensor-cu-mackey-collapse-at-the-uct-reduction}
 
@@ -2525,7 +2443,7 @@ Neither result produces a non-UCT nuclear algebra. Equality of the invariant is 
 
 Barlak--Li, *Cartan subalgebras and the UCT problem, II*, Theorem 4.16 and Corollary 4.17, identify the nuclear UCT problem with global preservation of some Cartan subalgebra by every outer strongly approximately inner action of \(\mathbb Z_2\) or \(\mathbb Z_3\) on \(\mathcal O_2\). At a fixed prime \(p\), the corresponding theorem concerns nuclear algebras KK-equivalent to their \(M_{p^\infty}\)-stabilizations. The required Cartan is not prescribed beforehand.
 
-Primary source: \url{https://link.springer.com/article/10.1007/s00208-020-02022-4}, or \url{https://arxiv.org/pdf/1704.04939}, Theorem 4.16 and Corollary 4.17. These statements and the proof using the model action were reopened in this pass. They are credited published reductions, not conclusions newly established here.
+Primary source: \cite{Barlak202041ed8}, or \cite{Barlak202041ed8}, Theorem 4.16 and Corollary 4.17. These statements and the proof using the model action were reopened in this pass. They are credited published reductions, not conclusions newly established here.
 
 Throughout, ``outer action'' means pointwise outer: every nonidentity group element induces an outer automorphism.
 
@@ -2557,7 +2475,7 @@ D_H=\mathcal O_2\rtimes_{\alpha|_H}H.
 
 Restriction of a pointwise outer action is pointwise outer. The outer crossed-product simplicity theorem and Jeong's purely infinite crossed-product theorem show that each \(D_H\) is simple and purely infinite. It is unital, separable and nuclear. Thus it is a Kirchberg algebra without any UCT assumption. Kirchberg's absorption theorem gives \(D_H\cong D_H\otimes\mathcal O_\infty\).
 
-The outer pure-infiniteness input is Jeong, *Purely infinite simple C*-crossed products*, Proceedings AMS \textbf{123} (1995), 3075--3078, Theorem 3; its author-uploaded primary text was inspected at \url{https://www.researchgate.net/publication/266312377/_Purely/_Infinite/_Simple/_C/_-Crossed/_Products}. The nuclear absorption statements are Theorems 2.1.4--2.1.5 in Phillips, \url{https://arxiv.org/pdf/funct-an/9506010}, with attribution there to Kirchberg. Their hypotheses do not contain UCT.
+The outer pure-infiniteness input is Jeong, *Purely infinite simple C*-crossed products*, Proceedings AMS \textbf{123} (1995), 3075--3078, Theorem 3; its author-uploaded primary text was inspected at \cite{Jeong1995b8f33}. The nuclear absorption statements are Theorems 2.1.4--2.1.5 in Phillips, \cite{Phillips2000f441f}, with attribution there to Kirchberg. Their hypotheses do not contain UCT.
 
 The trivial coefficient action gives the canonical isomorphism
 
@@ -2642,7 +2560,7 @@ K_0(A_p)=\mathbb Z[1/p,\zeta_p],\quad [1_{A_p}]=0,
 \tag{10}
 \]
 
-Here \(\zeta_p\) is a primitive \(p\)-th root of unity. As an abelian group its even K-theory is the group in (7). The construction is the dual of a Rokhlin action on \(A_p\) whose K0 action is multiplication by \(\zeta_p\). This exact construction and its integral K-theory were checked in the primary author paper \url{https://arxiv.org/pdf/1403.7312}, Proposition 4.14. Local representability implies approximate representability and hence strong approximate innerness.
+Here \(\zeta_p\) is a primitive \(p\)-th root of unity. As an abelian group its even K-theory is the group in (7). The construction is the dual of a Rokhlin action on \(A_p\) whose K0 action is multiplication by \(\zeta_p\). This exact construction and its integral K-theory were checked in the primary author paper \cite{Barlak201624e36}, Proposition 4.14. Local representability implies approximate representability and hence strong approximate innerness.
 
 Choose an isomorphism
 
@@ -2697,7 +2615,7 @@ t^k\cdot1=(\zeta_p-1)^k\ne0
 
 The ring embeds in \(\mathbb C\), so this nonvanishing is literal. The inherited finite-group augmentation-nilpotence theorem for finite commuting Rokhlin dimension now gives \(\dim_{\mathrm{Rok}}^c(\gamma_p)=\infty\).
 
-For the second equality in (9), Izumi's equivariant \(\mathcal O_2\)-absorption/Rokhlin theorem says that tensoring any pointwise outer finite-group action on a unital separable simple nuclear algebra with the trivial \(\mathcal O_2\) action gives the model Rokhlin action on \(\mathcal O_2\). The author's primary exposition states this explicitly in Theorem 2.4 at \url{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1332-2.pdf}, printed pages 27--28. It applies to (11). Equivalently, its central-sequence criterion is met by the central copy of \(\mathcal O_2\) in the second, fixed tensor factor. Thus \(\beta_p\) has the Rokhlin property. \(\square\)
+For the second equality in (9), Izumi's equivariant \(\mathcal O_2\)-absorption/Rokhlin theorem says that tensoring any pointwise outer finite-group action on a unital separable simple nuclear algebra with the trivial \(\mathcal O_2\) action gives the model Rokhlin action on \(\mathcal O_2\). The author's primary exposition states this explicitly in Theorem 2.4 at \cite{Izumi2003057fd}, printed pages 27--28. It applies to (11). Equivalently, its central-sequence criterion is met by the central copy of \(\mathcal O_2\) in the second, fixed tensor factor. Thus \(\beta_p\) has the Rokhlin property. \(\square\)
 
 The published model actions and absorption theorem are fully credited. The new statement within this research program is the simultaneous natural equality of all the specified Cu diagrams along the actual embedding, together with its KK and exact Rokhlin consequences. No literature-priority assertion is made.
 
@@ -2756,7 +2674,7 @@ with
 
 All tensor Cu maps (15), and every APT enrichment formed from them, agree. The first inclusion is Cartan; the second is not even maximal abelian, since its relative commutant contains the noncommutative algebra \(1\otimes\mathcal O_2\).
 
-The canonical diagonal's Cartan property is the standard Cuntz groupoid example, explicitly used as a Cartan pair in Barlak--Li, *Cartan subalgebras and the UCT problem*, \url{https://arxiv.org/pdf/1511.02697}, introduction and its application of Theorem 1.4 to \((\mathcal O_2,D_2)\). The failure of maximal abelianness in (18) is immediate from the displayed tensor factors.
+The canonical diagonal's Cartan property is the standard Cuntz groupoid example, explicitly used as a Cartan pair in Barlak--Li, *Cartan subalgebras and the UCT problem*, \cite{Barlak20155b8ae}, introduction and its application of Theorem 1.4 to \((\mathcal O_2,D_2)\). The failure of maximal abelianness in (18) is immediate from the displayed tensor factors.
 
 \subsubsection{Consequences and the remaining analytic task}\hypertarget{consequences-and-the-remaining-analytic-task}{}\label{consequences-and-the-remaining-analytic-task}
 
@@ -2776,13 +2694,13 @@ This manuscript continues the single-order-zero-colour theorem and the full-spec
 
 \subsubsection{1. Primary inputs and scope}\hypertarget{primary-inputs-and-scope}{}\label{primary-inputs-and-scope}
 
-Fima--Germain, \href{https://webusers.imj-prg.fr/~pierre.fima/Documents/K-theory-Amalgamated-Free-Product.pdf}{*The KK-theory of amalgamated free products*}, Theorem 4.1, proves that a specific inclusion of a double mapping cone into the suspension of a full amalgamated free product is a KK-equivalence when conditional expectations onto the amalgam exist. Its Corollary 4.12 supplies the corresponding Mayer--Vietoris sequences. We use the actual inclusion in Theorem 4.1, rather than only the resulting abstract groups.
+Fima--Germain, \href{https://webusers.imj-prg.fr/~pierre.fima/Documents/K-theory-Amalgamated-Free-Product.pdf}{*The KK-theory of amalgamated free products*}~\cite{Fima2015c1fc5}, Theorem 4.1, proves that a specific inclusion of a double mapping cone into the suspension of a full amalgamated free product is a KK-equivalence when conditional expectations onto the amalgam exist. Its Corollary 4.12 supplies the corresponding Mayer--Vietoris sequences. We use the actual inclusion in Theorem 4.1, rather than only the resulting abstract groups.
 
-The endpoint-restricted free-join field already appears, with \(\mathcal O_\infty\) in place of \(\mathcal O_2\), in Blanchard--Rohde--Rørdam, \href{https://ems.press/content/serial-article-files/30436}{*Properly infinite \(C(X)\)-algebras and \(K_1\)-injectivity*}, Example 4.1. That paper concerns proper infiniteness and unstable unitary homotopies. The obstruction considered here concerns the stronger condition of a unital \(\mathcal O_2\) embedding. A nonzero unit class obstructs that condition even in a properly infinite algebra.
+The endpoint-restricted free-join field already appears, with \(\mathcal O_\infty\) in place of \(\mathcal O_2\), in Blanchard--Rohde--Rørdam, \href{https://ems.press/content/serial-article-files/30436}{*Properly infinite \(C(X)\)-algebras and \(K_1\)-injectivity*}~\cite{Blanchard20076de22}, Example 4.1. That paper concerns proper infiniteness and unstable unitary homotopies. The obstruction considered here concerns the stronger condition of a unital \(\mathcal O_2\) embedding. A nonzero unit class obstructs that condition even in a properly infinite algebra.
 
-The range and classification facts about Kirchberg algebras used for the nuclear example are in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}, especially Theorem 4.2.5 and Corollary 4.2.2. Its introductory conventions recall Cuntz's identification \(U(P)/U_0(P)=K_1(P)\) for unital purely infinite simple \(P\). The central-sequence absorption implication is Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}, Theorem 2.2.
+The range and classification facts about Kirchberg algebras used for the nuclear example are in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}~\cite{Phillips2000f441f}, especially Theorem 4.2.5 and Corollary 4.2.2. Its introductory conventions recall Cuntz's identification \(U(P)/U_0(P)=K_1(P)\) for unital purely infinite simple \(P\). The central-sequence absorption implication is Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}~\cite{Toms200537ecc}, Theorem 2.2.
 
-The effective-colour identity used in §6 is published in Jaime--Willett, \href{https://arxiv.org/pdf/2205.04704}{*Complexity rank for C*-algebras*}, Proposition 3.6. Its direct positive-defect proof and explicit finite estimates are retained in the full-spectrum manuscript. This identity is not counted as a new result here.
+The effective-colour identity used in §6 is published in Jaime--Willett, \href{https://arxiv.org/pdf/2205.04704}{*Complexity rank for C*-algebras*}~\cite{Jaime20220f1da}, Proposition 3.6. Its direct positive-defect proof and explicit finite estimates are retained in the full-spectrum manuscript. This identity is not counted as a new result here.
 
 \subsubsection{2. A canonical KK-equivalence for the free join}\hypertarget{a-canonical-kk-equivalence-for-the-free-join}{}\label{a-canonical-kk-equivalence-for-the-free-join}
 
@@ -3360,7 +3278,7 @@ If \(A\) is separable, this local property is also equivalent to a unital embedd
 \tag{15}
 \] where \(A_\infty=\ell^\infty(A)/c_0(A)\). One direction chooses exact Cuntz pairs central on successively larger dense finite sets. In the reverse direction, lifts of the two generating isometries satisfy the Cuntz relations approximately, and the same rectangular polar correction used in (7)--(10), now for a row whose two defects tend to zero, makes them exact while preserving centrality. Explicitly, if \(a^*a\to1_2\) and \(aa^*\to1\), then \(a(a^*a)^{-1/2}\) is an exact Cuntz row for large indices and differs from \(a\) by a norm-null sequence.
 
-For a separable simple unital nuclear algebra, (15) is equivalent to \(A\cong\mathcal O_2\). A primary statement is Izumi's Theorem 2.3 in \url{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1332-2.pdf}, printed page 27, crediting Kirchberg--Phillips. Therefore, if \(A\) is a K-trivial unital Kirchberg algebra, the simultaneous centralization property for the encoded pairs (2) is equivalent to \[
+For a separable simple unital nuclear algebra, (15) is equivalent to \(A\cong\mathcal O_2\). A primary statement is Izumi's Theorem 2.3 in \cite{Izumi2003057fd}, printed page 27, crediting Kirchberg--Phillips. Therefore, if \(A\) is a K-trivial unital Kirchberg algebra, the simultaneous centralization property for the encoded pairs (2) is equivalent to \[
 A\cong\mathcal O_2
 \quad\Longleftrightarrow\quad
 A\text{ satisfies UCT}.
@@ -3411,7 +3329,7 @@ Encode this single unitary by (1), so \(N=2\). If a Cuntz pair in \(M_2(A)\) sat
 =\frac{13}{16}<1,
 \] contradicting (18). Therefore the two particular finite-dimensional algebras cannot be simultaneously centralized even at that fixed scale.
 
-There are unital UCT Kirchberg algebras with \(K_0=0\) and \(K_1=\mathbb Z\): Phillips's range theorem, Theorem 4.2.5(1) in \url{https://arxiv.org/pdf/funct-an/9506010}, gives them. A nonzero \(K_1\)-class is represented by a unitary in some finite matrix amplification; replacing the algebra by that amplification preserves all these hypotheses. Applying the construction there gives an unconditional example with \(K_0(A)=0\) in which each colour separately admits an exact commuting Cuntz pair while no common pair meets (6) at scale \(1/8\).
+There are unital UCT Kirchberg algebras with \(K_0=0\) and \(K_1=\mathbb Z\): Phillips's range theorem, Theorem 4.2.5(1) in \cite{Phillips2000f441f}, gives them. A nonzero \(K_1\)-class is represented by a unitary in some finite matrix amplification; replacing the algebra by that amplification preserves all these hypotheses. Applying the construction there gives an unconditional example with \(K_0(A)=0\) in which each colour separately admits an exact commuting Cuntz pair while no common pair meets (6) at scale \(1/8\).
 
 This example does not contradict a possible theorem assuming \(K_0(A)=K_1(A)=0\). It proves that the already established one-colour argument, which uses only the projection/unit condition, cannot itself supply the missing simultaneous centralization estimate.
 
@@ -3522,7 +3440,7 @@ f(1)\in C^*(t_1,t_2)\}.
 \tag{18}
 \]
 
-By Kirchberg--Phillips, \href{https://arxiv.org/pdf/funct-an/9712002}{*Embedding of exact C*-algebras and continuous fields in the Cuntz algebra \(\mathcal O_2\)*}, Theorem 2.8, there is a unital embedding \[
+By Kirchberg--Phillips, \href{https://arxiv.org/pdf/funct-an/9712002}{*Embedding of exact C*-algebras and continuous fields in the Cuntz algebra \(\mathcal O_2\)*}~\cite{Kirchberg1997fe603}, Theorem 2.8, there is a unital embedding \[
 \iota:P\hookrightarrow\mathcal O_2.
 \tag{19}
 \] No UCT assumption is part of this embedding theorem.
@@ -3578,7 +3496,7 @@ The CP-derived map is precisely \[
 
 Assume now that \(P\) is a unital Kirchberg algebra with \([1_P]=0\). It contains a unital Cuntz pair. Indeed choose a proper isometry \(s_1\) with nonzero complement \(p=1-s_1s_1^*\). The two nonzero projections \(p,1\) have equal K-classes: \[
 [p]=[1]-[1]=0=[1].
-\] Purely infinite simple projection comparison makes them Murray--von Neumann equivalent; an isometry with range \(p\) is the required \(s_2\). The projection and unitary facts used here are recorded in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}, Corollary 6.11.9 and Proposition 8.1.4. The latter also supplies a unitary representative of each \(K_1(P)\)-class.
+\] Purely infinite simple projection comparison makes them Murray--von Neumann equivalent; an isometry with range \(p\) is the required \(s_2\). The projection and unitary facts used here are recorded in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}~\cite{Blackadar1998456d2}, Corollary 6.11.9 and Proposition 8.1.4. The latter also supplies a unitary representative of each \(K_1(P)\)-class.
 
 Given a class \(\kappa\in K_1(P)\), choose a representing unitary \(w\). Apply Lemma 2.1 to obtain \(U\) with \([U]=\kappa\) and \(C^*(s_1,s_2,U)=P\), and put \[
 t_j=Us_j.
@@ -3617,7 +3535,7 @@ If \(P\) is UCT, then \(J_P\) is nuclear and UCT: both \(SP\) and the endpoint q
 Given \((G_0,g,G_1)\), the Kirchberg range theorem provides a unital UCT Kirchberg algebra \(P\) with \[
 (K_0(P),[1_P],K_1(P))\cong(G_1,0,G_0).
 \tag{35}
-\] The precise range statement is recorded in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}, Theorem 4.2.5.
+\] The precise range statement is recorded in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}~\cite{Phillips2000f441f}, Theorem 4.2.5.
 
 The zero unit class gives a Cuntz pair in \(P\). Choose \(w\in U(P)\) representing the element corresponding to \(g\), with the harmless suspension sign chosen as in (34). Lemma 2.1 gives a generating transition unitary \(U\) in the same K-class. Then \(J_P\) is nuclear and UCT, and (31)--(35) give \[
 (K_0(J_P),[1_{J_P}],K_1(J_P))
@@ -3658,7 +3576,7 @@ The only structural input for the spectral localization is pure infiniteness and
 
 Let \(A\) be a unital purely infinite simple C*-algebra. If \(H\subset A\) is a nonzero hereditary subalgebra, then there is an isometry \(v\in A\) with \(vv^*\in H\).
 
-One standard proof is recorded in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}, Proposition 6.11.5 and its proof. For a nonzero positive \(b\in H\), pure infiniteness and simplicity give a projection in \(H\) equivalent to the unit. Equivalently, positive Cuntz comparison gives \(1\precsim b\); choose \(r\) such that \(r^*br\) is invertible, and put \[
+One standard proof is recorded in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}~\cite{Blackadar1998456d2}, Proposition 6.11.5 and its proof. For a nonzero positive \(b\in H\), pure infiniteness and simplicity give a projection in \(H\) equivalent to the unit. Equivalently, positive Cuntz comparison gives \(1\precsim b\); choose \(r\) such that \(r^*br\) is invertible, and put \[
 v=b^{1/2}r(r^*br)^{-1/2}.
 \tag{1}
 \] Then \(v^*v=1\) and \(vv^*\in\operatorname{her}(b)\subset H\). No assumption on \(K_0(A)\), no UCT assumption, and no real-rank-zero approximation is required.
@@ -3867,7 +3785,7 @@ The next constructive argument must coordinate the weights before such cofinal i
 
 This uses the actual matrix entries of a CP colour, rather than only its effective weight. It constructs an honest Cuntz pair inside the finite-dimensional colour algebra enlarged by its available commuting \(\mathcal O_2\), and controls its transition from a prescribed source pair on one weight. The construction does not give a common endomorphism homotopy on \(A\).
 
-A targeted history search found no earlier weighted-row defect-fill construction in this route. The rectangular compression lemma and Halmos dilation note were checked first. The latter adds an inverse class and is not used here. The retained B22 frontier was also read: its identity-to-selected-composite path remains unpaid, and the construction below does not supply it.
+The rectangular compression lemma and the Halmos dilation construction are relevant comparison results. The latter adds an inverse class and is not used here. The identity-to-selected-composite path in Section~\ref{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return} remains unproved, and the construction below does not supply it.
 
 \subsubsection{Finite statement}\hypertarget{finite-statement}{}\label{finite-statement}
 
@@ -4085,7 +4003,7 @@ If \(Q\ne0\), the corner \(QAQ\) is a Kirchberg algebra and its \(K_1\) is zero 
 
 If \(d_0=0\), finite spectrum makes the support projection \(P=1_{(0,1]}(h)\) an element of \(A\). Then \(UP=P\), and \(U=P+QUQ\). Apply the same corner path to \(QUQ\); its multiplication by \(h\) is identically fixed. This completes the proof.
 
-The primary length input is Phillips, *Real rank and exponential length of tensor products with \(\mathcal O_\infty\)*, Theorem 3.1 and Corollary 3.2, \url{https://jot.theta.ro/jot/archive/2002-047-001/2002-047-001-006.pdf}. The relevant statements give paths of length below \(2\pi+\eta\) in every Kirchberg corner. The \(K_1\)-injectivity input is Blackadar §8.1.4. Neither result requires UCT.
+The primary length input is Phillips, *Real rank and exponential length of tensor products with \(\mathcal O_\infty\)*, Theorem 3.1 and Corollary 3.2, \cite{Phillips2002c8874}. The relevant statements give paths of length below \(2\pi+\eta\) in every Kirchberg corner. The \(K_1\)-injectivity input is Blackadar §8.1.4. Neither result requires UCT.
 
 Applying Lemma 2 to (30) proves (8): for \(\varepsilon\le10^{-12}\), one has \(d_0\le1/64\), and \[
 5\sqrt{d_0}\le5\sqrt{15}\,\varepsilon^{1/6}
@@ -4131,9 +4049,9 @@ The construction may be useful for a compatible one-sided replacement: it produc
 \lambda_s(a)=s_1as_1^*+s_2as_2^*,
 \] would imply \([\operatorname{id}_A]=2[\operatorname{id}_A]\) in \(KK(A,A)\), and would already annihilate the identity. No such coherence is established here.
 
-\subsubsection{Historical and scope record}\hypertarget{historical-and-scope-record}{}\label{historical-and-scope-record}
+\subsubsection{Relation to the preceding comparison problem}\hypertarget{historical-and-scope-record}{}\label{historical-and-scope-record}
 
-The retained B22 Section~\ref{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return} identifies an analogous identity-to-selected-composite path as unpaid. Its local polar-return and proper-support results do not establish the missing path. The present finite matrix fill is a separate calculation.
+Section~\ref{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return} identifies an analogous identity-to-selected-composite path that remains unproved. Its local polar-return and proper-support results do not establish the missing path. The present finite matrix fill is a separate calculation.
 
 The earlier Halmos note repairs projectionhood while adding the inverse class. Here the new corner \(e\) is explicitly filled inside \(C\otimes\mathcal O_2\); it is not called a neutral stabilization. The earlier two-finite-dimensional-algebra encoding theorem concerns simultaneous centrality for arbitrary colour algebras. The construction above addresses one actual weighted row and supplies no simultaneous estimate for arbitrary two-colour data.
 
@@ -4238,7 +4156,7 @@ If \(z\in Z(F_i)_{+,1}\), the supporting-homomorphism formula for order-zero map
 
 \subsubsection{Relation to the standard normalization obstruction}\hypertarget{relation-to-the-standard-normalization-obstruction}{}\label{relation-to-the-standard-normalization-obstruction}
 
-The qualitative phenomenon is already explained by the distinction between nuclear dimension and decomposition rank. Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable \(C^*\)-algebras*, \url{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}, introduction and §1, recall that finite decomposition rank implies quasidiagonality, whereas a unital properly infinite algebra is not quasidiagonal. They credit Kirchberg--Winter, *Covering dimension and quasidiagonality*, for the underlying implication. Their Definition 1.5 distinguishes the globally contractive outgoing map required for decomposition rank from the separately contractive colours permitted for nuclear dimension.
+The qualitative phenomenon is already explained by the distinction between nuclear dimension and decomposition rank. Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable \(C^*\)-algebras*, \cite{Bosa2019937ef}, introduction and §1, recall that finite decomposition rank implies quasidiagonality, whereas a unital properly infinite algebra is not quasidiagonal. They credit Kirchberg--Winter, *Covering dimension and quasidiagonality*, for the underlying implication. Their Definition 1.5 distinguishes the globally contractive outgoing map required for decomposition rank from the separately contractive colours permitted for nuclear dimension.
 
 The exact central-unit normalization makes the connection explicit. Suppose \(e_i\) is central in \(F_i\). Its support \(p_i\) is then a central projection, and the restriction to \(p_iF_i\) is invertible. Positivity implies that \(\psi_i(A)\subseteq p_iF_i\). Define \[
 \widehat\psi_i(a)=e_i^{-1/2}\psi_i(a)e_i^{-1/2},
@@ -4263,13 +4181,13 @@ This estimate does not construct compatible local Cuntz pairs, does not annihila
 
 This is a constructive finite-packet normalization for the incoming maps of the CP-colour route. It preserves the incoming unit exactly, leaves the outgoing map unchanged, and supplies an actual finite-dimensional subalgebra of the source together with a faithful conditional expectation. The normalized incoming map has a unital homomorphic right section and complete quotient constant one.
 
-The argument is a direct synthesis of the classical matricial Glimm approximation and unitary transitivity. It is not claimed as a new general representation theorem. The internal history search found no earlier use of this normalization in the recovered or current route. Its application sharpens the meaning of the high-effective-weight source construction: that construction also survives this stronger normalization, including optimal inverse bounds on the marked high-weight corner.
+The argument is a direct synthesis of the classical matricial Glimm approximation and unitary transitivity. It is not claimed as a new general representation theorem. Its application sharpens the meaning of the high-effective-weight source construction: that construction also survives this stronger normalization, including optimal inverse bounds on the marked high-weight corner.
 
 \subsubsection{Primary inputs and scope}\hypertarget{primary-inputs-and-scope-1}{}\label{primary-inputs-and-scope-1}
 
-Nathanial P. Brown, *Invariant Means and Finite Representation Theory of C*-algebras*, \url{https://arxiv.org/pdf/math/0304009}, Theorem 2.2, states that if \(C\subset B(\mathcal H)\) is in general position, meaning \(C\cap\mathcal K(\mathcal H)=0\), every ucp map \(C\to M_N\) is a point-norm limit of maps \(a\mapsto V^*aV\) with \(V:\mathbb C^N\to\mathcal H\) an isometry. The statement and its hypotheses were reopened directly. This is the matricial form of Glimm's lemma, also appearing as the first step of Voiculescu's theorem.
+Nathanial P. Brown, *Invariant Means and Finite Representation Theory of C*-algebras*, \cite{Brown20038f3ab}, Theorem 2.2, states that if \(C\subset B(\mathcal H)\) is in general position, meaning \(C\cap\mathcal K(\mathcal H)=0\), every ucp map \(C\to M_N\) is a point-norm limit of maps \(a\mapsto V^*aV\) with \(V:\mathbb C^N\to\mathcal H\) an isometry. The statement and its hypotheses were reopened directly. This is the matricial form of Glimm's lemma, also appearing as the first step of Voiculescu's theorem.
 
-Glimm--Kadison, *Unitary operators in C*-algebras* (1960), Theorem 1, states that a prescribed finite orthonormal frame can be carried to another by a unitary in an irreducibly acting unital C*-algebra. The original primary is available at \url{https://nsoum.github.io/misc/collected-works-of-kadison/1960s/1960\_Unitary\%20operators\%20in\%20C\%E2\%88\%97-algebras.pdf}. Its exact finite-frame conclusion was reopened. No norm-small or approximately central choice of that unitary is inferred.
+Glimm--Kadison, *Unitary operators in C*-algebras* (1960), Theorem 1, states that a prescribed finite orthonormal frame can be carried to another by a unitary in an irreducibly acting unital C*-algebra. The original primary is available at \cite{Glimm1960700f4}. Its exact finite-frame conclusion was reopened. No norm-small or approximately central choice of that unitary is inferred.
 
 The finite normalization below needs a separable unital algebra \(A\) with a faithful essential irreducible representation, and a unital embedding of the requested finite-dimensional algebra \(F\) into \(A\). Every unital Kirchberg algebra has such a representation. For a unital Kirchberg algebra with \(K_0(A)=0\), every finite-dimensional unital \(F\) embeds unitally, for example through a unital copy of \(\mathcal O_2\). Thus the hypotheses hold for the CP route without UCT.
 
@@ -4430,11 +4348,11 @@ Let \(C\) be a unital C*-algebra with a central positive contraction \(h\), and 
 \tag{4}
 \] is a unital homomorphism taking the scalar coordinate function to \(h\). Equivalently (4) is \(C([0,1])\)-linear for the structure defined by \(h\). Separability of \(C\) is not required.
 
-The Mayer--Vietoris sequence and its naturality are used in the standard C*-algebraic form; see Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}, Theorem 21.2.2. Ordinary C*-algebra K-theory and its pullback sequence apply also to the nonseparable sequence algebras used here.
+The Mayer--Vietoris sequence and its naturality are used in the standard C*-algebraic form; see Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}~\cite{Blackadar1998456d2}, Theorem 21.2.2. Ordinary C*-algebra K-theory and its pullback sequence apply also to the nonseparable sequence algebras used here.
 
-For the unitary step, Blanchard--Rohde--Rørdam, \href{https://ems.press/content/serial-article-files/30436}{*Properly infinite \(C(X)\)-algebras and \(K_1\)-injectivity*}, Lemma 2.4(ii), states that a \(K_1\)-trivial unitary \(u\) is homotopic to the unit if it almost commutes to within \(1\) with a projection \(p\) such that \(p\) and \(1-p\) are full and properly infinite. We arrange exact commutation. The same paper recalls Cuntz's \(K_1\)-surjectivity for unital properly infinite algebras.
+For the unitary step, Blanchard--Rohde--Rørdam, \href{https://ems.press/content/serial-article-files/30436}{*Properly infinite \(C(X)\)-algebras and \(K_1\)-injectivity*}~\cite{Blanchard20076de22}, Lemma 2.4(ii), states that a \(K_1\)-trivial unitary \(u\) is homotopic to the unit if it almost commutes to within \(1\) with a projection \(p\) such that \(p\) and \(1-p\) are full and properly infinite. We arrange exact commutation. The same paper recalls Cuntz's \(K_1\)-surjectivity for unital properly infinite algebras.
 
-The auxiliary reindexing uses Kirchberg's \(\mathcal O_\infty\)-absorption for Kirchberg algebras and the infinite tensor-power property of strongly self-absorbing algebras; the latter is Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}, Proposition 1.10 and Corollary 1.11.
+The auxiliary reindexing uses Kirchberg's \(\mathcal O_\infty\)-absorption for Kirchberg algebras and the infinite tensor-power property of strongly self-absorbing algebras; the latter is Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}~\cite{Toms200537ecc}, Proposition 1.10 and Corollary 1.11.
 
 \subsubsection{2. The closed-cover pullback and its local pairs}\hypertarget{the-closed-cover-pullback-and-its-local-pairs}{}\label{the-closed-cover-pullback-and-its-local-pairs}
 
@@ -4752,7 +4670,7 @@ K_0(R)
 \tag{7}
 \] The source is Fima--Germain, Theorem 4.1 and Corollary 4.12, applied to scalar amalgamation. Conditional expectations onto the scalars are supplied by states on the two unital factors. The same theorem places \(F\) and \(R\) in the \(KK\)-bootstrap category. This is a \(KK\) statement; no nuclearity of their full free products is asserted.
 
-The primary author PDF was reopened: \url{https://webusers.imj-prg.fr/~pierre.fima/Documents/K-theory-Amalgamated-Free-Product.pdf}.
+The primary author PDF was reopened: \cite{Fima2015c1fc5}.
 
 \subsubsection{An actual folded interval algebra}\hypertarget{an-actual-folded-interval-algebra}{}\label{an-actual-folded-interval-algebra}
 
@@ -5007,7 +4925,7 @@ Finally, the scalar function \(s(1-t)\) attains the value \(1\) only at \((1,0)\
 
 The proof is an explicit mixed-colour construction: it uses the first colour from \(\Phi\) and the second colour from \(\Psi\). It does not try to make the two colours of one given map commute.
 
-The primary absorption and unitary facts in the proof are standard. They are recorded, for example, in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}, the introductory Cuntz unitary convention and the Kirchberg absorption inputs; and in Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}. The central pullback construction is the one used in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}, §21.2, and does not require continuity of the field.
+The primary absorption and unitary facts in the proof are standard. They are recorded, for example, in Phillips, \href{https://arxiv.org/pdf/funct-an/9506010}{*A classification theorem for nuclear purely infinite simple C*-algebras*}~\cite{Phillips2000f441f}, the introductory Cuntz unitary convention and the Kirchberg absorption inputs; and in Toms--Winter, \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{*Strongly self-absorbing C*-algebras*}~\cite{Toms200537ecc}. The central pullback construction is the one used in Blackadar, \href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{*K-Theory for Operator Algebras*}~\cite{Blackadar1998456d2}, §21.2, and does not require continuity of the field.
 
 \subsubsection{2. The exact converse barrier and balanced duplication}\hypertarget{the-exact-converse-barrier-and-balanced-duplication}{}\label{the-exact-converse-barrier-and-balanced-duplication}
 
@@ -5204,7 +5122,7 @@ Q_n=\kappa_n(1\otimes q).
 
 Let \(C_n\subseteq A\) now denote the transferred finite-dimensional colour algebra. The second colour algebra is exactly \(Z_nC_nZ_n\). Its effective weight is exactly the conjugate of the first effective weight, while the latter converges in norm to \(H_n\).
 
-The primary published inputs were reopened in \url{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}, Theorem D, Lemmas 4.2--4.3, and the introduction's common-cone construction. The symmetric normalization above is presented as a direct specialization of that mechanism, not as a new proof of nuclear dimension one.
+The primary published inputs were reopened in \cite{Bosa2019937ef}, Theorem D, Lemmas 4.2--4.3, and the introduction's common-cone construction. The symmetric normalization above is presented as a direct specialization of that mechanism, not as a new proof of nuclear dimension one.
 
 \subsubsection{The selected local pairs and a compressed row}\hypertarget{the-selected-local-pairs-and-a-compressed-row}{}\label{the-selected-local-pairs-and-a-compressed-row}
 
@@ -5437,7 +5355,7 @@ The strength of the unpaid conclusion is visible in \(KK\): \[
 [\operatorname{id}_A]=2[\operatorname{id}_A],
 \] and hence \([\operatorname{id}_A]=0\). This is the identity annihilation sought in the reduced UCT problem, not an innocuous consequence of the separate pair paths.
 
-The retained B22 frontier has an analogous unpaid identity-to-selected-composite comparison. The exact calculation above confirms that the present finite matrix replacement has not circumvented that obligation.
+Section~\ref{result-b22-frontier-exact-relative-class-obstruction-and-controlled-return} has an analogous unproved identity-to-selected-composite comparison. The exact calculation above confirms that the present finite matrix replacement has not circumvented that obligation.
 
 \subsubsection{Current usable conclusion}\hypertarget{current-usable-conclusion}{}\label{current-usable-conclusion}
 
@@ -5460,11 +5378,11 @@ The source Section~\ref{result-symmetric-cp-colours-and-the-fixed-half-weight-de
 z=z^*=z^{-1},\quad zhz=1-h.                              \tag{2}
 \] It constructs genuine approximations to \(a\otimes h\) by a cpc incoming map and a cpc order-zero outgoing map. Both colours use the same incoming map; the second outgoing map is conjugate to the first by \(1\otimes z\).
 
-The published map input is Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*, Theorem D and Lemmas 4.2--4.3, \url{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}. The exact full faithful cone map has nuclear dimension zero. The finite-dimensional-range perturbation is the real-rank-zero single-colour lemma; it does not require a unital outgoing map.
+The published map input is Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*, Theorem D and Lemmas 4.2--4.3, \cite{Bosa2019937ef}. The exact full faithful cone map has nuclear dimension zero. The finite-dimensional-range perturbation is the real-rank-zero single-colour lemma; it does not require a unital outgoing map.
 
 The Section~\ref{result-normalized-incoming-maps-can-be-faithful-conditional-expectations}, allows the incoming map, after exact support reduction, to be chosen as \[
 \psi(a)=e^{1/2}E(a)e^{1/2},                              \tag{3}
-\] where \(e=\psi(1)\) is invertible in its finite-dimensional target, \(E\) is faithful and ucp, and \(E\) has a unital homomorphic right section \(j\). This changes a prescribed finite approximation packet arbitrarily little, preserves \(e\) exactly, and leaves the outgoing map unchanged. Its primary inputs are Brown, Theorem 2.2, \url{https://arxiv.org/pdf/math/0304009}, and Glimm--Kadison, *Unitary operators in C*-algebras* (1960), Theorem 1.
+\] where \(e=\psi(1)\) is invertible in its finite-dimensional target, \(E\) is faithful and ucp, and \(E\) has a unital homomorphic right section \(j\). This changes a prescribed finite approximation packet arbitrarily little, preserves \(e\) exactly, and leaves the outgoing map unchanged. Its primary inputs are Brown, Theorem 2.2, \cite{Brown20038f3ab}, and Glimm--Kadison, *Unitary operators in C*-algebras* (1960), Theorem 1.
 
 We also use the classical projection comparison theorem for purely infinite simple algebras: two nonzero projections with the same \(K_0\)-class are Murray--von Neumann equivalent. The enlargement argument below is written explicitly; no assertion that arbitrary joint finite-dimensional systems generate a finite-dimensional algebra is made.
 
@@ -5655,7 +5573,7 @@ The reflection lies in the ambient sequence algebra and sends \(H\) to \(1-H\). 
 
 These conclusions identify where the first-colour cone is placed. They do not assert that the reflection preserves the trace-kernel ideal or that the algebra generated by that ideal and the reflection satisfies UCT.
 
-\subsubsection{Recoverable frontier}\hypertarget{recoverable-frontier}{}\label{recoverable-frontier}
+\subsubsection{Remaining construction problem}\hypertarget{recoverable-frontier}{}\label{recoverable-frontier}
 
 The finite placement has now been made coherent over a growing matrix system. All first colours lie in a single fixed UHF algebra, while the normalized incoming map fixes the previous matrix core and its section contains that core. This is stronger than choosing each colour independently.
 
@@ -5866,7 +5784,7 @@ For a unital purely infinite simple algebra with \(K_1(A)=0\), every unitary sat
 
 Phillips, *Approximation by unitaries with finite spectrum in purely infinite \(C^*\)-algebras*, J. Funct. Anal. 120 (1994), 98--106, DOI 10.1006/jfan.1994.1025, proves weak (FU): a unitary in the identity component is a norm limit of finite-spectrum unitaries. This is approximation by one finite-spectrum unitary, not merely approximation by a product of exponentials. The publisher's retrieved abstract states this exact conclusion; its full-text endpoint returned HTTP 403.
 
-A complete primary proof of a stronger result was independently opened: Huaxin Lin, *Approximation by normal elements with finite spectra in \(C^*\)-algebras of real rank zero*, Pacific J. Math. 173 (1996), Theorem 4.4, \url{https://msp.org/pjm/1996/173-2/pjm-v173-n2-p10-s.pdf}.
+A complete primary proof of a stronger result was independently opened: Huaxin Lin, *Approximation by normal elements with finite spectra in \(C^*\)-algebras of real rank zero*, Pacific J. Math. 173 (1996), Theorem 4.4, \cite{Lin1996a6593}.
 
 Lin's theorem says that a normal element in a purely infinite simple algebra can be approximated by finite-spectrum normal elements precisely when its resolvent index map vanishes. For \(u\in\mathcal U_0(A)\), that condition holds. If \(|\lambda|>1\), the invertible \(\lambda-u\) is homotopic to the scalar \(\lambda\); if \(|\lambda|<1\), it is homotopic to \(-u\); a point on the unit circle outside \(\sigma(u)\) can first be moved radially outward. Thus every resolvent has trivial index. Polar normalization of a sufficiently close finite-spectrum normal approximation gives a finite-spectrum unitary approximation. This verifies exactly the input used below.
 
@@ -5947,7 +5865,7 @@ The incoming normalization is Section~\ref{result-normalized-incoming-maps-can-b
 
 The finite-dimensional range and core inputs are \href{../expected-envelopes-and-capture/main.pdf\#nameddest=result-a-single-order-zero-colour-has-approximately-central-exact-cuntz-pairs}{\emph{A single order-zero colour has approximately central exact Cuntz pairs}} and Section~\ref{result-growing-matrix-cores-and-a-fixed-uhf-algebra-for-genuine-symmetric-cp-colours}, the latter at Section~\ref{result-growing-matrix-cores-and-a-fixed-uhf-algebra-for-genuine-symmetric-cp-colours}. In particular every unital finite-dimensional subalgebra of \(A\) extends to a unital full matrix algebra. This uses equality of the zero \(K_0\)-classes of the relevant nonzero projections.
 
-The published approximation input is Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*, Theorem D and Lemmas 4.2--4.3, \url{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}. The faithful cone map into \(A\otimes\mathcal O_\infty\) has nuclear dimension zero. The published positioning input is Gabe, *Classification of \(\mathcal O_\infty\)-stable C*-algebras*, \url{https://arxiv.org/pdf/1910.06504}, Theorem B, with the strong-stability and composition statements in \url{https://arxiv.org/pdf/1706.03690}, Proposition 3.18 and Lemma 3.20. These primary statements were reopened in the preceding actual thin-shell audit.
+The published approximation input is Bosa--Gabe--Sims--White, *The nuclear dimension of \(\mathcal O_\infty\)-stable C*-algebras*, Theorem D and Lemmas 4.2--4.3, \cite{Bosa2019937ef}. The faithful cone map into \(A\otimes\mathcal O_\infty\) has nuclear dimension zero. The published positioning input is Gabe, *Classification of \(\mathcal O_\infty\)-stable C*-algebras*, \cite{Gabe2019c5625}, Theorem B, with the strong-stability and composition statements in \cite{Gabe2017c606e}, Proposition 3.18 and Lemma 3.20. These primary statements were reopened in the preceding actual thin-shell audit.
 
 The thin-shell counterexample at \href{../thin-classes-and-multipliers/main.pdf\#nameddest=result-a-genuine-cp-example-with-a-coefficient-obstruction-to-thin-shell-transport}{\emph{A genuine CP example with a coefficient obstruction to thin-shell transport}} excluded inference from scalar rank for its particular non-admissible thin cuts. This note instead constructs favourable tuples after the width and coefficient packet have been prescribed. It therefore does not contradict that example.
 
@@ -6149,7 +6067,7 @@ Q_n\widehat E_n(\lambda(a))\widehat R_{n,i}F_n^{\rm high}
 \le\zeta_n+2\epsilon_n.                              \tag{15}
 \] Thus the coefficient-carrying Cuntz row can also be placed in a literal shell of a newly chosen genuine tuple. Its coefficient endomorphism remains \(\lambda\); it has not become the identity by a change of notation.
 
-\subsubsection{What has and has not been paid}\hypertarget{what-has-and-has-not-been-paid}{}\label{what-has-and-has-not-been-paid}
+\subsubsection{Conclusions and unresolved steps}\hypertarget{what-has-and-has-not-been-paid}{}\label{what-has-and-has-not-been-paid}
 
 For a chosen finite packet and a chosen admissible fixed buffer, there is now a favourable same-tuple shell supplier. It uses actual full matrix range algebras, faithful incoming expectations, exact target-weight plateaus, exact protected-core retention, and arbitrarily accurate genuine symmetric CP approximation. Full clone shifts intertwine repeated normalized coefficients, and their restrictions give the precise compressed relations (13). The existing \(\lambda\)-correspondence can be composed with them as in (15).
 
@@ -6385,7 +6303,7 @@ Even if one insists on retaining the fixed initial embedding \(\theta:\mathcal O
 
 The contrast is a statement about available choices for one source and one colour packet. Full channel matching does not force the particular expected O2 factor to be the strict-gap envelope. The expected amalgam deliberately provides an envelope with vanishing conditional expectation of the reflection, which enforces (6). Selecting a different envelope that crosses this separation remains the substantive UCT route; its existence has not been established for arbitrary K-trivial Kirchberg sources.
 
-\subsubsection{Consequence for the research frontier}\hypertarget{consequence-for-the-research-frontier}{}\label{consequence-for-the-research-frontier}
+\subsubsection{Consequence for the remaining problem}\hypertarget{consequence-for-the-research-frontier}{}\label{consequence-for-the-research-frontier}
 
 The simultaneous selected-colour placement and expectation gate is closed by \href{../expected-envelopes-and-capture/main.pdf\#nameddest=result-expected-o2-amalgamation-pays-the-selected-colour-expectation-gate}{\emph{Expected O2 amalgamation pays the selected-colour expectation gate}}. The raw reflection benchmark is now universal within those actual origins, and its endpoint mapping cone still retains \(SA\) in KK theory. Equations (14)--(16) show why this stronger realization does not by itself supply the independent strict-gap projection or reflection selection.
 
@@ -6559,7 +6477,7 @@ T_n(a)=\mu_n(a)+Z_n\mu_n(a)Z_n
 \|\mu_n(a)-ab_n\|\longrightarrow0,\qquad
 \|\mu_n(a)-b_na\|\longrightarrow0.
 \tag{8}
-\] This is the effective-colour module relation, not an assumption that the raw outgoing unit is central. Its qualitative form is part of the standard multiplicative-domain argument used in Jaime--Willett, Proposition 3.6, \url{https://arxiv.org/pdf/2205.04704}, reopened for this note. The quantitative proof is Lemma 1 of Section~\ref{result-full-spectrum-and-maximal-variance-in-two-colour-approximations} in this pass.
+\] This is the effective-colour module relation, not an assumption that the raw outgoing unit is central. Its qualitative form is part of the standard multiplicative-domain argument used in Jaime--Willett, Proposition 3.6, \cite{Jaime20220f1da}, reopened for this note. The quantitative proof is Lemma 1 of Section~\ref{result-full-spectrum-and-maximal-variance-in-two-colour-approximations} in this pass.
 
 Explicitly, if the error in (7) is at most \(\delta\) on \[
 1,\ a,\ a^*a,\ aa^*,
@@ -6654,7 +6572,7 @@ The gain is a genuine shared-coordinate normal form: the incoming expectation an
 
 \section{The actual reflection channel retains a reversible suspension ideal}\hypertarget{result-the-actual-reflection-channel-retains-a-reversible-suspension-ideal}{}\label{result-the-actual-reflection-channel-retains-a-reversible-suspension-ideal}
 
-New pass continuation of the unaccepted late manuscript Section~\ref{result-expectations-onto-the-actual-outgoing-colour}, inherited Section~\ref{result-expectations-onto-the-actual-outgoing-colour}. This note gives a precise structural consequence of that normalization. It is an elementary conditional-expectation argument, not a solution of UCT and not a claim of literature priority. Independent root review remains required.
+The following proposed argument gives a structural consequence of the normalization in Section~\ref{result-expectations-onto-the-actual-outgoing-colour}. It is an elementary conditional-expectation argument. It supplies no solution of the UCT problem and makes no claim of literature priority.
 
 The result identifies an actual suspension of the source algebra inside the reflection channel's invariant hull. The channel is exactly reversible on this ideal. The quotient obtained by discarding the annihilator of that ideal is the continuous interval algebra with coefficient algebra equal to the original source. Thus passing from the physical reflection to its compressed finite-colour channel does not automatically eliminate the source algebra.
 
@@ -6880,7 +6798,7 @@ For the selected supplier in the inherited capped-clone manuscript, faithfulness
 
 The theorem therefore applies to these actual tuples. The induced reflection channel has an exact reversible suspension ideal, and the separable invariant hull has the actual quotient \(C([0,1])\otimes A\).
 
-\subsubsection{Consequences and the unpaid step}\hypertarget{consequences-and-the-unpaid-step}{}\label{consequences-and-the-unpaid-step}
+\subsubsection{Consequences and the unproved step}\hypertarget{consequences-and-the-unpaid-step}{}\label{consequences-and-the-unpaid-step}
 
 Channel iteration fixes \(J\) after two steps. Thus an argument that repeated application of \(\Phi^2\) drives every source coefficient to scalars is false on this actual ideal. A uniform contraction on all non-scalar elements cannot hold. Passing to finite Kraus descriptions at each coordinate does not remove this exact quotient-level obstruction.
 
@@ -7138,9 +7056,9 @@ The selected CP supplier has further data: its ambient algebra is \(A_\infty\), 
 
 The predecessor benchmark is \href{../uct-defects-and-cp-colours/main.pdf\#nameddest=result-a-bootstrap-cone-channel-can-retain-the-entire-source-defect}{\emph{A bootstrap cone channel can retain the entire source defect}}. The abstract physical hypotheses are in Section~\ref{result-the-actual-reflection-channel-retains-a-reversible-suspension-ideal}. The previous route assessment is reflection uct frontier after the endpoint audit.
 
-The primary free-product result used in (8) is Kenneth R. Davidson and Evgenios T. A. Kakariadis, *A proof of Boca's Theorem*, Theorem 3.4 and its reduced-word formula (3.1), arXiv:1706.01280v3, 11 July 2017, PDF pages 7--8; see also the introductory formula (1.3), page 2. The published version is Proceedings of the Royal Society of Edinburgh Section A 149 (2019), 869--876, DOI 10.1017/prm.2018.50. Primary preprint: \url{https://arxiv.org/pdf/1706.01280v3}.
+The primary free-product result used in (8) is Kenneth R. Davidson and Evgenios T. A. Kakariadis, *A proof of Boca's Theorem*, Theorem 3.4 and its reduced-word formula (3.1), arXiv:1706.01280v3, 11 July 2017, PDF pages 7--8; see also the introductory formula (1.3), page 2. The published version is Proceedings of the Royal Society of Edinburgh Section A 149 (2019), 869--876, DOI 10.1017/prm.2018.50. Primary preprint: \cite{Davidson2019d0fff}.
 
-The original theorem is Florin Boca, \emph{Free products of completely positive maps and spectral sets}, \emph{Journal of Functional Analysis} \textbf{97} (1991), 251--263, DOI \href{https://doi.org/10.1016/0022-1236(91)90001-L}{10.1016/0022-1236(91)90001-L}. The \href{https://imar.ro/~increst/1989/10_1989.pdf}{1989 institute preprint} is also available. The actual theorem hypotheses and range-preserving formula are stated clearly in the Davidson--Kakariadis proof cited above.
+The original theorem is Florin Boca, \emph{Free products of completely positive maps and spectral sets}, \emph{Journal of Functional Analysis} \textbf{97} (1991), 251--263, DOI \href{https://doi.org/10.1016/0022-1236(91)90001-L}{10.1016/0022-1236(91)90001-L}~\cite{Boca19919a6e3}. The \href{https://imar.ro/~increst/1989/10_1989.pdf}{1989 institute preprint}~\cite{Boca1989b1a36} is also available. The actual theorem hypotheses and range-preserving formula are stated clearly in the Davidson--Kakariadis proof cited above.
 
 \section{Endpoint pullback and quantitative irreversibility of the actual channel}\hypertarget{result-endpoint-pullback-and-quantitative-irreversibility-of-the-actual-channel}{}\label{result-endpoint-pullback-and-quantitative-irreversibility-of-the-actual-channel}
 
@@ -7606,7 +7524,7 @@ Letting \(n\) tend to infinity proves (22), with an arbitrarily small allowance 
 
 This is an obstruction to a uniform norm perturbation into coordinate ucp idempotents. It does not say that \(\|T_n^2-T_n\|\) tends to zero on the entire finite-dimensional algebra. The given relations only imply idempotence in the quotient on the embedded \(D\); they do not control the rest of \(F_n\).
 
-\subsubsection{Consequence for the finite-colour frontier}\hypertarget{consequence-for-the-finite-colour-frontier}{}\label{consequence-for-the-finite-colour-frontier}
+\subsubsection{Consequence for the finite-colour problem}\hypertarget{consequence-for-the-finite-colour-frontier}{}\label{consequence-for-the-finite-colour-frontier}
 
 The actual reflection channel has genuine coordinate finite-dimensional sources, but its limiting reversible coefficient algebra need not be obtained by uniformly projecting finite-coordinate reversible parts. In the cone benchmark such a construction is impossible already on the explicit packet (8), by (12), and the actual mean-ergodic choices fail by the stronger (18).
 
@@ -7618,7 +7536,7 @@ The estimates (20)--(22) are necessary conditions for that realization; they are
 
 The range-algebra theorem used in the finite lemma is the classical Choi--Effros theorem, Theorem 3.1 of Man-Duen Choi and Edward G. Effros, *Injectivity and operator spaces*, Journal of Functional Analysis 24 (1977), 156--209, DOI 10.1016/0022-1236(77)90052-0. A primary alternate proof was reopened in Bebe Prunaru, *On the Choi--Effros multiplication*, Theorem 1, arXiv:1304.6664v2, 26 April 2013. The theorem supplies the inherited complete order structure and the multiplication \(R(xy)\). Equation (4) then follows directly by the multiplicative-domain calculation (3); it is not an assumption about ordinary multiplication in the range.
 
-Prunaru's one-page primary proof is \href{https://arxiv.org/pdf/1304.6664v2}{arXiv:1304.6664v2}. The exact bimodule identity was additionally checked in David P. Blecher and Matthew Neal, *Completely contractive projections on operator algebras*, Pacific Journal of Mathematics 283 (2016), Theorem 2.5, printed page 296, DOI 10.2140/pjm.2016.283.289, official PDF \url{https://msp.org/pjm/2016/283-2/pjm-v283-n2-p03-p.pdf}.
+Prunaru's one-page primary proof is \href{https://arxiv.org/pdf/1304.6664v2}{arXiv:1304.6664v2}~\cite{Prunaru201367f95}. The exact bimodule identity was additionally checked in David P. Blecher and Matthew Neal, *Completely contractive projections on operator algebras*, Pacific Journal of Mathematics 283 (2016), Theorem 2.5, printed page 296, DOI 10.2140/pjm.2016.283.289, official PDF \cite{Blecher2016aceb9}.
 
 \section{A nuclear expectation-compatible quotient of the physical cone dilation}\hypertarget{result-a-nuclear-expectation-compatible-quotient-of-the-physical-cone-dilation}{}\label{result-a-nuclear-expectation-compatible-quotient-of-the-physical-cone-dilation}
 
@@ -8413,7 +8331,7 @@ a\longmapsto b_n^{1/2}\mathcal E_n(a)b_n^{1/2},
 
 with the same outgoing colours and a vanishing change in the composite maps. It keeps (15), the effective units, the exact \(Z_n\), and every literal selected colour element.
 
-\subsubsection{The precise condition that is still unpaid}\hypertarget{the-precise-condition-that-is-still-unpaid}{}\label{the-precise-condition-that-is-still-unpaid}
+\subsubsection{The remaining unproved condition}\hypertarget{the-precise-condition-that-is-still-unpaid}{}\label{the-precise-condition-that-is-still-unpaid}
 
 Let \(\mathbb E:A_\infty\to B\) be the quotient expectation induced by the chosen \(\mathcal E_n\). It fixes \(\iota(D)\). Put
 
@@ -8457,9 +8375,9 @@ This is a stronger partial realization than either earlier construction separate
 
 The remaining theorem is therefore the simultaneous expectation comparison (21). The full source has the correct nonzero class (6), so the existence and reference comparison here do not assume source UCT or erase the source identity. Conversely this result does not put the whole reflected source into an O2 envelope, and gives no strict improvement of the inherited maximal reflection-distance obstruction.
 
-Gabe's Theorems A and B are in Classification of O-infinity-stable C*-algebras, arXiv:1910.06504v3, printed pages 6--7, \url{https://arxiv.org/pdf/1910.06504v3}. The existence class, unit condition, fullness, nuclearity, and the distinction between coordinate and sequence KK were all checked above.
+Gabe's Theorems A and B are in Classification of O-infinity-stable C*-algebras, arXiv:1910.06504v3, printed pages 6--7, \cite{Gabe2019c5625}. The existence class, unit condition, fullness, nuclearity, and the distinction between coordinate and sequence KK were all checked above.
 
-Bosa--Gabe--Sims--White, The nuclear dimension of O-infinity-stable C*-algebras, Theorem D, printed page 4 of the retained author version, \url{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}, was reopened for the zero-dimensional cone inclusion. The order-zero normalization (14) is proved directly here. Cone quasidiagonality is the same primary input already retained in source \href{../uct-defects-and-cp-colours/main.pdf\#nameddest=result-finite-colour-cone-realization-and-the-exact-endpoint-uct-gate}{\emph{Finite-colour cone realization and the exact endpoint UCT gate}}.
+Bosa--Gabe--Sims--White, The nuclear dimension of O-infinity-stable C*-algebras, Theorem D, printed page 4 of the retained author version, \cite{Bosa2019937ef}, was reopened for the zero-dimensional cone inclusion. The order-zero normalization (14) is proved directly here. Cone quasidiagonality is the same primary input already retained in source \href{../uct-defects-and-cp-colours/main.pdf\#nameddest=result-finite-colour-cone-realization-and-the-exact-endpoint-uct-gate}{\emph{Finite-colour cone realization and the exact endpoint UCT gate}}.
 
 The incoming expectation replacement is Section~\ref{result-expectations-onto-the-actual-outgoing-colour}. Its quantitative module and spectral-buffer estimates apply to (18) without a new faithfulness assumption on the quotient expectation.
 
@@ -8658,10 +8576,188 @@ The nuclear physical source and its nonzero-class marked placement are now paid.
 
 The new Stinespring construction proves positivity of the physical expectation on its own algebra. It does not yet prove the spectral inequalities involving the independently placed outgoing matrix units in (2). Establishing those inequalities by a favourable simultaneous matrix placement, or finding a genuine obstruction to that placement, remains the analytic task. No source UCT conclusion or impossibility of the desired selected-colour tuple is asserted here.
 
-\section*{AI assistance and attribution}
-This work was developed with AI assistance in research, source checking and exposition.
-The mathematical arguments and their stated limitations are supplied in the text and its referenced supplements.
-AI-assisted checking is not a substitute for the proofs and is not presented as external peer review.
-The names Gardella and Perera refer to the motivating survey and do not imply their authorship or endorsement.
+% BEGIN STANDARD BIBLIOGRAPHY
+\begin{thebibliography}{99}
+\bibitem{AnantharamanDelaroche20235b653}
+Claire Anantharaman-Delaroche, \emph{Amenability, exactness and weak containment property for groupoids}, manuscript, 2023.
+Accepted 7 May 2023; the linked accepted manuscript has provisional volume and pagination.
+\href{https://www.uni-muenster.de/FB10/mjm/acc/mjm-Anantharaman.pdf}{consulted text}.
+
+\bibitem{Barlak20155b8ae}
+Selçuk Barlak and Xin Li, \emph{Cartan subalgebras and the UCT problem}, preprint, 2015.
+\href{https://arxiv.org/abs/1511.02697}{arXiv:1511.02697}.
+
+\bibitem{Barlak201624e36}
+Selçuk Barlak and Gábor Szabó, \emph{Rokhlin actions of finite groups on UHF-absorbing $C^*$-algebras}, Transactions of the American Mathematical Society \textbf{369} (2016), no.~2, 833–859.
+\href{https://doi.org/10.1090/tran6697}{doi:10.1090/tran6697}. \href{https://arxiv.org/abs/1403.7312}{arXiv:1403.7312}.
+
+\bibitem{Barlak202041ed8}
+Selçuk Barlak and Xin Li, \emph{Cartan subalgebras and the UCT problem, II}, Mathematische Annalen \textbf{378} (2020), no.~1-2, 255–287.
+\href{https://doi.org/10.1007/s00208-020-02022-4}{doi:10.1007/s00208-020-02022-4}. \href{https://arxiv.org/abs/1704.04939}{arXiv:1704.04939}. \href{https://link.springer.com/article/10.1007/s00208-020-02022-4}{consulted text}.
+
+\bibitem{Blackadar1998456d2}
+Bruce Blackadar, \emph{K-Theory for Operator Algebras}, 2nd ed., Mathematical Sciences Research Institute Publications 5, Cambridge University Press, 1998.
+\href{https://www.bruceblackadar.com/Mathematics/book6.pdf}{consulted text}.
+
+\bibitem{Blanchard20076de22}
+Etienne Blanchard, Randi Rohde, and Mikael Rordam, \emph{Properly infinite C(X)-algebras and $K_1$-injectivity}, preprint, 2007. Journal publication: J. Noncommutative Geometry 2 (2008), no. 3, 263-282.
+\href{https://arxiv.org/abs/0704.1554}{arXiv:0704.1554}. \href{https://ems.press/content/serial-article-files/30436}{consulted text}.
+
+\bibitem{Blecher2016aceb9}
+David Blecher and Matthew Neal, \emph{Completely contractive projections on operator algebras}, Pacific Journal of Mathematics \textbf{283} (2016), no.~2, 289–324.
+\href{https://doi.org/10.2140/pjm.2016.283.289}{doi:10.2140/pjm.2016.283.289}. \href{https://msp.org/pjm/2016/283-2/pjm-v283-n2-p03-p.pdf}{consulted text}.
+
+\bibitem{Boca1989b1a36}
+Florin Boca, \emph{Free products of completely positive maps and spectral sets}, preprint, 1989.
+Institute preprint, March 1989; the citation follows this linked version.
+\href{https://imar.ro/~increst/1989/10\_1989.pdf}{consulted text}.
+
+\bibitem{Boca19919a6e3}
+Florin Boca, \emph{Free products of completely positive maps and spectral sets}, Journal of Functional Analysis \textbf{97} (1991), no.~2, 251–263.
+\href{https://doi.org/10.1016/0022-1236(91)90001-l}{doi:10.1016/0022-1236(91)90001-l}.
+
+\bibitem{Bosa2019937ef}
+Joan Bosa, James Gabe, Aidan Sims, and Stuart White, \emph{The nuclear dimension of $\mathcal O_\infty$-stable $C^*$-algebras}, preprint, 2019.
+The consulted author copy is arXiv:1906.02066v1, dated 5 June 2019.
+\href{https://arxiv.org/abs/1906.02066v1}{arXiv:1906.02066v1}. \href{https://personal.unizar.es/jbosa/pub/BGSW19.pdf}{consulted text}.
+
+\bibitem{Brown20038f3ab}
+Nathanial P. Brown, \emph{Invariant means and finite representation theory of $C^*$-algebras}, preprint, 2003.
+\href{https://arxiv.org/abs/math/0304009}{arXiv:math/0304009}.
+
+\bibitem{BC}
+Nathanial P. Brown and Alin Ciuperca, \emph{Isomorphism of Hilbert modules over stably finite $C^*$-algebras}, Journal of Functional Analysis \textbf{257} (2009), no.~1, 332–339.
+\href{https://doi.org/10.1016/j.jfa.2008.12.004}{doi:10.1016/j.jfa.2008.12.004}. \href{https://arxiv.org/abs/0811.0958}{arXiv:0811.0958}.
+
+\bibitem{CETWW}
+Jorge Castillejos, Samuel Evington, Aaron Tikuisis, Stuart White, and Wilhelm Winter, \emph{Nuclear dimension of simple $\mathrm {C}^*$-algebras}, Inventiones mathematicae \textbf{224} (2021), no.~1, 245–290.
+\href{https://doi.org/10.1007/s00222-020-01013-1}{doi:10.1007/s00222-020-01013-1}. \href{https://arxiv.org/abs/1901.05853}{arXiv:1901.05853}.
+
+\bibitem{Christensen2012f2358}
+Erik Christensen, Allan M. Sinclair, Roger R. Smith, Stuart A. White, and Wilhelm Winter, \emph{Perturbations of nuclear $C^*$-algebras}, Acta Mathematica \textbf{208} (2012), no.~1, 93–150.
+\href{https://doi.org/10.1007/s11511-012-0075-5}{doi:10.1007/s11511-012-0075-5}. \href{https://arxiv.org/abs/0910.4953}{arXiv:0910.4953}.
+
+\bibitem{Courtney20206275a}
+Kristin Courtney and David Sherman, \emph{Some notes on the universal $C^*$-algebra of a contraction}, Journal of Operator Theory \textbf{84} (2020), 153–184.
+The linked author version is dated 8 April 2019.
+\href{https://dshermanmath.github.io/base/papers/UniversalContractionMar19.pdf}{consulted text}.
+
+\bibitem{Davidson2019d0fff}
+Kenneth R. Davidson and Evgenios T. A. Kakariadis, \emph{A proof of Boca's Theorem}, Proceedings of the Royal Society of Edinburgh: Section A Mathematics \textbf{149} (2019), no.~04, 869–876.
+\href{https://doi.org/10.1017/prm.2018.50}{doi:10.1017/prm.2018.50}. \href{https://arxiv.org/abs/1706.01280v3}{arXiv:1706.01280v3}.
+
+\bibitem{Fima2015c1fc5}
+Pierre Fima and Emmanuel Germain, \emph{The KK-theory of amalgamated free products}, preprint, 2015.
+\href{https://arxiv.org/abs/1510.02418}{arXiv:1510.02418}. \href{https://webusers.imj-prg.fr/~pierre.fima/Documents/K-theory-Amalgamated-Free-Product.pdf}{consulted text}.
+
+\bibitem{Gabe2017c606e}
+James Gabe, \emph{A new proof of Kirchberg's $\mathcal O_2$-stable classification}, preprint, 2017.
+\href{https://arxiv.org/abs/1706.03690}{arXiv:1706.03690}.
+
+\bibitem{Gabe2019c5625}
+James Gabe, \emph{Classification of $\mathcal O_\infty$-stable $C^\ast$-algebras}, preprint, 2019.
+\href{https://arxiv.org/abs/1910.06504}{arXiv:1910.06504}. \href{https://arxiv.org/abs/1910.06504v3}{arXiv:1910.06504v3}.
+
+\bibitem{GP}
+Eusebio Gardella and Francesc Perera, \emph{The modern theory of Cuntz semigroups of $C^*$-algebras}, EMS Surveys in Mathematical Sciences \textbf{13} (2026), no.~1, 133–214.
+\href{https://doi.org/10.4171/EMSS/84}{doi:10.4171/EMSS/84}. \href{https://arxiv.org/abs/2212.02290}{arXiv:2212.02290}. \href{https://ems.press/content/serial-article-files/52386?nt=1}{consulted text}.
+
+\bibitem{Reference0b237}
+Man-Duen Choi, \emph{The full $C^*$-algebra of the free group on two generators}, Pacific J. Math. 87 (1980), 41--48. \url{https://msp.org/pjm/1980/87-1/pjm-v87-n1-p04-s.pdf}.
+
+\bibitem{Glimm1960700f4}
+James G. Glimm and Richard V. Kadison, \emph{Unitary operators in $C^*$-algebras}, Pacific Journal of Mathematics \textbf{10} (1960), no.~2, 547–556.
+\href{https://doi.org/10.2140/pjm.1960.10.547}{doi:10.2140/pjm.1960.10.547}. \href{https://nsoum.github.io/misc/collected-works-of-kadison/1960s/1960\_Unitary\%20operators\%20in\%20C\%E2\%88\%97-algebras.pdf}{consulted text}.
+
+\bibitem{Haagerup1983d5439}
+U. Haagerup, \emph{All nuclear $C^*$-algebras are amenable}, Inventiones mathematicae \textbf{74} (1983), 305–319.
+\href{https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1980s/1983\_All\_nuclear\_C-star\_algebras\_are\_amenable.pdf}{consulted text}.
+
+\bibitem{Harpe199507fbb}
+Pierre de la Harpe, \emph{Operator algebras, free groups and other groups}, Astérisque \textbf{232} (1995), 121–153.
+\href{https://www.numdam.org/item/AST\_1995\_\_232\_\_121\_0.pdf}{consulted text}.
+
+\bibitem{Hatcher2004de569}
+Allen Hatcher, \emph{Spectral Sequences in Algebraic Topology}, author notes, 2004.
+\href{https://pi.math.cornell.edu/~hatcher/SSAT/SSch1.pdf}{consulted text}.
+
+\bibitem{Izumi2003057fd}
+Masaki Izumi, \emph{Classification of finite group actions on classifiable $C^*$-algebras}, RIMS Kôkyûroku \textbf{1332} (2003), 26–33.
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1332-2.pdf}{consulted text}.
+
+\bibitem{Jaime20220f1da}
+Arturo Jaime and Rufus Willett, \emph{$C^*$-algebras with finite complexity}, preprint, 2022.
+\href{https://arxiv.org/abs/2205.04704}{arXiv:2205.04704}.
+
+\bibitem{Jeong1995b8f33}
+Ja A. Jeong, \emph{Purely infinite simple $C^*$-crossed products}, Proceedings of the American Mathematical Society \textbf{123} (1995), no.~10, 3075–3078.
+\href{https://doi.org/10.1090/S0002-9939-1995-1273502-4}{doi:10.1090/S0002-9939-1995-1273502-4}. \href{https://www.researchgate.net/publication/266312377/\_Purely/\_Infinite/\_Simple/\_C/\_-Crossed/\_Products}{consulted text}.
+
+\bibitem{Kirchberg1997fe603}
+Eberhard Kirchberg and N. Christopher Phillips, \emph{Embedding of exact $C^*$-algebras and continuous fields in the Cuntz algebra $O_2$}, preprint, 1997.
+\href{https://arxiv.org/abs/funct-an/9712002}{arXiv:funct-an/9712002}.
+
+\bibitem{Lin1996a6593}
+Huaxin Lin, \emph{Approximation by normal elements with finite spectra in $C^*$-algebras of real rank zero}, Pacific Journal of Mathematics \textbf{173} (1996), no.~2, 443–489.
+\href{https://doi.org/10.2140/pjm.1996.173.443}{doi:10.2140/pjm.1996.173.443}. \href{https://msp.org/pjm/1996/173-2/pjm-v173-n2-p10-s.pdf}{consulted text}.
+
+\bibitem{Pagliero202660891}
+Matteo Pagliero, \emph{Unital embeddings of the Jiang--Su algebra are not unique}, preprint, 2026.
+\href{https://arxiv.org/abs/2610.02174v2}{arXiv:2610.02174v2}.
+
+\bibitem{Phillips2000f441f}
+N.Christopher Phillips, \emph{A classification theorem for nuclear purely infinite simple $C^*$-algebras}, Documenta Mathematica \textbf{5} (2000), 49–114.
+\href{https://doi.org/10.4171/dm/75}{doi:10.4171/dm/75}. \href{https://arxiv.org/abs/funct-an/9506010}{arXiv:funct-an/9506010}.
+
+\bibitem{Phillips2002c8874}
+N. Christopher Phillips, \emph{Real rank and exponential length of tensor products with $O_\infty$}, Journal of Operator Theory \textbf{47} (2002), no.~1, 117–130.
+\href{https://jot.theta.ro/jot/archive/2002-047-001/2002-047-001-006.pdf}{consulted text}.
+
+\bibitem{Prunaru201367f95}
+Bebe Prunaru, \emph{On the Choi-Effros multiplication}, preprint, 2013.
+\href{https://arxiv.org/abs/1304.6664v2}{arXiv:1304.6664v2}.
+
+\bibitem{Rrdam20045b6a8}
+Mikael Rørdam, \emph{The stable and the real rank of Z-absorbing $C^*$-algebras}, International Journal of Mathematics \textbf{15} (2004), no.~10, 1065–1084.
+\href{https://arxiv.org/abs/math/0408020}{arXiv:math/0408020}.
+
+\bibitem{Referenceed7b7}
+M. C. Crabb and I. M. James,
+\emph{Fibrewise Homotopy Theory}, Springer, 1998.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/crabbjames.pdf}{Primary text}.
+
+\bibitem{Thiel2014d3277}
+Hannes Thiel and Wilhelm Winter, \emph{The generator problem for Z-stable $C^*$-algebras}, Transactions of the American Mathematical Society \textbf{366} (2014), no.~5, 2327–2343.
+\href{https://doi.org/10.1090/s0002-9947-2014-06013-3}{doi:10.1090/s0002-9947-2014-06013-3}. \href{https://arxiv.org/abs/1201.3879}{arXiv:1201.3879}.
+
+\bibitem{Toms200537ecc}
+Andrew S. Toms and Wilhelm Winter, \emph{Strongly self-absorbing $C^*$-algebras}, preprint, 2005.
+\href{https://arxiv.org/abs/math/0502211}{arXiv:math/0502211}. \href{https://www.math.purdue.edu/~atoms/ssa.pdf}{consulted text}.
+
+\bibitem{Reference6479e}
+A. Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002, Section~3.3.
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}
+{Author's text}.
+
+\bibitem{Wassermann1976851d1}
+Simon Wassermann, \emph{On tensor products of certain group $C^*$-algebras}, Journal of Functional Analysis \textbf{23} (1976), no.~3, 239–254.
+\href{https://doi.org/10.1016/0022-1236(76)90050-1}{doi:10.1016/0022-1236(76)90050-1}.
+
+\bibitem{Willett20214c9e0}
+Rufus Willett and Guoliang Yu, \emph{The UCT for $C^*$-algebras with finite complexity}, preprint, 2021.
+\href{https://arxiv.org/abs/2104.10766}{arXiv:2104.10766}.
+
+\bibitem{Winter20092b836}
+Wilhelm Winter and Joachim Zacharias, \emph{Completely positive maps of order zero}, Münster Journal of Mathematics \textbf{2} (2009), 311–324.
+\href{https://arxiv.org/abs/0903.3290}{arXiv:0903.3290}.
+
+\bibitem{Winter20097dfea}
+Wilhelm Winter and Joachim Zacharias, \emph{The nuclear dimension of $C^*$-algebras}, preprint, 2009.
+\href{https://arxiv.org/abs/0903.4914}{arXiv:0903.4914}.
+\end{thebibliography}
+% END STANDARD BIBLIOGRAPHY
+
+\ProjectMethodology
 
 \end{document}

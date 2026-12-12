@@ -41,3 +41,23 @@ The point-96 checker verifies the boundary of the supplied complete 4,322-term p
 The [bounded Cartan verifier](scripts/check_cartan_boundary_inputs.py) makes twelve full mathematical-payload comparisons against retained outputs and checks one newly supplied six-cell calculation. It reconstructs the specified three-variable action from the displayed Cartan/binomial formulas, instead of importing the unavailable historical helper. The 13 jobs cover the multiplicity-four/even-multiplicity rows, specified recipient comparisons, halving calibrations and a normalized bar chain. Timing and explicitly named producer-provenance fields are excluded from output equality; all mathematical fields and input hashes are checked. Run `python3 scripts/check_cartan_boundary_inputs.py`. This is finite algebraic verification, not a proof of geometric realization or Adams permanence.
 
 The [original-producer limitations](verification/producer-limitations.json) distinguish unavailable construction programs or intermediate data from complete final witnesses that are supplied. The point-96 final witness has its direct portable check; three other literal-primary producer commands were not executed, and no new replay of their full numerical conclusions is claimed.
+
+## Bibliographic integrity
+
+The main publication check calls `scripts/check_bibliography.py` unconditionally, so the existing CI entrypoint validates all document-level reference bindings. For an isolated bibliography check, run `python3 scripts/check_bibliography.py --root .`. The regression entrypoint `python3 scripts/test_publication_checks.py` also discovers the bibliography tests in `tests/`.
+
+The portable registry records the numbered entries, consulted versions, exact document bindings and explicitly allowed navigation links. The check detects undefined citations, duplicate keys, missing document coverage, scholarly URLs without numbered citations, known plain-text reference labels, citation-command overrides and private locators. It validates bibliographic structure and recorded metadata; mathematical applicability remains a separate review.
+
+## Approved attribution metadata
+
+The [publication metadata](catalog/publication-metadata.json) records the approved curator/contact attribution and binds the common TeX statement, collection citation, methodology and license. With `--pdfs`, the checker requires the PDF author metadata to equal `Elijah Winners (project curator and corresponding contact)` in every document. A bare name, empty value, or stale source override fails the check. The regression suite also retains the earlier pending-approval behavior in isolated fixtures.
+
+## The checked macOS C++ environment
+
+The tested macOS installation required an explicit SDK and matching deployment target because its default SDK was incompatible with the installed linker. The successful probe command was:
+
+```sh
+CXXFLAGS="-isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk -mmacosx-version-min=15.4" python3 scripts/check_probe_examples.py
+```
+
+This is a machine-specific compiler selection. The Ubuntu CI job uses its installed C++17 compiler without these macOS flags.
