@@ -1,6 +1,6 @@
 # Exact verification materials
 
-The essential suite checks the complete physical positive two-bar boundary, the symbolic bar identity, the halved-to-ordinary Steenrod correction, and the degree-33 $C_5$ calculation. The [digest list](certificate-inputs.sha256) binds thirteen data and program files. Run `python3 scripts/check_certificates.py --full` from the repository root. It executes four checks in a fresh temporary directory and writes results under `build/verification/`.
+The full suite checks the complete physical positive two-bar boundary, the symbolic bar identity, the halved-to-ordinary Steenrod correction, the degree-33 $C_5$ calculation, the independent coefficient ranks and the independent scalar Baer extension. The [digest list](certificate-inputs.sha256) binds the thirteen original data and program files; the [input catalog](inputs.json) separately binds the new independent programs and witnesses. Run `python3 scripts/check_certificates.py --full` from the repository root. It executes six checks, runs temporary certificate computations in fresh directories and writes results under `build/verification/`.
 
 The physical replay uses six tuple/row datasets totaling 1,203,023 tuples. A zero residual concerns that specified primary and positive two-chain. The [physical-action proof](stage5/proofs/physical-action.md), [ordinary-operation lift](stage5/proofs/halved-lift.md) and [positive-primitive argument](stage5/proofs/positive-primitive.md) explain its algebraic interpretation. Geometric applications require their separate comparison and induction arguments.
 
@@ -10,6 +10,8 @@ The physical replay uses six tuple/row datasets totaling 1,203,023 tuples. A zer
 | Symbolic bar identity | Independently checks the normalized-bar algebra used by the compiler. | [Python](stage5/physical/portable_verifier/independent_symbolic_bar_audit.py) |
 | Actual Adem lift | Checks the correction from halved-degree bars to ordinary Steenrod bars. | [Python](stage5/physical/portable_verifier/independent_halved_lift_audit.py) |
 | Degree-33 $C_5$ | Reproduces the exact finite $A(2)$ linear-algebra certificate. | [Python](unitary-inclusion/verify_c5_a2_certificates.py) |
+| Independent coefficient ranks | Reconstructs the invariant old81 ranks and intersections. | [Python](../scripts/check_old81_coefficient_ranks.py) |
+| Independent Baer extension | Rechecks actual boundaries, complete detectors and their extensions. | [Python](../scripts/check_baer_extension.py) |
 
 The [additional-input catalog](inputs.json) retains distinct numerical data, negative certificates and programs used by supplementary mathematics. The [dependency catalog](dependencies.json) links them to proof locations. Those computations are not all executed by this suite. Numerical summaries do not replace missing coefficients; conditional conclusions are identified in the text.
 
@@ -34,3 +36,11 @@ The [original-producer limitations](producer-limitations.json) distinguish unava
 ## Repository identity and historical records
 
 The canonical collection is [ewinners/cuntz-semigroups](https://github.com/ewinners/cuntz-semigroups). Run the [repository and PDF navigation check](../scripts/check_repository_migration.py) with its PDF option, as shown in [BUILD.md](../BUILD.md). The [migration review](../docs/REPOSITORY_MIGRATION.md) explains the updated bindings and preserves the scope of earlier commit-specific receipts. The [historical expanded-bank record](historical-singer-bank.json) distinguishes an undistributed historical implementation from the supplied portable physical-seed replay.
+
+## Independent calculations supplied with the mathematical repairs
+
+`python3 scripts/check_old81_coefficient_ranks.py` independently reconstructs the old81 invariant coefficient ranks by ordinary polynomial Steenrod squares and exact elimination. It proves the quotient and intersection dimensions recorded in [old81-independent-ranks.json](old81-independent-ranks.json), while excluding the frozen coordinate names, chosen q28 programme and physical-chain assertions.
+
+`python3 scripts/check_baer_extension.py` verifies the complete finite witnesses for the scalar Baer zero connecting map. The [proof](independent-baer/PROOF.md) explains the genuine Steenrod module, target completeness and extending-detector argument. The [reproduction receipt](baer-independent-verification.json) records the initial portable replay. Every subsequent run recomputes the checks into `build/verification/` without accepting saved status flags as proof or overwriting historical records. The new 51-degree lower cochain is distinguished from the unavailable historical 41-degree cochain.
+
+The existing `python3 scripts/check_certificates.py --full` command also runs both independent checks and propagates any failure. The unchanged GitHub Actions workflow invokes that command.

@@ -79,3 +79,7 @@ The December 12 revision was rebuilt and checked from a new clean checkout. Its 
 ## Repository migration
 
 The [repository migration review](docs/REPOSITORY_MIGRATION.md) records the canonical URL, embedded-PDF navigation repair, distribution notices and historical exposure findings. Run the repository migration check shown above in addition to the existing publication suite. Historical reproduced-file manifests must be evaluated at the tested commits named in their original receipts; the [historical integrity record](verification/migration-history-integrity.json) confirms those bindings without rewriting them.
+
+## Mathematical repairs and independent certificates
+
+The [mathematical repair report](docs/MATHEMATICAL_REPAIRS_2026-12-13.md) records the corrections to the December 13 audit findings and the exact scope retained after repair. The independently reconstructed old81 checker verifies invariant coefficient ranks without historical inverse-row labels or physical chains. The independent Baer checker verifies a complete new scalar target boundary bank and both extending detectors; its [written proof](verification/independent-baer/PROOF.md) supplies the genuine-module and connecting-map argument. Both are invoked by `python3 scripts/check_certificates.py --full`, which the unchanged continuous-integration workflow already runs. For an individual rerun, use `python3 scripts/check_old81_coefficient_ranks.py` or `python3 scripts/check_baer_extension.py`. Their outputs go to `build/verification/`; the retained historical receipts are unchanged.

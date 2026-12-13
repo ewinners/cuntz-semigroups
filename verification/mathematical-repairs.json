@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "audit_base_commit": "488c01a438f3e2fb68a7dee0bc07caa16caaf167",
+  "audit_report": "Cuntz_Semigroups_Mathematical_Audit.md",
+  "audit_report_sha256": "740051d2c5a972e959eb1448d0a3899d2863067687b0a9417d5b58a87cba034d",
+  "finding_count": 38,
+  "affected_publications": 28,
+  "direct_repairs_and_precision_improvements": 33,
+  "scope_corrections_preserving_unresolved_stronger_assertions": 5,
+  "findings": [
+    {
+      "id": "DYN-C1",
+      "original_severity_tier": "B_major_proof_or_scope_defect",
+      "disposition": "unsupported unconditional scope corrected; stronger numerical assertion remains conditional",
+      "source": "supplements/additional-results/small-multiplicity-thresholds/main.tex",
+      "pdf": "supplements/additional-results/small-multiplicity-thresholds/main.pdf",
+      "change": "Removed D(3)=7 from the finite list of proved threshold values and stated its exact dependency on unavailable original global module definitions, relation data and the first-invariant calculation. Replaced two historical references to a completed multiplicity-three/CP7 theorem with language preserving its conditional status.",
+      "reason": "The detailed endpoint source already declares its finite premises unavailable; the retrospective summary had lost that qualification.",
+      "mathematical_validation": "The repaired summary preserves the independently proved D(18)=36 argument and the other threshold values. The CP3 one-line construction and first-row reduction do not import the missing multiplicity-three endpoint. Existing conditional statements at original lines1220,1245,1248,1344,1358 remain explicit.",
+      "remaining_boundary": "D(3)=7 is not proved or disproved by these repairs. The original exploratory_cp7_transfer_model_first_invariants.py and CP7_FIRST_RELATION_GENERATORS_EXTRACTED.json inputs remain unavailable; no claimed reconstruction or numerical replay is made.",
+      "audited_lines": [
+        365
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/small-multiplicity-thresholds/main.tex#L365",
+      "repaired_source_sha256": "fd83bbf5c4b3398ad2b8d78f515eeffd7efcb03abb0fe69a9bc54940497d754d"
+    },
+    {
+      "id": "DYN-M1",
+      "original_severity_tier": "B_major_proof_or_scope_defect",
+      "disposition": "fixed-threshold theorem repaired; unsupported stronger assertion withdrawn",
+      "source": "supplements/dynamics-proper-homology/main.tex",
+      "pdf": "supplements/dynamics-proper-homology/main.pdf",
+      "change": "Fixed the initial vertices to M_A plus M_A, A=|F|. Recorded the rank-coordinate units (A,A) before the common head and (A²,A²) after it, the corresponding normalized trace functionals and normalized-coordinate subgroups A^-1 R² and A^-2 R². Made the common crossed trace scalar A^-3 explicit. Restricted the assertion to a common coefficient for each fixed d and replaced the across-d conclusion by its precise unit-height obstruction and an open boundary.",
+      "reason": "The original normalization discarded the p-power matrix sizes. For A=p^a the final unit has exact p-divisibility height 2a; later factors are p-units. A unit-preserving dimension-group isomorphism cannot identify the resulting family for unbounded a.",
+      "mathematical_validation": "For R=Z_(p), the incidence matrices and their inverses lie in M2(R), preserve the relevant projective-degree lattices, and have p-unit row sums. Initial vertex size A and head size A produce A². A rank-one crossed block projection has trace dim(pi)/(A²|F|), giving A^-3 times the two stated lattices. This common scalar cancels from scalar-equivalence comparison. All fixed-d strong-outerness, matrix-head local-conjugacy and period-separation arguments are retained.",
+      "remaining_boundary": "A different construction keeping a single unital AF coefficient across unbounded generator thresholds remains unproved here. No impossibility theorem is asserted. Stabilization or a rescaled coordinate description would not itself repair the unit-preserving statement; an invariant-corner construction would need new equivariance and period arguments.",
+      "audited_lines": [
+        777,
+        779,
+        781,
+        791
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/dynamics-proper-homology/main.tex#L777",
+      "repaired_source_sha256": "7513a59506725389f23ade72ed73a4c5c4aa6d8cda1557f2d9cb8e4c35ee98e0"
+    },
+    {
+      "id": "ROOT-R1",
+      "original_severity_tier": "C_false_local_statement_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/nuclearity-and-ideals/main.tex",
+      "pdf": "supplements/nuclearity-and-ideals/main.pdf",
+      "change": "Added the assumption that the source has no nonzero purely infinite ideal to the fixed separable tensor-witness assertion.",
+      "reason": "The spatial essential-compact-ideal argument requires the stated source hypothesis; without it the auxiliary claim is false. The main nuclearity theorem is unchanged.",
+      "mathematical_validation": "",
+      "remaining_boundary": "A false overbroad auxiliary assertion, not a counterexample to the all-coefficient weak Cu nuclearity theorem. Independently confirmed by root, dynamics and classification reviewers.",
+      "audited_lines": [
+        438
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/nuclearity-and-ideals/main.tex#L438",
+      "repaired_source_sha256": "102256acce408b1763f5cec79998798eeb17cbc202e0270df4549c109226ef0d",
+      "exact_replaced_text": "For a nonnuclear source,\\allowbreak{} the maximal output",
+      "exact_replacement_text": "For a nonnuclear source \\(A\\) with no nonzero purely infinite ideal,\\allowbreak{} the maximal output"
+    },
+    {
+      "id": "CMP-001",
+      "original_severity_tier": "C_false_local_statement_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/geometric-bundle-comparison.tex",
+      "pdf": "supplements/comparison/geometric-bundle-comparison.pdf",
+      "change": "Require nonzero rational clutching charge for the sharp free-span and free-envelope formulas, at every independent site; carry that restriction into tubular thickening. Give the explicit constant-clutching decomposition and its span wn/envelope wr. Specialize conjugation displacement to odd k>=3, m=1, n=k-1, r=k and a projected nonzero unitary generator.",
+      "reason": "The previous free formulas failed for constant clutching. Conjugation changes the kth charge by (-1)^k, so even k or zero charge does not give the claimed displacement. The specialization also makes the subsequent rank k estimate literal.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The distinct-rational-class pair cost and integer-degree tuple comparisons remain unchanged. Free tests and their thickening inherit the new hypothesis. The involution supremum example retains its intended odd-k family. No formula for arbitrary rationally zero unstable torsion is inferred.",
+      "audited_lines": [
+        1818,
+        1824
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/geometric-bundle-comparison.tex#L1818",
+      "repaired_source_sha256": "a1227febff3be226d2ca9cee8182ab68454e558c126d8387cf388b2f0b46633a"
+    },
+    {
+      "id": "CL-P113-TRIANG-381",
+      "original_severity_tier": "C_false_local_statement_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/graph-field-cu/main.tex",
+      "pdf": "supplements/additional-results/graph-field-cu/main.pdf",
+      "change": "Added simultaneous finite equivariant triangulability of the two closed rank-set families as an explicit hypothesis in Section 3.1. Expanded Section 3.2 to prove this for the semialgebraic buffered source and target fields and invoke it at the actual comparison step.",
+      "reason": "Well-supportedness alone does not make closed rank sets subcomplexes: the Cantor distance field on an interval is a counterexample.",
+      "mathematical_validation": "Ordered eigenvalues and gapped spectral projections of a finite semialgebraic matrix field are semialgebraic. Rank strata and their closures are therefore semialgebraic. Each closed semialgebraic subset of an edge is a finite union of intervals and points; adding all endpoints and their finite group translates gives a common finite equivariant subdivision. The existing buffer estimates and cellwise Stiefel extension then apply without change.",
+      "remaining_boundary": "The cell lemma is now correctly restricted. Its use in the arbitrary-positive-field comparison proof satisfies the added hypothesis; the graph Cu theorem and pointwise rank criterion retain their stated scope.",
+      "audited_lines": [
+        379,
+        381,
+        395,
+        413
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/graph-field-cu/main.tex#L379",
+      "repaired_source_sha256": "41d7aa546d7527a0cc505c47df097fe7393537eb61ddb50fce13963108bf5792"
+    },
+    {
+      "id": "DYN-L4",
+      "original_severity_tier": "C_false_local_statement_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/dynamics-proper-homology/main.tex",
+      "pdf": "supplements/dynamics-proper-homology/main.pdf",
+      "change": "Replaced full purity of the q-basic subgroup by q-purity and supplied the complete tensor-isomorphism argument.",
+      "reason": "A q-basic subgroup need not be pure at other primes; the intended argument needs only q-primary tensor tests.",
+      "mathematical_validation": "q^nK intersect Kprime=q^nKprime gives Kprime/q^nKprime injects into K/q^nK. Finite cyclic decomposition and exact filtered colimits imply A tensor Kprime injects into A tensor K for every q-primary A. The q-divisible quotient has zero tensor with A, so right exactness makes this an isomorphism. The existing direct-sum decomposition and transfinite-height upper bound therefore remain valid.",
+      "remaining_boundary": null,
+      "audited_lines": [
+        1199
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/dynamics-proper-homology/main.tex#L1199",
+      "repaired_source_sha256": "7513a59506725389f23ade72ed73a4c5c4aa6d8cda1557f2d9cb8e4c35ee98e0"
+    },
+    {
+      "id": "ROOT-R6",
+      "original_severity_tier": "D_incomplete_math_text_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/realization-complexity/main.tex",
+      "pdf": "supplements/realization-complexity/main.pdf",
+      "change": "Restored finite-valued positive additive forms sigma_n on V(A), the rank sum r(v)=sum sigma_n(v), and the condition that v has compact output exactly when its sequence of values is eventually zero.",
+      "reason": "Restored the entire missing iff condition. Necessity uses dyadic temporal windows; sufficiency uses the countable locally finite measure construction immediately following the statement.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The theorem statement is unusable as printed. Its intended conclusion has a local repair supported independently by the existing proof; no counterexample was established.",
+      "audited_lines": [
+        3000
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/realization-complexity/main.tex#L3000",
+      "repaired_source_sha256": "6d1b53d90d1a1282861ad3e24f1c078410099105473955d0753183fe6ca2ead0",
+      "exact_replaced_text": "The generalized map γ has an order-zero representative at the endpoint if and only if there is a sequence σₙ:V→\\allowbreak{}\\hyperref[result-exact-cutoff-trajectories-classify-homomorphisms-on-af-cones-with-the-apt-and-ww-quotients]{Exact cutoff trajectories classify homomorphisms on AF cones,\\allowbreak{} with the APT and WW quotients}",
+      "exact_replacement_text": "The generalized map \\(\\gamma\\) has an order-zero representative at the endpoint if and only if there is a sequence of finite-valued positive additive forms \\(\\sigma_n:V(A)\\to[0,\\infty)\\), \\(n\\ge1\\), such that, for every \\(v\\in V(A)\\),\n\\[\nr(v)=\\sum_{n\\ge1}\\sigma_n(v),\\qquad\nv\\in J\\ \\Longleftrightarrow\\ \\exists N\\ \\forall n\\ge N:\\ \\sigma_n(v)=0.\n\\]\nThe series may have value \\(\\infty\\); each individual form is finite on every projection class. Thus compactness is exactly eventual vanishing of the temporal batches. The reconstruction is the one in \\hyperref[result-exact-cutoff-trajectories-classify-homomorphisms-on-af-cones-with-the-apt-and-ww-quotients]{Exact cutoff trajectories classify homomorphisms on AF cones, with the APT and WW quotients}."
+    },
+    {
+      "id": "ROOT-R3",
+      "original_severity_tier": "D_incomplete_math_text_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/relative-excision/main.tex",
+      "pdf": "supplements/relative-excision/main.pdf",
+      "change": "Restored the complete cone isomorphism, its inverse, the endpoint and suspension-ideal maps, and compatibility with every spatial tensor coefficient.",
+      "reason": "Restored the complete cone isomorphism and coefficient-compatible comparison already proved in the principal manuscript, with its inverse and endpoint check explicit.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Repairable missing supplementary proof text; no false conclusion found.",
+      "audited_lines": [
+        538
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/relative-excision/main.tex#L538",
+      "repaired_source_sha256": "54d48bb37f826c716a93a341f1b5aa4cddba0d90ca90d0b0c62b1ae1c0d6e238",
+      "exact_replaced_text": "For each α,\\allowbreak{} write its cone as pairs (a,\\allowbreak{}h) with h ∈\\allowbreak{} C₀(\\hyperref[result-the-ordinary-cuntz-semigroup-of-a-one-sided-mapping-cone]{The ordinary Cuntz semigroup of a one-sided mapping cone}",
+      "exact_replacement_text": "For each $\\alpha$, write its cone as pairs $(a,h)$ with $h\\in C_0([0,1),A)$ and $h(0)=\\alpha(a)$. The formula $(a,h)\\mapsto(a,\\alpha^{-1}\\circ h)$ gives an actual isomorphism from this cone to the cone of the identity. Its inverse is $(a,k)\\mapsto(a,\\alpha\\circ k)$, and both formulas preserve the endpoint condition and vanishing at height one. It induces the identity on the endpoint $A$ and the suspension of $\\alpha^{-1}$ on the ideal $SA$. Approximate innerness makes that ideal automorphism induce the identity on $\\mathrm{Cu}$ after every spatial tensor coefficient. For nonunital coefficients one uses the usual multiplier unitaries, which preserve Cuntz classes. The cone isomorphisms are compatible with coefficient homomorphisms because each is the tensor extension of a fixed isomorphism. On unitizing the cone diagrams the same conclusion follows by extending the isomorphisms and the approximate conjugacies."
+    },
+    {
+      "id": "ROOT-R4",
+      "original_severity_tier": "D_incomplete_math_text_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/spectral-realization-families/main.tex",
+      "pdf": "supplements/spectral-realization-families/main.pdf",
+      "change": "Completed the target as C_0([0,infinity), M_(9M)) and restored the theorem about the phantom subgroup (product of Z_p over p in S)/Z. The source and target are fixed; the arrow and its spectral orbit field may depend on S.",
+      "reason": "Completed the truncated target and theorem statement from the subsequent explicit incidence construction, distinguishing a fixed source/target from a varying arrow.",
+      "mathematical_validation": "",
+      "remaining_boundary": "A statement-publication defect, not a counterexample. The later proof supplies the intended construction.",
+      "audited_lines": [
+        1071
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/spectral-realization-families/main.tex#L1071",
+      "repaired_source_sha256": "769db9c4ba339818e10c136db42620373a472dfff3a12281aa13548f282a52fb",
+      "exact_replaced_text": "There is one finite one-dimensional NCCW source A and one target B=\\allowbreak{}C₀(\\hyperref[result-realization-spaces-on-a-graph-and-parameter-loops-invisible-to-every-passive-test]{Realization spaces on a graph and parameter loops invisible to every passive test},\\allowbreak{} \\hyperref[result-all-stable-parameter-groups-on-a-graph-from-integral-incidence-matrices]{All stable parameter groups on a graph from integral incidence matrices} and \\hyperref[result-compact-quotient-descent-for-geometric-realization-spaces-over-any-locally-compact-base]{Compact-quotient descent for geometric realization spaces over any locally compact base}.",
+      "exact_replacement_text": "There is one finite one-dimensional NCCW source \\(A\\) and one target \\(B=C_0([0,\\infty),M_{9M})\\), with \\(M\\) fixed as in the construction below, for which the following holds. For each nonempty set \\(S\\) of primes there is a noncompact ordinary bivariant Cu arrow whose realization fibre has phantom loop subgroup\n\\[\n\\Bigl(\\prod_{p\\in S}\\mathbb Z_p\\Bigr)/\\mathbb Z,\n\\]\nwhere the integers embed diagonally. Here a phantom loop is a based loop that is nullhomotopic on every compact prefix of the ray. Distinct nonempty prime sets give nonisomorphic phantom groups, so continuum many such groups occur with this fixed source and target. The arrow and its spectral orbit field may depend on \\(S\\). The argument uses \\hyperref[result-realization-spaces-on-a-graph-and-parameter-loops-invisible-to-every-passive-test]{Realization spaces on a graph and parameter loops invisible to every passive test}, \\hyperref[result-all-stable-parameter-groups-on-a-graph-from-integral-incidence-matrices]{All stable parameter groups on a graph from integral incidence matrices} and \\hyperref[result-compact-quotient-descent-for-geometric-realization-spaces-over-any-locally-compact-base]{Compact-quotient descent for geometric realization spaces over any locally compact base}."
+    },
+    {
+      "id": "ROOT-R5",
+      "original_severity_tier": "D_incomplete_math_text_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/spectral-realization-families/main.tex",
+      "pdf": "supplements/spectral-realization-families/main.pdf",
+      "change": "Inserted the full mapping-cone definition, the actual matrix-valued transfer, its endpoint identity and the amplified composition law.",
+      "reason": "Supplied the missing cone definition, transfer, endpoint identity and composition argument; these are actual homomorphisms, not only formal maps on K-groups.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Repairable missing definition and proof; the subsequent Klein-bottle correction remains supported.",
+      "audited_lines": [
+        1425
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/spectral-realization-families/main.tex#L1425",
+      "repaired_source_sha256": "769db9c4ba339818e10c136db42620373a472dfff3a12281aa13548f282a52fb",
+      "exact_replaced_text": "Write \\(C_{p}\\) for C₀(cofib(p)∖*),\\allowbreak{} in the explicit form of pairs (a,\\allowbreak{}F) with a∈\\allowbreak{}C(X),\\allowbreak{} F∈\\allowbreak{}C₀(\\hyperref[result-exact-bundle-and-homotopy-kernels-for-cyclic-spectral-monodromy]{Exact bundle and homotopy kernels for cyclic spectral monodromy}.",
+      "exact_replacement_text": "Write \\(C_p=C_0(\\operatorname{cofib}(p)\\setminus\\{*\\})\\) in the explicit mapping-cone form\n\\[\nC_p=\\{(a,F)\\in C(X)\\oplus C_0([0,1),C(\\Sigma)):F(0)=p^*a\\}.\n\\]\nDefine \\(C_{p'}\\) by the same formula with \\(p'\\) and \\(\\Sigma'\\). The transfer is the actual \\(*\\)-homomorphism\n\\[\n\\mathcal T_\\psi:C_{p'}\\longrightarrow M_m(C_p),\\qquad\n(a,F)\\longmapsto(a1_m,T_\\psi\\circ F).\n\\]\nIndeed \\(T_\\psi p'^*(a)=p^*(a)1_m\\), so the image satisfies the cone endpoint relation; applying the bounded map \\(T_\\psi\\) also preserves vanishing at height one. Multiplication and adjoints are preserved pointwise. For a further matrix substitution \\(\\chi:C(W)\\to M_n(C(Z))\\), write \\(\\psi\\star\\chi=\\psi^{(n)}\\circ\\chi\\). The corresponding spectral transfer satisfies \\(T_{\\psi\\star\\chi}=T_\\psi^{(n)}T_\\chi\\), with the usual matrix amplification and canonical interchange of matrix factors. Substitution in the displayed formula therefore gives \\(\\mathcal T_{\\psi\\star\\chi}=\\mathcal T_\\psi^{(n)}\\mathcal T_\\chi\\). Consequently the induced relative K-theory and pairing maps compose as asserted. The cyclic example used below is computed in \\hyperref[result-exact-bundle-and-homotopy-kernels-for-cyclic-spectral-monodromy]{Exact bundle and homotopy kernels for cyclic spectral monodromy}."
+    },
+    {
+      "id": "DYN-L1",
+      "original_severity_tier": "D_incomplete_math_text_with_repair",
+      "disposition": "repaired",
+      "source": "supplements/dynamics-proper-homology/main.tex",
+      "pdf": "supplements/dynamics-proper-homology/main.pdf",
+      "change": "Replaced the interrupted rational-choice sentence with the complete rescaling argument and the countable simultaneous realization.",
+      "reason": "The preceding construction realizes only the small interval [0,delta], while the theorem requests arbitrary countable subsets of [0,1].",
+      "mathematical_validation": "For 0<r<1 choose rational 0<b<1-r and max(0,r-b delta)<a<r. Then a+b<1 and q=(r-a)/b lies in (0,delta). In the common trivial Q factor take orthogonal projections e,f with traces a,b. If p has trace q in the included crossed product, e tensor1+f tensor p is a projection of trace r. One variable factor per interior trace, followed by the common tower factors, realizes the whole countable set; zero and the unit give endpoints.",
+      "remaining_boundary": null,
+      "audited_lines": [
+        507
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/dynamics-proper-homology/main.tex#L507",
+      "repaired_source_sha256": "7513a59506725389f23ade72ed73a4c5c4aa6d8cda1557f2d9cb8e4c35ee98e0"
+    },
+    {
+      "id": "ROOT-P008-COEFFICIENT",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/steenrod-physical-certificate/main.tex",
+      "pdf": "supplements/steenrod-physical-certificate/main.pdf",
+      "change": "Restored the binomial coefficient binom(b-1,a), read modulo two, in the j=0 term of the Adem-boundary explanation.",
+      "reason": "Matched the explanatory sentence to the displayed Adem sum, including its possibly zero binomial coefficient.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The algebraic formulas and checked implementation retain the coefficient; no certificate failure.",
+      "audited_lines": [
+        263
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/steenrod-physical-certificate/main.tex#L263",
+      "repaired_source_sha256": "d07f052ed2f902c67e6b8a809d383e0454a21c66603887111b68278e86b2ebd1",
+      "exact_replaced_text": "The j=0 summand is \\(H_{(a+b)}\\)(m); it",
+      "exact_replacement_text": "The \\(j=0\\) summand is \\(\\binom{b-1}{a}H_{a+b}(m)\\), with the coefficient read in \\(\\mathbb F_2\\); it"
+    },
+    {
+      "id": "CMP-003",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/dimension-and-jiang-su.tex",
+      "pdf": "supplements/comparison/dimension-and-jiang-su.pdf",
+      "change": "Replace gamma_{hm_h}/r_h by gamma_h m_h/r_h.",
+      "reason": "The proof uses the product of the density gamma_h and multiplicity m_h, not a new subsequence index.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The comparison argument and stated radius are otherwise unchanged.",
+      "audited_lines": [
+        504
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/dimension-and-jiang-su.tex#L504",
+      "repaired_source_sha256": "0e13e385bbfb09dd630448c3178c0e77168ff2cbd3cc3d7e0e1cc44f6fba3a01"
+    },
+    {
+      "id": "ROOT-P041-COVARIANCE",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/equivariant-kernels-and-kk/main.tex",
+      "pdf": "supplements/additional-results/equivariant-kernels-and-kk/main.pdf",
+      "change": "Restored beta_g(c)v_g=v_g c, with c outside the group subscript.",
+      "reason": "Restored multiplication by c outside the group subscript and the Greek beta in the covariance identity.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Local notation repair.",
+      "audited_lines": [
+        2624
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/equivariant-kernels-and-kk/main.tex#L2624",
+      "repaired_source_sha256": "363a90952adf27e31c2dc8c6df1cecf4027a9e96f4355f8980b607b73781ec6b",
+      "exact_replaced_text": "Balancing follows from \\(beta_{g}\\)(c)\\(v_{g}\\)=v\\textsubscript{gc}.",
+      "exact_replacement_text": "Balancing follows from \\(\\beta_g(c)v_g=v_gc\\)."
+    },
+    {
+      "id": "ROOT-P048-DOI",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "notes/torsion-and-multipliers/triple_projective_plane_costs/main.tex",
+      "pdf": "notes/torsion-and-multipliers/triple_projective_plane_costs/main.pdf",
+      "change": "Replaced the invalid DOI-domain path by the actual Hirzebruch collection PDF link and corrected its central bibliography metadata.",
+      "reason": "Replaced the malformed DOI-domain download path by the identified primary repository PDF URL.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Reference navigation defect; the mathematical input was separately checked.",
+      "audited_lines": [
+        762
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/notes/torsion-and-multipliers/triple_projective_plane_costs/main.tex#L762",
+      "repaired_source_sha256": "67dfaa3322ba65db5690a1e25abcd23bd89ce478fa47810728de0a7a05f55629",
+      "exact_replaced_text": "\\href{https://doi.org//id/eprint/87/1/27\\_Vector\\%20bundles\\%20and\\%20homogeneous\\%20spaces.pdf}{doi:/id/eprint/87/1/27\\_Vector\\%20bundles\\%20and\\%20homogeneous\\%20spaces.pdf}.",
+      "exact_replacement_text": "\\href{https://hirzebruch.mpim-bonn.mpg.de/id/eprint/87/1/27\\_Vector\\%20bundles\\%20and\\%20homogeneous\\%20spaces.pdf}{Full text in the Hirzebruch collection}."
+    },
+    {
+      "id": "DYN-P2",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/geometric-bundle-comparison.tex",
+      "pdf": "supplements/comparison/geometric-bundle-comparison.pdf",
+      "change": "Describe the mixed component S16->S13 as the single suspension of the quaternionic-action Hopf construction S15->S12.",
+      "reason": "The source and target dimensions each increase by one. The explicit join map and stable class are unchanged.",
+      "mathematical_validation": "",
+      "remaining_boundary": "No mathematical cost or parity conclusion changes.",
+      "audited_lines": [
+        1415
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/geometric-bundle-comparison.tex#L1415",
+      "repaired_source_sha256": "a1227febff3be226d2ca9cee8182ab68454e558c126d8387cf388b2f0b46633a"
+    },
+    {
+      "id": "CL-P081-URL817",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "notes/explicit-comparison-models/weighted_annular_bott_flags/main.tex",
+      "pdf": "notes/explicit-comparison-models/weighted_annular_bott_flags/main.pdf",
+      "change": "Removed the malformed redundant https://.org DOI hyperlink and retained the correct doi.org DOI and arXiv links.",
+      "reason": "The malformed link was unusable; the correct bibliographic identifier was already adjacent.",
+      "mathematical_validation": "The surviving DOI is the identical 10.1016/j.jfa.2024.110547 already printed for Elliott–Li–Niu.",
+      "remaining_boundary": "Bibliographic navigation only; no hypothesis or result changed.",
+      "audited_lines": [
+        817
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/notes/explicit-comparison-models/weighted_annular_bott_flags/main.tex#L817",
+      "repaired_source_sha256": "9555475213574254e1a8b09eaba25e50686af6d10cddc346e048f23ee0e34ff0"
+    },
+    {
+      "id": "CMP-002",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/steenrod-modules-and-certificates/main.tex",
+      "pdf": "supplements/additional-results/steenrod-modules-and-certificates/main.pdf",
+      "change": "Restore eta plus theta^122 in the rank243 ambient bundle; restore E_q, E512 tensor T120, and E512 tensor R600 / E512 tensor Q600 where unrelated linked result titles had replaced the mathematics.",
+      "reason": "The inserted links corrupted the formulas and referred to unrelated results.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Only the intended expressions are restored; the formal-versus-geometric and conditional realization scope remains unchanged.",
+      "audited_lines": [
+        5232
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/steenrod-modules-and-certificates/main.tex#L5232",
+      "repaired_source_sha256": "fc657dd140872b80c8fe4ed91cde76ff4a06a10be96ebc9d139802d28de63453"
+    },
+    {
+      "id": "DYN-P1",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/torsion-and-seed-obstructions.tex",
+      "pdf": "supplements/comparison/torsion-and-seed-obstructions.pdf",
+      "change": "Replaced the two-primary Oka attribution by the odd-prime split-epimorphism input in Cohen–Neisendorfer and the K-unit calculation from Adams J(X)IV. Added the short order-p lift/extension proof and corrected local bibliography entries.",
+      "reason": "The cited Oka pages do not establish the odd-prime all-m>=4 theorem used in the rank construction.",
+      "mathematical_validation": "For odd p,m>=4, the top pinch P^m(p) to S^m splits on the p-primary pi_(m+2p-3). An order-p lift of alpha1(m) extends over the degree-p cell. Adams Proposition12.3 and Lemma12.4 compute d_C(qA)=-p e_C(alpha1)=1 modulo p, so the resulting Moore map is a reduced K-isomorphism. The existing iteration to P^(2e), actual stable-range bundle realization and rank conclusions are unchanged.",
+      "remaining_boundary": null,
+      "audited_lines": [
+        505
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/torsion-and-seed-obstructions.tex#L505",
+      "repaired_source_sha256": "c75c5a42367dd53b67aec30f71b0e7745ae421bc985e7938dbfaa24388b33743"
+    },
+    {
+      "id": "ROOT-P096-STW",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/uct-defects-and-cp-colours/main.tex",
+      "pdf": "supplements/additional-results/uct-defects-and-cp-colours/main.pdf",
+      "change": "Corrected the cited survey title to Nuclear C*-algebras: 99 problems, matching the cited version and existing bibliography, and removed a duplicated citation.",
+      "reason": "Matched the title to the cited version and the existing correct bibliography entry, removing a duplicate citation.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The actual ProblemIV and section17.1 interfaces were checked; no mathematical effect.",
+      "audited_lines": [
+        5181
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/uct-defects-and-cp-colours/main.tex#L5181",
+      "repaired_source_sha256": "7ac80e7f49220bbd16620b24bff774af4058aafcfc8f9664dcc899ae9d2bbd77",
+      "exact_replaced_text": "See Schafhauser--Tikuisis--White, Nuclear C*-algebras: 100 questions and a few answers, arXiv2506.10902v2, revised May2026, ProblemIV and the update concerning the KK uniqueness problem. Sources: \\cite{Schafhauser2025a2548} and \\cite{Schafhauser2025a2548} .",
+      "exact_replacement_text": "See Schafhauser--Tikuisis--White, \\emph{Nuclear \\(C^*\\)-algebras: 99 problems}, arXiv:2506.10902v2, revised May 2026, Problem IV and the update concerning the KK uniqueness problem \\cite{Schafhauser2025a2548}."
+    },
+    {
+      "id": "ROOT-P101-EXPONENT",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/weighted-embeddings.tex",
+      "pdf": "supplements/comparison/weighted-embeddings.pdf",
+      "change": "Restored both exponents d|S_b| in the top Chern calculation and distinguished Chern index d|S_b| from cohomological degree 2d|S_b|.",
+      "reason": "Repaired both full exponents d|S_b| and identified the Chern index and cohomological degree, using the preceding definition P_log=log c.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Notation defect with an unambiguous intended calculation; no false numerical bound identified.",
+      "audited_lines": [
+        512
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/weighted-embeddings.tex#L512",
+      "repaired_source_sha256": "80c94eaaf544c7e5f9094c35740f8f389a160800e3693d3afa841e0ffc9e866f",
+      "exact_replaced_text": "At one common \\(A\\ensuremath{_{m}}\\) represent the images of a full integral Künneth monomial basis from \\(B\\ensuremath{_{i}}\\). Write \\(x_{b}=[L_{b}]\\ensuremath{-}1\\) for hyperplane differences. Let \\(S_{b}\\) be the union of A axes in the first Chern supports of H of all monomials that use \\(x_{b}\\) with positive power. Varying the d coefficients of u and the line exponents in L makes \\(\\ensuremath{\\beta}\\) range through a family whose rational span is this entire monomial subspace. The binomial polynomials binom(t,k), \\(0\\ensuremath{\\le}k\\ensuremath{\\le}d\\), give this spanning assertion on each other coordinate. Generic integral parameter choices make \\(c\\ensuremath{_{1}}(H\\ensuremath{\\beta})\\) nonzero simultaneously on every axis of \\(S_{b}\\). The \\(index-d|S_{b}|\\) component of \\(P\\ensuremath{_{lo}}g(H\\ensuremath{\\beta})\\ensuremath{^{d}}|\\ensuremath{^{sb}}|\\) is \\(c\\ensuremath{_{1}}(H\\ensuremath{\\beta})\\ensuremath{^{d}}|\\ensuremath{^{sb}}|\\), nonzero by the multinomial coefficient in projective cohomology. The exact preceding bound gives \\(c\\ensuremath{_{m}}\\ensuremath{^{A}}|S_{b}|\\ensuremath{\\le}c\\ensuremath{_{i}}\\ensuremath{^{B}}/s\\). At later A births the sets represent the same clopen subsets of the A path space since all live weights are nonzero.",
+      "exact_replacement_text": "At one common \\(A\\ensuremath{_{m}}\\) represent the images of a full integral Künneth monomial basis from \\(B\\ensuremath{_{i}}\\). Write \\(x_{b}=[L_{b}]\\ensuremath{-}1\\) for hyperplane differences. Let \\(S_{b}\\) be the union of A axes in the first Chern supports of H of all monomials that use \\(x_{b}\\) with positive power. Varying the d coefficients of u and the line exponents in L makes \\(\\ensuremath{\\beta}\\) range through a family whose rational span is this entire monomial subspace. The binomial polynomials binom(t,k), \\(0\\ensuremath{\\le}k\\ensuremath{\\le}d\\), give this spanning assertion on each other coordinate. Generic integral parameter choices make \\(c\\ensuremath{_{1}}(H\\ensuremath{\\beta})\\) nonzero simultaneously on every axis of \\(S_{b}\\). The component of Chern index \\(d|S_b|\\) (cohomological degree \\(2d|S_b|\\)) in \\((\\log c(H\\beta))^{d|S_b|}\\) is \\(c_1(H\\beta)^{d|S_b|}\\), nonzero by the multinomial coefficient in projective cohomology. The exact preceding bound gives \\(c\\ensuremath{_{m}}\\ensuremath{^{A}}|S_{b}|\\ensuremath{\\le}c\\ensuremath{_{i}}\\ensuremath{^{B}}/s\\). At later A births the sets represent the same clopen subsets of the A path space since all live weights are nonzero."
+    },
+    {
+      "id": "ROOT-P101-PARTNER",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/comparison/weighted-embeddings.tex",
+      "pdf": "supplements/comparison/weighted-embeddings.pdf",
+      "change": "Restored h(b*) at both partner occurrences and removed the accidental italic span.",
+      "reason": "Restored the partner b* in both nested-prefix and opposite-partner conclusions and removed an accidental italic span.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The surrounding injectivity argument gives the intended pairing; no failure of the mass inequalities follows.",
+      "audited_lines": [
+        2615
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/comparison/weighted-embeddings.tex#L2615",
+      "repaired_source_sha256": "80c94eaaf544c7e5f9094c35740f8f389a160800e3693d3afa841e0ffc9e866f",
+      "exact_replaced_text": "Take an active target virtual path b whose image \\(a=h(b)\\) is an input R direction. At every sufficiently late i apply the congruence for F to that path's physical prefix \\(c\\ensuremath{_{i}}\\), including its two virtual directions. At b its value is odd since \\(W_{i}^A(a)=1\\). Thus b is an R direction rather than a genuine sphere, and its unique physical partner b* has an odd value as well. This requires \\(b*\\ensuremath{\\in}U\\) and places h(b\\emph{) in one of the two virtual cylinders of the same physical prefix \\(c\\ensuremath{_{i}}\\). Taking all these nested prefixes leaves exactly the two virtual directions on the physical path of a. The clopen homeomorphism is injective and \\(b*\\ensuremath{\\ne}b\\), so h(b}) is the opposite physical partner of a. This proves that each source physical R pair uses a whole target physical R pair, modulo null sets.",
+      "exact_replacement_text": "Take an active target virtual path b whose image \\(a=h(b)\\) is an input R direction. At every sufficiently late i apply the congruence for F to that path's physical prefix \\(c\\ensuremath{_{i}}\\), including its two virtual directions. At b its value is odd since \\(W_{i}^A(a)=1\\). Thus b is an R direction rather than a genuine sphere, and its unique physical partner b* has an odd value as well. This requires \\(b^*\\in U\\) and places \\(h(b^*)\\) in one of the two virtual cylinders of the same physical prefix \\(c\\ensuremath{_{i}}\\). Taking all these nested prefixes leaves exactly the two virtual directions on the physical path of a. The clopen homeomorphism is injective and \\(b^*\\ne b\\), so \\(h(b^*)\\) is the opposite physical partner of a. This proves that each source physical R pair uses a whole target physical R pair, modulo null sets."
+    },
+    {
+      "id": "CL-P109-TYPO-502",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/coefficient-and-index-tests/main.tex",
+      "pdf": "supplements/coefficient-and-index-tests/main.pdf",
+      "change": "Replaced the malformed condition “For rw>0” by “For r<s and v>w>0”.",
+      "reason": "The continuous affine separator uses an earlier path stage and a smaller positive spectral cutoff in the upper class.",
+      "mathematical_validation": "r<s supplies H_r prec H_s, while v>w>0 gives [(a-v)_+] compactly contained in [(a-w)_+]. These are exactly the inequalities used in the following upper-limit and double-averaging proof.",
+      "remaining_boundary": "Restores the hypotheses already required by the trace-transfer argument; no realization theorem is strengthened.",
+      "audited_lines": [
+        502
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/coefficient-and-index-tests/main.tex#L502",
+      "repaired_source_sha256": "88b2c47ddb193389404f8e5ca932856a78335a9f0668f388ff51ee21417e30d1"
+    },
+    {
+      "id": "CL-P118-TYPO-296",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/order-zero-realization/main.tex",
+      "pdf": "supplements/order-zero-realization/main.pdf",
+      "change": "Replaced the accidental bold span by D^{**} and p_n D^{**} p_n in math mode; normalized the later Arveson-extension corner to the same notation.",
+      "reason": "The spectral projections need the bidual von Neumann corner; the original double asterisks had been parsed as bold markup.",
+      "mathematical_validation": "The multiplier algebra embeds in its support corner in D^{**}, and p_n commutes with the supporting representation. The subsequent cutoff identities and c.p.c. extension are now displayed in the correct ambient corner.",
+      "remaining_boundary": "Typesetting repair of the existing von Neumann-algebra argument; no change to its source or target hypotheses.",
+      "audited_lines": [
+        296
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/order-zero-realization/main.tex#L296",
+      "repaired_source_sha256": "183f01e3ae3d8a10a133030f844b218b3c6e656ad0e614722d0f08733a1f8ec2"
+    },
+    {
+      "id": "CL-P123-REF-2701",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/scalar-endpoints-and-k1/main.tex",
+      "pdf": "supplements/additional-results/scalar-endpoints-and-k1/main.pdf",
+      "change": "Replaced the false “exact SHA-256” announcement and literal verbatim TeX reference by a normal live reference to the proved topology-reconstruction section.",
+      "reason": "The block contained no hash. The actual mathematical supplier is an existing internal theorem.",
+      "mathematical_validation": "The referenced label exists exactly once and its topology-reconstruction theorem is the input used by the following hull-kernel deductions.",
+      "remaining_boundary": "Proof provenance and navigation repaired; no cryptographic evidence is invented and no classification claim is enlarged.",
+      "audited_lines": [
+        2701,
+        2703,
+        2704,
+        2705
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/scalar-endpoints-and-k1/main.tex#L2701",
+      "repaired_source_sha256": "28e8aac9fe052e0715ea0ab3b2bec873e257c00d726fe906d39176c8cdab7359"
+    },
+    {
+      "id": "CL-P124-REF-311",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/villadsen-classification.tex",
+      "pdf": "supplements/villadsen-classification.pdf",
+      "change": "Redirected seven incorrect Moore-section hyperlinks to the sparse repeated coordinate theorem or its arbitrary-multiplicity subsection. At the path-weight paragraph, separately identified the general F/Theta constructions and the prime-power Delta_N subsection.",
+      "reason": "The original target did not supply the binary torus schedules, countable field, line-corner invariant, or arbitrary positive multiplicities invoked in these sentences.",
+      "mathematical_validation": "The corrected parent section at original189–247 defines F, Theta, Delta_p, the countable field and binary schedule classification. Its subsection at248–261 proves the prime-power thresholds and exact arbitrary-weight line-corner recovery. Both labels exist exactly once.",
+      "remaining_boundary": "Cross-family recognition and path-weight arguments now point to their actual already-proved suppliers; their hypotheses and conclusions are unchanged.",
+      "audited_lines": [
+        311,
+        315,
+        317,
+        319,
+        447
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/villadsen-classification.tex#L311",
+      "repaired_source_sha256": "ff134a30a23382746eb760c9b20f1330431dfb75dd5d38757d278d11cb8a615f"
+    },
+    {
+      "id": "ROOT-P127-STATE",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/realization-complexity/main.tex",
+      "pdf": "supplements/realization-complexity/main.pdf",
+      "change": "Completed the cone-state sentence using the probability measure given by Lebesgue measure on (0,1] times eta.",
+      "reason": "Completed the faithful-state sentence; the next sentence proves full support including at the cone vertex.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Expository repair only.",
+      "audited_lines": [
+        1962
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/realization-complexity/main.tex#L1962",
+      "repaired_source_sha256": "6d1b53d90d1a1282861ad3e24f1c078410099105473955d0753183fe6ca2ead0",
+      "exact_replaced_text": "Choose the faithful probability state on The construction uses from Lebesgue measure on (0,\\allowbreak{}1{]} times η.",
+      "exact_replacement_text": "Choose on C the probability state induced by Lebesgue measure on (0,\\allowbreak{}1{]} times η."
+    },
+    {
+      "id": "ROOT-P127-ILLANES",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/realization-complexity/main.tex",
+      "pdf": "supplements/realization-complexity/main.pdf",
+      "change": "Corrected the Illanes article page range from 1177–1177 to 1177–1182 in both the paper and the central bibliography.",
+      "reason": "Corrected the six-page article range, as verified against the original article during the audit.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Bibliographic only. The original hyperspace counterexample and its full argument were read.",
+      "audited_lines": [
+        4408
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/realization-complexity/main.tex#L4408",
+      "repaired_source_sha256": "6d1b53d90d1a1282861ad3e24f1c078410099105473955d0753183fe6ca2ead0",
+      "exact_replaced_text": "no.~4, 1177–1177.",
+      "exact_replacement_text": "no.~4, 1177–1182."
+    },
+    {
+      "id": "CL-P128-REF-12250",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/torsion-coherence-and-local-gauges/main.tex",
+      "pdf": "supplements/additional-results/torsion-coherence-and-local-gauges/main.pdf",
+      "change": "Replaced the nonexistent “seven field c5 secondary action algebra” supplier with a self-contained subsection and redirected the later secondary-sphere evaluation to it. Added no new bibliography entries.",
+      "reason": "The named supplier was absent. A local proof needs a zero Toda representative and vanishing of both full indeterminacy summands, not only a zero group calculation.",
+      "mathematical_validation": "At two, the cofiber exact sequence shows G3(C) is generated by scalar nu_C and u pi. Omae’s exact p.152 products x0 nu=0 and u zeta=0 kill both on pi13(C). G1(C) is generated by theta=i nu pi, which kills pi15(C), generated by i rho. Since nu zeta=pi(u zeta)=0, choose the fx null through the bottom cell and the gf null constant in cofiber representatives with pi i literally zero. This yields a zero Toda representative. Both g pi15(C) and G3(C)x vanish, proving the singleton bracket for every cap choice. Odd-local splitting of C and the absence of odd torsion in sphere stems14 and16 make pi16(C) entirely two-primary, giving the integral conclusion.",
+      "remaining_boundary": "Closes only the local C5 secondary spheres and their choice independence in the existing mapping-cone proof. The separate global mixed seven-field boundary, central coefficient, and all previously stated global coherence conditions remain separate.",
+      "audited_lines": [
+        12250,
+        12327,
+        12332
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/torsion-coherence-and-local-gauges/main.tex#L12250",
+      "repaired_source_sha256": "07bddcfe6fa7c88a66fa0f0044578b6972f0a285fe241eebe5a671c76342342d"
+    },
+    {
+      "id": "ROOT-P137-BIDUAL",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/marked-range-modules/main.tex",
+      "pdf": "supplements/marked-range-modules/main.pdf",
+      "change": "Restored the matrix bidual M_2(B**) and the normal extension of evaluation on M_2(D**), replacing the accidental bold span.",
+      "reason": "Restored the ambient bidual and the normal extension of point evaluation, removing the erroneous bold span around double-dual asterisks.",
+      "mathematical_validation": "",
+      "remaining_boundary": "No mathematical counterexample; the argument reconstructs in the bidual.",
+      "audited_lines": [
+        1015
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/marked-range-modules/main.tex#L1015",
+      "repaired_source_sha256": "7d8f3e4825a69825ff4a5b96e5e8d30f1545fff6c66fc1425d6a3c8971e144d6",
+      "exact_replaced_text": "For \\(λ_{n}\\)=\\allowbreak{}λ+\\(ε_{n}\\) put \\(p_{s}\\)ⁿ=\\allowbreak{}\\(1_{ \\{λ_{n}\\} }\\)(\\(H_{s}\\)) in M₂(B)\\textbf{. These are bidual spectral projections. When \\(s_{n}\\)≠\\allowbreak{}\\(t_{n}\\) one has ∥\\(p_{s}\\)ⁿ−\\(p_{t}\\)ⁿ∥=\\allowbreak{}1. Indeed the faithful normal extension of M₂(D)⊂M₂(B) identifies its bidual with a corner subalgebra on its support,\\allowbreak{} and evaluation at \\(x_{n}\\) in M₂(D)} sends these spectral projections to the two orthogonal coordinate lines. Because \\(λ_{n}\\)≠\\allowbreak{}0,\\allowbreak{} the zero complement of this possibly degenerate inclusion does not enter the spectral projection. The value \\(λ_{n}\\) may occur elsewhere or be nonisolated; neither condition affects this lower bound.",
+      "exact_replacement_text": "For \\(λ_{n}\\)=\\allowbreak{}λ+\\(ε_{n}\\) put \\(p_{s}\\)ⁿ=\\allowbreak{}\\(1_{ \\{λ_{n}\\} }\\)(\\(H_{s}\\)) in \\(M_2(B^{**})\\). These are bidual spectral projections. When \\(s_{n}\\)≠\\allowbreak{}\\(t_{n}\\) one has ∥\\(p_{s}\\)ⁿ−\\(p_{t}\\)ⁿ∥=\\allowbreak{}1. Indeed the faithful normal extension of M₂(D)⊂M₂(B) identifies its bidual with a corner subalgebra on its support,\\allowbreak{} and the normal extension of evaluation at \\(x_{n}\\) on \\(M_2(D^{**})\\) sends these spectral projections to the two orthogonal coordinate lines. Because \\(λ_{n}\\)≠\\allowbreak{}0,\\allowbreak{} the zero complement of this possibly degenerate inclusion does not enter the spectral projection. The value \\(λ_{n}\\) may occur elsewhere or be nonisolated; neither condition affects this lower bound."
+    },
+    {
+      "id": "ROOT-P138-RANGES",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/dirac-and-tracial-geometry/main.tex",
+      "pdf": "supplements/dirac-and-tracial-geometry/main.pdf",
+      "change": "Completed the dangling strict-orbit-energy sentence with an explicit reference to the existing complete separation statement and proof.",
+      "reason": "Completed the dangling sentence by explicitly directing readers to the existing proved orbit-energy separation, without inventing an additional endpoint formula.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Earlier proof supplies the content; no new mathematical defect.",
+      "audited_lines": [
+        1020
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/dirac-and-tracial-geometry/main.tex#L1020",
+      "repaired_source_sha256": "0eed8dea3520eb89aa945e0e9c61ac00f3af984bc70a910d85d7f66aee266237",
+      "exact_replaced_text": "In \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}}'s paired construction,\\allowbreak{} include from the outset near-optimal graph projection tuples at every rational t for every finite graph in the appropriate ambient tracial model. Countably many tuples suffice. The GNS algebras of the qc tuples can be embedded in a common finite factor by tracial tensoring and passing to the indicated free-product factor. Include projections of every prescribed countable trace on both sides of the synchronized construction. \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}} yields simple separable unital Q-stable,\\allowbreak{} real-rank-zero,\\allowbreak{} stable-rank-one coefficients with identical scaled ordered K₀,\\allowbreak{} vanishing K₁,\\allowbreak{} unique trace and the same scaled Cuntz semigroup. The hyperfinite AF model of the same dimension group is available as in \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}}. At any common projection trace t,\\allowbreak{} rational near-optimal tuples can be raised or trimmed projection-by-projection to exact trace t inside the final algebra by its projection comparison and divisibility,\\allowbreak{} with arbitrarily small tracial error. Equal-trace projections have equivalent complements and are unitarily conjugate. The unitary group is connected by stable rank one and K₁=\\allowbreak{}0. The strict orbit energy ranges are \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Cuntz-isomorphic inclusions with a uniform gap for one finite graph Dirac transfer}",
+      "exact_replacement_text": "In \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}}'s paired construction,\\allowbreak{} include from the outset near-optimal graph projection tuples at every rational t for every finite graph in the appropriate ambient tracial model. Countably many tuples suffice. The GNS algebras of the qc tuples can be embedded in a common finite factor by tracial tensoring and passing to the indicated free-product factor. Include projections of every prescribed countable trace on both sides of the synchronized construction. \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}} yields simple separable unital Q-stable,\\allowbreak{} real-rank-zero,\\allowbreak{} stable-rank-one coefficients with identical scaled ordered K₀,\\allowbreak{} vanishing K₁,\\allowbreak{} unique trace and the same scaled Cuntz semigroup. The hyperfinite AF model of the same dimension group is available as in \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Section~\\ref*{result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer}}. At any common projection trace t,\\allowbreak{} rational near-optimal tuples can be raised or trimmed projection-by-projection to exact trace t inside the final algebra by its projection comparison and divisibility,\\allowbreak{} with arbitrarily small tracial error. Equal-trace projections have equivalent complements and are unitarily conjugate. The unitary group is connected by stable rank one and K₁=\\allowbreak{}0. The strict orbit energy separation is given by the complete statement and proof in \\hyperref[result-cuntz-isomorphic-inclusions-with-a-uniform-gap-for-one-finite-graph-dirac-transfer]{Cuntz-isomorphic inclusions with a uniform gap for one finite graph Dirac transfer}."
+    },
+    {
+      "id": "ROOT-P145-PARAMETER",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/positive-exterior-products/main.tex",
+      "pdf": "supplements/positive-exterior-products/main.pdf",
+      "change": "Replaced the malformed parameter sentence by the assertion that t may be chosen arbitrarily small and positive within 0<t<1.",
+      "reason": "Restored the complete parameter range already used in the sphere-fibre construction.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The preceding parameter hypothesis is complete and the ensuing comparison proof uses 1+t<2 correctly. This is a local presentation defect, not a false theorem or a changed parameter range.",
+      "audited_lines": [
+        1132
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/positive-exterior-products/main.tex#L1132",
+      "repaired_source_sha256": "02a9a2ec725db6e93a28b47495495795f8beeb7940bcb4b9cfac95d5a5e88e58",
+      "exact_replaced_text": "One can take any 0\\textless t0.",
+      "exact_replacement_text": "The parameter \\(t\\) may be chosen arbitrarily small and positive within \\(0<t<1\\)."
+    },
+    {
+      "id": "DYN-L2",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/additional-results/normalizers-and-af-masas/main.tex",
+      "pdf": "supplements/additional-results/normalizers-and-af-masas/main.pdf",
+      "change": "Inserted the missing plus between the first and second orthogonal tensor summands in equation(10).",
+      "reason": "The following norm calculation uses a three-term sum, whereas the displayed expansion concatenated its first two terms.",
+      "mathematical_validation": "The expansion from q=t+b and qb=(1-t)b+nu is s(theta(t)+t-1) tensor_P bf + b tensor_P s tensor_P bf - s nu f. The already correct three-pattern squared norm is unchanged.",
+      "remaining_boundary": null,
+      "audited_lines": [
+        2042
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/normalizers-and-af-masas/main.tex#L2042",
+      "repaired_source_sha256": "d960bbd85445b3412986b7cc336aae565fc5bba1ed9cef787e53a9f544974611"
+    },
+    {
+      "id": "DYN-L3",
+      "original_severity_tier": "E_presentation_or_reference_repair",
+      "disposition": "repaired",
+      "source": "supplements/dynamics-scalar-phases-and-traces/main.tex",
+      "pdf": "supplements/dynamics-scalar-phases-and-traces/main.pdf",
+      "change": "Replaced the malformed conjugation right-hand side by W_{g l g^{-1}} and typeset the whole identity in one math expression.",
+      "reason": "The old inverse outside the subscript contradicts the genuine representation relation, already at g=e.",
+      "mathematical_validation": "W_g W_l W_g*=W_{g l g^{-1}} follows from W_g W_h=W_{gh} and W_g*=W_{g^{-1}}. The trivial multiplier and residual phases are preserved.",
+      "remaining_boundary": null,
+      "audited_lines": [
+        618
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/dynamics-scalar-phases-and-traces/main.tex#L618",
+      "repaired_source_sha256": "039ae84cafb27cf31ccf8616b614bf32634a6a50e80bf285acbe6af069ef2145"
+    },
+    {
+      "id": "ROOT-P056-LOCALIZATION",
+      "original_severity_tier": "R_precision_recommendation",
+      "disposition": "precision recommendation implemented",
+      "source": "notes/unstable-bundle-topology/four_independent_torsion_fields/main.tex",
+      "pdf": "notes/unstable-bundle-topology/four_independent_torsion_fields/main.pdf",
+      "change": "Made the two-primary localization explicit for the zero inclusion map pi_19 U(4) to pi_19 U(5), which is exactly the scope required by the order-two gauge.",
+      "reason": "Made the verified two-primary scope explicit; no assertion that the original integral map was false is needed.",
+      "mathematical_validation": "",
+      "remaining_boundary": "No counterexample to the integral assertion was established. No claim that the four-factor theorem fails; the required restricted map is directly verified.",
+      "audited_lines": [
+        167
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/notes/unstable-bundle-topology/four_independent_torsion_fields/main.tex#L167",
+      "repaired_source_sha256": "3829aa57559df52e7b9263d9557a1de7a5a3c2c11f627ef3f805e6e8a87cccbd",
+      "exact_replaced_text": "The same paragraph proves that $\\pi_{19}U(4)\\to\\pi_{19}U(5)$ is zero.",
+      "exact_replacement_text": "The same paragraph proves that $\\pi_{19}U(4)_{(2)}\\to\\pi_{19}U(5)_{(2)}$ is zero on the two-primary part. This is the restriction needed for the order-two correction gauge."
+    },
+    {
+      "id": "CMP-U2",
+      "original_severity_tier": "U_substantive_numerical_verification_gap",
+      "disposition": "unsupported unconditional scope corrected; stronger numerical assertion remains conditional",
+      "source": "supplements/additional-results/steenrod-modules-and-certificates/main.tex",
+      "pdf": "supplements/additional-results/steenrod-modules-and-certificates/main.pdf",
+      "change": "Rename the section conditionally, identify both absent arrays plus inherited action/cache/normalizer input, and present boundary zeros, factorization, support and row counts as recorded finite conditions. Preserve the literal curvature and filtration implications under those conditions.",
+      "reason": "The two retained lower-band receipts do not include the materialized q23/qa22 programmes.",
+      "mathematical_validation": "",
+      "remaining_boundary": "The historical status reminder near audited5040, the separate K-preserving programme near11997 and the final construction table near15454 now retain this qualification. No stronger continuation is inferred.",
+      "audited_lines": [
+        747,
+        791
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/steenrod-modules-and-certificates/main.tex#L747",
+      "repaired_source_sha256": "fc657dd140872b80c8fe4ed91cde76ff4a06a10be96ebc9d139802d28de63453"
+    },
+    {
+      "id": "CMP-U4",
+      "original_severity_tier": "U_substantive_numerical_verification_gap",
+      "disposition": "unsupported unconditional scope corrected; stronger numerical assertion remains conditional",
+      "source": "supplements/additional-results/steenrod-modules-and-certificates/main.tex",
+      "pdf": "supplements/additional-results/steenrod-modules-and-certificates/main.pdf",
+      "change": "Qualify the specific frozen 83-observer chart, full E8/57 instantiation and c3-physical/31 instantiation. Require the full scalar catalog, zero-band contractors, ordinary positives, inverse-row binding, chosen source and composite arrays/physical traces. Attribute old success counts to historical receipts. Link a new independent invariant-rank reconstruction and explicitly retain its dimensions unconditionally.",
+      "reason": "Invariant coefficient dimensions do not provide actual scalar or physical chains and do not bind a historical coordinate system or chosen programme.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Already conditional suppliers for composite coefficient interfaces and five full traces now distinguish the missing arrays from retained summaries. The existing mask05-to57, c1-to7 and projected final4 conditions remain. The quoted CP067 acceptance language no longer overrides these conditions.",
+      "audited_lines": [
+        4098,
+        4279
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/steenrod-modules-and-certificates/main.tex#L4098",
+      "repaired_source_sha256": "fc657dd140872b80c8fe4ed91cde76ff4a06a10be96ebc9d139802d28de63453"
+    },
+    {
+      "id": "CMP-U1",
+      "original_severity_tier": "U_substantive_numerical_verification_gap",
+      "disposition": "unsupported unconditional scope corrected; stronger numerical assertion remains conditional",
+      "source": "supplements/additional-results/steenrod-modules-and-certificates/main.tex",
+      "pdf": "supplements/additional-results/steenrod-modules-and-certificates/main.pdf",
+      "change": "Rename the section as a conditional value, insert an exact finite-input qualification, attribute the detailed counts and checks to the historical record, and state the quotient deduction under the assumed c2 value. Explicitly identify the present renamed acceptance receipt and the missing verifier, source/normalizer, initial source and scalar catalog.",
+      "reason": "A historical acceptance receipt and hashes do not supply the chosen coefficients or permit reproduction of their class.",
+      "mathematical_validation": "",
+      "remaining_boundary": "Direct chosen-head uses near audited2013 and11470 now refer explicitly to the conditional value. Existing boxed finite-input limits and the principal-gauge limits near14443 are retained. No principal theorem is promoted.",
+      "audited_lines": [
+        6686,
+        6736
+      ],
+      "baseline_source_url": "https://github.com/ewinners/cuntz-semigroups/blob/488c01a438f3e2fb68a7dee0bc07caa16caaf167/supplements/additional-results/steenrod-modules-and-certificates/main.tex#L6686",
+      "repaired_source_sha256": "fc657dd140872b80c8fe4ed91cde76ff4a06a10be96ebc9d139802d28de63453"
+    }
+  ],
+  "additional_reproducibility": [
+    "scripts/check_old81_coefficient_ranks.py",
+    "scripts/check_baer_extension.py",
+    "verification/independent-baer/PROOF.md"
+  ],
+  "validation_record": "verification/mathematical-repair-verification.json"
+}
