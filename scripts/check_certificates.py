@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,hashlib,json,shutil,subprocess,sys,tempfile,time
 ROOT=Path(__file__).resolve().parents[1]
 ap=argparse.ArgumentParser(description=__doc__)
-ap.add_argument('--full',action='store_true',help='Also evaluate the entire finite physical boundary and the independent coefficient-rank and Baer certificates.')
+ap.add_argument('--full',action='store_true',help='Also evaluate the entire finite physical boundary and the independent coefficient-rank, Baer and CP7 endpoint certificates.')
 ap.add_argument('--output',default='build/verification',help='Directory for fresh logs and receipts.')
 args=ap.parse_args()
 out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
@@ -30,7 +30,8 @@ with tempfile.TemporaryDirectory(prefix='cuntz-certificates-') as td:
  if args.full:
   commands.extend([
    ('independent-coefficient-ranks',[sys.executable,str(ROOT/'scripts/check_old81_coefficient_ranks.py'),'--output',str(out/'old81-coefficient-ranks.json')],ROOT),
-   ('independent-baer-extension',[sys.executable,str(ROOT/'scripts/check_baer_extension.py'),'--output',str(out/'baer-extension-independent.json')],ROOT)])
+   ('independent-baer-extension',[sys.executable,str(ROOT/'scripts/check_baer_extension.py'),'--output',str(out/'baer-extension-independent.json')],ROOT),
+   ('cp7-endpoint',[sys.executable,str(ROOT/'scripts/check_cp7_endpoint.py'),'--output',str(out/'cp7-endpoint.json')],ROOT)])
  for name,argv,cwd in commands:
   start=time.time();print(json.dumps({'started':name}),flush=True)
   with (out/(name+'.log')).open('w') as log:

@@ -16,7 +16,7 @@ The [overview](../manuscripts/overview/main.pdf) is the account of all eleven mo
 
 ## Partial results and deferred conclusions
 
-The collection retains proved lower layers of Steenrod and unstable-bundle calculations, restricted-span counterexamples, constructions and conditional reductions. It does not infer an infinite unpadded continuation from a finite computation. The [deferred-calculation table](DEFERRED_CALCULATIONS.md) locates affected numerical statements. It currently marks 83 indexed entries, including all nineteen sections of the compatible Steenrod correction note. The note's filtration-163 continuation is conditional on missing inputs; it is not a premise of the independent padded positive-cone theorem.
+The collection retains proved lower layers of Steenrod and unstable-bundle calculations, restricted-span counterexamples, constructions and conditional reductions. It does not infer an infinite unpadded continuation from a finite computation. The [deferred-calculation table](DEFERRED_CALCULATIONS.md) locates affected numerical statements. It currently marks 76 indexed entries, including all nineteen sections of the compatible Steenrod correction note. The note's filtration-163 continuation is conditional on missing inputs; it is not a premise of the independent padded positive-cone theorem.
 
 The exact rank-four realization of the sum of two independent exceptional rank-two classes, complete low-trace positive-$K_0$ membership in the projection-fiber family, and recovery of the entire thin-group metric from the scalar quotient formulas remain outside the established conclusions. The general non-real-rank-zero extension of the marked circle-action range is outside the proved range statement. A restriction of an earlier argument is not treated as an open problem when a later theorem supplies a stronger result.
 
@@ -34,7 +34,7 @@ For a simple limit in this class, the [included scalar-point stable-rank argumen
 
 The proposed physical expectation/reflection construction, the two finite-group extensions for disconnected bases and low-dimensional crossed products, and the locally compact continuous-trace extension also retain explicit full-verification limitations. Their [catalog entries](../RESULT_INDEX.md) now match the qualifications in the proof text. These supplied arguments are not counted as unqualified conclusions on the strength of prior review language.
 
-The twistor character-identification and repaired-CP4 coordinate arguments retain proposed-proof qualifications as well as their missing numerical premises. The dependent global index character and multiplicity-three endpoint are conditional. The local Wu identity and small-multiplicity positivity/lower-bound constructions retain their independent scope, as distinguished in the [deferred inventory](DEFERRED_CALCULATIONS.md).
+The [CP7 endpoint reconstruction](CP7_ENDPOINT_RECONSTRUCTION.md) reproduces the missing finite premises of the twistor, global-index and multiplicity-three arguments. The conclusion $D(3)=7$ is restored at the geometric inputs of the existing proof. Proposed-proof qualifications for the geometric comparisons are not removed by the finite replay. The original PDF notices describe the previous numerical-input status. The local Wu identity and small-multiplicity positivity/lower-bound constructions retain their independent scope.
 
 ## Deferred relative crossed-product outline
 

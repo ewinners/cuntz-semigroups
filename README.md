@@ -4,6 +4,8 @@ Research manuscripts motivated by Section 16 of Gardella and Perera's survey, to
 
 The [overview](manuscripts/overview/main.pdf) explains all eleven motivating questions and the precise scope of the answers. The [publication guide](PUBLICATIONS.md) organizes the papers by mathematics; the [result index](RESULT_INDEX.md) locates the complete arguments, including smaller constructions, counterexamples and conditional calculations.
 
+**Supplementary endpoint erratum.** The [multiplicity-three endpoint reconstruction](docs/CP7_ENDPOINT_RECONSTRUCTION.md) restores the missing numerical inputs of $D(3)=7$ and explains the all-representative obstruction at the existing geometric inputs.
+
 ## Principal contributions
 
 The statements below describe the results proved in the linked manuscripts at their stated hypotheses. The collection includes new constructions and extensions, deductions from established theory, and expositions of published results. The [literature and review report](docs/LITERATURE_AND_REVIEW.md) distinguishes these roles.

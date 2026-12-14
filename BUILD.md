@@ -26,6 +26,7 @@ python3 scripts/check_restored_steenrod_counts.py
 python3 scripts/check_mixed_c5_eta.py
 python3 scripts/check_point96_actual_chain.py
 python3 scripts/check_cartan_boundary_inputs.py
+python3 scripts/check_cp7_endpoint.py
 ```
 
 The PDF option requires PyMuPDF 1.26.5. The finite suite requires Python 3.12 and Node.js 24. Its wrapper checks thirteen exact input digests and works in a fresh temporary directory. The full physical replay permits a two-gigabyte Node heap. Without `--full`, the command binds physical inputs but does not replay the complete boundary; the three smaller checks still run.
@@ -44,7 +45,7 @@ The restored-count verifier binds two supplied coefficient files, checks all 489
 
 The nonzero-eta verifier reconstructs the finite positive cobar differential from the supplied coproduct and coaction, checks three explicit dual-function certificates against all 350 incoming columns, and reproduces six stated Ext dimensions. It replaces an unavailable auxiliary helper. The original driver filename remains a compatibility entry point to this checker. Both commands write JSON to standard output; they do not overwrite the supplied certificate. Adams permanence and the passage to unitary groups remain separate written arguments.
 
-The [auxiliary reproducibility record](verification/auxiliary-reproduction.json) identifies 11 retained entry points with unavailable inputs in their stated modes. Their code is supplied for inspection, but successful execution is not claimed. Published input digests describe the supplied files; original digests are retained where only paths or metadata were normalized. The thirteen essential finite-certificate payloads are byte-identical to their original versions.
+The [auxiliary reproducibility record](verification/auxiliary-reproduction.json) identifies six retained entry points with unavailable inputs in their stated modes, and five formerly blocked CP7 entry points now reproduced. The still-blocked code is supplied for inspection, but successful execution is not claimed. Published input digests describe the supplied files; original digests are retained where only paths or metadata were normalized. The thirteen essential finite-certificate payloads are byte-identical to their original versions.
 
 The point-96 checker verifies the boundary of the supplied complete 4,322-term positive two-chain directly, with all actual Steenrod faces. It checks internal degree 198, the 26-term primary target, zero full boundary residual, and zero primary module boundary. This avoids unavailable producer intermediates without claiming to reproduce their construction or prove the geometric application.
 
@@ -83,3 +84,5 @@ The [repository migration review](docs/REPOSITORY_MIGRATION.md) records the cano
 ## Mathematical repairs and independent certificates
 
 The [mathematical repair report](docs/MATHEMATICAL_REPAIRS_2026-12-13.md) records the corrections to the December 13 audit findings and the exact scope retained after repair. The independently reconstructed old81 checker verifies invariant coefficient ranks without historical inverse-row labels or physical chains. The independent Baer checker verifies a complete new scalar target boundary bank and both extending detectors; its [written proof](verification/independent-baer/PROOF.md) supplies the genuine-module and connecting-map argument. Both are invoked by `python3 scripts/check_certificates.py --full`, which the unchanged continuous-integration workflow already runs. For an individual rerun, use `python3 scripts/check_old81_coefficient_ranks.py` or `python3 scripts/check_baer_extension.py`. Their outputs go to `build/verification/`; the retained historical receipts are unchanged.
+
+The CP7 endpoint replay, also invoked by the existing full-certificate suite, independently reconstructs the finite Thom module and missing relation table; see [the endpoint proof and scope](docs/CP7_ENDPOINT_RECONSTRUCTION.md). It compares complete mathematical payloads in a temporary directory and does not replace the geometric arguments.
