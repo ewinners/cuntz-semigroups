@@ -2,6 +2,8 @@
 
 Research manuscripts motivated by Section 16 of Gardella and Perera's survey, together with independent developments in nonregular comparison, dynamics, bivariant theory and geometric realization. December 2026.
 
+> **Verification status:** The original mathematical claims and proofs in this collection are predominantly AI-generated, have not undergone comprehensive independent human mathematical verification, and should be treated as proposed rather than established results.
+
 The [overview](manuscripts/overview/main.pdf) explains all eleven motivating questions and the precise scope of the answers. The [publication guide](PUBLICATIONS.md) organizes the papers by mathematics; the [result index](RESULT_INDEX.md) locates the complete arguments, including smaller constructions, counterexamples and conditional calculations.
 
 ## Principal contributions
